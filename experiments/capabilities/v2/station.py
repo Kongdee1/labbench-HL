@@ -122,7 +122,9 @@ class Bench:
                 self.state["braked"] = True
         else:
             self.trusted[key] = reply["change"]
-        event["plant"] = json.loads(wire(self.state))
+        event["plant"] = self.state
+        # Freeze observations as well as physical state. Slots and hole maps are reused.
+        event = json.loads(wire(event))
         self.trace.append(event)
         if self.sink:
             self.sink(event)
