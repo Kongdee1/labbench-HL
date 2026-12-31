@@ -5,14 +5,13 @@ from collections import Counter
 from contextlib import nullcontext
 import json
 import platform
-import secrets
 import sys
 from pathlib import Path
 
 from experiments.p0.v1.bench import NAMES, development, rack, fingerprint
 from experiments.p0.v1.policies import markers
-from ..run import checked, git
-from ..study import CANDIDATES, channel, encode, sha, write, read, percentile
+from ..run import checked
+from ..study import CANDIDATES, channel, encode, sha, read, percentile
 
 D = Path(__file__).resolve().parent
 START = D / "start.json"
@@ -65,43 +64,60 @@ def summary(rows):
             max_wrist_N=max((r["peak_N"] for r in legs), default=None),
         )
     score = Counter()
-    for l, r in zip(
+    for original, candidate in zip(
         *([q for q in rows if q["version"] == v] for v in VERSIONS), strict=True
     ):
-        assert (l["seed"], l["name"], l["readings"]) == (
-            r["seed"],
-            r["name"],
-            r["readings"],
+        assert (original["seed"], original["name"], original["readings"]) == (
+            candidate["seed"],
+            candidate["name"],
+            candidate["readings"],
         )
         score[
             "both"
-            if l["ok"] and r["ok"]
+            if original["ok"] and candidate["ok"]
             else "markers"
-            if l["ok"]
+            if original["ok"]
             else "c7"
-            if r["ok"]
+            if candidate["ok"]
             else "neither"
         ] += 1
     return dict(out, paired=dict(score), sha256=sha(encode(rows)))
 
 
-def main(replay):
-    assert checked() == "c7" and len(NAMES) == 6
-    if not START.exists():
-        assert not replay and not git("status", "--porcelain", "--", str(D))
-        write(
-            START,
-            dict(
-                start=1_000_000_000 + secrets.randbelow(900_000_000),
-                count=COUNT,
-                commit=git("rev-parse", "HEAD"),
-                inputs=manifest(),
-            ),
+def common_legs(rows):
+    """Descriptive comparison on identical successful round trips only."""
+    passed = {
+        name: {
+            (r["name"], r["seed"]): r for r in rows if r["version"] == name and r["ok"]
+        }
+        for name in VERSIONS
+    }
+    common = set.intersection(*(set(d) for d in passed.values()))
+    out = {}
+    for name, items in passed.items():
+        legs = [leg for key in sorted(common) for leg in items[key]["legs"]]
+        out[name] = dict(
+            legs=len(legs),
+            p95_mm=percentile([r["error_mm"] for r in legs], 0.95),
+            max_wrist_N=max(r["peak_N"] for r in legs),
         )
+    return out
+
+
+def main():
+    if not __debug__ or sys.argv[1:] != ["--audit"]:
+        raise SystemExit("For a read-only replay use --audit with assertions enabled")
+    assert checked() == "c7" and len(NAMES) == 6
     frozen = read(START)
-    assert (
-        frozen["inputs"] == json.loads(encode(manifest())) and frozen["count"] == COUNT
-    )
+    audit = read(D / "replay.json")
+    # The original driver and the read-only replay have distinct hashes. The
+    # policy, plant, dependencies, protocol, start and raw outputs must match.
+    assert sha(START.read_bytes()) == audit["start_sha256"] and frozen["count"] == COUNT
+    expected = frozen["inputs"]
+    current = json.loads(encode(manifest()))
+    assert current["files"].pop("run.py") == audit["reader_sha256"]
+    assert expected["files"].pop("run.py") == audit["original_sha256"]
+    assert current == expected
     specs = [
         (seed, v)
         for seed in range(frozen["start"], frozen["start"] + COUNT)
@@ -111,13 +127,10 @@ def main(replay):
         rows = [row for block in pool.map(simulate, specs) for row in block]
     rows = json.loads(json.dumps(rows, default=lambda x: x.item(), allow_nan=False))
     report = summary(rows)
-    for filename, data in [("trials.json", rows), ("report.json", report)]:
-        if replay or (D / filename).exists():
-            assert data == read(D / filename)
-        else:
-            write(D / filename, data)
-    print(report)
+    assert rows == read(D / "trials.json") and report == read(D / "report.json")
+    assert common_legs(rows) == audit["common_legs"]
+    print(report, audit["common_legs"])
 
 
 if __name__ == "__main__":
-    main("--audit" in sys.argv)
+    main()

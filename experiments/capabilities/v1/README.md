@@ -90,7 +90,7 @@ python3 -m experiments.capabilities.v1.run flow volume --mode shift --seed 30903
 | P0 最接近两次读数取中点 | 48/48 | 0 | 0.384 mm，96 程 | 2.778 N |
 | C1 分轴中位数 | 36/48 | 12 | 0.339 mm，72 程 | 2.751 N |
 
-C1 在两个起点测得合成偏移 2.345 mm 和 2.207 mm，超过自身 2 mm 限值。P0 采用分轴边界。拒绝发生在机械运动前。两行误差对应不同的成功样本，不宜据此判断 C1 定位更准。
+C1 在两个起点测得合成偏移 2.345 mm 和 2.207 mm，超过自身 2 mm 限值。P0 采用分轴边界。拒绝发生在机械运动前。两行误差对应不同的成功样本。另对[两版都完成的 36 单](contact/replay.json)做描述性复核。每版同为 72 程，P0 和 C1 的横向误差 P95 分别为 0.367 mm 和 0.339 mm。该子集没有包含未能启动的两组偏移。
 
 另用原装配和原判据[复跑旧模型](legacy.json)。P0、P1、P2 使用公开起点 40231，岛与三车采用固定工况。只用于检查能否复用，不进入 97 项分数。
 
@@ -102,7 +102,7 @@ C1 在两个起点测得合成偏移 2.345 mm 和 2.207 mm，超过自身 2 mm �
 
 ## 怎样核对原始记录？
 
-从仓库根目录运行。C1 主试验使用 Python 3.13.5 标准库，接触复验另需 MuJoCo 3.17.0、NumPy 2.6.0 与 Pillow 13.0.0。版本、装配输入与文件摘要见[接触清单](contact/start.json)和[旧模型记录](legacy.json)。精确重放需相同环境。
+从仓库根目录运行。C1 主试验使用 Python 3.13.5 标准库，接触复验另需 MuJoCo 3.17.0、NumPy 2.6.0 与 Pillow 13.0.0。版本、装配输入与文件摘要见[接触清单](contact/start.json)和[旧模型记录](legacy.json)。精确重放需相同环境。原接触采集程序位于提交 `3c096a1` 的 [contact/run.py](https://github.com/Kongdee1/labbench-HL/blob/3c096a1/experiments/capabilities/v1/contact/run.py)。归档后将入口切换为只读复验，另存[复验程序和原版摘要](contact/replay.json)。输入、逐程结果与原汇总均按原件核对。
 
 ```sh
 python3 -m experiments.capabilities.v1.run audit
