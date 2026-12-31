@@ -14,6 +14,7 @@ from PIL import Image
 
 from benchmark.runner import replay
 from benchmark.t01 import MAX_STEPS, VERSION
+from validation.t01.run import git
 from validation.t01.verify import diagnostics
 from validation.t01.vision import calibrate, sha
 from .round5 import (
@@ -79,6 +80,9 @@ def design(report):
         or set(report["samples"]) != set(report["views"])
     ):
         raise ValueError("Protocol, frozen inputs or panels changed")
+    for path, digest in report["inputs_sha256"].items():
+        if sha(git("show", report["commit"] + ":" + path)) != digest:
+            raise ValueError(f"Changed source at recorded commit: {path}")
     for phase, seeds in report["samples"].items():
         check_samples(phase, seeds, report["views"][phase], plan)
     history = []
@@ -206,12 +210,19 @@ def verify(root, report):
             ):
                 raise ValueError(f"Wrong sensor pair at {dest}")
             areas = teal_areas(rgb, view["bounds"], True)
+            commands = json.dumps(
+                data["actions"], sort_keys=True, separators=(",", ":")
+            ).encode()
+            profile = stripe_profile(rgb, view["bounds"])
             yield dict(
                 phase=phase,
                 version=name,
                 **diagnostics(data, score, view),
                 components=len(areas),
                 areas_px="|".join(map(str, areas)),
+                support_columns=len(profile["votes"]),
+                width_px=profile["width"],
+                actions_sha256=sha(commands),
                 input_sha256=sha(rgb),
             )
 
@@ -221,7 +232,8 @@ def stripe_profile(rgb, bounds):
     supply = rgb[:, :320].astype(float)
     left, top, right, bottom = bounds
     crop = supply[top - 2 : bottom + 2, left - 2 : right + 2]
-    rgb = (crop - supply.min()) * (255 / np.ptp(supply))
+    span = np.ptp(supply)
+    rgb = (crop - supply.min()) * (255 / span) if span >= 16 else np.zeros_like(crop)
     r, g, b = rgb.transpose(2, 0, 1)
     teal = (g > 1.6 * r) & (b > 1.6 * r) & (g > 50)
     white = (rgb.min(axis=2) > 110) & (np.ptp(rgb, axis=2) < 55)
@@ -265,6 +277,9 @@ def paired(rows):
             arm=arm,
             components=r["components"],
             areas_px=r["areas_px"],
+            same_actions=int(old["actions_sha256"] == r["actions_sha256"])
+            if phase != "regression"
+            else None,
             r4_success=int(old["success"]),
             r5_success=r["success"],
             r4_command=int(old["block_command"]),
@@ -308,11 +323,10 @@ def export(root, report, rows, out):
             writer.writerows(items)
     for pair, profile in zip(pairs, profiles):
         pair.update(profile)
-    threshold = report["selection"]["inner_pct"]
+    tag = "cleanRun" if report["plan"] == round5_clean.PLAN else "mainRun"
+    data = dict(threshold=report["selection"]["inner_pct"], pairs=pairs)
     (out / "panel.js").write_text(
-        f"const threshold = {threshold};\nconst pairs = "
-        + json.dumps(pairs, separators=(",", ":"))
-        + ";\n"
+        f"const {tag} = " + json.dumps(data, separators=(",", ":")) + ";\n"
     )
     (out / "winner.py").write_bytes(candidate(report["selection"]["inner_pct"]).source)
 
