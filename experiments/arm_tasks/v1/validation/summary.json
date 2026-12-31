@@ -1,0 +1,175 @@
+{
+  "cross": {
+    "baseline": {},
+    "nominal": {},
+    "perturbed": {
+      "ok": 10
+    },
+    "half": {
+      "ok": 1
+    },
+    "fault": {
+      "estop": 2,
+      "interlock": 3,
+      "identity": 1,
+      "overload": 1,
+      "travel": 1,
+      "grip_signal": 1,
+      "grip_feedback": 1
+    }
+  },
+  "side": {
+    "baseline": {},
+    "nominal": {},
+    "perturbed": {
+      "ok": 10
+    },
+    "half": {
+      "ok": 1
+    },
+    "fault": {
+      "estop": 2,
+      "interlock": 3,
+      "identity": 1,
+      "overload": 1,
+      "travel": 1,
+      "grip_signal": 1,
+      "grip_feedback": 1
+    }
+  },
+  "change": {
+    "baseline": {},
+    "nominal": {},
+    "perturbed": {
+      "ok": 10
+    },
+    "half": {
+      "ok": 1
+    },
+    "fault": {
+      "estop": 2,
+      "interlock": 3,
+      "identity": 1,
+      "overload": 1,
+      "travel": 1,
+      "unlocked": 1,
+      "dock_denied": 1,
+      "lock_feedback": 1
+    }
+  },
+  "drawer": {
+    "baseline": {},
+    "nominal": {},
+    "perturbed": {
+      "ok": 10
+    },
+    "half": {
+      "ok": 1
+    },
+    "fault": {
+      "estop": 2,
+      "interlock": 3,
+      "identity": 1,
+      "overload": 1,
+      "travel": 1,
+      "grip_signal": 1,
+      "grip_feedback": 1
+    }
+  },
+  "door": {
+    "baseline": {},
+    "nominal": {},
+    "perturbed": {
+      "ok": 10
+    },
+    "half": {
+      "ok": 1
+    },
+    "fault": {
+      "estop": 2,
+      "interlock": 3,
+      "identity": 1,
+      "overload": 1,
+      "travel": 1,
+      "grip_signal": 1,
+      "grip_feedback": 1
+    }
+  },
+  "screw": {
+    "baseline": {},
+    "nominal": {},
+    "perturbed": {
+      "ok": 10
+    },
+    "half": {
+      "ok": 1
+    },
+    "fault": {
+      "estop": 2,
+      "interlock": 3,
+      "identity": 1,
+      "overload": 1,
+      "travel": 1,
+      "grip_signal": 1,
+      "torque_stop": 1,
+      "grip_feedback": 1
+    }
+  },
+  "lid": {
+    "baseline": {},
+    "nominal": {},
+    "perturbed": {
+      "ok": 10
+    },
+    "half": {
+      "ok": 1
+    },
+    "fault": {
+      "estop": 2,
+      "interlock": 3,
+      "identity": 1,
+      "overload": 1,
+      "travel": 1,
+      "grip_signal": 1,
+      "grip_feedback": 1
+    }
+  },
+  "invert": {
+    "baseline": {},
+    "nominal": {},
+    "perturbed": {
+      "ok": 10
+    },
+    "half": {
+      "ok": 1
+    },
+    "fault": {
+      "estop": 2,
+      "interlock": 3,
+      "identity": 1,
+      "overload": 1,
+      "travel": 1,
+      "grip_signal": 1,
+      "grip_feedback": 1
+    }
+  },
+  "rack": {
+    "baseline": {},
+    "nominal": {},
+    "perturbed": {
+      "ok": 10
+    },
+    "half": {
+      "ok": 1
+    },
+    "fault": {
+      "estop": 2,
+      "interlock": 3,
+      "identity": 1,
+      "overload": 1,
+      "travel": 1,
+      "grip_signal": 1,
+      "grip_feedback": 1
+    }
+  }
+}
