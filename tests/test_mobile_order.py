@@ -62,3 +62,37 @@ def test_public_job_has_no_fault_or_oracle():
     assert Room(142, "routine").job == Room(142, "identity").job
     assert set(Room(142, "alignment").job) == {"source", "item", "xy", "needs", "ports"}
     assert wilson(128, 128) == [97.09, 100.0]
+
+
+def test_same_base_map_item_and_needs_ignoring_candidate_order():
+    from experiments.mobile_order.v1.station import NORMAL
+
+    for seed in range(12):
+        base = Room(seed, "routine").job
+        for group in NORMAL + STOPS:
+            job = Room(seed, group).job
+            for key in ("item", "source", "xy", "needs"):
+                assert job[key] == base[key]
+            for t, ports in job["ports"].items():
+                assert set(ports) == set(base["ports"][t])
+
+
+def test_closed_station_does_not_disclose_status_before_eligible():
+    room = Room(99, "unavailable")
+    room.event("PLAN01")
+    room.event("PLAN02")
+    for port in room.job["ports"]["read"]:
+        with pytest.raises(Rejected):
+            room.event("NAV01", port)
+    assert not room.fault and not room.attempted
+    room.leg = 1
+    room.owner = "cart"
+    with pytest.raises(Rejected):
+        room.event("NAV01", room.job["ports"]["read"][0])
+    room.done.add("inspect")
+    for port in room.job["ports"]["read"]:
+        assert room.event("NAV01", port) == "busy"
+    assert room.fault == "unavailable"
+    with pytest.raises(Rejected, match="fault_active"):
+        room.event("NAV01", room.job["ports"]["inspect"][0])
+    assert room.distance == 0

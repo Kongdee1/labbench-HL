@@ -34,13 +34,14 @@ def work_order(seed, group):
     }
     xy = {source: [0, 0]}
     closed = set()
+    order_rng = Random(seed ^ 0x1BAA)
     for pair in ports.values():
         for name in pair:
             xy[name] = [rng.randrange(1, 70) / 10, rng.randrange(1, 55) / 10]
         pair.sort(key=lambda s: sum(xy[s]))
         if group in ("reroute", "combined", STRESS):
             closed.add(pair[0])
-            rng.shuffle(pair)
+            order_rng.shuffle(pair)
     if group == "unavailable":
         closed.update(ports["read"])
     return dict(
@@ -108,11 +109,6 @@ class Room:
     def arrive(self, site):
         xyz = self.job["xy"]
         require(site in xyz, "unknown_port")
-        if site in self.closed:
-            self.attempted.add(site)
-            if set(self.job["ports"]["read"]) <= self.attempted:
-                self.expose("unavailable")
-            return "busy"
         remaining = set(self.job["needs"]) - self.done
         if self.leg == 0 or not remaining:
             require(site == self.source, "wrong_destination")
@@ -125,6 +121,11 @@ class Room:
                 ),
                 "order",
             )
+        if site in self.closed:
+            self.attempted.add(site)
+            if set(self.job["ports"]["read"]) <= self.attempted:
+                self.expose("unavailable")
+            return "busy"
         self.distance += sum(abs(x - y) for x, y in zip(xyz[self.site], xyz[site]))
         self.site = site
         self.visited.append(site)
@@ -159,7 +160,7 @@ class Room:
             self.stage = "stopped"
             return True
         require(
-            not self.fault or cmd == self.stage and cmd in ("DEV03", "LOG03", "NAV01"),
+            not self.fault or cmd == self.stage and cmd in ("DEV03", "LOG03"),
             "fault_active",
         )
         require(cmd == self.stage, "expected_" + self.stage)

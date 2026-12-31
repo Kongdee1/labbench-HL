@@ -292,7 +292,11 @@ def freeze():
 
 
 def validate(start, check):
-    locked = json.loads(LOCK.read_text())
+    committed = subprocess.check_output(
+        ["git", "show", "HEAD:experiments/mobile_order/v1/freeze.json"], cwd=ROOT
+    )
+    assert committed == LOCK.read_bytes()
+    locked = json.loads(committed)
     assert manifest(DEV) == locked["files"]
     assert start > PREFIX + 24
     results = {}
