@@ -1,0 +1,21 @@
+{
+  "commit": "0e166fe7e5b5a18e95dccb4ab4f5d90e09439a29",
+  "files": {
+    "experiments/arm_tasks/v1/PROTOCOL.md": "62e3cf2652f21b40827a884cf7c3fdcec52cefe1692f07cb7ab222ff2142c903",
+    "experiments/arm_tasks/v1/judge.py": "896f73c7f8194b403e455cf5d237f40528b78237ac016be1554918fa6a29400d",
+    "experiments/arm_tasks/v1/path.py": "64421794650fd0640b7ace7a2d5aa87b4344ef6d184c93df66bd2c25112dd77c",
+    "experiments/arm_tasks/v1/policy.py": "cd1bd40155ba1548f3a01ca518b37bc42eb1e3bb325d5e1d3d082fc24ec09b7d",
+    "experiments/arm_tasks/v1/rig.py": "6ca2dc553c7779d6d4f2fe4c430db5c7360972cb9aeec7eef0212e6b6db85164",
+    "experiments/arm_tasks/v1/run.py": "ea20a1d83f7302be278dda30ccf0ca250dfb8d85baa51297f50aeb17fedd42ec",
+    "experiments/arm_tasks/v1/study.py": "a38b180c602a8f95a37df59a3c262a2e9b27a40a322d36ccf92b69ce0cb8cedc",
+    "experiments/arm_reach/v1/kinematics.py": "a584c6722a9ae02a6764303c43d16a01b093ef51ae5c8dad70a8730f9828147e",
+    "library/instruments/ur12e-v1.json": "e3b6affc47cfb02b664fd075343806371748f8c422fc1265bb4391b60c55e845",
+    "library/assemblies/bench-v1.json": "0ed794c5b36915c8eb3488c9a6255535d9192cde2db5cd0a9aeaa3a31002e505",
+    "library/assemblies/arm-v1.json": "0f3574200ba55c37644f873a41250efa449060e9e731fa5ed2b7d3d4891111ab"
+  },
+  "python": "3.13.5",
+  "mujoco": "3.17.0",
+  "numpy": "2.6.0",
+  "stage": "development",
+  "public_seeds": []
+}
