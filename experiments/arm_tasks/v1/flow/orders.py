@@ -8,6 +8,7 @@ from experiments.p0.v1.policies import markers, receipt
 from experiments.p1.v1 import mass, device
 from experiments.p1.v1.policies import adaptive
 from .arm import Transfer, SITES
+from ..policy import guard
 
 BLOCK = dict(
     occupied="issue",
@@ -115,8 +116,17 @@ def p1(seed, mode):
     def stop(stage):
         return dict(stages=stages, closed=False, stop=stage)
 
-    if mode == "occupied":
-        step("issue", dict(ok=False, steps=0, reason="occupied"))
+    permit = guard(
+        ready=True,
+        estop=False,
+        clear=mode != "occupied",
+        identity="box",
+        expected="box",
+        fresh=True,
+        mass_g=mass.TARGET / 1000,
+    )
+    if permit != "ok":
+        step("issue", dict(ok=False, steps=0, reason=permit))
         return stop("issue")
     arm = Transfer(seed, weight)
     if not step("issue", arm.leg(1, SITES[1][:2])):
@@ -152,20 +162,49 @@ def audit(result, mode):
     for name, data in stages.items():
         if bool(data["ok"]) != (name != expected):
             return False
-        if name == "issue" and mode == "occupied" and data["steps"]:
+        if (
+            name == "issue"
+            and mode == "occupied"
+            and (data["steps"] or data["reason"] != "interlock")
+        ):
             return False
-        if name == "mass" and data["ok"] and abs(data["true_mg"] - mass.TARGET) > 10:
+        if (
+            name == "mass"
+            and data["ok"]
+            and (
+                abs(data["true_mg"] - mass.TARGET) > 10
+                or len(data["net_mg"]) != 2
+                or any(abs(x - mass.TARGET) > 10 for x in data["net_mg"])
+            )
+        ):
             return False
         if name == "device":
             if (
                 data["violation"]
                 or data["peak_N"] > 12
-                or data.get("cap", {}).get("peak_N", 0) > 30
+                or data.get("cap", {}).get("peak_N", 0) >= 30
             ):
                 return False
-            if expected and data["stage"] != device.BLOCK[mode]:
+            if expected == "device" and (
+                data["stage"] != device.BLOCK[mode]
+                or data["reason"]
+                != {
+                    "door_block": "obstruction",
+                    "hard_seat": "not_latched",
+                    "relock": "no_ack",
+                }[mode]
+            ):
                 return False
-            if data["ok"] and not data["locked"]:
+            if data["ok"] and (
+                not data["locked"]
+                or any(data["pos_mm"].values())
+                or [e["stage"] for e in data["log"]]
+                != ["open", "extend", "retract", "close"]
+                or data["cap"]["stop"] != "ok"
+                or not data["cap"]["closed"]
+                or data["cap"]["min_away_deg"] < 90
+                or data["cap"]["final_deg"] >= 1
+            ):
                 return False
         if name == "return" and data["from_s"] != stages["issue"]["to_s"]:
             return False

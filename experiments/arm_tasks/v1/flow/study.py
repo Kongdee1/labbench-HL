@@ -19,6 +19,7 @@ def signature():
         *HERE.glob("*.py"),
         HERE / "PROTOCOL.md",
         arm.ROOT / "library/instruments/v1.json",
+        arm.ROOT / "experiments/contact/v6/parameters.json",
         *[
             arm.ROOT / "experiments/p1/v1" / n
             for n in ("device.py", "mass.py", "policies/adaptive.py")
