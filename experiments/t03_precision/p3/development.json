@@ -1,0 +1,32 @@
+{
+  "rows": 5640,
+  "seconds": 3.322,
+  "jobs": 8,
+  "sha256": "faf0bb5a40575f51f17944a969737021283e1af3ea098804dfe1f86e029a2592",
+  "groups": {
+    "water": 200,
+    "slow": 200,
+    "beads": 200,
+    "bursts": 200,
+    "shift": 200,
+    "late5": 200,
+    "late10": 200,
+    "pulse2_5": 30,
+    "pulse2_10": 30,
+    "pulse3_5": 30,
+    "pulse3_10": 30,
+    "beads5": 30,
+    "beads10": 30,
+    "late1": 30,
+    "late2": 30,
+    "late3": 30,
+    "late4": 30,
+    "missing": 30,
+    "blocked": 30,
+    "miscal": 30,
+    "combined": 30,
+    "correlated_water": 30,
+    "correlated_beads": 30
+  },
+  "root": "P3-dev"
+}

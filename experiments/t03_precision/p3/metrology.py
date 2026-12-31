@@ -17,7 +17,7 @@ def density(reference, water):
         mass = read(reference)
     except (StopIteration, IndexError):
         return None
-    if type(mass) != int:
+    if type(mass) is not int:
         return None
     rho = mass / 5000
     if abs(rho - (1000 if water else 800)) > 40:
@@ -71,7 +71,7 @@ class Guard(ZeroCheck):
             self.veto = "calibration"
             return "reject"
         value = read(panel)
-        if type(value) != int:
+        if type(value) is not int:
             return super().step(panel, None)
         mass = measure(strip, band, self.rho)
         if mass is None or (self.samples < 2 and mass != 0):
