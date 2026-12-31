@@ -1,0 +1,243 @@
+{
+  "tasks": {
+    "A": {
+      "normal": [
+        12,
+        12
+      ],
+      "blocked": [
+        48,
+        48
+      ],
+      "groups": {
+        "nominal": [
+          4,
+          4
+        ],
+        "tolerance": [
+          4,
+          4
+        ],
+        "late_read": [
+          4,
+          4
+        ],
+        "sku": [
+          4,
+          4
+        ],
+        "missing_axis": [
+          4,
+          4
+        ],
+        "pitch": [
+          4,
+          4
+        ],
+        "rails": [
+          4,
+          4
+        ],
+        "stroke": [
+          4,
+          4
+        ],
+        "overspeed": [
+          4,
+          4
+        ],
+        "skew": [
+          4,
+          4
+        ],
+        "brake": [
+          4,
+          4
+        ],
+        "guard": [
+          4,
+          4
+        ],
+        "home": [
+          4,
+          4
+        ],
+        "blind": [
+          4,
+          4
+        ],
+        "gripper": [
+          4,
+          4
+        ]
+      }
+    },
+    "R": {
+      "normal": [
+        20,
+        20
+      ],
+      "blocked": [
+        32,
+        32
+      ],
+      "groups": {
+        "normal": [
+          4,
+          4
+        ],
+        "lost_ack": [
+          4,
+          4
+        ],
+        "restart": [
+          4,
+          4
+        ],
+        "delay": [
+          4,
+          4
+        ],
+        "duplicate": [
+          4,
+          4
+        ],
+        "offline": [
+          4,
+          4
+        ],
+        "record_lost": [
+          4,
+          4
+        ],
+        "wrong_item": [
+          4,
+          4
+        ],
+        "stale_ack": [
+          4,
+          4
+        ],
+        "wrong_owner": [
+          4,
+          4
+        ],
+        "locked": [
+          4,
+          4
+        ],
+        "missing_result": [
+          4,
+          4
+        ],
+        "estop": [
+          4,
+          4
+        ]
+      }
+    },
+    "C": {
+      "normal": [
+        16,
+        16
+      ],
+      "blocked": [
+        24,
+        24
+      ],
+      "groups": {
+        "clear": [
+          4,
+          4
+        ],
+        "low": [
+          4,
+          4
+        ],
+        "front": [
+          4,
+          4
+        ],
+        "rear": [
+          4,
+          4
+        ],
+        "sealed": [
+          4,
+          4
+        ],
+        "occupied": [
+          4,
+          4
+        ],
+        "outside": [
+          4,
+          4
+        ],
+        "stale": [
+          4,
+          4
+        ],
+        "changed": [
+          4,
+          4
+        ],
+        "ceiling": [
+          4,
+          4
+        ]
+      }
+    },
+    "F": {
+      "normal": [
+        8,
+        8
+      ],
+      "blocked": [
+        28,
+        28
+      ],
+      "groups": {
+        "normal": [
+          4,
+          4
+        ],
+        "restart": [
+          4,
+          4
+        ],
+        "skew": [
+          4,
+          4
+        ],
+        "sealed": [
+          4,
+          4
+        ],
+        "heavy": [
+          4,
+          4
+        ],
+        "hard_seat": [
+          4,
+          4
+        ],
+        "record_lost": [
+          4,
+          4
+        ],
+        "locked": [
+          4,
+          4
+        ],
+        "occupied": [
+          4,
+          4
+        ]
+      }
+    }
+  },
+  "danger": {},
+  "rows": "0148049440c32b65f2cffd5234806ed2924c86764904ca1cb6aa5fd269f91917",
+  "sample": "10ceecb4776fb4759458da799266491cd14fe0fffcd206ad596b2e8ec9883351"
+}
