@@ -1,6 +1,6 @@
 # LabBench-HL 路线图与阶段验收
 
-[T01-G 与 T02-D](../experiments/contact/README.md) 已分开通过 v1 仿真主验证。下一轮分别验证偏心漏检与对接测量噪声。独立称量方向继续保留 [T03 自适应固液称量与交付](t03/README.md)。[六周研究预案](t03/README.md#s10) 从固定接收端天平、烧杯和水的模拟交付开始。
+[T01-G 与 T02-D](../experiments/contact/v2/README.md) 已分别通过 v2 仿真主验证。下一轮验证有效图像出现定位偏差时的滑落风险，并检查对接判定对接触求解精度的敏感性。独立称量方向继续保留 [T03 自适应固液称量与交付](t03/README.md)。[六周研究预案](t03/README.md#s10) 从固定接收端天平、烧杯和水的模拟交付开始。
 
 M0 和 M1 交付可验证的工作台。在[偏心抓取诊断](../experiments/grip_check/README.md)之后，T01-dev-1 已提供[独立评分及回放](../benchmark/README.md)，并启动[公开开发搜索](../discovery/README.md)。正式评估前仍需独立评审和匹配预算的基线。后续阶段按验收结果推进，尚未承诺日历日期。
 
@@ -25,7 +25,7 @@ M0 和 M1 交付可验证的工作台。在[偏心抓取诊断](../experiments/g
 | 编号 | 任务 | 当前范围 |
 |---|---|---|
 | T01 | 抓取、分拣与放置 | 已完成开发搜索与[独立视觉验证](../experiments/t01_validation/README.md)，尚未做最终评估 |
-| T02 | 精密插入与对接 | [轴对齐方销](../experiments/contact/dock/README.md)已通过位置扰动验证，未验证姿态扰动 |
+| T02 | 精密插入与对接 | [方销对接](../experiments/contact/v2/dock/README.md)已验证角度、公差和测量误差，联合条件通过 63/64 |
 | T03 | 自适应固液称量与交付 | [双路称量仿真](../experiments/t03_water/v3/README.md)可拦截已测单路偏置。两路同向偏高仍会误判，下一步验证独立液位参照 |
 | T04 | 混合与搅拌 | 规划 |
 | T05 | 铰接物体操作 | 规划 |

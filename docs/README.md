@@ -11,8 +11,8 @@ T01 抓取、T02 对接和 T03 称量各自验收。这里收录研究设计、�
 | 任务 | 设计与操作 | 实验记录 |
 |---|---|---|
 | T03 自适应固液称量 | [调研与方案](t03/README.md) · [离线交互报告](t03/index.html) · [研究假设](t03/README.md#s07) | [工作站版本](../experiments/t03_water/README.md) · [双路复核验收](../experiments/t03_water/v3/README.md) |
-| T01-G 抓稳与重抓 | [标准](../experiments/contact/STANDARD.md#grip) · [项目核查](../experiments/contact/REFERENCES.md) | [抓取结果](../experiments/contact/grip/README.md) |
-| T02-D 精密对接 | [标准](../experiments/contact/STANDARD.md#dock) | [对接结果](../experiments/contact/dock/README.md) |
+| T01-G 抓稳与重抓 | [标准](../experiments/contact/v2/PROTOCOL.md#grip) · [项目核查](../experiments/contact/REFERENCES.md) | [抓取结果](../experiments/contact/v2/grip/README.md) |
+| T02-D 精密对接 | [标准](../experiments/contact/v2/PROTOCOL.md#dock) | [对接结果](../experiments/contact/v2/dock/README.md) |
 | T01 抓取与分拣 | [工作台操作](t01/README.md) · [开发判据](BENCHMARK.md) · [验证协议](../validation/t01/README.md) | [开发搜索](../experiments/t01_dev/README.md) · [视觉验证](../experiments/t01_validation/README.md) |
 
 <a id="sources"></a>
