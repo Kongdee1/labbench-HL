@@ -1,0 +1,77 @@
+{
+  "split": "dev",
+  "ids": [
+    2200255944606,
+    2200421997147,
+    2200224551933,
+    2199144345225,
+    2200339032816,
+    2200714942910,
+    2200716771875,
+    2199626775176,
+    2199476394084,
+    2199126489369,
+    2200331901370,
+    2200056800183,
+    2199487354387
+  ],
+  "groups": [
+    "reference",
+    "angle",
+    "fit",
+    "sensor",
+    "combined",
+    "square",
+    "stress"
+  ],
+  "workers": 8,
+  "environment": {
+    "python": "3.13.5 (main, Jun 11 2025, 15:36:57) [Clang 15.0.0 (clang-1500.1.0.2.5)]",
+    "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+    "dependencies": [
+      "absl-py==2.5.1",
+      "etils==1.15.0",
+      "fsspec==2026.9.0",
+      "glfw==2.11.1",
+      "iniconfig==2.3.1",
+      "labbench-hl==0.1.0",
+      "mujoco==3.17.0",
+      "numpy==2.6.0",
+      "packaging==26.4",
+      "pillow==13.0.0",
+      "pip==25.1.1",
+      "pluggy==1.7.0",
+      "Pygments==2.21.1",
+      "PyOpenGL==4.0.0",
+      "pytest==9.2.0",
+      "typing_extensions==4.16.0",
+      "websockets==17.4",
+      "zipp==4.1.2"
+    ]
+  },
+  "commit": "a054b44e98d48b287a95b04a5ba0d76760c7e831",
+  "files": {
+    "labbench/api.py": "da9a321eecb9169cb317d49058f9705a6648a8c609ca64f024a49129e2d46cb4",
+    "labbench/scene.py": "d86fed366b2038fc045c5c232fa6294fb9cc4e3f688f9b4ddc6471a3fdea10f9",
+    "labbench/sim.py": "14db89fcd3d3573424a4d1b71783a5ce4a4bb233f7724ccdcfb7d836cf315e4d",
+    "labbench/task.py": "c59a80fc19d52d156be6f1fb5140edf8dd1b6f481d29fd58061b140b39e609ff",
+    "labbench/development.toml": "83b9ba966f5d56355dc598b10f64725a894d162b5c3e0b0e6c828c7a72e55720",
+    "labbench/workcell.xml": "728675b0ab379163ceaf36949b55383232262914f7ce2145df6233e14c194220",
+    "experiments/contact/engine.py": "173a0c771a5e5fe5a22037483ee8c474142c844206e2b59f4701230500c4ab39",
+    "experiments/contact/worker.py": "93bbaf759b446da5513703124aa6c00e8d66ed3e524e63842e4bef310d2244d4",
+    "experiments/contact/cells.py": "6ecc7fb6fba487f614566b26415123fb182154d49c898c196747fc8f86f2b238",
+    "experiments/contact/v2/fixtures.py": "7c1f1c5e0f0721fd9ef7759dc68f2d4578c4b95554f374aebc3a868812c74156",
+    "benchmark/worker.py": "48adf313085592c3f9f35d70c485e5937873f405ed5eaff40f5d6181b9533969",
+    "configs/requirements-macos-arm64.txt": "28d7377b792b646c569ca8246310672151c6ba7216a7de32190945efa3da7778",
+    "experiments/t02_hl/run.py": "97edea875c562dbb150cba5b36d58aade34b8971a2e56d54f230009b45179bf6",
+    "experiments/t02_hl/tuning.json": "f1f11a6ff7f0db61d0134f893ca5bfaa4cdf2d1c4063bf0963703358a550bdc2",
+    "experiments/t02_hl/PROTOCOL.md": "dc8b18e5096d8295bac7522e552f91d0c41457864343b81a904c8e211598b0ba"
+  },
+  "start_utc": "2026-12-31T16:11:13Z",
+  "programs": {
+    "b2": {
+      "sha256": "98ef65a12e2a6458cfe2772c2de9de9e16610d3587e58161e44dba8948753f07",
+      "bytes": 2859
+    }
+  }
+}
