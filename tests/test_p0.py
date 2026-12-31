@@ -71,3 +71,29 @@ def test_sample_counts_and_pairing():
     seeds = [r[1] for r in cases if r[0] not in ("fine", "dock") and r[1]]
     assert len(set(seeds)) == len(seeds)
     assert not set(seeds) & {r[1] for r in dock}
+
+
+def test_preserved_public_records():
+    import json
+    from experiments.p0.v1 import review
+
+    audit = validate.OUT / "results.json"
+    result = json.loads(audit.read_text())
+    assert b.digest(validate.ROWS) == result["rows"]
+    assert b.digest(validate.PLAN) == result["sample"]
+    sample = json.loads(validate.PLAN.read_text())
+    assert sample["freeze"] == b.digest(validate.LOCK)
+    rows = b.read(validate.ROWS)
+    checks = validate.verify(rows, sample["cases"])
+    for key, value in checks.items():
+        assert result[key] == value
+    for row in rows:
+        if row["kind"] in ("chain", "blocked", "wire"):
+            review.check_order(row)
+    # Replaying summary data should reject altered event and order IDs.
+    with pytest.raises(ValueError):
+        validate.verify(rows[1:], sample["cases"])
+    fake = deepcopy(next(r for r in rows if r["kind"] == "chain"))
+    fake["result"]["log"][0]["packet"]["order"] = "another"
+    with pytest.raises(ValueError):
+        review.check_order(fake)

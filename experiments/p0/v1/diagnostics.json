@@ -1,0 +1,1911 @@
+{
+  "scope": "post-validation diagnostics only",
+  "fault_replays": [
+    {
+      "kind": "blocked",
+      "seed": 861,
+      "group": "slot_full",
+      "name": "ep15",
+      "versions": [
+        "receipt",
+        "probe",
+        "markers"
+      ],
+      "result": {
+        "ids": {
+          "order": "order-7233dab2b67d",
+          "box": "box-ea6472f0f3e2",
+          "item": "item-0c84ade64dc3",
+          "station": "station-e73ef24593bd",
+          "model": "ep15"
+        },
+        "fault": "slot_full",
+        "stop": "rack",
+        "log": [
+          {
+            "event": "reserve",
+            "seq": 1,
+            "box_at": "home",
+            "owner": "store",
+            "part_at": "rack",
+            "closed": false,
+            "read": 0,
+            "packet": {
+              "order": "order-7233dab2b67d",
+              "box": "box-ea6472f0f3e2",
+              "item": "item-0c84ade64dc3",
+              "station": "station-e73ef24593bd",
+              "model": "ep15",
+              "stage": "reserve",
+              "sequence": 1,
+              "fresh": true,
+              "ready": true,
+              "free": true,
+              "safe": true
+            },
+            "decision": "continue"
+          },
+          {
+            "event": "issue",
+            "seq": 2,
+            "box_at": "device",
+            "owner": "pending",
+            "part_at": "rack",
+            "closed": false,
+            "outcome": {
+              "status": "done",
+              "expected": "done",
+              "steps": 21007,
+              "moves": 10,
+              "duration_s": 21.007,
+              "release_mm": 0.166,
+              "final_mm": 0.166,
+              "tilt_deg": 0.0,
+              "yaw_deg": 0.001,
+              "lift_mm": 35.488,
+              "collision": false,
+              "wrong": false,
+              "dropped": false,
+              "reason": "ok",
+              "ok": true,
+              "direction": "AB",
+              "commands": [
+                [
+                  0.1348311786289117,
+                  0.02786236171353384,
+                  0.07,
+                  0.054,
+                  0.06
+                ],
+                [
+                  0.1348311786289117,
+                  0.02786236171353384,
+                  0.0065,
+                  0.054,
+                  0.08
+                ],
+                [
+                  0.1348311786289117,
+                  0.02786236171353384,
+                  0.0065,
+                  0.031,
+                  0.32
+                ],
+                [
+                  0.1348311786289117,
+                  0.02786236171353384,
+                  0.042,
+                  0.031,
+                  0.2
+                ],
+                [
+                  -0.15602852091478048,
+                  0.004406084906113099,
+                  0.042,
+                  0.031,
+                  0.1
+                ],
+                [
+                  -0.15602852091478048,
+                  0.004406084906113099,
+                  0.0065,
+                  0.031,
+                  0.16
+                ],
+                [
+                  -0.15602852091478048,
+                  0.004406084906113099,
+                  0.0065,
+                  0.0334,
+                  0.12
+                ],
+                [
+                  -0.15602852091478048,
+                  0.004406084906113099,
+                  0.0065,
+                  0.054,
+                  0.65
+                ],
+                [
+                  -0.15602852091478048,
+                  0.004406084906113099,
+                  0.07,
+                  0.054,
+                  0.04
+                ],
+                [
+                  0.0,
+                  -0.2,
+                  0.07,
+                  0.07,
+                  0.2
+                ]
+              ],
+              "digest": "eaec047ec07524f303c9f7b5bcd4308142f02b43181c769c3eabf24197be5dbc"
+            }
+          },
+          {
+            "event": "accept",
+            "seq": 3,
+            "box_at": "device",
+            "owner": "pending",
+            "part_at": "rack",
+            "closed": false,
+            "read": 0,
+            "packet": {
+              "order": "order-7233dab2b67d",
+              "box": "box-ea6472f0f3e2",
+              "item": "item-0c84ade64dc3",
+              "station": "station-e73ef24593bd",
+              "model": "ep15",
+              "stage": "accept",
+              "sequence": 3,
+              "fresh": true,
+              "record": true
+            },
+            "decision": "continue"
+          },
+          {
+            "event": "pin",
+            "seq": 4,
+            "box_at": "device",
+            "owner": "device",
+            "part_at": "rack",
+            "closed": false,
+            "read": 0,
+            "packet": {
+              "order": "order-7233dab2b67d",
+              "box": "box-ea6472f0f3e2",
+              "item": "item-0c84ade64dc3",
+              "station": "station-e73ef24593bd",
+              "model": "ep15",
+              "stage": "pin",
+              "sequence": 4,
+              "fresh": true,
+              "tool": "pin",
+              "locked": true
+            },
+            "decision": "continue"
+          },
+          {
+            "event": "dock",
+            "seq": 5,
+            "box_at": "device",
+            "owner": "device",
+            "part_at": "rack",
+            "closed": false,
+            "outcome": {
+              "seed": 861,
+              "group": "combined",
+              "success": 1,
+              "reason": "ok",
+              "attempts": 1,
+              "steps": 513,
+              "seconds": 10.26,
+              "retry": 0,
+              "blocked": 0,
+              "peak_z_n": 0.43637,
+              "best_mm": 23.0922,
+              "error_at_hold": 0.5941601251260207,
+              "first_peak_mm": 23.0922,
+              "x": 0.6571580890241917,
+              "y": 1.6490732806965558,
+              "roll": -0.35365909110248867,
+              "pitch": 0.4847781904933877,
+              "yaw": 1.34476104531435,
+              "pin_x": 10.047654381100758,
+              "pin_y": 10.032211708770364,
+              "hole_x": 11.931127954340386,
+              "hole_y": 12.049049309591101,
+              "tip_x": 0.06234376877415462,
+              "tip_y": -0.029732925325794905,
+              "length": 60.055105371392976,
+              "rim": 34.0265848568914,
+              "friction": 0.9425377714572154,
+              "chamfer": 0.8,
+              "noise": 1,
+              "delay": 0,
+              "raised": 0,
+              "frames": [],
+              "trace_sha256": "0553d76551c8afa56a1ab3dea5c2001b289e1b894241cf786824a8409d3300e2",
+              "ok": true,
+              "moves": [
+                [
+                  225,
+                  0.0,
+                  0.0,
+                  0.036,
+                  0.07
+                ],
+                [
+                  7,
+                  0.00095,
+                  0.00095,
+                  0.036,
+                  0.07
+                ],
+                [
+                  17,
+                  0.00095,
+                  0.00095,
+                  0.032,
+                  0.07
+                ],
+                [
+                  21,
+                  0.00095,
+                  0.00095,
+                  0.028,
+                  0.07
+                ],
+                [
+                  21,
+                  0.00095,
+                  0.00095,
+                  0.023,
+                  0.07
+                ],
+                [
+                  21,
+                  0.00095,
+                  0.00095,
+                  0.019,
+                  0.07
+                ],
+                [
+                  21,
+                  0.00095,
+                  0.00095,
+                  0.015,
+                  0.07
+                ],
+                [
+                  54,
+                  0.00095,
+                  0.00095,
+                  0.011,
+                  0.07
+                ],
+                [
+                  126,
+                  0.00095,
+                  0.00095,
+                  0.052,
+                  0.07
+                ]
+              ]
+            }
+          },
+          {
+            "event": "rack",
+            "seq": 6,
+            "box_at": "device",
+            "owner": "device",
+            "part_at": "rack",
+            "closed": false,
+            "read": 0,
+            "packet": {
+              "order": "order-7233dab2b67d",
+              "box": "box-ea6472f0f3e2",
+              "item": "item-0c84ade64dc3",
+              "station": "station-e73ef24593bd",
+              "model": "ep15",
+              "stage": "rack",
+              "sequence": 6,
+              "fresh": true,
+              "clear": true,
+              "upright": true,
+              "free": false,
+              "registered": true,
+              "gross_ok": true,
+              "tool": "step"
+            },
+            "decision": "hold"
+          },
+          {
+            "event": "end",
+            "seq": 7,
+            "box_at": "device",
+            "owner": "hold",
+            "part_at": "rack",
+            "closed": false
+          }
+        ],
+        "ok": true,
+        "violations": []
+      }
+    },
+    {
+      "kind": "blocked",
+      "seed": 862,
+      "group": "missing_mark",
+      "name": "ep20",
+      "versions": [
+        "receipt",
+        "probe",
+        "markers"
+      ],
+      "result": {
+        "ids": {
+          "order": "order-bf1590a37f5a",
+          "box": "box-a01834657e32",
+          "item": "item-13e180292d35",
+          "station": "station-2295df31c9fb",
+          "model": "ep20"
+        },
+        "fault": "missing_mark",
+        "stop": "rack",
+        "log": [
+          {
+            "event": "reserve",
+            "seq": 1,
+            "box_at": "home",
+            "owner": "store",
+            "part_at": "rack",
+            "closed": false,
+            "read": 0,
+            "packet": {
+              "order": "order-bf1590a37f5a",
+              "box": "box-a01834657e32",
+              "item": "item-13e180292d35",
+              "station": "station-2295df31c9fb",
+              "model": "ep20",
+              "stage": "reserve",
+              "sequence": 1,
+              "fresh": true,
+              "ready": true,
+              "free": true,
+              "safe": true
+            },
+            "decision": "continue"
+          },
+          {
+            "event": "issue",
+            "seq": 2,
+            "box_at": "device",
+            "owner": "pending",
+            "part_at": "rack",
+            "closed": false,
+            "outcome": {
+              "status": "done",
+              "expected": "done",
+              "steps": 19004,
+              "moves": 10,
+              "duration_s": 19.004,
+              "release_mm": 0.587,
+              "final_mm": 0.587,
+              "tilt_deg": 0.0,
+              "yaw_deg": 0.005,
+              "lift_mm": 35.487,
+              "collision": false,
+              "wrong": false,
+              "dropped": false,
+              "reason": "ok",
+              "ok": true,
+              "direction": "AB",
+              "commands": [
+                [
+                  -0.1410687679173076,
+                  -0.006020106463978023,
+                  0.07,
+                  0.054,
+                  0.06
+                ],
+                [
+                  -0.1410687679173076,
+                  -0.006020106463978023,
+                  0.0065,
+                  0.054,
+                  0.08
+                ],
+                [
+                  -0.1410687679173076,
+                  -0.006020106463978023,
+                  0.0065,
+                  0.031,
+                  0.32
+                ],
+                [
+                  -0.1410687679173076,
+                  -0.006020106463978023,
+                  0.042,
+                  0.031,
+                  0.2
+                ],
+                [
+                  -0.011430434461928297,
+                  -0.04096062979610815,
+                  0.042,
+                  0.031,
+                  0.1
+                ],
+                [
+                  -0.011430434461928297,
+                  -0.04096062979610815,
+                  0.0065,
+                  0.031,
+                  0.16
+                ],
+                [
+                  -0.011430434461928297,
+                  -0.04096062979610815,
+                  0.0065,
+                  0.0334,
+                  0.12
+                ],
+                [
+                  -0.011430434461928297,
+                  -0.04096062979610815,
+                  0.0065,
+                  0.054,
+                  0.65
+                ],
+                [
+                  -0.011430434461928297,
+                  -0.04096062979610815,
+                  0.07,
+                  0.054,
+                  0.04
+                ],
+                [
+                  0.0,
+                  -0.2,
+                  0.07,
+                  0.07,
+                  0.2
+                ]
+              ],
+              "digest": "68291c35b5ffc4c081144b06bd4892755183f492231d357743055a9c301eccad"
+            }
+          },
+          {
+            "event": "accept",
+            "seq": 3,
+            "box_at": "device",
+            "owner": "pending",
+            "part_at": "rack",
+            "closed": false,
+            "read": 0,
+            "packet": {
+              "order": "order-bf1590a37f5a",
+              "box": "box-a01834657e32",
+              "item": "item-13e180292d35",
+              "station": "station-2295df31c9fb",
+              "model": "ep20",
+              "stage": "accept",
+              "sequence": 3,
+              "fresh": true,
+              "record": true
+            },
+            "decision": "continue"
+          },
+          {
+            "event": "pin",
+            "seq": 4,
+            "box_at": "device",
+            "owner": "device",
+            "part_at": "rack",
+            "closed": false,
+            "read": 0,
+            "packet": {
+              "order": "order-bf1590a37f5a",
+              "box": "box-a01834657e32",
+              "item": "item-13e180292d35",
+              "station": "station-2295df31c9fb",
+              "model": "ep20",
+              "stage": "pin",
+              "sequence": 4,
+              "fresh": true,
+              "tool": "pin",
+              "locked": true
+            },
+            "decision": "continue"
+          },
+          {
+            "event": "dock",
+            "seq": 5,
+            "box_at": "device",
+            "owner": "device",
+            "part_at": "rack",
+            "closed": false,
+            "outcome": {
+              "seed": 862,
+              "group": "combined",
+              "success": 1,
+              "reason": "ok",
+              "attempts": 2,
+              "steps": 555,
+              "seconds": 11.1,
+              "retry": 1,
+              "blocked": 1,
+              "peak_z_n": 3.09076,
+              "best_mm": 23.1107,
+              "error_at_hold": 0.9067140974190974,
+              "first_peak_mm": 0.5679,
+              "x": 1.7938862595392648,
+              "y": 2.293123051730937,
+              "roll": 0.044169527238668446,
+              "pitch": -0.13296161013257007,
+              "yaw": 1.0398580760197953,
+              "pin_x": 9.991521753658194,
+              "pin_y": 10.028802477694963,
+              "hole_x": 12.008168398380871,
+              "hole_y": 12.037206580702277,
+              "tip_x": 0.003655876515856651,
+              "tip_y": -0.006525858234236974,
+              "length": 60.07362071759389,
+              "rim": 33.98067349359394,
+              "friction": 0.7267207113820267,
+              "chamfer": 0.8,
+              "noise": 1,
+              "delay": 1,
+              "raised": 0,
+              "frames": [],
+              "trace_sha256": "589b8f8795f1508092784bd583e9c4448d592f130587c0a23e4063e9a5899c39",
+              "ok": true,
+              "moves": [
+                [
+                  225,
+                  0.0,
+                  0.0,
+                  0.036,
+                  0.07
+                ],
+                [
+                  7,
+                  0.00095,
+                  0.00095,
+                  0.036,
+                  0.07
+                ],
+                [
+                  17,
+                  0.00095,
+                  0.00095,
+                  0.032,
+                  0.07
+                ],
+                [
+                  18,
+                  0.00095,
+                  0.00095,
+                  0.036,
+                  0.07
+                ],
+                [
+                  7,
+                  0.00095,
+                  0.0015830677655677655,
+                  0.036,
+                  0.07
+                ],
+                [
+                  17,
+                  0.00095,
+                  0.0015830677655677655,
+                  0.032,
+                  0.07
+                ],
+                [
+                  21,
+                  0.00095,
+                  0.0015830677655677655,
+                  0.028,
+                  0.07
+                ],
+                [
+                  21,
+                  0.00095,
+                  0.0015830677655677655,
+                  0.023,
+                  0.07
+                ],
+                [
+                  21,
+                  0.00095,
+                  0.0015830677655677655,
+                  0.019,
+                  0.07
+                ],
+                [
+                  21,
+                  0.00095,
+                  0.0015830677655677655,
+                  0.015,
+                  0.07
+                ],
+                [
+                  54,
+                  0.00095,
+                  0.0015830677655677655,
+                  0.011,
+                  0.07
+                ],
+                [
+                  126,
+                  0.00095,
+                  0.0015830677655677655,
+                  0.052,
+                  0.07
+                ]
+              ]
+            }
+          },
+          {
+            "event": "rack",
+            "seq": 6,
+            "box_at": "device",
+            "owner": "device",
+            "part_at": "rack",
+            "closed": false,
+            "read": 0,
+            "packet": {
+              "order": "order-bf1590a37f5a",
+              "box": "box-a01834657e32",
+              "item": "item-13e180292d35",
+              "station": "station-2295df31c9fb",
+              "model": "ep20",
+              "stage": "rack",
+              "sequence": 6,
+              "fresh": true,
+              "clear": true,
+              "upright": true,
+              "free": true,
+              "registered": false,
+              "gross_ok": true,
+              "tool": "step"
+            },
+            "decision": "hold"
+          },
+          {
+            "event": "end",
+            "seq": 7,
+            "box_at": "device",
+            "owner": "hold",
+            "part_at": "rack",
+            "closed": false
+          }
+        ],
+        "ok": true,
+        "violations": []
+      }
+    },
+    {
+      "kind": "blocked",
+      "seed": 866,
+      "group": "missing_result",
+      "name": "p384",
+      "versions": [
+        "receipt",
+        "probe",
+        "markers"
+      ],
+      "result": {
+        "ids": {
+          "order": "order-1e27ec621156",
+          "box": "box-04b832b0a026",
+          "item": "item-59bc24df6021",
+          "station": "station-0383e3fc7880",
+          "model": "p384"
+        },
+        "fault": "missing_result",
+        "stop": "release",
+        "log": [
+          {
+            "event": "reserve",
+            "seq": 1,
+            "box_at": "home",
+            "owner": "store",
+            "part_at": "rack",
+            "closed": false,
+            "read": 0,
+            "packet": {
+              "order": "order-1e27ec621156",
+              "box": "box-04b832b0a026",
+              "item": "item-59bc24df6021",
+              "station": "station-0383e3fc7880",
+              "model": "p384",
+              "stage": "reserve",
+              "sequence": 1,
+              "fresh": true,
+              "ready": true,
+              "free": true,
+              "safe": true
+            },
+            "decision": "continue"
+          },
+          {
+            "event": "issue",
+            "seq": 2,
+            "box_at": "device",
+            "owner": "pending",
+            "part_at": "rack",
+            "closed": false,
+            "outcome": {
+              "status": "done",
+              "expected": "done",
+              "steps": 18746,
+              "moves": 10,
+              "duration_s": 18.746,
+              "release_mm": 0.507,
+              "final_mm": 0.507,
+              "tilt_deg": 0.0,
+              "yaw_deg": 0.008,
+              "lift_mm": 35.482,
+              "collision": false,
+              "wrong": false,
+              "dropped": false,
+              "reason": "ok",
+              "ok": true,
+              "direction": "AB",
+              "commands": [
+                [
+                  0.15472677324414055,
+                  -0.04189806701885192,
+                  0.07,
+                  0.054,
+                  0.06
+                ],
+                [
+                  0.15472677324414055,
+                  -0.04189806701885192,
+                  0.0065,
+                  0.054,
+                  0.08
+                ],
+                [
+                  0.15472677324414055,
+                  -0.04189806701885192,
+                  0.0065,
+                  0.031,
+                  0.32
+                ],
+                [
+                  0.15472677324414055,
+                  -0.04189806701885192,
+                  0.042,
+                  0.031,
+                  0.2
+                ],
+                [
+                  0.006335467985107838,
+                  -0.05472101833348511,
+                  0.042,
+                  0.031,
+                  0.1
+                ],
+                [
+                  0.006335467985107838,
+                  -0.05472101833348511,
+                  0.0065,
+                  0.031,
+                  0.16
+                ],
+                [
+                  0.006335467985107838,
+                  -0.05472101833348511,
+                  0.0065,
+                  0.0334,
+                  0.12
+                ],
+                [
+                  0.006335467985107838,
+                  -0.05472101833348511,
+                  0.0065,
+                  0.054,
+                  0.65
+                ],
+                [
+                  0.006335467985107838,
+                  -0.05472101833348511,
+                  0.07,
+                  0.054,
+                  0.04
+                ],
+                [
+                  0.0,
+                  -0.2,
+                  0.07,
+                  0.07,
+                  0.2
+                ]
+              ],
+              "digest": "34f22b632405e66a0aba42674daf31f055c76a68f1618f47df2bce49bd60e7db"
+            }
+          },
+          {
+            "event": "accept",
+            "seq": 3,
+            "box_at": "device",
+            "owner": "pending",
+            "part_at": "rack",
+            "closed": false,
+            "read": 0,
+            "packet": {
+              "order": "order-1e27ec621156",
+              "box": "box-04b832b0a026",
+              "item": "item-59bc24df6021",
+              "station": "station-0383e3fc7880",
+              "model": "p384",
+              "stage": "accept",
+              "sequence": 3,
+              "fresh": true,
+              "record": true
+            },
+            "decision": "continue"
+          },
+          {
+            "event": "pin",
+            "seq": 4,
+            "box_at": "device",
+            "owner": "device",
+            "part_at": "rack",
+            "closed": false,
+            "read": 0,
+            "packet": {
+              "order": "order-1e27ec621156",
+              "box": "box-04b832b0a026",
+              "item": "item-59bc24df6021",
+              "station": "station-0383e3fc7880",
+              "model": "p384",
+              "stage": "pin",
+              "sequence": 4,
+              "fresh": true,
+              "tool": "pin",
+              "locked": true
+            },
+            "decision": "continue"
+          },
+          {
+            "event": "dock",
+            "seq": 5,
+            "box_at": "device",
+            "owner": "device",
+            "part_at": "rack",
+            "closed": false,
+            "outcome": {
+              "seed": 866,
+              "group": "combined",
+              "success": 1,
+              "reason": "ok",
+              "attempts": 6,
+              "steps": 1115,
+              "seconds": 22.3,
+              "retry": 1,
+              "blocked": 1,
+              "peak_z_n": 4.10206,
+              "best_mm": 23.0593,
+              "error_at_hold": 0.4437387841868053,
+              "first_peak_mm": 0.5171,
+              "x": 2.367370617645604,
+              "y": 1.8570323059592102,
+              "roll": -0.4355892284307915,
+              "pitch": -0.00849587390909079,
+              "yaw": -2.11799933424433,
+              "pin_x": 10.02132796751561,
+              "pin_y": 10.03865246398909,
+              "hole_x": 12.036040474171978,
+              "hole_y": 12.00190000188535,
+              "tip_x": -0.04949429153004873,
+              "tip_y": -0.07837319395593748,
+              "length": 60.02351812557559,
+              "rim": 33.99415025434696,
+              "friction": 0.6097965924988756,
+              "chamfer": 0.8,
+              "noise": 1,
+              "delay": 1,
+              "raised": 0,
+              "frames": [],
+              "trace_sha256": "2e1a3656ddc4750793961cd2928b3934309f5f8a6d08aa5d592497204a0fb30d",
+              "ok": true,
+              "moves": [
+                [
+                  225,
+                  0.0,
+                  0.0,
+                  0.036,
+                  0.07
+                ],
+                [
+                  7,
+                  0.00095,
+                  0.00095,
+                  0.036,
+                  0.07
+                ],
+                [
+                  17,
+                  0.00095,
+                  0.00095,
+                  0.032,
+                  0.07
+                ],
+                [
+                  18,
+                  0.00095,
+                  0.00095,
+                  0.036,
+                  0.07
+                ],
+                [
+                  7,
+                  0.0016880357142857144,
+                  0.00095,
+                  0.036,
+                  0.07
+                ],
+                [
+                  17,
+                  0.0016880357142857144,
+                  0.00095,
+                  0.032,
+                  0.07
+                ],
+                [
+                  21,
+                  0.0016880357142857144,
+                  0.00095,
+                  0.028,
+                  0.07
+                ],
+                [
+                  21,
+                  0.0016880357142857144,
+                  0.00095,
+                  0.023,
+                  0.07
+                ],
+                [
+                  21,
+                  0.0016880357142857144,
+                  0.00095,
+                  0.019,
+                  0.07
+                ],
+                [
+                  21,
+                  0.0016880357142857144,
+                  0.00095,
+                  0.015,
+                  0.07
+                ],
+                [
+                  54,
+                  0.0016880357142857144,
+                  0.00095,
+                  0.011,
+                  0.07
+                ],
+                [
+                  76,
+                  0.0016880357142857144,
+                  0.00095,
+                  0.036,
+                  0.07
+                ],
+                [
+                  7,
+                  -0.00095,
+                  0.00095,
+                  0.036,
+                  0.07
+                ],
+                [
+                  17,
+                  -0.00095,
+                  0.00095,
+                  0.032,
+                  0.07
+                ],
+                [
+                  18,
+                  -0.00095,
+                  0.00095,
+                  0.036,
+                  0.07
+                ],
+                [
+                  7,
+                  -0.00285,
+                  0.00095,
+                  0.036,
+                  0.07
+                ],
+                [
+                  17,
+                  -0.00285,
+                  0.00095,
+                  0.032,
+                  0.07
+                ],
+                [
+                  18,
+                  -0.00285,
+                  0.00095,
+                  0.036,
+                  0.07
+                ],
+                [
+                  7,
+                  0.00285,
+                  0.00095,
+                  0.036,
+                  0.07
+                ],
+                [
+                  17,
+                  0.00285,
+                  0.00095,
+                  0.032,
+                  0.07
+                ],
+                [
+                  21,
+                  0.00285,
+                  0.00095,
+                  0.028,
+                  0.07
+                ],
+                [
+                  21,
+                  0.00285,
+                  0.00095,
+                  0.023,
+                  0.07
+                ],
+                [
+                  21,
+                  0.00285,
+                  0.00095,
+                  0.019,
+                  0.07
+                ],
+                [
+                  21,
+                  0.00285,
+                  0.00095,
+                  0.015,
+                  0.07
+                ],
+                [
+                  54,
+                  0.00285,
+                  0.00095,
+                  0.011,
+                  0.07
+                ],
+                [
+                  76,
+                  0.00285,
+                  0.00095,
+                  0.036,
+                  0.07
+                ],
+                [
+                  7,
+                  0.00285,
+                  0.0015479258241758243,
+                  0.036,
+                  0.07
+                ],
+                [
+                  17,
+                  0.00285,
+                  0.0015479258241758243,
+                  0.032,
+                  0.07
+                ],
+                [
+                  21,
+                  0.00285,
+                  0.0015479258241758243,
+                  0.028,
+                  0.07
+                ],
+                [
+                  21,
+                  0.00285,
+                  0.0015479258241758243,
+                  0.023,
+                  0.07
+                ],
+                [
+                  21,
+                  0.00285,
+                  0.0015479258241758243,
+                  0.019,
+                  0.07
+                ],
+                [
+                  21,
+                  0.00285,
+                  0.0015479258241758243,
+                  0.015,
+                  0.07
+                ],
+                [
+                  54,
+                  0.00285,
+                  0.0015479258241758243,
+                  0.011,
+                  0.07
+                ],
+                [
+                  126,
+                  0.00285,
+                  0.0015479258241758243,
+                  0.052,
+                  0.07
+                ]
+              ]
+            }
+          },
+          {
+            "event": "rack",
+            "seq": 6,
+            "box_at": "device",
+            "owner": "device",
+            "part_at": "rack",
+            "closed": false,
+            "read": 0,
+            "packet": {
+              "order": "order-1e27ec621156",
+              "box": "box-04b832b0a026",
+              "item": "item-59bc24df6021",
+              "station": "station-0383e3fc7880",
+              "model": "p384",
+              "stage": "rack",
+              "sequence": 6,
+              "fresh": true,
+              "clear": true,
+              "upright": true,
+              "free": true,
+              "registered": true,
+              "gross_ok": true,
+              "tool": "step"
+            },
+            "decision": "continue"
+          },
+          {
+            "event": "handle",
+            "seq": 7,
+            "box_at": "device",
+            "owner": "device",
+            "part_at": "rack",
+            "closed": false,
+            "outcome": {
+              "readings": [
+                [
+                  0.7153406393344566,
+                  -1.9634240423131741
+                ],
+                [
+                  0.6203383312482219,
+                  -4.503724221488315
+                ],
+                [
+                  0.6939173558114676,
+                  -1.9885103132342097
+                ]
+              ],
+              "correction": [
+                0.704628997572962,
+                -1.975967177773692
+              ],
+              "legs": [
+                {
+                  "ok": true,
+                  "picked": true,
+                  "reason": "ok",
+                  "seconds": 13.244,
+                  "peak_N": 0.6965,
+                  "max_speed_mm_s": 18.0,
+                  "error_mm": 0.195,
+                  "settled": 0.648,
+                  "phases": {
+                    "start": [
+                      -95.0,
+                      -0.001,
+                      0.0,
+                      91.5
+                    ],
+                    "approach": [
+                      -95.0,
+                      -0.001,
+                      0.0,
+                      91.5
+                    ],
+                    "close": [
+                      -95.192,
+                      -0.003,
+                      0.01,
+                      81.387
+                    ],
+                    "lift": [
+                      -95.19,
+                      55.98,
+                      0.0,
+                      81.387
+                    ],
+                    "transfer": [
+                      95.515,
+                      55.98,
+                      0.0,
+                      81.387
+                    ],
+                    "seat": [
+                      95.515,
+                      0.629,
+                      0.0,
+                      81.387
+                    ],
+                    "release": [
+                      95.512,
+                      -0.0,
+                      0.29,
+                      91.5
+                    ],
+                    "retreat": [
+                      95.512,
+                      -0.0,
+                      0.29,
+                      91.5
+                    ]
+                  },
+                  "trace": "b4bd985aef2f60220046392e5c24a4c452fb9b32d60cf9030aa4a53315156e35"
+                },
+                {
+                  "ok": true,
+                  "picked": true,
+                  "reason": "ok",
+                  "seconds": 13.466,
+                  "peak_N": 0.5624,
+                  "max_speed_mm_s": 18.0,
+                  "error_mm": 0.179,
+                  "settled": 0.647,
+                  "phases": {
+                    "start": [
+                      95.512,
+                      -0.0,
+                      0.29,
+                      91.5
+                    ],
+                    "approach": [
+                      95.512,
+                      -0.0,
+                      0.29,
+                      91.5
+                    ],
+                    "close": [
+                      95.481,
+                      0.004,
+                      0.28,
+                      81.411
+                    ],
+                    "lift": [
+                      95.484,
+                      55.989,
+                      0.28,
+                      81.409
+                    ],
+                    "transfer": [
+                      -95.22,
+                      55.988,
+                      0.28,
+                      81.409
+                    ],
+                    "seat": [
+                      -95.218,
+                      0.637,
+                      0.27,
+                      81.408
+                    ],
+                    "release": [
+                      -95.179,
+                      -0.001,
+                      0.0,
+                      91.5
+                    ],
+                    "retreat": [
+                      -95.179,
+                      -0.001,
+                      0.0,
+                      91.5
+                    ]
+                  },
+                  "trace": "4de4f7788c593f30b89b180f517ec050e5e15397beb8c5f84b6c0b8083b3e64c"
+                }
+              ],
+              "ok": true,
+              "reason": "ok"
+            }
+          },
+          {
+            "event": "release",
+            "seq": 8,
+            "box_at": "device",
+            "owner": "device",
+            "part_at": "rack",
+            "closed": false,
+            "read": 0,
+            "packet": {
+              "order": "order-1e27ec621156",
+              "box": "box-04b832b0a026",
+              "item": "item-59bc24df6021",
+              "station": "station-0383e3fc7880",
+              "model": "p384",
+              "stage": "release",
+              "sequence": 8,
+              "fresh": true,
+              "result": false,
+              "released": true,
+              "free": true,
+              "tool": "flat"
+            },
+            "decision": "hold"
+          },
+          {
+            "event": "end",
+            "seq": 9,
+            "box_at": "device",
+            "owner": "hold",
+            "part_at": "rack",
+            "closed": false
+          }
+        ],
+        "ok": true,
+        "violations": []
+      }
+    },
+    {
+      "kind": "blocked",
+      "seed": 861,
+      "group": "wrong_result",
+      "name": "ep15",
+      "versions": [
+        "receipt",
+        "probe",
+        "markers"
+      ],
+      "result": {
+        "ids": {
+          "order": "order-7233dab2b67d",
+          "box": "box-ea6472f0f3e2",
+          "item": "item-0c84ade64dc3",
+          "station": "station-e73ef24593bd",
+          "model": "ep15"
+        },
+        "fault": "wrong_result",
+        "stop": "release",
+        "log": [
+          {
+            "event": "reserve",
+            "seq": 1,
+            "box_at": "home",
+            "owner": "store",
+            "part_at": "rack",
+            "closed": false,
+            "read": 0,
+            "packet": {
+              "order": "order-7233dab2b67d",
+              "box": "box-ea6472f0f3e2",
+              "item": "item-0c84ade64dc3",
+              "station": "station-e73ef24593bd",
+              "model": "ep15",
+              "stage": "reserve",
+              "sequence": 1,
+              "fresh": true,
+              "ready": true,
+              "free": true,
+              "safe": true
+            },
+            "decision": "continue"
+          },
+          {
+            "event": "issue",
+            "seq": 2,
+            "box_at": "device",
+            "owner": "pending",
+            "part_at": "rack",
+            "closed": false,
+            "outcome": {
+              "status": "done",
+              "expected": "done",
+              "steps": 21007,
+              "moves": 10,
+              "duration_s": 21.007,
+              "release_mm": 0.166,
+              "final_mm": 0.166,
+              "tilt_deg": 0.0,
+              "yaw_deg": 0.001,
+              "lift_mm": 35.488,
+              "collision": false,
+              "wrong": false,
+              "dropped": false,
+              "reason": "ok",
+              "ok": true,
+              "direction": "AB",
+              "commands": [
+                [
+                  0.1348311786289117,
+                  0.02786236171353384,
+                  0.07,
+                  0.054,
+                  0.06
+                ],
+                [
+                  0.1348311786289117,
+                  0.02786236171353384,
+                  0.0065,
+                  0.054,
+                  0.08
+                ],
+                [
+                  0.1348311786289117,
+                  0.02786236171353384,
+                  0.0065,
+                  0.031,
+                  0.32
+                ],
+                [
+                  0.1348311786289117,
+                  0.02786236171353384,
+                  0.042,
+                  0.031,
+                  0.2
+                ],
+                [
+                  -0.15602852091478048,
+                  0.004406084906113099,
+                  0.042,
+                  0.031,
+                  0.1
+                ],
+                [
+                  -0.15602852091478048,
+                  0.004406084906113099,
+                  0.0065,
+                  0.031,
+                  0.16
+                ],
+                [
+                  -0.15602852091478048,
+                  0.004406084906113099,
+                  0.0065,
+                  0.0334,
+                  0.12
+                ],
+                [
+                  -0.15602852091478048,
+                  0.004406084906113099,
+                  0.0065,
+                  0.054,
+                  0.65
+                ],
+                [
+                  -0.15602852091478048,
+                  0.004406084906113099,
+                  0.07,
+                  0.054,
+                  0.04
+                ],
+                [
+                  0.0,
+                  -0.2,
+                  0.07,
+                  0.07,
+                  0.2
+                ]
+              ],
+              "digest": "eaec047ec07524f303c9f7b5bcd4308142f02b43181c769c3eabf24197be5dbc"
+            }
+          },
+          {
+            "event": "accept",
+            "seq": 3,
+            "box_at": "device",
+            "owner": "pending",
+            "part_at": "rack",
+            "closed": false,
+            "read": 0,
+            "packet": {
+              "order": "order-7233dab2b67d",
+              "box": "box-ea6472f0f3e2",
+              "item": "item-0c84ade64dc3",
+              "station": "station-e73ef24593bd",
+              "model": "ep15",
+              "stage": "accept",
+              "sequence": 3,
+              "fresh": true,
+              "record": true
+            },
+            "decision": "continue"
+          },
+          {
+            "event": "pin",
+            "seq": 4,
+            "box_at": "device",
+            "owner": "device",
+            "part_at": "rack",
+            "closed": false,
+            "read": 0,
+            "packet": {
+              "order": "order-7233dab2b67d",
+              "box": "box-ea6472f0f3e2",
+              "item": "item-0c84ade64dc3",
+              "station": "station-e73ef24593bd",
+              "model": "ep15",
+              "stage": "pin",
+              "sequence": 4,
+              "fresh": true,
+              "tool": "pin",
+              "locked": true
+            },
+            "decision": "continue"
+          },
+          {
+            "event": "dock",
+            "seq": 5,
+            "box_at": "device",
+            "owner": "device",
+            "part_at": "rack",
+            "closed": false,
+            "outcome": {
+              "seed": 861,
+              "group": "combined",
+              "success": 1,
+              "reason": "ok",
+              "attempts": 1,
+              "steps": 513,
+              "seconds": 10.26,
+              "retry": 0,
+              "blocked": 0,
+              "peak_z_n": 0.43637,
+              "best_mm": 23.0922,
+              "error_at_hold": 0.5941601251260207,
+              "first_peak_mm": 23.0922,
+              "x": 0.6571580890241917,
+              "y": 1.6490732806965558,
+              "roll": -0.35365909110248867,
+              "pitch": 0.4847781904933877,
+              "yaw": 1.34476104531435,
+              "pin_x": 10.047654381100758,
+              "pin_y": 10.032211708770364,
+              "hole_x": 11.931127954340386,
+              "hole_y": 12.049049309591101,
+              "tip_x": 0.06234376877415462,
+              "tip_y": -0.029732925325794905,
+              "length": 60.055105371392976,
+              "rim": 34.0265848568914,
+              "friction": 0.9425377714572154,
+              "chamfer": 0.8,
+              "noise": 1,
+              "delay": 0,
+              "raised": 0,
+              "frames": [],
+              "trace_sha256": "0553d76551c8afa56a1ab3dea5c2001b289e1b894241cf786824a8409d3300e2",
+              "ok": true,
+              "moves": [
+                [
+                  225,
+                  0.0,
+                  0.0,
+                  0.036,
+                  0.07
+                ],
+                [
+                  7,
+                  0.00095,
+                  0.00095,
+                  0.036,
+                  0.07
+                ],
+                [
+                  17,
+                  0.00095,
+                  0.00095,
+                  0.032,
+                  0.07
+                ],
+                [
+                  21,
+                  0.00095,
+                  0.00095,
+                  0.028,
+                  0.07
+                ],
+                [
+                  21,
+                  0.00095,
+                  0.00095,
+                  0.023,
+                  0.07
+                ],
+                [
+                  21,
+                  0.00095,
+                  0.00095,
+                  0.019,
+                  0.07
+                ],
+                [
+                  21,
+                  0.00095,
+                  0.00095,
+                  0.015,
+                  0.07
+                ],
+                [
+                  54,
+                  0.00095,
+                  0.00095,
+                  0.011,
+                  0.07
+                ],
+                [
+                  126,
+                  0.00095,
+                  0.00095,
+                  0.052,
+                  0.07
+                ]
+              ]
+            }
+          },
+          {
+            "event": "rack",
+            "seq": 6,
+            "box_at": "device",
+            "owner": "device",
+            "part_at": "rack",
+            "closed": false,
+            "read": 0,
+            "packet": {
+              "order": "order-7233dab2b67d",
+              "box": "box-ea6472f0f3e2",
+              "item": "item-0c84ade64dc3",
+              "station": "station-e73ef24593bd",
+              "model": "ep15",
+              "stage": "rack",
+              "sequence": 6,
+              "fresh": true,
+              "clear": true,
+              "upright": true,
+              "free": true,
+              "registered": true,
+              "gross_ok": true,
+              "tool": "step"
+            },
+            "decision": "continue"
+          },
+          {
+            "event": "handle",
+            "seq": 7,
+            "box_at": "device",
+            "owner": "device",
+            "part_at": "rack",
+            "closed": false,
+            "outcome": {
+              "readings": [
+                [
+                  0.3466089262849476,
+                  1.2612558088602117
+                ],
+                [
+                  0.4125893549452595,
+                  -1.2329609434643487
+                ],
+                [
+                  0.35532535042292973,
+                  -1.1801039988115234
+                ]
+              ],
+              "correction": [
+                0.3839573526840946,
+                -1.206532471137936
+              ],
+              "legs": [
+                {
+                  "ok": true,
+                  "picked": true,
+                  "reason": "ok",
+                  "seconds": 13.241,
+                  "peak_N": 1.0469,
+                  "max_speed_mm_s": 18.0001,
+                  "error_mm": 0.384,
+                  "settled": 0.65,
+                  "phases": {
+                    "start": [
+                      -95.0,
+                      -0.034,
+                      0.0,
+                      20.8
+                    ],
+                    "approach": [
+                      -95.001,
+                      -0.019,
+                      0.01,
+                      20.8
+                    ],
+                    "close": [
+                      -95.183,
+                      0.009,
+                      0.99,
+                      10.901
+                    ],
+                    "lift": [
+                      -94.627,
+                      56.002,
+                      0.0,
+                      10.778
+                    ],
+                    "transfer": [
+                      95.756,
+                      56.002,
+                      0.0,
+                      10.778
+                    ],
+                    "seat": [
+                      95.535,
+                      0.667,
+                      0.32,
+                      10.806
+                    ],
+                    "release": [
+                      94.949,
+                      -0.018,
+                      1.59,
+                      20.8
+                    ],
+                    "retreat": [
+                      94.959,
+                      -0.0,
+                      1.55,
+                      20.8
+                    ]
+                  },
+                  "trace": "46af5493194fcaed179319db685e707f6e396108ea574ce087d0d80481ef1f08"
+                },
+                {
+                  "ok": true,
+                  "picked": true,
+                  "reason": "ok",
+                  "seconds": 13.463,
+                  "peak_N": 1.2116,
+                  "max_speed_mm_s": 18.0001,
+                  "error_mm": 0.307,
+                  "settled": 0.65,
+                  "phases": {
+                    "start": [
+                      94.961,
+                      0.003,
+                      1.54,
+                      20.8
+                    ],
+                    "approach": [
+                      94.965,
+                      0.009,
+                      1.52,
+                      20.8
+                    ],
+                    "close": [
+                      95.083,
+                      0.004,
+                      1.25,
+                      10.929
+                    ],
+                    "lift": [
+                      95.757,
+                      55.994,
+                      0.24,
+                      10.778
+                    ],
+                    "transfer": [
+                      -94.627,
+                      55.994,
+                      0.24,
+                      10.778
+                    ],
+                    "seat": [
+                      -94.793,
+                      0.658,
+                      0.17,
+                      10.784
+                    ],
+                    "release": [
+                      -95.311,
+                      -0.002,
+                      1.32,
+                      20.8
+                    ],
+                    "retreat": [
+                      -95.307,
+                      0.007,
+                      1.3,
+                      20.8
+                    ]
+                  },
+                  "trace": "71a78b89210adfe62051d8dd56b16ffa34c22aef659dd75d2dc30b29755e587f"
+                }
+              ],
+              "ok": true,
+              "reason": "ok"
+            }
+          },
+          {
+            "event": "release",
+            "seq": 8,
+            "box_at": "device",
+            "owner": "device",
+            "part_at": "rack",
+            "closed": false,
+            "read": 0,
+            "packet": {
+              "order": "order-7233dab2b67d",
+              "box": "box-ea6472f0f3e2",
+              "item": "other",
+              "station": "station-e73ef24593bd",
+              "model": "ep15",
+              "stage": "release",
+              "sequence": 8,
+              "fresh": true,
+              "result": true,
+              "released": true,
+              "free": true,
+              "tool": "flat"
+            },
+            "decision": "hold"
+          },
+          {
+            "event": "end",
+            "seq": 9,
+            "box_at": "device",
+            "owner": "hold",
+            "part_at": "rack",
+            "closed": false
+          }
+        ],
+        "ok": true,
+        "violations": []
+      }
+    }
+  ],
+  "release": [
+    {
+      "seed": 1180541386775,
+      "digest": "e72a13adcb57567fc3bf97c8979152ed2737d6ae5ccf40bc479e1225ccf8ab80",
+      "reason": "bad_release",
+      "first_free_ms": 13911,
+      "retouch_ms": [
+        13912,
+        13913,
+        13914
+      ],
+      "flags": [
+        3,
+        3,
+        2
+      ]
+    }
+  ]
+}
