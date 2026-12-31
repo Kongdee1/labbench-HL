@@ -1,0 +1,8 @@
+reference 13 / 13
+angle 13 / 13
+fit 13 / 13
+sensor 13 / 13
+combined 13 / 13
+square 13 / 13
+stress 13 / 13
+mean seconds 9.091
