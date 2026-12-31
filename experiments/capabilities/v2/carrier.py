@@ -8,7 +8,6 @@ import platform
 import subprocess
 import sys
 from unittest.mock import patch
-import xml.etree.ElementTree as ET
 
 HERE = Path(__file__).resolve().parent
 CAR = HERE.parents[1] / "multilevel/v3"
@@ -17,7 +16,8 @@ CAR = HERE.parents[1] / "multilevel/v3"
 def evaluate(spec):
     mass, mu, part, dt, mode = spec
     sys.path.insert(0, str(CAR))
-    import run, rig
+    import run
+    import rig
 
     original = rig.tostring
     profile = {}
@@ -81,7 +81,8 @@ def evaluate(spec):
 
 
 def main():
-    import mujoco, numpy
+    import mujoco
+    import numpy
 
     specs = [
         (m, u, p, dt, mode)
