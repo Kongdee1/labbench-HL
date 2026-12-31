@@ -1,0 +1,145 @@
+"""Serial simulation worker. Six prescribed joints, compliant fingers and passive workpieces."""
+
+from pathlib import Path
+import hashlib
+import json
+import numpy as np
+import mujoco as mj
+from . import rig, policy, path
+from .judge import Audit, Stop, require, error
+
+HERE = Path(__file__).resolve().parent
+
+
+def digest(p):
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def check_tool(d, audit, b, fault):
+    if not b.event:
+        return
+    i = b.target[0]
+    if b.event == "lock":
+        seated = f"seat{i}" in audit.support
+        aligned = (
+            error(d.body(f"module{i}"), d.body("flange").xpos * 1000 - [0, 0, 85]) <= 1
+        )
+        require(
+            policy.lock_allowed(
+                1 - i if fault == "wrong_tool" else i,
+                i,
+                seated,
+                aligned,
+                any(d.eq_active),
+            ),
+            "dock_denied",
+        )
+        d.eq_active[i] = fault != "unlocked"
+        require(d.eq_active[i], "unlocked")
+    if b.event == "unlock":
+        require(f"seat{i}" in audit.support and d.eq_active[i], "no_support")
+        d.eq_active[i] = False
+
+
+def run(task, seed=0, baseline=False, dt=0.001, fault="", frames=None):
+    m = rig.build(task, seed, dt)
+    d = mj.MjData(m)
+    audit = Audit(m, d, task)
+    phases = []
+    peak = 0.0
+    step = 0
+    reason = "ok"
+    speed = np.radians(path.SPEC["joint_speed_max_deg_s"])
+    bounds = np.radians(path.SPEC["joint_limit_abs_deg"])
+    try:
+        state = policy.guard(
+            ready=fault != "busy",
+            estop=fault == "estop",
+            clear=fault != "occupied",
+            identity="B" if fault == "wrong_item" else "A",
+            expected="A",
+            fresh=fault != "stale",
+            mass_g=900 if fault == "overload" else 50,
+        )
+        require(state == "ok", state)
+        for b, refs, gap, hold in path.segments(task, baseline, dt):
+            phases.append(b.label)
+            if step == 0:
+                d.qpos[:6] = refs[0]
+                if task != "change":
+                    d.qpos[6:8] = gap[0]
+            if b.label in ("open", "release"):
+                audit.carry = False
+            vel = np.diff(refs, axis=0) / dt
+            require(
+                np.all(abs(vel) <= speed + 1e-8) and np.all(abs(refs) <= bounds),
+                "joint_limit",
+            )
+            require(
+                np.all((gap >= 0.003) & (gap <= 0.046))
+                and max(abs(np.diff(gap))) / dt <= 0.025001,
+                "jaw_limit",
+            )
+            for k in range(len(vel) + hold):
+                j = min(k, len(vel))
+                d.qpos[:6] = refs[j]
+                d.qvel[:6] = vel[j] if k < len(vel) else 0
+                if task != "change":
+                    d.ctrl[:] = gap[j]
+                mj.mj_step(m, d)
+                step += 1
+                if d.time > 120:
+                    raise Stop("timeout")
+                if task != "change":
+                    peak = max(peak, abs(d.actuator_force[0]), abs(d.actuator_force[1]))
+                    require(peak <= 6.0001, "force")
+                audit.step(b, k >= len(vel))
+                if step % 20 == 0:
+                    require(
+                        not d.warning.number.any() and np.isfinite(d.qpos).all(),
+                        "solver",
+                    )
+                    if frames is not None:
+                        frames.append(
+                            dict(
+                                t=round(d.time, 4),
+                                phase=b.label,
+                                xyz=d.xpos.copy().round(6).tolist(),
+                                quat=d.xquat.copy().round(6).tolist(),
+                            )
+                        )
+            if b.event == "grasp":
+                require(
+                    policy.held(
+                        0 if fault == "no_grip" else sum(d.qpos[6:8]) * 1000,
+                        d.actuator_force,
+                    ),
+                    "grip_signal",
+                )
+            if task == "change":
+                check_tool(d, audit, b, fault)
+            audit.check(b)
+        audit.finish()
+    except Stop as e:
+        reason = str(e)
+    return dict(
+        task=task,
+        seed=seed,
+        dt=dt,
+        baseline=baseline,
+        fault=fault,
+        reason=reason,
+        steps=step,
+        seconds=round(d.time, 4),
+        peak_finger_N=round(float(peak), 4),
+        phases=phases,
+        events=audit.events,
+    )
+
+
+if __name__ == "__main__":
+    import sys
+
+    for t in sys.argv[1:] or policy.TASKS:
+        r = run(t)
+        print(json.dumps(r), flush=True)
