@@ -1,4 +1,5 @@
 """Development only. Summarize action targets and the packets returned to the policy."""
+
 import csv
 import gzip
 import json
@@ -36,15 +37,25 @@ def feedback(directory):
             samples = samples[:-1]  # Termination replaces the last packet.
         if not samples:
             continue
-        moves = [item[1:4] for item in actions[key] for _ in range(item[0])][:len(samples)]
-        start = max((i for i in range(1,len(moves)) if moves[i][2] < .034 <= moves[i-1][2]), default=0)
-        cmd = min(moves[start:], key=lambda a:a[2])
-        data = [s for a,s in zip(moves[start:], samples[start:]) if a == cmd][-7:]
-        print(row["group"], row["reason"],row["attempts"],row["steps"],
-              [round(a*1000,3) for a in cmd],
-              [round((mean(col)-c)*1e6,2) for col,c in zip(zip(*data),cmd)],
-              [round(mean(col)*1000,2) for col in list(zip(*data))[3:]])
+        moves = [item[1:4] for item in actions[key] for _ in range(item[0])][
+            : len(samples)
+        ]
+        start = max(
+            (i for i in range(1, len(moves)) if moves[i][2] < 0.034 <= moves[i - 1][2]),
+            default=0,
+        )
+        cmd = min(moves[start:], key=lambda a: a[2])
+        data = [s for a, s in zip(moves[start:], samples[start:]) if a == cmd][-7:]
+        print(
+            row["group"],
+            row["reason"],
+            row["attempts"],
+            row["steps"],
+            [round(a * 1000, 3) for a in cmd],
+            [round((mean(col) - c) * 1e6, 2) for col, c in zip(zip(*data), cmd)],
+            [round(mean(col) * 1000, 2) for col in list(zip(*data))[3:]],
+        )
 
 
 if __name__ == "__main__":
-    feedback(Path(__file__).parent/"dev"/sys.argv[1])
+    feedback(Path(__file__).parent / "dev" / sys.argv[1])

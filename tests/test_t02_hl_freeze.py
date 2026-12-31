@@ -23,6 +23,7 @@ def test_tuning_changes_only_top_level_numbers():
                 assert type(node.value.value) in (int, float)
                 node.value.value = None
         return ast.dump(tree)
+
     h0 = signature("h0")
     assert {signature(v) for v in DEV if v.startswith("b")} == {h0}
     assert len({source(v) for v in DEV[:5]}) == 5

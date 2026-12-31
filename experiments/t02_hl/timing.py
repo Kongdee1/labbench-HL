@@ -1,4 +1,5 @@
 """Development feedback on speed and attempts, grouped without scene IDs."""
+
 import csv
 import json
 from pathlib import Path
@@ -14,5 +15,12 @@ if __name__ == "__main__":
         trials = [r for r in rows if r["group"] == group]
         times = [float(r["seconds"]) for r in trials]
         tries = [int(r["attempts"]) for r in trials]
-        print(group, "seconds mean/max", round(mean(times), 3), max(times),
-              "attempts mean/max", round(mean(tries), 2), max(tries))
+        print(
+            group,
+            "seconds mean/max",
+            round(mean(times), 3),
+            max(times),
+            "attempts mean/max",
+            round(mean(tries), 2),
+            max(tries),
+        )
