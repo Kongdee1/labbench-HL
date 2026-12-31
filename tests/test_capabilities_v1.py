@@ -125,3 +125,35 @@ def test_invalid_run_retained():
             return [r for r in rows if r["id"] not in ("PLAN04", "PLAN05")]
 
         assert unchanged(old) == unchanged(logs("development", name))
+
+
+def test_client_handles_explicit_inputs(monkeypatch, capsys, tmp_path):
+    from experiments.capabilities.__main__ import main, decode
+    import sys
+
+    monkeypatch.setattr(sys, "argv", ["capabilities", "NAV05", "--template"])
+    assert main() == 0
+    obs = decode(capsys.readouterr().out)
+    obs["obstacles"] = [[50, 0, 3]]
+    filename = tmp_path / "observation.json"
+    filename.write_text(json.dumps(obs))
+    monkeypatch.setattr(
+        sys, "argv", ["capabilities", "NAV05", "--input", str(filename)]
+    )
+    assert main() == 1
+    assert json.loads(capsys.readouterr().out)["result"]["stop"] == "clearance"
+    for bad in ['{"a":1,"a":2}', '{"a":NaN}', "[]"]:
+        with pytest.raises(ValueError):
+            decode(bad)
+    monkeypatch.setattr(sys, "argv", ["capabilities", "VOL07"])
+    with pytest.raises(SystemExit):
+        main()
+    monkeypatch.setattr(sys, "argv", ["capabilities", "VOL07", "--audit"])
+    assert main() == 0
+    assert json.loads(capsys.readouterr().out)["scope"] == "audit"
+
+
+def test_each_action_replays_all_conditions(fixtures, step):
+    for key, c in fixtures.items():
+        for mode in MODES:
+            assert score(c, mode, step(key, c.input(mode)))["ok"], (key, mode)
