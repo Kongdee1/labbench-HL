@@ -1,4 +1,4 @@
-"""Read-only post-search diagnostics for the fixed R1/R2 motor schedule."""
+"""Read-only post-search diagnostics for the fixed T01 motor schedule."""
 
 import argparse
 import csv
@@ -47,7 +47,9 @@ def audit(folder: Path, report: Path, output):
             "trace_sha256",
         )
     )
-    for version in json.loads(report.read_text())["iterations"]:
+    record = json.loads(report.read_text())
+    comparison = [record["comparison"]] if "comparison" in record else []
+    for version in comparison + record["iterations"]:
         for trial in version["trials"]:
             path = folder / version["version"] / str(trial["seed"]) / "trace.json.gz"
             with gzip.open(path, "rt") as stream:

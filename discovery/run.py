@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import math
+import multiprocessing
 import platform
 import subprocess
 import sys
@@ -19,10 +20,20 @@ from benchmark.t01 import MAX_STEPS, VERSION
 ROOT = Path(__file__).resolve().parents[1]
 SEEDS = (30, 31, 32)
 ROUNDS = 4
+EXPANDED = tuple(range(30, 42))
+R2_SHA256 = "7cf02cd5f87382c3b8387c01fb75ebb2e7c4c9afb470f9e88e73bc9be7b2c9e6"
 
 
-TEMPLATES = {1: "policies/t01.py", 2: "policies/t01_teal.py"}
-OPTIMIZERS = {1: "discovery/propose.py", 2: "discovery/propose_teal.py"}
+TEMPLATES = {
+    1: "policies/t01.py",
+    2: "policies/t01_teal.py",
+    3: "policies/t01_stripe.py",
+}
+OPTIMIZERS = {
+    1: "discovery/propose.py",
+    2: "discovery/propose_teal.py",
+    3: "discovery/propose_stripe.py",
+}
 
 
 def propose(history, round_id=1):
@@ -57,20 +68,26 @@ print(json.dumps(scope['propose'](history)))
         not isinstance(settings, list)
         or len(settings) != 2
         or not all(type(v) is int for v in settings)
-        or settings[0] not in (14, 20, 26, 29)
-        or settings[1] not in (0, 10)
+        or settings[0] not in ((14, 20, 26, 29) if round_id == 2 else (20, 23, 26, 29))
+        or settings[1] not in ((0, 10) if round_id == 2 else (55, 85))
     ):
         raise ValueError("Unapproved teal settings")
     return settings
 
 
-def candidate(mm, gap_px=None):
-    source = (ROOT / TEMPLATES[1 if gap_px is None else 2]).read_bytes()
-    edits = (
-        {"PLANE_MM": (20, mm)}
-        if gap_px is None
-        else {"TEAL_MM": (20, mm), "GAP_PX": (10, gap_px)}
-    )
+def candidate(mm, gap_px=None, *, support_pct=None):
+    if support_pct is not None:
+        if gap_px != 10 or support_pct not in (55, 85) or mm not in (20, 23, 26, 29):
+            raise ValueError("Invalid stripe parameters")
+        family = 3
+        edits = {"TEAL_MM": (26, mm), "SUPPORT_PCT": (55, support_pct)}
+    elif gap_px is not None:
+        family = 2
+        edits = {"TEAL_MM": (20, mm), "GAP_PX": (10, gap_px)}
+    else:
+        family = 1
+        edits = {"PLANE_MM": (20, mm)}
+    source = (ROOT / TEMPLATES[family]).read_bytes()
     for name, (initial, value) in edits.items():
         original = f"{name} = {initial}\n".encode()
         if source.count(original) != 1 or type(value) is not int:
@@ -105,10 +122,38 @@ def command(*args):
     return subprocess.check_output(args, cwd=ROOT, text=True).strip()
 
 
+def measure(output, name, policy, seeds, workers):
+    folder = output / name
+    folder.mkdir()
+    path = folder / "policy.py"
+    path.write_bytes(policy.source)
+    frozen = FrozenPolicy.load(path, policy.sha256)
+    cases = [(frozen, seed, folder / str(seed)) for seed in seeds]
+    if workers == 1:
+        trials = [rollout(*case) for case in cases]
+    else:
+        # Each rendering context and policy sandbox belongs to its own process.
+        with multiprocessing.get_context("spawn").Pool(workers) as pool:
+            trials = pool.starmap(rollout, cases, chunksize=1)
+    quality = rank(trials)
+    print(name, quality, flush=True)
+    return dict(
+        version=name,
+        rank=quality,
+        source_bytes=len(frozen.source),
+        sha256=frozen.sha256,
+        success_rate=quality[0] / len(seeds),
+        wilson95=wilson(quality[0], len(seeds)),
+        trials=trials,
+    )
+
+
 def run(output, round_id=1):
     if command("git", "status", "--porcelain"):
         raise RuntimeError("Commit the experiment inputs first")
     started = time.monotonic()
+    seeds = EXPANDED if round_id == 3 else SEEDS
+    workers = 4 if round_id == 3 else 1
     report = dict(
         timestamp_utc=datetime.now(timezone.utc).isoformat(),
         track="development/sensors",
@@ -130,54 +175,49 @@ def run(output, round_id=1):
                 "benchmark/t01.py",
             )
         },
-        hypothesis=(
-            "Changing RGB back-projection height can improve pickup alignment and sorting."
-            if round_id == 1
-            else "Rejecting trim and joining aligned teal regions across a stripe can improve block pickup without changing vial handling."
+        hypothesis={
+            1: "Changing RGB back-projection height can improve pickup alignment and sorting.",
+            2: "Rejecting trim and joining aligned teal regions across a stripe can improve block pickup without changing vial handling.",
+            3: "Column-wise white gap votes can recover separated teal regions whose bounding boxes overlap.",
+        }[round_id],
+        budget=dict(
+            rounds=ROUNDS,
+            public_seeds=seeds,
+            max_steps=MAX_STEPS,
+            workers=workers,
+            paired_comparisons=int(round_id == 3),
         ),
-        budget=dict(rounds=ROUNDS, public_seeds=SEEDS, max_steps=MAX_STEPS),
         limitations="Paired development scenes only. No recovery, baseline, held-out or physical runs. Token and per-worker peak memory data unavailable.",
         iterations=[],
     )
     history = []
     output.mkdir(parents=True, exist_ok=False)
+    if round_id == 3:
+        previous = candidate(26, 10)
+        if previous.sha256 != R2_SHA256:
+            raise ValueError("R2 winner no longer matches archived hash")
+        report["comparison"] = dict(
+            measure(output, "r2-v2", previous, seeds, workers), plane_mm=26, gap_px=10
+        )
+        (output / "comparison.json").write_text(
+            json.dumps(report["comparison"], indent=2) + "\n"
+        )
     for index in range(ROUNDS):
         settings = propose(history, round_id)
         mm, gap = (settings, None) if round_id == 1 else settings
-        policy = candidate(mm, gap)
-        folder = output / f"v{index}"
-        folder.mkdir()
-        path = folder / "policy.py"
-        path.write_bytes(policy.source)
-        frozen = FrozenPolicy.load(path, policy.sha256)
-        trials = []
-        for seed in SEEDS:
-            trial = rollout(frozen, seed, folder / str(seed))
-            trials.append(trial)
-            print(
-                index,
-                settings,
-                seed,
-                trial["score"]["success"],
-                trial["score"]["violations"],
-                flush=True,
-            )
-        quality = rank(trials)
-        history.append((settings, quality))
-        report["iterations"].append(
-            dict(
-                version=f"v{index}",
-                plane_mm=mm,
-                rank=quality,
-                gap_px=gap,
-                change_mm=mm - report["iterations"][-1]["plane_mm"] if index else None,
-                source_bytes=len(frozen.source),
-                sha256=frozen.sha256,
-                success_rate=quality[0] / len(SEEDS),
-                wilson95=wilson(quality[0], len(SEEDS)),
-                trials=trials,
-            )
+        support = None
+        if round_id == 3:
+            support, gap = gap, 10
+        policy = candidate(mm, gap, support_pct=support)
+        row = measure(output, f"v{index}", policy, seeds, workers)
+        history.append((settings, row["rank"]))
+        row.update(
+            plane_mm=mm,
+            gap_px=gap,
+            support_pct=support,
+            change_mm=mm - report["iterations"][-1]["plane_mm"] if index else None,
         )
+        report["iterations"].append(row)
         report["selected"] = max(report["iterations"], key=lambda row: row["rank"])[
             "version"
         ]
@@ -188,7 +228,7 @@ def run(output, round_id=1):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run_id")
-    parser.add_argument("--round", type=int, choices=(1, 2), default=1)
+    parser.add_argument("--round", type=int, choices=(1, 2, 3), default=1)
     args = parser.parse_args()
     if Path(args.run_id).name != args.run_id or args.run_id in ("", ".", ".."):
         parser.error("Use a new directory name under results/development")
