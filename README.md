@@ -11,7 +11,7 @@ LabBench-HL 研究如何让机器人逐步接手实验室工作，从接收任�
 - **项目进度**　[当前工作](#now) · [HL 选题与对照方案](docs/HL_COMPARISON.md) · [六阶段路线](docs/ROADMAP.md#system) · [首台样机](docs/transfer/README.md) · [设备接入](docs/integration/README.md)
 - **任务演示**　[称量场景](#watch) · [任务拆分](#tasks) · [称量之后](#operations) · [基础操作清单](docs/OPERATIONS.md)
 - **机械专项**　[偏心抓取](experiments/contact/v2/grip/README.md) · [方销对接](experiments/contact/v2/dock/README.md) · [空件取放](experiments/contact/v3/README.md) · [翻盖与回扣](experiments/contact/v7/README.md) · [三维回放](experiments/contact/v7/index.html)
-- **多层实验室**　[布局说明](#architecture) · [三车 v3 结构对照](experiments/multilevel/v3/index.html) · [五层三维仿真](experiments/multilevel/v1/index.html) · [仓储](docs/architecture/STORAGE.md)
+- **实验室空间**　[三套布局与工时估算](docs/architecture/layout.html) · [多层原型](#architecture) · [三车 v3 结构对照](experiments/multilevel/v3/index.html) · [五层三维仿真](experiments/multilevel/v1/index.html) · [仓储](docs/architecture/STORAGE.md)
 - **开发与选型**　[初始化](#start) · [目录说明](#docs) · [器材库](library/README.md) · [部件统一 STD-01](library/standards/README.md)
 
 <a id="watch"></a>
@@ -66,6 +66,10 @@ LabBench-HL 研究如何让机器人逐步接手实验室工作，从接收任�
 <a id="architecture"></a>
 
 ## 多张实验台如何组成一座实验室？
+
+**[比较固定线、单臂岛和双岛](docs/architecture/layout.html)** · [现有案例、按格拣选与固定供液](docs/architecture/LAYOUT.md)
+
+先让单件拣选窗、固定工作位与仪器入口围绕一台短臂。高频来源留在工作位旁，低频件按格取还。先量每小时有多少时间花在搬运、操作和仪器占用上，再决定是否加臂或上多层。图中数值用于试算，暂未选型。
 
 **[打开三车结构改版与同工况对照](experiments/multilevel/v3/index.html)** · [v3 配对报告](experiments/multilevel/v3/README.md) · [五项暂用结构](library/review-v3.json)
 
