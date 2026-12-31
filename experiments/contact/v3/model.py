@@ -28,6 +28,11 @@ class Variation:
     rack_mu: float = 0.35
     clearance_delta: float = 0
     gain: float = 1
+    roll: float = 0
+    pitch: float = 0
+    size_fraction: float = 0
+    target_x: float = 0
+    target_y: float = 0
 
 
 def variation(seed):
@@ -46,6 +51,9 @@ def variation(seed):
                 u(0.2, 0.55),
                 u(-0.2, 0.2),
                 u(0.8, 1.2),
+                *u(-0.25, 0.25, 2),
+                u(-1, 1),
+                *u(-0.4, 0.4, 2),
             ],
         )
     )
@@ -141,9 +149,9 @@ def machine(xml, world, v):
     sensors = ET.SubElement(xml, "sensor")
     for typ in ["force", "torque"]:
         ET.SubElement(sensors, typ, site="load", name="wrist_" + typ)
-    w, l, t = G["size"]
-    geom(tool, "palm", (0, 0, h + t / 2), (w / 2, l / 2, t / 2), IVORY, G["mass"])
-    geom(tool, "label", (0, -l / 2 - 0.1, h + 12), (w / 2, 0.2, 6), TEAL, **VISUAL)
+    w, length, t = G["size"]
+    geom(tool, "palm", (0, 0, h + t / 2), (w / 2, length / 2, t / 2), IVORY, G["mass"])
+    geom(tool, "label", (0, -length / 2 - 0.1, h + 12), (w / 2, 0.2, 6), TEAL, **VISUAL)
     for side, sign in (("left", -1), ("right", 1)):
         finger = ET.SubElement(tool, "body", name=side)
         span = mm(0, G["stroke"] / 2)
@@ -174,6 +182,7 @@ def machine(xml, world, v):
             AMBER,
             6,
             priority="2",
+            solimp=".999 .9999 .00005",
             friction=vec(v.pad_mu, 0.0003, 0.00001),
             condim="4",
         )
@@ -298,7 +307,11 @@ def plate(obj, p, mass):
 
 def rack(world, p, name, x, v):
     body = ET.SubElement(
-        world, "body", name=name, pos=mm(x, 0, BASE), euler=vec(0, 0, np.deg2rad(v.yaw))
+        world,
+        "body",
+        name=name,
+        pos=mm(x + v.target_x, v.target_y, BASE),
+        euler=vec(*np.deg2rad([v.roll, v.pitch, v.yaw])),
     )
     opts = dict(priority="1", friction=vec(v.rack_mu, 0.0002, 0.00001))
     if "grid" in p:
@@ -360,7 +373,12 @@ def make(name, v, step=0.001):
     p = profile(name)
     rack(world, p, "source", SOURCE, Variation())
     rack(world, p, "target", TARGET, v)
-    obj = ET.SubElement(world, "body", name="item", pos=mm(SOURCE, 0, BASE + 0.04))
+    if "grid" in p:
+        for dim in ("width", "length", "upper_width", "upper_length"):
+            p[dim] += v.size_fraction * 0.2
+    else:
+        p["diameter"] += v.size_fraction * 0.08
+    obj = ET.SubElement(world, "body", name="item", pos=mm(SOURCE, 0, BASE + 0.35))
     ET.SubElement(obj, "freejoint", name="item_free")
     mass = p["mass"] * v.mass_scale
     if "grid" in p:
