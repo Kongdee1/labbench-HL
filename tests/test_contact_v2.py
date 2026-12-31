@@ -48,3 +48,16 @@ def test_camera_dropout_and_no_repeated_reads():
         for _ in range(20):
             g.apply(Action())
         assert g.photo() is None and not g.finished()
+
+
+@pytest.mark.parametrize("seed", [9636149061, 9237472916])
+def test_archived_slips(seed):
+    from experiments.contact.v2.run import source, sandbox, trial
+    from experiments.contact.engine import BlindFirst, episode
+
+    with BlindFirst(seed, "edge") as old, sandbox(source("grip", "v1")) as channel:
+        episode(old, channel)
+        assert old.fault == "drop"
+    with GripV2(seed, "blind") as cell, sandbox(source("grip", "v2")) as channel:
+        row, _ = trial(cell, channel)
+        assert row["success"] and cell.streak >= 51 and not cell.fault
