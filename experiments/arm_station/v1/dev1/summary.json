@@ -1,0 +1,339 @@
+[
+  {
+    "group": "water",
+    "seed": 255,
+    "mode": "normal",
+    "dt": 0.002,
+    "seconds": 359.14857,
+    "stop": "",
+    "closed": true,
+    "history": [
+      "B255-0",
+      "B255-1",
+      "B255-2"
+    ],
+    "audit": [],
+    "ok": true
+  },
+  {
+    "group": "glycerolAir",
+    "seed": 3698,
+    "mode": "normal",
+    "dt": 0.002,
+    "seconds": 518.94844,
+    "stop": "",
+    "closed": true,
+    "history": [
+      "B3698-0",
+      "B3698-1",
+      "B3698-2"
+    ],
+    "audit": [],
+    "ok": true
+  },
+  {
+    "group": "glycerolPD",
+    "seed": 1262,
+    "mode": "normal",
+    "dt": 0.002,
+    "seconds": 416.58456,
+    "stop": "",
+    "closed": true,
+    "history": [
+      "B1262-0",
+      "B1262-1",
+      "B1262-2"
+    ],
+    "audit": [],
+    "ok": true
+  },
+  {
+    "group": "water",
+    "seed": 2807,
+    "mode": "occupied",
+    "dt": 0.002,
+    "seconds": 0.5,
+    "stop": "reserve",
+    "closed": false,
+    "history": [],
+    "ok": true
+  },
+  {
+    "group": "water",
+    "seed": 3475,
+    "mode": "wrong_source",
+    "dt": 0.002,
+    "seconds": 11.24,
+    "stop": "identify",
+    "closed": false,
+    "history": [],
+    "ok": true
+  },
+  {
+    "group": "water",
+    "seed": 3064,
+    "mode": "wrong_cup",
+    "dt": 0.002,
+    "seconds": 11.24,
+    "stop": "identify",
+    "closed": false,
+    "history": [],
+    "ok": true
+  },
+  {
+    "group": "water",
+    "seed": 3422,
+    "mode": "contact",
+    "dt": 0.002,
+    "seconds": 38.51,
+    "stop": "tare",
+    "closed": false,
+    "history": [],
+    "ok": true
+  },
+  {
+    "group": "water",
+    "seed": 1489,
+    "mode": "certificate",
+    "dt": 0.002,
+    "seconds": 41.35,
+    "stop": "screen",
+    "closed": false,
+    "history": [],
+    "ok": true
+  },
+  {
+    "group": "water",
+    "seed": 1903,
+    "mode": "sensor",
+    "dt": 0.002,
+    "seconds": 41.35,
+    "stop": "screen",
+    "closed": false,
+    "history": [],
+    "ok": true
+  },
+  {
+    "group": "water",
+    "seed": 2076,
+    "mode": "persistent",
+    "dt": 0.002,
+    "seconds": 154.7987,
+    "stop": "screen",
+    "closed": false,
+    "history": [
+      "B2076-0"
+    ],
+    "ok": true
+  },
+  {
+    "group": "water",
+    "seed": 2072,
+    "mode": "used",
+    "dt": 0.002,
+    "seconds": 54.83143,
+    "stop": "dispense",
+    "closed": false,
+    "history": [],
+    "ok": true
+  },
+  {
+    "group": "water",
+    "seed": 137,
+    "mode": "unlock",
+    "dt": 0.002,
+    "seconds": 49.22662,
+    "stop": "dispense",
+    "closed": false,
+    "history": [],
+    "ok": true
+  },
+  {
+    "group": "water",
+    "seed": 913,
+    "mode": "jam",
+    "dt": 0.002,
+    "seconds": 38.87,
+    "stop": "open",
+    "closed": false,
+    "history": [],
+    "ok": true
+  },
+  {
+    "group": "water",
+    "seed": 4188,
+    "mode": "gain",
+    "dt": 0.002,
+    "seconds": 38.51,
+    "stop": "tare",
+    "closed": false,
+    "history": [],
+    "ok": false
+  },
+  {
+    "group": "water",
+    "seed": 4696,
+    "mode": "stale",
+    "dt": 0.002,
+    "seconds": 38.51,
+    "stop": "tare",
+    "closed": false,
+    "history": [],
+    "ok": false
+  },
+  {
+    "group": "water",
+    "seed": 3463,
+    "mode": "drift",
+    "dt": 0.002,
+    "seconds": 71.94555,
+    "stop": "dispense",
+    "closed": false,
+    "history": [],
+    "ok": true
+  },
+  {
+    "group": "water",
+    "seed": 1113,
+    "mode": "spill",
+    "dt": 0.002,
+    "seconds": 68.18474,
+    "stop": "dispense",
+    "closed": false,
+    "history": [],
+    "ok": true
+  },
+  {
+    "group": "water",
+    "seed": 4367,
+    "mode": "lid_block",
+    "dt": 0.002,
+    "seconds": 93.41143,
+    "stop": "close",
+    "closed": false,
+    "history": [],
+    "ok": true
+  },
+  {
+    "group": "water",
+    "seed": 3029,
+    "mode": "full",
+    "dt": 0.002,
+    "seconds": 94.95712,
+    "stop": "permit",
+    "closed": false,
+    "history": [],
+    "ok": true
+  },
+  {
+    "group": "water",
+    "seed": 256,
+    "mode": "leak",
+    "dt": 0.002,
+    "seconds": 120.1994,
+    "stop": "receive",
+    "closed": false,
+    "history": [],
+    "ok": true
+  },
+  {
+    "group": "water",
+    "seed": 2257,
+    "mode": "estop",
+    "dt": 0.002,
+    "seconds": 104.17019,
+    "stop": "move",
+    "closed": false,
+    "history": [],
+    "ok": true
+  },
+  {
+    "group": "water",
+    "seed": 879,
+    "mode": "duplicate",
+    "dt": 0.002,
+    "seconds": 120.76647,
+    "stop": "identify",
+    "closed": false,
+    "history": [
+      "B879-0"
+    ],
+    "ok": true
+  },
+  {
+    "group": "water",
+    "seed": 2325,
+    "mode": "rack_busy",
+    "dt": 0.002,
+    "seconds": 221.27137,
+    "stop": "permit",
+    "closed": false,
+    "history": [
+      "B2325-0"
+    ],
+    "ok": true
+  },
+  {
+    "group": "water",
+    "seed": 272,
+    "mode": "pin_missing",
+    "dt": 0.002,
+    "seconds": 0.5,
+    "stop": "dock",
+    "closed": false,
+    "history": [],
+    "ok": true
+  },
+  {
+    "group": "water",
+    "seed": 2088,
+    "mode": "trace",
+    "dt": 0.002,
+    "seconds": 360.68796,
+    "stop": "",
+    "closed": true,
+    "history": [
+      "B2088-0",
+      "B2088-1",
+      "B2088-2"
+    ],
+    "audit": [],
+    "ok": true
+  },
+  {
+    "group": "water",
+    "seed": 657,
+    "mode": "previous",
+    "dt": 0.002,
+    "seconds": 360.02228,
+    "stop": "",
+    "closed": true,
+    "history": [
+      "B657-0",
+      "B657-1",
+      "B657-2"
+    ],
+    "audit": [],
+    "ok": true
+  },
+  {
+    "group": "water",
+    "seed": 1805,
+    "mode": "half",
+    "dt": 0.001,
+    "seconds": 120.72361,
+    "stop": "early_contact",
+    "closed": false,
+    "history": [
+      "B1805-0"
+    ],
+    "ok": false
+  },
+  {
+    "group": "water",
+    "mode": "loaded",
+    "dt": 0.002,
+    "seed": 3071,
+    "ok": true
+  }
+]

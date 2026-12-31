@@ -1,0 +1,286 @@
+{
+  "legacy": [
+    {
+      "name": "water500",
+      "old_false_release": true,
+      "old_mg": 0.04,
+      "new": {
+        "samples": [
+          {
+            "report": {
+              "id": "water500-path-0",
+              "age_s": 0.04,
+              "certified": true,
+              "used": false,
+              "blank": 0.001,
+              "standard": 0.04,
+              "legacy_flag": false,
+              "readings": [
+                0.042,
+                0.04,
+                0.039
+              ]
+            },
+            "state": "replace"
+          },
+          {
+            "report": {
+              "id": "water500-path-1",
+              "age_s": 0.04,
+              "certified": true,
+              "used": false,
+              "blank": -0.001,
+              "standard": 0.038,
+              "legacy_flag": false,
+              "readings": [
+                -0.0,
+                0.001,
+                0.0
+              ]
+            },
+            "state": "clear"
+          }
+        ],
+        "isolated_mg": 0.04,
+        "remaining_mg": 0.0,
+        "seconds": 5.4,
+        "state": "clear",
+        "tag": "water500-path-1"
+      }
+    },
+    {
+      "name": "water1000",
+      "old_false_release": true,
+      "old_mg": 0.04,
+      "new": {
+        "samples": [
+          {
+            "report": {
+              "id": "water1000-path-0",
+              "age_s": 0.04,
+              "certified": true,
+              "used": false,
+              "blank": 0.002,
+              "standard": 0.04,
+              "legacy_flag": false,
+              "readings": [
+                0.038,
+                0.04,
+                0.039
+              ]
+            },
+            "state": "replace"
+          },
+          {
+            "report": {
+              "id": "water1000-path-1",
+              "age_s": 0.04,
+              "certified": true,
+              "used": false,
+              "blank": -0.001,
+              "standard": 0.041,
+              "legacy_flag": false,
+              "readings": [
+                0.001,
+                0.0,
+                -0.001
+              ]
+            },
+            "state": "clear"
+          }
+        ],
+        "isolated_mg": 0.04,
+        "remaining_mg": 0.0,
+        "seconds": 5.4,
+        "state": "clear",
+        "tag": "water1000-path-1"
+      }
+    },
+    {
+      "name": "glycerolAir",
+      "old_false_release": true,
+      "old_mg": 0.04,
+      "new": {
+        "samples": [
+          {
+            "report": {
+              "id": "glycerolAir-path-0",
+              "age_s": 0.04,
+              "certified": true,
+              "used": false,
+              "blank": 0.001,
+              "standard": 0.04,
+              "legacy_flag": false,
+              "readings": [
+                0.04,
+                0.039,
+                0.038
+              ]
+            },
+            "state": "replace"
+          },
+          {
+            "report": {
+              "id": "glycerolAir-path-1",
+              "age_s": 0.04,
+              "certified": true,
+              "used": false,
+              "blank": -0.001,
+              "standard": 0.042,
+              "legacy_flag": false,
+              "readings": [
+                0.0,
+                -0.002,
+                -0.002
+              ]
+            },
+            "state": "clear"
+          }
+        ],
+        "isolated_mg": 0.04,
+        "remaining_mg": 0.0,
+        "seconds": 5.4,
+        "state": "clear",
+        "tag": "glycerolAir-path-1"
+      }
+    },
+    {
+      "name": "glycerolPD",
+      "old_false_release": true,
+      "old_mg": 0.04,
+      "new": {
+        "samples": [
+          {
+            "report": {
+              "id": "glycerolPD-path-0",
+              "age_s": 0.04,
+              "certified": true,
+              "used": false,
+              "blank": 0.0,
+              "standard": 0.041,
+              "legacy_flag": false,
+              "readings": [
+                0.039,
+                0.04,
+                0.04
+              ]
+            },
+            "state": "replace"
+          },
+          {
+            "report": {
+              "id": "glycerolPD-path-1",
+              "age_s": 0.04,
+              "certified": true,
+              "used": false,
+              "blank": -0.0,
+              "standard": 0.042,
+              "legacy_flag": false,
+              "readings": [
+                -0.001,
+                -0.002,
+                -0.001
+              ]
+            },
+            "state": "clear"
+          }
+        ],
+        "isolated_mg": 0.04,
+        "remaining_mg": 0.0,
+        "seconds": 5.4,
+        "state": "clear",
+        "tag": "glycerolPD-path-1"
+      }
+    },
+    {
+      "name": "salt500",
+      "old_false_release": true,
+      "old_mg": 0.04,
+      "new": {
+        "samples": [
+          {
+            "report": {
+              "id": "salt500-path-0",
+              "age_s": 0.04,
+              "certified": true,
+              "used": false,
+              "blank": 0.001,
+              "standard": 0.039,
+              "legacy_flag": false,
+              "readings": [
+                0.042,
+                0.041,
+                0.039
+              ]
+            },
+            "state": "replace"
+          },
+          {
+            "report": {
+              "id": "salt500-path-1",
+              "age_s": 0.04,
+              "certified": true,
+              "used": false,
+              "blank": -0.0,
+              "standard": 0.038,
+              "legacy_flag": false,
+              "readings": [
+                0.001,
+                0.001,
+                -0.0
+              ]
+            },
+            "state": "clear"
+          }
+        ],
+        "isolated_mg": 0.04,
+        "remaining_mg": 0.0,
+        "seconds": 5.4,
+        "state": "clear",
+        "tag": "salt500-path-1"
+      }
+    }
+  ],
+  "levels": [
+    {
+      "mg": 0,
+      "n": 100,
+      "rejected": 0
+    },
+    {
+      "mg": 0.003,
+      "n": 100,
+      "rejected": 0
+    },
+    {
+      "mg": 0.01,
+      "n": 100,
+      "rejected": 53
+    },
+    {
+      "mg": 0.015,
+      "n": 100,
+      "rejected": 100
+    },
+    {
+      "mg": 0.02,
+      "n": 100,
+      "rejected": 100
+    },
+    {
+      "mg": 0.04,
+      "n": 100,
+      "rejected": 100
+    },
+    {
+      "mg": 0.08,
+      "n": 100,
+      "rejected": 100
+    },
+    {
+      "mg": 0.1,
+      "n": 100,
+      "rejected": 100
+    }
+  ]
+}
