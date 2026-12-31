@@ -76,6 +76,7 @@ def test_summary_keeps_pairing_and_failures():
             marker_target=int(arm == "teal26_white"),
             block_pickup_mm=2.5,
             collision_ticks=0,
+            same_actions_as_clean=int(arm != "teal26_white"),
             violations="timeout" if arm == "teal26_white" else "",
         )
         for arm in PLAN["arms"]

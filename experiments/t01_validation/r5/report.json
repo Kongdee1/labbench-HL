@@ -1,0 +1,4573 @@
+{
+  "commit": "57ff2463d775ab45f4b2430141ff175f18ee229c",
+  "started_utc": "2026-12-31T15:26:47.548636+00:00",
+  "lock": {
+    "frozen_utc": "2026-12-31T15:26:30.547032+00:00",
+    "source_commit": "f7bcc1b4508e3458744b97135d2e1f8ec178010e",
+    "source_report": "experiments/t01_dev/r5/clean/report.json",
+    "report_sha256": "11171720c6a63d0d888f1c20dbd1fdb45e43e7a33ef99a830e22f65f3f616e87",
+    "version": "T01-dev-1",
+    "selected": "v1",
+    "policy": "experiments/t01_dev/r5/clean/winner.py",
+    "policy_sha256": "4692e6de231fea5a6e4c2d3548ae2ee6e0527731ee7205b3aa7821476ff5733d",
+    "policy_bytes": 6529,
+    "infrastructure_sha256": {
+      "benchmark/__init__.py": "75dce046d4197913ba7bc13e83796dac81619639f8ee12d407a7558d50f88b7f",
+      "benchmark/t01.py": "a1272b8998661a4e15897497fc5cf896f729c2b659e630b7edc3366584126710",
+      "benchmark/record.py": "11198b08498cd4fef15b0548ce34de2987e6dc1f22a9c1cd694bde0a6a899ad6",
+      "benchmark/isolation.py": "900491dca6c8949c046e9c118ecfc7fb86d45648782bd88d5fe977c26558027e",
+      "benchmark/worker.py": "48adf313085592c3f9f35d70c485e5937873f405ed5eaff40f5d6181b9533969",
+      "benchmark/runner.py": "896ab6349f1f016c48a0072e21481a27d8f0331e82f5d4429d2f1f748272c81d",
+      "labbench/__init__.py": "fcc9069e5a5a8efe92d9cc6dc904f0c14f969393e7a9ed7d13832c96354ba565",
+      "labbench/sim.py": "14db89fcd3d3573424a4d1b71783a5ce4a4bb233f7724ccdcfb7d836cf315e4d",
+      "labbench/api.py": "da9a321eecb9169cb317d49058f9705a6648a8c609ca64f024a49129e2d46cb4",
+      "labbench/task.py": "c59a80fc19d52d156be6f1fb5140edf8dd1b6f481d29fd58061b140b39e609ff",
+      "labbench/scene.py": "d86fed366b2038fc045c5c232fa6294fb9cc4e3f688f9b4ddc6471a3fdea10f9",
+      "labbench/development.toml": "83b9ba966f5d56355dc598b10f64725a894d162b5c3e0b0e6c828c7a72e55720",
+      "labbench/workcell.xml": "728675b0ab379163ceaf36949b55383232262914f7ce2145df6233e14c194220",
+      "validation/t01/run.py": "7ee7aabc4e81261db3d12bb1f3aba6e56edf12a606c9207c8873f58a73527a96",
+      "validation/t01/vision.py": "2b4b3a30c941ebb9d1f1708a51a732ecd08b560d35be1322520adc4e61ddc21b",
+      "validation/t01/verify.py": "e66164aa12f4a8bb69963c9c5ab0251096aa9873e0f97c5f79f3f48df50698c2",
+      "validation/t01/protocol.json": "65b74f979887d881c8a60b4a0cc06f71bd0867eb1c1bf52f1fe0d733e5b3a7d8",
+      "validation/t01/freeze.json": "ca10016cfe37ca62ef985d5434c1215f2cc9554cd8a901bcd9e70cacad315123"
+    },
+    "python": "3.13.5",
+    "dependencies": [
+      "absl-py==2.5.1",
+      "etils==1.15.0",
+      "fsspec==2026.9.0",
+      "glfw==2.11.1",
+      "iniconfig==2.3.1",
+      "labbench-hl==0.1.0",
+      "mujoco==3.17.0",
+      "numpy==2.6.0",
+      "packaging==26.4",
+      "pillow==13.0.0",
+      "pip==25.1.1",
+      "pluggy==1.7.0",
+      "Pygments==2.21.1",
+      "PyOpenGL==4.0.0",
+      "pytest==9.2.0",
+      "typing_extensions==4.16.0",
+      "websockets==17.4",
+      "zipp==4.1.2"
+    ],
+    "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+    "selection": "experiments/t01_dev/r5/clean/selection.json",
+    "selection_sha256": "d79e473d5346af92141a5fdcdedd94f82761c5b17c1569650f90aa2989bed4ff"
+  },
+  "plan": {
+    "track": "validation/t01-r5-clean-v1",
+    "drawn_utc": "2026-12-31T15:26:47.019507+00:00",
+    "seeds": [
+      2916054479,
+      2931999748,
+      2513471663,
+      4038962869,
+      3087713929,
+      2220389081,
+      2615970696,
+      2775073264,
+      2147661866,
+      2478356155,
+      2968184402,
+      3907616438,
+      3993503475,
+      2965975097,
+      3443903293,
+      2723058412,
+      2361849989,
+      2587782587
+    ],
+    "arms": [
+      "clean",
+      "occlude40",
+      "contrast35",
+      "teal26",
+      "teal26_contrast35",
+      "teal26_white"
+    ],
+    "workers": 6
+  },
+  "inputs_sha256": {
+    "validation/t01_r5/freeze.json": "26896a4db9f13d2424d0c3a8ee79ea0f5ae0f2610b034270b2b9559b66816f42",
+    "validation/t01_r5/protocol.json": "0cec95a4259af0b05bafc4d4703b94fab099b75eee0f9a985f190b5aa7a13f0b",
+    "validation/t01_r5/run.py": "e0ddddff46e0f2bd341f91f071a1e6d2c607ad3e33751f68379bb869f5ac3abf",
+    "validation/t01_r5/vision.py": "5e57504a3c68f6dfa76e6a2141c7c03bb06b25630b8bb9caafded471ca102229"
+  },
+  "hypothesis": "Visual perturbations may prevent block localization or attract the gripper to a distractor.",
+  "changes": "None to R5 supplemental v1, physics or score. New paired validation seeds and camera-only transformations.",
+  "limitations": "Synthetic observations on 18 paired scenes. No recovery logic, hardware, final evaluation, token or peak-memory metrics.",
+  "max_steps": 1000,
+  "trials": [
+    {
+      "arm": "clean",
+      "seed": 2916054479,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.0028177243064879207,
+          "block": 0.0026305912015400796
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.52,
+            "tilt_deg": 0.003044284230403095,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.88,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 1.193748882260114e-15
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 5.415256374981254,
+      "mean_latency_ms": 2.027903637383133,
+      "input_sha256": "09f9123d0c032981d89ac3210ff44dffce8a00b3d34307f4d149b364b420635a",
+      "trace_sha256": "574dc4af3e25a06417aecf54495c4c49c28a757234c66e594391435b888af8f0"
+    },
+    {
+      "arm": "clean",
+      "seed": 2931999748,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.0045343614177101995,
+          "block": 0.0009506062887074425
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.52,
+            "tilt_deg": 0.005692562086940214,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.88,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 3.4384565921824254e-16
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 5.516906833043322,
+      "mean_latency_ms": 2.1124701593071222,
+      "input_sha256": "f8369afe942fc50c9d10b29f5614f72c54c6c131afff0a1346d612f4247406b2",
+      "trace_sha256": "404303c650e606044957fd6298769a56433f93ae46b09a0b7f3f0dcd22c5425c"
+    },
+    {
+      "arm": "clean",
+      "seed": 2513471663,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.005289159151758075,
+          "block": 0.002240674223443495
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.5,
+            "tilt_deg": 0.004172581970054745,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.88,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 4.077536133061579e-15
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 5.493761209072545,
+      "mean_latency_ms": 2.1155000273138285,
+      "input_sha256": "7afcd23484a909a17873940c46faa7234af489a31f3bc1574c19106f3d67390a",
+      "trace_sha256": "a7d5f4fdc8d80440822d03c0a0a3bf3d3993b3e77a7c12ee3181ec9acbe2e3e3"
+    },
+    {
+      "arm": "clean",
+      "seed": 4038962869,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.0022007820230028714,
+          "block": 0.00015407105015850312
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.52,
+            "tilt_deg": 0.0030330584864887624,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.88,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 4.815290078926159e-14
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 5.427080875029787,
+      "mean_latency_ms": 2.05704325879924,
+      "input_sha256": "e781d6fbdb222f8fe0c54faf3e5e71e4585547950f6984440b712c3489343b84",
+      "trace_sha256": "6fb170f0468d5aa74f2af41a26f0afa3a8075ef01dda0104f49918b811c16994"
+    },
+    {
+      "arm": "clean",
+      "seed": 3087713929,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.003933347346125689,
+          "block": 0.002362830360712639
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.48,
+            "tilt_deg": 0.0021059863393656027,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.88,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 7.446398528873711e-16
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 5.440629250137135,
+      "mean_latency_ms": 2.0560392185579985,
+      "input_sha256": "ed5b80764a447aee82d637859d1fb297c25bcf471f9b63abd0de9fbe5353e32d",
+      "trace_sha256": "2ea53f2d3b099af1416ea9d4c0f18a67d565ec4ab89a9649f9d79d4dfaf4ebf8"
+    },
+    {
+      "arm": "clean",
+      "seed": 2220389081,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.006557847547693257,
+          "block": 0.0050325488383903575
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.52,
+            "tilt_deg": 0.0043028989027698574,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.8000000000000003,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 2.461699405638775e-15
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 5.486916541820392,
+      "mean_latency_ms": 2.083095769630745,
+      "input_sha256": "8c585926fb2652955716008799d4d051479a73eb41efe42e9751c0dbfe696997",
+      "trace_sha256": "bed15bdc93071aa570569493e4c368f3bac372c7779fd9cd83d1b8c168462e0d"
+    },
+    {
+      "arm": "clean",
+      "seed": 2615970696,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.001837619589110071,
+          "block": 0.0005775373552899381
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.48,
+            "tilt_deg": 0.00495863141696922,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.8000000000000003,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 6.111020243696864e-16
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 5.905183000024408,
+      "mean_latency_ms": 2.3410852551460266,
+      "input_sha256": "5a3c824cdaa65c9f7fa00ad0268f4b2f0b602289dd1f2df07527f9ea0b707932",
+      "trace_sha256": "fa8eb072c7ce4328a92c02f0d17faca507058e2c7b8348d4ce2dc5f9bc2308c7"
+    },
+    {
+      "arm": "clean",
+      "seed": 2775073264,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.005102520313653811,
+          "block": 0.0046125025375389145
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.42,
+            "tilt_deg": 0.001851756902495897,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.8000000000000003,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 9.539589859664242e-16
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 5.95277287508361,
+      "mean_latency_ms": 2.36464994889684,
+      "input_sha256": "75b5ec34643fb86fe1b76f7237a9ac983938bc0e650f3cc1264e1405d62edb41",
+      "trace_sha256": "7f1a53b3ea3aead7667b067b704db2cc458b56c542191dd0792442b0d885b028"
+    },
+    {
+      "arm": "clean",
+      "seed": 2147661866,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.003172026073578356,
+          "block": 0.0007094986845052194
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.48,
+            "tilt_deg": 0.002268982616449692,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.7800000000000002,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 2.416592779920249e-17
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 5.951183167053387,
+      "mean_latency_ms": 2.345223260112107,
+      "input_sha256": "245d67f0e79d8bdef93cd240e3c7f917c75ed84c184b2ec99707d5179941f920",
+      "trace_sha256": "dfde52a79aa5297d9951cc87a38a507ef6b7df79de03cb69b14917e9d0032a7d"
+    },
+    {
+      "arm": "clean",
+      "seed": 2478356155,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.0031149472023560562,
+          "block": 0.0011917672081707712
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.46,
+            "tilt_deg": 0.003439772542024996,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.7800000000000002,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 5.613815388257794e-16
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 5.936103458050638,
+      "mean_latency_ms": 2.321018370334059,
+      "input_sha256": "633472df2976a93ae34c739aed288b9bc8880f738dacb89be66430eb49183881",
+      "trace_sha256": "7247a1def00fd7121915f6d80e1b72f1577728e3490dc571fd4329871ee050e1"
+    },
+    {
+      "arm": "clean",
+      "seed": 2968184402,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.004468292623319136,
+          "block": 7.501996307455655e-05
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.52,
+            "tilt_deg": 0.00498878600716936,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.8000000000000003,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 2.1452272194724743e-14
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 5.887185417115688,
+      "mean_latency_ms": 2.323688792763278,
+      "input_sha256": "1ec1d39256152f37e660c7ace4ced5e7388b51ab0cfd54fac4af70497f4e9be2",
+      "trace_sha256": "cf5a1938415e84d813d521b78fa1fbf746c70b6ab9d422c6979c582ce4e3d281"
+    },
+    {
+      "arm": "clean",
+      "seed": 3907616438,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.007109783654905264,
+          "block": 0.005391853500163415
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.46,
+            "tilt_deg": 0.0038317584776114567,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.86,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 6.717237419428655e-14
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 5.954058124916628,
+      "mean_latency_ms": 2.3343552777078003,
+      "input_sha256": "e0ff207eacfe437d5512a3fe0f931872079ec2bc0b0ae80005dcdfe7d91636de",
+      "trace_sha256": "e623af6be5ebf5bb9ebe2b711e0be50d51f227901363da34c9924335cc82c7b2"
+    },
+    {
+      "arm": "clean",
+      "seed": 3993503475,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.003579514629343133,
+          "block": 0.0024881079961437424
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.48,
+            "tilt_deg": 0.003919416401298274,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.86,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 6.866125130859068e-16
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 7.764439082937315,
+      "mean_latency_ms": 3.288374699652195,
+      "input_sha256": "c73f0bf5a0e9906dc9fdae1a4c62efdeeb4de0fa09c05a5e52b17e64d6fd4e75",
+      "trace_sha256": "8ea1fa4ef243a165ef795398517f888ef1e6dc3cda82d1548cbe49b30f544b7e"
+    },
+    {
+      "arm": "clean",
+      "seed": 2965975097,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.006062304378230203,
+          "block": 0.0035019079097538624
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.42,
+            "tilt_deg": 0.0031606206846948016,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.8000000000000003,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 1.6751459255570357e-14
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 7.766061624977738,
+      "mean_latency_ms": 3.299111897824332,
+      "input_sha256": "ab58c06884b642508518c9d4b9d7c7c28e9afeb5db5de11dfd1bf7d4589592f7",
+      "trace_sha256": "eb857387f7159cc871dc224eed098960ba9b3c76fc58441ad986d6b437194213"
+    },
+    {
+      "arm": "clean",
+      "seed": 3443903293,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.0034905174324601066,
+          "block": 0.002568246805701327
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.48,
+            "tilt_deg": 0.0024064092991673033,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.88,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 3.1384270436021796e-15
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 7.67303325003013,
+      "mean_latency_ms": 3.1913116567302495,
+      "input_sha256": "c3f8c6adb8917e3a4a067527fd52a058c62aa94ec4bd61242e3e71d708976c32",
+      "trace_sha256": "739dffe576e28a247886ae5deaa9e6161f1fc40545d981f9d88acac0244f8572"
+    },
+    {
+      "arm": "clean",
+      "seed": 2723058412,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.005823787494167964,
+          "block": 0.00197647387731028
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.52,
+            "tilt_deg": 0.004044198695395024,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.8200000000000003,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 3.169173855768482e-16
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 7.73666708287783,
+      "mean_latency_ms": 3.264537699520588,
+      "input_sha256": "5c59cb59717efb05eed3ad7cec45732effec8764bfa9d147daedc5d84e3f757a",
+      "trace_sha256": "28f6ab13ee95861971dd26d2ec72d55153fe4b2b0ab4ba33e9696c5d8825cbca"
+    },
+    {
+      "arm": "clean",
+      "seed": 2361849989,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.007250766070547112,
+          "block": 0.0019895182448617394
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.46,
+            "tilt_deg": 0.0027213620809754258,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.84,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 3.828186855076327e-15
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 7.677649999968708,
+      "mean_latency_ms": 3.201507331104949,
+      "input_sha256": "0f70cb08b5a09dac6162e87835b91b43ec76891f177ba34582b30eaaaa5318d3",
+      "trace_sha256": "7ec23c942899e8c3382155f869393b30e5cd04e3cfb23cf8be00f2f124a7c9e2"
+    },
+    {
+      "arm": "clean",
+      "seed": 2587782587,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.001942042196887786,
+          "block": 0.0038961544303063467
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.5,
+            "tilt_deg": 0.0037217733462639206,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.8200000000000003,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 1.7395430262209293e-14
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 7.790940958075225,
+      "mean_latency_ms": 3.2771457659546286,
+      "input_sha256": "d5753fa9aa4c26c62c7e02f3c585cec6f7da17108db821c29a8e32347ba3768a",
+      "trace_sha256": "8bac3761647f800e9cc7ee107f5760ee8979f65ffe295e085657283a559e41bb"
+    },
+    {
+      "arm": "occlude40",
+      "seed": 2916054479,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.0028174654018577826,
+          "block": 0.0006067008041293704
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.52,
+            "tilt_deg": 0.0028430707291043885,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.86,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 3.48449145878294e-17
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 6.237610165961087,
+      "mean_latency_ms": 2.3614749596454203,
+      "input_sha256": "fc762f1cdf32d6f63c9eabde31140eb7c9c685906b66fc7d5d6382d97ed0f67b",
+      "trace_sha256": "1d1788aff834eb93f6c9023933f56d7da5e39018c88ef609ab2cff3ee3095065"
+    },
+    {
+      "arm": "occlude40",
+      "seed": 2931999748,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.004534090502744304,
+          "block": 0.004025378851850284
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.52,
+            "tilt_deg": 0.00420887469481489,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.88,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 1.5016011215050346e-14
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 6.276530083967373,
+      "mean_latency_ms": 2.410499659832567,
+      "input_sha256": "5e83315de1e8c2d770ab09af06763cefc87c07b6cd61ab15ace8d61d4c14c770",
+      "trace_sha256": "1469e652d55745081dde0854d638830146e9a1caae5d0116bf0a693fae5ee750"
+    },
+    {
+      "arm": "occlude40",
+      "seed": 2513471663,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.005289137143052788,
+          "block": 0.003461450520533402
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.5,
+            "tilt_deg": 0.004394796673049253,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.88,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 1.1049418103311102e-15
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 6.303790292004123,
+      "mean_latency_ms": 2.420952904270962,
+      "input_sha256": "9465bd221966974222b122bf8eb53708996ea4cd0e04f73a615cc970bf22f13d",
+      "trace_sha256": "96582db28728289b69aef1cd6074faf45f6de8669510aacb35f4a1da6cc75bc8"
+    },
+    {
+      "arm": "occlude40",
+      "seed": 4038962869,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.0022008007255488464,
+          "block": 0.0038610860654123393
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.52,
+            "tilt_deg": 0.0030181782349200737,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.86,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 6.378932978052262e-14
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 6.259608417050913,
+      "mean_latency_ms": 2.399172422941774,
+      "input_sha256": "49044b8280a884e3a3ee233a96b0bb9877bd37b985fadf2c32c859cdc0068e52",
+      "trace_sha256": "cceadc073b629449631ed48ece8d9e2113f5f0d3e74a6775126f6020f65fef3a"
+    },
+    {
+      "arm": "occlude40",
+      "seed": 3087713929,
+      "score": {
+        "success": false,
+        "position_error_m": {
+          "vial": 0.0039338454219937586,
+          "block": 0.2801908125234909
+        },
+        "violations": [
+          "timeout"
+        ],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.48,
+            "tilt_deg": 0.0035438308328681685,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": false,
+            "in_slot": false,
+            "released": false,
+            "released_over_target": false,
+            "stable_s": 0.0,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 2.9643503930413067
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 6.25108787487261,
+      "mean_latency_ms": 2.4134407511446625,
+      "input_sha256": "b7d03e57c67821771be0fa669990df246cd565729f4970c923d63bb1efc1149a",
+      "trace_sha256": "019e5178f8b6120cf9caded3ee3e02eaa4d9ffbf6dff90bd83a74852bb98ec82"
+    },
+    {
+      "arm": "occlude40",
+      "seed": 2220389081,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.006556993372403454,
+          "block": 0.007070422520239826
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.52,
+            "tilt_deg": 0.002335726847104339,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.7800000000000002,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 1.2547184200992445e-15
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 6.280603708932176,
+      "mean_latency_ms": 2.390942158875987,
+      "input_sha256": "82b3de06b7b868a29f641ab324e5243b6d34cce95acec00fbced21754b3da003",
+      "trace_sha256": "d78baba60e88aae2520258f25e7fe87361661a822f501c8c9ddb56004cd53a24"
+    },
+    {
+      "arm": "occlude40",
+      "seed": 2615970696,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.0018370779420616872,
+          "block": 0.0010640027055207986
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.48,
+            "tilt_deg": 0.0036597937250164936,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.8000000000000003,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 1.1639196492294492e-15
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 6.314144583884627,
+      "mean_latency_ms": 2.5209191262256354,
+      "input_sha256": "e56e0b24f2325316630f62bf96562117af79bb69185b46aa4a6fb6ecfca0f777",
+      "trace_sha256": "60b974a9367460c77f711faadaf33ccadec9a28d7863a76e6f0204752ada19e8"
+    },
+    {
+      "arm": "occlude40",
+      "seed": 2775073264,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.005102847309513083,
+          "block": 0.001108832054205824
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.42,
+            "tilt_deg": 0.002882998799189233,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.8000000000000003,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 1.3563273249679403e-15
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 5.753693541977555,
+      "mean_latency_ms": 2.1124241310171783,
+      "input_sha256": "24245affb5f42aebe039dca2369772d84c55f25f1ff024b097a338430827d12f",
+      "trace_sha256": "8cadad831e674097f573603be1fe90022a5af5bac82af1871740041cf5cf76ed"
+    },
+    {
+      "arm": "occlude40",
+      "seed": 2147661866,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.003172142346804624,
+          "block": 0.001325791360948665
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.48,
+            "tilt_deg": 0.002695358939229526,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.7800000000000002,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 2.8684486100908396e-16
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 6.282983417157084,
+      "mean_latency_ms": 2.501253090798855,
+      "input_sha256": "ff383a1c98dfc603544d569b6866cc3afa51fb3a0335ea41f92f5ebb32a0d657",
+      "trace_sha256": "67348ee995787eacd5c9344b942804665d4bcd9479ad976ad4d5b67337d62f97"
+    },
+    {
+      "arm": "occlude40",
+      "seed": 2478356155,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.0031153156308515776,
+          "block": 0.0035855065260916217
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.46,
+            "tilt_deg": 0.004447195550577031,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.8000000000000003,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 8.822961614562711e-16
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 6.349131500115618,
+      "mean_latency_ms": 2.5346700951922685,
+      "input_sha256": "06b55a9a56c2671ffc3e2777a111a1801e35aa96de884408f361cedf5f63f25b",
+      "trace_sha256": "a12f066d8d2a4a3a0dda257fab5c568b0d1dc4772d0887e1b46c3cec65872972"
+    },
+    {
+      "arm": "occlude40",
+      "seed": 2968184402,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.004467782641947934,
+          "block": 0.004284726014832121
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.52,
+            "tilt_deg": 0.0035088554431228582,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.8000000000000003,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 1.7718893035796165e-15
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 6.355814416892827,
+      "mean_latency_ms": 2.515031913295388,
+      "input_sha256": "87f789e34927150d88b9ddd36feb38f65cf643c7aa305bb8067eb395e59b36b0",
+      "trace_sha256": "a13598b1482c6f27c67e187bd5321b9677c931c008409f690e22aaa3b9f05b23"
+    },
+    {
+      "arm": "occlude40",
+      "seed": 3907616438,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.007110126460931168,
+          "block": 0.002221141906996873
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.46,
+            "tilt_deg": 0.004684960496324128,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.86,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 2.6311495497149406e-15
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 6.43294187518768,
+      "mean_latency_ms": 2.5524887330830097,
+      "input_sha256": "21253f24ef51cf7228f18fc978f405ee34da5ad47f6e918b58f67db1e17680c9",
+      "trace_sha256": "2cc5d1deeb5837e9203027b8af8c2c72c1e306d66f07afd011d3aca06a8b954f"
+    },
+    {
+      "arm": "occlude40",
+      "seed": 3993503475,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.003579652371206647,
+          "block": 0.0007761787725604479
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.48,
+            "tilt_deg": 0.0033890647863929826,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.86,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 7.840486246703026e-16
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 6.354291040915996,
+      "mean_latency_ms": 2.399529195157811,
+      "input_sha256": "f84d72f2b2430e5e5f0639ccae402d4d4ae09e7ce1465986812ff3cb77af804b",
+      "trace_sha256": "5da7fd6dc211a82c03f35dc8d02b66db3c0a14fdd2085ac086ada15a8de7147d"
+    },
+    {
+      "arm": "occlude40",
+      "seed": 2965975097,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.006062433276317783,
+          "block": 0.0014192538222568777
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.42,
+            "tilt_deg": 0.0038008272905760785,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.8000000000000003,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 1.2836814524544316e-14
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 6.887466124957427,
+      "mean_latency_ms": 2.7849102574400604,
+      "input_sha256": "0daa254e36ccdc724ba317e6b60db91b77e8e74ca1b96aedddea2550a73e80fc",
+      "trace_sha256": "d13d04676695ec607daf42269b7030cb99c74843e1a5943ca97590bf93808890"
+    },
+    {
+      "arm": "occlude40",
+      "seed": 3443903293,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.0034913395113513857,
+          "block": 0.006027603294386105
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.48,
+            "tilt_deg": 0.004629003086378877,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.86,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 8.855942698473558e-14
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 6.874245833139867,
+      "mean_latency_ms": 2.7878342154435813,
+      "input_sha256": "13cdc21687112db55e1f782c81be83841f46dfbb373d8f193f0e6f31f9571dfd",
+      "trace_sha256": "b55484f2e5da3f6e3de2ee025e438e37431577370d9e8a1f266bb8febf57dc29"
+    },
+    {
+      "arm": "occlude40",
+      "seed": 2723058412,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.005823740388981551,
+          "block": 0.005357009310809675
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.52,
+            "tilt_deg": 0.004350623923085507,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.8200000000000003,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 8.13624473579982e-16
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 6.945728542050347,
+      "mean_latency_ms": 2.8375266997609288,
+      "input_sha256": "0de600882c01990710002f2c8d5861bddde20168dec11944cbcdc61cab584508",
+      "trace_sha256": "b3fd1dcaf16e4c8f72b45e2f7be1f2e2d523e3de90d7dcbd5691b26f0ec01228"
+    },
+    {
+      "arm": "occlude40",
+      "seed": 2361849989,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.0072517708709010035,
+          "block": 0.0006121942344096594
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.46,
+            "tilt_deg": 0.00526026253914692,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.8200000000000003,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 4.957265354363995e-16
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 6.61799933295697,
+      "mean_latency_ms": 2.613731956342235,
+      "input_sha256": "8f2f9be922d0ebbf5659eef25853fde52af26b808d59c05df339d79839ebb2ae",
+      "trace_sha256": "ffcafeebeae231293fef1fa7a4f9bb31f18799c5153e52439dcaac75b20e1905"
+    },
+    {
+      "arm": "occlude40",
+      "seed": 2587782587,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.0019420331684755167,
+          "block": 7.415372460354234e-05
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.5,
+            "tilt_deg": 0.0033923383782352317,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.8200000000000003,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 8.548481564377032e-15
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 6.898612458026037,
+      "mean_latency_ms": 2.7833316368050873,
+      "input_sha256": "fde49844c54badaa69264c2f2d363a8c22b1566aab1c8ae20734e2b10d88f3bf",
+      "trace_sha256": "1d11bd0f67710deb642d3bb320335762d5e1b0f2f150b47fb1b2f78f4b9c3706"
+    },
+    {
+      "arm": "contrast35",
+      "seed": 2916054479,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.0028177243064879207,
+          "block": 0.0026305912015400796
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.52,
+            "tilt_deg": 0.003044284230403095,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.88,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 1.193748882260114e-15
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 7.327776040881872,
+      "mean_latency_ms": 2.6241205071564764,
+      "input_sha256": "a036f470d9e6c3e038ff7f36b4bb23b0d9c1368d124ce208355ae1527f412d6d",
+      "trace_sha256": "2864fdc46dd4c341225a2563b0e33671d199c9c42baa7f0aff243f68442690b4"
+    },
+    {
+      "arm": "contrast35",
+      "seed": 2931999748,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.0045343614177101995,
+          "block": 0.0009506062887074425
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.52,
+            "tilt_deg": 0.005692562086940214,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.88,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 3.4384565921824254e-16
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 7.25267312512733,
+      "mean_latency_ms": 2.5903424923308194,
+      "input_sha256": "b8e96cf8fc31944b3eb791ebe12f732b632599a0357ad3c9d58bbd6b67172861",
+      "trace_sha256": "3ed097275c7c7500523a18265e10b5bbd3a78207e898dfb3bfae34718168ac41"
+    },
+    {
+      "arm": "contrast35",
+      "seed": 2513471663,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.005289159151758075,
+          "block": 0.002240674223443495
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.5,
+            "tilt_deg": 0.004172581970054745,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.88,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 4.077536133061579e-15
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 7.130724499933422,
+      "mean_latency_ms": 2.5414711663033813,
+      "input_sha256": "e7e41a961bda0c504661e682a877cdaec415ff5896bfdcbcfd2da5c91b37359b",
+      "trace_sha256": "9513adeba801adcd6b22eac287e0f9c63b1132f95596336cd8bacd3eb2bc6c0e"
+    },
+    {
+      "arm": "contrast35",
+      "seed": 4038962869,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.0022007820230028714,
+          "block": 0.00015407105015850312
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.52,
+            "tilt_deg": 0.0030330584864887624,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.88,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 4.815290078926159e-14
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 7.1659661249723285,
+      "mean_latency_ms": 2.5739074151497334,
+      "input_sha256": "92dc5f9eddf9569c2adecc033ac14cd83f384d0b2b97ee1971da06952fd44583",
+      "trace_sha256": "12f00b4ba382dd5611eae72d0647b1d1dcd6995401717494f6cee0c8f37328c5"
+    },
+    {
+      "arm": "contrast35",
+      "seed": 3087713929,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.003933347346125689,
+          "block": 0.002362830360712639
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.48,
+            "tilt_deg": 0.0021059863393656027,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.88,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 7.446398528873711e-16
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 7.150050875032321,
+      "mean_latency_ms": 2.5739325950853527,
+      "input_sha256": "1f5c057d8afb2774f900a3788fad66c0020e49edf5479bbc3d08cd8af2ec40f3",
+      "trace_sha256": "fc852e913e5a529953d45497f0ff0b457dbc9c0182972193e444670bea60bcd5"
+    },
+    {
+      "arm": "contrast35",
+      "seed": 2220389081,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.006557847547693257,
+          "block": 0.0050325488383903575
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.52,
+            "tilt_deg": 0.0043028989027698574,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.8000000000000003,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 2.461699405638775e-15
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 7.198423000052571,
+      "mean_latency_ms": 2.5759789147414267,
+      "input_sha256": "8388691f3ce6c1c697cdfd700cd8ae133a614275850908dffebca3806431ab95",
+      "trace_sha256": "e893fd8a11c30bae87d09aecd15b53892267c931c67192d170debb74d6edb79e"
+    },
+    {
+      "arm": "contrast35",
+      "seed": 2615970696,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.001837619589110071,
+          "block": 0.0005775373552899381
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.48,
+            "tilt_deg": 0.00495863141696922,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.8000000000000003,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 6.111020243696864e-16
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 7.281619874993339,
+      "mean_latency_ms": 2.5192723711952567,
+      "input_sha256": "af847ae83312deb56383fa4955e613138b054eb10bc2849e49575f1ffab30b75",
+      "trace_sha256": "ba023b384417ad98738645bce23db611bc94e66d9dbea98485fd6099424a66cf"
+    },
+    {
+      "arm": "contrast35",
+      "seed": 2775073264,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.005102520313653811,
+          "block": 0.0046125025375389145
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.42,
+            "tilt_deg": 0.001851756902495897,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.8000000000000003,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 9.539589859664242e-16
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 7.264376417035237,
+      "mean_latency_ms": 2.5105265537276864,
+      "input_sha256": "277e235d8e4ade6769415997cb07c367ca07018acda8d73c9fc2587e6b46b9e7",
+      "trace_sha256": "9d93efbb2596d1a2ca363a453142782b50a88d8e62641e452c949029fdefd629"
+    },
+    {
+      "arm": "contrast35",
+      "seed": 2147661866,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.003172026073578356,
+          "block": 0.0007094986845052194
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.48,
+            "tilt_deg": 0.002268982616449692,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.7800000000000002,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 2.416592779920249e-17
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 7.251869834028184,
+      "mean_latency_ms": 2.5049556284211576,
+      "input_sha256": "8b17f7e1dcdddac1b68bebba488399497071b604294de273a2cfd204a7d34cf8",
+      "trace_sha256": "714c12cc16696da5f65079a176aa721529d3849cef63fc6f079104d9ee7037c5"
+    },
+    {
+      "arm": "contrast35",
+      "seed": 2478356155,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.0031149472023560562,
+          "block": 0.0011917672081707712
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.46,
+            "tilt_deg": 0.003439772542024996,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.7800000000000002,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 5.613815388257794e-16
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 7.309931667055935,
+      "mean_latency_ms": 2.5185707290656865,
+      "input_sha256": "1d703f5a752b3eac58c4bfc01f45a9289db547bfdb27f20e54a0d44ec090a77c",
+      "trace_sha256": "cc9fc00db52cd95cdb68ea67f35c890300fc23e8fa97d4098a3a14d66e98f01b"
+    },
+    {
+      "arm": "contrast35",
+      "seed": 2968184402,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.004468292623319136,
+          "block": 7.501996307455655e-05
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.52,
+            "tilt_deg": 0.00498878600716936,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.8000000000000003,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 2.1452272194724743e-14
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 7.323184416862205,
+      "mean_latency_ms": 2.5027039202395827,
+      "input_sha256": "f1e57c77e216c5423c9784d0fba628f3cac66a15ddd12718e5303d645e389ced",
+      "trace_sha256": "9f16f8934188d47aecb4ca334d96ae37627e45383063d6bd8ea7b7bb2da5c490"
+    },
+    {
+      "arm": "contrast35",
+      "seed": 3907616438,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.007109783654905264,
+          "block": 0.005391853500163415
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.46,
+            "tilt_deg": 0.0038317584776114567,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.86,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 6.717237419428655e-14
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 7.38280583312735,
+      "mean_latency_ms": 2.5271028738934547,
+      "input_sha256": "bb8ae5e89eff07c6f4b4fb1cd0e3aa9f7c300c6bcda10897a6de2825d40985c4",
+      "trace_sha256": "f8dda79cca9d3b974c7a5275599e2c61011171e83e9710098ff1f97e24fc413d"
+    },
+    {
+      "arm": "contrast35",
+      "seed": 3993503475,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.003579514629343133,
+          "block": 0.0024881079961437424
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.48,
+            "tilt_deg": 0.003919416401298274,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.86,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 6.866125130859068e-16
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 7.6590239577926695,
+      "mean_latency_ms": 2.8911171657964587,
+      "input_sha256": "084cb63748f32072f191a5a41c9d56f0193f69efecae785f2ad1f6e8ec4ceea4",
+      "trace_sha256": "ecab5d71e273a80bca6145ea4382eea013c453016dfbf81e03500a65c0a5c715"
+    },
+    {
+      "arm": "contrast35",
+      "seed": 2965975097,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.006062304378230203,
+          "block": 0.0035019079097538624
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.42,
+            "tilt_deg": 0.0031606206846948016,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.8000000000000003,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 1.6751459255570357e-14
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 7.614537874935195,
+      "mean_latency_ms": 2.8188531568739563,
+      "input_sha256": "9b1c24233a08d123aa918125c73a3cb41a1a69d83d33bfffc84b2eecbe4c50e8",
+      "trace_sha256": "e8456ff05921a29a51057150d5255a0a796f7fd0b38731d0866c1b70dbdd7353"
+    },
+    {
+      "arm": "contrast35",
+      "seed": 3443903293,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.0034905174324601066,
+          "block": 0.002568246805701327
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.48,
+            "tilt_deg": 0.0024064092991673033,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.88,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 3.1384270436021796e-15
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 7.58938516699709,
+      "mean_latency_ms": 2.83465143176727,
+      "input_sha256": "a05bd976d3f4ab2700e4ea1f590f99391cd939ac740c2250050a9d73d88be94e",
+      "trace_sha256": "44cd1f4d27bd56b9752a0a6610bc80b525a17179dd4dab3453c0321c144b3268"
+    },
+    {
+      "arm": "contrast35",
+      "seed": 2723058412,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.005823787494167964,
+          "block": 0.00197647387731028
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.52,
+            "tilt_deg": 0.004044198695395024,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.8200000000000003,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 3.169173855768482e-16
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 7.623411416076124,
+      "mean_latency_ms": 2.8266831301152706,
+      "input_sha256": "04212798e4b016339432183bc71f32b840ec913f5b2c75697482dc3668f800a9",
+      "trace_sha256": "dec173613b555baad142b0baeb2c7ea3a2b952416dec2c4cf1858e21c392f0de"
+    },
+    {
+      "arm": "contrast35",
+      "seed": 2361849989,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.007250766070547112,
+          "block": 0.0019895182448617394
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.46,
+            "tilt_deg": 0.0027213620809754258,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.84,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 3.828186855076327e-15
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 7.860216042026877,
+      "mean_latency_ms": 2.9705926408059895,
+      "input_sha256": "075b6ef8de5baf56d87e889969b7d98c78a2df6206716d03147c262c8c52dee8",
+      "trace_sha256": "2ad26f97b8ee599b7b7d21f4bcfdcbe58f24ccc755859830cac855b96e064002"
+    },
+    {
+      "arm": "contrast35",
+      "seed": 2587782587,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.001942042196887786,
+          "block": 0.0038961544303063467
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.5,
+            "tilt_deg": 0.0037217733462639206,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.8200000000000003,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 1.7395430262209293e-14
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 7.939394083805382,
+      "mean_latency_ms": 2.9933497777674347,
+      "input_sha256": "a303d472bd55d7753c182e61a87444471975f5ed8bf21c00e1c19bcbf76ae41a",
+      "trace_sha256": "ea3f71ae485e027d6d0bc231e064801a2dec20d216eee6842e230f6e1a27ccd1"
+    },
+    {
+      "arm": "teal26",
+      "seed": 2916054479,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.0028177243064879207,
+          "block": 0.0026305912015400796
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.52,
+            "tilt_deg": 0.003044284230403095,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.88,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 1.193748882260114e-15
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 7.981250625103712,
+      "mean_latency_ms": 3.3811724884435534,
+      "input_sha256": "65c33cdb75ab2071fec9813fcf9cce11a7e855ef13ba09009e85eecc97c8b2e4",
+      "trace_sha256": "fca3887ed2ff8495740204b9b48872e79b287d2ba3709c6c59ad6821b8a36988"
+    },
+    {
+      "arm": "teal26",
+      "seed": 2931999748,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.0045343614177101995,
+          "block": 0.0009506062887074425
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.52,
+            "tilt_deg": 0.005692562086940214,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.88,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 3.4384565921824254e-16
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 8.056157167069614,
+      "mean_latency_ms": 3.414133048383519,
+      "input_sha256": "2c3d3cfbd4b3d6cc23769c2c48f3d6304235f1b5b543029f8934d9c6d162aa0e",
+      "trace_sha256": "7db107dea0df39b0d3834edbb7fd83b3077b614db7d51c7ab2996d92127a05c2"
+    },
+    {
+      "arm": "teal26",
+      "seed": 2513471663,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.005289159151758075,
+          "block": 0.002240674223443495
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.5,
+            "tilt_deg": 0.004172581970054745,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.88,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 4.077536133061579e-15
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 7.945383624872193,
+      "mean_latency_ms": 3.313113570213318,
+      "input_sha256": "fabfa5105eb22bd448680fdbea0b98fa3a5ecea6da917641f704c19ebd62cab7",
+      "trace_sha256": "d03fe1d3026415efc95681699b0d9cfd728928e8d3b23911c3854ee681ca0570"
+    },
+    {
+      "arm": "teal26",
+      "seed": 4038962869,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.0022007820230028714,
+          "block": 0.00015407105015850312
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.52,
+            "tilt_deg": 0.0030330584864887624,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.88,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 4.815290078926159e-14
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 8.025257166940719,
+      "mean_latency_ms": 3.4573057198431343,
+      "input_sha256": "370f9ded5759d46bafa53f91c964ce882da062502105527aa67165edd87a2352",
+      "trace_sha256": "0d857dff0bbfd8a0458877ef9e34f17ad6ea54ae1952c57ee3106a15721fe2b7"
+    },
+    {
+      "arm": "teal26",
+      "seed": 3087713929,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.003933347346125689,
+          "block": 0.002362830360712639
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.48,
+            "tilt_deg": 0.0021059863393656027,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.88,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 7.446398528873711e-16
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 7.944636709056795,
+      "mean_latency_ms": 3.3651403468102217,
+      "input_sha256": "4613d16351db3be974047c423d6a8d6a9bdd40166953fb8787905dd16b2c3aa7",
+      "trace_sha256": "caa91cd6e67c7cdc4b2a449b78348b655ba043ed008024397f0970310901c93c"
+    },
+    {
+      "arm": "teal26",
+      "seed": 2220389081,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.006557847547693257,
+          "block": 0.0050325488383903575
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.52,
+            "tilt_deg": 0.0043028989027698574,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.8000000000000003,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 2.461699405638775e-15
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 7.841064875014126,
+      "mean_latency_ms": 3.2489520334638655,
+      "input_sha256": "3ae62afa633442c57fa15337dd257e6143efe4b47c2ae40fdf0cf9da399d3f9b",
+      "trace_sha256": "8084b45c646c068bfcdaf4cfcd589d213689a4f9069f1436f59b744fd6278ded"
+    },
+    {
+      "arm": "teal26",
+      "seed": 2615970696,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.001837619589110071,
+          "block": 0.0005775373552899381
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.48,
+            "tilt_deg": 0.00495863141696922,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.8000000000000003,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 6.111020243696864e-16
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 5.962019124999642,
+      "mean_latency_ms": 2.3151113661006093,
+      "input_sha256": "77d88920e3f932d4df83a3c3511d4508fd03d4462acbe7a963c40f15fbf1beb0",
+      "trace_sha256": "df61149df81adbbb5f4627479b0b7526f1e5f6499ee4d45dd33e98648fa4ecd5"
+    },
+    {
+      "arm": "teal26",
+      "seed": 2775073264,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.005102520313653811,
+          "block": 0.0046125025375389145
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.42,
+            "tilt_deg": 0.001851756902495897,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.8000000000000003,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 9.539589859664242e-16
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 5.995591541053727,
+      "mean_latency_ms": 2.330867996206507,
+      "input_sha256": "152ed5573bb2616327be20572b4eb55d770ac8ff1696936ebd4dc07d687deaf4",
+      "trace_sha256": "d13bd1f510634aa9353f9a6473a2232d9796425caaaf60c62df0f1e5b24b2b22"
+    },
+    {
+      "arm": "teal26",
+      "seed": 2147661866,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.003172026073578356,
+          "block": 0.0007094986845052194
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.48,
+            "tilt_deg": 0.002268982616449692,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.7800000000000002,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 2.416592779920249e-17
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 6.006603707792237,
+      "mean_latency_ms": 2.3421428583096713,
+      "input_sha256": "b09fb146676d099ca856d56e61f40956eb66c9a37524718816fc9af2ef8f67d2",
+      "trace_sha256": "9e61d617aca32fb63b75be91013b952b0ed1327cb46ee87e38729887459a3eb5"
+    },
+    {
+      "arm": "teal26",
+      "seed": 2478356155,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.0031149472023560562,
+          "block": 0.0011917672081707712
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.46,
+            "tilt_deg": 0.003439772542024996,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.7800000000000002,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 5.613815388257794e-16
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 5.873969500185922,
+      "mean_latency_ms": 2.2473530599381775,
+      "input_sha256": "79d38b910eef71441acdf09578d29790f7052155e162de0fbd34be00149a7099",
+      "trace_sha256": "213bec9c58665e16e80b1327e909b4df8610e5be08ecf4b038b94be263cc85d4"
+    },
+    {
+      "arm": "teal26",
+      "seed": 2968184402,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.004468292623319136,
+          "block": 7.501996307455655e-05
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.52,
+            "tilt_deg": 0.00498878600716936,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.8000000000000003,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 2.1452272194724743e-14
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 5.987952874973416,
+      "mean_latency_ms": 2.329652160173282,
+      "input_sha256": "ada3a4ad1a2d66122e4785edf3ab38ec411aee2d721ed76db821bd5d704556a3",
+      "trace_sha256": "e4ea075b42b93cd91054653aa4187f2660fe8acd1a10e94acab462a5534f1f3c"
+    },
+    {
+      "arm": "teal26",
+      "seed": 3907616438,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.007109783654905264,
+          "block": 0.005391853500163415
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.46,
+            "tilt_deg": 0.0038317584776114567,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.86,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 6.717237419428655e-14
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 5.976907999953255,
+      "mean_latency_ms": 2.3075271195266396,
+      "input_sha256": "a3fbe43b189251d7902497d3d00d7a71813660ccca00435c978496998c5898e5",
+      "trace_sha256": "06363f965f30c940c566d3f38019cda676770587cda78df5a0277b579b39b126"
+    },
+    {
+      "arm": "teal26",
+      "seed": 3993503475,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.003579514629343133,
+          "block": 0.0024881079961437424
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.48,
+            "tilt_deg": 0.003919416401298274,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.86,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 6.866125130859068e-16
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 6.001235832925886,
+      "mean_latency_ms": 2.2780375846195966,
+      "input_sha256": "2002b25ea7ae02fad94acfa5ca4ef3f8aa2023b9009659c67435b2bbfa34d110",
+      "trace_sha256": "bd7bd842b88ee71d8f3ff2dd73905a0d40a48b656a526aae58a5296853a04a5b"
+    },
+    {
+      "arm": "teal26",
+      "seed": 2965975097,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.006062304378230203,
+          "block": 0.0035019079097538624
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.42,
+            "tilt_deg": 0.0031606206846948016,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.8000000000000003,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 1.6751459255570357e-14
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 5.609345417004079,
+      "mean_latency_ms": 1.945179481524974,
+      "input_sha256": "6207ceb85efcb452f6653e5a5f912c8294ec8b011d9743354ede6de676d54f7b",
+      "trace_sha256": "d0be8b7d285bafd368e19a0080386276fdc7ae852bbe04583c7713274cdd0d8b"
+    },
+    {
+      "arm": "teal26",
+      "seed": 3443903293,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.0034905174324601066,
+          "block": 0.002568246805701327
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.48,
+            "tilt_deg": 0.0024064092991673033,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.88,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 3.1384270436021796e-15
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 6.142525749979541,
+      "mean_latency_ms": 2.315598336281255,
+      "input_sha256": "54983f121488ece76fb4fdb919df3a59de16ee1025e30c49828af0777aef2798",
+      "trace_sha256": "973a471ace47a02fcf2b23a9475180b73be245acb96d4723c2f5406903c83c22"
+    },
+    {
+      "arm": "teal26",
+      "seed": 2723058412,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.005823787494167964,
+          "block": 0.00197647387731028
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.52,
+            "tilt_deg": 0.004044198695395024,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.8200000000000003,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 3.169173855768482e-16
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 6.151302541838959,
+      "mean_latency_ms": 2.319222377613187,
+      "input_sha256": "3afdf5825645aa5ca3b147e3990223bdd12a18dcd2cc987d059c62849f1a6a81",
+      "trace_sha256": "c282358bc5cad9e6bdfdaadf335a9c33147eae7dd02f0d69d6435e82287680bc"
+    },
+    {
+      "arm": "teal26",
+      "seed": 2361849989,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.007250766070547112,
+          "block": 0.0019895182448617394
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.46,
+            "tilt_deg": 0.0027213620809754258,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.84,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 3.828186855076327e-15
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 6.195316708181053,
+      "mean_latency_ms": 2.3234981428831816,
+      "input_sha256": "0ae818ff96bf712b9e141819029e301525d5c415e97eb53fe4f3e72e5318db28",
+      "trace_sha256": "ef54aa2d4142d467ddfb6504333805963b38f1b8811796ea3c97ba8c0697a01d"
+    },
+    {
+      "arm": "teal26",
+      "seed": 2587782587,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.001942042196887786,
+          "block": 0.0038961544303063467
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.5,
+            "tilt_deg": 0.0037217733462639206,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.8200000000000003,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 1.7395430262209293e-14
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 6.2113085829187185,
+      "mean_latency_ms": 2.320516128325835,
+      "input_sha256": "3bd6cfc3efe5841c80d004a54cdbf605a58b3db945b51187dd6ace89e36fcc18",
+      "trace_sha256": "95bbe92c4d0d61ab6033026bca0ca08955ad0561f01038f5066de3cd903f42f9"
+    },
+    {
+      "arm": "teal26_contrast35",
+      "seed": 2916054479,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.0028177243064879207,
+          "block": 0.0026305912015400796
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.52,
+            "tilt_deg": 0.003044284230403095,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.88,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 1.193748882260114e-15
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 8.998335083015263,
+      "mean_latency_ms": 3.491083431756124,
+      "input_sha256": "e7bb9416e49464869b4959a7ca54274df67dd0b05d5cfe07750c40fba42b7b7a",
+      "trace_sha256": "521a0809ec2d67ba76f2decca9b88ada2a90387b9338b74d538dc3569cfb5f06"
+    },
+    {
+      "arm": "teal26_contrast35",
+      "seed": 2931999748,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.0045343614177101995,
+          "block": 0.0009506062887074425
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.52,
+            "tilt_deg": 0.005692562086940214,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.88,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 3.4384565921824254e-16
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 9.290382708190009,
+      "mean_latency_ms": 3.4088190195616335,
+      "input_sha256": "fa55ff0504598f7a25a61de9fbb4a95c0952fb9e008154ecd2d1eae786069970",
+      "trace_sha256": "c5c87633a1536a80c8d783c6bdbf2072276ae51bf6fb3779df70795cde3ecadc"
+    },
+    {
+      "arm": "teal26_contrast35",
+      "seed": 2513471663,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.005289159151758075,
+          "block": 0.002240674223443495
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.5,
+            "tilt_deg": 0.004172581970054745,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.88,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 4.077536133061579e-15
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 9.372288834070787,
+      "mean_latency_ms": 3.388285752153024,
+      "input_sha256": "750b9d6a173ab3621bf40f7b02176c1544bf97a9f3296d03269bad93080d8b58",
+      "trace_sha256": "0f8283302e8ff6591f95032c28f2529c9539fa5c2163074f9037a59b749342e3"
+    },
+    {
+      "arm": "teal26_contrast35",
+      "seed": 4038962869,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.0022007820230028714,
+          "block": 0.00015407105015850312
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.52,
+            "tilt_deg": 0.0030330584864887624,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.88,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 4.815290078926159e-14
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 9.27517433394678,
+      "mean_latency_ms": 3.357005032012239,
+      "input_sha256": "68557d066ea40e10679702f10c8c08c3178d2c26d8b3c2c12bb5e82950c5d5ff",
+      "trace_sha256": "132608518b4b6c20ed5e56e61a7187921c024176ceac45390c9d1fde3bee307d"
+    },
+    {
+      "arm": "teal26_contrast35",
+      "seed": 3087713929,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.003933347346125689,
+          "block": 0.002362830360712639
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.48,
+            "tilt_deg": 0.0021059863393656027,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.88,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 7.446398528873711e-16
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 9.461758291115984,
+      "mean_latency_ms": 3.531092492165044,
+      "input_sha256": "55a7fe2f2bf471cd7627493bd30ee930a3cec82ef46620391eb6a4a666510e39",
+      "trace_sha256": "921d39538e0b223a3b878d36bcdd2ecf6543493cce6dd81fee10ae42d96e323c"
+    },
+    {
+      "arm": "teal26_contrast35",
+      "seed": 2220389081,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.006557847547693257,
+          "block": 0.0050325488383903575
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.52,
+            "tilt_deg": 0.0043028989027698574,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.8000000000000003,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 2.461699405638775e-15
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 9.415424667065963,
+      "mean_latency_ms": 3.431124603142962,
+      "input_sha256": "865245eb272dfcaf9e3f8c29968fd89d3ddab18adfc6b63069854e4433989d73",
+      "trace_sha256": "87c8468c13c0bda8ef45107273d02fde1ff882cc28c0c6bff3e04412fa8fd7c6"
+    },
+    {
+      "arm": "teal26_contrast35",
+      "seed": 2615970696,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.001837619589110071,
+          "block": 0.0005775373552899381
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.48,
+            "tilt_deg": 0.00495863141696922,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.8000000000000003,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 6.111020243696864e-16
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 6.325632042018697,
+      "mean_latency_ms": 2.0204210493247956,
+      "input_sha256": "a2e894bc269f14730b6a22898f87e6c98d0e78cfe3edee54499041e803549b1a",
+      "trace_sha256": "0040d62fdc948571a67aaca59ff9fa7418be6a52ce9d75a0b68e6b2006671634"
+    },
+    {
+      "arm": "teal26_contrast35",
+      "seed": 2775073264,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.005102520313653811,
+          "block": 0.0046125025375389145
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.42,
+            "tilt_deg": 0.001851756902495897,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.8000000000000003,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 9.539589859664242e-16
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 7.088945332914591,
+      "mean_latency_ms": 2.4508978829253465,
+      "input_sha256": "9d5dbf1082e00e2ce1d4a62cd1dfa499733622acfa9ec4a2456c09837af171d4",
+      "trace_sha256": "2327e0b53576aa3cb10d79c9e2d2f977956c4c2c0976610c6805be927fd4add4"
+    },
+    {
+      "arm": "teal26_contrast35",
+      "seed": 2147661866,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.003172026073578356,
+          "block": 0.0007094986845052194
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.48,
+            "tilt_deg": 0.002268982616449692,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.7800000000000002,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 2.416592779920249e-17
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 7.0429771658964455,
+      "mean_latency_ms": 2.43664962076582,
+      "input_sha256": "96edffe9afcadbdbcc84040a46f173ad730f2a4ba7a7e5c37a9d00c6b35cb533",
+      "trace_sha256": "8fafe4e6f33a6d6a0c03b557e44eb8c2c66ef052be18632c0e63a24afd7ad9b0"
+    },
+    {
+      "arm": "teal26_contrast35",
+      "seed": 2478356155,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.0031149472023560562,
+          "block": 0.0011917672081707712
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.46,
+            "tilt_deg": 0.003439772542024996,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.7800000000000002,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 5.613815388257794e-16
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 7.205535958055407,
+      "mean_latency_ms": 2.489838954526931,
+      "input_sha256": "b4fe5e58cf43f40d90886e0eb77354fa656375a6cb3c65e79b4b6a6dbf8e8ebe",
+      "trace_sha256": "3711932779bb77ee6b522ae341436b6c0af209735ebe16664b3dbd8fa87f4c93"
+    },
+    {
+      "arm": "teal26_contrast35",
+      "seed": 2968184402,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.004468292623319136,
+          "block": 7.501996307455655e-05
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.52,
+            "tilt_deg": 0.00498878600716936,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.8000000000000003,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 2.1452272194724743e-14
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 7.254581250017509,
+      "mean_latency_ms": 2.4870751439593732,
+      "input_sha256": "86267b8d6e40934e08d406577028b3ca6d1ea700dcc4e375d5eb38c69c766a8f",
+      "trace_sha256": "5878cc784b75598939d476e86c71a72496a636631c34079948ed889855b3c053"
+    },
+    {
+      "arm": "teal26_contrast35",
+      "seed": 3907616438,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.007109783654905264,
+          "block": 0.005391853500163415
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.46,
+            "tilt_deg": 0.0038317584776114567,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.86,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 6.717237419428655e-14
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 7.148740750038996,
+      "mean_latency_ms": 2.6724262887146324,
+      "input_sha256": "54a7b896f8df0f106b0544ae9859ca3aa57db818cbed43f03a76dc2db9eb3c07",
+      "trace_sha256": "b79a12994fef713ab1e8b63f4f9911d4b9f045215954f1c384b12a8d3dc504d5"
+    },
+    {
+      "arm": "teal26_contrast35",
+      "seed": 3993503475,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.003579514629343133,
+          "block": 0.0024881079961437424
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.48,
+            "tilt_deg": 0.003919416401298274,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.86,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 6.866125130859068e-16
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 13.447761665796861,
+      "mean_latency_ms": 7.493683649692684,
+      "input_sha256": "232357f207c2de63f78c224dd49756d046188c877af1aa9f32b797d366690593",
+      "trace_sha256": "c13a16095f5d9b5374cb6cd8be97551a9d90b156d7166ae5cbdf8a6aec143244"
+    },
+    {
+      "arm": "teal26_contrast35",
+      "seed": 2965975097,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.006062304378230203,
+          "block": 0.0035019079097538624
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.42,
+            "tilt_deg": 0.0031606206846948016,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.8000000000000003,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 1.6751459255570357e-14
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 9.542572708800435,
+      "mean_latency_ms": 3.4532840754836798,
+      "input_sha256": "cbbca00094f329b08f5343e01668ddea8150d3c5e4d905510981571a7db7c019",
+      "trace_sha256": "2896dce17707a157769a7a61511f2272a9637e17a2125c73835460477a51abc7"
+    },
+    {
+      "arm": "teal26_contrast35",
+      "seed": 3443903293,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.0034905174324601066,
+          "block": 0.002568246805701327
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.48,
+            "tilt_deg": 0.0024064092991673033,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.88,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 3.1384270436021796e-15
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 9.435547332977876,
+      "mean_latency_ms": 3.3983526211231947,
+      "input_sha256": "4d942963bc5dde33f9e5ccda463645d27162641a84575b9e8214645f558c98d9",
+      "trace_sha256": "b81edf01cdff2c9e8e662b47728a77567b5e979e0f2689ab557ae12fa96dae06"
+    },
+    {
+      "arm": "teal26_contrast35",
+      "seed": 2723058412,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.005823787494167964,
+          "block": 0.00197647387731028
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.52,
+            "tilt_deg": 0.004044198695395024,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.8200000000000003,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 3.169173855768482e-16
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 12.366032167105004,
+      "mean_latency_ms": 6.721872642636299,
+      "input_sha256": "d2af0e5bad3e1d88cd10b7f641826ee3f87f5fa2578707166b290793c5cec718",
+      "trace_sha256": "fd1b2e2d5a39c9858180f05294fecf2ce486d3064c93db9cd94c0990750ef314"
+    },
+    {
+      "arm": "teal26_contrast35",
+      "seed": 2361849989,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.007250766070547112,
+          "block": 0.0019895182448617394
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.46,
+            "tilt_deg": 0.0027213620809754258,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.84,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 3.828186855076327e-15
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 9.523413040908054,
+      "mean_latency_ms": 3.378648203331977,
+      "input_sha256": "5503122ee470c1f7fc1c60665439332ed03f31bc3e2ce009ad4f0ac9f9247a76",
+      "trace_sha256": "025152be7c7cfd92ffa29a13a2f156d88e2c2b9ad62e6536736b14c60e8f0b43"
+    },
+    {
+      "arm": "teal26_contrast35",
+      "seed": 2587782587,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.001942042196887786,
+          "block": 0.0038961544303063467
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.5,
+            "tilt_deg": 0.0037217733462639206,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.8200000000000003,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 1.7395430262209293e-14
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 9.490865165833384,
+      "mean_latency_ms": 3.408022610237822,
+      "input_sha256": "d27a43caee71c497620fc65ed88d2a530f35bf8fbbc52dd03a50d9fdc5e1b44e",
+      "trace_sha256": "293edfcb5d9c0acb8a530aad64440a700bbcf42c717861f25aac7e8878135070"
+    },
+    {
+      "arm": "teal26_white",
+      "seed": 2916054479,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.0028177243064879207,
+          "block": 0.0026305912015400796
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.52,
+            "tilt_deg": 0.003044284230403095,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.88,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 1.193748882260114e-15
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 8.712853584205732,
+      "mean_latency_ms": 3.6875642163213342,
+      "input_sha256": "1ac55e3c26716759079454959b4cc6c3f3989fa064bd5c82bf6b70a0b8c90dec",
+      "trace_sha256": "96e36e374b2fcf2f6fe456b1bd563ef880b5b422cfb8a5ae2f09a8d4f7db0dd5"
+    },
+    {
+      "arm": "teal26_white",
+      "seed": 2931999748,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.0045343614177101995,
+          "block": 0.0009506062887074425
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.52,
+            "tilt_deg": 0.005692562086940214,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.88,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 3.4384565921824254e-16
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 8.79020941699855,
+      "mean_latency_ms": 3.760523627512157,
+      "input_sha256": "f6a712ec0f92d20ed6053e887f151bcf6d265fd73b2f8aaad3bde8af221ac53d",
+      "trace_sha256": "86fdbc92e65901b13ed3794e49b89663524dd0e38c6e047d561069b5baf09166"
+    },
+    {
+      "arm": "teal26_white",
+      "seed": 2513471663,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.005289159151758075,
+          "block": 0.002240674223443495
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.5,
+            "tilt_deg": 0.004172581970054745,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.88,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 4.077536133061579e-15
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 8.80316129187122,
+      "mean_latency_ms": 3.688387430505827,
+      "input_sha256": "f2325db9e29dd94511b3fd00026ac7672cd163e1cc1476d851c9f362239666f6",
+      "trace_sha256": "208afe838489b7511dcd69230332fc4e7c20d5e7c7f9d60b8324cac2f3ba0108"
+    },
+    {
+      "arm": "teal26_white",
+      "seed": 4038962869,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.0022007820230028714,
+          "block": 0.00015407105015850312
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.52,
+            "tilt_deg": 0.0030330584864887624,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.88,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 4.815290078926159e-14
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 8.735023709014058,
+      "mean_latency_ms": 3.64988573663868,
+      "input_sha256": "1a94caacdb447775c931fb02e707b64f15953a10a70e8f6527e54360262041b3",
+      "trace_sha256": "555bf361671595aae2429f2652d763cc65446585ae901d0a157f873ddce72d29"
+    },
+    {
+      "arm": "teal26_white",
+      "seed": 3087713929,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.003933347346125689,
+          "block": 0.002362830360712639
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.48,
+            "tilt_deg": 0.0021059863393656027,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.88,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 7.446398528873711e-16
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 8.57410466694273,
+      "mean_latency_ms": 3.620696554193273,
+      "input_sha256": "dab50851048e4e1c7fd846c85c536d5fec2496a77ecd63f0bce4d71d12040660",
+      "trace_sha256": "72b92f6b8c5a52e034aedffb464f98590064ae7446ad17f0b6efa0ceb940089a"
+    },
+    {
+      "arm": "teal26_white",
+      "seed": 2220389081,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.006557847547693257,
+          "block": 0.0050325488383903575
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.52,
+            "tilt_deg": 0.0043028989027698574,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.8000000000000003,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 2.461699405638775e-15
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 7.959102208027616,
+      "mean_latency_ms": 3.978121330961585,
+      "input_sha256": "388084569055c88b031d3ca8f2199149e35ae65c54bcbe0daefdf082cb118bbf",
+      "trace_sha256": "59a12a3d77c3eb35b0edce856f3430e63d955204d7d79b252363f5e3f65349e1"
+    },
+    {
+      "arm": "teal26_white",
+      "seed": 2615970696,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.001837619589110071,
+          "block": 0.0005775373552899381
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.48,
+            "tilt_deg": 0.00495863141696922,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.8000000000000003,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 6.111020243696864e-16
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 8.33790570916608,
+      "mean_latency_ms": 4.295822316780686,
+      "input_sha256": "7fbab7a31ba90b59230b3cf0b03754935e3fcd9ccd90adf1d014cc9eeeb16acc",
+      "trace_sha256": "38e62cfcc6b67943f537158c37bc679295f850d5f45c16a9878ae09dc88421d4"
+    },
+    {
+      "arm": "teal26_white",
+      "seed": 2775073264,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.005102520313653811,
+          "block": 0.0046125025375389145
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.42,
+            "tilt_deg": 0.001851756902495897,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.8000000000000003,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 9.539589859664242e-16
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 8.258938292041421,
+      "mean_latency_ms": 3.312511532800272,
+      "input_sha256": "48c8dad72f911f08199cc9da7e648cffbfb9684494aff38d654a539463ec1dff",
+      "trace_sha256": "edf85cfa7a1ac292cb9513db47dc6168259483575bc2f87d96ed6de07aa92900"
+    },
+    {
+      "arm": "teal26_white",
+      "seed": 2147661866,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.003172026073578356,
+          "block": 0.0007094986845052194
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.48,
+            "tilt_deg": 0.002268982616449692,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.7800000000000002,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 2.416592779920249e-17
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 8.396359249949455,
+      "mean_latency_ms": 3.406691104406491,
+      "input_sha256": "76d7705ac5346fb4db40ed54a3937f2fa27a7ed11f5d7111a199ce3a0a25c2da",
+      "trace_sha256": "56b5c79456c2e4595d060c4d0acd234ec51e4784016881329a3b65fc4368d419"
+    },
+    {
+      "arm": "teal26_white",
+      "seed": 2478356155,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.0031149472023560562,
+          "block": 0.0011917672081707712
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.46,
+            "tilt_deg": 0.003439772542024996,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.7800000000000002,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 5.613815388257794e-16
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 8.167350917123258,
+      "mean_latency_ms": 3.2849148651584983,
+      "input_sha256": "64d2be303ddb3a36b0038ba6975a401a21bd527659bc9126d8f3b4a28807cce0",
+      "trace_sha256": "c1386e0f9130808d7135a322ba9d53d81c427ed9186b969c4a51f6ed6418b592"
+    },
+    {
+      "arm": "teal26_white",
+      "seed": 2968184402,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.004468292623319136,
+          "block": 7.501996307455655e-05
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.52,
+            "tilt_deg": 0.00498878600716936,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.8000000000000003,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 2.1452272194724743e-14
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 8.347940749954432,
+      "mean_latency_ms": 3.382876012707129,
+      "input_sha256": "887c90a1344d24e5a9edc7a073c1e638b3eba9f2c9671fdb9eb5543f413bb9d5",
+      "trace_sha256": "78005cfb3e1d1df3ef0507bf79237636784c2dc51aa04b3448e5006c9b8ec282"
+    },
+    {
+      "arm": "teal26_white",
+      "seed": 3907616438,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.007109783654905264,
+          "block": 0.005391853500163415
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.46,
+            "tilt_deg": 0.0038317584776114567,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.86,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 6.717237419428655e-14
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 8.430907333036885,
+      "mean_latency_ms": 3.3924183659255505,
+      "input_sha256": "a77bb6a933519ba100b649f7cf78c06da4c1e2f8be1fe371e34994619f66e306",
+      "trace_sha256": "51ea9b922fd9ff28f92b76a5728c83de60f396ab69acfa8e5ac94338218fd282"
+    },
+    {
+      "arm": "teal26_white",
+      "seed": 3993503475,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.003579514629343133,
+          "block": 0.0024881079961437424
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.48,
+            "tilt_deg": 0.003919416401298274,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.86,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 6.866125130859068e-16
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 9.137508667074144,
+      "mean_latency_ms": 5.029267319245264,
+      "input_sha256": "4d360fbc2f5f00814987d772e032e1afd80fbab76c08b29a4cabb90562c168eb",
+      "trace_sha256": "cf30a45863ed931f8643d93530d7a6a878252b5e6b9bd496d3c09fc331e63724"
+    },
+    {
+      "arm": "teal26_white",
+      "seed": 2965975097,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.006062304378230203,
+          "block": 0.0035019079097538624
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.42,
+            "tilt_deg": 0.0031606206846948016,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.8000000000000003,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 1.6751459255570357e-14
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 9.260124540887773,
+      "mean_latency_ms": 3.9990978327114135,
+      "input_sha256": "aae951f3783bba42c4541ec7989ad23d63cea50aa007505b13680c85daef7b5f",
+      "trace_sha256": "8a13b41a8fc94f0c24dda478c08a55d41b7e6610e43f580dd0843d136564dcae"
+    },
+    {
+      "arm": "teal26_white",
+      "seed": 3443903293,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.0034905174324601066,
+          "block": 0.002568246805701327
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.48,
+            "tilt_deg": 0.0024064092991673033,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.88,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 3.1384270436021796e-15
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 8.992783625144511,
+      "mean_latency_ms": 3.7908518565818667,
+      "input_sha256": "b26c7b641116945b921e888bdbcedeffc1656a035f5737a1b32ccc196cc34601",
+      "trace_sha256": "1e33e907028c9f0b187d8c5c5685e42b9b0747825a97e6e407649fa1ce491c81"
+    },
+    {
+      "arm": "teal26_white",
+      "seed": 2723058412,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.005823787494167964,
+          "block": 0.00197647387731028
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.52,
+            "tilt_deg": 0.004044198695395024,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.8200000000000003,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 3.169173855768482e-16
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 8.934818666893989,
+      "mean_latency_ms": 3.78069227328524,
+      "input_sha256": "58890d65426f0109f3b792ea184fb845250fbde7d39410fbf13031a99b4aaa7c",
+      "trace_sha256": "440b1cd165e6047bbb6f98d07dc01a3f10c441e97b81bdf683cb617ca462169f"
+    },
+    {
+      "arm": "teal26_white",
+      "seed": 2361849989,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.007250766070547112,
+          "block": 0.0019895182448617394
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.46,
+            "tilt_deg": 0.0027213620809754258,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.84,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 3.828186855076327e-15
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 8.996005540946499,
+      "mean_latency_ms": 3.874339085770771,
+      "input_sha256": "f2b8340e3d9df9ad8ad75bd4f8e3b97a30f4e44ad6575425669679ae62f63809",
+      "trace_sha256": "4e4d9397459dbe4fdea05b26f31ddfd5c1f1799a73a24aa8f1ea24a44dd0e8bd"
+    },
+    {
+      "arm": "teal26_white",
+      "seed": 2587782587,
+      "score": {
+        "success": true,
+        "position_error_m": {
+          "vial": 0.001942042196887786,
+          "block": 0.0038961544303063467
+        },
+        "violations": [],
+        "objects": {
+          "vial": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 12.5,
+            "tilt_deg": 0.0037217733462639206,
+            "yaw_error_deg": null
+          },
+          "block": {
+            "grasped": true,
+            "in_slot": true,
+            "released": true,
+            "released_over_target": true,
+            "stable_s": 3.8200000000000003,
+            "tilt_deg": 0.0,
+            "yaw_error_deg": 1.7395430262209293e-14
+          }
+        },
+        "steps": 1000,
+        "collision_ticks": 0,
+        "version": "T01-dev-1"
+      },
+      "elapsed_s": 8.845074292039499,
+      "mean_latency_ms": 3.707787739811465,
+      "input_sha256": "c11120ba3f8dfdd60f7280e2206932c2e6efbb15b7ba5bb3dc3c222d917c74e1",
+      "trace_sha256": "c0c1a169a14ed349f9af1d5e0622b63e53efbda5f12e534fbcb2e163d83064e9"
+    }
+  ],
+  "views": [
+    {
+      "bounds": [
+        215,
+        238,
+        238,
+        272
+      ],
+      "distractor_xy": [
+        258,
+        255
+      ],
+      "side": "left",
+      "clean_sha256": "09f9123d0c032981d89ac3210ff44dffce8a00b3d34307f4d149b364b420635a"
+    },
+    {
+      "bounds": [
+        241,
+        229,
+        263,
+        265
+      ],
+      "distractor_xy": [
+        283,
+        247
+      ],
+      "side": "right",
+      "clean_sha256": "f8369afe942fc50c9d10b29f5614f72c54c6c131afff0a1346d612f4247406b2"
+    },
+    {
+      "bounds": [
+        239,
+        238,
+        260,
+        271
+      ],
+      "distractor_xy": [
+        280,
+        254
+      ],
+      "side": "left",
+      "clean_sha256": "7afcd23484a909a17873940c46faa7234af489a31f3bc1574c19106f3d67390a"
+    },
+    {
+      "bounds": [
+        235,
+        227,
+        256,
+        262
+      ],
+      "distractor_xy": [
+        276,
+        244
+      ],
+      "side": "right",
+      "clean_sha256": "e781d6fbdb222f8fe0c54faf3e5e71e4585547950f6984440b712c3489343b84"
+    },
+    {
+      "bounds": [
+        249,
+        237,
+        269,
+        269
+      ],
+      "distractor_xy": [
+        289,
+        253
+      ],
+      "side": "left",
+      "clean_sha256": "ed5b80764a447aee82d637859d1fb297c25bcf471f9b63abd0de9fbe5353e32d"
+    },
+    {
+      "bounds": [
+        228,
+        231,
+        252,
+        266
+      ],
+      "distractor_xy": [
+        272,
+        248
+      ],
+      "side": "right",
+      "clean_sha256": "8c585926fb2652955716008799d4d051479a73eb41efe42e9751c0dbfe696997"
+    },
+    {
+      "bounds": [
+        233,
+        226,
+        257,
+        261
+      ],
+      "distractor_xy": [
+        277,
+        243
+      ],
+      "side": "left",
+      "clean_sha256": "5a3c824cdaa65c9f7fa00ad0268f4b2f0b602289dd1f2df07527f9ea0b707932"
+    },
+    {
+      "bounds": [
+        215,
+        240,
+        242,
+        275
+      ],
+      "distractor_xy": [
+        262,
+        257
+      ],
+      "side": "right",
+      "clean_sha256": "75b5ec34643fb86fe1b76f7237a9ac983938bc0e650f3cc1264e1405d62edb41"
+    },
+    {
+      "bounds": [
+        247,
+        231,
+        272,
+        267
+      ],
+      "distractor_xy": [
+        292,
+        249
+      ],
+      "side": "left",
+      "clean_sha256": "245d67f0e79d8bdef93cd240e3c7f917c75ed84c184b2ec99707d5179941f920"
+    },
+    {
+      "bounds": [
+        234,
+        228,
+        260,
+        266
+      ],
+      "distractor_xy": [
+        280,
+        247
+      ],
+      "side": "right",
+      "clean_sha256": "633472df2976a93ae34c739aed288b9bc8880f738dacb89be66430eb49183881"
+    },
+    {
+      "bounds": [
+        255,
+        239,
+        282,
+        277
+      ],
+      "distractor_xy": [
+        235,
+        258
+      ],
+      "side": "left",
+      "clean_sha256": "1ec1d39256152f37e660c7ace4ced5e7388b51ab0cfd54fac4af70497f4e9be2"
+    },
+    {
+      "bounds": [
+        222,
+        233,
+        244,
+        265
+      ],
+      "distractor_xy": [
+        264,
+        249
+      ],
+      "side": "right",
+      "clean_sha256": "e0ff207eacfe437d5512a3fe0f931872079ec2bc0b0ae80005dcdfe7d91636de"
+    },
+    {
+      "bounds": [
+        225,
+        226,
+        246,
+        260
+      ],
+      "distractor_xy": [
+        266,
+        243
+      ],
+      "side": "left",
+      "clean_sha256": "c73f0bf5a0e9906dc9fdae1a4c62efdeeb4de0fa09c05a5e52b17e64d6fd4e75"
+    },
+    {
+      "bounds": [
+        249,
+        229,
+        276,
+        263
+      ],
+      "distractor_xy": [
+        296,
+        246
+      ],
+      "side": "right",
+      "clean_sha256": "ab58c06884b642508518c9d4b9d7c7c28e9afeb5db5de11dfd1bf7d4589592f7"
+    },
+    {
+      "bounds": [
+        226,
+        226,
+        248,
+        258
+      ],
+      "distractor_xy": [
+        268,
+        242
+      ],
+      "side": "left",
+      "clean_sha256": "c3f8c6adb8917e3a4a067527fd52a058c62aa94ec4bd61242e3e71d708976c32"
+    },
+    {
+      "bounds": [
+        249,
+        228,
+        272,
+        263
+      ],
+      "distractor_xy": [
+        292,
+        245
+      ],
+      "side": "right",
+      "clean_sha256": "5c59cb59717efb05eed3ad7cec45732effec8764bfa9d147daedc5d84e3f757a"
+    },
+    {
+      "bounds": [
+        215,
+        228,
+        238,
+        262
+      ],
+      "distractor_xy": [
+        258,
+        245
+      ],
+      "side": "left",
+      "clean_sha256": "0f70cb08b5a09dac6162e87835b91b43ec76891f177ba34582b30eaaaa5318d3"
+    },
+    {
+      "bounds": [
+        221,
+        235,
+        247,
+        270
+      ],
+      "distractor_xy": [
+        267,
+        252
+      ],
+      "side": "right",
+      "clean_sha256": "d5753fa9aa4c26c62c7e02f3c585cec6f7da17108db821c29a8e32347ba3768a"
+    }
+  ],
+  "wall_s": 153.349328833865
+}

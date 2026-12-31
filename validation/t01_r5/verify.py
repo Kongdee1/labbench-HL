@@ -46,6 +46,7 @@ def verify(root, report):
     if (root / "policy.py").read_bytes() != frozen().source:
         raise ValueError("Snapshot mismatch")
     clean = {}
+    clean_actions = {}
     rows = []
     for trial in record["trials"]:
         arm, seed = trial["arm"], trial["seed"]
@@ -95,9 +96,14 @@ def verify(root, report):
                 raise ValueError(f"Observation pairing mismatch: {trace}")
         elif n >= TICK or not data["abort"]:
             raise ValueError(f"Missing camera frame: {trace}")
+        # Post-hoc description only. Paired actions do not affect any grade.
+        if arm == "clean":
+            clean_actions[seed] = data["actions"]
         rows.append(
             dict(
-                diagnostics(data, score, view), collision_ticks=score["collision_ticks"]
+                diagnostics(data, score, view),
+                collision_ticks=score["collision_ticks"],
+                same_actions_as_clean=int(data["actions"] == clean_actions[seed]),
             )
         )
     return rows
@@ -146,6 +152,7 @@ def summarize(rows):
                 r["block_command"] - r["block_grasp"] for r in group
             ),
             collision_ticks=sum(r["collision_ticks"] for r in group),
+            same_actions_as_clean=sum(r["same_actions_as_clean"] for r in group),
             timeouts=sum("timeout" in r["violations"].split("|") for r in group),
             other_violations=sum(
                 bool(set(r["violations"].split("|")) - {"", "timeout"}) for r in group
