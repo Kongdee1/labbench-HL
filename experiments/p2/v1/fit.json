@@ -1,0 +1,211 @@
+{
+  "parts": 27,
+  "pairs": 351,
+  "penetration": [],
+  "touch": [
+    [
+      "deck",
+      "post-1_-1"
+    ],
+    [
+      "deck",
+      "post-1_1"
+    ],
+    [
+      "deck",
+      "post1_-1"
+    ],
+    [
+      "deck",
+      "post1_1"
+    ],
+    [
+      "post-1_-1",
+      "side-1"
+    ],
+    [
+      "post-1_1",
+      "side-1"
+    ],
+    [
+      "side-1",
+      "Y-1"
+    ],
+    [
+      "side-1",
+      "Ymotor-1"
+    ],
+    [
+      "Y-1",
+      "Ymotor-1"
+    ],
+    [
+      "Y-1",
+      "foot-1"
+    ],
+    [
+      "foot-1",
+      "cross"
+    ],
+    [
+      "post1_-1",
+      "side1"
+    ],
+    [
+      "post1_1",
+      "side1"
+    ],
+    [
+      "side1",
+      "Y1"
+    ],
+    [
+      "side1",
+      "Ymotor1"
+    ],
+    [
+      "Y1",
+      "Ymotor1"
+    ],
+    [
+      "Y1",
+      "foot1"
+    ],
+    [
+      "foot1",
+      "cross"
+    ],
+    [
+      "cross",
+      "X"
+    ],
+    [
+      "cross",
+      "Xmotor"
+    ],
+    [
+      "X",
+      "Xmotor"
+    ],
+    [
+      "X",
+      "bracket"
+    ],
+    [
+      "bracket",
+      "Z"
+    ],
+    [
+      "Z",
+      "Zmotor"
+    ],
+    [
+      "Z",
+      "back"
+    ],
+    [
+      "back",
+      "palm"
+    ],
+    [
+      "palm",
+      "port"
+    ],
+    [
+      "palm",
+      "finger-1"
+    ],
+    [
+      "palm",
+      "finger1"
+    ]
+  ],
+  "smallest_positive_mm": [
+    [
+      2.0,
+      "deck",
+      "finger-1"
+    ],
+    [
+      2.0,
+      "deck",
+      "finger1"
+    ],
+    [
+      5.0,
+      "cross",
+      "Xclearance"
+    ],
+    [
+      8.0,
+      "Z",
+      "palm"
+    ],
+    [
+      8.0,
+      "back",
+      "port"
+    ],
+    [
+      10.0,
+      "Zmotor",
+      "Zclearance"
+    ],
+    [
+      10.0,
+      "post-1_-1",
+      "Yclearance"
+    ],
+    [
+      10.0,
+      "post-1_1",
+      "Yclearance"
+    ]
+  ],
+  "estimate": {
+    "axes": [
+      {
+        "axis": "X",
+        "rpm": 600.0,
+        "available_mm": 47.0,
+        "required_mm": 29.11
+      },
+      {
+        "axis": "Y",
+        "rpm": 600.0,
+        "available_mm": 47.0,
+        "required_mm": 29.11
+      },
+      {
+        "axis": "Z",
+        "rpm": 720.0,
+        "available_mm": 30.0,
+        "required_mm": 22.0
+      }
+    ],
+    "layout": {
+      "low_mm": [
+        -600.0,
+        -550.0,
+        -24.0
+      ],
+      "high_mm": [
+        700.0,
+        600.0,
+        1087.0
+      ],
+      "tool_centre_mm": [
+        0,
+        -165,
+        122.0
+      ],
+      "side_reserve_mm": 56.5
+    },
+    "swept_mm": [
+      1300.0,
+      1150.0,
+      1111.0
+    ],
+    "simulation_only": true
+  }
+}
