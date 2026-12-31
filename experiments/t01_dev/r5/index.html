@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>T01 第五轮 · 单区域白带与抓取结果</title>
+<style>
+:root{--paper:#F5F6F9;--ink:#242633;--muted:#565E72;--line:#BDC1CD;--accent:#A6473B;--sidebar:194px}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.75 "PingFang SC","Source Han Sans SC",sans-serif;font-variant-numeric:tabular-nums}
+main{margin-left:var(--sidebar);padding:40px 4vw 110px}
+article{max-width:960px;margin:auto}
+h1,summary{font-family:"Songti SC","Source Han Serif SC",serif;font-weight:600}
+h1{font-size:48px;line-height:1.25;margin:.3em 0}
+p{max-width:42em;margin:.8em 0}
+a{color:var(--accent);text-underline-offset:4px}
+#menu,nav{position:fixed;left:0;top:0}
+#menu{top:20px;left:18px;z-index:2}
+nav{width:var(--sidebar);bottom:0;background:var(--paper);padding:88px 18px 0;border-right:1px solid var(--line);z-index:1}
+nav a{display:block;text-decoration:none;color:var(--ink);margin-top:18px}
+nav b,.key{color:var(--accent)}
+.hide nav{display:none}.hide main{margin:0}
+details{border-top:1px solid var(--line);margin-top:30px;scroll-margin:20px}
+summary{font-size:26px;cursor:pointer;padding:14px 0}
+summary::marker{font-size:16px;color:var(--accent)}
+button,select{border:1px solid var(--line);border-radius:4px;cursor:pointer;background:var(--paper);color:var(--ink);font:inherit;font-size:14px;padding:6px 10px;line-height:1.65}
+button:hover,select:hover{border-color:var(--accent)}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,small,.caption,figcaption,label{font-size:14px;color:var(--muted)}
+.controls,.fields,.options{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.controls{justify-content:space-between;gap:12px;margin:3px 0 16px}
+.options button[aria-pressed=true]{font-weight:600;border-color:var(--ink);box-shadow:inset 0 -2px var(--ink)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+figure{margin:0;min-width:0}
+svg{display:block;width:100%;height:auto;image-rendering:pixelated}
+figcaption{margin:6px 0}
+table{border-collapse:collapse;width:100%;text-align:left}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px}
+th{font-weight:500}
+#outcome td:first-child{font-weight:600}
+#explain{margin-bottom:14px}
+@media(max-width:900px){
+body{font-size:16px}
+main,.hide main{margin:0;padding:76px 18px}
+nav{box-shadow:5px 0 15px #24263318}
+h1{font-size:32px}summary{font-size:22px}
+details{scroll-margin:74px}
+}
+@media(max-width:590px){
+.grid{grid-template-columns:1fr;gap:14px}
+table{font-size:14px}
+th,td{padding:8px 3px}
+.fields,.options{gap:5px}
+button,select{padding:6px 8px}
+}
+</style>
+</head>
+<body>
+<button id="menu" aria-controls="nav" aria-expanded="true">收起目录</button>
+<nav id="nav" aria-label="目录">
+<strong>LabBench-HL · T01</strong>
+<a href="#top">实验概况</a><a href="#image"><b>01</b>　白带识别</a><a href="#data"><b>02</b>　配对结果</a><a href="#source"><b>03</b>　方法与来源</a>
+</nav>
+<main id="top"><article>
+<small>2026-12-31　/　T01-dev-1　/　第五轮开发实验</small>
+<h1>白带在哪里断开？</h1>
+<p id="intro"></p>
+<div class="options" aria-label="实验选择" role="group">
+<button id="main">主实验</button><button id="clean">补充实验</button>
+<span class="caption" id="criteria"></span>
+</div>
+<details open id="image"><summary>哪些列能辨认出白带？</summary>
+<div class="controls">
+<div class="fields">
+<select id="group" aria-label="场景组"><option value="comparison">常规比较</option><option value="challenge">单区域专项</option><option value="regression">历史回归</option></select>
+<select id="arm" aria-label="干扰条件"></select>
+</div>
+<div class="fields"><button id="prev" aria-label="上一个场景">‹</button><select id="seed" aria-label="场景种子"></select><button id="next" aria-label="下一个场景">›</button></div>
+</div>
+<div class="grid">
+<figure><svg id="raw" role="img"></svg><figcaption>相机第 15 步的输入。细框标出离线诊断窗口。<a id="original" target="_blank" rel="noopener">原图</a></figcaption></figure>
+<figure><svg id="mask" role="img" shape-rendering="crispEdges"></svg><figcaption>拉伸后的青色区域。白格为白色像素，底部红线标出支持白带的列。</figcaption></figure>
+</div>
+<p id="explain" aria-live="polite"></p>
+<table id="outcome"><thead><tr><th>策略</th><th>方块指令</th><th>定位误差</th><th>双件分拣</th></tr></thead><tbody id="result"></tbody></table>
+</details>
+<details open id="data"><summary>有多少场景由失败转为成功？</summary>
+<p id="population" class="caption"></p>
+<table><thead><tr><th>条件</th><th>第四轮</th><th>第五轮</th><th>恢复</th><th>回退</th></tr></thead><tbody id="totals"></tbody></table>
+<p class="caption">恢复指同场景由失败转为成功，回退指由成功转为失败。同一种子可有多种条件，各行不能当作独立样本相加。双件成功需符合完整判据。</p>
+</details>
+<details id="source"><summary>数据如何核对？</summary>
+<p>左图裁自两轮共有的 640 × 480 相机输入，右图按供料区数值范围拉伸后在标定窗口内逐像素重建。每列的白色间隙须占间隔至少一半，间隔为 1 至 10 像素，上下各有至少两个连续青色像素。</p>
+<p>诊断窗口仅供事后分析。控制程序在整个供料区搜索，优先检查两个独立区域之间的白带。只有配对失败时，才检查单区域内部。表内指令和成败来自实际轨迹，未发指令时不计算定位误差。</p>
+<p>主实验与补充实验的选优、常规和专项样本均分开。历史回归复用相同的第四轮失败记录。<a href="../2026-12-31-r5.md">完整报告</a> · <a href="REPLAY.md">复核方法</a> · <a href="../../../docs/BENCHMARK.md#evaluation">固定判据</a></p>
+<p>主实验　<a href="main/paired.csv">配对表</a> · <a href="main/report.json">实验记录</a> · <a href="main/winner.py">冻结策略</a><br>补充实验　<a href="clean/paired.csv">配对表</a> · <a href="clean/report.json">实验记录</a> · <a href="clean/winner.py">冻结策略</a></p>
+</details>
+</article></main>
+<script src="main/panel.js"></script>
+<script src="clean/panel.js"></script>
+<script>
+const $=id=>document.getElementById(id), small=matchMedia('(max-width:900px)');
+function menu(open){
+ document.body.classList.toggle('hide',!open);
+ $('menu').textContent=open?'收起目录':'显示目录';
+ $('menu').setAttribute('aria-expanded',String(open));
+}
+menu(!small.matches);small.onchange=()=>menu(!small.matches);
+$('menu').onclick=()=>menu(document.body.classList.contains('hide'));
+document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>{
+ if(a.hash!=='#top')$(a.hash.slice(1)).open=true;
+ if(small.matches)menu(false);
+});
+const arms={clean:'无干扰',contrast35:'低对比度',teal26:'同色干扰',teal26_contrast35:'两项叠加'};
+const populations={comparison:'常规比较包含全部 12 个新场景，未按连通区域筛选。',challenge:'专项包含按无干扰图像筛出的 3 个单区域新场景。降低对比度后区域数可能变化。',regression:'仅回看第四轮中失败的 6 个条件，涉及 2 个种子。第四轮成绩引用原记录。'};
+const runs={main:mainRun,clean:cleanRun};
+const sum=(rows,f)=>rows.filter(f).length;
+function cleanRate(run){
+ const rows=run.pairs.filter(r=>r.phase==='comparison'&&r.arm==='clean');
+ return sum(rows,r=>r.r4_success)+'/'+rows.length+'，第五轮 '+sum(rows,r=>r.r5_success)+'/'+rows.length;
+}
+$('intro').textContent='在各自的无干扰常规样本上，主实验第四轮完成 '+cleanRate(mainRun)+'。补充实验第四轮完成 '+cleanRate(cleanRun)+'。两次实验分别选优，进入比较后策略保持冻结。';
+let key='clean',group,subset;
+function options(element,items){
+ const prior=element.value;
+ element.replaceChildren(...items.map(([value,label])=>new Option(label,value)));
+ if(items.some(item=>item[0]===prior))element.value=prior;
+}
+function changeRun(id){
+ key=id;
+ for(const name of Object.keys(runs))$(name).setAttribute('aria-pressed',String(key===name));
+ $('criteria').textContent='单区域白带支持列门槛为 '+runs[key].threshold+'%';
+ changeGroup();
+}
+function changeGroup(){
+ const phase=$('group').value;
+ group=runs[key].pairs.filter(r=>r.phase===phase);
+ $('population').textContent=populations[phase];
+ options($('arm'),Object.entries(arms).filter(([a])=>group.some(r=>r.arm===a)));
+ changeArm();
+}
+function changeArm(){
+ const arm=$('arm').value;
+ subset=group.filter(r=>r.arm===arm);
+ options($('seed'),subset.map((r,i)=>[String(r.seed),'场景 '+(i+1)+' · '+r.seed]));
+ $('totals').innerHTML=Object.entries(arms).map(([a,label])=>{
+  const rows=group.filter(r=>r.arm===a),n=rows.length;
+  if(!n)return '';
+  return '<tr><th class="'+(a===arm?'key':'')+'">'+label+'</th><td>'+sum(rows,r=>r.r4_success)+'/'+n+'</td><td>'+sum(rows,r=>r.r5_success)+'/'+n+'</td><td>'+sum(rows,r=>!r.r4_success&&r.r5_success)+'</td><td>'+sum(rows,r=>r.r4_success&&!r.r5_success)+'</td></tr>';
+ }).join('');
+ show();
+}
+function show(){
+ const r=subset[$('seed').selectedIndex],src=key+'/frames/'+r.seed+'-'+r.arm+'.png';
+ const [l,t,b,d]=r.bounds,w=r.grid[0].length,h=r.grid.length;
+ const raw=$('raw'),mask=$('mask');
+ $('original').href=src;
+ raw.setAttribute('viewBox',[(l+b)/2-65,(t+d)/2-46,130,92].join(' '));
+ raw.setAttribute('aria-label',arms[r.arm]+'场景 '+r.seed+' 的方块及周围环境');
+ raw.innerHTML='<image href="'+src+'" width="640" height="480"/><rect x="'+(l-2)+'" y="'+(t-2)+'" width="'+w+'" height="'+h+'" fill="none" stroke="#242633" stroke-width=".38"/>';
+ const width=(h+5)*130/92;
+ mask.setAttribute('viewBox',[(w-width)/2,-1,width,h+5].join(' '));
+ mask.setAttribute('aria-label',r.components+' 个青色区域，'+r.support_columns+' 列支持白带');
+ mask.style.background='#BDC1CD';
+ let plot='';
+ r.grid.forEach((row,y)=>[...row].forEach((pixel,x)=>{
+  if(pixel!=='0')plot+='<rect width="1" height="1" x="'+x+'" y="'+y+'" fill="'+(pixel==='1'?'#0A9CAB':'#F5F6F9')+'"/>';
+ }));
+ for(const x of r.votes)plot+='<rect x="'+x+'" y="'+(h+1)+'" width=".82" height="1.4" fill="#A6473B"/>';
+ mask.innerHTML=plot;
+ const share=(100*r.support_columns/r.width_px).toFixed(1);
+ $('explain').textContent=r.components===1?'单个青色区域中，'+r.width_px+' 列有 '+r.support_columns+' 列支持白带（'+share+'%），'+(100*r.support_columns>=r.width_px*runs[key].threshold?'达到':'低于')+'第五轮的 '+runs[key].threshold+'% 门槛。':'青色分成 '+r.components+' 个区域。此时优先使用双区域配对，单区域门槛不决定配对结果。';
+ $('result').innerHTML=['r4','r5'].map((v,i)=>{
+  const mm=r[v+'_pickup_mm'],sent=r[v+'_command'];
+  return '<tr><td>'+(i?'第五轮':'第四轮')+'</td><td>'+(sent?'已发出':'未发出')+'</td><td>'+(sent?Number(mm).toFixed(2)+' mm':'—')+'</td><td>'+(r[v+'_success']?'成功':'未完成')+'</td></tr>';
+ }).join('');
+}
+function step(n){$('seed').selectedIndex=($('seed').selectedIndex+n+subset.length)%subset.length;show()}
+$('main').onclick=()=>changeRun('main');$('clean').onclick=()=>changeRun('clean');
+$('group').onchange=changeGroup;$('arm').onchange=changeArm;$('seed').onchange=show;
+$('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);
+$('group').value='challenge';changeRun('clean');
+</script>
+</body>
+</html>
