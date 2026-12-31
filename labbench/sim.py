@@ -60,9 +60,13 @@ class Workcell(AbstractContextManager):
         for _ in range(SUBSTEPS):
             self._data.ctrl[:] += np.clip(goal - self._data.ctrl, -delta, delta)
             mj.mj_step(self._model, self._data)
+            self._after_substep()
         # Refresh transforms, contacts and force feedback at the integrated time.
         mj.mj_forward(self._model, self._data)
         return self.observe()
+
+    def _after_substep(self) -> None:
+        """Trusted instrumentation hook for contacts at each physics step."""
 
     def render(self) -> np.ndarray:
         self._check_ready()

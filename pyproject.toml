@@ -17,7 +17,7 @@ test = ["pytest>=8,<10"]
 labbench = "labbench.cli:main"
 
 [tool.setuptools]
-packages = ["labbench"]
+packages = ["labbench", "benchmark"]
 
 [tool.setuptools.package-data]
 labbench = ["*.xml", "*.toml"]

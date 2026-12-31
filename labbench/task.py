@@ -1,9 +1,7 @@
-"""Trusted task metadata and evaluation boundary. M1 has no official scorer."""
+"""Task metadata. Scoring needs a trusted trace richer than a debug Oracle."""
 
 from dataclasses import dataclass
-from typing import Protocol
-
-from .api import Oracle
+from typing import Protocol, TypeVar
 
 
 @dataclass(frozen=True, slots=True)
@@ -23,5 +21,8 @@ class Evaluation:
     violations: tuple[str, ...]
 
 
-class Evaluator(Protocol):
-    def evaluate(self, task: Task, trajectory: tuple[Oracle, ...]) -> Evaluation: ...
+Frame = TypeVar("Frame", contravariant=True)
+
+
+class Evaluator(Protocol[Frame]):
+    def evaluate(self, task: Task, trajectory: tuple[Frame, ...]) -> Evaluation: ...
