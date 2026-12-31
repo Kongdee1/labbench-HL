@@ -4,6 +4,8 @@
 
 2026-12-31 选型调研。器材库 v1 的 [18 项零件](../parts/v1.json)和 [18 项器械](../instruments/v1.json)均为暂用。已建[复核队列 review.csv](review.csv)，v1 的 11 项、三项跨系统问题和 v2 的五项，共 19 项均未关闭。候选示例供比选，未下单、未实测。
 
+2027-01-01 补充 [bench-v1 询价清单与概念图](../assemblies/bench-v1.md)和[跨任务开发复测](../../experiments/standard_parts/v1/README.md)。19 项复核仍待关闭。
+
 [先解决什么](#queue) · [公开规格](#specs) · [耗材候选](#options) · [何时自制](#custom) · [怎样交付](#exit) · [资料](#sources)
 
 <a id="queue"></a>

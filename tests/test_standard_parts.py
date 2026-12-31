@@ -140,3 +140,17 @@ def test_limited_hinge_and_cad():
         for name, value in checks["sources"].items()
     )
     assert all(r["lower_mm"] > 0 for r in checks["sweep"].values())
+
+
+def test_bill_of_materials():
+    with c.CONFIG.with_suffix(".csv").open() as f:
+        rows = list(csv.DictReader(f))
+    items = {r["编号"]: r for r in rows}
+    assert len(items) == len(rows) == 17
+    for row in rows:
+        src = row["来源或仓库路径"]
+        assert src.startswith("https://") or (c.ROOT / src).is_file()
+        assert int(row["数量"]) > 0
+    assert items["A01"]["型号或尺寸mm"] == c.A["kit"]
+    assert c.G["sku"] in items["A02"]["型号或尺寸mm"]
+    assert items["B02"]["数量"] == items["B03"]["数量"] == "2"

@@ -6,6 +6,8 @@ LabBench-HL 研究如何让机器人逐步接手实验室工作，从接收任�
 
 [单盒往返 h2](experiments/dry_handoff/v1/README.md#results)在三组仿真中完成 90/90 次往返，占位时 30/30 次正确拒绝。原有[对照补测](experiments/dry_handoff/v1/CONTROLS.md)只供诊断。整站联调与实机试验尚未完成。
 
+**[首台共用零部件与 STEP 图](library/assemblies/bench-v1.md)**　[换件复测和下一批任务](experiments/standard_parts/v1/README.md)单列开发结果，原装配冻结成绩保持不变。
+
 [任务表](docs/ROADMAP.md#tasks) · [本地与云端](docs/ROADMAP.md#repos) · [实验索引](experiments/README.md) · [待办](TODO.md) · [归档规则](docs/README.md#filing) · [图解总规划](docs/plan/index.html)
 
 - **项目进度**　[当前工作](#now) · [HL 选题与对照方案](docs/HL_COMPARISON.md) · [六阶段路线](docs/ROADMAP.md#system) · [首台样机](docs/transfer/README.md) · [设备接入](docs/integration/README.md)

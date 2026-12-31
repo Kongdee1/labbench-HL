@@ -21,6 +21,9 @@ T01 第五轮独立验证已完成。近期重点是核对连续取回、异常�
 
 ## STD-01 如何分批统一部件与耗材？
 
+- [x] **共用件开发版** · 2027-01-01 归档 [bench-v1 询价清单与五份 STEP](library/assemblies/bench-v1.md)和[换件复测](experiments/standard_parts/v1/README.md)。
+- [ ] **跨工位验收** · 按[下一批分项](experiments/standard_parts/v1/README.md#next)先做空盒收发与方销复验。机械负责人复核指根孔向和空板开度，控制负责人复核最低夹力，评估负责人保留双件超时和残留漏检反例。
+
 - [x] **完成第一轮选型调研** · 已查[板式基准、试剂瓶与耗材实例](library/standards/README.md#specs)，把 v1、v2 冲突和三项跨系统问题整理为[19 项复核队列](library/standards/review.csv)。所有条目仍待核。
 - [ ] **首台配置** · 机械与控制负责人先填写[九项装配位置](library/assemblies/dry-v0.csv)。按 S01、S13 核对行程、指尖开度、Z 轴速度和力反馈来源。未实测值保留待核，单列搭机与标定所需授权。
 - [ ] **整板、瓶托与耗材** · 仓储和采购负责人在扩大载具范围前，按[比选方案](library/standards/README.md#custom)提交货号、图纸、成本和兼容表。验证有盖、换向、读码、退出、超高、反装、过载和缺货。先查现成方案，再审自制差异件。

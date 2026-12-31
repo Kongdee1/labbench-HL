@@ -2,6 +2,8 @@
 
 本目录归档可复核的实验方案、数据和报告。[任务进度表](../docs/ROADMAP.md#scores)汇总各项学习与仿真验收结果。开发、验证和演示记录分开阅读，日常运行输出留在 [results](../results/README.md)。
 
+[共用零部件 bench-v1](standard_parts/v1/README.md)提供统一开发入口、逐项换件复测、失败案例和下一批实验室任务。
+
 [单盒往返](#handling) · [机械专项](#contact) · [多层实验室](#multi) · [当前待办](../TODO.md) · [新建实验](#new) · [T03 称量](#water) · [T01 分拣](#sorting) · [M1 物理验证](#observed) · [项目首页](../README.md)
 
 <a id="handling"></a>
