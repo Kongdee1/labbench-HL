@@ -72,3 +72,63 @@ def test_joined_slanted_stripe_without_changing_paired_pickup(arm):
 @pytest.mark.parametrize("bridge,color", [(20, 255), (1, 0), (19, 255)])
 def test_solid_or_dark_or_isolated_gap_is_rejected(bridge, color):
     assert command(candidate(35), scene(bridge, color))[1] == Action()
+
+
+def test_audit_distinguishes_bridged_columns_from_plain_patch():
+    from discovery.verify_round5 import stripe_profile
+
+    bounds = (229, 231, 249, 265)
+    for frame, expected in [
+        (scene(1), 19),
+        (scene(4), 16),
+        (scene(4, 0), 0),
+        (scene(20), 0),
+    ]:
+        profile = stripe_profile(frame, bounds)
+        assert profile["width"] == 20
+        assert len(profile["votes"]) == expected
+
+
+def test_audit_checks_selection_order_and_sampling_budget():
+    from discovery.verify_round5 import check_samples
+
+    pool = PLAN["search_pool"]
+    counts = [1, 1, 1, 2, 2, 1]
+    views = {str(s): dict(areas=[100] * n) for s, n in zip(pool, counts)}
+    chosen = [pool[i] for i in (0, 1, 3, 4)]
+    check_samples("search", chosen, views)
+    with pytest.raises(ValueError):
+        check_samples("search", [pool[2]] + chosen[1:], views)
+    with pytest.raises(ValueError):
+        check_samples("search", chosen, dict(views, other={}))
+    with pytest.raises(ValueError):
+        check_samples("comparison", PLAN["comparison"][1:], views)
+
+
+def test_audit_rejects_different_input_on_same_seed():
+    from discovery.verify_round5 import paired
+
+    rows = [
+        dict(version=v, phase="comparison", arm="clean", seed=42, input_sha256=v)
+        for v in ("r4", "r5")
+    ]
+    with pytest.raises(ValueError, match="Unpaired"):
+        list(paired(rows))
+
+
+def test_secondary_draw_is_new_and_uses_first_twelve_joined():
+    from discovery import round5_clean as followup
+    from discovery.verify_round5 import check_samples
+
+    plan = followup.PLAN
+    followup.check_split(plan)
+    with pytest.raises(ValueError):
+        followup.check_split(dict(plan, comparison=PLAN["comparison"]))
+    pool = plan["search_pool"]
+    views = {
+        str(s): dict(areas=[99] if i > 0 else [100, 97])
+        for i, s in enumerate(pool[:18])
+    }
+    check_samples("search", pool[1:13], views, plan)
+    with pytest.raises(ValueError):
+        check_samples("search", pool[2:14], views, plan)
