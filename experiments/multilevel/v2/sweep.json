@@ -1,0 +1,194 @@
+[
+  {
+    "id": "gl100",
+    "drop": 0,
+    "poses": 28644,
+    "turnPoses": 1950,
+    "conflicts": {
+      "L1.hub / tray.foot": {
+        "peak": 4.0,
+        "turnPeak": 1.0489,
+        "stages": [
+          1,
+          2,
+          0
+        ],
+        "source": 1,
+        "step": "L1 · 载物回中",
+        "point": [
+          -698.0,
+          176.0,
+          95.85
+        ]
+      },
+      "L2.hub / tray.foot": {
+        "peak": 4.0,
+        "turnPeak": 1.0489,
+        "stages": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "source": 1,
+        "step": "L2 · 载物回中",
+        "point": [
+          -59.15,
+          476.0,
+          97.0
+        ]
+      },
+      "L3.hub / tray.foot": {
+        "peak": 4.0,
+        "turnPeak": 1.0489,
+        "stages": [
+          5,
+          6,
+          7
+        ],
+        "source": 1,
+        "step": "L3 · 载物回中",
+        "point": [
+          580.85,
+          1076.0,
+          97.0
+        ]
+      }
+    }
+  },
+  {
+    "id": "gl100",
+    "drop": 8,
+    "poses": 28644,
+    "turnPoses": 1950,
+    "conflicts": {}
+  },
+  {
+    "id": "gl250",
+    "drop": 0,
+    "poses": 28644,
+    "turnPoses": 1950,
+    "conflicts": {
+      "L1.hub / tray.foot": {
+        "peak": 4.0,
+        "turnPeak": 1.0489,
+        "stages": [
+          1,
+          2,
+          0
+        ],
+        "source": 1,
+        "step": "L1 · 载物回中",
+        "point": [
+          -698.0,
+          176.0,
+          95.85
+        ]
+      },
+      "L2.hub / tray.foot": {
+        "peak": 4.0,
+        "turnPeak": 1.0489,
+        "stages": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "source": 1,
+        "step": "L2 · 载物回中",
+        "point": [
+          -59.15,
+          476.0,
+          97.0
+        ]
+      },
+      "L3.hub / tray.foot": {
+        "peak": 4.0,
+        "turnPeak": 1.0489,
+        "stages": [
+          5,
+          6,
+          7
+        ],
+        "source": 1,
+        "step": "L3 · 载物回中",
+        "point": [
+          580.85,
+          1076.0,
+          97.0
+        ]
+      }
+    }
+  },
+  {
+    "id": "gl250",
+    "drop": 8,
+    "poses": 28644,
+    "turnPoses": 1950,
+    "conflicts": {}
+  },
+  {
+    "id": "gl500",
+    "drop": 0,
+    "poses": 28644,
+    "turnPoses": 1950,
+    "conflicts": {
+      "L1.hub / tray.foot": {
+        "peak": 4.0,
+        "turnPeak": 1.0489,
+        "stages": [
+          1,
+          2,
+          0
+        ],
+        "source": 1,
+        "step": "L1 · 载物回中",
+        "point": [
+          -698.0,
+          176.0,
+          95.85
+        ]
+      },
+      "L2.hub / tray.foot": {
+        "peak": 4.0,
+        "turnPeak": 1.0489,
+        "stages": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "source": 1,
+        "step": "L2 · 载物回中",
+        "point": [
+          -59.15,
+          476.0,
+          97.0
+        ]
+      },
+      "L3.hub / tray.foot": {
+        "peak": 4.0,
+        "turnPeak": 1.0489,
+        "stages": [
+          5,
+          6,
+          7
+        ],
+        "source": 1,
+        "step": "L3 · 载物回中",
+        "point": [
+          580.85,
+          1076.0,
+          97.0
+        ]
+      }
+    }
+  },
+  {
+    "id": "gl500",
+    "drop": 8,
+    "poses": 28644,
+    "turnPoses": 1950,
+    "conflicts": {}
+  }
+]

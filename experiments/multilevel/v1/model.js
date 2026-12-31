@@ -20,7 +20,7 @@ import {
   bottles,
 } from './engine.js';
 
-export function createView(canvas) {
+export function createView(canvas, contactPlugin) {
   const R = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
   R.localClippingEnabled = true;
   R.setPixelRatio(Math.min(devicePixelRatio, 1.7));
@@ -189,7 +189,7 @@ export function createView(canvas) {
     }
     box(car, color, 0, -47, 97, 312, 45, 20);
     label(car, 'L0' + (i + 1), 0, -46, 108, 110, 36);
-    cyl(car, silver, 0, -18, 0, 83, 18);
+    const hub = cyl(car, silver, 0, -18, 0, 83, 18);
     const extension = group(car);
     const slides = [];
     for (let j = 0; j < 4; j++) {
@@ -207,7 +207,7 @@ export function createView(canvas) {
         );
       slides.push(pair);
     }
-    cars.push({ car, extension, slides });
+    cars.push({ car, extension, slides, hub });
   }
   for (let [i, f] of [
     [0, ab],
@@ -289,6 +289,8 @@ export function createView(canvas) {
     geos.forEach((g) => g.dispose());
   }
   scene.remove(frame);
+  // Optional contact replay supplies solved rigid poses. v1 still uses its nominal trajectory.
+  const inspect = contactPlugin?.({ scene, cars, moving, variants, clip, obstacle });
   let mode = 'overview',
     focus = new T.Vector3(),
     offset = new T.Vector3();
@@ -302,7 +304,9 @@ export function createView(canvas) {
     if (mode === 'free') return;
     const k = Math.max(1, 1.16 / camera.aspect);
     let { x, y, z, phase } = state;
-    if (mode === 'overview') {
+    if (inspect?.camera(mode, state, focus, offset)) {
+      offset.multiplyScalar(k);
+    } else if (mode === 'overview') {
       focus.set(0, 838, -24);
       offset.set(1220, 1035, 3650).multiplyScalar(k * 0.985);
     } else if (
@@ -365,6 +369,7 @@ export function createView(canvas) {
     spill.scale.set(117 * fraction, 2, 101 * fraction);
     cup.level(s.dest);
     stream.visible = s.stream > 0.001;
+    inspect?.update(state, id);
     cameraView(state, snap);
     overhead.forEach(
       (m, i) =>

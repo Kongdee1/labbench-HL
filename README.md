@@ -4,7 +4,7 @@
 
 换一台秤、改变工位布局，原来的程序还能做对吗？LabBench-HL 用随机仿真研究这个问题。这里的启发式学习（HL）以可读的控制程序为模型。编程代理根据失败记录改进控制程序，运行时机器人只读取允许的传感器信号。程序冻结后，由独立评估者检查结果。各环节目前分开验证，尚未完成整站联调或实物实验。
 
-[五层三维仿真](experiments/multilevel/v1/index.html) · [器材库](library/README.md) · [场景](#watch) · [任务拆分](#tasks) · [称量之后](#operations) · [基础操作清单](docs/OPERATIONS.md) · [多层实验室](#architecture) · [当前进度](#now) · [待办清单](TODO.md) · [初始化](#start) · [目录说明](#docs)
+[三车接触回放](experiments/multilevel/v2/index.html) · [五层三维仿真](experiments/multilevel/v1/index.html) · [器材库](library/README.md) · [场景](#watch) · [任务拆分](#tasks) · [称量之后](#operations) · [基础操作清单](docs/OPERATIONS.md) · [多层实验室](#architecture) · [当前进度](#now) · [待办清单](TODO.md) · [初始化](#start) · [目录说明](#docs)
 
 <a id="watch"></a>
 <a id="先看一次称量决策"></a>
@@ -56,6 +56,10 @@
 <a id="architecture"></a>
 
 ## 多张实验台如何组成一座实验室？
+
+**[查看三车取放、换向与交接的接触回放](experiments/multilevel/v2/index.html)** · [63 条动力学记录与干涉分析](experiments/multilevel/v2/README.md)
+
+原尺寸下，15 条取放任务都在收叉时发生托盘支脚与转盘碰撞。转盘下移 8 mm 的对照组能完成两次交接，但加重了与横梁的重叠。尺寸仍待核对。
 
 **[打开五层、三站、三车的交互三维原型](experiments/multilevel/v1/index.html)** · [操作与验证记录](experiments/multilevel/v1/README.md) · [暂用零件、器械和冲突说明](library/README.md)
 

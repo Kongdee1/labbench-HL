@@ -35,7 +35,9 @@
 
 ## 哪些差异会改变设计？
 
-完整的 11 条记录见 [review-v1.json](review-v1.json)。优先核对以下四类。
+三车接触验证增加了[五项冲突和待核条件](review-v2.json)。原尺寸支脚会撞转盘。下移 8 mm 仅用于定位原因，转盘与横梁外廓的重叠反而从 2.50 mm 增至 10.50 mm。原表未变。[接触参数](contact-v2.json)中的尺寸单位为 mm，时间单位为 s，质量和摩擦均为假设。见[接触检查报告](../experiments/multilevel/v2/README.md#fit)。
+
+首版的 11 条记录见 [review-v1.json](review-v1.json)。优先核对以下四类。
 
 | 问题 | 影响 |
 |---|---|

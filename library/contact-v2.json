@@ -1,0 +1,8 @@
+{
+  "status":"provisional",
+  "origin":"f69bde9:experiments/multilevel/v1/model.js + library/models/v1.js",
+  "hub":{"radius":83,"height":18,"centerY":-18,"alternativeDrop":8},
+  "tray":{"footWidth":16,"footInset":9},
+  "fork":{"sections":4,"stepDown":0.45},
+  "assumptions":{"trayKg":0.24,"bottleKg":{"gl100":0.19,"gl250":0.40,"gl500":0.67},"friction":0.58,"dt":0.001,"forceLimitN":18,"gustN":8,"gustSeconds":0.09}
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "ids":["tray","fork","car"],"status":"provisional","type":"载物回中干涉",
+    "evidence":"experiments/multilevel/v2/sweep.json",
+    "note":"三车相同的 83 mm 半径转盘撞托盘支脚。按原轨迹最大重叠 4.00 mm，换向约 1.05 mm。原尺寸不可作为已验证的装配。"
+  },
+  {
+    "ids":["car","fork"],"status":"provisional","type":"转盘与横梁包络重叠",
+    "evidence":"experiments/multilevel/v2/test_contact.py",
+    "note":"原简化实体重叠 2.50 mm。下移 8 mm 的对照使其增加到 10.50 mm。核对轴承座、开孔和真实截面后再出新结构。"
+  },
+  {
+    "ids":["fork"],"status":"provisional","type":"伸缩节截面未定",
+    "evidence":"experiments/multilevel/v2/test_contact.py",
+    "note":"相邻伸缩节回中时按实心外廓重叠 5.55 mm。当前未建嵌套槽、滚轮或导向间隙，不能证明可以装配。"
+  },
+  {
+    "ids":["car","rack"],"status":"provisional","type":"导向配合待核",
+    "evidence":"experiments/multilevel/v1/model.js",
+    "note":"v1 滑块背面与导轨主体按矩形外廓重叠 2 mm，导向副的包络未用作刚性挡块，需核对安装槽和滑块剖面。"
+  },
+  {
+    "ids":["tray","bridge","gl100","gl250","gl500"],"status":"provisional","type":"瓶体侧向约束缺失",
+    "evidence":"experiments/multilevel/v2/checks.json",
+    "note":"托盘没有瓶型专用内衬。侧向扰动下出现脱盘、倾倒或落座失败。需确认装液总质量、重心、摩擦和瓶底定位。"
+  }
+]

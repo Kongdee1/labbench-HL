@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>LabBench-HL · 升降车接触验证</title>
+    <style>
+      :root {
+        --bg: #f5f6f9;
+        --ink: #232f40;
+        --note: #576b7f;
+        --line: #d8e0e7;
+        --accent: #006c72;
+        --red: #ac4128;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        font:
+          15px/1.55 'PingFang SC',
+          sans-serif;
+        background: var(--bg);
+        font-variant-numeric: tabular-nums;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+        accent-color: var(--accent);
+        min-width: 0;
+      }
+      button,
+      select {
+        cursor: pointer;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        padding: 7px 12px;
+        background: white;
+      }
+      select {
+        width: 100%;
+        padding: 7px 8px;
+      }
+      button:hover,
+      select:hover {
+        border-color: var(--accent);
+      }
+      button.on {
+        background: #e2f1f2;
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      button.main {
+        color: white;
+        border-color: var(--accent);
+        background: var(--accent);
+      }
+      button:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      header,
+      footer,
+      .row,
+      .tools {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      header {
+        background: white;
+        padding: 13px 22px;
+        border-bottom: 1px solid var(--line);
+      }
+      h1 {
+        font:
+          600 24px 'Songti SC',
+          serif;
+      }
+      header b {
+        color: var(--accent);
+        letter-spacing: 0.5px;
+        border-right: 1px solid var(--line);
+        margin-right: 5px;
+        padding-right: 16px;
+      }
+      header span,
+      small,
+      .meta,
+      label {
+        font-size: 13px;
+        color: var(--note);
+      }
+      .push {
+        margin-left: auto;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 366px;
+        min-height: 540px;
+        height: calc(100dvh - 277px);
+      }
+      #view {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(145deg, #f6f9fc, #dce7ef);
+      }
+      #scene {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+        cursor: grab;
+      }
+      .tools {
+        position: absolute;
+        top: 15px;
+        left: 16px;
+        right: 16px;
+        flex-wrap: wrap;
+        pointer-events: none;
+      }
+      .tools button {
+        font-size: 14px;
+        pointer-events: auto;
+      }
+      #callout {
+        position: absolute;
+        left: 16px;
+        bottom: 14px;
+        background: #162e43f2;
+        color: white;
+        padding: 11px 16px;
+        border-radius: 9px;
+        pointer-events: none;
+        max-width: calc(100% - 32px);
+      }
+      #callout small {
+        color: #cae6e9;
+        display: block;
+      }
+      aside {
+        background: white;
+        padding: 14px 18px;
+        overflow: auto;
+        border-left: 1px solid var(--line);
+      }
+      h2 {
+        font-size: 16px;
+        margin-bottom: 8px;
+      }
+      .row {
+        align-items: end;
+        margin: 9px 0;
+      }
+      .row > * {
+        flex: 1;
+      }
+      section + section {
+        border-top: 1px solid var(--line);
+        padding-top: 12px;
+        margin-top: 13px;
+      }
+      #note {
+        font-size: 13px;
+        line-height: 1.6;
+        color: var(--note);
+        margin: 7px 0;
+      }
+      #outcome {
+        font-weight: 600;
+        color: var(--red);
+        font-size: 16px;
+      }
+      #outcome.pass {
+        color: var(--accent);
+      }
+      #metrics {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px 10px;
+        background: var(--bg);
+        padding: 12px;
+        border-radius: 9px;
+      }
+      #metrics span {
+        color: var(--note);
+        font-size: 13px;
+      }
+      #metrics b {
+        display: block;
+        font-size: 18px;
+        color: var(--ink);
+      }
+      #metrics b.hot,
+      .danger {
+        color: var(--red);
+      }
+      #events button {
+        display: block;
+        font-size: 13px;
+        border: none;
+        text-align: left;
+        width: 100%;
+        padding: 5px;
+        background: var(--bg);
+        margin-top: 4px;
+      }
+      #events button:hover {
+        background: #e4f1f4;
+      }
+      #events b {
+        display: inline-block;
+        width: 65px;
+        color: var(--accent);
+      }
+      footer {
+        display: block;
+        padding: 11px 22px 16px;
+        background: white;
+        border-top: 1px solid var(--line);
+      }
+      #plot {
+        position: relative;
+        height: 40px;
+      }
+      #graph {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      #cursor {
+        width: 2px;
+        position: absolute;
+        top: 0;
+        height: 100%;
+        background: var(--red);
+        pointer-events: none;
+      }
+      #time {
+        width: 100%;
+        margin: 0;
+        cursor: pointer;
+      }
+      #bar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      #speed {
+        width: 82px;
+      }
+      #play {
+        min-width: 74px;
+      }
+      #clock {
+        font-size: 14px;
+      }
+      #steps {
+        font-size: 14px;
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        margin: 9px 0;
+      }
+      #steps button {
+        flex: auto;
+        padding: 5px 9px;
+        white-space: nowrap;
+      }
+      dialog {
+        border: none;
+        max-width: min(800px, 94%);
+        border-radius: 14px;
+        padding: 25px;
+        color: var(--ink);
+        max-height: 86dvh;
+      }
+      dialog::backdrop {
+        background: #10233a77;
+      }
+      dialog h3 {
+        font-size: 17px;
+        margin: 18px 0 9px;
+      }
+      dialog p {
+        margin-top: 8px;
+      }
+      table {
+        border-collapse: collapse;
+        font-size: 14px;
+        width: 100%;
+      }
+      td,
+      th {
+        text-align: left;
+        border-bottom: 1px solid var(--line);
+        padding: 7px;
+      }
+      @media (max-width: 1120px) {
+        main {
+          grid-template-columns: minmax(0, 1fr) 316px;
+        }
+        aside {
+          padding: 12px;
+        }
+        .tools {
+          gap: 5px;
+        }
+        .tools button {
+          padding: 5px 8px;
+        }
+      }
+      @media (max-width: 830px) {
+        header {
+          padding: 10px;
+        }
+        header b,
+        header span {
+          display: none;
+        }
+        h1 {
+          font-size: 21px;
+        }
+        main {
+          display: contents;
+        }
+        body {
+          display: flex;
+          flex-direction: column;
+        }
+        #view {
+          height: 53dvh;
+          min-height: 360px;
+        }
+        .tools {
+          top: 9px;
+          left: 9px;
+          right: 9px;
+        }
+        .tools button {
+          font-size: 13px;
+        }
+        #callout {
+          bottom: 9px;
+          font-size: 13px;
+          left: 9px;
+        }
+        footer {
+          order: 2;
+          padding: 10px;
+        }
+        aside {
+          order: 3;
+          padding: 16px;
+          overflow: visible;
+        }
+        #bar {
+          flex-wrap: wrap;
+          font-size: 13px;
+        }
+        #bar button {
+          padding: 5px 7px;
+        }
+        #bar .meta {
+          width: 100%;
+        }
+        #speed {
+          margin-left: auto;
+          width: 72px;
+        }
+        #steps {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+        }
+        #steps button {
+          font-size: 13px;
+        }
+        #clock {
+          font-size: 13px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <b>LabBench-HL</b>
+      <h1>升降车接触验证</h1>
+      <span>MuJoCo　/　五层三车 · v2</span><button id="report" class="push">验证结果</button>
+    </header>
+    <main>
+      <div id="view">
+        <canvas id="scene" aria-label="三维接触回放，可拖动旋转并缩放"></canvas>
+        <div class="tools">
+          <button data-view="overview">全景</button><button data-view="load">跟随</button
+          ><button data-view="base">支脚特写</button><button data-view="top">俯视</button
+          ><button id="xray" class="push">透视托盘</button>
+        </div>
+        <div id="callout"><b id="label">载入接触轨迹…</b><small id="caption"></small></div>
+      </div>
+      <aside>
+        <section>
+          <h2>01　对照条件</h2>
+          <select id="scenario" aria-label="验证场景">
+            <option value="original">原尺寸 · 全程取放</option>
+            <option value="lower">转盘下移 8 mm · 诊断对照</option>
+            <option value="H12">原尺寸 · L2 从 H12 取托盘</option>
+            <option value="B">原尺寸 · L2 从 B 站取托盘</option>
+            <option value="H23">原尺寸 · L3 从 H23 取托盘</option>
+            <option value="1">下移对照 · H12 挡块</option>
+            <option value="2">下移对照 · H23 挡块</option>
+            <option value="3">下移对照 · C 站挡块</option>
+            <option value="gust">下移对照 · H23 瓶体侧推</option>
+          </select>
+          <div class="row">
+            <label
+              >暂用瓶型<select id="size">
+                <option value="gl100">100 mL · 100 mm</option>
+                <option value="gl250" selected>250 mL · 138 mm</option>
+                <option value="gl500">500 mL · 176 mm</option>
+              </select></label
+            ><label>左列 → 右列<select id="route"></select></label>
+          </div>
+          <div class="row">
+            <label
+              >积分步长<select id="dt">
+                <option value="1">1 ms</option>
+                <option value="0.5">0.5 ms</option>
+              </select></label
+            ><button id="compare">切换下移对照</button>
+          </div>
+          <p id="note"></p>
+        </section>
+        <section>
+          <h2>02　当前帧 · <small id="support"></small></h2>
+          <div id="metrics">
+            <span>瓶轴倾角 · °<b id="tilt"></b></span><span>瓶底偏移 · mm<b id="slip"></b></span>
+            <span>托盘轨迹偏差 · mm<b id="error"></b></span><span>伸叉跟踪误差 · mm<b id="lag"></b></span>
+            <span>托盘转角 · °<b id="yaw"></b></span><span>异常点法向力 · N<b id="force"></b></span>
+          </div>
+        </section>
+        <section>
+          <h2>03　本次结论</h2>
+          <p id="outcome"></p>
+          <div id="events"></div>
+        </section>
+      </aside>
+    </main>
+    <footer>
+      <div id="bar">
+        <button id="play" class="main">播放</button><button id="start">从头</button
+        ><button id="event">定位异常</button><span id="clock"></span
+        ><select id="speed" aria-label="回放倍速">
+          <option value=".1">0.1×</option>
+          <option value=".5">0.5×</option>
+          <option selected value="1">1×</option>
+          <option value="3">3×</option>
+          <option value="8">8×</option></select
+        ><span class="meta push"
+          >曲线　<b style="color: #007278">瓶底偏移 mm</b>　<b style="color: #be6028">瓶轴倾角 °</b
+          >　各自归一化</span
+        >
+      </div>
+      <div id="plot"><canvas id="graph"></canvas><i id="cursor"></i></div>
+      <input id="time" type="range" min="0" step="0.0001" aria-label="回放时间" />
+      <div id="steps"></div>
+      <div class="meta">
+        自由刚体接触回放 · 仅运输段，B
+        站移液头停靠。红点标出首次异常接触，线框标出偏离时的叉端位置。模型力值未经标定。
+      </div>
+    </footer>
+    <dialog id="details">
+      <button style="float: right" onclick="this.closest('dialog').close()">关闭</button>
+      <div id="reportBody"></div>
+    </dialog>
+    <script>
+      /*APP*/
+    </script>
+  </body>
+</html>
