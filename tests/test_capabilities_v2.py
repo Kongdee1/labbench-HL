@@ -184,3 +184,17 @@ def test_first_observations_derive_from_recorded_jobs():
         assert int(row["n"]) == (128 if ACTIONS[key] == "volume" else 32)
         values = [float(row[k]) for k in ("min", "median", "p95", "max")]
         assert sorted(values) == values
+
+
+def test_volumes_keep_unsuccessful_transfers():
+    import csv
+    from experiments.capabilities.v2.measure import volumes
+
+    text = volumes()
+    assert text == (HERE / "volumes.csv").read_text()
+    rows = list(csv.DictReader(text.splitlines()))
+    assert len(rows) == 16
+    assert all(int(r["n"]) == 32 for r in rows)
+    for name, expected in (("fixed", 78), ("combined", 128)):
+        doubled = [r for r in rows if r["policy"] == name and r["mode"] == "double"]
+        assert sum(int(r["passing"]) for r in doubled) == expected
