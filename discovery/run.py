@@ -33,6 +33,7 @@ OPTIMIZERS = {
     1: "discovery/propose.py",
     2: "discovery/propose_teal.py",
     3: "discovery/propose_stripe.py",
+    4: "discovery/propose_color.py",
 }
 
 
@@ -61,7 +62,14 @@ print(json.dumps(scope['propose'](history)))
     settings = json.loads(reply.stdout)
     if settings in [previous for previous, _ in history]:
         raise ValueError("Repeated candidate")
-    if round_id == 1:
+    if round_id == 4:
+        if (
+            not isinstance(settings, list)
+            or not all(type(v) is int for v in settings)
+            or settings not in ([1, 0], [0, 55], [1, 55], [2, 55], [1, 80])
+        ):
+            raise ValueError("Unapproved color settings")
+    elif round_id == 1:
         if type(settings) is not int or not 14 <= settings <= 32:
             raise ValueError("Unapproved height")
     elif (
@@ -149,6 +157,10 @@ def measure(output, name, policy, seeds, workers):
 
 
 def run(output, round_id=1):
+    if round_id == 4:
+        from discovery.round4 import search
+
+        return search(output)
     if command("git", "status", "--porcelain"):
         raise RuntimeError("Commit the experiment inputs first")
     started = time.monotonic()
@@ -228,7 +240,7 @@ def run(output, round_id=1):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run_id")
-    parser.add_argument("--round", type=int, choices=(1, 2, 3), default=1)
+    parser.add_argument("--round", type=int, choices=(1, 2, 3, 4), default=1)
     args = parser.parse_args()
     if Path(args.run_id).name != args.run_id or args.run_id in ("", ".", ".."):
         parser.error("Use a new directory name under results/development")

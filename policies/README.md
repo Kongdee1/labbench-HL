@@ -5,3 +5,5 @@
 [第二轮](../discovery/ROUND2.md)仅授权 [t01_teal.py](t01_teal.py) 作为候选模板。搜索程序只能在副本中替换方块反投影高度 `TEAL_MM`（14、20、26、29 mm）及合并间距 `GAP_PX`（0 或 10 像素），其他限制与首轮相同。首轮模板原样保留。
 
 [第三轮](../discovery/ROUND3.md)仅授权 [t01_stripe.py](t01_stripe.py) 的冻结副本，允许替换方块反投影高度 `TEAL_MM`（20、23、26、29 mm）和支持列比例 `SUPPORT_PCT`（55、85）。预设的第二轮 v2 仅作同场景对照，不向搜索程序提供源码或结果。前两轮原件不变。
+
+[第四轮](../discovery/ROUND4.md)仅授权 [t01_color.py](t01_color.py) 副本中的 `COLOR_MODE` 和 `PAIR_PCT`，组合限定为 (1,0)、(0,55)、(1,55)、(2,55)、(1,80)。第三轮 v0 仍从[冻结清单](../validation/t01/freeze.json)指定的提交读取，只作对照。禁止使用旧验证样本选优。
