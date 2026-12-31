@@ -1,0 +1,1448 @@
+{
+ "python": "3.13.5",
+ "files": {
+  "experiments/capabilities/v2/covers.py": "f51593095c2b25e47cec765e41e5a6028f4ec0d90ac22abcc87e17b18cf4a535",
+  "experiments/contact/v6/contact.py": "312966f3e1b9689d9ac2a1cd7cf59207e314f86e3d9f7f47626fd09c57bade5e",
+  "experiments/contact/v6/control.py": "c698f4e18c7f5d87cfb16b820500ce9edb7de8c7bd597193da35cfe90af35573",
+  "experiments/contact/v6/run.py": "663c8347c39b615fac3576a51f0e2bf0978c0eed7e88451e5fc476735911ce75",
+  "experiments/contact/v6/view.py": "050c460a23484055255e672689e1323ff4ffe14e16a470ea7df29f8790e66354",
+  "experiments/contact/v7/cycle.py": "566b386eaf2f3c4e44fb3658717f87bc102b97533383dd5da9ab23b10d64adaf",
+  "experiments/contact/v7/model.py": "d867805d6d2a66aec1599b2c6e64c324785d76e9dda2d763d5f80f7eae4324d7",
+  "experiments/p1/v1/device.py": "6df1cff82bd5a2876185582d79accf7b4e88ca33c3f08694456db7b48ddb340a",
+  "experiments/p1/v1/policies/adaptive.py": "8fe22b412bc31085494f36ee130d69b2ea58cc776bddf131b931bac184b783fc",
+  "policies/capabilities_v1/motion.py": "31cdf76493112f7d51eb9a25912dcecf7a7be59b9be0acb7162cf4e9589ba206",
+  "policies/capabilities_v2/lid.py": "c1ee13caadab0585ae4b88b0aa46084e9723a982612143ec836ffc56a4325616"
+ },
+ "guard": 5.55,
+ "limit": 6.0,
+ "rows": [
+  {
+   "seed": 53000,
+   "offset": [
+    -0.5,
+    0.0,
+    0.0
+   ],
+   "profile": [
+    3,
+    3.5
+   ],
+   "outcome": {
+    "open_deg": 110.2987766188549,
+    "open_peak_N": 3.6039365713763125,
+    "min_away_deg": 109.20616405380322,
+    "return_deg": 109.20616405380322,
+    "held": true,
+    "seat_peak_N": 4.840000000000028,
+    "closed": true,
+    "stop": "ok",
+    "stage": "check",
+    "final_deg": 0.0,
+    "peak_dx_mm": 0.5999999999999996,
+    "steps": 4239
+   },
+   "passed": true,
+   "peak": 4.840000000000028,
+   "trace": "f1993a66e847947bb48b78e517aff43a97af8ad109081231eb857b699f0aaf6c"
+  },
+  {
+   "seed": 53000,
+   "offset": [
+    -0.5,
+    0.0,
+    0.0
+   ],
+   "profile": [
+    7,
+    14
+   ],
+   "outcome": {
+    "stop": "guard",
+    "stage": "open",
+    "final_deg": 0.0,
+    "peak_dx_mm": 0.0,
+    "steps": 239
+   },
+   "passed": false,
+   "peak": 5.746626864444248,
+   "trace": "2c7494ae4e6c6113bb70da4c7135b4793fa6cb2eed7954cbfacb33160efdd297"
+  },
+  {
+   "seed": 53000,
+   "offset": [
+    -0.5,
+    0.0,
+    0.0
+   ],
+   "profile": [
+    28,
+    27
+   ],
+   "outcome": {
+    "stop": "guard",
+    "stage": "open",
+    "final_deg": 0.0,
+    "peak_dx_mm": 0.0,
+    "steps": 239
+   },
+   "passed": false,
+   "peak": 5.746626864444248,
+   "trace": "2c7494ae4e6c6113bb70da4c7135b4793fa6cb2eed7954cbfacb33160efdd297"
+  },
+  {
+   "seed": 53000,
+   "offset": [
+    -0.5,
+    0.0,
+    0.0
+   ],
+   "profile": [
+    3,
+    14
+   ],
+   "outcome": {
+    "open_deg": 110.2987766188549,
+    "open_peak_N": 3.6039365713763125,
+    "min_away_deg": 109.20616405380322,
+    "return_deg": 109.20616405380322,
+    "held": true,
+    "seat_peak_N": 4.840000000000028,
+    "closed": false,
+    "stop": "not_latched",
+    "stage": "check",
+    "final_deg": 78.47944339372371,
+    "peak_dx_mm": 0.5999999999999996,
+    "steps": 4239
+   },
+   "passed": false,
+   "peak": 4.840000000000028,
+   "trace": "6c0482e67ad32d81ab296a83969bccd31a8b1562c0b2db254867f733d8337d64"
+  },
+  {
+   "seed": 53001,
+   "offset": [
+    0.5,
+    0.0,
+    0.0
+   ],
+   "profile": [
+    3,
+    3.5
+   ],
+   "outcome": {
+    "open_deg": 110.10980816600889,
+    "open_peak_N": 3.5978808345731617,
+    "min_away_deg": 109.20616405380378,
+    "return_deg": 109.20616405380378,
+    "held": true,
+    "seat_peak_N": 4.840000000000028,
+    "closed": true,
+    "stop": "ok",
+    "stage": "check",
+    "final_deg": 0.0,
+    "peak_dx_mm": 0.59999999999987,
+    "steps": 4256
+   },
+   "passed": true,
+   "peak": 4.840000000000028,
+   "trace": "aaf618c6d72a169ee6bb768dcbeaf7f0318d4bcebb574d69b39dafe66b8f83a9"
+  },
+  {
+   "seed": 53001,
+   "offset": [
+    0.5,
+    0.0,
+    0.0
+   ],
+   "profile": [
+    7,
+    14
+   ],
+   "outcome": {
+    "stop": "guard",
+    "stage": "open",
+    "final_deg": 0.0,
+    "peak_dx_mm": 0.0,
+    "steps": 243
+   },
+   "passed": false,
+   "peak": 5.671538103412111,
+   "trace": "51ff4f50b1e6252e5a139081119c87e7d6406c8feabdb5df44570beb54fa1aed"
+  },
+  {
+   "seed": 53001,
+   "offset": [
+    0.5,
+    0.0,
+    0.0
+   ],
+   "profile": [
+    28,
+    27
+   ],
+   "outcome": {
+    "stop": "guard",
+    "stage": "open",
+    "final_deg": 0.0,
+    "peak_dx_mm": 0.0,
+    "steps": 243
+   },
+   "passed": false,
+   "peak": 5.671538103412111,
+   "trace": "51ff4f50b1e6252e5a139081119c87e7d6406c8feabdb5df44570beb54fa1aed"
+  },
+  {
+   "seed": 53001,
+   "offset": [
+    0.5,
+    0.0,
+    0.0
+   ],
+   "profile": [
+    3,
+    14
+   ],
+   "outcome": {
+    "open_deg": 110.10980816600889,
+    "open_peak_N": 3.5978808345731617,
+    "min_away_deg": 109.20616405380378,
+    "return_deg": 109.20616405380378,
+    "held": true,
+    "seat_peak_N": 4.840000000000028,
+    "closed": false,
+    "stop": "not_latched",
+    "stage": "check",
+    "final_deg": 78.48043181014694,
+    "peak_dx_mm": 0.59999999999987,
+    "steps": 4256
+   },
+   "passed": false,
+   "peak": 4.840000000000028,
+   "trace": "ab7c692d9003a27755557f991d4a1a3f30bcdff6d89e62a645a12f1e1daccb62"
+  },
+  {
+   "seed": 53002,
+   "offset": [
+    0.0,
+    -0.5,
+    0.0
+   ],
+   "profile": [
+    3,
+    3.5
+   ],
+   "outcome": {
+    "open_deg": 109.9800907354634,
+    "open_peak_N": 3.66412023472926,
+    "min_away_deg": 109.20616405380322,
+    "return_deg": 109.20616405380322,
+    "held": true,
+    "seat_peak_N": 4.840000000000028,
+    "closed": true,
+    "stop": "ok",
+    "stage": "check",
+    "final_deg": 0.0,
+    "peak_dx_mm": 0.5999999999999979,
+    "steps": 4247
+   },
+   "passed": true,
+   "peak": 4.840000000000028,
+   "trace": "7a5e656e078911118e06a3a74ea30bfc4abefd62cac13c265c91fa060a76c15f"
+  },
+  {
+   "seed": 53002,
+   "offset": [
+    0.0,
+    -0.5,
+    0.0
+   ],
+   "profile": [
+    7,
+    14
+   ],
+   "outcome": {
+    "stop": "guard",
+    "stage": "open",
+    "final_deg": 0.0,
+    "peak_dx_mm": 0.0,
+    "steps": 244
+   },
+   "passed": false,
+   "peak": 5.822501551011005,
+   "trace": "d631a87dd02f5dd1c7baded86f50e0174fea0a7bf77edfc6ee8c6d38dd1c97b6"
+  },
+  {
+   "seed": 53002,
+   "offset": [
+    0.0,
+    -0.5,
+    0.0
+   ],
+   "profile": [
+    28,
+    27
+   ],
+   "outcome": {
+    "stop": "guard",
+    "stage": "open",
+    "final_deg": 0.0,
+    "peak_dx_mm": 0.0,
+    "steps": 244
+   },
+   "passed": false,
+   "peak": 5.822501551011005,
+   "trace": "d631a87dd02f5dd1c7baded86f50e0174fea0a7bf77edfc6ee8c6d38dd1c97b6"
+  },
+  {
+   "seed": 53002,
+   "offset": [
+    0.0,
+    -0.5,
+    0.0
+   ],
+   "profile": [
+    3,
+    14
+   ],
+   "outcome": {
+    "open_deg": 109.9800907354634,
+    "open_peak_N": 3.66412023472926,
+    "min_away_deg": 109.20616405380322,
+    "return_deg": 109.20616405380322,
+    "held": true,
+    "seat_peak_N": 4.840000000000028,
+    "closed": false,
+    "stop": "not_latched",
+    "stage": "check",
+    "final_deg": 78.472089877974,
+    "peak_dx_mm": 0.5999999999999979,
+    "steps": 4247
+   },
+   "passed": false,
+   "peak": 4.840000000000028,
+   "trace": "7bd1f756f2ef352e6576688bdde89a5d3f75fcfe58660714f1d5a668c001bc56"
+  },
+  {
+   "seed": 53003,
+   "offset": [
+    0.0,
+    0.5,
+    0.0
+   ],
+   "profile": [
+    3,
+    3.5
+   ],
+   "outcome": {
+    "open_deg": 109.89677778358478,
+    "open_peak_N": 3.6543129574878974,
+    "min_away_deg": 109.20616405380319,
+    "return_deg": 109.20616405380319,
+    "held": true,
+    "seat_peak_N": 4.840000000000028,
+    "closed": true,
+    "stop": "ok",
+    "stage": "check",
+    "final_deg": 0.0,
+    "peak_dx_mm": 0.5999999999999943,
+    "steps": 4244
+   },
+   "passed": true,
+   "peak": 4.840000000000028,
+   "trace": "a82129e308dfd6988bf83b4e411bd3daf09fae2824134324aad1b130eb7842e8"
+  },
+  {
+   "seed": 53003,
+   "offset": [
+    0.0,
+    0.5,
+    0.0
+   ],
+   "profile": [
+    7,
+    14
+   ],
+   "outcome": {
+    "stop": "guard",
+    "stage": "open",
+    "final_deg": 0.0,
+    "peak_dx_mm": 0.0,
+    "steps": 243
+   },
+   "passed": false,
+   "peak": 5.785824219628117,
+   "trace": "1461014fdccc4e8b51ed4a4c08f4913740e74a3832adb60e19918a07cd8ec83b"
+  },
+  {
+   "seed": 53003,
+   "offset": [
+    0.0,
+    0.5,
+    0.0
+   ],
+   "profile": [
+    28,
+    27
+   ],
+   "outcome": {
+    "stop": "guard",
+    "stage": "open",
+    "final_deg": 0.0,
+    "peak_dx_mm": 0.0,
+    "steps": 243
+   },
+   "passed": false,
+   "peak": 5.785824219628117,
+   "trace": "1461014fdccc4e8b51ed4a4c08f4913740e74a3832adb60e19918a07cd8ec83b"
+  },
+  {
+   "seed": 53003,
+   "offset": [
+    0.0,
+    0.5,
+    0.0
+   ],
+   "profile": [
+    3,
+    14
+   ],
+   "outcome": {
+    "open_deg": 109.89677778358478,
+    "open_peak_N": 3.6543129574878974,
+    "min_away_deg": 109.20616405380319,
+    "return_deg": 109.20616405380319,
+    "held": true,
+    "seat_peak_N": 4.840000000000028,
+    "closed": false,
+    "stop": "not_latched",
+    "stage": "check",
+    "final_deg": 78.47445095652758,
+    "peak_dx_mm": 0.5999999999999943,
+    "steps": 4244
+   },
+   "passed": false,
+   "peak": 4.840000000000028,
+   "trace": "a3a93daecb6d389f21247767f9ba089615dd3ef1a046f85b0193485dc203fa14"
+  },
+  {
+   "seed": 53004,
+   "offset": [
+    0.0,
+    0.0,
+    -0.5
+   ],
+   "profile": [
+    3,
+    3.5
+   ],
+   "outcome": {
+    "open_deg": 109.90396745786231,
+    "open_peak_N": 3.765682593193038,
+    "min_away_deg": 109.20616405380373,
+    "return_deg": 109.20616405380373,
+    "held": true,
+    "seat_peak_N": 4.840000000000004,
+    "closed": true,
+    "stop": "ok",
+    "stage": "check",
+    "final_deg": 0.0,
+    "peak_dx_mm": 0.599999999999949,
+    "steps": 4148
+   },
+   "passed": true,
+   "peak": 4.840000000000004,
+   "trace": "c5ab0060115e8e7ee606fc4649fd00e45c262fe618cdf3b260761ce4127fca83"
+  },
+  {
+   "seed": 53004,
+   "offset": [
+    0.0,
+    0.0,
+    -0.5
+   ],
+   "profile": [
+    7,
+    14
+   ],
+   "outcome": {
+    "stop": "guard",
+    "stage": "open",
+    "final_deg": 0.0,
+    "peak_dx_mm": 0.0,
+    "steps": 284
+   },
+   "passed": false,
+   "peak": 5.792255960844149,
+   "trace": "31f68c1b38dd15a943fbe335bf442e7d24b87ac5c3bf77af94b3c5911860f960"
+  },
+  {
+   "seed": 53004,
+   "offset": [
+    0.0,
+    0.0,
+    -0.5
+   ],
+   "profile": [
+    28,
+    27
+   ],
+   "outcome": {
+    "stop": "guard",
+    "stage": "open",
+    "final_deg": 0.0,
+    "peak_dx_mm": 0.0,
+    "steps": 284
+   },
+   "passed": false,
+   "peak": 5.792255960844149,
+   "trace": "31f68c1b38dd15a943fbe335bf442e7d24b87ac5c3bf77af94b3c5911860f960"
+  },
+  {
+   "seed": 53004,
+   "offset": [
+    0.0,
+    0.0,
+    -0.5
+   ],
+   "profile": [
+    3,
+    14
+   ],
+   "outcome": {
+    "open_deg": 109.90396745786231,
+    "open_peak_N": 3.765682593193038,
+    "min_away_deg": 109.20616405380373,
+    "return_deg": 109.20616405380373,
+    "held": true,
+    "seat_peak_N": 4.840000000000004,
+    "closed": false,
+    "stop": "not_latched",
+    "stage": "check",
+    "final_deg": 78.12158116081008,
+    "peak_dx_mm": 0.599999999999949,
+    "steps": 4148
+   },
+   "passed": false,
+   "peak": 4.840000000000004,
+   "trace": "c65174b7106bbacaf3a76cbe45ed3a60c24144ffe4f7931d1aef8fb35044bd08"
+  },
+  {
+   "seed": 53005,
+   "offset": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "profile": [
+    3,
+    3.5
+   ],
+   "outcome": {
+    "open_deg": 110.13769125054009,
+    "open_peak_N": 3.481564788651129,
+    "min_away_deg": 109.20616405380322,
+    "return_deg": 109.20616405380322,
+    "held": true,
+    "seat_peak_N": 4.840000000000053,
+    "closed": true,
+    "stop": "ok",
+    "stage": "check",
+    "final_deg": 0.0,
+    "peak_dx_mm": 0.599999999999997,
+    "steps": 4358
+   },
+   "passed": true,
+   "peak": 4.840000000000053,
+   "trace": "e9f6fa4e7a76cb670b9efd52eadf8155447708300bd006185a28c5d6e2302aec"
+  },
+  {
+   "seed": 53005,
+   "offset": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "profile": [
+    7,
+    14
+   ],
+   "outcome": {
+    "stop": "guard",
+    "stage": "open",
+    "final_deg": 0.0,
+    "peak_dx_mm": 0.0,
+    "steps": 198
+   },
+   "passed": false,
+   "peak": 5.5786373293937555,
+   "trace": "b5444bc942c30dc0ddda14935184ba091ae93f871fbd13c1cf22cdbdc32eb7a8"
+  },
+  {
+   "seed": 53005,
+   "offset": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "profile": [
+    28,
+    27
+   ],
+   "outcome": {
+    "stop": "guard",
+    "stage": "open",
+    "final_deg": 0.0,
+    "peak_dx_mm": 0.0,
+    "steps": 198
+   },
+   "passed": false,
+   "peak": 5.5786373293937555,
+   "trace": "b5444bc942c30dc0ddda14935184ba091ae93f871fbd13c1cf22cdbdc32eb7a8"
+  },
+  {
+   "seed": 53005,
+   "offset": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "profile": [
+    3,
+    14
+   ],
+   "outcome": {
+    "open_deg": 110.13769125054009,
+    "open_peak_N": 3.481564788651129,
+    "min_away_deg": 109.20616405380322,
+    "return_deg": 109.20616405380322,
+    "held": true,
+    "seat_peak_N": 4.840000000000053,
+    "closed": false,
+    "stop": "not_latched",
+    "stage": "check",
+    "final_deg": 78.83462465581778,
+    "peak_dx_mm": 0.599999999999997,
+    "steps": 4358
+   },
+   "passed": false,
+   "peak": 4.840000000000053,
+   "trace": "62f228f0bd45097c827671e290d345c98939b066f7fdc2c4b5240e04bdb7f23d"
+  },
+  {
+   "seed": 53006,
+   "offset": [
+    -0.5,
+    -0.5,
+    -0.5
+   ],
+   "profile": [
+    3,
+    3.5
+   ],
+   "outcome": {
+    "open_deg": 110.00608695756367,
+    "open_peak_N": 3.784201114825291,
+    "min_away_deg": 109.20616405380356,
+    "return_deg": 109.20616405380356,
+    "held": true,
+    "seat_peak_N": 4.840000000000004,
+    "closed": true,
+    "stop": "ok",
+    "stage": "check",
+    "final_deg": 0.0,
+    "peak_dx_mm": 0.5999999999998247,
+    "steps": 4143
+   },
+   "passed": true,
+   "peak": 4.840000000000004,
+   "trace": "276dc2ba64133d07d000aa4f8d5b01a85e4b5a0a1163efe2dd9126a34d60d0e5"
+  },
+  {
+   "seed": 53006,
+   "offset": [
+    -0.5,
+    -0.5,
+    -0.5
+   ],
+   "profile": [
+    7,
+    14
+   ],
+   "outcome": {
+    "stop": "guard",
+    "stage": "open",
+    "final_deg": 0.0,
+    "peak_dx_mm": 0.0,
+    "steps": 283
+   },
+   "passed": false,
+   "peak": 5.836919865549483,
+   "trace": "964708df29a5be3188ac7a6b42a07c30422ee992a66e8b9b31db300eab35e587"
+  },
+  {
+   "seed": 53006,
+   "offset": [
+    -0.5,
+    -0.5,
+    -0.5
+   ],
+   "profile": [
+    28,
+    27
+   ],
+   "outcome": {
+    "stop": "guard",
+    "stage": "open",
+    "final_deg": 0.0,
+    "peak_dx_mm": 0.0,
+    "steps": 283
+   },
+   "passed": false,
+   "peak": 5.836919865549483,
+   "trace": "964708df29a5be3188ac7a6b42a07c30422ee992a66e8b9b31db300eab35e587"
+  },
+  {
+   "seed": 53006,
+   "offset": [
+    -0.5,
+    -0.5,
+    -0.5
+   ],
+   "profile": [
+    3,
+    14
+   ],
+   "outcome": {
+    "open_deg": 110.00608695756367,
+    "open_peak_N": 3.784201114825291,
+    "min_away_deg": 109.20616405380356,
+    "return_deg": 109.20616405380356,
+    "held": true,
+    "seat_peak_N": 4.840000000000004,
+    "closed": false,
+    "stop": "not_latched",
+    "stage": "check",
+    "final_deg": 78.11905522340871,
+    "peak_dx_mm": 0.5999999999998247,
+    "steps": 4143
+   },
+   "passed": false,
+   "peak": 4.840000000000004,
+   "trace": "288895fd42327eb87b41ca986ff31f663ac1e2c298627c68672db35d10228f3f"
+  },
+  {
+   "seed": 53007,
+   "offset": [
+    -0.5,
+    -0.5,
+    0.5
+   ],
+   "profile": [
+    3,
+    3.5
+   ],
+   "outcome": {
+    "open_deg": 110.16534679040744,
+    "open_peak_N": 3.475704853638172,
+    "min_away_deg": 109.20616405380319,
+    "return_deg": 109.20616405380319,
+    "held": true,
+    "seat_peak_N": 4.840000000000053,
+    "closed": true,
+    "stop": "ok",
+    "stage": "check",
+    "final_deg": 0.0,
+    "peak_dx_mm": 0.5999999999999996,
+    "steps": 4354
+   },
+   "passed": true,
+   "peak": 4.840000000000053,
+   "trace": "776b606f085aedac34d6be48affa4047cbf583b76e759a0f596758d30836a058"
+  },
+  {
+   "seed": 53007,
+   "offset": [
+    -0.5,
+    -0.5,
+    0.5
+   ],
+   "profile": [
+    7,
+    14
+   ],
+   "outcome": {
+    "stop": "guard",
+    "stage": "open",
+    "final_deg": 0.0,
+    "peak_dx_mm": 0.0,
+    "steps": 198
+   },
+   "passed": false,
+   "peak": 5.714639659340395,
+   "trace": "65cd4ead8cd9c028e9ce9d89a19b3629f60030aa3f244e23a5af9d7ae42fbb05"
+  },
+  {
+   "seed": 53007,
+   "offset": [
+    -0.5,
+    -0.5,
+    0.5
+   ],
+   "profile": [
+    28,
+    27
+   ],
+   "outcome": {
+    "stop": "guard",
+    "stage": "open",
+    "final_deg": 0.0,
+    "peak_dx_mm": 0.0,
+    "steps": 198
+   },
+   "passed": false,
+   "peak": 5.714639659340395,
+   "trace": "65cd4ead8cd9c028e9ce9d89a19b3629f60030aa3f244e23a5af9d7ae42fbb05"
+  },
+  {
+   "seed": 53007,
+   "offset": [
+    -0.5,
+    -0.5,
+    0.5
+   ],
+   "profile": [
+    3,
+    14
+   ],
+   "outcome": {
+    "open_deg": 110.16534679040744,
+    "open_peak_N": 3.475704853638172,
+    "min_away_deg": 109.20616405380319,
+    "return_deg": 109.20616405380319,
+    "held": true,
+    "seat_peak_N": 4.840000000000053,
+    "closed": false,
+    "stop": "not_latched",
+    "stage": "check",
+    "final_deg": 78.83028894925414,
+    "peak_dx_mm": 0.5999999999999996,
+    "steps": 4354
+   },
+   "passed": false,
+   "peak": 4.840000000000053,
+   "trace": "de8f63e75ee8d9c80ed37ad3f9645fc638a3195f88166e72b15eabcd8e0aa106"
+  },
+  {
+   "seed": 53008,
+   "offset": [
+    -0.5,
+    0.5,
+    -0.5
+   ],
+   "profile": [
+    3,
+    3.5
+   ],
+   "outcome": {
+    "open_deg": 110.10559878783806,
+    "open_peak_N": 3.7633932280876325,
+    "min_away_deg": 109.20616405380373,
+    "return_deg": 109.20616405380373,
+    "held": true,
+    "seat_peak_N": 4.840000000000004,
+    "closed": true,
+    "stop": "ok",
+    "stage": "check",
+    "final_deg": 0.0,
+    "peak_dx_mm": 0.5999999999999996,
+    "steps": 4137
+   },
+   "passed": true,
+   "peak": 4.840000000000004,
+   "trace": "d99f8dfc1164fc8f2f8d6b0e4dc0e7b30e041820ac6fa0eadb9c1dcef07eae02"
+  },
+  {
+   "seed": 53008,
+   "offset": [
+    -0.5,
+    0.5,
+    -0.5
+   ],
+   "profile": [
+    7,
+    14
+   ],
+   "outcome": {
+    "stop": "guard",
+    "stage": "open",
+    "final_deg": 0.0,
+    "peak_dx_mm": 0.0,
+    "steps": 280
+   },
+   "passed": false,
+   "peak": 5.676948767439221,
+   "trace": "7eaa910f0d157fa8285798d4bf466cad5c428c8aafc9ae0ab1b71daefe86084b"
+  },
+  {
+   "seed": 53008,
+   "offset": [
+    -0.5,
+    0.5,
+    -0.5
+   ],
+   "profile": [
+    28,
+    27
+   ],
+   "outcome": {
+    "stop": "guard",
+    "stage": "open",
+    "final_deg": 0.0,
+    "peak_dx_mm": 0.0,
+    "steps": 280
+   },
+   "passed": false,
+   "peak": 5.676948767439221,
+   "trace": "7eaa910f0d157fa8285798d4bf466cad5c428c8aafc9ae0ab1b71daefe86084b"
+  },
+  {
+   "seed": 53008,
+   "offset": [
+    -0.5,
+    0.5,
+    -0.5
+   ],
+   "profile": [
+    3,
+    14
+   ],
+   "outcome": {
+    "open_deg": 110.10559878783806,
+    "open_peak_N": 3.7633932280876325,
+    "min_away_deg": 109.20616405380373,
+    "return_deg": 109.20616405380373,
+    "held": true,
+    "seat_peak_N": 4.840000000000004,
+    "closed": false,
+    "stop": "not_latched",
+    "stage": "check",
+    "final_deg": 78.12392561652777,
+    "peak_dx_mm": 0.5999999999999996,
+    "steps": 4137
+   },
+   "passed": false,
+   "peak": 4.840000000000004,
+   "trace": "f07b6be5bc768bb928915637efbaa8f2dc88f8e7f2328edb8f846300fc94037f"
+  },
+  {
+   "seed": 53009,
+   "offset": [
+    -0.5,
+    0.5,
+    0.5
+   ],
+   "profile": [
+    3,
+    3.5
+   ],
+   "outcome": {
+    "open_deg": 110.03829597376875,
+    "open_peak_N": 3.4751569029165386,
+    "min_away_deg": 109.2061640538035,
+    "return_deg": 109.2061640538035,
+    "held": true,
+    "seat_peak_N": 4.840000000000053,
+    "closed": true,
+    "stop": "ok",
+    "stage": "check",
+    "final_deg": 0.0,
+    "peak_dx_mm": 0.5999999999999996,
+    "steps": 4353
+   },
+   "passed": true,
+   "peak": 4.840000000000053,
+   "trace": "1b83340aa63fd45e4b181e308f7a1aef5cba19ac4be926194d7a3a21853031ad"
+  },
+  {
+   "seed": 53009,
+   "offset": [
+    -0.5,
+    0.5,
+    0.5
+   ],
+   "profile": [
+    7,
+    14
+   ],
+   "outcome": {
+    "stop": "guard",
+    "stage": "open",
+    "final_deg": 0.0,
+    "peak_dx_mm": 0.0,
+    "steps": 198
+   },
+   "passed": false,
+   "peak": 5.637906078537801,
+   "trace": "be8cbcb2ba74cfff4f18d34464899c4d4ddaa457f911414798c215cf0d1a05d0"
+  },
+  {
+   "seed": 53009,
+   "offset": [
+    -0.5,
+    0.5,
+    0.5
+   ],
+   "profile": [
+    28,
+    27
+   ],
+   "outcome": {
+    "stop": "guard",
+    "stage": "open",
+    "final_deg": 0.0,
+    "peak_dx_mm": 0.0,
+    "steps": 198
+   },
+   "passed": false,
+   "peak": 5.637906078537801,
+   "trace": "be8cbcb2ba74cfff4f18d34464899c4d4ddaa457f911414798c215cf0d1a05d0"
+  },
+  {
+   "seed": 53009,
+   "offset": [
+    -0.5,
+    0.5,
+    0.5
+   ],
+   "profile": [
+    3,
+    14
+   ],
+   "outcome": {
+    "open_deg": 110.03829597376875,
+    "open_peak_N": 3.4751569029165386,
+    "min_away_deg": 109.2061640538035,
+    "return_deg": 109.2061640538035,
+    "held": true,
+    "seat_peak_N": 4.840000000000053,
+    "closed": false,
+    "stop": "not_latched",
+    "stage": "check",
+    "final_deg": 78.82988249734382,
+    "peak_dx_mm": 0.5999999999999996,
+    "steps": 4353
+   },
+   "passed": false,
+   "peak": 4.840000000000053,
+   "trace": "52324fd4ea8e015cf7b99d8ccd935272c850405ec0c81162ea40fd00b1c5c5db"
+  },
+  {
+   "seed": 53010,
+   "offset": [
+    0.5,
+    -0.5,
+    -0.5
+   ],
+   "profile": [
+    3,
+    3.5
+   ],
+   "outcome": {
+    "open_deg": 110.05225088402894,
+    "open_peak_N": 3.7836791937043444,
+    "min_away_deg": 109.20616405380373,
+    "return_deg": 109.20616405380373,
+    "held": true,
+    "seat_peak_N": 4.840000000000004,
+    "closed": true,
+    "stop": "ok",
+    "stage": "check",
+    "final_deg": 0.0,
+    "peak_dx_mm": 0.5999999999999996,
+    "steps": 4158
+   },
+   "passed": true,
+   "peak": 4.840000000000004,
+   "trace": "4591b0a7b732939349a0565926cdd17c70e55d832d1605b6003a0824bdfbbe65"
+  },
+  {
+   "seed": 53010,
+   "offset": [
+    0.5,
+    -0.5,
+    -0.5
+   ],
+   "profile": [
+    7,
+    14
+   ],
+   "outcome": {
+    "stop": "guard",
+    "stage": "open",
+    "final_deg": 0.0,
+    "peak_dx_mm": 0.0,
+    "steps": 286
+   },
+   "passed": false,
+   "peak": 5.836621059625394,
+   "trace": "e4cd6b714029e3fe2fb175784386e117a1c9e9bb4c21a15b266781f8be0454b5"
+  },
+  {
+   "seed": 53010,
+   "offset": [
+    0.5,
+    -0.5,
+    -0.5
+   ],
+   "profile": [
+    28,
+    27
+   ],
+   "outcome": {
+    "stop": "guard",
+    "stage": "open",
+    "final_deg": 0.0,
+    "peak_dx_mm": 0.0,
+    "steps": 286
+   },
+   "passed": false,
+   "peak": 5.836621059625394,
+   "trace": "e4cd6b714029e3fe2fb175784386e117a1c9e9bb4c21a15b266781f8be0454b5"
+  },
+  {
+   "seed": 53010,
+   "offset": [
+    0.5,
+    -0.5,
+    -0.5
+   ],
+   "profile": [
+    3,
+    14
+   ],
+   "outcome": {
+    "open_deg": 110.05225088402894,
+    "open_peak_N": 3.7836791937043444,
+    "min_away_deg": 109.20616405380373,
+    "return_deg": 109.20616405380373,
+    "held": true,
+    "seat_peak_N": 4.840000000000004,
+    "closed": false,
+    "stop": "not_latched",
+    "stage": "check",
+    "final_deg": 78.12348275753928,
+    "peak_dx_mm": 0.5999999999999996,
+    "steps": 4158
+   },
+   "passed": false,
+   "peak": 4.840000000000004,
+   "trace": "7fd15956cc657b0b30bbe629f97852b6e39ee2ea0cd0112dcc11dabf205d7afa"
+  },
+  {
+   "seed": 53011,
+   "offset": [
+    0.5,
+    -0.5,
+    0.5
+   ],
+   "profile": [
+    3,
+    3.5
+   ],
+   "outcome": {
+    "open_deg": 110.12135190953971,
+    "open_peak_N": 3.46829374919667,
+    "min_away_deg": 109.2061640538037,
+    "return_deg": 109.2061640538037,
+    "held": true,
+    "seat_peak_N": 4.840000000000053,
+    "closed": true,
+    "stop": "ok",
+    "stage": "check",
+    "final_deg": 0.0,
+    "peak_dx_mm": 0.5999999999999961,
+    "steps": 4374
+   },
+   "passed": true,
+   "peak": 4.840000000000053,
+   "trace": "9d358bffe1e39d79d75c6b92eb006bc76697845948aba89e34324873639c53e3"
+  },
+  {
+   "seed": 53011,
+   "offset": [
+    0.5,
+    -0.5,
+    0.5
+   ],
+   "profile": [
+    7,
+    14
+   ],
+   "outcome": {
+    "stop": "guard",
+    "stage": "open",
+    "final_deg": 0.0,
+    "peak_dx_mm": 0.0,
+    "steps": 204
+   },
+   "passed": false,
+   "peak": 5.583868572565112,
+   "trace": "23984ce2ab453431955430dd6e4c21cffc73d360486a407fe1d671eaaeb30a00"
+  },
+  {
+   "seed": 53011,
+   "offset": [
+    0.5,
+    -0.5,
+    0.5
+   ],
+   "profile": [
+    28,
+    27
+   ],
+   "outcome": {
+    "stop": "guard",
+    "stage": "open",
+    "final_deg": 0.0,
+    "peak_dx_mm": 0.0,
+    "steps": 204
+   },
+   "passed": false,
+   "peak": 5.583868572565112,
+   "trace": "23984ce2ab453431955430dd6e4c21cffc73d360486a407fe1d671eaaeb30a00"
+  },
+  {
+   "seed": 53011,
+   "offset": [
+    0.5,
+    -0.5,
+    0.5
+   ],
+   "profile": [
+    3,
+    14
+   ],
+   "outcome": {
+    "open_deg": 110.12135190953971,
+    "open_peak_N": 3.46829374919667,
+    "min_away_deg": 109.2061640538037,
+    "return_deg": 109.2061640538037,
+    "held": true,
+    "seat_peak_N": 4.840000000000053,
+    "closed": false,
+    "stop": "not_latched",
+    "stage": "check",
+    "final_deg": 78.8245804588806,
+    "peak_dx_mm": 0.5999999999999961,
+    "steps": 4374
+   },
+   "passed": false,
+   "peak": 4.840000000000053,
+   "trace": "e7dd2ee08c64d9a3c44450166913dcd042639f2b4e8461a30357f211f18e3b9d"
+  },
+  {
+   "seed": 53012,
+   "offset": [
+    0.5,
+    0.5,
+    -0.5
+   ],
+   "profile": [
+    3,
+    3.5
+   ],
+   "outcome": {
+    "open_deg": 110.10570924598501,
+    "open_peak_N": 3.8148634923970826,
+    "min_away_deg": 109.2061640538037,
+    "return_deg": 109.2061640538037,
+    "held": true,
+    "seat_peak_N": 4.840000000000004,
+    "closed": true,
+    "stop": "ok",
+    "stage": "check",
+    "final_deg": 0.0,
+    "peak_dx_mm": 0.5999999999999979,
+    "steps": 4157
+   },
+   "passed": true,
+   "peak": 4.840000000000004,
+   "trace": "7e8deb7de2a7b322400eb96c477932cb2eec5f79c89c9bc645a4426219861dd5"
+  },
+  {
+   "seed": 53012,
+   "offset": [
+    0.5,
+    0.5,
+    -0.5
+   ],
+   "profile": [
+    7,
+    14
+   ],
+   "outcome": {
+    "stop": "guard",
+    "stage": "open",
+    "final_deg": 0.0,
+    "peak_dx_mm": 0.0,
+    "steps": 286
+   },
+   "passed": false,
+   "peak": 5.824782653252668,
+   "trace": "266f772aa67cbe89b536da0fad1161a0421b37b0444b8e56d4779d18570442ed"
+  },
+  {
+   "seed": 53012,
+   "offset": [
+    0.5,
+    0.5,
+    -0.5
+   ],
+   "profile": [
+    28,
+    27
+   ],
+   "outcome": {
+    "stop": "guard",
+    "stage": "open",
+    "final_deg": 0.0,
+    "peak_dx_mm": 0.0,
+    "steps": 286
+   },
+   "passed": false,
+   "peak": 5.824782653252668,
+   "trace": "266f772aa67cbe89b536da0fad1161a0421b37b0444b8e56d4779d18570442ed"
+  },
+  {
+   "seed": 53012,
+   "offset": [
+    0.5,
+    0.5,
+    -0.5
+   ],
+   "profile": [
+    3,
+    14
+   ],
+   "outcome": {
+    "open_deg": 110.10570924598501,
+    "open_peak_N": 3.8148634923970826,
+    "min_away_deg": 109.2061640538037,
+    "return_deg": 109.2061640538037,
+    "held": true,
+    "seat_peak_N": 4.840000000000004,
+    "closed": false,
+    "stop": "not_latched",
+    "stage": "check",
+    "final_deg": 78.1234495189337,
+    "peak_dx_mm": 0.5999999999999979,
+    "steps": 4157
+   },
+   "passed": false,
+   "peak": 4.840000000000004,
+   "trace": "96e01e3fb497f1a0b6ed6c19799563fe299aead9ddad013e8b14969e52fd9255"
+  },
+  {
+   "seed": 53013,
+   "offset": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "profile": [
+    3,
+    3.5
+   ],
+   "outcome": {
+    "open_deg": 109.87685757880497,
+    "open_peak_N": 3.4770677393149887,
+    "min_away_deg": 109.2061640538037,
+    "return_deg": 109.2061640538037,
+    "held": true,
+    "seat_peak_N": 4.840000000000053,
+    "closed": true,
+    "stop": "ok",
+    "stage": "check",
+    "final_deg": 0.0,
+    "peak_dx_mm": 0.5999999999996488,
+    "steps": 4370
+   },
+   "passed": true,
+   "peak": 4.840000000000053,
+   "trace": "d735566ad288a8526b201622e56e3ff5575e3c9beee7443d2b74e642d2485c34"
+  },
+  {
+   "seed": 53013,
+   "offset": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "profile": [
+    7,
+    14
+   ],
+   "outcome": {
+    "stop": "guard",
+    "stage": "open",
+    "final_deg": 0.0,
+    "peak_dx_mm": 0.0,
+    "steps": 202
+   },
+   "passed": false,
+   "peak": 5.595198813008235,
+   "trace": "3df84579c4ae9c207e4caa8eaf22c3b95a985b037c7e8d8b7031d2b7a3421105"
+  },
+  {
+   "seed": 53013,
+   "offset": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "profile": [
+    28,
+    27
+   ],
+   "outcome": {
+    "stop": "guard",
+    "stage": "open",
+    "final_deg": 0.0,
+    "peak_dx_mm": 0.0,
+    "steps": 202
+   },
+   "passed": false,
+   "peak": 5.595198813008235,
+   "trace": "3df84579c4ae9c207e4caa8eaf22c3b95a985b037c7e8d8b7031d2b7a3421105"
+  },
+  {
+   "seed": 53013,
+   "offset": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "profile": [
+    3,
+    14
+   ],
+   "outcome": {
+    "open_deg": 109.87685757880497,
+    "open_peak_N": 3.4770677393149887,
+    "min_away_deg": 109.2061640538037,
+    "return_deg": 109.2061640538037,
+    "held": true,
+    "seat_peak_N": 4.840000000000053,
+    "closed": false,
+    "stop": "not_latched",
+    "stage": "check",
+    "final_deg": 78.8313380450663,
+    "peak_dx_mm": 0.5999999999996488,
+    "steps": 4370
+   },
+   "passed": false,
+   "peak": 4.840000000000053,
+   "trace": "ce5f807847d5c6070d07b685c16a77627f0a698bbfa0b9d90c6ef198efb4417e"
+  }
+ ]
+}

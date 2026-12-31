@@ -135,3 +135,52 @@ def test_new_carrier_keeps_obstructions():
             )
         else:
             assert r["passed"]
+
+
+def test_lid_feasibility_and_force_limits():
+    archive = json.loads((HERE / "covers.json").read_text())
+    assert len(archive["rows"]) == 56 and archive["limit"] == 6
+    profiles = {}
+    for row in archive["rows"]:
+        opening, seat = row["profile"]
+        profiles.setdefault((opening, seat), set()).add(tuple(row["offset"]))
+        assert row["peak"] < archive["limit"]
+        result = row["outcome"]
+        if opening > archive["limit"]:
+            assert not row["passed"] and result["stop"] == "guard"
+        elif seat > archive["limit"]:
+            assert not row["passed"] and result["stop"] == "not_latched"
+        else:
+            assert row["passed"] and result["held"] and result["closed"]
+    assert len(profiles) == 4 and all(len(v) == 14 for v in profiles.values())
+
+
+def test_archived_order_summary():
+    from experiments.capabilities.v2.run import export, frozen, logs, stats
+
+    version = frozen()
+    assert export(version) == (HERE / "coverage.csv").read_text()
+    report = json.loads((HERE / "validation/report.json").read_text())
+    for key, entry in report["versions"].items():
+        rows = logs(key)
+        assert stats(rows) == entry["metrics"]
+        assert len({r["seed"] for r in rows}) == report["count"]
+        for kind in ["fault", "missing"]:
+            assert {r["expected"] for r in rows if r["mode"] == kind} == set(ACTIONS)
+
+
+def test_first_observations_derive_from_recorded_jobs():
+    import csv
+    from experiments.capabilities.v2.measure import table
+
+    text = table()
+    assert text == (HERE / "measurements.csv").read_text()
+    rows = {r["id"]: r for r in csv.DictReader(text.splitlines())}
+    assert set(rows) == set(ACTIONS)
+    assert rows["VOL06"]["metric"].endswith("（虚拟刻度）")
+    assert rows["VOL07"]["metric"].endswith("µL")
+    for key, row in rows.items():
+        assert int(row["seeds"]) == 32
+        assert int(row["n"]) == (128 if ACTIONS[key] == "volume" else 32)
+        values = [float(row[k]) for k in ("min", "median", "p95", "max")]
+        assert sorted(values) == values
