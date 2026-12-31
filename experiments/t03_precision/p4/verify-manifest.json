@@ -1,0 +1,82 @@
+{
+  "root": "P41-d7f88a53509d2a5216092dc8efe85e2e",
+  "phases": {
+    "test": [
+      {
+        "water": 5000,
+        "slow": 5000,
+        "beads": 5000,
+        "bursts": 5000,
+        "shift": 5000
+      },
+      [
+        "p41"
+      ]
+    ],
+    "faults": [
+      {
+        "main": 200,
+        "both": 200,
+        "all": 5000,
+        "blank": 200,
+        "rim": 200,
+        "wrong": 200,
+        "bias5": 200,
+        "bias10": 200,
+        "bias20": 200,
+        "bias40": 200,
+        "bias80": 200,
+        "occluded": 200,
+        "scale": 200,
+        "all_beads": 200,
+        "late5": 5000,
+        "late10": 5000,
+        "late20": 200,
+        "late120": 5000,
+        "pulse2_5": 500,
+        "pulse2_10": 500,
+        "pulse3_5": 500,
+        "pulse3_10": 500,
+        "beads5": 500,
+        "beads10": 500,
+        "late1": 200,
+        "late2": 200,
+        "late3": 200,
+        "late4": 200,
+        "missing": 200,
+        "blocked": 200,
+        "miscal": 200,
+        "combined": 5000,
+        "correlated_water": 200,
+        "correlated_beads": 5000,
+        "online": 5000,
+        "corr5": 1000,
+        "corr10": 1000,
+        "bad_b": 200,
+        "lost_b": 200,
+        "common": 200,
+        "static": 200,
+        "skew": 200
+      },
+      [
+        "p41"
+      ]
+    ],
+    "patches": [
+      {
+        "uniform_0": 200,
+        "uniform_5": 200,
+        "gaussian_0": 200,
+        "gaussian_5": 200,
+        "skewed_0": 200,
+        "skewed_5": 200
+      },
+      [
+        "p3",
+        "p4",
+        "p41"
+      ]
+    ]
+  },
+  "freeze": "ba4467c10d9ed04fa3f4672373643d6ac2e7e2f3e5e3d630fde2557955c52e8a"
+}
