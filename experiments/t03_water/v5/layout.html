@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>LabBench-HL · V5 自动换头工作站</title>
+  <title>LabBench-HL · V5.1 自动换头工作站</title>
   <style>
     * {
       box-sizing: border-box;
@@ -604,6 +604,67 @@
         font-size: 11px;
       }
     }
+    #process {
+      position: absolute;
+      right: 22px;
+      bottom: 58px;
+      padding: 12px 16px;
+      background: #12323ef5;
+      color: #eff8fa;
+      border-radius: 11px;
+      min-width: 219px;
+      font-size: 13px;
+      pointer-events: none;
+    }
+    #process b {
+      display: block;
+      font:
+        19px/1.6 Menlo,
+        monospace;
+      color: #86f1d4;
+    }
+    #process div {
+      height: 4px;
+      border-radius: 2px;
+      background: #496772;
+      margin: 2px 0 9px;
+    }
+    #process i {
+      display: block;
+      height: 100%;
+      background: #60d5ba;
+    }
+    #processNote {
+      font-size: 12px;
+      color: #cddfea;
+    }
+    @media (max-width: 1100px) {
+      #process {
+        right: 12px;
+        bottom: 100px;
+        padding: 7px 9px;
+        min-width: 154px;
+        font-size: 11px;
+      }
+      #process b {
+        font-size: 14px;
+      }
+      #processNote {
+        font-size: 10px;
+      }
+    }
+    @media (max-width: 600px) {
+      #process {
+        top: 113px;
+        left: 10px;
+        right: auto;
+        bottom: auto;
+        min-width: 0;
+      }
+      #process div {
+        margin: 0 0 4px;
+      }
+    }
   </style>
   <body>
     <header>
@@ -617,7 +678,7 @@
         <span class="title">自动换头 · 双端称量</span>
       </div>
       <div class="row">
-        <span class="chip">T03 / V5　仿真</span><button id="spec">模型与规格 ↗</button>
+        <span class="chip">T03 / V5.1　仿真</span><button id="spec">模型与规格 ↗</button>
       </div>
     </header>
     <main>
@@ -634,6 +695,11 @@
               ><button data-mode="dock">工具库</button><button data-mode="tool">随动</button
               ><button data-mode="dest">接收</button>
             </div>
+          </div>
+          <div id="process" hidden>
+            <span id="processTitle"></span><b id="processValue"></b>
+            <div><i id="processBar"></i></div>
+            <span id="processNote"></span>
           </div>
           <div id="safety"><b id="device"></b><span id="interlock"></span></div>
           <div class="axes" id="axes"></div>

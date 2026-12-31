@@ -1,0 +1,1729 @@
+{
+  "node": "v22.16.0",
+  "sha256": {
+    "engine.js": "97428fd3b5cf8579f16dfb44fbeb46b07f863b4a7dfc2e041349e04d163cf29a",
+    "policy.js": "847c9b459e38d824db3d48e484325ce3a4504891233c30430ce25605d24aaae8",
+    "../v4/engine.js": "c4701a2643e926f83eef1985f401d43e621d3363bd56c02fa45e9d92bad13af2"
+  },
+  "defaults": [
+    {
+      "v4": {
+        "name": "水",
+        "mg": 500,
+        "tube": true,
+        "received_mg": 499.954,
+        "display_mg": 500,
+        "discarded_mg": 76.156,
+        "seconds": 16.9315,
+        "trips": 1,
+        "doses": 3,
+        "accepted": true,
+        "ok": true
+      },
+      "v5": {
+        "name": "水",
+        "mg": 500,
+        "tube": true,
+        "received_mg": 499.954,
+        "display_mg": 500,
+        "discarded_mg": 2.028,
+        "seconds": 42.361,
+        "trips": 1,
+        "doses": 3,
+        "accepted": true,
+        "ok": true
+      },
+      "estimated_max_tool_mg": 150898.2,
+      "estimated_receiver_mg": 24500
+    },
+    {
+      "v4": {
+        "name": "PBS",
+        "mg": 500,
+        "tube": true,
+        "received_mg": 500.015,
+        "display_mg": 500,
+        "discarded_mg": 75.83,
+        "seconds": 16.9143,
+        "trips": 1,
+        "doses": 3,
+        "accepted": true,
+        "ok": true
+      },
+      "v5": {
+        "name": "PBS",
+        "mg": 500,
+        "tube": true,
+        "received_mg": 500.015,
+        "display_mg": 500,
+        "discarded_mg": 2.037,
+        "seconds": 42.3458,
+        "trips": 1,
+        "doses": 3,
+        "accepted": true,
+        "ok": true
+      },
+      "estimated_max_tool_mg": 150910,
+      "estimated_receiver_mg": 24500
+    },
+    {
+      "v4": {
+        "name": "甘油",
+        "mg": 500,
+        "tube": true,
+        "received_mg": 500.006,
+        "display_mg": 500,
+        "discarded_mg": 61.447,
+        "seconds": 21.6295,
+        "trips": 1,
+        "doses": 3,
+        "accepted": true,
+        "ok": true
+      },
+      "v5": {
+        "name": "甘油",
+        "mg": 500,
+        "tube": true,
+        "received_mg": 500.006,
+        "display_mg": 500,
+        "discarded_mg": 1.77,
+        "seconds": 46.9322,
+        "trips": 1,
+        "doses": 3,
+        "accepted": true,
+        "ok": true
+      },
+      "estimated_max_tool_mg": 151160,
+      "estimated_receiver_mg": 24500
+    },
+    {
+      "v4": {
+        "name": "氯化钠",
+        "mg": 500,
+        "tube": false,
+        "received_mg": 499.92,
+        "display_mg": 499.9,
+        "discarded_mg": 45.148,
+        "seconds": 16.4164,
+        "trips": 1,
+        "doses": 3,
+        "accepted": true,
+        "ok": true
+      },
+      "v5": {
+        "name": "氯化钠",
+        "mg": 500,
+        "tube": false,
+        "received_mg": 500.04,
+        "display_mg": 500,
+        "discarded_mg": 0.621,
+        "seconds": 29.6481,
+        "trips": 1,
+        "doses": 3,
+        "accepted": true,
+        "ok": true
+      },
+      "estimated_max_tool_mg": 202480,
+      "estimated_receiver_mg": 52500
+    },
+    {
+      "v4": {
+        "name": "酵母干粉",
+        "mg": 500,
+        "tube": false,
+        "received_mg": 499.92,
+        "display_mg": 499.9,
+        "discarded_mg": 12.152,
+        "seconds": 18.875,
+        "trips": 1,
+        "doses": 3,
+        "accepted": true,
+        "ok": true
+      },
+      "v5": {
+        "name": "酵母干粉",
+        "mg": 500,
+        "tube": false,
+        "received_mg": 499.92,
+        "display_mg": 499.9,
+        "discarded_mg": 0.82,
+        "seconds": 30.641,
+        "trips": 1,
+        "doses": 3,
+        "accepted": true,
+        "ok": true
+      },
+      "estimated_max_tool_mg": 196600,
+      "estimated_receiver_mg": 52500
+    },
+    {
+      "v4": {
+        "name": "酵母培养基",
+        "mg": 500,
+        "tube": false,
+        "received_mg": 500.02,
+        "display_mg": 500,
+        "discarded_mg": 5.371,
+        "seconds": 28.8779,
+        "trips": 2,
+        "doses": 4,
+        "accepted": true,
+        "ok": true
+      },
+      "v5": {
+        "name": "酵母培养基",
+        "mg": 500,
+        "tube": false,
+        "received_mg": 499.8,
+        "display_mg": 499.8,
+        "discarded_mg": 0.95,
+        "seconds": 32.0216,
+        "trips": 1,
+        "doses": 3,
+        "accepted": true,
+        "ok": true
+      },
+      "estimated_max_tool_mg": 195400,
+      "estimated_receiver_mg": 52500
+    }
+  ],
+  "grid_passed": 676,
+  "stress": [
+    {
+      "step": 1,
+      "total": 108,
+      "pass": 108,
+      "reject": 0,
+      "escapes": 0,
+      "reasons": {}
+    },
+    {
+      "step": 2,
+      "total": 108,
+      "pass": 92,
+      "reject": 16,
+      "escapes": 0,
+      "reasons": {
+        "在途质量不符": 13,
+        "双称不符 · 隔离": 3
+      }
+    },
+    {
+      "step": 5,
+      "total": 108,
+      "pass": 29,
+      "reject": 79,
+      "escapes": 0,
+      "reasons": {
+        "双称不符 · 隔离": 77,
+        "超量隔离 · 禁止回源": 2
+      }
+    }
+  ],
+  "blind_spot": {
+    "residue_mg": 0.04,
+    "accepted": true,
+    "ok": false
+  },
+  "chain": [
+    {
+      "id": 0,
+      "slot": 0,
+      "tips": 1,
+      "bottles_uL": [
+        12000,
+        12000,
+        12000
+      ]
+    },
+    {
+      "id": 1,
+      "slot": 0,
+      "tips": 2,
+      "bottles_uL": [
+        12000,
+        12000,
+        12000
+      ]
+    },
+    {
+      "id": 3,
+      "slot": 1,
+      "tips": 2,
+      "bottles_uL": [
+        11560.8237,
+        12000,
+        12000
+      ]
+    },
+    {
+      "id": 4,
+      "slot": 2,
+      "tips": 2,
+      "bottles_uL": [
+        11560.8237,
+        11229.6308,
+        12000
+      ]
+    },
+    {
+      "id": 5,
+      "slot": 3,
+      "tips": 2,
+      "bottles_uL": [
+        11560.8237,
+        11229.6308,
+        11089.5455
+      ]
+    },
+    {
+      "id": 2,
+      "slot": 0,
+      "tips": 3,
+      "bottles_uL": [
+        11560.8237,
+        11229.6308,
+        11089.5455
+      ]
+    },
+    {
+      "id": 3,
+      "slot": 1,
+      "tips": 3,
+      "bottles_uL": [
+        11121.6474,
+        11229.6308,
+        11089.5455
+      ]
+    },
+    {
+      "id": 0,
+      "slot": 0,
+      "tips": 4,
+      "bottles_uL": [
+        11121.6474,
+        11229.6308,
+        11089.5455
+      ]
+    }
+  ],
+  "faultTests": [
+    {
+      "id": 0,
+      "fault": "short",
+      "reason": "",
+      "doses": 3,
+      "accepted": true,
+      "audit": true,
+      "foreign_mg": 0
+    },
+    {
+      "id": 0,
+      "fault": "wrong",
+      "reason": "工具或批次不匹配",
+      "doses": 0,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 0,
+      "fault": "lot",
+      "reason": "工具或批次不匹配",
+      "doses": 0,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 0,
+      "fault": "unlock",
+      "reason": "锁紧未确认",
+      "doses": 0,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 0,
+      "fault": "dirty",
+      "reason": "检测到异物残留",
+      "doses": 0,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 0,
+      "fault": "prior",
+      "reason": "接触记录异常 · 隔离",
+      "doses": 0,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 0,
+      "fault": "blind",
+      "reason": "",
+      "doses": 3,
+      "accepted": true,
+      "audit": false,
+      "foreign_mg": 0.04
+    },
+    {
+      "id": 0,
+      "fault": "used",
+      "reason": "枪头使用记录异常",
+      "doses": 0,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 0,
+      "fault": "drift",
+      "reason": "双称不符 · 隔离",
+      "doses": 1,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 0,
+      "fault": "fine",
+      "reason": "双称不符 · 隔离",
+      "doses": 1,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 0,
+      "fault": "spill",
+      "reason": "在途质量不符",
+      "doses": 0,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 0,
+      "fault": "blocked",
+      "reason": "归位槽被占",
+      "doses": 3,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 1,
+      "fault": "short",
+      "reason": "",
+      "doses": 3,
+      "accepted": true,
+      "audit": true,
+      "foreign_mg": 0
+    },
+    {
+      "id": 1,
+      "fault": "wrong",
+      "reason": "工具或批次不匹配",
+      "doses": 0,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 1,
+      "fault": "lot",
+      "reason": "工具或批次不匹配",
+      "doses": 0,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 1,
+      "fault": "unlock",
+      "reason": "锁紧未确认",
+      "doses": 0,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 1,
+      "fault": "dirty",
+      "reason": "检测到异物残留",
+      "doses": 0,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 1,
+      "fault": "prior",
+      "reason": "接触记录异常 · 隔离",
+      "doses": 0,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 1,
+      "fault": "blind",
+      "reason": "",
+      "doses": 3,
+      "accepted": true,
+      "audit": false,
+      "foreign_mg": 0.04
+    },
+    {
+      "id": 1,
+      "fault": "used",
+      "reason": "枪头使用记录异常",
+      "doses": 0,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 1,
+      "fault": "drift",
+      "reason": "双称不符 · 隔离",
+      "doses": 1,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 1,
+      "fault": "fine",
+      "reason": "双称不符 · 隔离",
+      "doses": 1,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 1,
+      "fault": "spill",
+      "reason": "在途质量不符",
+      "doses": 0,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 1,
+      "fault": "blocked",
+      "reason": "归位槽被占",
+      "doses": 3,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 2,
+      "fault": "short",
+      "reason": "",
+      "doses": 3,
+      "accepted": true,
+      "audit": true,
+      "foreign_mg": 0
+    },
+    {
+      "id": 2,
+      "fault": "wrong",
+      "reason": "工具或批次不匹配",
+      "doses": 0,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 2,
+      "fault": "lot",
+      "reason": "工具或批次不匹配",
+      "doses": 0,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 2,
+      "fault": "unlock",
+      "reason": "锁紧未确认",
+      "doses": 0,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 2,
+      "fault": "dirty",
+      "reason": "检测到异物残留",
+      "doses": 0,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 2,
+      "fault": "prior",
+      "reason": "接触记录异常 · 隔离",
+      "doses": 0,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 2,
+      "fault": "blind",
+      "reason": "",
+      "doses": 3,
+      "accepted": true,
+      "audit": false,
+      "foreign_mg": 0.04
+    },
+    {
+      "id": 2,
+      "fault": "used",
+      "reason": "枪头使用记录异常",
+      "doses": 0,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 2,
+      "fault": "drift",
+      "reason": "双称不符 · 隔离",
+      "doses": 1,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 2,
+      "fault": "fine",
+      "reason": "双称不符 · 隔离",
+      "doses": 1,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 2,
+      "fault": "spill",
+      "reason": "在途质量不符",
+      "doses": 0,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 2,
+      "fault": "blocked",
+      "reason": "归位槽被占",
+      "doses": 3,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 3,
+      "fault": "short",
+      "reason": "",
+      "doses": 3,
+      "accepted": true,
+      "audit": true,
+      "foreign_mg": 0
+    },
+    {
+      "id": 3,
+      "fault": "wrong",
+      "reason": "工具或批次不匹配",
+      "doses": 0,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 3,
+      "fault": "lot",
+      "reason": "工具或批次不匹配",
+      "doses": 0,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 3,
+      "fault": "unlock",
+      "reason": "锁紧未确认",
+      "doses": 0,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 3,
+      "fault": "dirty",
+      "reason": "检测到异物残留",
+      "doses": 0,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 3,
+      "fault": "prior",
+      "reason": "接触记录异常 · 隔离",
+      "doses": 0,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 3,
+      "fault": "blind",
+      "reason": "",
+      "doses": 3,
+      "accepted": true,
+      "audit": false,
+      "foreign_mg": 0.04
+    },
+    {
+      "id": 3,
+      "fault": "used",
+      "reason": "检测到异物残留",
+      "doses": 0,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 3,
+      "fault": "drift",
+      "reason": "双称不符 · 隔离",
+      "doses": 1,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 3,
+      "fault": "fine",
+      "reason": "双称不符 · 隔离",
+      "doses": 1,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 3,
+      "fault": "spill",
+      "reason": "在途质量不符",
+      "doses": 0,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 3,
+      "fault": "blocked",
+      "reason": "归位槽被占",
+      "doses": 3,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 4,
+      "fault": "short",
+      "reason": "",
+      "doses": 3,
+      "accepted": true,
+      "audit": true,
+      "foreign_mg": 0
+    },
+    {
+      "id": 4,
+      "fault": "wrong",
+      "reason": "工具或批次不匹配",
+      "doses": 0,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 4,
+      "fault": "lot",
+      "reason": "工具或批次不匹配",
+      "doses": 0,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 4,
+      "fault": "unlock",
+      "reason": "锁紧未确认",
+      "doses": 0,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 4,
+      "fault": "dirty",
+      "reason": "检测到异物残留",
+      "doses": 0,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 4,
+      "fault": "prior",
+      "reason": "接触记录异常 · 隔离",
+      "doses": 0,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 4,
+      "fault": "blind",
+      "reason": "",
+      "doses": 3,
+      "accepted": true,
+      "audit": false,
+      "foreign_mg": 0.04
+    },
+    {
+      "id": 4,
+      "fault": "used",
+      "reason": "检测到异物残留",
+      "doses": 0,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 4,
+      "fault": "drift",
+      "reason": "双称不符 · 隔离",
+      "doses": 1,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 4,
+      "fault": "fine",
+      "reason": "双称不符 · 隔离",
+      "doses": 1,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 4,
+      "fault": "spill",
+      "reason": "在途质量不符",
+      "doses": 0,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 4,
+      "fault": "blocked",
+      "reason": "归位槽被占",
+      "doses": 3,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 5,
+      "fault": "short",
+      "reason": "",
+      "doses": 3,
+      "accepted": true,
+      "audit": true,
+      "foreign_mg": 0
+    },
+    {
+      "id": 5,
+      "fault": "wrong",
+      "reason": "工具或批次不匹配",
+      "doses": 0,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 5,
+      "fault": "lot",
+      "reason": "工具或批次不匹配",
+      "doses": 0,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 5,
+      "fault": "unlock",
+      "reason": "锁紧未确认",
+      "doses": 0,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 5,
+      "fault": "dirty",
+      "reason": "检测到异物残留",
+      "doses": 0,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 5,
+      "fault": "prior",
+      "reason": "接触记录异常 · 隔离",
+      "doses": 0,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 5,
+      "fault": "blind",
+      "reason": "",
+      "doses": 3,
+      "accepted": true,
+      "audit": false,
+      "foreign_mg": 0.04
+    },
+    {
+      "id": 5,
+      "fault": "used",
+      "reason": "检测到异物残留",
+      "doses": 0,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 5,
+      "fault": "drift",
+      "reason": "双称不符 · 隔离",
+      "doses": 1,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 5,
+      "fault": "fine",
+      "reason": "双称不符 · 隔离",
+      "doses": 1,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 5,
+      "fault": "spill",
+      "reason": "在途质量不符",
+      "doses": 0,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    },
+    {
+      "id": 5,
+      "fault": "blocked",
+      "reason": "归位槽被占",
+      "doses": 3,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0
+    }
+  ],
+  "checks": [
+    {
+      "name": "水",
+      "mg": 100,
+      "tube": true,
+      "received_mg": 99.991,
+      "display_mg": 100,
+      "discarded_mg": 2.097,
+      "seconds": 38.0607,
+      "trips": 1,
+      "doses": 2,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "水",
+      "mg": 100,
+      "tube": false,
+      "received_mg": 99.991,
+      "display_mg": 100,
+      "discarded_mg": 2.097,
+      "seconds": 37.8144,
+      "trips": 1,
+      "doses": 2,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "水",
+      "mg": 250,
+      "tube": true,
+      "received_mg": 249.977,
+      "display_mg": 250,
+      "discarded_mg": 2.059,
+      "seconds": 41.3013,
+      "trips": 1,
+      "doses": 3,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "水",
+      "mg": 250,
+      "tube": false,
+      "received_mg": 249.977,
+      "display_mg": 250,
+      "discarded_mg": 2.059,
+      "seconds": 41.055,
+      "trips": 1,
+      "doses": 3,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "水",
+      "mg": 500,
+      "tube": true,
+      "received_mg": 499.954,
+      "display_mg": 500,
+      "discarded_mg": 2.028,
+      "seconds": 42.361,
+      "trips": 1,
+      "doses": 3,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "水",
+      "mg": 500,
+      "tube": false,
+      "received_mg": 499.954,
+      "display_mg": 500,
+      "discarded_mg": 2.028,
+      "seconds": 42.1147,
+      "trips": 1,
+      "doses": 3,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "水",
+      "mg": 750,
+      "tube": true,
+      "received_mg": 749.93,
+      "display_mg": 749.9,
+      "discarded_mg": 2.097,
+      "seconds": 43.4209,
+      "trips": 1,
+      "doses": 3,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "水",
+      "mg": 750,
+      "tube": false,
+      "received_mg": 749.93,
+      "display_mg": 749.9,
+      "discarded_mg": 2.097,
+      "seconds": 43.1746,
+      "trips": 1,
+      "doses": 3,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "水",
+      "mg": 1000,
+      "tube": true,
+      "received_mg": 1000.007,
+      "display_mg": 1000,
+      "discarded_mg": 2.464,
+      "seconds": 63.2994,
+      "trips": 2,
+      "doses": 3,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "水",
+      "mg": 1000,
+      "tube": false,
+      "received_mg": 1000.007,
+      "display_mg": 1000,
+      "discarded_mg": 2.464,
+      "seconds": 62.8067,
+      "trips": 2,
+      "doses": 3,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "水",
+      "mg": 1200,
+      "tube": false,
+      "received_mg": 1198.949,
+      "display_mg": 1198.9,
+      "discarded_mg": 3.12,
+      "seconds": 66.2561,
+      "trips": 2,
+      "doses": 4,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "水",
+      "mg": 2000,
+      "tube": false,
+      "received_mg": 2000.015,
+      "display_mg": 2000,
+      "discarded_mg": 2.041,
+      "seconds": 90.9304,
+      "trips": 3,
+      "doses": 5,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "PBS",
+      "mg": 100,
+      "tube": true,
+      "received_mg": 99.963,
+      "display_mg": 100,
+      "discarded_mg": 2.119,
+      "seconds": 38.0587,
+      "trips": 1,
+      "doses": 2,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "PBS",
+      "mg": 100,
+      "tube": false,
+      "received_mg": 99.963,
+      "display_mg": 100,
+      "discarded_mg": 2.119,
+      "seconds": 37.8123,
+      "trips": 1,
+      "doses": 2,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "PBS",
+      "mg": 250,
+      "tube": true,
+      "received_mg": 250.007,
+      "display_mg": 250,
+      "discarded_mg": 2.076,
+      "seconds": 41.2949,
+      "trips": 1,
+      "doses": 3,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "PBS",
+      "mg": 250,
+      "tube": false,
+      "received_mg": 250.007,
+      "display_mg": 250,
+      "discarded_mg": 2.076,
+      "seconds": 41.0486,
+      "trips": 1,
+      "doses": 3,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "PBS",
+      "mg": 500,
+      "tube": true,
+      "received_mg": 500.015,
+      "display_mg": 500,
+      "discarded_mg": 2.037,
+      "seconds": 42.3458,
+      "trips": 1,
+      "doses": 3,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "PBS",
+      "mg": 500,
+      "tube": false,
+      "received_mg": 500.015,
+      "display_mg": 500,
+      "discarded_mg": 2.037,
+      "seconds": 42.0994,
+      "trips": 1,
+      "doses": 3,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "PBS",
+      "mg": 750,
+      "tube": true,
+      "received_mg": 750.022,
+      "display_mg": 750,
+      "discarded_mg": 1.999,
+      "seconds": 43.3966,
+      "trips": 1,
+      "doses": 3,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "PBS",
+      "mg": 750,
+      "tube": false,
+      "received_mg": 750.022,
+      "display_mg": 750,
+      "discarded_mg": 1.999,
+      "seconds": 43.1502,
+      "trips": 1,
+      "doses": 3,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "PBS",
+      "mg": 1000,
+      "tube": true,
+      "received_mg": 1000.03,
+      "display_mg": 1000,
+      "discarded_mg": 1.961,
+      "seconds": 44.4474,
+      "trips": 1,
+      "doses": 3,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "PBS",
+      "mg": 1000,
+      "tube": false,
+      "received_mg": 1000.03,
+      "display_mg": 1000,
+      "discarded_mg": 1.961,
+      "seconds": 44.201,
+      "trips": 1,
+      "doses": 3,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "PBS",
+      "mg": 1200,
+      "tube": true,
+      "received_mg": 1200.037,
+      "display_mg": 1200,
+      "discarded_mg": 1.989,
+      "seconds": 66.7114,
+      "trips": 2,
+      "doses": 4,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "PBS",
+      "mg": 1200,
+      "tube": false,
+      "received_mg": 1200.037,
+      "display_mg": 1200,
+      "discarded_mg": 1.989,
+      "seconds": 66.2186,
+      "trips": 2,
+      "doses": 4,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "PBS",
+      "mg": 2000,
+      "tube": false,
+      "received_mg": 2000.04,
+      "display_mg": 2000,
+      "discarded_mg": 1.928,
+      "seconds": 72.1869,
+      "trips": 2,
+      "doses": 5,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "甘油",
+      "mg": 100,
+      "tube": true,
+      "received_mg": 100.001,
+      "display_mg": 100,
+      "discarded_mg": 1.937,
+      "seconds": 39.704,
+      "trips": 1,
+      "doses": 2,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "甘油",
+      "mg": 100,
+      "tube": false,
+      "received_mg": 100.001,
+      "display_mg": 100,
+      "discarded_mg": 1.937,
+      "seconds": 39.4576,
+      "trips": 1,
+      "doses": 2,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "甘油",
+      "mg": 250,
+      "tube": true,
+      "received_mg": 250.003,
+      "display_mg": 250,
+      "discarded_mg": 1.859,
+      "seconds": 44.3662,
+      "trips": 1,
+      "doses": 3,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "甘油",
+      "mg": 250,
+      "tube": false,
+      "received_mg": 250.003,
+      "display_mg": 250,
+      "discarded_mg": 1.859,
+      "seconds": 44.1198,
+      "trips": 1,
+      "doses": 3,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "甘油",
+      "mg": 500,
+      "tube": true,
+      "received_mg": 500.006,
+      "display_mg": 500,
+      "discarded_mg": 1.77,
+      "seconds": 46.9322,
+      "trips": 1,
+      "doses": 3,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "甘油",
+      "mg": 500,
+      "tube": false,
+      "received_mg": 500.006,
+      "display_mg": 500,
+      "discarded_mg": 1.77,
+      "seconds": 46.6858,
+      "trips": 1,
+      "doses": 3,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "甘油",
+      "mg": 750,
+      "tube": true,
+      "received_mg": 750.008,
+      "display_mg": 750,
+      "discarded_mg": 1.56,
+      "seconds": 49.4976,
+      "trips": 1,
+      "doses": 3,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "甘油",
+      "mg": 750,
+      "tube": false,
+      "received_mg": 750.008,
+      "display_mg": 750,
+      "discarded_mg": 1.56,
+      "seconds": 49.2512,
+      "trips": 1,
+      "doses": 3,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "甘油",
+      "mg": 1000,
+      "tube": true,
+      "received_mg": 1000.011,
+      "display_mg": 1000,
+      "discarded_mg": 1.349,
+      "seconds": 52.063,
+      "trips": 1,
+      "doses": 3,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "甘油",
+      "mg": 1000,
+      "tube": false,
+      "received_mg": 1000.011,
+      "display_mg": 1000,
+      "discarded_mg": 1.349,
+      "seconds": 51.8167,
+      "trips": 1,
+      "doses": 3,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "甘油",
+      "mg": 1200,
+      "tube": true,
+      "received_mg": 1200.014,
+      "display_mg": 1200,
+      "discarded_mg": 1.203,
+      "seconds": 54.1155,
+      "trips": 1,
+      "doses": 3,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "甘油",
+      "mg": 1200,
+      "tube": false,
+      "received_mg": 1200.014,
+      "display_mg": 1200,
+      "discarded_mg": 1.203,
+      "seconds": 53.8691,
+      "trips": 1,
+      "doses": 3,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "甘油",
+      "mg": 2000,
+      "tube": false,
+      "received_mg": 1996.178,
+      "display_mg": 1996.2,
+      "discarded_mg": 5.324,
+      "seconds": 83.7547,
+      "trips": 2,
+      "doses": 4,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "氯化钠",
+      "mg": 100,
+      "tube": false,
+      "received_mg": 100.2,
+      "display_mg": 100.2,
+      "discarded_mg": 0.124,
+      "seconds": 26.3864,
+      "trips": 1,
+      "doses": 2,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "氯化钠",
+      "mg": 250,
+      "tube": false,
+      "received_mg": 249.96,
+      "display_mg": 250,
+      "discarded_mg": 0.31,
+      "seconds": 29.203,
+      "trips": 1,
+      "doses": 3,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "氯化钠",
+      "mg": 500,
+      "tube": false,
+      "received_mg": 500.04,
+      "display_mg": 500,
+      "discarded_mg": 0.621,
+      "seconds": 29.6481,
+      "trips": 1,
+      "doses": 3,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "氯化钠",
+      "mg": 750,
+      "tube": false,
+      "received_mg": 749.88,
+      "display_mg": 749.9,
+      "discarded_mg": 0.93,
+      "seconds": 30.0928,
+      "trips": 1,
+      "doses": 3,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "氯化钠",
+      "mg": 1000,
+      "tube": false,
+      "received_mg": 999.84,
+      "display_mg": 999.8,
+      "discarded_mg": 1.24,
+      "seconds": 30.5378,
+      "trips": 1,
+      "doses": 3,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "氯化钠",
+      "mg": 1200,
+      "tube": false,
+      "received_mg": 1199.88,
+      "display_mg": 1199.9,
+      "discarded_mg": 1.488,
+      "seconds": 30.8938,
+      "trips": 1,
+      "doses": 3,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "氯化钠",
+      "mg": 2000,
+      "tube": false,
+      "received_mg": 1999.92,
+      "display_mg": 1999.9,
+      "discarded_mg": 2.48,
+      "seconds": 34.8679,
+      "trips": 1,
+      "doses": 4,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "酵母干粉",
+      "mg": 100,
+      "tube": false,
+      "received_mg": 99.96,
+      "display_mg": 100,
+      "discarded_mg": 0.164,
+      "seconds": 29.0252,
+      "trips": 1,
+      "doses": 3,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "酵母干粉",
+      "mg": 250,
+      "tube": false,
+      "received_mg": 249.96,
+      "display_mg": 250,
+      "discarded_mg": 0.41,
+      "seconds": 29.6312,
+      "trips": 1,
+      "doses": 3,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "酵母干粉",
+      "mg": 500,
+      "tube": false,
+      "received_mg": 499.92,
+      "display_mg": 499.9,
+      "discarded_mg": 0.82,
+      "seconds": 30.641,
+      "trips": 1,
+      "doses": 3,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "酵母干粉",
+      "mg": 750,
+      "tube": false,
+      "received_mg": 749.76,
+      "display_mg": 749.8,
+      "discarded_mg": 1.229,
+      "seconds": 31.6504,
+      "trips": 1,
+      "doses": 3,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "酵母干粉",
+      "mg": 1000,
+      "tube": false,
+      "received_mg": 1000.08,
+      "display_mg": 1000.1,
+      "discarded_mg": 1.64,
+      "seconds": 35.2117,
+      "trips": 1,
+      "doses": 4,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "酵母干粉",
+      "mg": 1200,
+      "tube": false,
+      "received_mg": 1200,
+      "display_mg": 1200,
+      "discarded_mg": 1.968,
+      "seconds": 36.0194,
+      "trips": 1,
+      "doses": 4,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "酵母干粉",
+      "mg": 2000,
+      "tube": false,
+      "received_mg": 1999.32,
+      "display_mg": 1999.3,
+      "discarded_mg": 3.278,
+      "seconds": 41.7987,
+      "trips": 1,
+      "doses": 5,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "酵母培养基",
+      "mg": 100,
+      "tube": false,
+      "received_mg": 99.96,
+      "display_mg": 100,
+      "discarded_mg": 0.19,
+      "seconds": 29.6613,
+      "trips": 1,
+      "doses": 3,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "酵母培养基",
+      "mg": 250,
+      "tube": false,
+      "received_mg": 249.96,
+      "display_mg": 250,
+      "discarded_mg": 0.475,
+      "seconds": 30.5467,
+      "trips": 1,
+      "doses": 3,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "酵母培养基",
+      "mg": 500,
+      "tube": false,
+      "received_mg": 499.8,
+      "display_mg": 499.8,
+      "discarded_mg": 0.95,
+      "seconds": 32.0216,
+      "trips": 1,
+      "doses": 3,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "酵母培养基",
+      "mg": 750,
+      "tube": false,
+      "received_mg": 748.68,
+      "display_mg": 748.7,
+      "discarded_mg": 1.423,
+      "seconds": 33.4908,
+      "trips": 1,
+      "doses": 3,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "酵母培养基",
+      "mg": 1000,
+      "tube": false,
+      "received_mg": 1000.08,
+      "display_mg": 1000.1,
+      "discarded_mg": 1.9,
+      "seconds": 37.5248,
+      "trips": 1,
+      "doses": 4,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "酵母培养基",
+      "mg": 1200,
+      "tube": false,
+      "received_mg": 1198.68,
+      "display_mg": 1198.7,
+      "discarded_mg": 2.278,
+      "seconds": 38.6972,
+      "trips": 1,
+      "doses": 4,
+      "accepted": true,
+      "ok": true
+    },
+    {
+      "name": "酵母培养基",
+      "mg": 2000,
+      "tube": false,
+      "received_mg": 1997.04,
+      "display_mg": 1997,
+      "discarded_mg": 3.794,
+      "seconds": 45.9601,
+      "trips": 1,
+      "doses": 5,
+      "accepted": true,
+      "ok": true
+    }
+  ]
+}

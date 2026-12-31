@@ -10,7 +10,11 @@ export function checkTool(c, scan) {
   if (!scan.locked) return '锁紧未确认';
   return '';
 }
-export function pickup(c, gap) {
+export function pickup(c, gap, h) {
+  if (h.limited) {
+    // Reserve one mg of air-lag uncertainty in addition to the normal margin.
+    return Math.min(1000, Math.ceil(((gap + 3) / (1 - h.film) / c.rho) * 10) / 10);
+  }
   // A viscosity prior, then a stationary check before leaving the source.
   const expected = 1 - 0.0104 * Math.log10(1 + c.prop);
   return Math.min(1000, Math.ceil(((gap + 2) / expected / c.rho) * 10) / 10);

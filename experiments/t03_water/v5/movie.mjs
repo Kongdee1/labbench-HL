@@ -8,7 +8,7 @@ try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   await page.goto(pathToFileURL('index.html').href);
   const fps = 20,
-    speed = 3;
+    speed = 4;
   const ff = spawn(
     'ffmpeg',
     [
@@ -38,15 +38,15 @@ try {
     { stdio: ['pipe', 'inherit', 'inherit'] },
   );
   const done = once(ff, 'close');
-  for (const id of [0, 3, 4]) {
+  for (const id of [3, 2, 4]) {
     const duration = await page.evaluate((i) => {
       station.choose(i);
       if (i === 4) {
         const fault = document.getElementById('fault');
-        fault.value = 'dirty';
+        fault.value = 'purge';
         fault.dispatchEvent(new Event('input'));
       }
-      document.querySelector('#speed').value = '3×';
+      document.querySelector('#speed').value = '4×';
       return station.plan.end;
     }, id);
     const n = Math.ceil((duration * fps) / speed);

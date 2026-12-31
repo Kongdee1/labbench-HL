@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { plan as v4 } from '../v4/engine.js';
+const baseline = JSON.parse(readFileSync('history/bb6fa29/checks.json'));
+import { hydraulics, aspiration } from './flow.js';
 import {
   config,
   plan,
@@ -10,6 +11,7 @@ import {
   validate,
   media,
   faults,
+  supported,
   S,
   T,
   W,
@@ -61,7 +63,18 @@ function verify(r) {
       xy(a.pos, S);
       assert.ok(a.tip && !a.used && b.load > a.load);
     }
-    if (kind === 'discard') xy(a.pos, slot ? DUST : W);
+    if (kind === 'discard') {
+      xy(a.pos, slot ? DUST : W);
+      if (slot) assert.equal(c.fault, 'purge');
+    }
+    if (slot && kind === 'move') assert.ok(a.sealed, 'movement before seal confirmation');
+    if (slot && c.fault !== 'purge') {
+      for (const xy of [W, DUST, BIN]) assert.ok(b.pos[0] !== xy[0] || b.pos[1] !== xy[1]);
+    }
+    if (kind === 'settle') {
+      xy(a.pos, S);
+      assert.ok(b.load > a.load && Math.abs(b.pressure) < Math.abs(a.pressure));
+    }
     if (kind === 'dose') {
       xy(a.pos, T);
       assert.ok(a.checked && a.mounted && (slot || a.tip) && a.pos[2] > rim(c.tube));
@@ -69,12 +82,28 @@ function verify(r) {
     }
     if (kind === 'coarse') assert.ok(a.mounted && Number.isFinite(b.coarse));
     for (const s of [a, sample(r, (a.t + b.t) / 2), b]) {
-      assert.ok(Math.abs(s.src + s.load + s.waste + s.cup + s.spill - initial) < 1e-6);
+      assert.ok(Math.abs(s.src + s.load + s.retained + s.waste + s.cup + s.spill - initial) < 1e-6);
       assert.ok(Math.min(s.src, s.load, s.waste, s.cup, s.spill) >= -1e-8);
+      assert.ok(s.film <= s.load + 0.00001 && s.tipWaste <= s.waste + 1e-9);
       if (!slot) assert.ok(s.load / c.rho <= 1000.003);
     }
   }
   if (accepted) {
+    if (slot) {
+      const after = events.slice(events.findIndex((e) => e.kind === 'retain') + 1);
+      const travel = after.filter((e) => e.kind === 'move' && e.a.pos[2] === e.b.pos[2]);
+      assert.equal(travel.length, 1);
+      xy(travel[0].a.pos, T);
+      xy(travel[0].b.pos, docks[slot]);
+      assert.equal(final.waste, 0);
+      assert.equal(final.spill, 0);
+      assert.ok(final.sealed);
+      assert.deepEqual(
+        events.filter((e) => e.stage === 5).map((e) => e.kind),
+        ['seal', 'retain'],
+      );
+      assert.equal(r.stock.heads[slot].heel, final.retained);
+    }
     assert.ok(!final.mounted && !final.tip && final.load === 0 && !r.reason);
     assert.ok(Math.abs(final.reading - c.target) <= r.tolerance + 1e-9);
     assert.equal(events.filter((e) => e.kind === 'compare').length, r.doses);
@@ -89,6 +118,14 @@ function summary(r) {
     received_mg: a.cup,
     display_mg: a.reading,
     discarded_mg: fmt(a.waste),
+    retained_mg: fmt(a.retained),
+    film_in_discarded_tips_mg: fmt(a.tipWaste),
+    spill_mg: a.spill,
+    aspiration_s: fmt(
+      r.events
+        .filter((e) => ['sample', 'settle'].includes(e.kind) && !r.slot)
+        .reduce((sum, e) => sum + e.b.t - e.a.t, 0),
+    ),
     seconds: fmt(r.end),
     trips: r.trips,
     doses: r.doses,
@@ -100,23 +137,42 @@ for (let id = 0; id < 6; id++) {
   const c = config(id),
     r = plan(c);
   if (traces) {
-    const frames = [];
-    for (let k = 0; k <= Math.ceil(r.end * 100); k++) {
-      const s = sample(r, k / 100);
-      frames.push([...s.pos, +s.mounted, +s.tip, s.tips]);
+    for (const fault of ['none', ...(id >= 3 ? ['purge', 'unsealed'] : id === 2 ? ['restrict'] : [])]) {
+      const route = fault === 'none' ? r : plan({ ...c, fault });
+      const frames = [];
+      for (let k = 0; k <= Math.ceil(route.end * 100); k++) {
+        const s = sample(route, k / 100);
+        frames.push([...s.pos, +s.mounted, +s.tip, s.tips]);
+      }
+      defaults.push({
+        name: media[id].name + (fault === 'none' ? '' : ' / ' + fault),
+        slot: r.slot,
+        tube: c.tube,
+        frames,
+      });
     }
-    defaults.push({ name: media[id].name, slot: r.slot, tube: c.tube, frames });
     continue;
   }
-  const old = v4(c);
+  const old = baseline.defaults[id].v5;
   verify(r);
   defaults.push({
-    v4: summary({ ...old, accepted: old.ok }),
+    previous_v5: old,
     v5: summary(r),
+    flow_model: r.h,
+    profile: r.events
+      .filter((e) => ['sample', 'settle', 'film', 'seal', 'retain'].includes(e.kind))
+      .map((e) => ({
+        step: e.label,
+        seconds: fmt(e.b.t - e.a.t),
+        load_mg: e.b.load,
+        pressure_kPa: fmt(e.b.pressure),
+        retained_mg: e.b.retained,
+      })),
     estimated_max_tool_mg: r.fullMg,
     estimated_receiver_mg: r.receiverMg,
   });
   for (const fault of Object.keys(faults).slice(1)) {
+    if (!supported(c, fault)) continue;
     const f = plan({ ...c, fault });
     verify(f);
     if (fault === 'blind') {
@@ -128,7 +184,19 @@ for (let id = 0; id < 6; id++) {
     } else {
       assert.ok(!f.accepted);
       assert.ok(!plan(c, f.stock).accepted);
-      if (!['fine', 'drift', 'blocked'].includes(fault)) assert.equal(f.doses, 0);
+      if (!['fine', 'drift', 'blocked', 'purge', 'unsealed'].includes(fault)) assert.equal(f.doses, 0);
+      if (fault === 'purge') {
+        xy(f.final.pos, DUST);
+        assert.ok(f.final.sealed && f.final.waste > 0 && f.final.load === 0 && f.final.retained === 0);
+      }
+      if (fault === 'unsealed') {
+        xy(f.final.pos, T);
+        assert.ok(!f.final.sealed && f.final.waste === 0);
+      }
+      if (fault === 'restrict') {
+        xy(f.final.pos, S);
+        assert.equal(f.final.pressure, -24);
+      }
     }
     faultTests.push({
       id,
@@ -138,6 +206,8 @@ for (let id = 0; id < 6; id++) {
       accepted: f.accepted,
       audit: f.ok,
       foreign_mg: f.final.foreign,
+      seconds: fmt(f.end),
+      waste_mg: fmt(f.final.waste),
     });
   }
 }
@@ -192,14 +262,58 @@ if (traces) {
     assert.ok(r.ok);
     assert.equal(r.stock.tips, stock.tips + (id < 3 ? 1 : 0));
     if (id >= 3) assert.ok(r.stock.heads[r.slot].volume < stock.heads[r.slot].volume);
+    if (id >= 3) assert.equal(r.carried, stock.heads[r.slot].heel);
     stock = r.stock;
     chain.push({
       id,
       slot: r.slot,
+      carried_mg: r.carried,
+      retained_mg: r.final.retained,
       tips: stock.tips,
       bottles_uL: stock.heads.slice(1).map((v) => fmt(v.volume)),
     });
   }
+  const series = [];
+  for (const id of [3, 4, 5]) {
+    let inv = inventory(),
+      received = 0,
+      elapsed = 0;
+    const start = inv.heads[id - 2].volume * config(id).rho;
+    for (let i = 0; i < 10; i++) {
+      const r = plan(config(id), inv);
+      verify(r);
+      assert.ok(r.ok);
+      if (i) assert.ok(r.carried > 0);
+      received += r.final.cup;
+      elapsed += r.end;
+      inv = r.stock;
+      assert.ok(Math.abs(start - r.final.src - r.final.retained - received) < 1e-6);
+    }
+    series.push({
+      id,
+      cycles: 10,
+      received_mg: fmt(received),
+      retained_mg: fmt(inv.heads[id - 2].heel),
+      seconds: fmt(elapsed),
+    });
+  }
+  const viscosity = [];
+  for (const prop of [1.002, 100, 500, 1000, 1412, 2000]) {
+    const r = plan({ ...config(2), prop });
+    verify(r);
+    viscosity.push({
+      ...summary(r),
+      prop,
+      rate: r.h.rate,
+      pressure_kPa: Math.min(...r.events.map((e) => e.b.pressure)),
+    });
+  }
+  for (let i = 1; i < viscosity.length; i++)
+    assert.ok(viscosity[i].aspiration_s > viscosity[i - 1].aspiration_s);
+  const air = hydraulics(config(2)),
+    pull = aspiration(400, air);
+  assert.ok(Math.abs(pull.atStop + pull.tail + pull.remainder - 400) < 1e-8);
+  assert.ok(pull.atStop < 360 && pull.tail > 40 && pull.pressure <= 18.000001);
   const dirty = structuredClone(stock);
   dirty.heads[1].residue = 0.5;
   assert.equal(plan(config(3), dirty).doses, 0);
@@ -251,9 +365,15 @@ if (traces) {
     JSON.stringify(
       {
         node: process.version,
-        sha256: Object.fromEntries(['engine.js', 'policy.js', '../v4/engine.js'].map((f) => [f, hash(f)])),
+        sha256: Object.fromEntries(
+          ['engine.js', 'policy.js', 'flow.js', '../v4/engine.js', 'history/bb6fa29/checks.json'].map(
+            (f) => [f, hash(f)],
+          ),
+        ),
         defaults,
         grid_passed: count,
+        series,
+        viscosity,
         stress,
         blind_spot: { residue_mg: hidden.final.foreign, accepted: hidden.accepted, ok: hidden.ok },
         chain,

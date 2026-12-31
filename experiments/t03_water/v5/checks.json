@@ -1,26 +1,15 @@
 {
   "node": "v22.16.0",
   "sha256": {
-    "engine.js": "97428fd3b5cf8579f16dfb44fbeb46b07f863b4a7dfc2e041349e04d163cf29a",
-    "policy.js": "847c9b459e38d824db3d48e484325ce3a4504891233c30430ce25605d24aaae8",
-    "../v4/engine.js": "c4701a2643e926f83eef1985f401d43e621d3363bd56c02fa45e9d92bad13af2"
+    "engine.js": "50336a6742e3191f03ab4855bb98e510aa18e50bcd7f61f18dcee869fe136c62",
+    "policy.js": "2ccb617c1e5896917d9434ec98b06ca94c04352503d03ee839d68fe6c8d69def",
+    "flow.js": "98a49d5b116d362b8267601b2d07b7e3277a06cc9bf0c9fed636c427d9bbc133",
+    "../v4/engine.js": "c4701a2643e926f83eef1985f401d43e621d3363bd56c02fa45e9d92bad13af2",
+    "history/bb6fa29/checks.json": "dc26add128160ab93a4dbccf406c159c1115a14db66dfc191de4cc6aef56eaf7"
   },
   "defaults": [
     {
-      "v4": {
-        "name": "水",
-        "mg": 500,
-        "tube": true,
-        "received_mg": 499.954,
-        "display_mg": 500,
-        "discarded_mg": 76.156,
-        "seconds": 16.9315,
-        "trips": 1,
-        "doses": 3,
-        "accepted": true,
-        "ok": true
-      },
-      "v5": {
+      "previous_v5": {
         "name": "水",
         "mg": 500,
         "tube": true,
@@ -33,24 +22,44 @@
         "accepted": true,
         "ok": true
       },
-      "estimated_max_tool_mg": 150898.2,
-      "estimated_receiver_mg": 24500
-    },
-    {
-      "v4": {
-        "name": "PBS",
+      "v5": {
+        "name": "水",
         "mg": 500,
         "tube": true,
-        "received_mg": 500.015,
+        "received_mg": 499.954,
         "display_mg": 500,
-        "discarded_mg": 75.83,
-        "seconds": 16.9143,
+        "discarded_mg": 2.028,
+        "retained_mg": 0,
+        "film_in_discarded_tips_mg": 0,
+        "spill_mg": 0,
+        "aspiration_s": 1.5176,
+        "seconds": 42.361,
         "trips": 1,
         "doses": 3,
         "accepted": true,
         "ok": true
       },
-      "v5": {
+      "flow_model": {
+        "R": 0.0004977918337130104,
+        "tau": 0.0012444795842825262,
+        "rate": 650,
+        "limited": false,
+        "film": 0.0000049674220963172805
+      },
+      "profile": [
+        {
+          "step": "吸取液体",
+          "seconds": 1.5176,
+          "load_mg": 501.982,
+          "pressure_kPa": 0,
+          "retained_mg": 0
+        }
+      ],
+      "estimated_max_tool_mg": 150898.2,
+      "estimated_receiver_mg": 24500
+    },
+    {
+      "previous_v5": {
         "name": "PBS",
         "mg": 500,
         "tube": true,
@@ -63,24 +72,44 @@
         "accepted": true,
         "ok": true
       },
-      "estimated_max_tool_mg": 150910,
-      "estimated_receiver_mg": 24500
-    },
-    {
-      "v4": {
-        "name": "甘油",
+      "v5": {
+        "name": "PBS",
         "mg": 500,
         "tube": true,
-        "received_mg": 500.006,
+        "received_mg": 500.015,
         "display_mg": 500,
-        "discarded_mg": 61.447,
-        "seconds": 21.6295,
+        "discarded_mg": 2.037,
+        "retained_mg": 0,
+        "film_in_discarded_tips_mg": 0,
+        "spill_mg": 0,
+        "aspiration_s": 1.5093,
+        "seconds": 42.3458,
         "trips": 1,
         "doses": 3,
         "accepted": true,
         "ok": true
       },
-      "v5": {
+      "flow_model": {
+        "R": 0.0005082245966950196,
+        "tau": 0.001270561491737549,
+        "rate": 650,
+        "limited": false,
+        "film": 0.0000050715297450424925
+      },
+      "profile": [
+        {
+          "step": "吸取液体",
+          "seconds": 1.5093,
+          "load_mg": 502.052,
+          "pressure_kPa": 0,
+          "retained_mg": 0
+        }
+      ],
+      "estimated_max_tool_mg": 150910,
+      "estimated_receiver_mg": 24500
+    },
+    {
+      "previous_v5": {
         "name": "甘油",
         "mg": 500,
         "tube": true,
@@ -93,24 +122,58 @@
         "accepted": true,
         "ok": true
       },
-      "estimated_max_tool_mg": 151160,
-      "estimated_receiver_mg": 24500
-    },
-    {
-      "v4": {
-        "name": "氯化钠",
+      "v5": {
+        "name": "甘油",
         "mg": 500,
-        "tube": false,
-        "received_mg": 499.92,
-        "display_mg": 499.9,
-        "discarded_mg": 45.148,
-        "seconds": 16.4164,
+        "tube": true,
+        "received_mg": 500.006,
+        "display_mg": 500,
+        "discarded_mg": 6.01,
+        "retained_mg": 0,
+        "film_in_discarded_tips_mg": 3.542,
+        "spill_mg": 0,
+        "aspiration_s": 23.5619,
+        "seconds": 90.9887,
         "trips": 1,
         "doses": 3,
         "accepted": true,
         "ok": true
       },
-      "v5": {
+      "flow_model": {
+        "R": 0.701479110980809,
+        "tau": 1.7536977774520224,
+        "rate": 25.660065593161253,
+        "limited": true,
+        "film": 0.007
+      },
+      "profile": [
+        {
+          "step": "限压慢吸",
+          "seconds": 15.6703,
+          "load_mg": 449.953,
+          "pressure_kPa": -17.9976,
+          "retained_mg": 0
+        },
+        {
+          "step": "活塞停止 · 浸没等压",
+          "seconds": 7.8916,
+          "load_mg": 506.016,
+          "pressure_kPa": -0.1999,
+          "retained_mg": 0
+        },
+        {
+          "step": "检查挂液",
+          "seconds": 0.65,
+          "load_mg": 506.016,
+          "pressure_kPa": 0,
+          "retained_mg": 0
+        }
+      ],
+      "estimated_max_tool_mg": 151160,
+      "estimated_receiver_mg": 24500
+    },
+    {
+      "previous_v5": {
         "name": "氯化钠",
         "mg": 500,
         "tube": false,
@@ -123,24 +186,52 @@
         "accepted": true,
         "ok": true
       },
-      "estimated_max_tool_mg": 202480,
-      "estimated_receiver_mg": 52500
-    },
-    {
-      "v4": {
-        "name": "酵母干粉",
+      "v5": {
+        "name": "氯化钠",
         "mg": 500,
         "tube": false,
-        "received_mg": 499.92,
-        "display_mg": 499.9,
-        "discarded_mg": 12.152,
-        "seconds": 18.875,
+        "received_mg": 500.04,
+        "display_mg": 500,
+        "discarded_mg": 0,
+        "retained_mg": 0.621,
+        "film_in_discarded_tips_mg": 0,
+        "spill_mg": 0,
+        "aspiration_s": 0,
+        "seconds": 26.6775,
         "trips": 1,
         "doses": 3,
         "accepted": true,
         "ok": true
       },
-      "v5": {
+      "flow_model": null,
+      "profile": [
+        {
+          "step": "确认专瓶与出料针关闭",
+          "seconds": 0.6,
+          "load_mg": 0,
+          "pressure_kPa": 0,
+          "retained_mg": 0
+        },
+        {
+          "step": "关闭出料口 · 确认密封",
+          "seconds": 0.55,
+          "load_mg": 0.6210000000000001,
+          "pressure_kPa": 0,
+          "retained_mg": 0
+        },
+        {
+          "step": "专瓶封存 · 直接归库",
+          "seconds": 0.35,
+          "load_mg": 0,
+          "pressure_kPa": 0,
+          "retained_mg": 0.6210000000000001
+        }
+      ],
+      "estimated_max_tool_mg": 202480,
+      "estimated_receiver_mg": 52500
+    },
+    {
+      "previous_v5": {
         "name": "酵母干粉",
         "mg": 500,
         "tube": false,
@@ -153,24 +244,52 @@
         "accepted": true,
         "ok": true
       },
+      "v5": {
+        "name": "酵母干粉",
+        "mg": 500,
+        "tube": false,
+        "received_mg": 499.92,
+        "display_mg": 499.9,
+        "discarded_mg": 0,
+        "retained_mg": 0.82,
+        "film_in_discarded_tips_mg": 0,
+        "spill_mg": 0,
+        "aspiration_s": 0,
+        "seconds": 27.3684,
+        "trips": 1,
+        "doses": 3,
+        "accepted": true,
+        "ok": true
+      },
+      "flow_model": null,
+      "profile": [
+        {
+          "step": "确认专瓶与出料针关闭",
+          "seconds": 0.6,
+          "load_mg": 0,
+          "pressure_kPa": 0,
+          "retained_mg": 0
+        },
+        {
+          "step": "关闭出料口 · 确认密封",
+          "seconds": 0.55,
+          "load_mg": 0.82,
+          "pressure_kPa": 0,
+          "retained_mg": 0
+        },
+        {
+          "step": "专瓶封存 · 直接归库",
+          "seconds": 0.35,
+          "load_mg": 0,
+          "pressure_kPa": 0,
+          "retained_mg": 0.82
+        }
+      ],
       "estimated_max_tool_mg": 196600,
       "estimated_receiver_mg": 52500
     },
     {
-      "v4": {
-        "name": "酵母培养基",
-        "mg": 500,
-        "tube": false,
-        "received_mg": 500.02,
-        "display_mg": 500,
-        "discarded_mg": 5.371,
-        "seconds": 28.8779,
-        "trips": 2,
-        "doses": 4,
-        "accepted": true,
-        "ok": true
-      },
-      "v5": {
+      "previous_v5": {
         "name": "酵母培养基",
         "mg": 500,
         "tube": false,
@@ -183,11 +302,197 @@
         "accepted": true,
         "ok": true
       },
+      "v5": {
+        "name": "酵母培养基",
+        "mg": 500,
+        "tube": false,
+        "received_mg": 499.8,
+        "display_mg": 499.8,
+        "discarded_mg": 0,
+        "retained_mg": 0.95,
+        "film_in_discarded_tips_mg": 0,
+        "spill_mg": 0,
+        "aspiration_s": 0,
+        "seconds": 28.4695,
+        "trips": 1,
+        "doses": 3,
+        "accepted": true,
+        "ok": true
+      },
+      "flow_model": null,
+      "profile": [
+        {
+          "step": "确认专瓶与出料针关闭",
+          "seconds": 0.6,
+          "load_mg": 0,
+          "pressure_kPa": 0,
+          "retained_mg": 0
+        },
+        {
+          "step": "关闭出料口 · 确认密封",
+          "seconds": 0.55,
+          "load_mg": 0.9500000000000001,
+          "pressure_kPa": 0,
+          "retained_mg": 0
+        },
+        {
+          "step": "专瓶封存 · 直接归库",
+          "seconds": 0.35,
+          "load_mg": 0,
+          "pressure_kPa": 0,
+          "retained_mg": 0.9500000000000001
+        }
+      ],
       "estimated_max_tool_mg": 195400,
       "estimated_receiver_mg": 52500
     }
   ],
   "grid_passed": 676,
+  "series": [
+    {
+      "id": 3,
+      "cycles": 10,
+      "received_mg": 5000.4,
+      "retained_mg": 0.621,
+      "seconds": 259.7981
+    },
+    {
+      "id": 4,
+      "cycles": 10,
+      "received_mg": 4999.2,
+      "retained_mg": 0.82,
+      "seconds": 266.7627
+    },
+    {
+      "id": 5,
+      "cycles": 10,
+      "received_mg": 4998,
+      "retained_mg": 0.95,
+      "seconds": 275.9422
+    }
+  ],
+  "viscosity": [
+    {
+      "name": "甘油",
+      "mg": 500,
+      "tube": true,
+      "received_mg": 499.988,
+      "display_mg": 500,
+      "discarded_mg": 2.024,
+      "retained_mg": 0,
+      "film_in_discarded_tips_mg": 0,
+      "spill_mg": 0,
+      "aspiration_s": 1.3166,
+      "seconds": 41.9199,
+      "trips": 1,
+      "doses": 3,
+      "accepted": true,
+      "ok": true,
+      "prop": 1.002,
+      "rate": 650,
+      "pressure_kPa": 0
+    },
+    {
+      "name": "甘油",
+      "mg": 500,
+      "tube": true,
+      "received_mg": 499.955,
+      "display_mg": 500,
+      "discarded_mg": 2.785,
+      "retained_mg": 0,
+      "film_in_discarded_tips_mg": 0.249,
+      "spill_mg": 0,
+      "aspiration_s": 1.6615,
+      "seconds": 47.5756,
+      "trips": 1,
+      "doses": 3,
+      "accepted": true,
+      "ok": true,
+      "prop": 100,
+      "rate": 362.3201261754369,
+      "pressure_kPa": -17.9974898330645
+    },
+    {
+      "name": "甘油",
+      "mg": 500,
+      "tube": true,
+      "received_mg": 499.94,
+      "display_mg": 499.9,
+      "discarded_mg": 3.682,
+      "retained_mg": 0,
+      "film_in_discarded_tips_mg": 1.248,
+      "spill_mg": 0,
+      "aspiration_s": 8.3172,
+      "seconds": 60.9783,
+      "trips": 1,
+      "doses": 3,
+      "accepted": true,
+      "ok": true,
+      "prop": 500,
+      "rate": 72.46402523508736,
+      "pressure_kPa": -17.99752857797514
+    },
+    {
+      "name": "甘油",
+      "mg": 500,
+      "tube": true,
+      "received_mg": 499.947,
+      "display_mg": 499.9,
+      "discarded_mg": 4.936,
+      "retained_mg": 0,
+      "film_in_discarded_tips_mg": 2.503,
+      "spill_mg": 0,
+      "aspiration_s": 16.6621,
+      "seconds": 77.4467,
+      "trips": 1,
+      "doses": 3,
+      "accepted": true,
+      "ok": true,
+      "prop": 1000,
+      "rate": 36.23201261754368,
+      "pressure_kPa": -17.997582892732122
+    },
+    {
+      "name": "甘油",
+      "mg": 500,
+      "tube": true,
+      "received_mg": 500.006,
+      "display_mg": 500,
+      "discarded_mg": 6.01,
+      "retained_mg": 0,
+      "film_in_discarded_tips_mg": 3.542,
+      "spill_mg": 0,
+      "aspiration_s": 23.5619,
+      "seconds": 90.9887,
+      "trips": 1,
+      "doses": 3,
+      "accepted": true,
+      "ok": true,
+      "prop": 1412,
+      "rate": 25.660065593161253,
+      "pressure_kPa": -17.997630754662787
+    },
+    {
+      "name": "甘油",
+      "mg": 500,
+      "tube": true,
+      "received_mg": 499.924,
+      "display_mg": 499.9,
+      "discarded_mg": 7.604,
+      "retained_mg": 0,
+      "film_in_discarded_tips_mg": 5.032,
+      "spill_mg": 0,
+      "aspiration_s": 33.44,
+      "seconds": 110.3069,
+      "trips": 1,
+      "doses": 3,
+      "accepted": true,
+      "ok": true,
+      "prop": 2000,
+      "rate": 18.11600630877184,
+      "pressure_kPa": -17.997693099578434
+    }
+  ],
   "stress": [
     {
       "step": 1,
@@ -200,23 +505,22 @@
     {
       "step": 2,
       "total": 108,
-      "pass": 92,
-      "reject": 16,
+      "pass": 91,
+      "reject": 17,
       "escapes": 0,
       "reasons": {
-        "在途质量不符": 13,
-        "双称不符 · 隔离": 3
+        "在途质量不符": 12,
+        "双称不符 · 隔离": 5
       }
     },
     {
       "step": 5,
       "total": 108,
-      "pass": 29,
-      "reject": 79,
+      "pass": 32,
+      "reject": 76,
       "escapes": 0,
       "reasons": {
-        "双称不符 · 隔离": 77,
-        "超量隔离 · 禁止回源": 2
+        "双称不符 · 隔离": 76
       }
     }
   ],
@@ -229,6 +533,8 @@
     {
       "id": 0,
       "slot": 0,
+      "carried_mg": 0,
+      "retained_mg": 0,
       "tips": 1,
       "bottles_uL": [
         12000,
@@ -239,6 +545,8 @@
     {
       "id": 1,
       "slot": 0,
+      "carried_mg": 0,
+      "retained_mg": 0,
       "tips": 2,
       "bottles_uL": [
         12000,
@@ -249,6 +557,8 @@
     {
       "id": 3,
       "slot": 1,
+      "carried_mg": 0,
+      "retained_mg": 0.6210000000000001,
       "tips": 2,
       "bottles_uL": [
         11560.8237,
@@ -259,6 +569,8 @@
     {
       "id": 4,
       "slot": 2,
+      "carried_mg": 0,
+      "retained_mg": 0.82,
       "tips": 2,
       "bottles_uL": [
         11560.8237,
@@ -269,6 +581,8 @@
     {
       "id": 5,
       "slot": 3,
+      "carried_mg": 0,
+      "retained_mg": 0.9500000000000001,
       "tips": 2,
       "bottles_uL": [
         11560.8237,
@@ -279,6 +593,8 @@
     {
       "id": 2,
       "slot": 0,
+      "carried_mg": 0,
+      "retained_mg": 0,
       "tips": 3,
       "bottles_uL": [
         11560.8237,
@@ -289,9 +605,11 @@
     {
       "id": 3,
       "slot": 1,
+      "carried_mg": 0.6210000000000001,
+      "retained_mg": 0.6210000000000001,
       "tips": 3,
       "bottles_uL": [
-        11121.6474,
+        11122.1921,
         11229.6308,
         11089.5455
       ]
@@ -299,9 +617,11 @@
     {
       "id": 0,
       "slot": 0,
+      "carried_mg": 0,
+      "retained_mg": 0,
       "tips": 4,
       "bottles_uL": [
-        11121.6474,
+        11122.1921,
         11229.6308,
         11089.5455
       ]
@@ -315,7 +635,9 @@
       "doses": 3,
       "accepted": true,
       "audit": true,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 45.6821,
+      "waste_mg": 1.148
     },
     {
       "id": 0,
@@ -324,7 +646,9 @@
       "doses": 0,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 5.3443,
+      "waste_mg": 0
     },
     {
       "id": 0,
@@ -333,7 +657,9 @@
       "doses": 0,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 5.3443,
+      "waste_mg": 0
     },
     {
       "id": 0,
@@ -342,7 +668,9 @@
       "doses": 0,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 5.3443,
+      "waste_mg": 0
     },
     {
       "id": 0,
@@ -351,7 +679,9 @@
       "doses": 0,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 5.3443,
+      "waste_mg": 0
     },
     {
       "id": 0,
@@ -360,7 +690,9 @@
       "doses": 0,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 5.3443,
+      "waste_mg": 0
     },
     {
       "id": 0,
@@ -369,7 +701,9 @@
       "doses": 3,
       "accepted": true,
       "audit": false,
-      "foreign_mg": 0.04
+      "foreign_mg": 0.04,
+      "seconds": 42.361,
+      "waste_mg": 2.028
     },
     {
       "id": 0,
@@ -378,7 +712,9 @@
       "doses": 0,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 10.8966,
+      "waste_mg": 0
     },
     {
       "id": 0,
@@ -387,7 +723,9 @@
       "doses": 1,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 24.8405,
+      "waste_mg": 0
     },
     {
       "id": 0,
@@ -396,7 +734,9 @@
       "doses": 1,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 24.8405,
+      "waste_mg": 0
     },
     {
       "id": 0,
@@ -405,7 +745,9 @@
       "doses": 0,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 20.9308,
+      "waste_mg": 0
     },
     {
       "id": 0,
@@ -414,7 +756,9 @@
       "doses": 3,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 38.366,
+      "waste_mg": 2.028
     },
     {
       "id": 1,
@@ -423,7 +767,9 @@
       "doses": 3,
       "accepted": true,
       "audit": true,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 45.6665,
+      "waste_mg": 1.187
     },
     {
       "id": 1,
@@ -432,7 +778,9 @@
       "doses": 0,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 5.3443,
+      "waste_mg": 0
     },
     {
       "id": 1,
@@ -441,7 +789,9 @@
       "doses": 0,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 5.3443,
+      "waste_mg": 0
     },
     {
       "id": 1,
@@ -450,7 +800,9 @@
       "doses": 0,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 5.3443,
+      "waste_mg": 0
     },
     {
       "id": 1,
@@ -459,7 +811,9 @@
       "doses": 0,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 5.3443,
+      "waste_mg": 0
     },
     {
       "id": 1,
@@ -468,7 +822,9 @@
       "doses": 0,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 5.3443,
+      "waste_mg": 0
     },
     {
       "id": 1,
@@ -477,7 +833,9 @@
       "doses": 3,
       "accepted": true,
       "audit": false,
-      "foreign_mg": 0.04
+      "foreign_mg": 0.04,
+      "seconds": 42.3455,
+      "waste_mg": 2.138
     },
     {
       "id": 1,
@@ -486,7 +844,9 @@
       "doses": 0,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 10.8966,
+      "waste_mg": 0
     },
     {
       "id": 1,
@@ -495,7 +855,9 @@
       "doses": 1,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 24.8242,
+      "waste_mg": 0
     },
     {
       "id": 1,
@@ -504,7 +866,9 @@
       "doses": 1,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 24.8242,
+      "waste_mg": 0
     },
     {
       "id": 1,
@@ -513,7 +877,9 @@
       "doses": 0,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 20.9225,
+      "waste_mg": 0
     },
     {
       "id": 1,
@@ -522,7 +888,9 @@
       "doses": 3,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 38.3508,
+      "waste_mg": 2.037
     },
     {
       "id": 2,
@@ -531,7 +899,20 @@
       "doses": 3,
       "accepted": true,
       "audit": true,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 105.9171,
+      "waste_mg": 4.222
+    },
+    {
+      "id": 2,
+      "fault": "restrict",
+      "reason": "负压超限 · 禁止转移",
+      "doses": 0,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0,
+      "seconds": 18.4445,
+      "waste_mg": 0
     },
     {
       "id": 2,
@@ -540,7 +921,9 @@
       "doses": 0,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 5.3443,
+      "waste_mg": 0
     },
     {
       "id": 2,
@@ -549,7 +932,9 @@
       "doses": 0,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 5.3443,
+      "waste_mg": 0
     },
     {
       "id": 2,
@@ -558,7 +943,9 @@
       "doses": 0,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 5.3443,
+      "waste_mg": 0
     },
     {
       "id": 2,
@@ -567,7 +954,9 @@
       "doses": 0,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 5.3443,
+      "waste_mg": 0
     },
     {
       "id": 2,
@@ -576,7 +965,9 @@
       "doses": 0,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 5.3443,
+      "waste_mg": 0
     },
     {
       "id": 2,
@@ -585,7 +976,9 @@
       "doses": 3,
       "accepted": true,
       "audit": false,
-      "foreign_mg": 0.04
+      "foreign_mg": 0.04,
+      "seconds": 90.9851,
+      "waste_mg": 6.129
     },
     {
       "id": 2,
@@ -594,7 +987,9 @@
       "doses": 0,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 10.8966,
+      "waste_mg": 0
     },
     {
       "id": 2,
@@ -603,7 +998,9 @@
       "doses": 1,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 65.3508,
+      "waste_mg": 0
     },
     {
       "id": 2,
@@ -612,7 +1009,9 @@
       "doses": 1,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 65.3508,
+      "waste_mg": 0
     },
     {
       "id": 2,
@@ -621,7 +1020,9 @@
       "doses": 0,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 46.6808,
+      "waste_mg": 0
     },
     {
       "id": 2,
@@ -630,7 +1031,9 @@
       "doses": 3,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 86.9937,
+      "waste_mg": 6.01
     },
     {
       "id": 3,
@@ -639,7 +1042,31 @@
       "doses": 3,
       "accepted": true,
       "audit": true,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 26.6773,
+      "waste_mg": 0
+    },
+    {
+      "id": 3,
+      "fault": "purge",
+      "reason": "清理后隔离 · 等待复检",
+      "doses": 3,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0,
+      "seconds": 24.5751,
+      "waste_mg": 0.621
+    },
+    {
+      "id": 3,
+      "fault": "unsealed",
+      "reason": "阀位异常 · 原位隔离",
+      "doses": 3,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0,
+      "seconds": 20.3964,
+      "waste_mg": 0
     },
     {
       "id": 3,
@@ -648,7 +1075,9 @@
       "doses": 0,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 5.1378,
+      "waste_mg": 0
     },
     {
       "id": 3,
@@ -657,7 +1086,9 @@
       "doses": 0,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 5.1378,
+      "waste_mg": 0
     },
     {
       "id": 3,
@@ -666,7 +1097,9 @@
       "doses": 0,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 5.1378,
+      "waste_mg": 0
     },
     {
       "id": 3,
@@ -675,7 +1108,9 @@
       "doses": 0,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 5.1378,
+      "waste_mg": 0
     },
     {
       "id": 3,
@@ -684,7 +1119,9 @@
       "doses": 0,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 5.1378,
+      "waste_mg": 0
     },
     {
       "id": 3,
@@ -693,7 +1130,9 @@
       "doses": 3,
       "accepted": true,
       "audit": false,
-      "foreign_mg": 0.04
+      "foreign_mg": 0.04,
+      "seconds": 26.6773,
+      "waste_mg": 0
     },
     {
       "id": 3,
@@ -702,7 +1141,9 @@
       "doses": 0,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 5.1378,
+      "waste_mg": 0
     },
     {
       "id": 3,
@@ -711,7 +1152,9 @@
       "doses": 1,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 14.6582,
+      "waste_mg": 0
     },
     {
       "id": 3,
@@ -720,7 +1163,9 @@
       "doses": 1,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 14.6582,
+      "waste_mg": 0
     },
     {
       "id": 3,
@@ -729,7 +1174,9 @@
       "doses": 0,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 11.2064,
+      "waste_mg": 0
     },
     {
       "id": 3,
@@ -738,7 +1185,9 @@
       "doses": 3,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 22.6825,
+      "waste_mg": 0
     },
     {
       "id": 4,
@@ -747,7 +1196,31 @@
       "doses": 3,
       "accepted": true,
       "audit": true,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 27.3684,
+      "waste_mg": 0
+    },
+    {
+      "id": 4,
+      "fault": "purge",
+      "reason": "清理后隔离 · 等待复检",
+      "doses": 3,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0,
+      "seconds": 25.4822,
+      "waste_mg": 0.82
+    },
+    {
+      "id": 4,
+      "fault": "unsealed",
+      "reason": "阀位异常 · 原位隔离",
+      "doses": 3,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0,
+      "seconds": 21.3036,
+      "waste_mg": 0
     },
     {
       "id": 4,
@@ -756,7 +1229,9 @@
       "doses": 0,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 5.1315,
+      "waste_mg": 0
     },
     {
       "id": 4,
@@ -765,7 +1240,9 @@
       "doses": 0,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 5.1315,
+      "waste_mg": 0
     },
     {
       "id": 4,
@@ -774,7 +1251,9 @@
       "doses": 0,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 5.1315,
+      "waste_mg": 0
     },
     {
       "id": 4,
@@ -783,7 +1262,9 @@
       "doses": 0,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 5.1315,
+      "waste_mg": 0
     },
     {
       "id": 4,
@@ -792,7 +1273,9 @@
       "doses": 0,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 5.1315,
+      "waste_mg": 0
     },
     {
       "id": 4,
@@ -801,7 +1284,9 @@
       "doses": 3,
       "accepted": true,
       "audit": false,
-      "foreign_mg": 0.04
+      "foreign_mg": 0.04,
+      "seconds": 27.3684,
+      "waste_mg": 0
     },
     {
       "id": 4,
@@ -810,7 +1295,9 @@
       "doses": 0,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 5.1315,
+      "waste_mg": 0
     },
     {
       "id": 4,
@@ -819,7 +1306,9 @@
       "doses": 1,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 15.3564,
+      "waste_mg": 0
     },
     {
       "id": 4,
@@ -828,7 +1317,9 @@
       "doses": 1,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 15.3564,
+      "waste_mg": 0
     },
     {
       "id": 4,
@@ -837,7 +1328,9 @@
       "doses": 0,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 10.9839,
+      "waste_mg": 0
     },
     {
       "id": 4,
@@ -846,7 +1339,9 @@
       "doses": 3,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 23.3734,
+      "waste_mg": 0
     },
     {
       "id": 5,
@@ -855,7 +1350,31 @@
       "doses": 3,
       "accepted": true,
       "audit": true,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 28.4702,
+      "waste_mg": 0
+    },
+    {
+      "id": 5,
+      "fault": "purge",
+      "reason": "清理后隔离 · 等待复检",
+      "doses": 3,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0,
+      "seconds": 26.5999,
+      "waste_mg": 0.95
+    },
+    {
+      "id": 5,
+      "fault": "unsealed",
+      "reason": "阀位异常 · 原位隔离",
+      "doses": 3,
+      "accepted": false,
+      "audit": false,
+      "foreign_mg": 0,
+      "seconds": 22.4213,
+      "waste_mg": 0
     },
     {
       "id": 5,
@@ -864,7 +1383,9 @@
       "doses": 0,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 5.3351,
+      "waste_mg": 0
     },
     {
       "id": 5,
@@ -873,7 +1394,9 @@
       "doses": 0,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 5.3351,
+      "waste_mg": 0
     },
     {
       "id": 5,
@@ -882,7 +1405,9 @@
       "doses": 0,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 5.3351,
+      "waste_mg": 0
     },
     {
       "id": 5,
@@ -891,7 +1416,9 @@
       "doses": 0,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 5.3351,
+      "waste_mg": 0
     },
     {
       "id": 5,
@@ -900,7 +1427,9 @@
       "doses": 0,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 5.3351,
+      "waste_mg": 0
     },
     {
       "id": 5,
@@ -909,7 +1438,9 @@
       "doses": 3,
       "accepted": true,
       "audit": false,
-      "foreign_mg": 0.04
+      "foreign_mg": 0.04,
+      "seconds": 28.4695,
+      "waste_mg": 0
     },
     {
       "id": 5,
@@ -918,7 +1449,9 @@
       "doses": 0,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 5.3351,
+      "waste_mg": 0
     },
     {
       "id": 5,
@@ -927,7 +1460,9 @@
       "doses": 1,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 16.2449,
+      "waste_mg": 0
     },
     {
       "id": 5,
@@ -936,7 +1471,9 @@
       "doses": 1,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 16.2449,
+      "waste_mg": 0
     },
     {
       "id": 5,
@@ -945,7 +1482,9 @@
       "doses": 0,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 11.1708,
+      "waste_mg": 0
     },
     {
       "id": 5,
@@ -954,7 +1493,9 @@
       "doses": 3,
       "accepted": false,
       "audit": false,
-      "foreign_mg": 0
+      "foreign_mg": 0,
+      "seconds": 24.4745,
+      "waste_mg": 0
     }
   ],
   "checks": [
@@ -965,6 +1506,10 @@
       "received_mg": 99.991,
       "display_mg": 100,
       "discarded_mg": 2.097,
+      "retained_mg": 0,
+      "film_in_discarded_tips_mg": 0,
+      "spill_mg": 0,
+      "aspiration_s": 0.7468,
       "seconds": 38.0607,
       "trips": 1,
       "doses": 2,
@@ -978,6 +1523,10 @@
       "received_mg": 99.991,
       "display_mg": 100,
       "discarded_mg": 2.097,
+      "retained_mg": 0,
+      "film_in_discarded_tips_mg": 0,
+      "spill_mg": 0,
+      "aspiration_s": 0.7468,
       "seconds": 37.8144,
       "trips": 1,
       "doses": 2,
@@ -991,6 +1540,10 @@
       "received_mg": 249.977,
       "display_mg": 250,
       "discarded_mg": 2.059,
+      "retained_mg": 0,
+      "film_in_discarded_tips_mg": 0,
+      "spill_mg": 0,
+      "aspiration_s": 1.0358,
       "seconds": 41.3013,
       "trips": 1,
       "doses": 3,
@@ -1004,6 +1557,10 @@
       "received_mg": 249.977,
       "display_mg": 250,
       "discarded_mg": 2.059,
+      "retained_mg": 0,
+      "film_in_discarded_tips_mg": 0,
+      "spill_mg": 0,
+      "aspiration_s": 1.0358,
       "seconds": 41.055,
       "trips": 1,
       "doses": 3,
@@ -1017,6 +1574,10 @@
       "received_mg": 499.954,
       "display_mg": 500,
       "discarded_mg": 2.028,
+      "retained_mg": 0,
+      "film_in_discarded_tips_mg": 0,
+      "spill_mg": 0,
+      "aspiration_s": 1.5176,
       "seconds": 42.361,
       "trips": 1,
       "doses": 3,
@@ -1030,6 +1591,10 @@
       "received_mg": 499.954,
       "display_mg": 500,
       "discarded_mg": 2.028,
+      "retained_mg": 0,
+      "film_in_discarded_tips_mg": 0,
+      "spill_mg": 0,
+      "aspiration_s": 1.5176,
       "seconds": 42.1147,
       "trips": 1,
       "doses": 3,
@@ -1043,6 +1608,10 @@
       "received_mg": 749.93,
       "display_mg": 749.9,
       "discarded_mg": 2.097,
+      "retained_mg": 0,
+      "film_in_discarded_tips_mg": 0,
+      "spill_mg": 0,
+      "aspiration_s": 1.9996,
       "seconds": 43.4209,
       "trips": 1,
       "doses": 3,
@@ -1056,6 +1625,10 @@
       "received_mg": 749.93,
       "display_mg": 749.9,
       "discarded_mg": 2.097,
+      "retained_mg": 0,
+      "film_in_discarded_tips_mg": 0,
+      "spill_mg": 0,
+      "aspiration_s": 1.9996,
       "seconds": 43.1746,
       "trips": 1,
       "doses": 3,
@@ -1069,6 +1642,10 @@
       "received_mg": 1000.007,
       "display_mg": 1000,
       "discarded_mg": 2.464,
+      "retained_mg": 0,
+      "film_in_discarded_tips_mg": 0,
+      "spill_mg": 0,
+      "aspiration_s": 3.0323,
       "seconds": 63.2994,
       "trips": 2,
       "doses": 3,
@@ -1082,6 +1659,10 @@
       "received_mg": 1000.007,
       "display_mg": 1000,
       "discarded_mg": 2.464,
+      "retained_mg": 0,
+      "film_in_discarded_tips_mg": 0,
+      "spill_mg": 0,
+      "aspiration_s": 3.0323,
       "seconds": 62.8067,
       "trips": 2,
       "doses": 3,
@@ -1095,7 +1676,11 @@
       "received_mg": 1198.949,
       "display_mg": 1198.9,
       "discarded_mg": 3.12,
-      "seconds": 66.2561,
+      "retained_mg": 0,
+      "film_in_discarded_tips_mg": 0,
+      "spill_mg": 0,
+      "aspiration_s": 3.417,
+      "seconds": 65.7361,
       "trips": 2,
       "doses": 4,
       "accepted": true,
@@ -1108,7 +1693,11 @@
       "received_mg": 2000.015,
       "display_mg": 2000,
       "discarded_mg": 2.041,
-      "seconds": 90.9304,
+      "retained_mg": 0,
+      "film_in_discarded_tips_mg": 0,
+      "spill_mg": 0,
+      "aspiration_s": 5.5091,
+      "seconds": 89.8904,
       "trips": 3,
       "doses": 5,
       "accepted": true,
@@ -1121,6 +1710,10 @@
       "received_mg": 99.963,
       "display_mg": 100,
       "discarded_mg": 2.119,
+      "retained_mg": 0,
+      "film_in_discarded_tips_mg": 0,
+      "spill_mg": 0,
+      "aspiration_s": 0.7451,
       "seconds": 38.0587,
       "trips": 1,
       "doses": 2,
@@ -1134,6 +1727,10 @@
       "received_mg": 99.963,
       "display_mg": 100,
       "discarded_mg": 2.119,
+      "retained_mg": 0,
+      "film_in_discarded_tips_mg": 0,
+      "spill_mg": 0,
+      "aspiration_s": 0.7451,
       "seconds": 37.8123,
       "trips": 1,
       "doses": 2,
@@ -1147,6 +1744,10 @@
       "received_mg": 250.007,
       "display_mg": 250,
       "discarded_mg": 2.076,
+      "retained_mg": 0,
+      "film_in_discarded_tips_mg": 0,
+      "spill_mg": 0,
+      "aspiration_s": 1.0317,
       "seconds": 41.2949,
       "trips": 1,
       "doses": 3,
@@ -1160,6 +1761,10 @@
       "received_mg": 250.007,
       "display_mg": 250,
       "discarded_mg": 2.076,
+      "retained_mg": 0,
+      "film_in_discarded_tips_mg": 0,
+      "spill_mg": 0,
+      "aspiration_s": 1.0317,
       "seconds": 41.0486,
       "trips": 1,
       "doses": 3,
@@ -1173,6 +1778,10 @@
       "received_mg": 500.015,
       "display_mg": 500,
       "discarded_mg": 2.037,
+      "retained_mg": 0,
+      "film_in_discarded_tips_mg": 0,
+      "spill_mg": 0,
+      "aspiration_s": 1.5093,
       "seconds": 42.3458,
       "trips": 1,
       "doses": 3,
@@ -1186,6 +1795,10 @@
       "received_mg": 500.015,
       "display_mg": 500,
       "discarded_mg": 2.037,
+      "retained_mg": 0,
+      "film_in_discarded_tips_mg": 0,
+      "spill_mg": 0,
+      "aspiration_s": 1.5093,
       "seconds": 42.0994,
       "trips": 1,
       "doses": 3,
@@ -1199,6 +1812,10 @@
       "received_mg": 750.022,
       "display_mg": 750,
       "discarded_mg": 1.999,
+      "retained_mg": 0,
+      "film_in_discarded_tips_mg": 0,
+      "spill_mg": 0,
+      "aspiration_s": 1.987,
       "seconds": 43.3966,
       "trips": 1,
       "doses": 3,
@@ -1212,6 +1829,10 @@
       "received_mg": 750.022,
       "display_mg": 750,
       "discarded_mg": 1.999,
+      "retained_mg": 0,
+      "film_in_discarded_tips_mg": 0,
+      "spill_mg": 0,
+      "aspiration_s": 1.987,
       "seconds": 43.1502,
       "trips": 1,
       "doses": 3,
@@ -1225,6 +1846,10 @@
       "received_mg": 1000.03,
       "display_mg": 1000,
       "discarded_mg": 1.961,
+      "retained_mg": 0,
+      "film_in_discarded_tips_mg": 0,
+      "spill_mg": 0,
+      "aspiration_s": 2.4646,
       "seconds": 44.4474,
       "trips": 1,
       "doses": 3,
@@ -1238,6 +1863,10 @@
       "received_mg": 1000.03,
       "display_mg": 1000,
       "discarded_mg": 1.961,
+      "retained_mg": 0,
+      "film_in_discarded_tips_mg": 0,
+      "spill_mg": 0,
+      "aspiration_s": 2.4646,
       "seconds": 44.201,
       "trips": 1,
       "doses": 3,
@@ -1251,7 +1880,11 @@
       "received_mg": 1200.037,
       "display_mg": 1200,
       "discarded_mg": 1.989,
-      "seconds": 66.7114,
+      "retained_mg": 0,
+      "film_in_discarded_tips_mg": 0,
+      "spill_mg": 0,
+      "aspiration_s": 3.3968,
+      "seconds": 66.1914,
       "trips": 2,
       "doses": 4,
       "accepted": true,
@@ -1264,7 +1897,11 @@
       "received_mg": 1200.037,
       "display_mg": 1200,
       "discarded_mg": 1.989,
-      "seconds": 66.2186,
+      "retained_mg": 0,
+      "film_in_discarded_tips_mg": 0,
+      "spill_mg": 0,
+      "aspiration_s": 3.3968,
+      "seconds": 65.6986,
       "trips": 2,
       "doses": 4,
       "accepted": true,
@@ -1277,7 +1914,11 @@
       "received_mg": 2000.04,
       "display_mg": 2000,
       "discarded_mg": 1.928,
-      "seconds": 72.1869,
+      "retained_mg": 0,
+      "film_in_discarded_tips_mg": 0,
+      "spill_mg": 0,
+      "aspiration_s": 4.9253,
+      "seconds": 71.6669,
       "trips": 2,
       "doses": 5,
       "accepted": true,
@@ -1289,8 +1930,12 @@
       "tube": true,
       "received_mg": 100.001,
       "display_mg": 100,
-      "discarded_mg": 1.937,
-      "seconds": 39.704,
+      "discarded_mg": 3.294,
+      "retained_mg": 0,
+      "film_in_discarded_tips_mg": 0.723,
+      "spill_mg": 0,
+      "aspiration_s": 11.1029,
+      "seconds": 61.2813,
       "trips": 1,
       "doses": 2,
       "accepted": true,
@@ -1302,8 +1947,12 @@
       "tube": false,
       "received_mg": 100.001,
       "display_mg": 100,
-      "discarded_mg": 1.937,
-      "seconds": 39.4576,
+      "discarded_mg": 3.294,
+      "retained_mg": 0,
+      "film_in_discarded_tips_mg": 0.723,
+      "spill_mg": 0,
+      "aspiration_s": 11.1029,
+      "seconds": 61.0349,
       "trips": 1,
       "doses": 2,
       "accepted": true,
@@ -1315,8 +1964,12 @@
       "tube": true,
       "received_mg": 250.003,
       "display_mg": 250,
-      "discarded_mg": 1.859,
-      "seconds": 44.3662,
+      "discarded_mg": 4.272,
+      "retained_mg": 0,
+      "film_in_discarded_tips_mg": 1.78,
+      "spill_mg": 0,
+      "aspiration_s": 15.7755,
+      "seconds": 75.4699,
       "trips": 1,
       "doses": 3,
       "accepted": true,
@@ -1328,8 +1981,12 @@
       "tube": false,
       "received_mg": 250.003,
       "display_mg": 250,
-      "discarded_mg": 1.859,
-      "seconds": 44.1198,
+      "discarded_mg": 4.272,
+      "retained_mg": 0,
+      "film_in_discarded_tips_mg": 1.78,
+      "spill_mg": 0,
+      "aspiration_s": 15.7755,
+      "seconds": 75.2235,
       "trips": 1,
       "doses": 3,
       "accepted": true,
@@ -1341,8 +1998,12 @@
       "tube": true,
       "received_mg": 500.006,
       "display_mg": 500,
-      "discarded_mg": 1.77,
-      "seconds": 46.9322,
+      "discarded_mg": 6.01,
+      "retained_mg": 0,
+      "film_in_discarded_tips_mg": 3.542,
+      "spill_mg": 0,
+      "aspiration_s": 23.5619,
+      "seconds": 90.9887,
       "trips": 1,
       "doses": 3,
       "accepted": true,
@@ -1354,8 +2015,12 @@
       "tube": false,
       "received_mg": 500.006,
       "display_mg": 500,
-      "discarded_mg": 1.77,
-      "seconds": 46.6858,
+      "discarded_mg": 6.01,
+      "retained_mg": 0,
+      "film_in_discarded_tips_mg": 3.542,
+      "spill_mg": 0,
+      "aspiration_s": 23.5619,
+      "seconds": 90.7424,
       "trips": 1,
       "doses": 3,
       "accepted": true,
@@ -1367,8 +2032,12 @@
       "tube": true,
       "received_mg": 750.008,
       "display_mg": 750,
-      "discarded_mg": 1.56,
-      "seconds": 49.4976,
+      "discarded_mg": 7.756,
+      "retained_mg": 0,
+      "film_in_discarded_tips_mg": 5.304,
+      "spill_mg": 0,
+      "aspiration_s": 31.3483,
+      "seconds": 106.5076,
       "trips": 1,
       "doses": 3,
       "accepted": true,
@@ -1380,8 +2049,12 @@
       "tube": false,
       "received_mg": 750.008,
       "display_mg": 750,
-      "discarded_mg": 1.56,
-      "seconds": 49.2512,
+      "discarded_mg": 7.756,
+      "retained_mg": 0,
+      "film_in_discarded_tips_mg": 5.304,
+      "spill_mg": 0,
+      "aspiration_s": 31.3483,
+      "seconds": 106.2612,
       "trips": 1,
       "doses": 3,
       "accepted": true,
@@ -1393,8 +2066,12 @@
       "tube": true,
       "received_mg": 1000.011,
       "display_mg": 1000,
-      "discarded_mg": 1.349,
-      "seconds": 52.063,
+      "discarded_mg": 9.501,
+      "retained_mg": 0,
+      "film_in_discarded_tips_mg": 7.067,
+      "spill_mg": 0,
+      "aspiration_s": 39.1347,
+      "seconds": 122.0264,
       "trips": 1,
       "doses": 3,
       "accepted": true,
@@ -1406,8 +2083,12 @@
       "tube": false,
       "received_mg": 1000.011,
       "display_mg": 1000,
-      "discarded_mg": 1.349,
-      "seconds": 51.8167,
+      "discarded_mg": 9.501,
+      "retained_mg": 0,
+      "film_in_discarded_tips_mg": 7.067,
+      "spill_mg": 0,
+      "aspiration_s": 39.1347,
+      "seconds": 121.7801,
       "trips": 1,
       "doses": 3,
       "accepted": true,
@@ -1419,8 +2100,12 @@
       "tube": true,
       "received_mg": 1200.014,
       "display_mg": 1200,
-      "discarded_mg": 1.203,
-      "seconds": 54.1155,
+      "discarded_mg": 10.846,
+      "retained_mg": 0,
+      "film_in_discarded_tips_mg": 8.476,
+      "spill_mg": 0,
+      "aspiration_s": 45.3623,
+      "seconds": 134.44,
       "trips": 1,
       "doses": 3,
       "accepted": true,
@@ -1432,8 +2117,12 @@
       "tube": false,
       "received_mg": 1200.014,
       "display_mg": 1200,
-      "discarded_mg": 1.203,
-      "seconds": 53.8691,
+      "discarded_mg": 10.846,
+      "retained_mg": 0,
+      "film_in_discarded_tips_mg": 8.476,
+      "spill_mg": 0,
+      "aspiration_s": 45.3623,
+      "seconds": 134.1936,
       "trips": 1,
       "doses": 3,
       "accepted": true,
@@ -1443,10 +2132,14 @@
       "name": "甘油",
       "mg": 2000,
       "tube": false,
-      "received_mg": 1996.178,
-      "display_mg": 1996.2,
-      "discarded_mg": 5.324,
-      "seconds": 83.7547,
+      "received_mg": 1996.287,
+      "display_mg": 1996.3,
+      "discarded_mg": 20.217,
+      "retained_mg": 0,
+      "film_in_discarded_tips_mg": 14.116,
+      "spill_mg": 0,
+      "aspiration_s": 78.1915,
+      "seconds": 217.7352,
       "trips": 2,
       "doses": 4,
       "accepted": true,
@@ -1458,8 +2151,12 @@
       "tube": false,
       "received_mg": 100.2,
       "display_mg": 100.2,
-      "discarded_mg": 0.124,
-      "seconds": 26.3864,
+      "discarded_mg": 0,
+      "retained_mg": 0.124,
+      "film_in_discarded_tips_mg": 0,
+      "spill_mg": 0,
+      "aspiration_s": 0,
+      "seconds": 23.4158,
       "trips": 1,
       "doses": 2,
       "accepted": true,
@@ -1471,8 +2168,12 @@
       "tube": false,
       "received_mg": 249.96,
       "display_mg": 250,
-      "discarded_mg": 0.31,
-      "seconds": 29.203,
+      "discarded_mg": 0,
+      "retained_mg": 0.31,
+      "film_in_discarded_tips_mg": 0,
+      "spill_mg": 0,
+      "aspiration_s": 0,
+      "seconds": 26.2324,
       "trips": 1,
       "doses": 3,
       "accepted": true,
@@ -1484,8 +2185,12 @@
       "tube": false,
       "received_mg": 500.04,
       "display_mg": 500,
-      "discarded_mg": 0.621,
-      "seconds": 29.6481,
+      "discarded_mg": 0,
+      "retained_mg": 0.621,
+      "film_in_discarded_tips_mg": 0,
+      "spill_mg": 0,
+      "aspiration_s": 0,
+      "seconds": 26.6775,
       "trips": 1,
       "doses": 3,
       "accepted": true,
@@ -1497,8 +2202,12 @@
       "tube": false,
       "received_mg": 749.88,
       "display_mg": 749.9,
-      "discarded_mg": 0.93,
-      "seconds": 30.0928,
+      "discarded_mg": 0,
+      "retained_mg": 0.93,
+      "film_in_discarded_tips_mg": 0,
+      "spill_mg": 0,
+      "aspiration_s": 0,
+      "seconds": 27.1223,
       "trips": 1,
       "doses": 3,
       "accepted": true,
@@ -1510,8 +2219,12 @@
       "tube": false,
       "received_mg": 999.84,
       "display_mg": 999.8,
-      "discarded_mg": 1.24,
-      "seconds": 30.5378,
+      "discarded_mg": 0,
+      "retained_mg": 1.24,
+      "film_in_discarded_tips_mg": 0,
+      "spill_mg": 0,
+      "aspiration_s": 0,
+      "seconds": 27.5672,
       "trips": 1,
       "doses": 3,
       "accepted": true,
@@ -1523,8 +2236,12 @@
       "tube": false,
       "received_mg": 1199.88,
       "display_mg": 1199.9,
-      "discarded_mg": 1.488,
-      "seconds": 30.8938,
+      "discarded_mg": 0,
+      "retained_mg": 1.488,
+      "film_in_discarded_tips_mg": 0,
+      "spill_mg": 0,
+      "aspiration_s": 0,
+      "seconds": 27.9233,
       "trips": 1,
       "doses": 3,
       "accepted": true,
@@ -1536,8 +2253,12 @@
       "tube": false,
       "received_mg": 1999.92,
       "display_mg": 1999.9,
-      "discarded_mg": 2.48,
-      "seconds": 34.8679,
+      "discarded_mg": 0,
+      "retained_mg": 2.48,
+      "film_in_discarded_tips_mg": 0,
+      "spill_mg": 0,
+      "aspiration_s": 0,
+      "seconds": 31.8974,
       "trips": 1,
       "doses": 4,
       "accepted": true,
@@ -1549,8 +2270,12 @@
       "tube": false,
       "received_mg": 99.96,
       "display_mg": 100,
-      "discarded_mg": 0.164,
-      "seconds": 29.0252,
+      "discarded_mg": 0,
+      "retained_mg": 0.164,
+      "film_in_discarded_tips_mg": 0,
+      "spill_mg": 0,
+      "aspiration_s": 0,
+      "seconds": 25.7525,
       "trips": 1,
       "doses": 3,
       "accepted": true,
@@ -1562,8 +2287,12 @@
       "tube": false,
       "received_mg": 249.96,
       "display_mg": 250,
-      "discarded_mg": 0.41,
-      "seconds": 29.6312,
+      "discarded_mg": 0,
+      "retained_mg": 0.41,
+      "film_in_discarded_tips_mg": 0,
+      "spill_mg": 0,
+      "aspiration_s": 0,
+      "seconds": 26.3586,
       "trips": 1,
       "doses": 3,
       "accepted": true,
@@ -1575,8 +2304,12 @@
       "tube": false,
       "received_mg": 499.92,
       "display_mg": 499.9,
-      "discarded_mg": 0.82,
-      "seconds": 30.641,
+      "discarded_mg": 0,
+      "retained_mg": 0.82,
+      "film_in_discarded_tips_mg": 0,
+      "spill_mg": 0,
+      "aspiration_s": 0,
+      "seconds": 27.3684,
       "trips": 1,
       "doses": 3,
       "accepted": true,
@@ -1588,8 +2321,12 @@
       "tube": false,
       "received_mg": 749.76,
       "display_mg": 749.8,
-      "discarded_mg": 1.229,
-      "seconds": 31.6504,
+      "discarded_mg": 0,
+      "retained_mg": 1.229,
+      "film_in_discarded_tips_mg": 0,
+      "spill_mg": 0,
+      "aspiration_s": 0,
+      "seconds": 28.3778,
       "trips": 1,
       "doses": 3,
       "accepted": true,
@@ -1601,8 +2338,12 @@
       "tube": false,
       "received_mg": 1000.08,
       "display_mg": 1000.1,
-      "discarded_mg": 1.64,
-      "seconds": 35.2117,
+      "discarded_mg": 0,
+      "retained_mg": 1.64,
+      "film_in_discarded_tips_mg": 0,
+      "spill_mg": 0,
+      "aspiration_s": 0,
+      "seconds": 31.9391,
       "trips": 1,
       "doses": 4,
       "accepted": true,
@@ -1614,8 +2355,12 @@
       "tube": false,
       "received_mg": 1200,
       "display_mg": 1200,
-      "discarded_mg": 1.968,
-      "seconds": 36.0194,
+      "discarded_mg": 0,
+      "retained_mg": 1.968,
+      "film_in_discarded_tips_mg": 0,
+      "spill_mg": 0,
+      "aspiration_s": 0,
+      "seconds": 32.7468,
       "trips": 1,
       "doses": 4,
       "accepted": true,
@@ -1627,8 +2372,12 @@
       "tube": false,
       "received_mg": 1999.32,
       "display_mg": 1999.3,
-      "discarded_mg": 3.278,
-      "seconds": 41.7987,
+      "discarded_mg": 0,
+      "retained_mg": 3.278,
+      "film_in_discarded_tips_mg": 0,
+      "spill_mg": 0,
+      "aspiration_s": 0,
+      "seconds": 38.5261,
       "trips": 1,
       "doses": 5,
       "accepted": true,
@@ -1640,8 +2389,12 @@
       "tube": false,
       "received_mg": 99.96,
       "display_mg": 100,
-      "discarded_mg": 0.19,
-      "seconds": 29.6613,
+      "discarded_mg": 0,
+      "retained_mg": 0.19,
+      "film_in_discarded_tips_mg": 0,
+      "spill_mg": 0,
+      "aspiration_s": 0,
+      "seconds": 26.1092,
       "trips": 1,
       "doses": 3,
       "accepted": true,
@@ -1653,8 +2406,12 @@
       "tube": false,
       "received_mg": 249.96,
       "display_mg": 250,
-      "discarded_mg": 0.475,
-      "seconds": 30.5467,
+      "discarded_mg": 0,
+      "retained_mg": 0.475,
+      "film_in_discarded_tips_mg": 0,
+      "spill_mg": 0,
+      "aspiration_s": 0,
+      "seconds": 26.9947,
       "trips": 1,
       "doses": 3,
       "accepted": true,
@@ -1666,8 +2423,12 @@
       "tube": false,
       "received_mg": 499.8,
       "display_mg": 499.8,
-      "discarded_mg": 0.95,
-      "seconds": 32.0216,
+      "discarded_mg": 0,
+      "retained_mg": 0.95,
+      "film_in_discarded_tips_mg": 0,
+      "spill_mg": 0,
+      "aspiration_s": 0,
+      "seconds": 28.4695,
       "trips": 1,
       "doses": 3,
       "accepted": true,
@@ -1679,8 +2440,12 @@
       "tube": false,
       "received_mg": 748.68,
       "display_mg": 748.7,
-      "discarded_mg": 1.423,
-      "seconds": 33.4908,
+      "discarded_mg": 0,
+      "retained_mg": 1.423,
+      "film_in_discarded_tips_mg": 0,
+      "spill_mg": 0,
+      "aspiration_s": 0,
+      "seconds": 29.9387,
       "trips": 1,
       "doses": 3,
       "accepted": true,
@@ -1692,8 +2457,12 @@
       "tube": false,
       "received_mg": 1000.08,
       "display_mg": 1000.1,
-      "discarded_mg": 1.9,
-      "seconds": 37.5248,
+      "discarded_mg": 0,
+      "retained_mg": 1.9,
+      "film_in_discarded_tips_mg": 0,
+      "spill_mg": 0,
+      "aspiration_s": 0,
+      "seconds": 33.9728,
       "trips": 1,
       "doses": 4,
       "accepted": true,
@@ -1705,8 +2474,12 @@
       "tube": false,
       "received_mg": 1198.68,
       "display_mg": 1198.7,
-      "discarded_mg": 2.278,
-      "seconds": 38.6972,
+      "discarded_mg": 0,
+      "retained_mg": 2.278,
+      "film_in_discarded_tips_mg": 0,
+      "spill_mg": 0,
+      "aspiration_s": 0,
+      "seconds": 35.1452,
       "trips": 1,
       "doses": 4,
       "accepted": true,
@@ -1718,8 +2491,12 @@
       "tube": false,
       "received_mg": 1997.04,
       "display_mg": 1997,
-      "discarded_mg": 3.794,
-      "seconds": 45.9601,
+      "discarded_mg": 0,
+      "retained_mg": 3.794,
+      "film_in_discarded_tips_mg": 0,
+      "spill_mg": 0,
+      "aspiration_s": 0,
+      "seconds": 42.408,
       "trips": 1,
       "doses": 5,
       "accepted": true,

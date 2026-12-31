@@ -342,7 +342,10 @@ export function model(canvas) {
     cyl(body, 0, 15, 0, 6, 9, silver, 11);
     cyl(body, 0, 6, 0, 3.35, 10, dark, 6);
     const pin = cyl(body, 0, 3.5, 0, 1.25, 7, alloy);
-    return { body, pad, stock, pin };
+    box(body, 3, 1, -3.7, 15, 1.2, 1.1, silver, 0.25);
+    const shutter = box(body, 0, 0, 0, 7, 0.8, 7, teal, 0.3);
+    const sealLamp = ring(body, 10.8, 6, 0.64, lightTeal);
+    return { body, pad, stock, pin, shutter, sealLamp };
   });
   const pip = group(scene);
   function tipShape(g) {
@@ -351,6 +354,7 @@ export function model(canvas) {
     cyl(g, 0, 65, 0, 3.74, 4, white);
   }
   tipShape(pip);
+  const coating = cyl(pip, 0, 22, 0, 0.65, 37, glass(0.43, 0xdc9523), 2.37, true);
   const aspirate = cyl(pip, 0, 0, 0, 0.45, 1, fluid, 3.82);
   const fresh = at(rack, 0);
   box(fresh, 0, 6, 0, 58, 12, 58, dark, 3);
@@ -419,13 +423,26 @@ export function model(canvas) {
     latch.rotation.y =
       0.63 * (e.kind === 'lock' ? smooth(u) : e.kind === 'unlock' ? 1 - smooth(u) : +s.mounted);
     readout(stopped ? 'HOLD' : s.coarse == null ? '-- mg' : s.coarse + ' mg');
-    units.forEach(({ body, stock, pin }, i) => {
+    units.forEach(({ body, stock, pin, shutter, sealLamp }, i) => {
       const active = i === plan.slot;
       body.position.copy(active && s.mounted ? point([x, y], z) : point(docks[i], parked));
       if (stock) {
         const height = (active ? s.src / c.rho : plan.stock.heads[i].volume) / (Math.PI * 10.3 ** 2);
         stock.scale.y = height;
         stock.position.y = 27 + height / 2;
+        const opening = !active
+          ? 0
+          : e.kind === 'seal'
+            ? e.b.sealed
+              ? 1 - smooth(u)
+              : 1
+            : ['dose', 'discard'].includes(e.kind)
+              ? 1
+              : s.sealed
+                ? 0
+                : 1;
+        shutter.position.x = opening * 7;
+        sealLamp.material = opening > 0.02 ? amber : lightTeal;
         pin.position.y =
           3.5 + (active && ['dose', 'discard'].includes(e.kind) ? 3 * Math.sin(Math.PI * u) : 0);
       }
@@ -438,7 +455,7 @@ export function model(canvas) {
     fluid.color.set(color);
     fluid.roughness = powder ? 0.91 : 0.16;
     fill(srcFill, powder ? 0 : s.src / c.rho);
-    fill(wasteFill, powder ? 0 : s.waste / c.rho);
+    fill(wasteFill, powder ? 0 : (s.waste - s.tipWaste) / c.rho);
     fill(cupFill, powder ? 0 : s.cup / c.rho);
     const a = s.cup / c.rho;
     const radius = Math.min(18, Math.cbrt((3 * a) / (Math.PI * 0.62))),
@@ -451,14 +468,15 @@ export function model(canvas) {
     epUpper.visible = ht > 17;
     epUpper.scale.y = Math.max(0.01, ht - 17);
     epUpper.position.y = 18.1 + epUpper.scale.y / 2;
-    const hTip = 70 * Math.cbrt(Math.min(1, s.load / c.rho / 1000));
+    coating.visible = s.film > 0;
+    const hTip = 70 * Math.cbrt(Math.min(1, Math.max(0, s.load - s.film) / c.rho / 1000));
     frustum(aspirate, hTip, 0, 0.44, 0.44 + hTip * 0.048);
     const flowing = ['discard', 'dose'].includes(e.kind) && u > 0 && u < 1;
     const outlet =
       e.kind === 'discard'
         ? powder
           ? 63
-          : base + 2 + s.waste / c.rho / area
+          : base + 2 + (s.waste - s.tipWaste) / c.rho / area
         : powder
           ? PAN + 2 + hPile
           : liquidTop(c, s.cup);
@@ -518,14 +536,27 @@ export function model(canvas) {
           if (!weight) continue;
           if (['scan', 'lock', 'unlock'].includes(a.kind)) follow(station, weight);
           if (a.kind === 'fit') follow(pose(rack, 85, [58, 95, 230]), weight);
-          if (a.kind === 'sample' && !powder) follow(pickup, weight);
+          if (
+            !powder &&
+            (['sample', 'settle', 'film'].includes(a.kind) ||
+              a.label === '慢速脱离液面' ||
+              (a.kind === 'stop' && a.a.pos[0] === S[0]))
+          )
+            follow(pickup, weight);
+          if (['seal', 'retain', 'alarm'].includes(a.kind))
+            follow(pose(a.a.pos, a.a.pos[2] - 1, [40, 33, 137]), weight);
+          if (a.kind === 'move' && a.label === '返回专属工具位' && powder)
+            follow(pose([x, y], z + 58, [106, 113, 435]), weight);
           if (a.kind === 'dose' || a.kind === 'weigh' || a.kind === 'compare' || a.stage === 4)
             follow(receiver, weight);
           if (a.kind === 'coarse' && a.stage === 1)
             follow(pose(a.a.pos, a.a.pos[2] + 85, [47, 48, 332]), weight);
           if (a.kind === 'eject') follow(pose(BIN, 119, [55, 44, 277]), weight);
-          if (a.kind === 'discard')
-            follow(pose(powder ? DUST : W, powder ? 85 : 112, [58, 79, 235]), weight);
+          if (a.kind === 'discard' || (powder && a.kind === 'stop' && a.a.pos[0] === DUST[0]))
+            follow(
+              pose(powder ? DUST : W, powder ? 85 : 112, powder ? [-108, 126, 151] : [58, 79, 235]),
+              weight,
+            );
           if (a.kind === 'finish') follow(receiver, weight);
           if (a.kind === 'stop' && a.a.pos[1] === 284) follow(station, weight);
           if (a.kind === 'stop' && a.a.pos[1] === 113) follow(receiver, weight);

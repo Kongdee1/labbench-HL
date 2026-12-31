@@ -1,0 +1,48 @@
+{
+  "mujoco": "3.17.0",
+  "hz": 100,
+  "tests": [
+    {
+      "name": "水",
+      "frames": 4238,
+      "max_fk_error_mm": 2.842170943040401e-14,
+      "guard_contacts": 0,
+      "overtravel_controls": 5
+    },
+    {
+      "name": "PBS",
+      "frames": 4236,
+      "max_fk_error_mm": 2.842170943040401e-14,
+      "guard_contacts": 0,
+      "overtravel_controls": 5
+    },
+    {
+      "name": "甘油",
+      "frames": 4695,
+      "max_fk_error_mm": 2.842170943040401e-14,
+      "guard_contacts": 0,
+      "overtravel_controls": 5
+    },
+    {
+      "name": "氯化钠",
+      "frames": 2966,
+      "max_fk_error_mm": 2.842170943040401e-14,
+      "guard_contacts": 0,
+      "overtravel_controls": 2
+    },
+    {
+      "name": "酵母干粉",
+      "frames": 3066,
+      "max_fk_error_mm": 2.842170943040401e-14,
+      "guard_contacts": 0,
+      "overtravel_controls": 2
+    },
+    {
+      "name": "酵母培养基",
+      "frames": 3204,
+      "max_fk_error_mm": 2.842170943040401e-14,
+      "guard_contacts": 0,
+      "overtravel_controls": 2
+    }
+  ]
+}

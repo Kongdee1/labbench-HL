@@ -1,6 +1,6 @@
 # T03 固液称量工作站 · 回放与版本记录
 
-**[V5 自动换头与双端称量](v5/index.html)** 支持连续演示、液体换枪头、粉末专瓶和故障停机。[视频](v5/transfer.mp4) · [节料对照与污染漏检](v5/README.md)
+**[V5.1 自动换头与双端称量](v5/index.html)** 干粉正常关阀直返，异常时清理或隔离。甘油显示吸液滞后与挂壁。[视频](v5/transfer.mp4) · [耗时与损耗对照](v5/README.md)
 
 [v4 固液工作站](v4/index.html) 可调物性、切换 EP 管和烧杯，并查看取样与分配动作。[视频](v4/transfer.mp4) · [实物规格与仿真检查](v4/README.md)
 
@@ -14,7 +14,8 @@
 
 | 版本 | 重点 | 回放与记录 |
 |---|---|---|
-| V5 | 双端称重、工具库、连续任务与污染联锁 | [交互版](v5/index.html) · [预览](v5/preview.png) · [报告](v5/README.md) |
+| V5.1 | 干粉关阀与甘油慢吸 | [交互版](v5/index.html) · [预览](v5/preview.png) · [报告](v5/README.md) |
+| V5 原版 | 常规清退与原甘油模型，对应提交 bb6fa29 | [基线结果](v5/history/bb6fa29/checks.json) · [关节记录](v5/history/bb6fa29/kinematics.json) |
 | v4 | 六种预设、三轴运动、EP 管和烧杯 | [交互版](v4/index.html) · [图像](v4/preview.png) · [动作与检查](v4/README.md) |
 | v3 | 双路复核、参照中断和共同偏差 | [回放](v3/water-station.html) · [验收](v3/README.md) · [冻结参数](v3/freeze.json) · [验证数据](v3/validation.csv) |
 | v2 | 延迟取样、补加、超量回吸和废液缸 | [回放](v2/water-station.html) · [视频](v2/water-over.mp4) · [开发对照](v2/README.md) |

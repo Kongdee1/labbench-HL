@@ -17,7 +17,7 @@ try {
       await page.locator('#steps button').nth(step).click();
       assert.equal(
         await page.locator('#steps .on').textContent(),
-        ['换头', '取样', '转移', '分配', '双称', '清退', '归位', '核验'][step],
+        ['换头', '取样', '转移', '分配', '双称', i < 3 ? '清退' : '关阀', '归位', '核验'][step],
       );
     }
     assert.match(await page.innerText('#audit'), /通过/);
@@ -35,6 +35,17 @@ try {
     await page.locator('#steps button').last().click();
     assert.match(await page.innerText('#audit'), /已隔离/);
   }
+  for (const fault of ['purge', 'unsealed']) {
+    await page.selectOption('#fault', fault);
+    await page.locator('#steps button').last().click();
+    assert.match(await page.innerText('#audit'), /已隔离/);
+  }
+  await page.locator('#materials button').nth(2).click();
+  await page.locator('#steps button').nth(1).click();
+  assert.match(await page.innerText('#process'), /活塞限速/);
+  await page.selectOption('#fault', 'restrict');
+  await page.locator('#steps button').last().click();
+  assert.match(await page.innerText('#action'), /负压超限/);
   await page.selectOption('#fault', 'blind');
   await page.locator('#steps button').last().click();
   assert.match(await page.innerText('#audit'), /误放行/);
@@ -76,14 +87,19 @@ try {
   await page.setViewportSize({ width: 1280, height: 870 });
   const frames = [];
   for (const [i, k, v, heading] of [
-    [3, 0, 'auto', '工具库 · 对接氯化钠专瓶 P1'],
-    [3, 2, 'tool', '工具粗称 · 静止读数随工具显示'],
-    [0, 5, 'auto', '液体模块 · 卸下一次性过滤枪头'],
-    [3, 3, 'auto', '氯化钠分配至 50 mL 烧杯'],
+    [3, 5, 'auto', '氯化钠 · 在接收杯上方关闭出料口'],
+    [3, 6, 'auto', '直接归库 · 针道留粉随专瓶保存'],
+    [2, 1, 'auto', '甘油 · 限压慢吸，液柱滞后于活塞'],
+    [4, 5, 'auto', '仅异常清理 · 移至独立废粉口后隔离'],
   ]) {
     const src = await page.evaluate(
       ([i, k, v]) => {
         station.choose(i);
+        if (i === 4) {
+          const f = document.getElementById('fault');
+          f.value = 'purge';
+          f.dispatchEvent(new Event('input'));
+        }
         station.view(v);
         document.querySelectorAll('#steps button')[k].click();
         return document.querySelector('canvas').toDataURL();
@@ -94,7 +110,7 @@ try {
   }
   const plate = await browser.newPage({ viewport: { width: 1920, height: 1500 } });
   await plate.setContent(
-    '<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#f5f6f9;font:32px "PingFang SC",sans-serif;color:#242633}main{padding:38px;display:grid;grid-template-columns:1fr 1fr;gap:20px}figure{margin:0;position:relative;background:radial-gradient(ellipse at 44% 38%,#fcfdfa,#dce6e9 80%,#cedade);overflow:hidden;border-radius:12px}img{width:100%;display:block}figcaption{padding:18px 24px;font-weight:500;background:white;border-top:1px solid #BDC1CD}header{font:600 45px "Songti SC",serif;grid-column:span 2;padding:0 0 10px}span{float:right;font:30px Menlo,monospace;color:#565e72}b{color:#A6473B;font:30px Menlo,monospace}</style><main><header><span>LabBench-HL　 /　 T03 V5</span>自动换头与双端称量　·　500 mg 仿真</header>' +
+    '<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#f5f6f9;font:32px "PingFang SC",sans-serif;color:#242633}main{padding:38px;display:grid;grid-template-columns:1fr 1fr;gap:20px}figure{margin:0;position:relative;background:radial-gradient(ellipse at 44% 38%,#fcfdfa,#dce6e9 80%,#cedade);overflow:hidden;border-radius:12px}img{width:100%;display:block}figcaption{padding:18px 24px;font-weight:500;background:white;border-top:1px solid #BDC1CD}header{font:600 45px "Songti SC",serif;grid-column:span 2;padding:0 0 10px}span{float:right;font:30px Menlo,monospace;color:#565e72}b{color:#A6473B;font:30px Menlo,monospace}</style><main><header><span>LabBench-HL　 /　 T03 V5.1</span>干粉直返与甘油慢吸　·　500 mg 仿真</header>' +
       frames.join('') +
       '</main>',
   );
