@@ -6,6 +6,12 @@ LabBench-HL 研究怎样用实验反馈改进机器人控制程序。当前主�
 
 <a id="watch"></a>
 
+## 自适应称量与分配测试
+
+**[五页研究报告](experiments/t03_precision/output/pdf/T03-P1.pdf)** · [交互报告与 14 个读表回放](experiments/t03_precision/index.html) · [源码、数据和复现说明](experiments/t03_precision/README.md)
+
+独立的 T03-P1 分配仿真覆盖水样和惰性颗粒。2,830 B 的程序按合成 RGB 仪表读数调整给料，在 ±0.2% 容差下合格 24,966/25,000 次。间歇颗粒组的单侧 99% 下界为 98.9974%。该测试从已装料和去皮后开始，完整的纯水工作站见下方。
+
 ## 先看一次称量决策
 
 **[下载第三版离线回放](experiments/t03_water/v3/water-station.html)** · [查看第三轮验收](experiments/t03_water/v3/README.md) · [观看超量回吸视频](experiments/t03_water/v2/water-over.mp4) · [全部版本](experiments/t03_water/README.md)

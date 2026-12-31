@@ -6,7 +6,11 @@
 
 <a id="water"></a>
 
-## T03 纯水称量
+## T03 称量与分配
+
+[T03-P1 自适应精度报告](t03_precision/README.md)单独检验水样和惰性颗粒的分配与复核。[PDF](t03_precision/output/pdf/T03-P1.pdf) · [逐帧读表](t03_precision/index.html) · [冻结清单](t03_precision/freeze.json) · [配对结果](t03_precision/archive/test.csv.gz)
+
+### 纯水工作站
 
 [工作站版本目录](t03_water/README.md)提供各版离线回放。研究假设和实施顺序见[T03 方案](../docs/t03/README.md)。
 
