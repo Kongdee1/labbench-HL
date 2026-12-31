@@ -1,0 +1,35 @@
+{
+  "gap": [
+    {
+      "success": 64,
+      "n": 64,
+      "violations": 0,
+      "recovered": 0,
+      "mean_s": 3.96
+    },
+    {
+      "success": 23,
+      "n": 64,
+      "violations": 15,
+      "recovered": 0,
+      "mean_s": 3.9421875
+    }
+  ],
+  "retry": [
+    {
+      "success": 64,
+      "n": 64,
+      "violations": 0,
+      "recovered": 1,
+      "mean_s": 4.0440625
+    },
+    {
+      "success": 62,
+      "n": 64,
+      "violations": 2,
+      "recovered": 61,
+      "mean_s": 9.08375
+    }
+  ],
+  "wall_time_s": 13.318150541977957
+}

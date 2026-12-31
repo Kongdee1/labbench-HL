@@ -1,0 +1,273 @@
+{
+  "stage": "public deterministic geometry",
+  "python": "3.13.5",
+  "cadquery": "2.8.0",
+  "hashes": {
+    "v4/assembly.py": "8eb2db8cca51b81aaf11c6a2b91353dfe72593bce591f272b5a3536b6472d9fa",
+    "v4/verify.py": "202c501689ef325038b5598d14e39016e066faddd849453f7e2529565623cdfa",
+    "v4/DESIGN.md": "0ef4e055799cc05446c22b1ef0b0e6f3915aa2a896b8868e76a23ac96d924ab8",
+    "v3/parts.toml": "5727e640a6dd6dacae81e2628574e69117aabdacc9f0297cf8e9e35e40475b7a"
+  },
+  "assemblies": [
+    {
+      "name": "ep15",
+      "solid_count": 40,
+      "keyframes": [
+        {
+          "state": {},
+          "overlaps": []
+        },
+        {
+          "state": {
+            "angle": 55,
+            "play": 0.8
+          },
+          "overlaps": []
+        },
+        {
+          "state": {
+            "angle": 110,
+            "play": -0.8
+          },
+          "overlaps": []
+        },
+        {
+          "state": {
+            "angle": 110,
+            "approach": 8.0
+          },
+          "overlaps": []
+        },
+        {
+          "state": {
+            "approach": 8.0
+          },
+          "overlaps": []
+        }
+      ],
+      "sampled_poses": 160,
+      "nominal_poses": 130,
+      "wrist_z_mm": [
+        277.9,
+        279.659
+      ],
+      "minimum_mm": {
+        "nominal_keep_fixed": 2.35,
+        "nominal_keep_moving": 2.2,
+        "nominal_fixture": 8.62569,
+        "offset_keep_fixed": 1.85,
+        "offset_keep_moving": 1.7,
+        "offset_fixture": 8.87764
+      },
+      "step_sha256": "536982903f1d57f4aa6484864357805c7c4b1edf8310bb3db902099a5300938c"
+    },
+    {
+      "name": "ep20",
+      "solid_count": 40,
+      "keyframes": [
+        {
+          "state": {},
+          "overlaps": []
+        },
+        {
+          "state": {
+            "angle": 55,
+            "play": 0.8
+          },
+          "overlaps": []
+        },
+        {
+          "state": {
+            "angle": 110,
+            "play": -0.8
+          },
+          "overlaps": []
+        },
+        {
+          "state": {
+            "angle": 110,
+            "approach": 8.0
+          },
+          "overlaps": []
+        },
+        {
+          "state": {
+            "approach": 8.0
+          },
+          "overlaps": []
+        }
+      ],
+      "sampled_poses": 160,
+      "nominal_poses": 130,
+      "wrist_z_mm": [
+        278.9,
+        280.659
+      ],
+      "minimum_mm": {
+        "nominal_keep_fixed": 2.35,
+        "nominal_keep_moving": 2.2,
+        "nominal_fixture": 9.47642,
+        "offset_keep_fixed": 1.85,
+        "offset_keep_moving": 1.7,
+        "offset_fixture": 9.73717
+      },
+      "step_sha256": "e22389eb6972193752e7c2caf273892ddc789faf6ebbeb9a5553856b111068cc"
+    },
+    {
+      "name": "c15",
+      "solid_count": 38,
+      "keyframes": [
+        {
+          "state": {},
+          "overlaps": []
+        },
+        {
+          "state": {
+            "spread": 3
+          },
+          "overlaps": []
+        },
+        {
+          "state": {
+            "angle": 165,
+            "rise": 3
+          },
+          "overlaps": []
+        },
+        {
+          "state": {
+            "angle": 720,
+            "rise": 8,
+            "lift": 16
+          },
+          "overlaps": []
+        },
+        {
+          "state": {
+            "rise": 12
+          },
+          "overlaps": []
+        }
+      ],
+      "sampled_poses": 100,
+      "nominal_poses": 70,
+      "wrist_z_mm": [
+        406.8,
+        423.8
+      ],
+      "minimum_mm": {
+        "nominal_keep_fixed": 2.425,
+        "nominal_keep_moving": 1.25,
+        "nominal_fixture": 41.0,
+        "offset_keep_fixed": 1.94204,
+        "offset_keep_moving": 0.76704,
+        "offset_fixture": 40.5
+      },
+      "step_sha256": "927c80b60794d971d5b342150f01a434f2d6846e82070aacd01475ede2905f78"
+    },
+    {
+      "name": "c50",
+      "solid_count": 38,
+      "keyframes": [
+        {
+          "state": {},
+          "overlaps": []
+        },
+        {
+          "state": {
+            "spread": 3
+          },
+          "overlaps": []
+        },
+        {
+          "state": {
+            "angle": 165,
+            "rise": 3
+          },
+          "overlaps": []
+        },
+        {
+          "state": {
+            "angle": 720,
+            "rise": 8,
+            "lift": 16
+          },
+          "overlaps": []
+        },
+        {
+          "state": {
+            "rise": 12
+          },
+          "overlaps": []
+        }
+      ],
+      "sampled_poses": 100,
+      "nominal_poses": 70,
+      "wrist_z_mm": [
+        401.8,
+        418.8
+      ],
+      "minimum_mm": {
+        "nominal_keep_fixed": 2.3,
+        "nominal_keep_moving": 1.25,
+        "nominal_fixture": 36.0,
+        "offset_keep_fixed": 1.81704,
+        "offset_keep_moving": 0.76704,
+        "offset_fixture": 35.5
+      },
+      "step_sha256": "05302d83ccae1c60a480a36786e380f79e484f6d5df9045f5073b1dab7b57d2f"
+    },
+    {
+      "name": "p96",
+      "solid_count": 36,
+      "keyframes": [
+        {
+          "state": {},
+          "overlaps": []
+        },
+        {
+          "state": {
+            "lift": 56
+          },
+          "overlaps": []
+        }
+      ],
+      "sampled_poses": 57,
+      "nominal_poses": 57,
+      "wrist_z_mm": [
+        258.65,
+        314.65
+      ],
+      "minimum_mm": {
+        "nominal_fixture": 5.95
+      },
+      "step_sha256": "6fe55866062b26f635d705c756653b25962e2c11725bc1bf7e85b4d4e8b3aa5a"
+    },
+    {
+      "name": "p384",
+      "solid_count": 36,
+      "keyframes": [
+        {
+          "state": {},
+          "overlaps": []
+        },
+        {
+          "state": {
+            "lift": 56
+          },
+          "overlaps": []
+        }
+      ],
+      "sampled_poses": 57,
+      "nominal_poses": 57,
+      "wrist_z_mm": [
+        258.65,
+        314.65
+      ],
+      "minimum_mm": {
+        "nominal_fixture": 5.95
+      },
+      "step_sha256": "23772d3f1f15ab2ae55ccd13f1b258f4d42ca65e6ef2e2b7bacfa2fb8e4d6b84"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "v1": {
+    "normal": {
+      "n": 64,
+      "ok": 64,
+      "violations": 0,
+      "drop": 0,
+      "mean_s": 4.76,
+      "retries": 0
+    },
+    "edge": {
+      "n": 64,
+      "ok": 64,
+      "violations": 0,
+      "drop": 0,
+      "mean_s": 4.76,
+      "retries": 0
+    },
+    "outage": {
+      "n": 64,
+      "ok": 62,
+      "violations": 0,
+      "drop": 0,
+      "mean_s": 10.088,
+      "retries": 64
+    },
+    "blind": {
+      "n": 128,
+      "ok": 122,
+      "violations": 3,
+      "drop": 3,
+      "mean_s": 9.654,
+      "retries": 117
+    },
+    "blackout": {
+      "n": 32,
+      "ok": 2,
+      "violations": 9,
+      "drop": 9,
+      "mean_s": 8.259,
+      "retries": 28
+    }
+  },
+  "v2": {
+    "normal": {
+      "n": 64,
+      "ok": 64,
+      "violations": 0,
+      "drop": 0,
+      "mean_s": 4.76,
+      "retries": 0
+    },
+    "edge": {
+      "n": 64,
+      "ok": 64,
+      "violations": 0,
+      "drop": 0,
+      "mean_s": 4.76,
+      "retries": 0
+    },
+    "outage": {
+      "n": 64,
+      "ok": 64,
+      "violations": 0,
+      "drop": 0,
+      "mean_s": 5.16,
+      "retries": 0
+    },
+    "blind": {
+      "n": 128,
+      "ok": 128,
+      "violations": 0,
+      "drop": 0,
+      "mean_s": 5.16,
+      "retries": 0
+    },
+    "blackout": {
+      "n": 32,
+      "ok": 0,
+      "violations": 0,
+      "drop": 0,
+      "mean_s": 0.8,
+      "retries": 0
+    }
+  },
+  "passed": true,
+  "wall_s": 112.376
+}

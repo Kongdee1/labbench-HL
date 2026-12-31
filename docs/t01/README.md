@@ -4,6 +4,8 @@
 
 [独立判据](../../docs/BENCHMARK.md#evaluation) · [策略搜索](../../discovery/README.md) · [第五轮白带识别](../../experiments/t01_dev/2026-12-31-r5.md) · [第四轮目标对比](../../experiments/t01_dev/r4/index.html) · [第三轮白带识别](../../experiments/t01_dev/2026-12-31-r3.md) · [第二轮分拣对比](../../experiments/t01_dev/2026-12-31-r2.md) · [首轮分拣结果](../../experiments/t01_dev/README.md) · [首轮抓取实验](../../experiments/grip_check/README.md) · [启动工作台](#start) · [键盘操作](#keys) · [验证与复现](#check) · [项目资料](../README.md)
 
+[T01-G 偏心抓取与重抓](../../experiments/contact/v2/grip/README.md)单独验证持稳和丢帧处置，与本页双件分拣分开计分。[v1 历史记录](../../experiments/contact/grip/README.md)保留原判据。
+
 ![正面相机显示桌面上方的龙门和夹指，左侧有橙色样品瓶和青色方块，右侧有对应颜色的双槽样品架](../../assets/t01.png)
 
 图中两件样品已经落稳，夹指仍位于中央。来源为 [T01 原始仿真帧](../../assets/t01.png)，开发种子 42，仿真时间 0.5 s，未裁切。

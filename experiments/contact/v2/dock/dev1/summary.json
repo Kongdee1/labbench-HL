@@ -1,0 +1,119 @@
+{
+  "v1": {
+    "reference": {
+      "n": 12,
+      "ok": 12,
+      "violations": 0,
+      "drop": 0,
+      "mean_s": 5.932,
+      "retries": 10
+    },
+    "angle": {
+      "n": 12,
+      "ok": 12,
+      "violations": 0,
+      "drop": 0,
+      "mean_s": 6.018,
+      "retries": 11
+    },
+    "fit": {
+      "n": 12,
+      "ok": 12,
+      "violations": 0,
+      "drop": 0,
+      "mean_s": 5.505,
+      "retries": 10
+    },
+    "sensor": {
+      "n": 12,
+      "ok": 3,
+      "violations": 0,
+      "drop": 0,
+      "mean_s": 10.353,
+      "retries": 12
+    },
+    "combined": {
+      "n": 12,
+      "ok": 2,
+      "violations": 0,
+      "drop": 0,
+      "mean_s": 10.653,
+      "retries": 12
+    },
+    "square": {
+      "n": 12,
+      "ok": 3,
+      "violations": 0,
+      "drop": 0,
+      "mean_s": 10.538,
+      "retries": 12
+    },
+    "stress": {
+      "n": 12,
+      "ok": 1,
+      "violations": 0,
+      "drop": 0,
+      "mean_s": 11.528,
+      "retries": 12
+    }
+  },
+  "v2": {
+    "reference": {
+      "n": 12,
+      "ok": 10,
+      "violations": 0,
+      "drop": 0,
+      "mean_s": 10.08,
+      "retries": 10
+    },
+    "angle": {
+      "n": 12,
+      "ok": 10,
+      "violations": 0,
+      "drop": 0,
+      "mean_s": 11.165,
+      "retries": 10
+    },
+    "fit": {
+      "n": 12,
+      "ok": 10,
+      "violations": 0,
+      "drop": 0,
+      "mean_s": 10.243,
+      "retries": 10
+    },
+    "sensor": {
+      "n": 12,
+      "ok": 10,
+      "violations": 0,
+      "drop": 0,
+      "mean_s": 10.08,
+      "retries": 10
+    },
+    "combined": {
+      "n": 12,
+      "ok": 12,
+      "violations": 0,
+      "drop": 0,
+      "mean_s": 11.76,
+      "retries": 11
+    },
+    "square": {
+      "n": 12,
+      "ok": 12,
+      "violations": 0,
+      "drop": 0,
+      "mean_s": 11.76,
+      "retries": 11
+    },
+    "stress": {
+      "n": 12,
+      "ok": 7,
+      "violations": 0,
+      "drop": 0,
+      "mean_s": 15.763,
+      "retries": 12
+    }
+  },
+  "wall_s": 33.235
+}

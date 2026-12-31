@@ -10,6 +10,7 @@ LabBench-HL 研究如何让机器人逐步接手实验室工作，从接收任�
 
 - **项目进度**　[当前工作](#now) · [HL 选题与对照方案](docs/HL_COMPARISON.md) · [六阶段路线](docs/ROADMAP.md#system) · [首台样机](docs/transfer/README.md) · [设备接入](docs/integration/README.md)
 - **任务演示**　[称量场景](#watch) · [任务拆分](#tasks) · [称量之后](#operations) · [基础操作清单](docs/OPERATIONS.md)
+- **机械专项**　[偏心抓取](experiments/contact/v2/grip/README.md) · [方销对接](experiments/contact/v2/dock/README.md) · [空件取放](experiments/contact/v3/README.md) · [翻盖与回扣](experiments/contact/v7/README.md) · [三维回放](experiments/contact/v7/index.html)
 - **多层实验室**　[布局说明](#architecture) · [三车 v3 结构对照](experiments/multilevel/v3/index.html) · [五层三维仿真](experiments/multilevel/v1/index.html) · [仓储](docs/architecture/STORAGE.md)
 - **开发与选型**　[初始化](#start) · [目录说明](#docs) · [器材库](library/README.md) · [部件统一 STD-01](library/standards/README.md)
 
@@ -97,7 +98,7 @@ LabBench-HL 研究如何让机器人逐步接手实验室工作，从接收任�
 | T03 工作站 | [v3](experiments/t03_water/v3/README.md) 在固定烧杯上串起取样、分配、称量、调整和排废 | 在 [V5.2 双端称量原型](experiments/t03_water/v5/README.md) 中补测偏位、接触假重和微量残留 |
 | T03 分配精度 | [P4.1](experiments/t03_precision/p4/README.md) 从工具已装料开始，正常条件下 25,000 次中有 24,998 次合格 | 检查两台参考仪表共同漂移时的误放行 |
 | T01 视觉分拣 | [第五轮补充 v1 独立验证](experiments/t01_validation/r5/README.md)原图及四种干扰各 18/18，40% 遮挡 17/18 | 用开发样本检查漏检后的再次观测，保留[超时回放](experiments/t01_validation/r5/occlude40-failure.gif) |
-| 抓取、对接和末端工具 | [机械分支](docs/ROADMAP.md#contact)的偏心抓取和方销对接已通过 v2 公开仿真验收，开合盖仍在开发 | 复查贴壁、退让与回扣。分支未并入主线 |
+| 抓取、对接和末端工具 | [机械专项](docs/ROADMAP.md#contact)的偏心抓取和方销对接已通过 v2 公开仿真验收，开合盖仍在开发 | 复查贴壁、退让与回扣，按原判据记录失败 |
 | 规格与设备接入 | [19 项规格复核](library/standards/review.csv)及[首台装配表](library/assemblies/dry-v0.csv)已建档，均待核 | 先定指尖开度、轴速和反馈语义，再审单盒任务与模拟设备回执 |
 
 **[按优先级查看待办与验收条件](TODO.md)** · [全部实验和版本](experiments/README.md) · [P4.1 五页报告](experiments/t03_precision/p4/output/pdf/T03-P4.pdf) · [42 个计量回放](experiments/t03_precision/p4/index.html) · [第五轮白带对比](experiments/t01_dev/r5/index.html)
@@ -132,6 +133,7 @@ python3 -m venv .venv
 ### 如何单独运行一个任务？
 
 - **T01** 运行 `.venv/bin/labbench --seed 42` 启动窗口。参阅[键盘操作](docs/t01/README.md#keys)、[物理诊断](docs/t01/README.md#check)和[抓取记录](experiments/grip_check/README.md)。
+- **T01-G、T02-D** 在根目录执行 `.venv/bin/python -m pytest -q tests/test_contact*.py`。按[复核步骤](experiments/contact/v2/README.md#run)从已归档动作重算轨迹与判分。
 - **T03** 运行 `.venv/bin/python -m pytest -q tests/test_gravimetry.py tests/test_water_*.py` 检查纯水模型。查看[工作站回放](#watch)无需 Python。[工作站复现](experiments/t03_water/v3/README.md#sources)与[精度实验复现](experiments/t03_precision/p4/README.md#reproduce)分别说明所需依赖。
 
 <a id="docs"></a>

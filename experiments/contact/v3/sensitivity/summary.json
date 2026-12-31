@@ -1,0 +1,110 @@
+{
+  "ep15": {
+    "nominal": [
+      1,
+      1
+    ],
+    "picked": [
+      12,
+      12
+    ],
+    "seated": [
+      12,
+      12
+    ],
+    "flips": 0,
+    "max_z_speed": 18.0989,
+    "max_overlap": 5.00106,
+    "max_force": 2.2841
+  },
+  "ep20": {
+    "nominal": [
+      1,
+      1
+    ],
+    "picked": [
+      12,
+      12
+    ],
+    "seated": [
+      12,
+      12
+    ],
+    "flips": 0,
+    "max_z_speed": 18.2065,
+    "max_overlap": 0.35377,
+    "max_force": 3.7179
+  },
+  "c15": {
+    "nominal": [
+      1,
+      1
+    ],
+    "picked": [
+      12,
+      12
+    ],
+    "seated": [
+      12,
+      12
+    ],
+    "flips": 0,
+    "max_z_speed": 18.5108,
+    "max_overlap": 0.30594,
+    "max_force": 1.3041
+  },
+  "c50": {
+    "nominal": [
+      1,
+      1
+    ],
+    "picked": [
+      12,
+      12
+    ],
+    "seated": [
+      12,
+      12
+    ],
+    "flips": 0,
+    "max_z_speed": 18.0232,
+    "max_overlap": 0.07108,
+    "max_force": 0.9297
+  },
+  "p96": {
+    "nominal": [
+      1,
+      1
+    ],
+    "picked": [
+      12,
+      12
+    ],
+    "seated": [
+      12,
+      12
+    ],
+    "flips": 0,
+    "max_z_speed": 18.046,
+    "max_overlap": 0.075,
+    "max_force": 0.6532
+  },
+  "p384": {
+    "nominal": [
+      1,
+      1
+    ],
+    "picked": [
+      12,
+      12
+    ],
+    "seated": [
+      12,
+      12
+    ],
+    "flips": 0,
+    "max_z_speed": 18.0511,
+    "max_overlap": 0.08755,
+    "max_force": 1.1484
+  }
+}

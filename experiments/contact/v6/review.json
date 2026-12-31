@@ -1,0 +1,177 @@
+{
+  "version": "v6.0-dev",
+  "seed": 61703,
+  "python": "3.13.5",
+  "inputs": {
+    "contact.py": "312966f3e1b9689d9ac2a1cd7cf59207e314f86e3d9f7f47626fd09c57bade5e",
+    "control.py": "c698f4e18c7f5d87cfb16b820500ce9edb7de8c7bd597193da35cfe90af35573",
+    "parameters.json": "2b7cc0fb1b0fb0b5ca2d1af7956677935d44788776796b19f6f1992dd09b948e",
+    "run.py": "663c8347c39b615fac3576a51f0e2bf0978c0eed7e88451e5fc476735911ce75",
+    "../v5/blade.step": "db87954beadb8e11cad3bd656676c127ba3d81fcba93af24d9a91f3d1fc7aa1d",
+    "../v3/sources.json": "9d5b3e5dc507cb6f095c340e16c4b7bc537a875960f61f0717c66b3a26708603"
+  },
+  "opening_z_mm": -4.57303027798234,
+  "hinge_mm": 9.55,
+  "static": {
+    "v5_fixed": {
+      "n": 60,
+      "status": {
+        "tangent": 28,
+        "separated": 16,
+        "overload": 16
+      },
+      "geometry": {
+        "tangent": 28,
+        "separated": 16,
+        "penetrating": 16
+      },
+      "guard_min_mm": 0.4999999999999991,
+      "peak_N": 27.500000000000025
+    },
+    "v5_seek": {
+      "n": 60,
+      "status": {
+        "seated": 60
+      },
+      "geometry": {
+        "penetrating": 60
+      },
+      "guard_min_mm": 0.4999999999999991,
+      "peak_N": 1.5400000000000502
+    },
+    "hook_fixed": {
+      "n": 60,
+      "status": {
+        "tangent": 24,
+        "separated": 18,
+        "overload": 18
+      },
+      "geometry": {
+        "tangent": 24,
+        "separated": 18,
+        "penetrating": 18
+      },
+      "guard_min_mm": 0.47804613150403696,
+      "peak_N": 27.500000000000025
+    },
+    "hook_seek": {
+      "n": 60,
+      "status": {
+        "seated": 60
+      },
+      "geometry": {
+        "penetrating": 60
+      },
+      "guard_min_mm": 0.6096743091811261,
+      "peak_N": 1.5400000000000502
+    },
+    "combined_fixed": {
+      "n": 80,
+      "status": {
+        "separated": 42,
+        "overload": 38
+      },
+      "geometry": {
+        "separated": 42,
+        "penetrating": 38
+      },
+      "guard_min_mm": 0.2671568097509258,
+      "peak_N": 38.87235253391214
+    },
+    "combined_seek": {
+      "n": 80,
+      "status": {
+        "seated": 80
+      },
+      "geometry": {
+        "penetrating": 80
+      },
+      "guard_min_mm": 0.48844689984666845,
+      "peak_N": 1.5790967974453418
+    }
+  },
+  "dynamic": {
+    "fixed": {
+      "held_above_90_deg": 86,
+      "held_peak_N": 0.9829385846470129,
+      "n": 420,
+      "reached": 86,
+      "stop": {
+        "travel_end": 150,
+        "load_stop": 198,
+        "interference": 72
+      },
+      "guard_min_mm": -0.027669538898375645,
+      "with_unloaded_frames": 86,
+      "still_above_90_deg": 68,
+      "per_load": {
+        "7": 30,
+        "13": 30,
+        "20": 26,
+        "28": 0,
+        "35": 0
+      }
+    },
+    "seek": {
+      "held_above_90_deg": 150,
+      "held_peak_N": 1.5618353241976468,
+      "n": 420,
+      "reached": 150,
+      "stop": {
+        "observed": 150,
+        "load_stop": 150,
+        "interference": 120
+      },
+      "guard_min_mm": -0.02480874049872739,
+      "with_unloaded_frames": 150,
+      "still_above_90_deg": 100,
+      "per_load": {
+        "7": 54,
+        "13": 54,
+        "20": 42,
+        "28": 0,
+        "35": 0
+      }
+    },
+    "follow": {
+      "held_above_90_deg": 282,
+      "held_peak_N": 2.0289582712741216,
+      "n": 420,
+      "reached": 282,
+      "stop": {
+        "observed": 282,
+        "load_stop": 138
+      },
+      "guard_min_mm": 0.18435819453153712,
+      "with_unloaded_frames": 282,
+      "still_above_90_deg": 188,
+      "per_load": {
+        "7": 84,
+        "13": 84,
+        "20": 84,
+        "28": 30,
+        "35": 0
+      }
+    },
+    "register": {
+      "held_above_90_deg": 336,
+      "held_peak_N": 2.0935577315238096,
+      "n": 420,
+      "reached": 336,
+      "stop": {
+        "observed": 336,
+        "load_stop": 84
+      },
+      "guard_min_mm": 0.5089390532960651,
+      "with_unloaded_frames": 336,
+      "still_above_90_deg": 224,
+      "per_load": {
+        "7": 84,
+        "13": 84,
+        "20": 84,
+        "28": 84,
+        "35": 0
+      }
+    }
+  }
+}

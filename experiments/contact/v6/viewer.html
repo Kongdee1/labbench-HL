@@ -1,0 +1,77 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LabBench-HL · 翻盖接触与回弹</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f9;color:#242633;font:17px/1.75 "PingFang SC","Noto Sans CJK SC",sans-serif}aside{position:fixed;height:100dvh;width:300px;overflow:auto;background:#f5f6f9;border-right:1px solid #bdc1cd;padding:22px;z-index:3}main{margin-left:300px;padding:20px 4vw;max-width:1350px}aside[hidden]+main{margin-left:auto;margin-right:auto}button,select{font:inherit;background:transparent;color:inherit;padding:5px 12px;border:1px solid #bdc1cd;border-radius:5px;cursor:pointer}label,select,summary{display:block;width:100%;margin:6px 0 16px}summary{display:list-item;cursor:pointer;font-weight:600;margin:8px 0}
+b,a{color:#a6473b}small,p,aside{font-size:15px;color:#565e72}h1,h2{font:600 26px/1.4 "Songti SC",serif;color:#242633;margin:0}h1{font-size:clamp(32px,3.3vw,48px)}header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:14px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid #bdc1cd;padding:10px 0}.metrics strong{display:block;font-size:23px;font-variant-numeric:tabular-nums}svg{display:block;width:100%;height:clamp(260px,45vh,550px)}#progress{flex:1;min-width:50px;accent-color:#a6473b}#play{background:#242633;color:white}details{padding:8px 0;border-top:1px solid #bdc1cd}#status{color:#a6473b;font-weight:600}#note{padding:10px 0;margin:0}footer{margin:8px 0 16px}button:focus-visible,select:focus-visible{outline:2px solid #a6473b}
+@media(max-width:900px){main{margin:0;padding:14px}aside{box-shadow:3px 0 20px #24263318}.metrics{grid-template-columns:repeat(2,1fr)}.metrics strong{font-size:19px}body{font-size:16px}svg{height:36vh}footer{gap:6px}button{padding:5px 8px}h1{font-size:32px}}
+</style>
+<aside id="panel"><div class="line"><b>LABBENCH-HL　/　06</b><button id="close">收起</button></div>
+<p>空管局部截面　·　开发仿真</p>
+<details open><summary>比较开盖方案</summary>
+<label>轨迹<select id="mode"><option value="register">视觉对位、探触、外移</option><option value="follow">探触后外移</option><option value="seek">缓进后沿圆弧走</option><option value="fixed">固定圆弧</option></select></label>
+<label>等效解扣载荷<select id="force"><option>13</option><option selected>28</option><option>35</option></select></label>
+<label>假设的自由平衡角<select id="rest"><option>75</option><option>100</option><option>125</option></select></label>
+<p>载荷单位为 N，角度单位为 °。XYZ 三轴各偏 +0.5 mm，时间常数 0.25 s。可选 36 段记录。</p></details>
+<details open><summary>怎样读图</summary>
+<p>橙色圆形是固定撬头的横截面。蓝色为管盖，细线简化表示合页，浅红色为盖内和管口保护区。淡线显示撬头中心路径。</p>
+<p>图示锁钩外轮廓来自厂家剖面估算。内部锁扣以等效力矩表示。铰链回弹尚无同型实测。</p></details>
+<details><summary>模型与依据</summary><a href="../v5/index.html">查看原单片装配</a><br><a href="README.md">数据与限制</a><br><a href="opening.csv">完整动态记录</a><br><a href="https://link.springer.com/article/10.1186/s40648-025-00306-5">载荷参考 · 图 4</a></details>
+</aside>
+<main>
+<header><button id="menu" aria-label="切换侧栏">☰</button><h1>单片撬盖与回弹</h1><small>YZ 截面</small></header>
+<p id="note"></p>
+<div class="metrics"><div><small>当前盖角</small><strong id="angle"></strong></div><div><small>圆头接触力</small><strong id="load"></strong></div><div><small>最小间隙 · 当前帧</small><strong id="gap"></strong></div><div><small>状态</small><strong id="status"></strong></div></div>
+<svg viewBox="-27 -25 49 36" role="img" aria-label="管盖、锁钩和圆头接触截面">
+<g transform="scale(-1,-1)">
+<path d="M-5.4 -10V-2H-6.98V-1H-4.4V-10 M5.4 -10V-2H6.98V-1H4.4V-10" fill="#a7b7c6" stroke="#354b64" stroke-width=".08"/>
+<path d="M-6.75 -1.35 Q-9.55 -1.35 -9.55 0" stroke="#354b64" fill="none" stroke-width=".38"/>
+<rect x="-5.55" y="-2.8" width="11.1" height="2" fill="#a6473b" opacity=".21"/>
+<polyline id="path" fill="none" stroke="#bd9c73" stroke-dasharray=".36 .32" stroke-width=".12"/>
+<g id="lid"><rect x="-5.7" y="-3.15" width="11.4" height="2.25" fill="#a6473b" opacity=".23"/>
+<path id="shell" fill="#356dac"/><circle id="joint" cy="0" r=".43" fill="#20354b"/></g>
+<circle id="tip" fill="#ef9231" stroke="#a6473b" stroke-width=".11"/>
+</g></svg>
+<footer><button id="play">播放</button><input id="progress" aria-label="动作进度" type="range" min="0"><small id="time"></small><button id="peak">峰值</button><button id="end">终点</button></footer>
+<details open><summary>开盖后 1 秒，撤掉支撑会怎样</summary><div id="after"></div></details>
+<small>几何与载荷均为模型输出。仅比较卸载和原位托住两种假设，不含侧退动作、密封或实机安全验证。</small>
+</main>
+<script>
+const data=/*data*/,by=id=>document.getElementById(id),slider=by("progress"),panel=by("panel")
+const attr=(id,key,value)=>by(id).setAttribute(key,value),set=(id,v)=>by(id).textContent=v
+panel.hidden=innerWidth<=900
+by("menu").onclick=by("close").onclick=()=>panel.hidden=!panel.hidden
+attr("shell","d","M"+(-data.hinge)+" 0L-6.5 1L"+data.outline.map(p=>p.join(" ")).join("L")+"L6.17 -1L-6.5 -1Z")
+attr("joint","cx",-data.hinge);attr("tip","r",data.radius)
+let frames,result,handle
+function draw(){
+ const i=+slider.value,[time,phase,a,f,g,latched,x,r,z]=frames[i]
+ attr("lid","transform","rotate("+a+" "+(-data.hinge)+" 0)")
+ attr("tip","cx",r);attr("tip","cy",z)
+ set("angle",a.toFixed(1)+"°");set("load",f.toFixed(2)+" N");set("gap",g.toFixed(3)+" mm");set("time",time.toFixed(2)+" s")
+ const last=i===frames.length-1
+ set("status",last?(result.reached?"达到开度":({interference:"干涉停止",load_stop:"载荷停止"}[result.stop]||"行程结束")):latched?(f>.05?"加载":"接近"):(f<.05?"自由回弹":"接触"))
+}
+function pause(){cancelAnimationFrame(handle);handle=null;set("play","播放")}
+function change(){
+ pause()
+ const item=data.rows.find(r=>r.load===+by("force").value&&r.rest===+by("rest").value).runs[by("mode").value]
+ frames=item.trace;result=item.row;slider.max=frames.length-1
+ attr("path","points",frames.map(p=>p.slice(-2).join(",")).join(" "))
+ set("note",by("mode").selectedOptions[0].text+"　·　"+item.row.release_N+" N　·　平衡角 "+item.row.rest_deg+"°　·　峰值 "+result.peak_N.toFixed(2)+" N")
+ set("after",result.reached?"卸载后 "+result.angle_1s_deg.toFixed(1)+"°　 /　保持撬头位置 "+result.held_deg.toFixed(1)+"°":"该场景未达到目标开度，未进行卸载比较。")
+ slider.value=0;draw()
+}
+by("play").onclick=()=>{
+ if(handle)return pause()
+ if(+slider.value===frames.length-1)slider.value=0
+ let base=performance.now()-frames[+slider.value][0]*1000
+ function tick(now){let i=+slider.value;while(i<frames.length-1&&frames[i+1][0]*1000<=now-base)i++;slider.value=i;draw()
+ if(i<frames.length-1)handle=requestAnimationFrame(tick);else pause()}
+ set("play","暂停");handle=requestAnimationFrame(tick)
+}
+slider.oninput=()=>{pause();draw()}
+by("peak").onclick=()=>{pause();slider.value=frames.map(f=>f[3]).indexOf(Math.max(...frames.map(f=>f[3])));draw()}
+by("end").onclick=()=>{pause();slider.value=slider.max;draw()}
+for(const key of ["mode","rest","force"])by(key).onchange=change
+change()
+</script></html>

@@ -2,17 +2,32 @@
 
 本目录归档可复核的实验方案、数据和报告。[任务进度表](../docs/ROADMAP.md#scores)汇总各项学习与仿真验收结果。开发、验证和演示记录分开阅读，日常运行输出留在 [results](../results/README.md)。
 
-[单盒与机械分支](#handling) · [多层实验室](#multi) · [当前待办](../TODO.md) · [新建实验](#new) · [T03 称量](#water) · [T01 分拣](#sorting) · [M1 物理验证](#observed) · [项目首页](../README.md)
+[单盒往返](#handling) · [机械专项](#contact) · [多层实验室](#multi) · [当前待办](../TODO.md) · [新建实验](#new) · [T03 称量](#water) · [T01 分拣](#sorting) · [M1 物理验证](#observed) · [项目首页](../README.md)
 
 <a id="handling"></a>
 
-## 单盒往返与机械分支
+## 单盒往返与异常拒绝
 
 | 分项与版本 | 阶段 | 预案或依据 | 报告与记录 | 失败或限制 |
 |---|---|---|---|---|
-| DH1 单盒交接 v1 | 冻结验证 | [接口](dry_handoff/v1/TASK.md) · [预案](dry_handoff/v1/PROTOCOL.md) · [装配](../library/assemblies/dry-v1.md) | [选优](dry_handoff/v1/SELECTION.md) · [首轮](dry_handoff/v1/summary.csv) · [复验方案](dry_handoff/v1/vision/PROTOCOL.md) · [第二轮](dry_handoff/v1/vision/summary.csv) · [配对](dry_handoff/v1/vision/paired.csv) | h1 视觉组四次误拒，[对照补测](dry_handoff/v1/CONTROLS.md)单列 |
-| T01-G、T02-D v1–v2 | 冻结验证 | [机械分支原件与版本](../docs/ROADMAP.md#contact) | [抓取与对接成绩](../docs/ROADMAP.md#scores) | 连续缺图、贴壁 |
-| 空件取放与 T05 v3–v7 | 机械开发 | [分支记录](../docs/ROADMAP.md#contact) | [装配、开合与回扣](../docs/ROADMAP.md#contact) | 未验证实物载荷和密封 |
+| DH1 单盒交接 v1 | 冻结验证 | [接口](dry_handoff/v1/TASK.md) · [预案](dry_handoff/v1/PROTOCOL.md) · [装配](../library/assemblies/dry-v1.md) | [选优](dry_handoff/v1/SELECTION.md) · [首轮](dry_handoff/v1/summary.csv) · [复验方案](dry_handoff/v1/vision/PROTOCOL.md) · [报告](dry_handoff/v1/README.md) · [回放](dry_handoff/v1/vision/return.mp4) · [第二轮](dry_handoff/v1/vision/summary.csv) · [配对](dry_handoff/v1/vision/paired.csv) | h1 视觉组四次误拒，[对照补测](dry_handoff/v1/CONTROLS.md)单列 |
+
+<a id="contact"></a>
+
+## 抓取、对接与末端机械专项
+
+原件来自 [labbench/grip-dock-v1 的 5876f38](https://github.com/Kongdee1/labbench-HL/tree/5876f387e03605c8c0834ee77cb9292ff9c4c46c/experiments/contact)。在 main 可直接打开所有版本。各版工装和验收范围见[任务表](../docs/ROADMAP.md#contact)。
+
+| 分项与版本 | 阶段 | 预案或依据 | 报告与记录 | 失败或限制 |
+|---|---|---|---|---|
+| T01-G、T02-D v1 | 冻结验证 | [验收标准](contact/STANDARD.md) · [项目核查](contact/REFERENCES.md) | [原版报告](contact/README.md) · [抓取](contact/grip/README.md) · [对接](contact/dock/README.md) | 偏心丢帧仍有掉落 |
+| T01-G 抓取 v2 | 冻结验证 | [预案](contact/v2/PROTOCOL.md#grip) | [报告](contact/v2/grip/README.md) · [视频](contact/v2/grip/demo.mp4) · [逐次结果](contact/v2/grip/validation/scores.csv) | 连续缺图停止 |
+| T02-D 对接 v2 | 冻结验证 | [预案](contact/v2/PROTOCOL.md#dock) | [报告](contact/v2/dock/README.md) · [视频](contact/v2/dock/demo.mp4) · [逐次结果](contact/v2/dock/validation/scores.csv) | 两次贴壁失败 |
+| 空件取放 v3 | 机械核验 | [核验方案](contact/v3/PLAN.md) | [报告](contact/v3/README.md) · [六路回放](contact/v3/demo.mp4) · [测量表](contact/v3/measurements.csv) | 夹持力待实测 |
+| 换装工具 v4 | 几何检查 | [结构选型](contact/v4/DESIGN.md) | [报告](contact/v4/README.md) · [预览](contact/v4/index.html) · [装配包](contact/v4/labbench-v4-step.zip) · [动作](contact/v4/actions.csv) | 待验真实螺纹、密封 |
+| 单片撬头 v5 | 几何检查 | [几何记录](contact/v5/clearance.json) | [报告](contact/v5/README.md) · [预览](contact/v5/index.html) · [撬头](contact/v5/blade.step) · [装配包](contact/v5/labbench-v5-step.zip) | 定位偏差可能使接触丢失 |
+| T05 翻盖 v6 | 开发 | [开发记录](contact/v6/review.json) | [报告](contact/v6/README.md) · [回放](contact/v6/index.html) | 载荷停止、松开回弹 |
+| T05 回扣 v7 | 开发 | [逐次记录](contact/v7/cycles.csv) | [报告](contact/v7/README.md) · [回放](contact/v7/index.html) · [管架](contact/v7/rack.step) · [弹片](contact/v7/leaf.step) | 寿命与密封未验 |
 
 <a id="multi"></a>
 

@@ -35,8 +35,8 @@ T01 第五轮独立验证已完成。近期重点是核对连续取回、异常�
 - [ ] **T03 整站判分** · 评估维护者在整站搜索前提交任务定义、事件表和回放测试。按[研究方案](docs/t03/README.md#s09)分别构造正确交付、错源、错杯、挂壁、在途未清、接触假重、超时和离秤后跌落的轨迹。判分端独立重算，不能直接采用策略的成功标记。
 - [ ] **T03 固液工作站** · 仿真维护者在 [v4 六种预设](experiments/t03_water/v4/README.md#checks)基础上补入接收容器偏位和接触假重场景。交付可复现的操作记录和质量账本，能逐步对上来源减少量、接收增量、余料、损失和排废。新原型的演示与[纯水 v3 的验证](experiments/t03_water/v3/README.md#result)分别归档。
 - [ ] **T03 计量误判** · 计量维护者在下一版程序选优前登记独立质量参照、双参考同向偏移和不规则料面测试。单列正常误拒、故障误放行和不必要的回吸。[P4.1](experiments/t03_precision/p4/README.md#results)在两台参考仪表同偏 0.3% 且工作仪表偏高 5 mg 时误放行 63/200 次，保留该失败对照。
-- [ ] **T02 对接与空耗材取放** · 机械仿真维护者在并入主线前复查方销贴壁失败、空管和孔板的落座，列出步长敏感项与待标定参数。保留[独立分支](docs/ROADMAP.md#contact)的原始验收条件。
-- [ ] **T05 开合盖机构** · 机械设计维护者在[分支 v7](docs/ROADMAP.md#contact)基础上检查管架定位误差、保护区、撤离后保持、回扣与寿命。保留载荷停止和关盖回弹反例。翻盖与旋盖工具分开核对换装、安装误差、受力和扭矩。
+- [ ] **空耗材取放** · 机械仿真维护者按[原核验方案](experiments/contact/v3/PLAN.md)复查空管和孔板的落座，列出步长敏感项与待标定参数。
+- [ ] **T05 开合盖机构** · 机械设计维护者在[管架 v7](experiments/contact/v7/README.md)基础上检查管架定位误差、保护区、撤离后保持、回扣与寿命。保留载荷停止和关盖回弹反例。翻盖与旋盖工具分开核对换装、安装误差、受力和扭矩。
 
 <a id="operations"></a>
 
@@ -76,6 +76,8 @@ T01 第五轮独立验证已完成。近期重点是核对连续取回、异常�
 
 ## 哪些成果可以直接复用？
 
+- [x] [机械专项 v1–v7](experiments/README.md#contact)已合入主线。保留原始版本、公开回放和测试，单独列出贴壁、连续丢帧与载荷停止。
+
 - [x] [T01 工作台](docs/t01/README.md)及[独立开发判分与进程隔离](benchmark/README.md)已实现。
 - [x] [第三轮独立视觉验证](experiments/t01_validation/README.md)与[第五轮开发对比](experiments/t01_dev/2026-12-31-r5.md)已分别归档。
 - [x] [固定天平上的纯水工作站 v3](experiments/t03_water/v3/README.md)已完成双路称量仿真。
@@ -88,6 +90,6 @@ T01 第五轮独立验证已完成。近期重点是核对连续取回、异常�
 
 - [系统路线与证据](docs/ROADMAP.md) · [迁移方案](docs/transfer/README.md) · [标准化任务书](library/standards/README.md) · [设备接入](docs/integration/README.md) · [仓储规划](docs/architecture/STORAGE.md)
 - [PROJECT_SPEC.md](docs/PROJECT_SPEC.md#architecture) 规定职责。[T03 研究预案](docs/t03/README.md#s10)与[路线图](docs/ROADMAP.md)给出阶段依赖。
-- [实验索引](experiments/README.md)收录主线证据。[接触专项记录](docs/ROADMAP.md#contact)列出其他分支的版本与查看方法。
+- [实验索引](experiments/README.md)收录主线证据。[接触专项记录](docs/ROADMAP.md#contact)列出主线已归档的版本与复核方法。
 - [OPERATIONS.md](docs/OPERATIONS.md#sources) 列出设备接口、混匀和检测的调研依据。
 - [AGENTS.md](AGENTS.md) 规定研究边界。[本地输出约定](results/README.md)说明如何分开保存原始记录。

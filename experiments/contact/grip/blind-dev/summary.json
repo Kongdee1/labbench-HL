@@ -1,0 +1,35 @@
+{
+  "gap": [
+    {
+      "success": 12,
+      "n": 12,
+      "violations": 0,
+      "recovered": 0,
+      "mean_s": 3.9599999999999995
+    },
+    {
+      "success": 9,
+      "n": 12,
+      "violations": 1,
+      "recovered": 0,
+      "mean_s": 3.9566666666666666
+    }
+  ],
+  "retry": [
+    {
+      "success": 12,
+      "n": 12,
+      "violations": 0,
+      "recovered": 0,
+      "mean_s": 3.9599999999999995
+    },
+    {
+      "success": 12,
+      "n": 12,
+      "violations": 0,
+      "recovered": 10,
+      "mean_s": 8.443333333333333
+    }
+  ],
+  "wall_time_s": 5.017513875151053
+}

@@ -80,6 +80,6 @@
 ## 依据与归档
 
 - [BENCHMARK.md](../BENCHMARK.md)、[HARDWARE_SPEC.md](../HARDWARE_SPEC.md) 和 [AGENTS.md](../../AGENTS.md) 约束评估、接口与授权。
-- [第三轮独立报告](../../experiments/t01_validation/README.md)、[第五轮开发报告](../../experiments/t01_dev/2026-12-31-r5.md)、[机械分支记录](../ROADMAP.md#contact)和[器材库](../../library/README.md)是选题依据。
+- [第三轮独立报告](../../experiments/t01_validation/README.md)、[第五轮开发报告](../../experiments/t01_dev/2026-12-31-r5.md)、[机械专项记录](../ROADMAP.md#contact)和[器材库](../../library/README.md)是选题依据。
 - [Jiayi Weng 的公开文章与复现附录](https://trinkle23897.github.io/beating-neural-nets/)提供方法背景。工作台、对照与预算由本项目提出。
 - 仿真已在[单盒交接目录](../../experiments/dry_handoff/v1/PROTOCOL.md)登记。实物迁移获批后按[归档规则](../../experiments/README.md#new)另建 `experiments/dry_transfer/v1/`。回到[总路线图](../ROADMAP.md)。

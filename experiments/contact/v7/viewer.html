@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>LabBench-HL · 管架弹片与自动回盖</title><!--license-->
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f9;color:#242633;font:17px/1.75 "PingFang SC","Noto Sans CJK SC",sans-serif}main{display:flex;height:100dvh}
+aside{width:305px;flex:none;overflow:auto;background:#f5f6f9;padding:20px 22px;border-right:1px solid #bdc1cd;z-index:2}section{flex:1;display:flex;flex-direction:column;min-width:0}
+h1,h2{font:600 26px/1.45 "Songti SC",serif;margin:0}b,a{color:#a6473b}small,p,summary,aside{font-size:15px;color:#565e72}p{margin:8px 0 14px}
+header,footer,.line,nav{display:flex;align-items:center;gap:10px}header,footer{padding:14px 20px;flex-wrap:wrap}
+button,select{color:inherit;font:inherit;font-size:15px;background:transparent;padding:5px 12px;border:1px solid #bdc1cd;border-radius:5px;cursor:pointer}select{display:block;width:100%;margin:5px 0 12px}
+button.on,#play{background:#242633;color:white}summary{cursor:pointer;font-weight:600}details{padding:12px 0;border-top:1px solid #bdc1cd}
+#stage{flex:1;min-height:0;position:relative}canvas{display:block;position:absolute;inset:0;width:100%;height:100%}#bar{flex:1;min-width:60px;accent-color:#a6473b}
+nav{margin-left:auto;gap:5px}#metrics{display:flex;gap:22px;padding:6px 20px;justify-content:center;flex-wrap:wrap;font-variant-numeric:tabular-nums;border-top:1px solid #bdc1cd}#hint{position:absolute;bottom:5px;left:20px;pointer-events:none}.line{justify-content:space-between;margin-bottom:10px}
+#jump{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}#jump button{padding:5px 10px}
+@media(max-width:850px){aside{position:absolute;top:0;bottom:0;max-width:90%;box-shadow:2px 0 20px #24263325}h2{font-size:22px}nav{margin-left:0}header,footer{padding:10px}#metrics{gap:5px 12px;font-size:14px}button{font-size:14px;padding:4px 9px}#hint{left:10px;font-size:13px}}
+</style>
+<main><aside id="side"><div class="line"><b>LABBENCH-HL　 /　07</b><button id="close">收起</button></div>
+<h1>管架被动限位</h1><p>单片弹性让位，无新增运动轴。选择同一工况对比撤离后的盖角。</p>
+<details open><summary>工况与阶段</summary>
+<label>管架<select id="kind"><option value="1">带圆凸点的弹片</option><option value="0">无弹片对照</option></select></label>
+<label>平衡角与等效关盖载荷<select id="scenario"><option value="7527">75°　 /　27 N</option><option value="10027">100°　 /　27 N</option><option value="12527">125°　 /　27 N</option><option value="7560">75°　 /　60 N</option></select></label>
+<div id="jump"><button data-stage="entry">起点</button><button data-stage="open">越过凸点</button><button data-stage="away">离开 5 秒</button><button data-stage="press">回压</button><button data-stage="check">松手检查</button></div>
+</details><details open><summary>本次结果</summary><p id="result"></p></details>
+<details open><summary>如何读图</summary><p>青色为管架弹片，橙色为原撬头，蓝色为管盖。拖动旋转，滚轮缩放。只显示末端和单管工位。</p><p>XYZ 各偏 +0.5 mm，开盖载荷 20 N，回弹时间常数 0.25 s。均为开发假设。</p></details>
+<details><summary>文件</summary><a href="leaf.step">弹片 STEP</a> · <a href="rack.step">装配 STEP</a><br><a href="cycles.csv">仿真记录</a> · <a href="README.md">模型和限制</a></details></aside>
+<section><header><button id="menu" aria-label="切换侧栏">☰</button><h2 id="phase"></h2><nav><button id="near">管口</button><button id="contact">凸点特写</button><button id="all">撤离全景</button><button id="single">单看弹片</button></nav></header>
+<div id="stage"><small id="hint">2 倍速　·　空管简化模型　/　回扣与密封待实测</small></div>
+<div id="metrics"><span id="ang"></span><span id="dx"></span><span id="load"></span></div>
+<footer><button id="play">从头播放</button><input type="range" id="bar" aria-label="回放时间" min="0"><small id="time"></small><button id="reset">复位</button></footer>
+</section></main><script>const data=/*data*/;</script><script>/*app*/</script></html>

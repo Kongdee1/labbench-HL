@@ -53,7 +53,7 @@
 ## 来源与版本
 
 - 称量主线的 [T03 v4 README.md](../experiments/t03_water/v4/README.md#hardware) 和 [T03 V5 README.md](../experiments/t03_water/v5/README.md#hardware) 分别按提交 `6718f16` 和 `bb6fa29` 摘录。
-- [接触分支索引](../docs/ROADMAP.md#contact)对应 `labbench/grip-dock-v1`。v3 参数和 v4 末端取自 `57f8bf1`，v5 固定撬头取自 `da168bc`。可在具有这些 Git 对象的仓库中只读查看原件。
+- [接触专项索引](../experiments/README.md#contact)收录已合并的 `labbench/grip-dock-v1` 记录。v3 参数和 v4 末端取自 `57f8bf1`，v5 固定撬头取自 `da168bc`。可在具有这些 Git 对象的仓库中只读查看原件。
 
 ```sh
 git show 57f8bf1:experiments/contact/v3/parts.toml

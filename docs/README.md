@@ -10,14 +10,17 @@
 
 | 任务 | 设计与操作 | 实验记录 |
 |---|---|---|
-| 首台样机与启发式学习 | [选择理由与三组对照](transfer/README.md) · [同部件装配表](../library/assemblies/dry-v0.csv) · [仿真装配](../library/assemblies/dry-v1.md) | [DH1 往返预案](../experiments/dry_handoff/v1/PROTOCOL.md) · [复验成绩](../experiments/dry_handoff/v1/vision/summary.csv) · [验收待办](../TODO.md#first) |
+| 首台样机与启发式学习 | [选择理由与三组对照](transfer/README.md) · [同部件装配表](../library/assemblies/dry-v0.csv) · [仿真装配](../library/assemblies/dry-v1.md) | [DH1 往返预案](../experiments/dry_handoff/v1/PROTOCOL.md) · [复验报告](../experiments/dry_handoff/v1/README.md#results) · [验收待办](../TODO.md#first) |
 | 部件、耗材、试剂瓶 | [STD-01 比选与验收](../library/standards/README.md) | [复核队列](../library/standards/review.csv)，尚无采购定型 |
 | 设备与库存 | [接入和回执](integration/README.md) · [存储分区与布局](architecture/STORAGE.md) | 先用空盒与模拟设备验证 |
 | 多层实验室 | [设计草案](architecture/README.md) · [原剖面图](architecture/index.html) · [暂用器材库](../library/README.md) | [v3 三车对照](../experiments/multilevel/v3/index.html) · [复测报告](../experiments/multilevel/v3/README.md) · [v2 接触回放](../experiments/multilevel/v2/index.html) · [干涉分析](../experiments/multilevel/v2/README.md) · [五层运动学原型](../experiments/multilevel/v1/index.html) · [原检查与局限](../experiments/multilevel/v1/README.md#checks) |
 | 跨工位搬运、开合、混匀和检测 | [操作分类与调研依据](OPERATIONS.md) · [建议研究顺序](OPERATIONS.md#plan) | [后续仿真计划](../TODO.md#operations) |
 | T03 自适应固液称量 | [调研与方案](t03/README.md) · [离线交互报告](t03/index.html) · [研究假设](t03/README.md#s07) | [工作站版本](../experiments/t03_water/README.md) · [精度与故障复核](../experiments/t03_precision/p4/README.md) |
 | T01 抓取与分拣 | [工作台操作](t01/README.md) · [开发判据](BENCHMARK.md) · [验证协议](../validation/t01/README.md) | [第五轮独立验证](../experiments/t01_validation/r5/README.md) · [第五轮开发](../experiments/t01_dev/2026-12-31-r5.md) · [第三轮视觉验证](../experiments/t01_validation/README.md) |
-| 抓取、T02 对接与 T05 翻盖 | [机械专项](ROADMAP.md#contact) | 独立分支记录，尚未合并 |
+| T01-G 偏心抓取 | [抓取标准](../experiments/contact/v2/PROTOCOL.md#grip) · [项目核查](../experiments/contact/REFERENCES.md) | [抓取验证](../experiments/contact/v2/grip/README.md) |
+| T02-D 方销对接 | [对接标准](../experiments/contact/v2/PROTOCOL.md#dock) · [学习对照](HL_COMPARISON.md#study) | [对接验证](../experiments/contact/v2/dock/README.md) |
+| 空管与孔板 | [设备与尺寸](../experiments/contact/v3/README.md#rig) · [机械核验方案](../experiments/contact/v3/PLAN.md) | [步长检查](../experiments/contact/v3/README.md#checks) · [取放回放](../experiments/contact/v3/demo.mp4) |
+| T05 翻盖及末端工具 | [末端选型](../experiments/contact/v4/DESIGN.md) · [机械版本](ROADMAP.md#contact) | [开合回放](../experiments/contact/v7/index.html) · [结构与动作归档](../experiments/README.md#contact) |
 
 <a id="filing"></a>
 

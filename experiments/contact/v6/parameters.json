@@ -1,0 +1,26 @@
+{
+  "version": "v6.0-dev",
+  "units": "mm, N, s, degrees unless specified",
+  "drawings": {
+    "ep15": {"body_diameter":10.8, "height_approx":41, "bore":8.7, "tube_height":38.9, "x_center_pt":419.10, "top_pt":576.44, "outer_pt":391.60, "hook_bottom_pt":587.54, "flange_pt":399.30, "hook_inner_pt":401.60},
+    "ep20": {"body_diameter":10.8, "height_approx":42, "bore":8.8, "tube_height":40, "x_center_pt":416.23, "top_pt":591.72, "outer_pt":388.73, "hook_bottom_pt":602.82, "flange_pt":396.43, "hook_inner_pt":398.73}
+  },
+  "drawing_estimates": {
+    "points_per_mm":2.835, "hinge_radius":9.55, "tab_width_assumed":5.0,
+    "lower_section_radius_drop":[[6.17,3.0],[6.24,3.60],[6.49,3.85],[6.78,3.92],[7.41,3.88],[7.90,3.74],[8.40,3.39],[8.77,2.89],[9.17,1.98],[9.54,1.98],[9.70,1.0]]
+  },
+  "reference_only": {
+    "Flex_Tube_1p5_open_mean_N":17.55, "Flex_Tube_1p5_open_sd_N":1.537,
+    "ROBOMECH_2025_fig4_hook_ids":[4,5,6,8,13],
+    "opening_mean_approx_N":[13,7,20,17,9],
+    "closing_mean_approx_N":[67,14,60,45,27],
+    "fig4_sha256":"05486beaf39d21b9c118a103359e78bd059ed2a3f1f67e0338cad0bac2e1c6e4",
+    "paper_sha256":"c2e09a9d4e9c711f89a47cf77f01048312f0ece3d2ff1c3f95583b7cb8ae5460"
+  },
+  "assumptions": {
+    "contact_N_mm":55, "torsion_Nmm_rad":18, "rest_deg":[75,100,125], "tau_s":[0.25,1.0],
+    "equivalent_release_N":[7,13,20,28,35], "equivalent_close_N":[14,27,45,60,67],
+    "camera_mm":0.08, "noise_force_N":0.05, "noise_angle_deg":0.15, "dt_s":0.005,
+    "hold_s":1, "seed":61703
+  }
+}

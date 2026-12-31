@@ -1,0 +1,73 @@
+{
+  "once": [
+    {
+      "success": 64,
+      "n": 64,
+      "violations": 0,
+      "recovered": 0,
+      "mean_s": 3.96
+    },
+    {
+      "success": 30,
+      "n": 64,
+      "violations": 12,
+      "recovered": 0,
+      "mean_s": 3.9409375
+    },
+    {
+      "success": 0,
+      "n": 64,
+      "violations": 0,
+      "recovered": 0,
+      "mean_s": 3.96
+    }
+  ],
+  "vision": [
+    {
+      "success": 64,
+      "n": 64,
+      "violations": 0,
+      "recovered": 0,
+      "mean_s": 3.96
+    },
+    {
+      "success": 64,
+      "n": 64,
+      "violations": 0,
+      "recovered": 0,
+      "mean_s": 3.96
+    },
+    {
+      "success": 0,
+      "n": 64,
+      "violations": 0,
+      "recovered": 0,
+      "mean_s": 3.1
+    }
+  ],
+  "retry": [
+    {
+      "success": 64,
+      "n": 64,
+      "violations": 0,
+      "recovered": 1,
+      "mean_s": 4.0440625
+    },
+    {
+      "success": 64,
+      "n": 64,
+      "violations": 0,
+      "recovered": 0,
+      "mean_s": 3.96
+    },
+    {
+      "success": 62,
+      "n": 64,
+      "violations": 0,
+      "recovered": 62,
+      "mean_s": 9.313125
+    }
+  ],
+  "wall_time_s": 24.396926208166406,
+  "pass": true
+}

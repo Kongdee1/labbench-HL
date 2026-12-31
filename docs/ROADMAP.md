@@ -2,7 +2,7 @@
 
 截至 2026-12-31，**T01、T02、T03 有 5 个分项完成了一轮启发式学习，另有 1 个跨任务项目 DH1 完成了单盒往返验证。** 其中偏心抓取、方销对接、固定杯称量、已装料分配和单盒往返通过各自的仿真验收。双件视觉分拣仅设逐回合判据。按 [T01–T08 原任务范围](sources/PROJECT_BRIEF.md)核对，**尚无整项通过最终评估的记录（0/8）**。实机尚未验收。
 
-[分项成绩](#scores) · [八项任务](#tasks) · [配套项目](#support) · [本地与云端](#repos) · [机械分支](#contact) · [近期安排](#first) · [系统阶段](#system) · [研究里程碑](#milestones) · [来源](#sources)
+[分项成绩](#scores) · [八项任务](#tasks) · [配套项目](#support) · [归档版本](#repos) · [机械专项](#contact) · [近期安排](#first) · [系统阶段](#system) · [研究里程碑](#milestones) · [来源](#sources)
 
 <a id="scores"></a>
 
@@ -13,8 +13,8 @@
 | 分项与版本 | 按预案判断 | 冻结后仿真结果 | 失败或限制 |
 |---|---|---|---|
 | T01 双件视觉分拣 R5 补充 v1 | **已验证，未设整组通过线**。[T01-dev-1](BENCHMARK.md#evaluation)逐回合判分 | [同一批 18 个新开局](../experiments/t01_validation/r5/README.md#results)，原图和另四组各 18/18，遮挡 40% 时 17/18 | [漏发方块抓取指令并超时](../experiments/t01_validation/r5/README.md#failure)一次。六组不能当作 108 个独立开局 |
-| T01-G 偏心抓取 v2 | **通过**。[各组至少 95%，合计至少 98%](https://github.com/Kongdee1/labbench-HL/blob/5876f387e03605c8c0834ee77cb9292ff9c4c46c/experiments/contact/v2/PROTOCOL.md#grip)，无违规，重点组不回退，连续丢帧无掉落 | [主验证 320/320](https://github.com/Kongdee1/labbench-HL/blob/5876f387e03605c8c0834ee77cb9292ff9c4c46c/experiments/contact/v2/grip/README.md)，偏心丢首帧从 122/128 提高到 128/128 | 连丢两帧时 32 次均停止，完成 0/32。此项只验抓起与保持 |
-| T02-D 方销对接 v2 | **通过**。[各组至少 61/64，合计至少 314/320](https://github.com/Kongdee1/labbench-HL/blob/5876f387e03605c8c0834ee77cb9292ff9c4c46c/experiments/contact/v2/PROTOCOL.md#design)，无违规，联合组不回退 | [主验证 318/320](https://github.com/Kongdee1/labbench-HL/blob/5876f387e03605c8c0834ee77cb9292ff9c4c46c/experiments/contact/v2/dock/README.md)，联合组从 22/64 提高到 63/64 | 两次贴壁，未持续满足几何条件。五组复用 64 个位置 |
+| T01-G 偏心抓取 v2 | **通过**。[各组至少 95%，合计至少 98%](../experiments/contact/v2/PROTOCOL.md#grip)，无违规，重点组不回退，连续丢帧无掉落 | [主验证 320/320](../experiments/contact/v2/grip/README.md)，偏心丢首帧从 122/128 提高到 128/128 | 连丢两帧时 32 次均停止，完成 0/32。此项只验抓起与保持 |
+| T02-D 方销对接 v2 | **通过**。[各组至少 61/64，合计至少 314/320](../experiments/contact/v2/PROTOCOL.md#design)，无违规，联合组不回退 | [主验证 318/320](../experiments/contact/v2/dock/README.md)，联合组从 22/64 提高到 63/64 | 两次贴壁，未持续满足几何条件。五组复用 64 个位置 |
 | T03 固定杯纯水称量 v3 | **通过**。[目标 1,000 ± 10 mg](../experiments/t03_water/v3/PROTOCOL.md#accept)，四组各须 12/12，另验回吸和故障拦截 | [双路复核 48/48](../experiments/t03_water/v3/README.md#result)，主秤单独偏高两组共 24 次均无误回吸、误放行 | 两路同时偏高 120 mg 时误放行 12/12 |
 | T03 已装料分配精度 P 系列 | **通过**。[P3](../experiments/t03_precision/p3/PROTOCOL.md#gate) 要求 ±0.2% 容差下五组各至少 4,967/5,000，另验两档迟发偏差 | [P3 正常 24,994/25,000](../experiments/t03_precision/p3/README.md#gate)，+5、+10 mg 两组各 5,000 次均无误放行或误回吸。[P4.1 正常 24,998/25,000](../experiments/t03_precision/p4/README.md#results) | P4.1 两台参考仪表同偏 +0.3% 且工作仪表偏高 5 mg 时误放行 63/200 |
 | DH1 单盒往返 h2 | **通过工程初筛**。[标称须 30/30，视觉、机械各至少 29/30，拒绝和旁件全对](../experiments/dry_handoff/v1/PROTOCOL.md#validation)，无淘汰项 | [第二轮](../experiments/dry_handoff/v1/vision/summary.csv)三组往返各 30/30，占位拒绝 30/30，错件拒绝与旁件干扰各 12/12 | [首轮 h1](../experiments/dry_handoff/v1/summary.csv)视觉 26/30，未过线。第二轮两版常规往返均为 90/90 |
@@ -30,7 +30,7 @@
 | 任务 | 已有证据与范围 | 下一项可验收的工作 |
 |---|---|---|
 | T01 抓取与分拣 | [分拣、抓取分别验证](#scores)。[早期试提](../experiments/grip_check/PROTOCOL.md#limits)属调试 | 复查遮挡漏抓。[第三轮低对比与同色干扰](../experiments/t01_validation/README.md#results)各 0/12，仅作回归，两轮开局不同 |
-| T02 精密对接 | [机械分支](#contact)方销通过公开仿真验收 | 先复查贴壁和步长敏感性，再按[三组对照](HL_COMPARISON.md#study)比较策略 |
+| T02 精密对接 | [机械专项](#contact)方销通过公开仿真验收 | 先复查贴壁和步长敏感性，再按[三组对照](HL_COMPARISON.md#study)比较策略 |
 | T03 自适应取液与分配 | [两项分开验收](#scores)。[V5.2](../experiments/t03_water/v5/README.md#results) 的 500 对甘油开发仿真均用到低于标称范围的补加 | [整站判分](t03/README.md#s09)须独立核对来源、杯号、净量和误放行 |
 | T04 混合与搅拌 | [方案](OPERATIONS.md#mix)，未见冻结验证 | 先查空件滑移、掉落，另验混匀度和损失 |
 | T05 铰接操作 | [空管翻盖开发仿真](#contact)，未见冻结验证 | 复核退出、回弹、锁止及载荷停止 |
@@ -54,37 +54,37 @@
 
 <a id="repos"></a>
 
-## 本地和 GitHub 分别有哪些记录？
+## 本地和 GitHub 如何按版本复核？
 
-下表是 2026-12-31 核查时的版本快照。只统计 [LabBench-HL](https://github.com/Kongdee1/labbench-HL) 的两个远端分支和三个本地工作区，按提交与任务去重。
+2027-01-01 整理归档。最新入口为 [main](https://github.com/Kongdee1/labbench-HL/tree/main)。原提交保留在 Git 历史中。实验日期和各版判据沿用原报告。
 
-| 位置 | 核查版本 | 可查范围 |
+| 来源 | 归档依据 | 主线入口 |
 |---|---|---|
-| GitHub main | [b0ef4d0](https://github.com/Kongdee1/labbench-HL/tree/b0ef4d0be50d340d64e5c82ed3f17b8d53318b23) | 含 T01 第五轮开发、第三轮独立验证、T03 分配精度与 V5.2、多层 v1 |
-| 本地 main | `58d0527`，核查时领先 17 个提交 | 新增多层 v2–v3、单盒交接、系统规划、[R5 冻结和独立验证](../experiments/t01_validation/r5/README.md#sources) |
-| 本地临时工作区 | `f641352` | 选题比较稿可用 `git show f641352:docs/HL_COMPARISON.md` 查看。未新增实验成绩 |
-| GitHub 与本地 labbench/grip-dock-v1 | [5876f38](https://github.com/Kongdee1/labbench-HL/tree/5876f387e03605c8c0834ee77cb9292ff9c4c46c/experiments/contact) | 接触专项 v1–v7，尚未合并到 main |
+| 原 GitHub main | `b0ef4d0` | [T03 V5.2](../experiments/t03_water/v5/README.md)与[早期版本](../experiments/README.md#water) |
+| 本地主线 | `eda7bc5`，合并前比原 GitHub main 多 19 个提交 | [T01 R5 独立验证](../experiments/t01_validation/r5/README.md)、[多层运输 v3](../experiments/multilevel/v3/README.md)、[DH1 两轮报告](../experiments/dry_handoff/v1/README.md)与[实验模板](../experiments/README.md#new) |
+| 临时工作区 | `f641352` | [HL 选题与方法对照](HL_COMPARISON.md)。研究建议单列，不增加成绩 |
+| 机械专项 | [labbench/grip-dock-v1 的 5876f38](https://github.com/Kongdee1/labbench-HL/tree/5876f387e03605c8c0834ee77cb9292ff9c4c46c/experiments/contact) | [接触专项 v1–v7](../experiments/README.md#contact)和配套回归测试，原分支保留 |
 
-DH1 两轮的[首轮汇总](../experiments/dry_handoff/v1/summary.csv)与[第二轮汇总](../experiments/dry_handoff/v1/vision/summary.csv)随后已归档到 [18bdef6 的报告](../experiments/dry_handoff/v1/README.md)。
+**合并复核。** 2027-01-01 对照 `5876f38` 核查了 186 个机械专项文件和 7 个测试文件，内容一致。项目测试通过 263 项。[v1 复核程序](../experiments/contact/audit.py)从归档动作重算 1,216 条轨迹，[v2 复核程序](../experiments/contact/v2/audit.py)重算 1,600 条并核对验收结论。所有轨迹均与归档一致。这些复核包含不同版本、基线及附加诊断，不新增独立样本，也未重新执行策略或实物试验。
 
-再次核对版本时，先用 `git ls-remote --heads origin` 查看 GitHub 的提交，再用 `git worktree list` 和 `git status -sb` 区分已提交与正在编辑的材料。只在本地跟踪引用与远端一致时，用 `git rev-list --left-right --count origin/main...main` 统计两端各自独有的提交。
+在完整克隆中执行 `git fetch origin` 后，用 `git rev-list --left-right --count origin/main...main` 比较两端独有提交。用 `git merge-base --is-ancestor 5876f38 origin/main` 核实机械专项是否已进入远端主线，退出码 0 表示已包含。日常原始输出仍按[本地运行目录约定](../results/README.md)保管。
 
 <a id="contact"></a>
 
-## 独立机械分支有哪些能复用的证据？
+## 机械专项各版可以复用哪些证据？
 
-[机械分支](https://github.com/Kongdee1/labbench-HL/tree/5876f387e03605c8c0834ee77cb9292ff9c4c46c/experiments/contact) 的记录按提交固定。未将其实现合入主线。不同工装、不同判据分别报告。
+[主线机械索引](../experiments/README.md#contact)收录原始结构文件、测试、动作和报告。不同工装、不同判据分别报告。
 
 | 版本 | 观察和边界 |
 |---|---|
-| [v1 抓取与对接](https://github.com/Kongdee1/labbench-HL/blob/5876f387e03605c8c0834ee77cb9292ff9c4c46c/experiments/contact/README.md) | 两项均通过旧版验收，分别为 190/192、192/192。新版改变工装或保持条件 |
+| [v1 抓取与对接](../experiments/contact/README.md) | 两项均通过旧版验收，分别为 190/192、192/192。新版改变工装或保持条件 |
 | [v2 抓取与对接](#scores) | 两项分别通过新版门槛，与主线[试提诊断](../experiments/grip_check/README.md)分开 |
-| [v3](https://github.com/Kongdee1/labbench-HL/blob/5876f387e03605c8c0834ee77cb9292ff9c4c46c/experiments/contact/v3/README.md) 空件取放 | 六类空件各 13 个场景完成。使用另一套龙门和夹爪。384 孔板引用图纸两页总长分别为 124.76 和 127.76 mm，具体型号与实测待核 |
-| [v4](https://github.com/Kongdee1/labbench-HL/blob/5876f387e03605c8c0834ee77cb9292ff9c4c46c/experiments/contact/v4/README.md)–[v5](https://github.com/Kongdee1/labbench-HL/blob/5876f387e03605c8c0834ee77cb9292ff9c4c46c/experiments/contact/v5/README.md) 几何设计 | 从侧轴摇臂改为固定单片撬头，均为候选。旧设计以 `2bfa7fa` 的图和检查记录留档 |
-| [v6](https://github.com/Kongdee1/labbench-HL/blob/5876f387e03605c8c0834ee77cb9292ff9c4c46c/experiments/contact/v6/README.md) 局部开盖 | 视觉补偿组到位 336/420，84 次载荷停止。撤支撑 1 s 后仍至少 90° 的有 224 次 |
-| [v7](https://github.com/Kongdee1/labbench-HL/blob/5876f387e03605c8c0834ee77cb9292ff9c4c46c/experiments/contact/v7/README.md) 带弹片管架 | 在 27 N 等效关盖载荷假设下，完整循环由无弹片的 224/420 提至 336/420，仍有 84 次开盖预停。真实定位、寿命和密封待测 |
+| [v3](../experiments/contact/v3/README.md) 空件取放 | 六类空件各 13 个场景完成。使用另一套龙门和夹爪。384 孔板引用图纸两页总长分别为 124.76 和 127.76 mm，具体型号与实测待核 |
+| [v4](../experiments/contact/v4/README.md)–[v5](../experiments/contact/v5/README.md) 几何设计 | 从侧轴摇臂改为固定单片撬头，均为候选。旧设计以 `2bfa7fa` 的图和检查记录留档 |
+| [v6](../experiments/contact/v6/README.md) 局部开盖 | 视觉补偿组到位 336/420，84 次载荷停止。撤支撑 1 s 后仍至少 90° 的有 224 次 |
+| [v7](../experiments/contact/v7/README.md) 带弹片管架 | 在 27 N 等效关盖载荷假设下，完整循环由无弹片的 224/420 提至 336/420，仍有 84 次开盖预停。真实定位、寿命和密封待测 |
 
-有分支对象的本地副本可只读查看下列原件，无需切换工作区。只含主线的副本可能缺少相应对象。
+如需复查合并前原件，可在完整克隆中只读查看。
 
 ```sh
 git show 5876f38:experiments/contact/README.md
@@ -144,5 +144,5 @@ git show 5876f38:experiments/contact/v7/README.md
 ## 来源与更新规则
 
 - [PROJECT_BRIEF.md 第 1、5、13–14 节](sources/PROJECT_BRIEF.md)、[PROJECT_SPEC.md](PROJECT_SPEC.md)、[AGENTS.md](../AGENTS.md) 与 [BENCHMARK.md](BENCHMARK.md) 定义任务、权限和证据边界。M2 起的阶段拆分为规划建议。
-- 主线见[实验索引](../experiments/README.md)、[操作清单](OPERATIONS.md)和 [T03 六周预案](t03/README.md#s10)。六周仅为该课题的原定研究安排。独立分支原件见[上面的 Git 路径](#contact)。
+- 主线见[实验索引](../experiments/README.md)、[操作清单](OPERATIONS.md)和 [T03 六周预案](t03/README.md#s10)。六周仅为该课题的原定研究安排。机械专项原件见[上面的 Git 路径](#contact)。
 - 每次评审后由课题负责人更新本页的证据、下一步和提交，报告原件按版本保留。同步更新[任务清单](../TODO.md)与[总览](plan/index.html)。

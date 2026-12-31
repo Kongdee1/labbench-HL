@@ -1,0 +1,49 @@
+{
+  "once": [
+    {
+      "success": 18,
+      "n": 18,
+      "violations": 0,
+      "recovered": 0,
+      "mean_s": 1.9200000000000002
+    },
+    {
+      "success": 1,
+      "n": 18,
+      "violations": 0,
+      "recovered": 0,
+      "mean_s": 1.4033333333333333
+    },
+    {
+      "success": 1,
+      "n": 18,
+      "violations": 0,
+      "recovered": 0,
+      "mean_s": 1.3344444444444443
+    }
+  ],
+  "search": [
+    {
+      "success": 18,
+      "n": 18,
+      "violations": 0,
+      "recovered": 0,
+      "mean_s": 1.76
+    },
+    {
+      "success": 18,
+      "n": 18,
+      "violations": 0,
+      "recovered": 17,
+      "mean_s": 3.1644444444444444
+    },
+    {
+      "success": 18,
+      "n": 18,
+      "violations": 0,
+      "recovered": 17,
+      "mean_s": 5.247777777777777
+    }
+  ],
+  "wall_time_s": 2.8296921248547733
+}

@@ -1,0 +1,30 @@
+{
+  "v1": {},
+  "v2": {
+    "combined": {
+      "n": 6,
+      "ok": 4,
+      "violations": 0,
+      "drop": 0,
+      "mean_s": 8.78,
+      "retries": 6
+    },
+    "square": {
+      "n": 7,
+      "ok": 4,
+      "violations": 0,
+      "drop": 0,
+      "mean_s": 7.68,
+      "retries": 7
+    },
+    "stress": {
+      "n": 5,
+      "ok": 5,
+      "violations": 0,
+      "drop": 0,
+      "mean_s": 8.824,
+      "retries": 5
+    }
+  },
+  "wall_s": 9.193
+}

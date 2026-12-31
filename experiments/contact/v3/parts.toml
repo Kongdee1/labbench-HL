@@ -1,0 +1,103 @@
+# All lengths in mm, masses in g, force in N. Sources and hashes in sources.json.
+[gantry]
+model = "igus DLE-RG-0014-AC-500-500-200"
+travel = [500,500,200]
+payload = 10000
+repeatability = 0.5
+max_z_speed = 20
+
+[gripper]
+model = "Weiss Robotics WSG 50-110"
+stroke = 110
+size = [146,50,97]
+mass = 1200
+force = [5,80]
+max_finger_speed = 420
+max_finger_length = 170
+max_finger_mass = 300
+friction_payload = 800
+
+[wrist]
+model = "ATI Mini45 SI-145-5"
+diameter = 45
+height = 15.7
+mass = 91.7
+force_range = [145,145,290]
+torque_range = [5,5,5]
+force_quantum = 0.0625
+
+# Design assumptions, not supplied by any manufacturer.
+[design]
+axis_mass = [2500,4500,750]
+mount_mass = 125
+finger_mass = 45
+finger_length = 55
+pad_height = 7
+pad_width = 16
+max_force_per_drive = 5
+speed = [120,120,18,25,25]
+# Nominal estimates for closed empty consumables. Lower tip and cap approximations.
+# taper = height from bottom tip to the start of straight wall.
+[parts.ep15]
+label = "Safe-Lock 1.5 mL"
+diameter = 10.8
+body = 38.9
+height = 41
+taper = 18.9
+tab_span = 20
+estimate = {mass=1.0, cap=13, cap_h=4.1, tip=5.4}
+
+[parts.ep20]
+label = "Safe-Lock 2.0 mL"
+diameter = 10.8
+body = 40
+height = 42
+taper = 7.7
+tab_span = 20
+estimate = {mass=1.2, cap=13, cap_h=4.0, tip=2.0}
+
+[parts.c15]
+label = "Conical 15 mL"
+diameter = 17.15
+body = 119.4
+height = 121
+taper = 21.72
+cap = 22.3
+cap_h = 10.4
+estimate = {mass=6.5, tip=5.5}
+
+[parts.c50]
+label = "Conical 50 mL"
+diameter = 29.8
+body = 114.6
+height = 116
+taper = 15.2
+cap = 34.7
+cap_h = 12.8
+estimate = {mass=12.5, tip=6}
+
+[parts.p96]
+label = "Microplate 96 V PP"
+width = 85.48
+length = 127.76
+height = 14.35
+upper_width = 81.5
+upper_length = 123.4
+grid = [8,12]
+pitch = 9
+opening = 7
+shape = "circle"
+estimate = {mass=23, skirt_h=5}
+
+[parts.p384]
+label = "Microplate 384 V PP / SafeCode"
+width = 85.48
+length = 127.76
+height = 14.35
+upper_width = 81.5
+upper_length = 123.4
+grid = [16,24]
+pitch = 4.5
+opening = 3.8
+shape = "square"
+estimate = {mass=28, skirt_h=5}

@@ -1,0 +1,402 @@
+{
+  "task": "dock",
+  "files": {
+    "labbench/api.py": "da9a321eecb9169cb317d49058f9705a6648a8c609ca64f024a49129e2d46cb4",
+    "labbench/sim.py": "14db89fcd3d3573424a4d1b71783a5ce4a4bb233f7724ccdcfb7d836cf315e4d",
+    "labbench/scene.py": "d86fed366b2038fc045c5c232fa6294fb9cc4e3f688f9b4ddc6471a3fdea10f9",
+    "labbench/workcell.xml": "728675b0ab379163ceaf36949b55383232262914f7ce2145df6233e14c194220",
+    "labbench/task.py": "c59a80fc19d52d156be6f1fb5140edf8dd1b6f481d29fd58061b140b39e609ff",
+    "labbench/development.toml": "83b9ba966f5d56355dc598b10f64725a894d162b5c3e0b0e6c828c7a72e55720",
+    "benchmark/worker.py": "48adf313085592c3f9f35d70c485e5937873f405ed5eaff40f5d6181b9533969",
+    "configs/requirements-macos-arm64.txt": "28d7377b792b646c569ca8246310672151c6ba7216a7de32190945efa3da7778",
+    "experiments/contact/cells.py": "6ecc7fb6fba487f614566b26415123fb182154d49c898c196747fc8f86f2b238",
+    "experiments/contact/worker.py": "93bbaf759b446da5513703124aa6c00e8d66ed3e524e63842e4bef310d2244d4",
+    "experiments/contact/engine.py": "173a0c771a5e5fe5a22037483ee8c474142c844206e2b59f4701230500c4ab39",
+    "experiments/contact/STANDARD.md": "71d6f6c6815dc2ba5ebff106d83ddd4dfded7005b028e7812579e88eecafc30f",
+    "experiments/contact/EXTRA.md": "cda539fe307e0929bc990a5e32f1f957f17f4161981653b030def4384d6d9f45",
+    "experiments/contact/dock.py": "808b8064d376dd60f2f0d3b30b13b44b1b5fbea2fbc27e289cc9b7f019e7b96d",
+    "experiments/contact/v2/PROTOCOL.md": "6b5dc4a5ce266b9bed024e7f4990560177596e2e6efdf111739d072293912070",
+    "experiments/contact/v2/run.py": "fbb05da7c80326f1f8694c0d5ef9b471cb57e50358812f41e8bb5ebb2108b38c",
+    "experiments/contact/v2/fixtures.py": "7c1f1c5e0f0721fd9ef7759dc68f2d4578c4b95554f374aebc3a868812c74156",
+    "experiments/contact/v2/dock.py": "af7da2f05ce6979ee4da2a175b064a3fa6c3c5b366bdc38519833312dd4aee18"
+  },
+  "programs": {
+    "v1": {
+      "bytes": 1706,
+      "sha256": "c4e4987c8f5ab41b09121441a8bd82010e0d19b80eb2b6ea01ca69d7344819cc"
+    },
+    "v2": {
+      "bytes": 2576,
+      "sha256": "af7da2f05ce6979ee4da2a175b064a3fa6c3c5b366bdc38519833312dd4aee18"
+    }
+  },
+  "stage": "dev",
+  "root": 218,
+  "cases": [
+    [
+      35271478856,
+      "reference"
+    ],
+    [
+      36294926946,
+      "reference"
+    ],
+    [
+      34735342247,
+      "reference"
+    ],
+    [
+      35384133130,
+      "reference"
+    ],
+    [
+      35728276699,
+      "reference"
+    ],
+    [
+      34652194647,
+      "reference"
+    ],
+    [
+      34917396256,
+      "reference"
+    ],
+    [
+      35705563037,
+      "reference"
+    ],
+    [
+      34636643817,
+      "reference"
+    ],
+    [
+      35810863097,
+      "reference"
+    ],
+    [
+      34425828805,
+      "reference"
+    ],
+    [
+      35475241253,
+      "reference"
+    ],
+    [
+      35271478856,
+      "angle"
+    ],
+    [
+      36294926946,
+      "angle"
+    ],
+    [
+      34735342247,
+      "angle"
+    ],
+    [
+      35384133130,
+      "angle"
+    ],
+    [
+      35728276699,
+      "angle"
+    ],
+    [
+      34652194647,
+      "angle"
+    ],
+    [
+      34917396256,
+      "angle"
+    ],
+    [
+      35705563037,
+      "angle"
+    ],
+    [
+      34636643817,
+      "angle"
+    ],
+    [
+      35810863097,
+      "angle"
+    ],
+    [
+      34425828805,
+      "angle"
+    ],
+    [
+      35475241253,
+      "angle"
+    ],
+    [
+      35271478856,
+      "fit"
+    ],
+    [
+      36294926946,
+      "fit"
+    ],
+    [
+      34735342247,
+      "fit"
+    ],
+    [
+      35384133130,
+      "fit"
+    ],
+    [
+      35728276699,
+      "fit"
+    ],
+    [
+      34652194647,
+      "fit"
+    ],
+    [
+      34917396256,
+      "fit"
+    ],
+    [
+      35705563037,
+      "fit"
+    ],
+    [
+      34636643817,
+      "fit"
+    ],
+    [
+      35810863097,
+      "fit"
+    ],
+    [
+      34425828805,
+      "fit"
+    ],
+    [
+      35475241253,
+      "fit"
+    ],
+    [
+      35271478856,
+      "sensor"
+    ],
+    [
+      36294926946,
+      "sensor"
+    ],
+    [
+      34735342247,
+      "sensor"
+    ],
+    [
+      35384133130,
+      "sensor"
+    ],
+    [
+      35728276699,
+      "sensor"
+    ],
+    [
+      34652194647,
+      "sensor"
+    ],
+    [
+      34917396256,
+      "sensor"
+    ],
+    [
+      35705563037,
+      "sensor"
+    ],
+    [
+      34636643817,
+      "sensor"
+    ],
+    [
+      35810863097,
+      "sensor"
+    ],
+    [
+      34425828805,
+      "sensor"
+    ],
+    [
+      35475241253,
+      "sensor"
+    ],
+    [
+      35271478856,
+      "combined"
+    ],
+    [
+      36294926946,
+      "combined"
+    ],
+    [
+      34735342247,
+      "combined"
+    ],
+    [
+      35384133130,
+      "combined"
+    ],
+    [
+      35728276699,
+      "combined"
+    ],
+    [
+      34652194647,
+      "combined"
+    ],
+    [
+      34917396256,
+      "combined"
+    ],
+    [
+      35705563037,
+      "combined"
+    ],
+    [
+      34636643817,
+      "combined"
+    ],
+    [
+      35810863097,
+      "combined"
+    ],
+    [
+      34425828805,
+      "combined"
+    ],
+    [
+      35475241253,
+      "combined"
+    ],
+    [
+      35271478856,
+      "square"
+    ],
+    [
+      36294926946,
+      "square"
+    ],
+    [
+      34735342247,
+      "square"
+    ],
+    [
+      35384133130,
+      "square"
+    ],
+    [
+      35728276699,
+      "square"
+    ],
+    [
+      34652194647,
+      "square"
+    ],
+    [
+      34917396256,
+      "square"
+    ],
+    [
+      35705563037,
+      "square"
+    ],
+    [
+      34636643817,
+      "square"
+    ],
+    [
+      35810863097,
+      "square"
+    ],
+    [
+      34425828805,
+      "square"
+    ],
+    [
+      35475241253,
+      "square"
+    ],
+    [
+      35271478856,
+      "stress"
+    ],
+    [
+      36294926946,
+      "stress"
+    ],
+    [
+      34735342247,
+      "stress"
+    ],
+    [
+      35384133130,
+      "stress"
+    ],
+    [
+      35728276699,
+      "stress"
+    ],
+    [
+      34652194647,
+      "stress"
+    ],
+    [
+      34917396256,
+      "stress"
+    ],
+    [
+      35705563037,
+      "stress"
+    ],
+    [
+      34636643817,
+      "stress"
+    ],
+    [
+      35810863097,
+      "stress"
+    ],
+    [
+      34425828805,
+      "stress"
+    ],
+    [
+      35475241253,
+      "stress"
+    ]
+  ],
+  "versions": [
+    "v2"
+  ],
+  "start_utc": "2026-12-31T13:11:11Z",
+  "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+  "python": "3.13.5 (main, Jun 11 2025, 15:36:57) [Clang 15.0.0 (clang-1500.1.0.2.5)]",
+  "commit": "1c754adeb63fdc4f966af0fbca1f5fd76ade4ebc",
+  "dirty": false,
+  "jobs": 4,
+  "deps": [
+    "absl-py==2.5.1",
+    "etils==1.15.0",
+    "fsspec==2026.9.0",
+    "glfw==2.11.1",
+    "iniconfig==2.3.1",
+    "labbench-hl==0.1.0",
+    "mujoco==3.17.0",
+    "numpy==2.6.0",
+    "packaging==26.4",
+    "pillow==13.0.0",
+    "pip==25.1.1",
+    "pluggy==1.7.0",
+    "Pygments==2.21.1",
+    "PyOpenGL==4.0.0",
+    "pytest==9.2.0",
+    "typing_extensions==4.16.0",
+    "websockets==17.4",
+    "zipp==4.1.2"
+  ]
+}

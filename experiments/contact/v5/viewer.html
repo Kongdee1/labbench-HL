@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>LabBench-HL · 固定撬片装配评审</title><!--license-->
+<style>
+*{box-sizing:border-box}body{margin:0;color:#242633;background:#F5F6F9;font:17px/1.75 "PingFang SC","Noto Sans CJK SC",sans-serif}main{height:100dvh;display:flex}aside{width:310px;overflow:auto;border-right:1px solid #BDC1CD;padding:24px;flex:none}h1,h2{font-family:"Songti SC",serif;font-weight:600;margin:0}h1{font-size:32px;letter-spacing:1px;margin-bottom:23px}h2{font-size:26px}b{color:#a6473b;font-size:14px;letter-spacing:2px}small,p,summary{color:#565E72;font-size:14px;margin:4px 0 14px}section{display:flex;flex-direction:column;flex:1;min-width:0;position:relative}header,footer{padding:20px 30px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}footer{border-top:1px solid #BDC1CD}button,select{color:inherit;border:1px solid #bdc1cd;border-radius:6px;background:none;font:inherit;font-size:15px;padding:7px 14px;cursor:pointer}select,aside button{display:block;width:100%;text-align:left;margin:4px 0 14px}button.on,#play{background:#242633;color:#fff}button:hover,select:hover{border-color:#A6473B}input{accent-color:#A6473B;cursor:pointer}input[type=range]{flex:1;min-width:80px}#stage{position:relative;flex:1;min-height:0}canvas{position:absolute;width:100%;height:100%;touch-action:none}#readout{font-variant-numeric:tabular-nums;min-width:145px;color:#565E72;font-size:15px}details{border-top:1px solid #bdc1cd;padding:14px 0}summary{cursor:pointer;margin:0;font-size:16px}#catalog div{border-bottom:1px solid #bdc1cd;padding-top:10px}#hint{position:absolute;bottom:5px;left:24px;pointer-events:none;background:#F5F6F9ed;border-radius:4px;padding:2px 8px}#list{display:flex;gap:6px;flex-wrap:wrap}#menu{padding:5px 10px}aside[hidden]{display:none}
+@media(max-width:800px){aside{position:absolute;top:0;left:0;bottom:0;z-index:2;background:#f5f6f9;box-shadow:3px 0 20px #24263324;max-width:86vw}header,footer{padding:12px;gap:7px}h2{font-size:20px}button{font-size:14px;padding:5px 8px}#readout{font-size:14px}#hint{left:10px}#close{display:block!important}}
+</style>
+<main>
+<aside id="side"><button id="close" style="display:none">收起菜单</button><b>LABBENCH-HL　/　05</b><h1>多功能末端</h1>
+<label>空耗材<select id="kind"><option value="ep15">A　EP 管 1.5 mL</option><option value="ep20">A　EP 管 2.0 mL</option><option value="c15">B　离心管 15 mL</option><option value="c50">B　离心管 50 mL</option><option value="p96">A　96 孔板</option><option value="p384">A　384 孔板</option></select></label>
+<label>运动方向<select id="motion"><option>打开</option><option>合上</option></select></label>
+<label><input id="keep" type="checkbox"> 显示红色禁碰区</label>
+<p id="description"></p>
+<details open><summary>如何读图</summary><p>橙色为接触件或止挡，青色为结构件。拖动旋转，滚轮缩放。红色为穿透显示的保护体。运动按指定几何关系播放，未模拟卡扣弹性、螺纹啮合或力矩。</p></details>
+<details><summary>动作清单 · 35 项</summary><div id="catalog"></div></details>
+</aside>
+<section>
+<header><div style="display:flex;align-items:center;gap:12px"><button id="menu" aria-label="切换菜单">☰</button><h2 id="title"></h2></div><div id="list"><button id="solo">单看撬片</button><button id="near">接触特写</button><button id="head">完整夹头</button><button id="all">龙门全景</button></div></header>
+<div id="stage"><small id="hint">空件运动学演示　/　不代表实机验证</small></div>
+<footer><button id="play">播放</button><input id="bar" type="range" min="0" aria-label="动作进度"><span id="readout"></span><button id="reset">复位</button></footer>
+</section></main>
+<script>const [models,actions]=/*model*/;</script><script>/*bundle*/</script></html>
