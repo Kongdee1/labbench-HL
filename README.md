@@ -87,7 +87,7 @@ LabBench-HL 研究如何让机器人逐步接手实验室工作，从接收任�
 |---|---|---|
 | T03 工作站 | [v3](experiments/t03_water/v3/README.md) 在固定烧杯上串起取样、分配、称量、调整和排废 | 在 [V5.2 双端称量原型](experiments/t03_water/v5/README.md) 中补测偏位、接触假重和微量残留 |
 | T03 分配精度 | [P4.1](experiments/t03_precision/p4/README.md) 从工具已装料开始，正常条件下 25,000 次中有 24,998 次合格 | 检查两台参考仪表共同漂移时的误放行 |
-| T01 视觉分拣 | [第五轮补充实验](experiments/t01_dev/2026-12-31-r5.md) 无干扰开发场景完成 12/12，恢复第四轮全部 6 个历史失败条件 | 用新样本独立验证冻结的 v1 |
+| T01 视觉分拣 | [第五轮补充 v1 独立验证](experiments/t01_validation/r5/README.md)原图及四种干扰各 18/18，40% 遮挡 17/18 | 用开发样本检查漏检后的再次观测，保留[超时回放](experiments/t01_validation/r5/occlude40-failure.gif) |
 | 抓取、对接和末端工具 | [独立分支](docs/ROADMAP.md#contact)已有方销对接、空件取放和带弹片管架的开合仿真 | 复查贴壁、退让与回扣。分支未并入主线 |
 | 规格与设备接入 | [19 项规格复核](library/standards/review.csv)及[首台装配表](library/assemblies/dry-v0.csv)已建档，均待核 | 先定指尖开度、轴速和反馈语义，再审单盒任务与模拟设备回执 |
 

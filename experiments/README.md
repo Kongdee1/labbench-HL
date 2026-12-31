@@ -41,6 +41,7 @@
 - [抓稳判断](grip_check/README.md)记录夹指接触与抓取诊断。
 - 公开开发依次为[首轮定位](t01_dev/README.md)、[第二轮青色区域筛选](t01_dev/2026-12-31-r2.md)、[第三轮白带识别](t01_dev/2026-12-31-r3.md)、[第四轮颜色与误选](t01_dev/2026-12-31-r4.md)和[第五轮单区域白带](t01_dev/2026-12-31-r5.md)。
 - [第五轮交互对比](t01_dev/r5/index.html)和[复核说明](t01_dev/r5/REPLAY.md)分别保留主实验与补充实验。
+- [第五轮补充 v1 独立验证](t01_validation/r5/README.md)在 18 个新开局上分六种条件复核。保留[遮挡失败回放](t01_validation/r5/occlude40-failure.gif)。
 - [第三轮独立视觉验证](t01_validation/README.md)使用单独的[冻结方案](../validation/t01/README.md)，保留失败样本与[逐回合结果](t01_validation/2026-12-31-visual-v1/pairs.csv)。
 
 <a id="observed"></a>
