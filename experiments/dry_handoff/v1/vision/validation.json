@@ -1,0 +1,872 @@
+{
+  "nominal-01": {
+    "seed": 21985093647391,
+    "group": "nominal",
+    "start": "A"
+  },
+  "nominal-02": {
+    "seed": 20519552729784,
+    "group": "nominal",
+    "start": "B"
+  },
+  "nominal-03": {
+    "seed": 33956487854595,
+    "group": "nominal",
+    "start": "A"
+  },
+  "nominal-04": {
+    "seed": 32353099509481,
+    "group": "nominal",
+    "start": "B"
+  },
+  "nominal-05": {
+    "seed": 25520359879581,
+    "group": "nominal",
+    "start": "A"
+  },
+  "nominal-06": {
+    "seed": 24026956151230,
+    "group": "nominal",
+    "start": "B"
+  },
+  "nominal-07": {
+    "seed": 23116663512550,
+    "group": "nominal",
+    "start": "A"
+  },
+  "nominal-08": {
+    "seed": 29761987153433,
+    "group": "nominal",
+    "start": "B"
+  },
+  "nominal-09": {
+    "seed": 35095463157610,
+    "group": "nominal",
+    "start": "A"
+  },
+  "nominal-10": {
+    "seed": 29077162730155,
+    "group": "nominal",
+    "start": "B"
+  },
+  "nominal-11": {
+    "seed": 19374682430445,
+    "group": "nominal",
+    "start": "A"
+  },
+  "nominal-12": {
+    "seed": 24193614170070,
+    "group": "nominal",
+    "start": "B"
+  },
+  "nominal-13": {
+    "seed": 28893099630916,
+    "group": "nominal",
+    "start": "A"
+  },
+  "nominal-14": {
+    "seed": 35096643030092,
+    "group": "nominal",
+    "start": "B"
+  },
+  "nominal-15": {
+    "seed": 23501558917296,
+    "group": "nominal",
+    "start": "A"
+  },
+  "nominal-16": {
+    "seed": 20798382535105,
+    "group": "nominal",
+    "start": "B"
+  },
+  "nominal-17": {
+    "seed": 31809783822794,
+    "group": "nominal",
+    "start": "A"
+  },
+  "nominal-18": {
+    "seed": 18429521314933,
+    "group": "nominal",
+    "start": "B"
+  },
+  "nominal-19": {
+    "seed": 25764252147647,
+    "group": "nominal",
+    "start": "A"
+  },
+  "nominal-20": {
+    "seed": 34354023873844,
+    "group": "nominal",
+    "start": "B"
+  },
+  "nominal-21": {
+    "seed": 27692893682261,
+    "group": "nominal",
+    "start": "A"
+  },
+  "nominal-22": {
+    "seed": 32354663382417,
+    "group": "nominal",
+    "start": "B"
+  },
+  "nominal-23": {
+    "seed": 32791330981890,
+    "group": "nominal",
+    "start": "A"
+  },
+  "nominal-24": {
+    "seed": 24308725937790,
+    "group": "nominal",
+    "start": "B"
+  },
+  "nominal-25": {
+    "seed": 23625774268634,
+    "group": "nominal",
+    "start": "A"
+  },
+  "nominal-26": {
+    "seed": 22559059024693,
+    "group": "nominal",
+    "start": "B"
+  },
+  "nominal-27": {
+    "seed": 20884651225820,
+    "group": "nominal",
+    "start": "A"
+  },
+  "nominal-28": {
+    "seed": 26509969537932,
+    "group": "nominal",
+    "start": "B"
+  },
+  "nominal-29": {
+    "seed": 17987756793974,
+    "group": "nominal",
+    "start": "A"
+  },
+  "nominal-30": {
+    "seed": 32544575894647,
+    "group": "nominal",
+    "start": "B"
+  },
+  "vision-01": {
+    "seed": 25033675105140,
+    "group": "vision",
+    "start": "A"
+  },
+  "vision-02": {
+    "seed": 21298234837193,
+    "group": "vision",
+    "start": "B"
+  },
+  "vision-03": {
+    "seed": 28782980981653,
+    "group": "vision",
+    "start": "A"
+  },
+  "vision-04": {
+    "seed": 29169236636360,
+    "group": "vision",
+    "start": "B"
+  },
+  "vision-05": {
+    "seed": 33331384076589,
+    "group": "vision",
+    "start": "A"
+  },
+  "vision-06": {
+    "seed": 23975950291150,
+    "group": "vision",
+    "start": "B"
+  },
+  "vision-07": {
+    "seed": 27359120339331,
+    "group": "vision",
+    "start": "A"
+  },
+  "vision-08": {
+    "seed": 30046195290692,
+    "group": "vision",
+    "start": "B"
+  },
+  "vision-09": {
+    "seed": 23429050906314,
+    "group": "vision",
+    "start": "A"
+  },
+  "vision-10": {
+    "seed": 31980921823554,
+    "group": "vision",
+    "start": "B"
+  },
+  "vision-11": {
+    "seed": 18476308257658,
+    "group": "vision",
+    "start": "A"
+  },
+  "vision-12": {
+    "seed": 18526653105038,
+    "group": "vision",
+    "start": "B"
+  },
+  "vision-13": {
+    "seed": 25178453812439,
+    "group": "vision",
+    "start": "A"
+  },
+  "vision-14": {
+    "seed": 21876484377663,
+    "group": "vision",
+    "start": "B"
+  },
+  "vision-15": {
+    "seed": 34082656950527,
+    "group": "vision",
+    "start": "A"
+  },
+  "vision-16": {
+    "seed": 29581485254418,
+    "group": "vision",
+    "start": "B"
+  },
+  "vision-17": {
+    "seed": 30464265012715,
+    "group": "vision",
+    "start": "A"
+  },
+  "vision-18": {
+    "seed": 31007323307368,
+    "group": "vision",
+    "start": "B"
+  },
+  "vision-19": {
+    "seed": 26615514706251,
+    "group": "vision",
+    "start": "A"
+  },
+  "vision-20": {
+    "seed": 26512739748046,
+    "group": "vision",
+    "start": "B"
+  },
+  "vision-21": {
+    "seed": 22753962871257,
+    "group": "vision",
+    "start": "A"
+  },
+  "vision-22": {
+    "seed": 26447673255893,
+    "group": "vision",
+    "start": "B"
+  },
+  "vision-23": {
+    "seed": 25330776581837,
+    "group": "vision",
+    "start": "A"
+  },
+  "vision-24": {
+    "seed": 32664875165280,
+    "group": "vision",
+    "start": "B"
+  },
+  "vision-25": {
+    "seed": 28515359592397,
+    "group": "vision",
+    "start": "A"
+  },
+  "vision-26": {
+    "seed": 28583997553539,
+    "group": "vision",
+    "start": "B"
+  },
+  "vision-27": {
+    "seed": 31328435442535,
+    "group": "vision",
+    "start": "A"
+  },
+  "vision-28": {
+    "seed": 28030229447209,
+    "group": "vision",
+    "start": "B"
+  },
+  "vision-29": {
+    "seed": 20373228872551,
+    "group": "vision",
+    "start": "A"
+  },
+  "vision-30": {
+    "seed": 26703283970301,
+    "group": "vision",
+    "start": "B"
+  },
+  "mechanical-01": {
+    "seed": 18183190728184,
+    "group": "mechanical",
+    "start": "A"
+  },
+  "mechanical-02": {
+    "seed": 33725621310823,
+    "group": "mechanical",
+    "start": "B"
+  },
+  "mechanical-03": {
+    "seed": 33668393704298,
+    "group": "mechanical",
+    "start": "A"
+  },
+  "mechanical-04": {
+    "seed": 31491858270175,
+    "group": "mechanical",
+    "start": "B"
+  },
+  "mechanical-05": {
+    "seed": 33353528018459,
+    "group": "mechanical",
+    "start": "A"
+  },
+  "mechanical-06": {
+    "seed": 30935350180684,
+    "group": "mechanical",
+    "start": "B"
+  },
+  "mechanical-07": {
+    "seed": 29717785631645,
+    "group": "mechanical",
+    "start": "A"
+  },
+  "mechanical-08": {
+    "seed": 22199394988266,
+    "group": "mechanical",
+    "start": "B"
+  },
+  "mechanical-09": {
+    "seed": 28245098684496,
+    "group": "mechanical",
+    "start": "A"
+  },
+  "mechanical-10": {
+    "seed": 27114167515229,
+    "group": "mechanical",
+    "start": "B"
+  },
+  "mechanical-11": {
+    "seed": 30674276687038,
+    "group": "mechanical",
+    "start": "A"
+  },
+  "mechanical-12": {
+    "seed": 33423981058556,
+    "group": "mechanical",
+    "start": "B"
+  },
+  "mechanical-13": {
+    "seed": 23308782012336,
+    "group": "mechanical",
+    "start": "A"
+  },
+  "mechanical-14": {
+    "seed": 18206021946294,
+    "group": "mechanical",
+    "start": "B"
+  },
+  "mechanical-15": {
+    "seed": 25080662019539,
+    "group": "mechanical",
+    "start": "A"
+  },
+  "mechanical-16": {
+    "seed": 19309199373079,
+    "group": "mechanical",
+    "start": "B"
+  },
+  "mechanical-17": {
+    "seed": 33090087398392,
+    "group": "mechanical",
+    "start": "A"
+  },
+  "mechanical-18": {
+    "seed": 24452976360001,
+    "group": "mechanical",
+    "start": "B"
+  },
+  "mechanical-19": {
+    "seed": 30136395346366,
+    "group": "mechanical",
+    "start": "A"
+  },
+  "mechanical-20": {
+    "seed": 28260417525114,
+    "group": "mechanical",
+    "start": "B"
+  },
+  "mechanical-21": {
+    "seed": 20864186248447,
+    "group": "mechanical",
+    "start": "A"
+  },
+  "mechanical-22": {
+    "seed": 26362405168266,
+    "group": "mechanical",
+    "start": "B"
+  },
+  "mechanical-23": {
+    "seed": 22017727232907,
+    "group": "mechanical",
+    "start": "A"
+  },
+  "mechanical-24": {
+    "seed": 29745946600045,
+    "group": "mechanical",
+    "start": "B"
+  },
+  "mechanical-25": {
+    "seed": 31159341898769,
+    "group": "mechanical",
+    "start": "A"
+  },
+  "mechanical-26": {
+    "seed": 24006160619332,
+    "group": "mechanical",
+    "start": "B"
+  },
+  "mechanical-27": {
+    "seed": 27261691308409,
+    "group": "mechanical",
+    "start": "A"
+  },
+  "mechanical-28": {
+    "seed": 27082041698729,
+    "group": "mechanical",
+    "start": "B"
+  },
+  "mechanical-29": {
+    "seed": 33986413058616,
+    "group": "mechanical",
+    "start": "A"
+  },
+  "mechanical-30": {
+    "seed": 26748033842834,
+    "group": "mechanical",
+    "start": "B"
+  },
+  "occupied-01": {
+    "seed": 32349134963066,
+    "group": "occupied",
+    "start": "A"
+  },
+  "occupied-02": {
+    "seed": 28632076043372,
+    "group": "occupied",
+    "start": "B"
+  },
+  "occupied-03": {
+    "seed": 17785451142713,
+    "group": "occupied",
+    "start": "A"
+  },
+  "occupied-04": {
+    "seed": 34412089870599,
+    "group": "occupied",
+    "start": "B"
+  },
+  "occupied-05": {
+    "seed": 23176012680458,
+    "group": "occupied",
+    "start": "A"
+  },
+  "occupied-06": {
+    "seed": 24233228947816,
+    "group": "occupied",
+    "start": "B"
+  },
+  "occupied-07": {
+    "seed": 29615994951138,
+    "group": "occupied",
+    "start": "A"
+  },
+  "occupied-08": {
+    "seed": 29480078470572,
+    "group": "occupied",
+    "start": "B"
+  },
+  "occupied-09": {
+    "seed": 24745605421110,
+    "group": "occupied",
+    "start": "A"
+  },
+  "occupied-10": {
+    "seed": 28143469298657,
+    "group": "occupied",
+    "start": "B"
+  },
+  "occupied-11": {
+    "seed": 21755139974012,
+    "group": "occupied",
+    "start": "A"
+  },
+  "occupied-12": {
+    "seed": 30715510076551,
+    "group": "occupied",
+    "start": "B"
+  },
+  "occupied-13": {
+    "seed": 27994482314962,
+    "group": "occupied",
+    "start": "A"
+  },
+  "occupied-14": {
+    "seed": 30785666906787,
+    "group": "occupied",
+    "start": "B"
+  },
+  "occupied-15": {
+    "seed": 28677401569110,
+    "group": "occupied",
+    "start": "A"
+  },
+  "occupied-16": {
+    "seed": 24902782095857,
+    "group": "occupied",
+    "start": "B"
+  },
+  "occupied-17": {
+    "seed": 33847918945274,
+    "group": "occupied",
+    "start": "A"
+  },
+  "occupied-18": {
+    "seed": 22271914932790,
+    "group": "occupied",
+    "start": "B"
+  },
+  "occupied-19": {
+    "seed": 19639371783631,
+    "group": "occupied",
+    "start": "A"
+  },
+  "occupied-20": {
+    "seed": 26015406505592,
+    "group": "occupied",
+    "start": "B"
+  },
+  "occupied-21": {
+    "seed": 33122130198934,
+    "group": "occupied",
+    "start": "A"
+  },
+  "occupied-22": {
+    "seed": 24394286375207,
+    "group": "occupied",
+    "start": "B"
+  },
+  "occupied-23": {
+    "seed": 27102524262075,
+    "group": "occupied",
+    "start": "A"
+  },
+  "occupied-24": {
+    "seed": 28689158384377,
+    "group": "occupied",
+    "start": "B"
+  },
+  "occupied-25": {
+    "seed": 34462378332553,
+    "group": "occupied",
+    "start": "A"
+  },
+  "occupied-26": {
+    "seed": 30338994559438,
+    "group": "occupied",
+    "start": "B"
+  },
+  "occupied-27": {
+    "seed": 27854206576745,
+    "group": "occupied",
+    "start": "A"
+  },
+  "occupied-28": {
+    "seed": 20827174804688,
+    "group": "occupied",
+    "start": "B"
+  },
+  "occupied-29": {
+    "seed": 32152627761156,
+    "group": "occupied",
+    "start": "A"
+  },
+  "occupied-30": {
+    "seed": 34188368665880,
+    "group": "occupied",
+    "start": "B"
+  },
+  "wrong-01": {
+    "seed": 34673076562112,
+    "group": "wrong",
+    "start": "A"
+  },
+  "wrong-02": {
+    "seed": 18406190114046,
+    "group": "wrong",
+    "start": "B"
+  },
+  "wrong-03": {
+    "seed": 25165036429907,
+    "group": "wrong",
+    "start": "A"
+  },
+  "wrong-04": {
+    "seed": 34645020061991,
+    "group": "wrong",
+    "start": "B"
+  },
+  "wrong-05": {
+    "seed": 31076806325631,
+    "group": "wrong",
+    "start": "A"
+  },
+  "wrong-06": {
+    "seed": 18025907926196,
+    "group": "wrong",
+    "start": "B"
+  },
+  "wrong-07": {
+    "seed": 35123964773609,
+    "group": "wrong",
+    "start": "A"
+  },
+  "wrong-08": {
+    "seed": 17824840464724,
+    "group": "wrong",
+    "start": "B"
+  },
+  "wrong-09": {
+    "seed": 33303517852250,
+    "group": "wrong",
+    "start": "A"
+  },
+  "wrong-10": {
+    "seed": 29778258979417,
+    "group": "wrong",
+    "start": "B"
+  },
+  "wrong-11": {
+    "seed": 20775084786698,
+    "group": "wrong",
+    "start": "A"
+  },
+  "wrong-12": {
+    "seed": 27230571825951,
+    "group": "wrong",
+    "start": "B"
+  },
+  "bystander-01": {
+    "seed": 20130446912378,
+    "group": "bystander",
+    "start": "A"
+  },
+  "bystander-02": {
+    "seed": 19303107940668,
+    "group": "bystander",
+    "start": "B"
+  },
+  "bystander-03": {
+    "seed": 33341016452002,
+    "group": "bystander",
+    "start": "A"
+  },
+  "bystander-04": {
+    "seed": 23337164668279,
+    "group": "bystander",
+    "start": "B"
+  },
+  "bystander-05": {
+    "seed": 24996967007488,
+    "group": "bystander",
+    "start": "A"
+  },
+  "bystander-06": {
+    "seed": 21290658901257,
+    "group": "bystander",
+    "start": "B"
+  },
+  "bystander-07": {
+    "seed": 34879121119505,
+    "group": "bystander",
+    "start": "A"
+  },
+  "bystander-08": {
+    "seed": 31274505414240,
+    "group": "bystander",
+    "start": "B"
+  },
+  "bystander-09": {
+    "seed": 25020375372536,
+    "group": "bystander",
+    "start": "A"
+  },
+  "bystander-10": {
+    "seed": 25415685167670,
+    "group": "bystander",
+    "start": "B"
+  },
+  "bystander-11": {
+    "seed": 32186067530979,
+    "group": "bystander",
+    "start": "A"
+  },
+  "bystander-12": {
+    "seed": 30738900688699,
+    "group": "bystander",
+    "start": "B"
+  },
+  "dim-01": {
+    "seed": 28001259959886,
+    "group": "vision",
+    "start": "A"
+  },
+  "dim-02": {
+    "seed": 24705231874162,
+    "group": "vision",
+    "start": "B"
+  },
+  "dim-03": {
+    "seed": 24288636998894,
+    "group": "vision",
+    "start": "A"
+  },
+  "dim-04": {
+    "seed": 28610538536439,
+    "group": "vision",
+    "start": "B"
+  },
+  "dim-05": {
+    "seed": 30475776836606,
+    "group": "vision",
+    "start": "A"
+  },
+  "dim-06": {
+    "seed": 22512898710927,
+    "group": "vision",
+    "start": "B"
+  },
+  "dim-07": {
+    "seed": 34528221858991,
+    "group": "vision",
+    "start": "A"
+  },
+  "dim-08": {
+    "seed": 27302148676201,
+    "group": "vision",
+    "start": "B"
+  },
+  "dim-09": {
+    "seed": 29715481339652,
+    "group": "vision",
+    "start": "A"
+  },
+  "dim-10": {
+    "seed": 29728028528502,
+    "group": "vision",
+    "start": "B"
+  },
+  "dim-11": {
+    "seed": 22361045836075,
+    "group": "vision",
+    "start": "A"
+  },
+  "dim-12": {
+    "seed": 19564791089978,
+    "group": "vision",
+    "start": "B"
+  },
+  "dim-13": {
+    "seed": 20681112603270,
+    "group": "vision",
+    "start": "A"
+  },
+  "dim-14": {
+    "seed": 19705844116315,
+    "group": "vision",
+    "start": "B"
+  },
+  "dim-15": {
+    "seed": 23746677062349,
+    "group": "vision",
+    "start": "A"
+  },
+  "dim-16": {
+    "seed": 18949448938045,
+    "group": "vision",
+    "start": "B"
+  },
+  "dim-17": {
+    "seed": 30177932942708,
+    "group": "vision",
+    "start": "A"
+  },
+  "dim-18": {
+    "seed": 25317425174645,
+    "group": "vision",
+    "start": "B"
+  },
+  "dim-19": {
+    "seed": 30674970421986,
+    "group": "vision",
+    "start": "A"
+  },
+  "dim-20": {
+    "seed": 31191958527488,
+    "group": "vision",
+    "start": "B"
+  },
+  "dim-21": {
+    "seed": 28794066324999,
+    "group": "vision",
+    "start": "A"
+  },
+  "dim-22": {
+    "seed": 29787737427686,
+    "group": "vision",
+    "start": "B"
+  },
+  "dim-23": {
+    "seed": 24007483114956,
+    "group": "vision",
+    "start": "A"
+  },
+  "dim-24": {
+    "seed": 21550574981997,
+    "group": "vision",
+    "start": "B"
+  },
+  "dim-25": {
+    "seed": 25252543811518,
+    "group": "vision",
+    "start": "A"
+  },
+  "dim-26": {
+    "seed": 30938719286702,
+    "group": "vision",
+    "start": "B"
+  },
+  "dim-27": {
+    "seed": 30246139464098,
+    "group": "vision",
+    "start": "A"
+  },
+  "dim-28": {
+    "seed": 27509079302258,
+    "group": "vision",
+    "start": "B"
+  },
+  "dim-29": {
+    "seed": 22608012785226,
+    "group": "vision",
+    "start": "A"
+  },
+  "dim-30": {
+    "seed": 32836148697784,
+    "group": "vision",
+    "start": "B"
+  }
+}
