@@ -1,0 +1,20 @@
+编号,部件编号,阶段,负责人角色,问题,处置,关闭所需证据,状态,来源
+S01,gantry xy300,首台,机械负责人,抓放三轴龙门与 T03 平面模组的行程及安装基准不同,首台按目标工位选型并保留两套配置,具体型号安装图和覆盖全部目标位的行程与干涉核算,未核,library/review-v1.json library/instruments/v1.json docs/HARDWARE_SPEC.md
+S02,ep15 ep15-open,容器,耗材负责人,管身与带盖总高口径不同且两版锥段尺寸不一致,分开记录开口和带盖外形并标记锥段估值,同一货号的尺寸图和注明测量基准的实测记录,未核,library/review-v1.json library/parts/v1.json
+S03,gripper ehmd interface78,设备,末端机构负责人,搬运和旋盖夹爪的安装孔系与定位板未匹配,分别登记安装方案并核对换装条件,两套装配图及孔系和夹指净空复核记录,未核,library/review-v1.json library/instruments/v1.json library/parts/v1.json
+S04,dispenser zeus,设备,设备集成负责人,B 站示意模型与 ZEUS 整机及工具外形不同,按具体机型和工具组合分开核查运动空间,厂家外形图与各组合的行程和干涉复核表,未核,library/review-v1.json library/instruments/v1.json
+S05,rack fork bridge tray car,多层,结构负责人,货架与伸叉交接机构的强度和锁止尚无依据,将示意尺寸与制造尺寸分开并核对承载路径,装配公差图及导轨承载、挠度与锁止评审记录,未核,library/review-v1.json library/parts/v1.json library/instruments/v1.json
+S06,gl100 gl250 gl500,仓储,耗材负责人,三款瓶的目录高度均为无盖无倾倒环尺寸,按瓶身与盖环组合建档并暂停内衬定型,对应货号图纸与含盖总高、瓶肩及外径实测记录,未核,library/review-v1.json library/parts/v1.json
+S07,inspire linq fluent,布局,系统架构负责人,厂商案例仅说明布局与执行器分工,单列参考案例并标明可借鉴部分和未采用接口,来源与设计取舍表及实际入选设备的独立接口依据,未核,library/review-v1.json library/instruments/v1.json docs/architecture/README.md
+S08,qc001 wrist interface78,设备,机械负责人,快换器与腕部传感器同外径但孔系和载荷路径待核,将快换器和传感器分项核对并审查定位板,安装图及组合厚度、紧固方式和载荷核算记录,未核,library/review-v1.json library/instruments/v1.json library/parts/v1.json
+S09,tal221 wxs gl500,设备,计量负责人,演示中仅瓶内水的质量已超过固定秤的 220 g 量程,区分工具秤和固定秤并排除该整瓶称量组合,含容器与夹具的总载荷表及超量程组合拒绝记录,未核,library/review-v1.json library/instruments/v1.json library/parts/v1.json
+S10,thief qh008,设备,设备集成负责人,取粉杆与专瓶针阀属于不同给料方案,分别登记接口和补给约束并保留历史版本,两案接口图、约束对照和选用或排除理由,未核,library/review-v1.json library/instruments/v1.json
+S11,rocker4 blade5,设备,末端机构负责人,接触分支的侧轴摇臂和固定撬头安装方式及自由度不同,分版本保留两种末端并分别复核,各版装配图、运动范围和干涉检查结果,未核,library/review-v1.json library/parts/v1.json library/README.md
+S12,p96 p384 gripper,整板,末端机构负责人,主线最大指间距 72 mm 小于两板的标称短边 85.48 mm,排除主线夹爪跨整板外缘直夹并另评夹具或托具,板件实测夹持面、有效开度及空板取放与退出记录,未核,docs/HARDWARE_SPEC.md library/parts/v1.json library/instruments/v1.json
+S13,gantry gripper wrist,首台,控制负责人,候选龙门暂列 Z 轴最高速度 20 mm/s 而主线目标变化上限为 150 mm/s 且仿真执行器力与实物反馈未对齐,分别核查目标变化率与实际速度并逐通道核对反馈来源,型号规格书、同时间轴指令与实测轨迹及力反馈单位与标定记录,未核,docs/HARDWARE_SPEC.md library/instruments/v1.json labbench/sim.py
+S14,tray gl100 gl250 gl500 p96 p384,多层,仓储接口负责人,150 × 150 mm 方托与板式底面不同且 GL 45 螺纹不能确定含盖外形,按瓶托与板式载具分族并引用 S06 的含盖尺寸,两族定位图及含盖总高、侧向伸出和全程净空复核表,未核,library/parts/v1.json library/review-v1.json docs/architecture/README.md
+S15,tray fork car,多层,机械负责人,托盘支脚收叉撞转盘且原尺寸整程0/15,联合修改支脚和安装结构并重验回中与换向,装配图及全程扫掠净空和同路线接触复核,未核,library/review-v2.json experiments/multilevel/v2/sweep.json
+S16,car fork,多层,结构负责人,下移对照加重转盘和横梁外廓重叠,核对轴承座及横梁开孔并保留原尺寸对照,实际截面图及安装净空报告,未核,library/review-v2.json experiments/multilevel/v2/test_contact.py
+S17,fork,多层,结构负责人,伸缩节简化截面重叠,核对嵌套和导向结构,可装配截面图及全行程检查,未核,library/review-v2.json experiments/multilevel/v2/test_contact.py
+S18,car rack,多层,机械负责人,导轨与滑块外廓重叠,区分导向配合与实物干涉,安装槽与滑块剖面及运动检查,未核,library/review-v2.json experiments/multilevel/v1/model.js
+S19,tray bridge gl100 gl250 gl500,多层,仓储接口负责人,侧向扰动下瓶体失稳,分瓶型验证内衬支撑与侧向约束,总质量与重心及摩擦依据和侧向扰动对照,未核,library/review-v2.json experiments/multilevel/v2/checks.json

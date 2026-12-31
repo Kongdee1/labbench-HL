@@ -1,8 +1,10 @@
-# LabBench-HL 项目规范与首期边界
+# LabBench-HL 项目定位与研究边界
 
-研究目标是让编程代理依据随机物理实验反馈改进显式控制程序。首个正式课题为 [T03 自适应固液称量与交付](t03/README.md)，以指定容器收到的净质量和交付身份为准。前期 T01 工作台验证了接触与运动。后续 [T01-dev-1](BENCHMARK.md) 已单列公开开发判分和[五轮开发搜索](../experiments/t01_dev/2026-12-31-r5.md)。[第三轮的独立验证](../experiments/t01_validation/README.md)仅适用于当时的冻结策略。
+LabBench-HL 的长期目标是让自动化系统承担实验室的日常工作。系统接收带约束的工单，核对库存和设备，安排搬运、计量与处理，交付可追溯的结果，并处理归位、补给、回收和异常。每次扩大范围，都要说明仍由人承担的工作和接管条件。
 
-[研究问题](#research) · [系统分工](#architecture) · [学习流程](#loop) · [交付边界](#limits) · [来源](#sources)
+研究上，用随机物理仿真检验编程代理能否通过实验反馈改进显式控制程序。近期优先独立验证 [T01 分拣](BENCHMARK.md)，规划[首台干式样机](transfer/README.md)。[T03](t03/README.md)保留为首个正式称量课题，继续验证净交付与身份。两项分别判分。
+
+[系统路线](ROADMAP.md) · [研究问题](#research) · [系统分工](#architecture) · [学习流程](#loop) · [交付边界](#limits) · [来源](#sources)
 
 <a id="research"></a>
 
@@ -29,6 +31,8 @@
 
 [api.py](../labbench/api.py) 定义公共观测、动作与环境契约。[sim.py](../labbench/sim.py) 在 CPU 上推进刚体接触和关节动力学。[task.py](../labbench/task.py) 独立声明任务与评估接口。刚体仿真不依赖 CUDA，图像及窗口需要可用的 OpenGL 上下文。
 
+[设备接入](integration/README.md)由适配器核对设备能力与回执。[仓储与调度](architecture/STORAGE.md)维护物件、载具、位置和操作权。[部件统一](../library/standards/README.md)维护装配兼容证据。上述接口尚在规划。
+
 [水样工作站](../experiments/t03_water/README.md) 已将[质量守恒模型](../labbench/gravimetry.py)与三轴运动、液滴下落和模拟称量结合。[第三轮仿真](../experiments/t03_water/v3/README.md)加入双路称量复核。相对压差是取样延迟的合成信号，实际压差与流量的关系和仪器误差仍需标定。
 
 <a id="loop"></a>
@@ -39,9 +43,9 @@
 
 <a id="limits"></a>
 
-## M0 和 M1 交付到哪里
+## 最初的 M0 和 M1 交付到哪里
 
-M0 交付需求存档、参考项目记录、目录和接口约定。M1 交付 XYZ 龙门、平行夹指、两种自由刚体、双色双槽样品架、种子重置、步进、相机和键盘窗口。只在公开开发场景检查物理行为。没有策略搜索、正式评分器、网络前端或硬件执行。仓库自身的开源许可证待项目所有者选择。
+M0 交付需求存档、参考项目记录、目录和接口约定。M1 交付 XYZ 龙门、平行夹指、两种自由刚体、双色双槽样品架、种子重置、步进、相机和键盘窗口。只在公开开发场景检查物理行为。最初两阶段不含策略搜索、正式评分器、网络前端或硬件执行。后来的开发判分与搜索记录见[研究里程碑](ROADMAP.md#milestones)。仓库自身的开源许可证待项目所有者选择。
 
 <a id="sources"></a>
 
@@ -49,4 +53,5 @@ M0 交付需求存档、参考项目记录、目录和接口约定。M1 交付 X
 
 - [PROJECT_BRIEF.md 第 1、3–6、12–14 节](sources/PROJECT_BRIEF.md) 保留用户原始文件 Pasted text.txt 的内容。
 - [AGENTS.md](../AGENTS.md) 规定权限、实验记录与物理安全边界。
+- [ROADMAP.md](ROADMAP.md) 与[实验索引](../experiments/README.md)记录最新研究范围和证据。
 - [REFERENCES.md](REFERENCES.md) 记录选择依赖的依据与复现限制。

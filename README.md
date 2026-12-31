@@ -1,8 +1,10 @@
-# LabBench-HL · 实验室机器人研究计划与仿真进展
+# LabBench-HL · 从单盒搬运到自动化实验室
 
-假设机器人要从指定来源取水，向指定烧杯交付 1,000 mg。它要找对容器、把杯子放稳、取水并分配，还要判断什么时候该补加、回吸或停机。称量完成后，下一步是把这只杯子送到指定的混匀工位，处理后取回，并把检测结果记到正确的杯号下。
+LabBench-HL 研究如何让机器人逐步接手实验室工作，从接收任务、备料和搬运，到设备操作、质量复核、结果归档和清场。核心方法是启发式学习（HL）。编程代理根据仿真失败改进可读的控制程序，运行时只用获准的传感器信号。独立评估者在程序冻结后检查新场景。
 
-换一台秤、改变工位布局，原来的程序还能做对吗？LabBench-HL 用随机仿真研究这个问题。这里的启发式学习（HL）以可读的控制程序为模型。编程代理根据失败记录改进控制程序，运行时机器人只读取允许的传感器信号。程序冻结后，由独立评估者检查结果。各环节目前分开验证，尚未完成整站联调或实物实验。
+**近期先验证一件事。** 机器人能否把一个带标识的空盒送到指定位置，遇到占位就停下，并在另一次任务中取回同一件？建议先在仿真中验证，再用相同部件搭建首台样机，比较同一程序的表现。现有 T01 分拣和 T03 称量继续分开验证。整站联调与实机试验尚未完成。
+
+[图解总规划](docs/plan/index.html) · [六阶段路线与任务证据](docs/ROADMAP.md) · [首台样机](docs/transfer/README.md) · [部件统一 STD-01](library/standards/README.md) · [设备接入](docs/integration/README.md) · [仓储与布局](docs/architecture/STORAGE.md)
 
 [三车接触回放](experiments/multilevel/v2/index.html) · [五层三维仿真](experiments/multilevel/v1/index.html) · [器材库](library/README.md) · [场景](#watch) · [任务拆分](#tasks) · [称量之后](#operations) · [基础操作清单](docs/OPERATIONS.md) · [多层实验室](#architecture) · [当前进度](#now) · [待办清单](TODO.md) · [初始化](#start) · [目录说明](#docs)
 
@@ -10,6 +12,8 @@
 <a id="先看一次称量决策"></a>
 
 ## 如何看一次固液取样与转移？
+
+以模拟取水为例，机器人要向指定烧杯交付 1,000 mg，判断是否需要调整或停机。后续还要把杯子送到混匀工位并取回，将检测结果记到正确的杯号下。以下原型分别展示其中几个环节。
 
 [打开 V5.2 三维工作站](experiments/t03_water/v5/index.html) · [观看 47 秒甘油双头对照视频](experiments/t03_water/v5/transfer.mp4) · [耗时、排废与故障报告](experiments/t03_water/v5/README.md) · [v4 对照](experiments/t03_water/v4/README.md)
 
@@ -41,7 +45,7 @@
 
 ## 称量之后，机器人还要会做什么？
 
-**先把「放入机器」简化为在更大的工作区里定点放置。** 例如从称量区 A 拿起指定容器，送到混匀区 B。旁边的 C 即使空着也不能放错。第一版只验证放稳、松爪和退出，另测取回。后续再加入设备的门、托盘和运行状态。
+**先验证指定位置的放置和取回。** 从[单桌小盒](docs/transfer/README.md)扩展到跨工位搬运。例如从称量区 A 拿起指定容器，送到混匀区 B。旁边的 C 即使空着也不能放错。第一版只验证放稳、松爪和退出，另测取回。后续再加入设备的门、托盘和运行状态。
 
 | 后续研究场景 | 要拆开的动作 | 重点检查 |
 |---|---|---|
@@ -77,14 +81,15 @@
 
 ## 目前在做什么？
 
-截至 2026-12-31，主线是 T03 称量与交付。工作站在扩展接收容器和模拟材料，计量实验在检查多台仪表同时失准的情况。机械专项和视觉分拣分别验证机器人能否摆好容器、选对目标。
+截至 2026-12-31，T01 已具备在原平台继续独立验证的条件，T03 是称量研究主线。首台样机仍处于选型和验收规划阶段。多层运输须先解决[原尺寸整程 0/15 的干涉问题](experiments/multilevel/v2/README.md#results)。
 
 | 工作方向 | 已有证据 | 接下来 |
 |---|---|---|
 | T03 工作站 | [v3](experiments/t03_water/v3/README.md) 在固定烧杯上串起取样、分配、称量、调整和排废 | 在 [V5.2 双端称量原型](experiments/t03_water/v5/README.md) 中补测偏位、接触假重和微量残留 |
 | T03 分配精度 | [P4.1](experiments/t03_precision/p4/README.md) 从工具已装料开始，正常条件下 25,000 次中有 24,998 次合格 | 检查两台参考仪表共同漂移时的误放行 |
 | T01 视觉分拣 | [第五轮补充实验](experiments/t01_dev/2026-12-31-r5.md) 无干扰开发场景完成 12/12，恢复第四轮全部 6 个历史失败条件 | 用新样本独立验证冻结的 v1 |
-| 抓取、对接和末端工具 | [独立分支记录](docs/ROADMAP.md#contact)包含方销对接、空管与孔板取放仿真和开合盖几何检查 | 复查贴壁失败和工具间隙。相关实现尚未并入主线 |
+| 抓取、对接和末端工具 | [独立分支](docs/ROADMAP.md#contact)已有方销对接、空件取放和带弹片管架的开合仿真 | 复查贴壁、退让与回扣。分支未并入主线 |
+| 规格与设备接入 | [19 项规格复核](library/standards/review.csv)及[首台装配表](library/assemblies/dry-v0.csv)已建档，均待核 | 先定指尖开度、轴速和反馈语义，再审单盒任务与模拟设备回执 |
 
 **[按优先级查看待办与验收条件](TODO.md)** · [全部实验和版本](experiments/README.md) · [P4.1 五页报告](experiments/t03_precision/p4/output/pdf/T03-P4.pdf) · [42 个计量回放](experiments/t03_precision/p4/index.html) · [第五轮白带对比](experiments/t01_dev/r5/index.html)
 
@@ -126,7 +131,7 @@ python3 -m venv .venv
 
 | 目录 | 内容 |
 |---|---|
-| [library/](library/README.md) | [零件](library/parts/v1.json)、[器械](library/instruments/v1.json)、[三维构件](library/models/v1.js)和[待核差异](library/review-v1.json) |
+| [library/](library/README.md) | [选型与复核](library/standards/README.md)、[装配](library/assemblies/dry-v0.csv)、[零件](library/parts/v1.json)、[器械](library/instruments/v1.json)、[三维构件](library/models/v1.js)和[待核差异](library/review-v1.json) |
 | [docs/](docs/README.md) · [assets/](assets/) | 研究方案、接口规范、原始需求和公共图片 |
 | [labbench/](labbench/) · [configs/](configs/) | 仿真环境、传感器与动作接口、依赖约束 |
 | [policies/](policies/README.md) · [discovery/](discovery/README.md) | 授权策略、搜索程序和每轮开发计划 |
@@ -135,4 +140,4 @@ python3 -m venv .venv
 | [experiments/](experiments/README.md) | 按课题和版本归档的方案、结果、报告及回放 |
 | [results/](results/README.md) | 本机生成的运行数据，按基线、开发、验证和导出分开存放 |
 
-研究目标见[项目规范](docs/PROJECT_SPEC.md)。开始修改前先读[协作规则](AGENTS.md)及[评估边界](docs/BENCHMARK.md)。硬件操作须另行授权，详见[实物接入条件](docs/HARDWARE_SPEC.md#hardware)。
+规划文件与后续课题的归档位置见[目录约定](docs/README.md#filing)。研究目标见[项目规范](docs/PROJECT_SPEC.md)。开始修改前先读[协作规则](AGENTS.md)及[评估边界](docs/BENCHMARK.md)。硬件操作须另行授权，详见[实物接入条件](docs/HARDWARE_SPEC.md#hardware)。

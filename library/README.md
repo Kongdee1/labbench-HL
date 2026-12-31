@@ -2,13 +2,13 @@
 
 截至 2026-12-31，首版收录 18 项零件与耗材、18 项器械与结构参考。**36 项均为暂用，未确认采购型号、接口或装配方案。** 这里统一编号、单位、来源和模型入口。实际采用哪一件，要和具体安装结构一起确认。
 
-[使用方法](#use) · [分类](#items) · [冲突](#review) · [来源](#sources) · [五层原型](../experiments/multilevel/v1/README.md)
+[STD-01 部件与耗材统一](standards/README.md) · [19 项复核队列](standards/review.csv) · [首台装配表](assemblies/dry-v0.csv) · [使用方法](#use) · [分类](#items) · [冲突](#review) · [来源](#sources) · [五层原型](../experiments/multilevel/v1/README.md)
 
 <a id="use"></a>
 
 ## 新任务如何复用已有部件？
 
-1. 建模者先查[零件表](parts/v1.json)和[器械表](instruments/v1.json)，选定版本和编号，再检查[冲突记录](review-v1.json)。五层原型内的“器材与冲突”可离线展开全部记录。
+1. 建模者先查[零件表](parts/v1.json)和[器械表](instruments/v1.json)，选定版本和编号，再检查[初版冲突](review-v1.json)、[接触复核](review-v2.json)与[处置队列](standards/review.csv)。五层原型内的“器材与冲突”可离线展开全部记录。
 2. 规格来自条目的 `spec`。机械尺寸和行程默认 mm，速度 mm/s，质量 g，力 N，扭矩 N·m。体积、毫克分度等例外以字段后缀为准。旧图纸的轴序保留在来源中，安装时单独记录坐标变换。
 3. 新模型优先复用[三维构件](models/v1.js)。目前可生成无盖瓶、接收杯和托盘。其余条目只保留规格、来源或原理说明。五层架和专用工位的装配关系见[模型](../experiments/multilevel/v1/model.js)。
 4. 如果同名对象存在不同取值，保留原记录，按配置或版本另设编号，在冲突表中记录差异、影响和待核依据。历史实验仍读取原版本。
@@ -16,7 +16,7 @@
 
 <a id="items"></a>
 
-## 两个目录分别放什么？
+## 零件和器械分别如何编号？
 
 | 目录与编号 | 用途和边界 |
 |---|---|

@@ -2,7 +2,7 @@
 
 当前仅有仿真后端。以下数值来自模型配置，不能直接用于实物。真实运动需要操作员明确授权，并通过独立的安全与标定审查。
 
-[坐标与动作](#axes) · [观测](#inputs) · [硬件前提](#hardware) · [来源](#sources)
+[首台样机与迁移验收](transfer/README.md) · [装配表](../library/assemblies/dry-v0.csv) · [坐标与动作](#axes) · [观测](#inputs) · [硬件前提](#hardware) · [来源](#sources)
 
 <a id="axes"></a>
 
