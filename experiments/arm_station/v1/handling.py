@@ -142,7 +142,7 @@ class Carriers:
         self.loaded = set()
 
     def fill(self, i, mg):
-        # Change only payload inertia while resting. Recompute derived constants
+        # Update payload inertia at the scale or during an injected leak. Recompute derived constants
         # using a separate MjData so the free bodies and clock are never reset.
         m = self.m
         body = m.body(f"cup{i}").id
@@ -152,7 +152,7 @@ class Carriers:
         mj.mj_setConst(m, mj.MjData(m))
         self.loaded.add(i)
 
-    def leg(self, i, loaded, volume=0, interrupt=False):
+    def leg(self, i, loaded, volume=0, interrupt=False, leak_mg=0):
         require(loaded == (i in self.loaded), "payload")
         m, d, dt = self.m, self.d, self.dt
         cup = d.body(f"cup{i}")
@@ -175,6 +175,10 @@ class Carriers:
             if self.last is not None:
                 require(max(abs(refs[0] - self.last)) < 1e-7, "discontinuity")
             for step in range(len(vel) + hold):
+                if leak_mg and label == "carry" and step == len(vel) // 2:
+                    self.fill(
+                        i, float(m.body(f"cup{i}").mass[0]) * 1e6 - TARE - leak_mg
+                    )
                 if interrupt and label == "carry" and step == len(vel) // 2:
                     raise Stop("estop")
                 j = min(step, len(vel))
@@ -238,6 +242,7 @@ class Carriers:
         require(stable >= 0.3 and height > 300 and tilt <= 5, "seat_or_tilt")
         return dict(
             dest=seat,
+            retained_mg=round(float(m.body(f"cup{i}").mass[0]) * 1e6 - TARE, 6),
             from_s=round(start, 4),
             to_s=round(d.time, 4),
             error_mm=round(float(np.linalg.norm(cup.xpos * 1000 - goal)), 5),

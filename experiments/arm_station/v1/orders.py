@@ -179,12 +179,20 @@ def execute(group, seed, mode, dt=0.002):
             allowed = policy.transport_permit(
                 closed["latch"], closed["angle"], max(values), case["rho"]
             )
-            event("permit", 0.25, allowed and fault not in ("rack_busy", "full"))
-            stage = "move"
-            leg = arm.leg(index, True, net / case["rho"], fault == "estop")
-            event("move", leg["to_s"] - leg["from_s"], leg["clearance_mm"] > 0, leg=leg)
+            rack_clear = fault != "rack_busy"
+            high_level = fault == "full"
+            event(
+                "permit",
+                0.25,
+                allowed and rack_clear and not high_level,
+                rack_clear=rack_clear,
+                high_level=high_level,
+            )
             lost = 6 if fault == "leak" else 0
-            arrived = net - lost
+            stage = "move"
+            leg = arm.leg(index, True, net / case["rho"], fault == "estop", lost)
+            event("move", leg["to_s"] - leg["from_s"], leg["clearance_mm"] > 0, leg=leg)
+            arrived = leg["retained_mg"]
             delivery = meter.packets(cup, seed + index + 500, h.TARE, arrived, "normal")
             receipt = policy.weigh(cup, order["target"], delivery)
             event(
