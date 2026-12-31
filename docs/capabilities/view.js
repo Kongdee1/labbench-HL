@@ -412,6 +412,101 @@ $all('#boundary2 button').forEach(
 );
 setJob2('room', 'PICK06');
 
+const comparison = records.comparison;
+const { C2: older, C3: updated } = comparison.scores;
+for (const [title, a, b, unit] of [
+  ['工具切换总数', older.planning.switches, updated.planning.switches, '次'],
+  ['计划总时长', older.planning.seconds, updated.planning.seconds, '秒'],
+  ['平均停靠偏差', older.motion.mean_dock_mm, updated.motion.mean_dock_mm, 'mm'],
+]) {
+  const cell = add(el('scores3'), 'div');
+  add(cell, 'span', title);
+  const value = (x) => (unit === 'mm' ? x.toFixed(3) : fmt(x));
+  add(cell, 'strong', value(a) + ' → ' + value(b));
+  add(cell, 'span', unit + '　−' + (100 * (1 - b / a)).toFixed(1) + '%');
+}
+field(
+  'context3',
+  '左为 C2，右为 C3。比较各 512 组工具和排程清单、96 段模拟停靠。两版常规工单均完成 256 / 256。常规移液绝对误差的第 95 百分位从 ' +
+    older.orders.normal.p95_abs_ul.toFixed(3) +
+    ' 降至 ' +
+    updated.orders.normal.p95_abs_ul.toFixed(3) +
+    ' µL。9 段停靠和部分体积档的误差上升。',
+);
+const total3 = updated.actions.n + updated.receipts.n;
+field(
+  'samples3',
+  '每个编号新增一种已知矛盾，逐次回放原观测和改动后的观测。' +
+    fmt(total3) +
+    ' 次调用含 ' +
+    fmt(comparison.unique) +
+    ' 种不同的编号与输入组合。VOL07 和 MIX06 仅附加核查评估记录。单步拦截数与整单停机分开统计。',
+);
+fill(
+  'case3',
+  actions.map((a) => [a.id, a.id + '　' + a.action]),
+);
+function sample3() {
+  const id = el('case3').value,
+    n = el('occurrence3').selectedIndex;
+  const row = comparison.rows[id],
+    e = comparison.examples[id][n];
+  field(
+    'scope3',
+    id +
+      '　·　' +
+      (row.scope === 'receipt' ? '评估记录复核' : '动作返回核查') +
+      '　·　' +
+      actionsById[id].group,
+  );
+  field('challenge3', row.challenge);
+  field('position3', c2.jobs[row.job] + '　·　第 ' + (e.index + 1) + ' 步　·　起点 ' + comparison.seed);
+  const v = el('verdict3');
+  v.replaceChildren();
+  const words = { accept: '放行', stop: '拦截', error: '程序异常' };
+  for (const [label, value] of [
+    ['原观测通过', row.C3_control + ' / ' + row.occurrences + ' 次（C3）'],
+    ['C2 加入矛盾', words[e.C2.changed] + '　·　共拦截 ' + row.C2_stop + ' 次'],
+    ['C3 加入矛盾', words[e.C3.changed] + '　·　共拦截 ' + row.C3_stop + ' 次'],
+    ['返回原因', e.C3.reason],
+  ]) {
+    const entry = add(v, 'div');
+    add(entry, 'small', label);
+    add(entry, 'span', value);
+  }
+  const output = (r) => ({ 原观测: words[r.control], 改动后: words[r.changed], 原因: r.reason || '无' });
+  showObject(el('raw3'), {
+    编号: id,
+    步骤: e.index + 1,
+    字段: e.fields,
+    原观测: e.before,
+    改动后: e.after,
+    C2: output(e.C2),
+    C3: output(e.C3),
+  });
+  el('raw3').scrollTop = 0;
+  el('details3').onclick = () => toRow(id);
+}
+function select3(id) {
+  const chooser = el('case3');
+  chooser.value = id;
+  const list = comparison.examples[id];
+  el('occurrence3').replaceChildren();
+  fill(
+    'occurrence3',
+    list.map((e, i) => [i, '第 ' + (i + 1) + ' / ' + list.length + ' 次调用']),
+  );
+  el('occurrence3').disabled = list.length === 1;
+  el('prev3').disabled = chooser.selectedIndex === 0;
+  el('next3').disabled = chooser.selectedIndex === actions.length - 1;
+  sample3();
+}
+el('case3').onchange = () => select3(el('case3').value);
+el('occurrence3').onchange = sample3;
+el('prev3').onclick = () => select3(actions[el('case3').selectedIndex - 1].id);
+el('next3').onclick = () => select3(actions[el('case3').selectedIndex + 1].id);
+select3('DEV03');
+
 function filter() {
   const words = el('search').value.trim().toLowerCase().split(/\s+/);
   const rows = actions.filter(
@@ -422,6 +517,8 @@ function filter() {
       words.every((w) =>
         [
           ...Object.values(a).slice(0, -1),
+          comparison.rows[a.id].challenge,
+          comparison.rows[a.id].reason,
           ...Object.values(trials.rows[a.id].cross || {}),
           ...['setting', 'injection', 'metric', 'evidence', 'control'].map((k) => trials.rows[a.id][k]),
         ]
@@ -458,6 +555,13 @@ function filter() {
     btn.onclick = () => {
       setJob2(live.job, a.id);
       jump('execution');
+    };
+    add(dl, 'dt', 'C3 对照');
+    const check3 = add(add(dl, 'dd'), 'button', comparison.rows[a.id].challenge + '　·　比较两版 ↗');
+    check3.className = 'link compare3';
+    check3.onclick = () => {
+      select3(a.id);
+      jump('improve');
     };
     add(dl, 'dt', 'C2 验证');
     add(

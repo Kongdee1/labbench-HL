@@ -613,3 +613,48 @@ dd button.link {
     font-size: 14px;
   }
 }
+.controls3 {
+  margin: 18px 0 12px;
+  gap: 8px;
+}
+.controls3 select {
+  max-width: 100%;
+}
+#case3 {
+  flex: 1;
+}
+.review3 {
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+}
+.review3 .link {
+  background: none;
+  text-align: left;
+  font-size: 15px;
+  margin-top: 10px;
+}
+#verdict3 div {
+  display: grid;
+  grid-template-columns: minmax(96px, 0.75fr) minmax(0, 1.25fr);
+  gap: 8px;
+  padding: 5px 0;
+  font-size: 15px;
+  border-bottom: 1px solid var(--line);
+}
+#verdict3 div:last-child {
+  border-bottom: 0;
+}
+#raw3 {
+  max-height: 350px;
+}
+@media (max-width: 700px) {
+  .review3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #occurrence3 {
+    flex-basis: 100%;
+  }
+  #scores3 span:last-child {
+    letter-spacing: 0;
+  }
+}

@@ -12,12 +12,13 @@
     <aside id="rail">
       <a class="logo" href="../../README.md">LabBench-HL</a><small>全自动化实验室</small>
       <nav>
-        <a href="#execution">01　连续工单与停机</a>
-        <a href="#trials">02　C1 单项试验</a>
-        <a href="#library">03　工作能力表</a>
-        <a href="#order">04　跨站工单回放</a>
-        <a href="#results">05　编排策略对照</a>
-        <a href="#sources">06　依据与范围</a>
+        <a href="#improve">01　C3 逐项优化</a>
+        <a href="#execution">02　C2 连续工单</a>
+        <a href="#trials">03　C1 单项试验</a>
+        <a href="#library">04　工作能力表</a>
+        <a href="#order">05　跨站工单回放</a>
+        <a href="#results">06　编排策略对照</a>
+        <a href="#sources">07　依据与范围</a>
       </nav>
       <button id="expand">收起全部</button>
       <footer>
@@ -34,14 +35,45 @@
       <article>
         <header>
           <div class="kicker"><span>LABBENCH–HL　 /　 动作与证据</span> <span>2027.01.01</span></div>
-          <h1><span>97 项动作</span>怎样串起来？</h1>
+          <h1><span>97 项动作</span>优化了什么？</h1>
           <p>
-            五类仿真工单覆盖全部 97
-            项能力。选一个动作，查看它接收了什么、工作站发生了什么变化，以及出错时停在哪里。硬件规格暂用。
+            五类仿真工单覆盖 15
+            类工作能力。选择编号，查看同一条观测在优化前后怎样处理，或沿工单回看每次交接。硬件规格暂用。
           </p>
         </header>
+        <details id="improve" open>
+          <summary>01　C3 逐项优化结果</summary>
+          <div class="scoreline" id="scores3"></div>
+          <p class="note" id="context3"></p>
+          <div class="row controls3">
+            <button id="prev3" aria-label="上一个编号">←</button>
+            <select id="case3" aria-label="核对动作编号"></select>
+            <button id="next3" aria-label="下一个编号">→</button>
+            <select id="occurrence3" aria-label="选择工单内第几次调用"></select>
+          </div>
+          <div class="readout review3" aria-live="polite">
+            <div>
+              <div class="kicker" id="scope3"></div>
+              <h3 id="challenge3"></h3>
+              <p id="position3" class="note"></p>
+              <button class="link" id="details3">查原始要求与观测值 ↗</button>
+            </div>
+            <div id="verdict3"></div>
+          </div>
+          <details class="raw2">
+            <summary>比较这次调用中改变的字段和判定</summary>
+            <pre id="raw3"></pre>
+          </details>
+          <p class="note" id="samples3"></p>
+          <p class="links">
+            <a href="../../experiments/capabilities/v3/README.md">C3 报告与适用范围</a>
+            <a href="../../experiments/capabilities/v3/validation/actions.csv" download>97 项对照表 ↓</a>
+            <a href="../../experiments/capabilities/v3/paired.csv" download>逐次改善与回退 ↓</a>
+            <a href="../../experiments/capabilities/v3/validation/volumes.csv" download>分档体积误差 ↓</a>
+          </p>
+        </details>
         <details id="execution" open>
-          <summary>01　一次动作改变了什么？</summary>
+          <summary>02　C2 连续工单与停机</summary>
           <div class="scoreline" id="c2scores"></div>
           <p class="note">
             C2 用 32 个新起点逐单复测。每个起点包含 8
@@ -92,7 +124,7 @@
           </p>
         </details>
         <details id="trials" open>
-          <summary>02　C1 单项优化与早期串联结果</summary>
+          <summary>03　C1 单项优化与早期串联结果</summary>
           <div class="scoreline" id="summary"></div>
           <p class="note">
             C1 冻结后用相同的 64 个新起点逐项复测。入选版每项指标共 97 × 64
@@ -147,9 +179,10 @@
           </p>
         </details>
         <details id="library" open>
-          <summary>03　工作能力表</summary>
+          <summary>04　工作能力表</summary>
           <p>
-            展开动作可查 C2 常规工单中该项首次执行的观测分布及 C1 的参数和故障记录。点“回放这一步”可查看 C2
+            展开动作可查 C3 新增的矛盾检查、C2 常规工单中该项首次执行的观测分布及 C1
+            的参数和故障记录。点“回放这一步”可查看 C2
             连续工单中的现场。原表的历史证据单独保留。天平只用于独立校准与称量任务。
           </p>
           <div class="row filters">
@@ -163,7 +196,7 @@
           <div id="rows"></div>
         </details>
         <details id="order" open>
-          <summary>04　空件能否回到原位？</summary>
+          <summary>05　空件能否回到原位？</summary>
           <div class="row">
             <label
               >工况
@@ -200,7 +233,7 @@
           <div class="note" id="caption"></div>
         </details>
         <details id="results" open>
-          <summary>05　改程序与增加重试有何差别？</summary>
+          <summary>06　改程序与增加重试有何差别？</summary>
           <p>
             每个条件按相同起点逐单配对。正常与外推列出完成数，故障列出正确停止数。每行可以回看一张对应工单。
           </p>
@@ -218,13 +251,17 @@
           </p>
         </details>
         <details id="sources" open>
-          <summary>06　原件与使用范围</summary>
+          <summary>07　原件与使用范围</summary>
           <p>
             本页离线读取已归档的仿真记录。不同装配与任务的成绩不能合计为整机通过率。C2
             展示首个起点，观测分位数保留正负号。C1 串联回放展示每组前两张验证单，MO1
             跨站回放展示首张，均支持同单切换策略。站点间采用直角距离，停靠只模拟单轴偏差，扫码和回执由仿真生成。
           </p>
           <p class="links">
+            <a href="../../experiments/capabilities/v3/PROTOCOL.md">C3 试验方案</a>
+            <a href="../../experiments/capabilities/v3/freeze.json">C3 冻结清单</a>
+            <a href="../../experiments/capabilities/v3/validation/report.json">C3 验证汇总</a>
+            <a href="paired.py">C3 数据核验</a>
             <a href="../../experiments/capabilities/v1/PROTOCOL.md">C1 试验方案</a
             ><a href="../../experiments/capabilities/v2/PROTOCOL.md">C2 试验方案</a
             ><a href="../../experiments/capabilities/v2/freeze.json">C2 冻结清单</a

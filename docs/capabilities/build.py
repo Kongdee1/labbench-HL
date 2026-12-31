@@ -115,6 +115,9 @@ def active(ids):
 
 
 def bundle():
+    sys.path.insert(0, str(HERE.parents[1]))
+    from docs.capabilities.paired import bundle as comparisons
+
     with (HERE / "actions.csv").open(encoding="utf-8-sig") as data:
         actions = list(csv.DictReader(data))
     ids = {a["id"] for a in actions}
@@ -142,6 +145,7 @@ def bundle():
         results[name] = {"cases": cases, "metrics": info["metrics"]}
     return {
         "active": active(ids),
+        "comparison": comparisons(ids),
         "trials": trials(ids),
         "actions": actions,
         "versions": frozen["selected"],
