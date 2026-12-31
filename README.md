@@ -1,6 +1,16 @@
-# LabBench-HL · T01 实验工作台
+# LabBench-HL · 自适应固液称量与交付
 
-LabBench-HL 研究如何通过仿真实验改进机器人控制程序。M0 和 M1 提供可复现的 MuJoCo 桌面工作台，可手动移动 XYZ 机械手、开合平行夹指并查看接触。首个研究项目聚焦圆柱试件的抓稳判断。T01-dev-1 已支持独立判分、受限策略进程和公开场景下的自动搜索。结果只供开发诊断。
+首个正式研究项目为 T03。机器人从指定来源取样，转移到正确容器，依据接收端天平反馈决定是否补加，再核验交付。当前已完成设备与论文调研、离线质量守恒模型和合成测试。完整仿真、HL 对照和实物验证仍待开展。
+
+[交互研究方案](docs/t03/index.html) · [调研原文](docs/t03/README.md) · [研究假设](docs/t03/README.md#s07) · [实施计划](docs/t03/README.md#s10) · [质量模型](labbench/gravimetry.py) · [T01 工作台](#t01)
+
+已安装环境中可运行 `.venv/bin/python -m pytest -q tests/test_gravimetry.py` 核对 T03 模型。交互报告在本地浏览器中打开，GitHub 在线阅读请使用 Markdown 原文。
+
+<a id="t01"></a>
+
+## T01 前期工作台与抓取实验
+
+保留 XYZ 机械手、平行夹指和接触仿真。T01-dev-1 支持独立判分、受限策略进程和公开场景下的自动搜索。以下命令和截图属于 T01，结果只供开发诊断。
 
 [独立判据](docs/BENCHMARK.md#evaluation) · [策略搜索](discovery/README.md) · [第二轮分拣对比](experiments/t01_dev/2026-12-31-r2.md) · [首轮分拣结果](experiments/t01_dev/README.md) · [首轮抓取实验](experiments/grip_check/README.md) · [启动工作台](#start) · [键盘操作](#keys) · [验证与复现](#check) · [项目资料](#docs)
 

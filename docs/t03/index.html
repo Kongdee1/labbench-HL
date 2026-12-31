@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>自适应固液称量与交付 · LabBench-HL</title>
+<style>
+:root{--bg:#F5F6F9;--text:#242633;--muted:#565E72;--line:#BDC1CD;--accent:#A6473B;--serif:"Songti SC","Source Han Serif SC",serif}
+*{box-sizing:border-box}body{margin:0;color:var(--text);background:var(--bg);font:17px/1.75 "PingFang SC","Source Han Sans SC",sans-serif;overflow-wrap:anywhere}
+main{margin-left:272px;padding:56px 6vw 110px}article{margin:auto;max-width:860px}p,li{max-width:42em}p{margin:0 0 1.35em}a{color:var(--accent);text-underline-offset:4px;text-decoration-thickness:1px}
+nav{position:fixed;inset:0 auto 0 0;width:272px;overflow:auto;border-right:1px solid var(--line);padding:72px 22px 26px;background:var(--bg);z-index:2}
+nav a{display:flex;padding:10px 0;color:var(--muted);text-decoration:none;font-size:14px;line-height:1.6}
+nav a:hover,nav a.active{color:var(--accent);font-weight:600}nav b,summary b{flex:none;white-space:nowrap;margin-right:13px;font:500 14px/1.7 ui-monospace,monospace;color:var(--accent)}
+button{cursor:pointer;font:inherit;font-size:14px;color:var(--muted);background:var(--bg);border:1px solid var(--line);padding:5px 11px;border-radius:5px}button:hover,button[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+#menu{position:fixed;left:20px;top:17px;z-index:4}nav[hidden]{display:none}nav[hidden]+main{margin-left:0}
+h1,summary{font:600 48px/1.35 var(--serif);letter-spacing:.01em;margin:16px 0 28px}summary{font-size:26px;display:flex;align-items:baseline;cursor:pointer;list-style:none;margin:0}summary::-webkit-details-marker{display:none}summary:after{content:'＋';margin-left:auto;font:18px sans-serif;color:var(--muted)}details[open]>summary:after{content:'−'}details[open]>summary{margin-bottom:24px}
+details{border-top:1px solid var(--line);padding:26px 0;scroll-margin-top:55px}details[open]{padding-bottom:38px}
+.scroll{overflow:auto;margin:1.6em 0}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.65}th,td{border-bottom:1px solid var(--line);padding:12px 12px 12px 0;text-align:left;vertical-align:top}th,td:first-child{font-weight:600}td:first-child{width:23%}th{color:var(--muted);border-top:1px solid var(--line)}li{margin-bottom:8px}img{width:100%;height:auto;display:block}figure{margin:20px 0 8px}figcaption{display:none}.caption,figure+p,small,.kicker,.caption{display:block;font-size:14px;color:var(--muted)}p:has(img)+p{font-size:14px;color:var(--muted)}.kicker{font:500 13px/2 ui-monospace,monospace;letter-spacing:.1em}
+#ledger{margin:44px 0 24px;padding:24px 0 0;border-top:1px solid var(--line);scroll-margin-top:55px}h2{font:600 26px/1.35 var(--serif);margin:0 0 16px}.choices,.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.tools{justify-content:end;margin-top:35px}.line{display:grid;grid-template-columns:8em 1fr 6em;align-items:center;font-size:15px;gap:1em;margin-bottom:8px}.line i{display:block;height:9px;background:var(--muted)}.line:last-child i{background:var(--accent)}.line strong{text-align:right;font-variant-numeric:tabular-nums}#result{margin:16px 0 5px;font-weight:600}.foot{font-size:14px;margin-top:25px;color:var(--muted)}
+@media(max-width:950px){main{margin:0;padding:78px 5vw}nav{box-shadow:4px 0 20px #24263312}table{min-width:585px}body{font-size:16px}h1{font-size:32px}h2,summary{font-size:22px}.line{grid-template-columns:6.8em 1fr 4.8em;gap:.6em;font-size:14px}}
+@media print{nav,#menu,.tools,.choices{display:none}main{margin:0;padding:0}body{background:white;font-size:11pt}h1{font-size:24pt}summary,h2{font-size:16pt}table{min-width:0;font-size:9pt}tr,img{break-inside:avoid}}
+</style></head>
+<body><button id="menu" aria-controls="nav">目录</button><nav id="nav"><a href="#start">项目摘要</a><a href="#ledger">交互示例 · 质量核对</a><a href="#s01"><b>01</b>一次任务何时算完成</a><a href="#s02"><b>02</b>为什么先把容器放在天平上</a><a href="#s03"><b>03</b>烧杯、容量瓶与移液管分别怎么接收</a><a href="#s04"><b>04</b>两张移液示意图怎么进入模型</a><a href="#s05"><b>05</b>哪些研究已经做过</a><a href="#s06"><b>06</b>九个代码仓库可以借鉴什么</a><a href="#s07"><b>07</b>HL 的创新点怎样被证伪</a><a href="#s08"><b>08</b>质量守恒、传感器和运动如何耦合</a><a href="#s09"><b>09</b>怎么保证评分可信</a><a href="#s10"><b>10</b>按什么顺序交付</a><a href="#s11"><b>11</b>原始材料、链接与核查范围</a></nav>
+<main><article id="start"><div class="kicker">LABBENCH-HL　/　T03　　2026.12.31</div>
+<h1 id="自适应固液称量与交付">自适应固液称量与交付</h1>
+<p>首个研究项目沿用 T03 编号。机器人从指定来源取得液体或粉末，将材料送进正确容器，用固定在接收端的天平读数判断是否仍需补加，再独立核验交付。先验证水和惰性颗粒的仿真，暂不接入实物。</p>
+<p><strong>核心问题</strong>是在相同试验预算下，编程代理能否发现一套可读的反馈规则，在换材料、换容器时减少超量和错误放行，同时维持合格率与速度？开发期间允许代理根据公开反馈改程序，运行时只执行冻结的非神经网络程序。这是本项目采用的启发式学习（HL）定义。<a href="https://trinkle23897.github.io/beating-neural-nets/">方法来源</a></p>
+
+<section id="ledger"><h2>天平显示达标，材料到位了吗？</h2>
+<p class="caption">目标为烧杯 B1 内 1,000 ± 10 mg。切换落点，对比去皮后秤盘读数和器内质量。</p>
+<div class="choices"></div><div id="bars"></div><p id="result" aria-live="polite"></p>
+<small>由<a href="../../labbench/gravimetry.py">离线质量模型</a>生成的理想读数示例。第三行是评估者可见的真值，真实天平不能单独给出。</small></section>
+<div class="tools"><button id="expand">展开全部</button><button id="collapse">收起全部</button></div>
+<details open id="s01"><summary><b>01</b>一次任务何时算完成</summary>
+<p>以“将来源 S1 的 1,000 mg 材料交付到 B1”为例。机器人需要能确认自己拿了什么、送到了哪里、最终留下多少。抓到了容器、完成排料、仪表显示目标值都只说明某个环节结束。首版每次交付一种材料，不合并不同组分的增重。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>环节</th>
+<th>系统动作和可见证据</th>
+<th>不能确认时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务与身份</td>
+<td>绑定任务号、来源、材料类别、容器 ID、目的工位、目标净质量与容差。核对工具及剩余容量</td>
+<td>缺失、错配或不兼容时拒绝启动</td>
+</tr>
+<tr>
+<td>取物与就位</td>
+<td>夹持标准托架，把指定接收器放上固定天平。松爪、复核位置和身份，记录稳定皮重</td>
+<td>工具仍接触秤盘、身份不明或零点漂移则暂停</td>
+</tr>
+<tr>
+<td>取样与估量</td>
+<td>在来源处装载对应工具。液体读取液面与吸取反馈，粉末记录装载确认。需要直接称取样量时使用独立源端复核工位</td>
+<td>区分空取、取样不确定和工具异常，不能靠动作完成信号记账</td>
+</tr>
+<tr>
+<td>转移与对准</td>
+<td>记录装载工具、来源和目标的关联。检查运输中的损失、容器入口位置和目标身份</td>
+<td>换错容器、途中洒落或失去定位时中止并留痕</td>
+</tr>
+<tr>
+<td>分配与接收</td>
+<td>将材料送入开口。移开工具，等待秤盘稳定，对照上一次有效读数，并检查容器外壁与盘面</td>
+<td>仍有在途质量或外部接触时不判定交付</td>
+</tr>
+<tr>
+<td>反馈与复核</td>
+<td>在可解释的欠量下允许有限补加。超量、证据冲突、收料位置不明则拒绝放行</td>
+<td>保留首轮失败和每次重试。补足净量也不能消除错投记录</td>
+</tr>
+<tr>
+<td>交付与追溯</td>
+<td>终态核验通过后，将接收器托架送至指定交付位，复核 ID、落座和转运损失，保存称量与事件记录</td>
+<td>离秤后跌落或目标站错误仍判失败</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>一台天平解决终点称量，两次独立称量才有前后对账。</strong> 首版直接测接收端净增量。若要在搬运前知道实际取样量，可在同一台天平分时称源容器和目标容器，或增设第二台源端天平。前者需重复定位、防止皮重串用，后者需校时和交叉校准。单台天平固定承载接收器时，取样质量只能估计，须单独标示。</p>
+
+</details><details open id="s02"><summary><b>02</b>为什么先把容器放在天平上</summary>
+<p>我们的验收对象是指定容器里的净增量。首版选择接收器在秤盘上静置、工具移动的布置。XDOSE 的顶部称量适合接收器必须原位不动、难以上秤的工作站，作为后续对照保留。下表结论依据厂商公开页，未采购、拆机或实测。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>设备与来源</th>
+<th>核实到的能力</th>
+<th>对本项目的取舍</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.mt.com/gb/en/home/products/Laboratory_Weighing_Solutions/analytical-balances/automatic-balance.html">METTLER TOLEDO XPR</a></td>
+<td>粉末、液体可直接加到秤盘上的容器。厂商对特定配置列出 <a href="https://www.mt.com/cn/zh/home/products/Laboratory_Weighing_Solutions/analytical-balances/automatic-balance.html">2 µg 可读性和 4 mg USP 最小称量值</a></td>
+<td>首版参考布置。显示分度、最小称量值和整机交付误差要分别验证</td>
+</tr>
+<tr>
+<td><a href="https://chemspeed.com/example-solutions/swing-xdose/">Chemspeed SWING XDOSE</a></td>
+<td>秤随工具移动，接收器不必移动。列出 1、0.1、0.01 mg 三档分辨率，覆盖固体、液体、黏稠物等</td>
+<td>不推定可直接获得器内净增量。<a href="https://chemspeed.com/example-solutions/automated-precision-solid-dispensing/">粉末单元</a>的顶部同时称重可作为后续工具端观测模型。公开页不足以还原内部算法</td>
+</tr>
+<tr>
+<td><a href="https://www.labmanautomation.com/portfolio/products/multidose/">Labman MultiDose</a></td>
+<td>机器人搬运与 XPR 粉末称量结合，采用多种专用给料头</td>
+<td>证明取放和称量可以串联。沿用托架与身份交接思路，不预设一个头覆盖所有粉末</td>
+</tr>
+<tr>
+<td><a href="https://www.hamiltoncompany.com/pipette-channels/zeus-self-contained-pipette-channel">Hamilton ZEUS</a></td>
+<td>空气置换通道可集成 Z 轴和过程监测</td>
+<td>参考过程信号的角色，采购前核实是否能导出带时间戳的原始数据</td>
+</tr>
+<tr>
+<td><a href="https://docs.opentrons.com/flex/labware/gripper/">Opentrons Flex Gripper</a></td>
+<td>可搬运有抓取定义的兼容器具，夹持能力受器具定义限制</td>
+<td>先设计标准托架，不能假定夹爪直接兼容任意玻璃瓶颈</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>设备选型的先决信息。</strong> 量程要覆盖托架、空器和最大装料的总质量。要求厂商提供不同载荷下的重复性、偏载误差、稳定时间、数据刷新率、零点漂移、稳定标志的定义和接口权限。用独立参照检查整机交付。若测量不确定度吃掉任务容差，应暂停该档验收。价格、适配件、过程信号授权与实测动态响应均待核实。</p>
+</details><details open id="s03"><summary><b>03</b>烧杯、容量瓶与移液管分别怎么接收</summary>
+<p>每个器具都需要独立的身份、入口坐标、支撑点、有效容量、托架皮重和交付位。容量是几何约束，换算成剩余允许质量需要材料信息。粉末按堆积状态考虑体积，不能直接套用固体真密度。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>目标</th>
+<th>角色与验收重点</th>
+<th>首版安排</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>烧杯</td>
+<td>宽口接收。优先检查净增量、外壁、盘面和错杯</td>
+<td>液体与惰性颗粒的基础条件</td>
+</tr>
+<tr>
+<td>容量瓶</td>
+<td>窄口接收。单列落在瓶口、外壁或颈内的材料，预先约定哪些位置算有效交付。净质量合格不能证明已准确到达刻度线</td>
+<td>与烧杯使用相同质量目标，考察入口变化。定容另立任务</td>
+</tr>
+<tr>
+<td>移液管</td>
+<td>通常是用于量出液体的转移器具，见 <a href="https://www.iso.org/standard/44142.html">ISO 648</a>。兼作接收器时必须定义支架、封持状态与读数边界</td>
+<td>仅支持可独立承载且无外力牵连的液体暂存器。未确认结构时挂起，粉末禁止走该路径</td>
+</tr>
+<tr>
+<td>装料工具与源容器</td>
+<td>区分取工具、搬运源器和取出其中的材料。外壳自重不计入材料质量</td>
+<td>第一阶段托架接口统一，后续验证窄口器具的定位误差</td>
+</tr>
+</tbody>
+</table></div>
+<p>用户提到的“接收到移液管里面”保留两种任务语义。暂存任务按管内保有量评分，继续转移任务按最终接收器内质量评分，同一份材料只能记账一次。</p>
+</details><details open id="s04"><summary><b>04</b>两张移液示意图怎么进入模型</summary>
+<p><a href="https://www.hamiltoncompany.com/pipette-channels/zeus-5ml-eu">Hamilton 的双液面检测说明</a>描述了电容与压力两种检测通道。<a href="https://www.hamiltoncompany.com/dual-massstar">MAD 技术说明</a>描述了吸取过程中的空气置换监测。前者回答是否接触液面，后者提供取样过程的异常证据。接收端称量负责回答送达量。三种判断在数据里分开保存。</p>
+<p><img src="sources/Screenshot%202026-12-31%20at%2018.36.55.png" alt="空气置换监测示意，正常、空取和受阻显示不同曲线" /></p>
+<p>图 1　用户提供的 Hamilton MAD 截图，原图未裁切。曲线没有标定坐标，不能从图中提取压力阈值、时间尺度或定量质量。</p>
+<p><img src="sources/Screenshot%202026-12-31%20at%2018.37.24.png" alt="电容与压力双液面检测示意，列出过深接触造成的异常" /></p>
+<p>图 2　用户提供的 Hamilton Dual LLD 截图，原图未裁切。示意图说明需要区分液面、压入效应和外壁附液。未给出传感器精度与数据接口。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>模拟信号</th>
+<th>建模约定</th>
+<th>可检验的失效</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>电容液面事件</td>
+<td>记录触发时间、位置、有效性和缺失。响应依材料类别而异</td>
+<td>误触发、未触发</td>
+</tr>
+<tr>
+<td>压力液面事件</td>
+<td>单独记录触发与延迟。允许与电容读数冲突</td>
+<td>双通道不一致、同源干扰</td>
+</tr>
+<tr>
+<td>空气置换监测</td>
+<td>先以正常、空取、受阻、未知的带噪观测表征。后续有合法实测记录才拟合波形</td>
+<td>吸取确认正常但运输损失，或报警误拒</td>
+</tr>
+<tr>
+<td>接收端天平</td>
+<td>记录毛重、皮重、净重、时间、稳定标志和读数年龄</td>
+<td>外部受力、漂移、迟到读数、盘面误收</td>
+</tr>
+<tr>
+<td>目标复核</td>
+<td>器具标识、托架到位与外壁检查均为可缺失的观测</td>
+<td>正确重量进错杯，外壁附着漏检</td>
+</tr>
+</tbody>
+</table></div>
+<p>以上是可替换的模拟接口。禁止把“真实堵塞”“真实洒落”“真实器内质量”作为传感器直接下发。若硬件仅开放事件标志，仿真对照也须设仅事件组。粉末模块使用独立的装载与出料观测，不套用液面检测。</p>
+</details><details open id="s05"><summary><b>05</b>哪些研究已经做过</summary>
+<p>截至 2026-12-31，按论文题名、摘要、项目页、公开代码及期刊正文可见段落核查。下列结果均来自作者，各文使用的目标范围、物料、设备、误差定义不一致，不能按数字直接排名。预印本按其公开版本解读。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>研究</th>
+<th>已有证据</th>
+<th>对本项目的直接影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://doi.org/10.1039/D3DD00115F">Digital pipette，2023</a></td>
+<td>公开液体转移硬件，做过重量法性能测试</td>
+<td>保留低成本装置与商业装置间的计量对照，不能用机械位移代替结果</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1039/D3DD00255A">Sticky Situation，2024</a></td>
+<td>多目标贝叶斯优化同时考虑黏性液体的误差与时间。作者报告在所测条件下覆盖至 1,275 cP、转移误差在 5% 内</td>
+<td>同预算下必须比较只调数值参数的优化器，检验改写程序的增益</td>
+</tr>
+<tr>
+<td><a href="https://www.sciencedirect.com/org/science/article/pii/S2635098X23001286">双臂仿人工固体分配</a></td>
+<td>使用称量反馈调整固体分配，与商业设备比较</td>
+<td>机械手加天平和分次复核已有先例，工程集成不单列为算法创新</td>
+</tr>
+<tr>
+<td><a href="https://omron-sinicx.github.io/powder-weighing/">OMRON 机器人粉末称量</a></td>
+<td>仿真随机化后迁移实机。作者针对 5–15 mg 目标报告平均误差 0.1–0.2 mg</td>
+<td>应比较未见物料和目标范围，不能把这一误差外推至克级任务</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2506.03896">FLIP，预印本</a></td>
+<td>用流动性信息约束仿真与课程学习，报告误差 2.12 ± 1.53 mg，对照随机化为 6.11 ± 3.92 mg</td>
+<td>做带材料先验与只靠反馈的对照。公开材料标签容易降低问题难度</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1039/D5DD00569H">视觉辅助粉末取样，2026</a></td>
+<td>通过图像判断取样是否成功并估算装载情况</td>
+<td>把空取和出料失败分开计分，不能把“看见已装载”当作最终称量</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2609.39797">工具与策略协同设计，预印本</a></td>
+<td>联合优化工具形态和策略。在作者的七材料研究中，相对标准工具报告实物误差下降 45%</td>
+<td>首篇固定工具。后续若改外形，须与相同工具上的固定策略比较</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2611.40568">LabApprentice，预印本</a></td>
+<td>编程代理借助仪器反馈改进技能，已出现对停机后余流的经验补偿</td>
+<td>与 HL 最接近。单独发现“提前停止”不能支撑新颖性，应验证可迁移的程序结构</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>检索边界。</strong> 交叉检索了相关厂商、ISO 目录、RSC、arXiv 和 GitHub，关键词包括 gravimetric dispensing、powder weighing、viscous liquid transfer、adaptive scooping、tool-policy co-design、coding agent 和 heuristic learning。覆盖公开英文材料与部分中文产品页。未系统排查未公开工业算法、专利权利要求或全部非英语论文。只能提出候选贡献，不能据此宣称首次。</p>
+</details><details open id="s06"><summary><b>06</b>九个代码仓库可以借鉴什么</summary>
+<p>2026-12-31 读取默认分支提交和完整文件树，检查 README、许可声明和下表所选文件。九个 Python 文件均通过静态语法解析，未运行外部仓库或连接设备。短哈希链接指向对应提交的代表文件。许可不明的项目只作为公开研究资料。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>项目和固定版本</th>
+<th>许可与依赖线索</th>
+<th>采用的设计思想与复现限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/omron-sinicx/robotic-powder-weighing/blob/7286904070db88276613c3d9a02a818809717e06/simulation/Environment/Weighing/WeighingEnvironment.py">omron-sinicx/robotic-powder-weighing · <code>728690407</code></a></td>
+<td>MIT，Isaac Gym、PyTorch，实机另需 ROS</td>
+<td>从环境中分离颗粒参数和任务目标。依赖栈不同，首版不移植 GPU 仿真</td>
+</tr>
+<tr>
+<td><a href="https://github.com/aarch-uol/powder_weighing/blob/8a2d2793e9be15371a8da659c21a9388d4bf83b3/smart_powder_weighting.py">aarch-uol/powder_weighing · <code>8a2d2793e</code></a></td>
+<td>MIT，Torch、机器人接口</td>
+<td>区分环境重置、动作和日志。带训练权重的 SAC 控制器不进入 HL 主轨道</td>
+</tr>
+<tr>
+<td><a href="https://github.com/swisscatplus/Auto_Solid_Sampler_MT/blob/011d9b3d17adcc4ed05a18ee3c1e9588b53afb05/src/deviceScale.py">swisscatplus/Auto_Solid_Sampler_MT · <code>011d9b3d1</code></a></td>
+<td>未见根许可，XPR 网络服务、设备依赖</td>
+<td>记录仪表单位、去皮、会话状态和故障。厂商接口可用性待确认</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Quijanove/LiqTransferOptimizer/blob/88717ac7aff1ca54efb148d8c5b281ccb6d8909a/BO_liquid_transfer.py">Quijanove/LiqTransferOptimizer · <code>88717ac7a</code></a></td>
+<td>MIT，NumPy、pandas、Torch</td>
+<td>对照数值参数优化的目标与记录方式。与论文配套，未核实完整依赖能否在本机复跑</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ac-rad/digital-pipette/blob/3a9ef5b1605868c659f8752cfc2145369176494f/src/controller.py">ac-rad/digital-pipette · <code>3a9ef5b16</code></a></td>
+<td>README 声明硬件 CC BY 4.0、源码 MIT，串口依赖</td>
+<td>借鉴机械接口与控制程序的分层。CAD 和代码许可分开处理</td>
+</tr>
+<tr>
+<td><a href="https://github.com/AniketChitre/formulations-prep/blob/b57993f927302577d5a8bb4ad44245833bb09d7b/PipettingMassBalance.py">AniketChitre/formulations-prep · <code>b57993f92</code></a></td>
+<td>未见根许可，pandas、NumPy</td>
+<td>质量时间序列与操作记录对齐。事后曲线分解不等同于在线决策</td>
+</tr>
+<tr>
+<td><a href="https://github.com/PyLabRobot/pylabrobot/blob/d17623222b13e44484bda24b2a2cac8581fb6c35/pylabrobot/legacy/scales/scale.py">PyLabRobot/pylabrobot · <code>d17623222</code></a></td>
+<td>MIT，Python 异步接口</td>
+<td>参考归零、去皮、读数分离。所查路径在 legacy 下，接入前复核版本</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Opentrons/opentrons/blob/e17f5911ac74bba9a6aedfaa7dbc74b13fc1001f/hardware-testing/hardware_testing/gravimetric/measurement/scale.py">Opentrons/opentrons · <code>e17f5911a</code></a></td>
+<td>Apache-2.0，工作区硬件测试包</td>
+<td>参考模拟天平与实物读数适配的区别，不向策略暴露测试端设置质量的能力</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Trinkle23897/beating-neural-nets/blob/0a8b3111993b4d71584fcee4a73641dab42c0d54/verify.py">Trinkle23897/beating-neural-nets · <code>0a8b31119</code></a></td>
+<td>未见根许可，核验脚本使用标准库</td>
+<td>学习区分归档重算与重新搜索，保留失败和资源开销。未引用任何参考策略</td>
+</tr>
+</tbody>
+</table></div>
+</details><details open id="s07"><summary><b>07</b>HL 的创新点怎样被证伪</summary>
+<p><strong>主假设 H1</strong>　在相同传感器、动作接口和开发预算下，允许编程代理改变判断逻辑，比只允许调参数更能适应新的出料行为和接收器几何。候选机制是利用质量随时间的变化和证据冲突，在继续、等待、补加、拒绝之间做选择。未见材料上的结果优先于代码尺寸。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>要回答的问题</th>
+<th>对照与消融</th>
+<th>什么结果会推翻主张</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H1 改程序是否值得</td>
+<td>固定单次给料、人工分段反馈、固定结构的贝叶斯调参、允许改源码的 HL。前三组按同一接口与预算上限运行</td>
+<td>对最强基线的配对改善区间包含零，或代价是更多错投、超量及超时</td>
+</tr>
+<tr>
+<td>H2 共享判断能否减少试验</td>
+<td>同一组判断逻辑配两种工具适配器，对比分别从零发现两个程序。双向交换先学液体和先学颗粒的顺序</td>
+<td>达到相同验收线的累计交互次数未下降，或任何一种材料出现负迁移</td>
+</tr>
+<tr>
+<td>H3 过程证据有多少增益</td>
+<td>保留强制身份与安全检查，依次比较仅净质量、加时间历史、加液体过程事件或颗粒装载事件、加外壁复核</td>
+<td>改善只在完美标签下出现，传感噪声或缺失后消失</td>
+</tr>
+<tr>
+<td>H4 终点称量的边界在哪里</td>
+<td>固定轨迹，离线比较工具端减量、接收端增量及两者联合。另设等重错投和外壁附着配对例</td>
+<td>两端读数相同时仍宣称仅凭质量可以辨别器内位置，说明存在标签泄漏或错误推断</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>最先检验 H1，H2 是更强的主张。</strong> 若 HL 只在液体上改进，应报告材料特异结果。若时间序列与简单阈值持平，优先保留简单基线。若质量信号在物理上不可区分，正确行为可以是请求复核，不能靠无限等待或全部拒绝换取安全指标。</p>
+</details><details open id="s08"><summary><b>08</b>质量守恒、传感器和运动如何耦合</summary>
+<p>统一用质量记账。代码内部采用整数 µg，报告显示 mg，位置 m、时间 s、压力 Pa、体积 mL，密度 g/mL。显示单位不代表仪器分辨率。每个任务保留独立来源批次与容器 ID，所有变化均为相对初始状态的增量。</p>
+<p><strong>质量守恒式</strong>　源端减少量 = 工具留存 + 在途 + 指定器内 + 外壁或盘面 + 其他容器 + 盘外损失。每次转移只在两个账户间扣增同一数量。首版忽略蒸发，后续若加入蒸发必须单独记入损失。工具端、接收端与评估端各自独立。</p>
+<p><strong>接收端的仪表模型</strong>　去皮后，理想盘面增重等于器内与盘上附着质量之和。拟将盘面载荷先经过响应滞后，再叠加外部受力等效量、漂移及随机噪声，最后量化并加入通信时延。不能把最近一次稳定读数错误归给下一次动作。实机前分别核对空载漂移、已知载荷、偏载、阶跃响应与重放一致性。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>子系统</th>
+<th>模型与可见输出</th>
+<th>首轮校核</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>机器人和托架</td>
+<td>复用 XYZ 与夹爪的刚体接触。仿真器内部判定搬运、落座、开口相对位置和工具接触。策略只读授权观测</td>
+<td>物体不能瞬移，工具压在秤盘时不接受终值</td>
+</tr>
+<tr>
+<td>液体</td>
+<td>以液位、工具内体积、空腔可压缩性和压差驱动的流量为隐状态。按密度把体积变化映射到质量，区分挂液、迟到液滴和运输损失</td>
+<td>简化模型先验证守恒与延迟，再用独立记录检验预测偏差。未测数据不拟合厂商波形</td>
+</tr>
+<tr>
+<td>颗粒与粉末</td>
+<td>模型区分未流动、间歇成团、连续出料和残留。每次释放质量受库存约束，允许事件相关和长尾</td>
+<td>分别检查空取比例、单次增量分布、停机后增量和延迟。初版惰性颗粒不能代表细粉</td>
+</tr>
+<tr>
+<td>接收几何</td>
+<td>以入口平面、有效半径、相对位姿和托架状态判定落点类别，独立核算错器与外壁附着</td>
+<td>固定释放轨迹只换器口大小，检查模型是否正确重分配质量</td>
+</tr>
+<tr>
+<td>反馈接口</td>
+<td>未来观测含任务目标、时钟、位置反馈、仪表读数、可信状态与声明的过程信号。动作是受约束的搬运请求、工具请求、等待、停止与复核</td>
+<td>禁止策略访问真实账户、未来尾流、隐藏状态、评分、测试种子或设备驱动</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>当前可执行范围</strong>　<a href="../../labbench/gravimetry.py">gravimetry.py</a> 已实现单来源、单目标、单次任务的离线事件账本、器具兼容性、可见证据判断与独立核对。<a href="../../tests/test_gravimetry.py">合成测试</a> 覆盖外壁附着、失稳、错器、补量、超量和不守恒等。事件由测试给定，位置、装载和外壁检查尚无真实传感模型。尚无连续流体、颗粒动力学、搬运闭环或自动搜索结果。诊断规则不得直接作为 HL 策略输入。</p>
+<p>在仓库根目录执行 <code>.venv/bin/python -m pytest -q tests/test_gravimetry.py</code> 可复核合成用例。它们仅验证记账和判定，未测任何设备精度。</p>
+</details><details open id="s09"><summary><b>09</b>怎么保证评分可信</summary>
+<p><strong>预案，待独立评审后冻结。</strong> 首轮公开仿真使用 1,000 mg 目标与 ±10 mg 容差。另设 500 mg 和 2,000 mg 的目标变化组，暂取相对容差 1%。这些数值用于构造测试，不能当作装置精度或行业合格线。移液管暂存另列容量兼容组，不强行套用相同质量档。</p>
+<p><strong>一次合格交付</strong>要求来源、目标 ID、材料、最终工位均正确，独立核验的器内净增量处于闭区间内，称量有效且在途清零，未发生违规、错投或未解释损失。预案每回合上限 60 s 仿真时间、最多补加 2 次。稳定窗口初设 1 s，需覆盖有效新数据，后续根据独立仪表数据审查。判据改变须升版并重新跑全部可比组。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>报告方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主终点</td>
+<td>全部被分配回合中的合格交付比例。按材料与容器分层，并报各组等权平均。拒绝、超时、程序异常计入分母</td>
+</tr>
+<tr>
+<td>风险</td>
+<td>超量、错器、盘外损失和错误放行逐项报告。分别列出失败中被放行的比例、放行后实际失败的比例及合格却被拒绝的比例</td>
+</tr>
+<tr>
+<td>计量</td>
+<td>误差为器内净增量减目标。报告平均有符号误差、平均及 P95 绝对误差、相对误差。同一材料、目标、条件内才报告重复性 CV。无有效读数列缺失率</td>
+</tr>
+<tr>
+<td>效率</td>
+<td>从任务开始到交付复核的中位和 P95 时间、补加次数、材料损耗、交互量、等待占比、代码字节、依赖、运行延迟、内存与可得的代理消耗</td>
+</tr>
+<tr>
+<td>泛化</td>
+<td>材料类别、容器、目标和传感状态分别列出。把同分布新场景、参数外推、未见材料和未见组合分开，不把新种子视为新材料</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>预算和划分。</strong> 建议每种可优化方法使用 3 次独立开发运行，每次最多评估 20 个候选、每候选 60 条公开开发轨迹，总上限 1,200 条。另设同等上限的代理时间和 token 账本，先测运行成本再冻结时间限额。固定规则不强迫用满预算。两种专用策略平分共享策略的总预算。基线开发与 HL 均记录首次达到同一门槛所用的试验数，未达到按预算耗尽报告。</p>
+<p>每次运行仅将开发选出的一个候选送入一次独立验证，验证暂定 120 条，结果不回流改码。冻结全部源码、参数、拟合常数和依赖并计算 SHA-256。最终评估暂拟按 2 种材料族 × 2 类接收器 × 3 档质量 × 4 种泛化条件 × 25 个独立场景，共 1,200 条配对场景。每种方法使用相同场景条件，随机流按物理事件分开。正式种子只由独立评估方保管。移液管、故障压力测试和实物试验均另表统计。</p>
+<p><strong>统计决策。</strong> 开发结束前预定最强非 HL 对照的选择方式。先按独立场景批次、再按策略开发重复进行配对重采样，报告合格率差的 95% 区间与各次结果。只有区间下界高于零、错投和超量风险未恶化、且时间在预定预算内才支持 H1。零失败也要报告样本数与上界。先导数据用于核定样本量，25 条小格不足以证明罕见故障的安全性。</p>
+<p><strong>实物终值。</strong> 不能用同一台未经独立核验的天平既做反馈又证明绝对准确。先对参考量具做溯源与不确定度分析，独立核查外壁和接收器身份，无法确认时报告不可判定。可参考 <a href="https://www.iso.org/standard/76958.html">ISO 23783-2</a>、<a href="https://www.iso.org/standard/76959.html">ISO 23783-3</a> 和 <a href="https://www.iso.org/standard/75211.html">ISO 8655-6</a> 的体积计量与报告框架。它们不规定本项目的粉末容差或整机交付成功率。</p>
+</details><details open id="s10"><summary><b>10</b>按什么顺序交付</summary>
+<p>以下按项目启动后的工作周估计，角色为拟定职责。每阶段的出口条件均需复查，任何硬件运行另需操作员明确授权。本次没有采购、设备指令或实物运行。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>时间与责任</th>
+<th>交付物</th>
+<th>通过条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>当前，研究维护者</td>
+<td>文献与设备矩阵、事件账本、独立判断反例</td>
+<td>质量守恒，能复现同读数而交付结果不同的例子</td>
+</tr>
+<tr>
+<td>第 1 周，计量与评估维护者</td>
+<td>冻结 T03-dev-0 的任务清单、事件字典、终态评分与成对失败夹具</td>
+<td>正确、错源、错器、外壁、途中损失、在途未清、接触假重、重复补加、超时与下秤后跌落均可重放。评分器不读取策略结论代替真值</td>
+</tr>
+<tr>
+<td>第 2 周，仿真维护者</td>
+<td>固定天平、宽口烧杯与水的单工位模型，复用 T01 托架搬运能力</td>
+<td>首次贯通取物、放秤、取样、转移、分配、复核和交付。无真值字段泄漏，相同开发种子结果一致</td>
+</tr>
+<tr>
+<td>第 3 周，仿真与感知维护者</td>
+<td>增加容量瓶入口、双液面事件、空气置换异常和外壁观测</td>
+<td>分离空取、途中丢失、挂壁和错器。以盲测反例检查观测能力边界</td>
+</tr>
+<tr>
+<td>第 4 周，材料仿真维护者</td>
+<td>惰性颗粒装载与间歇出料，加入流动性不同的模拟组</td>
+<td>复用接收与称量接口。无实测依据时只报告模拟结论，不将模型称为已标定粉末</td>
+</tr>
+<tr>
+<td>第 5 周，基线与发现团队分别执行</td>
+<td>固定规则、参数优化、独立 HL 候选与预算日志</td>
+<td>冻结前回归通过。发现代理只接触允许接口与公开开发反馈，参考实现和本报告隔离</td>
+</tr>
+<tr>
+<td>第 6 周，独立评估者</td>
+<td>配对结果、失败分类、资源消耗及研究判断</td>
+<td>预案评审通过后才运行独立评估。证据不足则交付开发报告，明确不能支持的假设</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>先做的一个交付项</strong>是烧杯接收的一条完整模拟轨迹，外加两条只改最终落点的反例。三条轨迹共享来源减量，分别落在杯内、外壁和另一只杯中。通过后再加入连续给料、补加与编程代理。暂不扩展整间实验室、复杂流体求解、多种材料混配或自动硬件执行。</p>
+</details><details open id="s11"><summary><b>11</b>原始材料、链接与核查范围</summary>
+<ul>
+<li><a href="../sources/PROJECT_BRIEF.md">项目原始需求 PROJECT_BRIEF.md</a>、<a href="../../AGENTS.md">AGENTS.md</a>、<a href="../BENCHMARK.md">原有 T01 评估规范</a> 和 <a href="../ROADMAP.md">路线图</a>。T03 的当前范围来自本次确认，原始需求及历史结果保留。</li>
+<li>用户原图 <a href="sources/Screenshot%202026-12-31%20at%2018.36.55.png">Screenshot 2026-12-31 at 18.36.55.png</a> 和 <a href="sources/Screenshot%202026-12-31%20at%2018.37.24.png">Screenshot 2026-12-31 at 18.37.24.png</a>，原件未裁切。厂商资料按其适用型号解释。</li>
+<li><a href="../../labbench/gravimetry.py">离线质量模型</a> 和 <a href="../../tests/test_gravimetry.py">回归测试</a>。第 06 节九项固定版本链接即源码索引，均定位到核对过的文件。</li>
+<li>外部资料以下列原始链接为准。部分厂商、期刊和标准目录限制自动访问，本次结合网页正文、索引摘要或论文公开版本核对。未获得付费标准全文，未复跑上游成绩。</li>
+</ul>
+<p><strong>设备与技术资料</strong></p>
+<ul>
+<li><a href="https://chemspeed.com/example-solutions/swing-xdose/">Chemspeed · SWING XDOSE</a></li>
+<li><a href="https://chemspeed.com/example-solutions/automated-precision-solid-dispensing/">Chemspeed · Automated precision solid dispensing</a></li>
+<li><a href="https://www.mt.com/cn/zh/home/products/Laboratory_Weighing_Solutions/analytical-balances/automatic-balance.html">METTLER TOLEDO · XPR 自动天平</a></li>
+<li><a href="https://www.mt.com/gb/en/home/products/Laboratory_Weighing_Solutions/analytical-balances/automatic-balance.html">METTLER TOLEDO · XPR 接收端称量</a></li>
+<li><a href="https://www.labmanautomation.com/portfolio/products/multidose/">Labman · MultiDose</a></li>
+<li><a href="https://www.hamiltoncompany.com/dual-massstar">Hamilton · MAD 技术说明</a></li>
+<li><a href="https://www.hamiltoncompany.com/pipette-channels/zeus-5ml-eu">Hamilton · ZEUS 5 mL 双液面检测</a></li>
+<li><a href="https://www.hamiltoncompany.com/pipette-channels/zeus-self-contained-pipette-channel">Hamilton · ZEUS 集成移液通道</a></li>
+<li><a href="https://docs.opentrons.com/flex/labware/gripper/">Opentrons · Flex 夹持器兼容条件</a></li>
+</ul>
+<p><strong>论文与研究项目</strong></p>
+<ul>
+<li><a href="https://omron-sinicx.github.io/powder-weighing/">OMRON SINIC X · Learning Robotic Powder Weighing from Simulation for Laboratory Automation</a></li>
+<li><a href="https://arxiv.org/abs/2506.03896">FLIP · Flowability-Informed Powder Weighing</a></li>
+<li><a href="https://arxiv.org/abs/2609.39797">Tool-Policy Co-Design for Powder Weighing in Laboratory Automation</a></li>
+<li><a href="https://arxiv.org/abs/2611.40568">LabApprentice · Towards Harness-Level Recursive Self-Improvement for Wetlab Robotics</a></li>
+<li><a href="https://doi.org/10.1039/D5DD00569H">Vision-guided adaptive scooping for powder weighing in autonomous chemistry laboratories</a></li>
+<li><a href="https://doi.org/10.1039/D3DD00255A">Optimization of liquid handling parameters for viscous liquid transfers with pipetting robots, a “sticky situation”</a></li>
+<li><a href="https://www.sciencedirect.com/org/science/article/pii/S2635098X23001286">Autonomous biomimetic solid dispensing using a dual-arm robotic manipulator</a></li>
+<li><a href="https://doi.org/10.1039/D3DD00115F">Digital pipette · Open hardware for liquid transfer in self-driving laboratories</a></li>
+</ul>
+<p><strong>标准与方法</strong></p>
+<ul>
+<li><a href="https://www.iso.org/standard/76958.html">ISO 23783-2:2022 · 自动液体处理系统体积性能测量</a></li>
+<li><a href="https://www.iso.org/standard/76959.html">ISO 23783-3:2022 · 体积性能评价与报告</a></li>
+<li><a href="https://www.iso.org/standard/75211.html">ISO 8655-6:2022 · 活塞式量器重量法体积测量</a></li>
+<li><a href="https://www.iso.org/standard/44142.html">ISO 648:2008 · 单标线和双标线移液管</a></li>
+<li><a href="https://trinkle23897.github.io/beating-neural-nets/">Jiayi Weng · Beating Neural Nets with Code</a></li>
+</ul>
+</details>
+<div class="foot">LABBENCH-HL　/　研究预案与合成示例　·　<a href="#start">回到开头</a>　·　<a href="README.md">Markdown 原文</a></div></article></main>
+<script>
+const $=q=>document.querySelector(q), all=q=>[...document.querySelectorAll(q)], mobile=matchMedia('(max-width:950px)')
+function menu(open){$('#nav').hidden=!open;$('#menu').textContent=open?'收起目录':'章节目录';$('#menu').setAttribute('aria-expanded',open)}
+menu(!mobile.matches);mobile.onchange=()=>menu(!mobile.matches);$('#menu').onclick=()=>menu($('#nav').hidden)
+$('#expand').onclick=()=>all('details').forEach(el=>el.open=true);$('#collapse').onclick=()=>all('details').forEach(el=>el.open=false)
+function show(id){const el=document.getElementById(id.slice(1));if(!el)return;if(el.tagName==='DETAILS')el.open=true;if(mobile.matches)menu(false);all('nav a').forEach(a=>a.classList.toggle('active',a.hash===id));requestAnimationFrame(()=>el.scrollIntoView())}
+all('a[href^="#"]').forEach(a=>a.onclick=()=>show(a.hash));onhashchange=()=>show(location.hash)
+const rows=[["落在外壁", [1000, 1000, 980], "外壁的 20 mg 也压在秤上。仪表达标，实际欠量，须拦截。"], ["正确入杯", [1000, 1000, 1000], "已确认目标身份、器内净量和稳定状态。本例通过质量核对。"], ["仍在途中", [1000, 960, 960], "40 mg 仍在途中。此时追加可能导致超量，等待新的稳定证据。"], ["工具残留", [1000, 960, 960], "同样显示 960 mg，但有 40 mg 仍留在工具里。核对后再决定是否补加。"], ["进错容器", [1000, 0, 0], "材料进入另一只容器，目标 B1 没有收到。必须判错投，不得直接重试。"]]
+function display(i){const [_,values,why]=rows[i];all('.choices button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));$('#result').textContent=why;$('#bars').replaceChildren()
+values.forEach((v,j)=>{let row=document.createElement('div');row.className='line';row.innerHTML='<span>'+['来源减少','接收秤增重','实际入杯'][j]+'</span><i style="width:'+v/10+'%"></i><strong>'+v.toLocaleString('en-US')+' mg</strong>';$('#bars').append(row)})}
+rows.forEach(([label],i)=>{let b=document.createElement('button');b.textContent=label;b.onclick=()=>display(i);$('.choices').append(b)});display(0);if(location.hash)show(location.hash)
+onbeforeprint=()=>all('details').forEach(el=>el.open=true)
+</script></body></html>
