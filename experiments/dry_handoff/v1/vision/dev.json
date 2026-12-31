@@ -1,0 +1,62 @@
+{
+  "nominal-01": {
+    "seed": 5698483051062,
+    "group": "nominal",
+    "start": "A"
+  },
+  "vision-01": {
+    "seed": 6842775750882,
+    "group": "vision",
+    "start": "A"
+  },
+  "vision-02": {
+    "seed": 4902526355573,
+    "group": "vision",
+    "start": "B"
+  },
+  "vision-03": {
+    "seed": 6103900494582,
+    "group": "vision",
+    "start": "A"
+  },
+  "dim-01": {
+    "seed": 5186730195485,
+    "group": "vision",
+    "start": "A"
+  },
+  "dim-02": {
+    "seed": 5151528999066,
+    "group": "vision",
+    "start": "B"
+  },
+  "dim-03": {
+    "seed": 4948863014539,
+    "group": "vision",
+    "start": "A"
+  },
+  "mechanical-01": {
+    "seed": 6051772208304,
+    "group": "mechanical",
+    "start": "A"
+  },
+  "occupied-01": {
+    "seed": 7325008310456,
+    "group": "occupied",
+    "start": "A"
+  },
+  "occupied-02": {
+    "seed": 7178590923793,
+    "group": "occupied",
+    "start": "B"
+  },
+  "wrong-01": {
+    "seed": 7224950914961,
+    "group": "wrong",
+    "start": "A"
+  },
+  "bystander-01": {
+    "seed": 7718156911416,
+    "group": "bystander",
+    "start": "A"
+  }
+}
