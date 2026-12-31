@@ -1,5 +1,7 @@
 # LabBench-HL 实验与回放索引
 
+**[T02-D 三组仿真对照](t02_hl/README.md)** · [逐轮代码与反馈](t02_hl/ROUNDS.md) · [交互报告](t02_hl/index.html) · [复核步骤](t02_hl/REPRODUCE.md)。七项条件中，HL 有四项实测达到 99%。
+
 本目录归档可复核的实验方案、数据和报告。[总路线图](../docs/ROADMAP.md#tasks)说明 T01 抓取与 T03 称量等任务各自走到哪一步。[首台样机](../docs/transfer/README.md)处于计划阶段。开发、验证和演示记录分开阅读，日常运行输出留在 [results](../results/README.md)。
 
 [五层实验室](multilevel/v1/README.md) · [当前待办](../TODO.md) · [新建实验](#new) · [T03 称量](#water) · [T01 分拣](#sorting) · [M1 物理验证](#observed) · [项目首页](../README.md)
