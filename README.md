@@ -1,6 +1,10 @@
-# LabBench-HL · 自适应固液称量与交付
+# LabBench-HL · 机器人抓取、精密对接与称量仿真
 
-LabBench-HL 研究怎样用实验反馈改进机器人控制程序。当前主项目 **T03 纯水称量工作站** 已在仿真中跑通取样、转移、分配、称量、补加、超量回吸和排废。接收烧杯预先放在固定天平上，粉末称量、实物操作和完整的 T03 自主程序搜索尚未完成。
+LabBench-HL 研究怎样用实验反馈改进机器人控制程序。[抓取与对接 v1](experiments/contact/README.md) 分别通过 190/192 和 192/192 个公开仿真场景。附加偏心丢帧试验仍有两次掉落。
+
+[抓取与重抓](experiments/contact/grip/README.md) · [方销对接](experiments/contact/dock/README.md) · [独立标准](experiments/contact/STANDARD.md) · [十个项目核查](experiments/contact/REFERENCES.md)
+
+**T03 纯水称量工作站** 已在仿真中跑通取样、转移、分配、称量、补加、超量回吸和排废。接收烧杯预先放在固定天平上，粉末称量、实物操作和完整的 T03 自主程序搜索尚未完成。
 
 [观看回放](#watch) · [安装与测试](#start) · [仓库目录](#docs) · [T01 工作台](#t01)
 

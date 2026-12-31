@@ -1,6 +1,6 @@
 # LabBench-HL 实验与回放索引
 
-本目录归档可复核的实验方案、数据和报告。T03 是当前称量课题，T01 是前期抓取与分拣课题。开发、验证和演示记录分开阅读，日常运行输出留在 [results](../results/README.md)。
+本目录归档可复核的实验方案、数据和报告。[T01-G 抓取与重抓](contact/grip/README.md)和 [T02-D 精密对接](contact/dock/README.md)采用[独立验收标准](contact/STANDARD.md)，与原有 T01 分拣和 T03 称量分别记录。开发、验证和演示记录分开阅读，日常运行输出留在 [results](../results/README.md)。
 
 [T03 称量](#water) · [T01 分拣](#sorting) · [M1 物理验证](#observed) · [项目首页](../README.md)
 

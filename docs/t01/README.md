@@ -1,5 +1,7 @@
 # T01 抓取与分拣工作台操作指南
 
+[T01-G 抓稳与重抓](../../experiments/contact/grip/README.md)单列偏心和丢帧验证，与本页分拣任务分开计分。
+
 保留 XYZ 机械手、平行夹指和接触仿真。T01-dev-1 支持独立判分、受限策略进程和公开场景下的自动搜索。以下命令和截图属于 T01，开发结果与[独立视觉验证](../../experiments/t01_validation/README.md)分开记录。
 
 [独立判据](../../docs/BENCHMARK.md#evaluation) · [策略搜索](../../discovery/README.md) · [第三轮白带识别](../../experiments/t01_dev/2026-12-31-r3.md) · [第二轮分拣对比](../../experiments/t01_dev/2026-12-31-r2.md) · [首轮分拣结果](../../experiments/t01_dev/README.md) · [首轮抓取实验](../../experiments/grip_check/README.md) · [启动工作台](#start) · [键盘操作](#keys) · [验证与复现](#check) · [项目资料](../README.md)

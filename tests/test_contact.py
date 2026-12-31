@@ -72,3 +72,13 @@ def test_rgb_loss_requires_actual_second_closure():
         assert cell.first_peak < 0.001
         assert cell.tries == 2 and cell.result()["success"]
         assert cell.photos[0] is None and cell.photos[1] is not None
+
+
+def test_movie_refuses_existing_output_before_encoding(tmp_path):
+    from experiments.contact.movie import movie
+
+    out = tmp_path / "existing.mp4"
+    out.write_bytes(b"unchanged")
+    with pytest.raises(FileExistsError):
+        movie("dock", out)
+    assert out.read_bytes() == b"unchanged"
