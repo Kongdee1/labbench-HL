@@ -1,0 +1,8 @@
+arm,n,success,wilson_low_pct,wilson_high_pct,lost,gained,vial_command,vial_grasp,vial_stable,block_command,block_grasp,block_stable,marker_target,block_mean_pickup_mm,timeouts,other_violations
+clean,12,12,75.7,100.0,0,0,12,12,12,12,12,12,0,2.3,0,0
+occlude20,12,12,75.7,100.0,0,0,12,12,12,12,12,12,0,5.06,0,0
+occlude40,12,12,75.7,100.0,0,0,12,12,12,12,12,12,0,9.17,0,0
+contrast60,12,12,75.7,100.0,0,0,12,12,12,12,12,12,0,2.19,0,0
+contrast35,12,0,0.0,24.3,12,0,0,0,0,12,7,1,0,26.99,12,0
+teal18,12,12,75.7,100.0,0,0,12,12,12,12,12,12,0,2.3,0,0
+teal26,12,0,0.0,24.3,12,0,12,12,12,12,0,0,12,58.13,12,0
