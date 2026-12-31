@@ -1,0 +1,2 @@
+# CAD exchange files are generated from assembly.py and cannot be line-merged.
+*.step binary

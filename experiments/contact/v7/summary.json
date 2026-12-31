@@ -1,0 +1,66 @@
+{
+  "python": "3.13.5",
+  "seed": 61703,
+  "hashes": {
+    "model.py": "d867805d6d2a66aec1599b2c6e64c324785d76e9dda2d763d5f80f7eae4324d7",
+    "cycle.py": "566b386eaf2f3c4e44fb3658717f87bc102b97533383dd5da9ab23b10d64adaf",
+    "run.py": "9f73f6ed0a0759f7b3b1efe6534758d2ae7b362d9a0b9b7591b97343d123d8a1",
+    "../v6/parameters.json": "2b7cc0fb1b0fb0b5ca2d1af7956677935d44788776796b19f6f1992dd09b948e",
+    "../v6/contact.py": "312966f3e1b9689d9ac2a1cd7cf59207e314f86e3d9f7f47626fd09c57bade5e",
+    "../v6/control.py": "c698f4e18c7f5d87cfb16b820500ce9edb7de8c7bd597193da35cfe90af35573",
+    "../v6/run.py": "663c8347c39b615fac3576a51f0e2bf0978c0eed7e88451e5fc476735911ce75",
+    "../v5/blade.step": "db87954beadb8e11cad3bd656676c127ba3d81fcba93af24d9a91f3d1fc7aa1d",
+    "cycles.csv": "61e15e45590574943569c34e8cf4a9eb3ee268bd6efa72ca7bbeb83b4ed7ad1f"
+  },
+  "results": {
+    "bare": {
+      "n": 420,
+      "opened": 336,
+      "held": 224,
+      "seated": 336,
+      "stop": {
+        "rebounded": 112,
+        "ok": 224,
+        "prestop": 84
+      },
+      "min_away_deg": 75.00000000129062,
+      "max_sweep_N": 27.5
+    },
+    "leaf": {
+      "n": 420,
+      "opened": 336,
+      "held": 336,
+      "seated": 336,
+      "stop": {
+        "ok": 336,
+        "prestop": 84
+      },
+      "min_away_deg": 108.82814171834993,
+      "max_sweep_N": 27.5
+    },
+    "seat": {
+      "n": 140,
+      "opened": 140,
+      "held": 140,
+      "seated": 84,
+      "stop": {
+        "ok": 84,
+        "not_latched": 56
+      },
+      "min_away_deg": 108.82816743521498,
+      "max_sweep_N": 27.5
+    },
+    "tolerance": {
+      "n": 72,
+      "opened": 72,
+      "held": 54,
+      "seated": 72,
+      "stop": {
+        "rebounded": 18,
+        "ok": 54
+      },
+      "min_away_deg": 75.00000000105025,
+      "max_sweep_N": 4.768372712802225
+    }
+  }
+}
