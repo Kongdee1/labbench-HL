@@ -61,3 +61,31 @@ def test_paired_seeds_hash_and_search_feedback():
     assert propose(history + [([23, 85], [11])]) == [20, 85]
     with pytest.raises(ValueError):
         candidate(26, 10, support_pct=10)
+
+
+def test_diagnostic_recognizes_overlapping_boxes_and_local_gap():
+    from experiments.t01_dev.stripe_check import inspect_rgb
+
+    assert inspect_rgb(sample(1)) == (-2, 20, 20)
+    assert inspect_rgb(sample(-1, 11)) == (-2, 11, 20)
+    assert inspect_rgb(sample(0)) == (4, 20, 20)
+    assert inspect_rgb(np.zeros((480, 640, 3), np.uint8)) == (None, None, None)
+
+
+def test_missing_or_substituted_comparison_fails(tmp_path):
+    import json
+
+    from benchmark.t01 import VERSION
+    from discovery.verify import verify
+
+    report = tmp_path / "report.json"
+    record = dict(
+        version=VERSION, round_id=3, track="development/sensors", iterations=[{}] * 4
+    )
+    report.write_text(json.dumps(record))
+    with pytest.raises(ValueError, match="incomplete"):
+        verify(tmp_path, report)
+    record["comparison"] = dict(sha256="wrong")
+    report.write_text(json.dumps(record))
+    with pytest.raises(ValueError, match="comparison"):
+        verify(tmp_path, report)
