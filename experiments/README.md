@@ -1,7 +1,5 @@
 # LabBench-HL 实验与回放索引
 
-**[T02-D 三组仿真对照](t02_hl/README.md)** · [逐轮代码与反馈](t02_hl/ROUNDS.md) · [交互报告](t02_hl/index.html) · [复核步骤](t02_hl/REPRODUCE.md)。七项条件中，HL 有四项实测达到 99%。
-
 本目录归档可复核的实验方案、数据和报告。[总路线图](../docs/ROADMAP.md#tasks)说明 T01 抓取与 T03 称量等任务各自走到哪一步。[首台样机](../docs/transfer/README.md)处于计划阶段。开发、验证和演示记录分开阅读，日常运行输出留在 [results](../results/README.md)。
 
 [五层实验室](multilevel/v1/README.md) · [当前待办](../TODO.md) · [新建实验](#new) · [T03 称量](#water) · [T01 分拣](#sorting) · [M1 物理验证](#observed) · [项目首页](../README.md)
@@ -44,6 +42,10 @@
 - 公开开发依次为[首轮定位](t01_dev/README.md)、[第二轮青色区域筛选](t01_dev/2026-12-31-r2.md)、[第三轮白带识别](t01_dev/2026-12-31-r3.md)、[第四轮颜色与误选](t01_dev/2026-12-31-r4.md)和[第五轮单区域白带](t01_dev/2026-12-31-r5.md)。
 - [第五轮交互对比](t01_dev/r5/index.html)和[复核说明](t01_dev/r5/REPLAY.md)分别保留主实验与补充实验。
 - [第三轮独立视觉验证](t01_validation/README.md)使用单独的[冻结方案](../validation/t01/README.md)，保留失败样本与[逐回合结果](t01_validation/2026-12-31-visual-v1/pairs.csv)。
+
+## T02 精密对接
+
+**[T02-D 三组仿真对照](t02_hl/README.md)** · [逐轮代码与反馈](t02_hl/ROUNDS.md) · [交互报告](t02_hl/index.html) · [复核步骤](t02_hl/REPRODUCE.md)。七项条件中，HL 有四项实测达到 99%。
 
 <a id="observed"></a>
 
