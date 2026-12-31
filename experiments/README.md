@@ -22,6 +22,7 @@
 
 | 版本 | 目的 | 记录 |
 |---|---|---|
+| [V5 自动换头](t03_water/v5/README.md) | 双端称量、节料与防污染联锁 | [工作站](t03_water/v5/index.html) · [视频](t03_water/v5/transfer.mp4) · [故障测试](t03_water/v5/README.md#safety) |
 | [v4 固液仿真](t03_water/v4/README.md) | 六种预设，EP 管或烧杯接收 | [交互工作站](t03_water/v4/index.html) · [视频](t03_water/v4/transfer.mp4) · [关节检查](t03_water/v4/kinematics.json) |
 | [v3 双路复核](t03_water/v3/README.md) | 比较单路与双路判定 | [预案](t03_water/v3/PROTOCOL.md) · [开发](t03_water/v3/development.csv) · [冻结](t03_water/v3/freeze.json) · [验证](t03_water/v3/validation.csv) · [演示](t03_water/v3/examples.json) |
 | [v2 超量回吸](t03_water/v2/README.md) | 检验取样延迟、称量偏置和余水处理 | [配对方案](t03_water/v2/PROTOCOL.md) · [回吸方案](t03_water/v2/WASTE.md) · [开发记录](t03_water/v2/runs.csv) |

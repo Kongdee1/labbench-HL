@@ -1,5 +1,7 @@
 # T03 固液称量工作站 · 回放与版本记录
 
+**[V5 自动换头与双端称量](v5/index.html)** 支持连续演示、液体换枪头、粉末专瓶和故障停机。[视频](v5/transfer.mp4) · [节料对照与污染漏检](v5/README.md)
+
 [v4 固液工作站](v4/index.html) 可调物性、切换 EP 管和烧杯，并查看取样与分配动作。[视频](v4/transfer.mp4) · [实物规格与仿真检查](v4/README.md)
 
 纯水双路称量实验保留在 [v3 双路称量复核](v3/README.md)。下载 [water-station.html](v3/water-station.html) 后直接用浏览器打开。点击“首轮判定”可以比较主秤和参照读数，再切换 C 与 D 查看两种决策。
@@ -12,12 +14,13 @@
 
 | 版本 | 重点 | 回放与记录 |
 |---|---|---|
+| V5 | 双端称重、工具库、连续任务与污染联锁 | [交互版](v5/index.html) · [预览](v5/preview.png) · [报告](v5/README.md) |
 | v4 | 六种预设、三轴运动、EP 管和烧杯 | [交互版](v4/index.html) · [图像](v4/preview.png) · [动作与检查](v4/README.md) |
 | v3 | 双路复核、参照中断和共同偏差 | [回放](v3/water-station.html) · [验收](v3/README.md) · [冻结参数](v3/freeze.json) · [验证数据](v3/validation.csv) |
 | v2 | 延迟取样、补加、超量回吸和废液缸 | [回放](v2/water-station.html) · [视频](v2/water-over.mp4) · [开发对照](v2/README.md) |
 | v1 | 取样到检测的首个完整周期 | [回放](water-station.html) · [视频](water-normal.mp4) · [演示记录](record.json) |
 
-首版程序和视频沿用本目录原路径。后续版本分别保存在 `v2/`、`v3/` 和 `v4/`。复现时按各版本的说明运行，使用单独副本保留原数据。
+首版程序和视频沿用本目录原路径。后续版本分别保存在 `v2/`、`v3/`、`v4/` 和 `v5/`。复现时按各版本的说明运行，使用单独副本保留原数据。
 
 <a id="v1"></a>
 
