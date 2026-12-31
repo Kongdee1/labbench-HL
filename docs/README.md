@@ -10,7 +10,7 @@
 
 | 任务 | 设计与操作 | 实验记录 |
 |---|---|---|
-| 启发式学习（HL） | [Weng 的要求、已公开的解法与任务比较](HL_COMPARISON.md) | [T02 三组对照设计](HL_COMPARISON.md#study)，尚未运行 |
+| 启发式学习（HL） | [Weng 的要求、已公开的解法与任务比较](HL_COMPARISON.md) | [T02 三组结果](../experiments/t02_hl/README.md) · [逐轮代码与反馈](../experiments/t02_hl/ROUNDS.md) |
 | 单盒交接与最后的硬件迁移 | [模拟交接和迁移条件](transfer/README.md) · [同部件装配表](../library/assemblies/dry-v0.csv) | [主线 DH1 开发记录](HL_COMPARISON.md#evidence)，尚未实物迁移 |
 | 部件、耗材、试剂瓶 | [STD-01 比选与验收](../library/standards/README.md) | [复核队列](../library/standards/review.csv)，尚无采购定型 |
 | 设备与库存 | [接入和回执](integration/README.md) · [存储分区与布局](architecture/STORAGE.md) | 先用空盒与模拟设备验证 |
