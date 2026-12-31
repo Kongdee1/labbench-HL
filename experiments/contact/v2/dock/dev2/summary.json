@@ -1,0 +1,62 @@
+{
+  "v1": {},
+  "v2": {
+    "reference": {
+      "n": 12,
+      "ok": 12,
+      "violations": 0,
+      "drop": 0,
+      "mean_s": 7.288,
+      "retries": 10
+    },
+    "angle": {
+      "n": 12,
+      "ok": 12,
+      "violations": 0,
+      "drop": 0,
+      "mean_s": 7.338,
+      "retries": 11
+    },
+    "fit": {
+      "n": 12,
+      "ok": 12,
+      "violations": 0,
+      "drop": 0,
+      "mean_s": 7.538,
+      "retries": 10
+    },
+    "sensor": {
+      "n": 12,
+      "ok": 12,
+      "violations": 0,
+      "drop": 0,
+      "mean_s": 7.177,
+      "retries": 10
+    },
+    "combined": {
+      "n": 12,
+      "ok": 12,
+      "violations": 0,
+      "drop": 0,
+      "mean_s": 7.338,
+      "retries": 11
+    },
+    "square": {
+      "n": 12,
+      "ok": 12,
+      "violations": 0,
+      "drop": 0,
+      "mean_s": 9.465,
+      "retries": 11
+    },
+    "stress": {
+      "n": 12,
+      "ok": 12,
+      "violations": 0,
+      "drop": 0,
+      "mean_s": 8.375,
+      "retries": 12
+    }
+  },
+  "wall_s": 14.18
+}
