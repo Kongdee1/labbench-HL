@@ -1,0 +1,25 @@
+{
+  "hashes": {
+    "p4/PROTOCOL.md": "96054262c8945930d747e0b11491cd25b67e57e0781c4eedfc8e71c1cbb72324",
+    "p4/dual.py": "f953ef9b848506b9276071ed35a7ff2eb24a79e8b3f1a25c8c1faf3660b3243e",
+    "p4/standards.py": "be0c4c6838f305b7e1e489f72ccd10febf5633d360ec1205db99e0037586e929",
+    "p4/run_p4.py": "d1211cfde61586ebd0ca7a3a759a2bd3a758c347910b55b3f7707847a11efcdf",
+    "p4/selection.json": "7069830adf4fe7a37d39bea01c6d6a44c3aa1da6c675cd1ea4b21503a0bfea50",
+    "p4/development.csv.gz": "46ea1c66bf1c89ed69748d3c5f61cd4d2cd306b41116b336f94c4a3594a0b656",
+    "p4/development.json": "df50376f34f9ba82546bd0798c52d7d54fad2eb0dde412af6b2c4a918b5d1f61",
+    "p3/freeze.json": "53c4d2a1b8c871e24b7ed8f9ac0928b4c70c1c7bc9244eecb8ac6be15a430137"
+  },
+  "power": 128,
+  "reserve": 200,
+  "policy_bytes": {
+    "panel.py": 939,
+    "zero.py": 809,
+    "vision.py": 971,
+    "control.py": 2637,
+    "metrology.py": 2995,
+    "dual.py": 3954
+  },
+  "python": "3.13.5",
+  "numpy": "2.6.0",
+  "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O"
+}
