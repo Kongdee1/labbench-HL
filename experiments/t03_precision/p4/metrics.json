@@ -1,0 +1,7341 @@
+{
+  "test": {
+    "water": {
+      "p3": {
+        "n": 5000,
+        "ok": 5000,
+        "wide": 5000,
+        "rate": 1.0,
+        "lower99": 0.9990793899844618,
+        "bias": -0.16911,
+        "mae": 0.1787604,
+        "p95": 0.48,
+        "maximum": 0.692,
+        "avg_time": 14.03151706,
+        "median_time": 13.72565,
+        "p95_time": 18.2794,
+        "avg_moves": 4.3874,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {},
+        "veto": {},
+        "exposed": 0,
+        "false_upper99": 0.0009206100155382257,
+        "diagnoses": {},
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.0009206100155382257,
+        "camera_mg": {
+          "n": 5000,
+          "mae": 0.1074566,
+          "p95": 0.271,
+          "maximum": 0.599
+        }
+      },
+      "dual": {
+        "n": 5000,
+        "ok": 5000,
+        "wide": 5000,
+        "rate": 1.0,
+        "lower99": 0.9990793899844618,
+        "bias": -0.16911,
+        "mae": 0.1787604,
+        "p95": 0.48,
+        "maximum": 0.692,
+        "avg_time": 14.03151706,
+        "median_time": 13.72565,
+        "p95_time": 18.2794,
+        "avg_moves": 4.3874,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {},
+        "veto": {},
+        "exposed": 0,
+        "false_upper99": 0.0009206100155382257,
+        "diagnoses": {},
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.0009206100155382257,
+        "camera_mg": {
+          "n": 5000,
+          "mae": 0.0925136,
+          "p95": 0.232,
+          "maximum": 0.492
+        }
+      },
+      "p4": {
+        "n": 5000,
+        "ok": 5000,
+        "wide": 5000,
+        "rate": 1.0,
+        "lower99": 0.9990793899844618,
+        "bias": -0.16911,
+        "mae": 0.1787604,
+        "p95": 0.48,
+        "maximum": 0.692,
+        "avg_time": 14.03151706,
+        "median_time": 13.72565,
+        "p95_time": 18.2794,
+        "avg_moves": 4.3874,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {},
+        "veto": {},
+        "exposed": 0,
+        "false_upper99": 0.0009206100155382257,
+        "diagnoses": {},
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.0009206100155382257,
+        "camera_mg": {
+          "n": 5000,
+          "mae": 0.0925136,
+          "p95": 0.232,
+          "maximum": 0.492
+        }
+      },
+      "paired": {
+        "11": 5000
+      },
+      "rescued": 0,
+      "changed": 0
+    },
+    "slow": {
+      "p3": {
+        "n": 5000,
+        "ok": 5000,
+        "wide": 5000,
+        "rate": 1.0,
+        "lower99": 0.9990793899844618,
+        "bias": -0.1635938,
+        "mae": 0.1769518,
+        "p95": 0.505,
+        "maximum": 0.696,
+        "avg_time": 16.99900892,
+        "median_time": 16.883650000000003,
+        "p95_time": 22.4849,
+        "avg_moves": 4.6674,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {},
+        "veto": {},
+        "exposed": 0,
+        "false_upper99": 0.0009206100155382257,
+        "diagnoses": {},
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.0009206100155382257,
+        "camera_mg": {
+          "n": 5000,
+          "mae": 0.1085908,
+          "p95": 0.28,
+          "maximum": 0.636
+        }
+      },
+      "dual": {
+        "n": 5000,
+        "ok": 5000,
+        "wide": 5000,
+        "rate": 1.0,
+        "lower99": 0.9990793899844618,
+        "bias": -0.1635938,
+        "mae": 0.1769518,
+        "p95": 0.505,
+        "maximum": 0.696,
+        "avg_time": 16.99900892,
+        "median_time": 16.883650000000003,
+        "p95_time": 22.4849,
+        "avg_moves": 4.6674,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {},
+        "veto": {},
+        "exposed": 0,
+        "false_upper99": 0.0009206100155382257,
+        "diagnoses": {},
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.0009206100155382257,
+        "camera_mg": {
+          "n": 5000,
+          "mae": 0.0930378,
+          "p95": 0.232,
+          "maximum": 0.487
+        }
+      },
+      "p4": {
+        "n": 5000,
+        "ok": 5000,
+        "wide": 5000,
+        "rate": 1.0,
+        "lower99": 0.9990793899844618,
+        "bias": -0.1635938,
+        "mae": 0.1769518,
+        "p95": 0.505,
+        "maximum": 0.696,
+        "avg_time": 16.99900892,
+        "median_time": 16.883650000000003,
+        "p95_time": 22.4849,
+        "avg_moves": 4.6674,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {},
+        "veto": {},
+        "exposed": 0,
+        "false_upper99": 0.0009206100155382257,
+        "diagnoses": {},
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.0009206100155382257,
+        "camera_mg": {
+          "n": 5000,
+          "mae": 0.0930378,
+          "p95": 0.232,
+          "maximum": 0.487
+        }
+      },
+      "paired": {
+        "11": 5000
+      },
+      "rescued": 0,
+      "changed": 0
+    },
+    "beads": {
+      "p3": {
+        "n": 5000,
+        "ok": 5000,
+        "wide": 5000,
+        "rate": 1.0,
+        "lower99": 0.9990793899844618,
+        "bias": -0.3472502,
+        "mae": 0.3473926,
+        "p95": 0.514,
+        "maximum": 0.732,
+        "avg_time": 17.15912286,
+        "median_time": 17.1862,
+        "p95_time": 21.325,
+        "avg_moves": 5.7708,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {},
+        "veto": {},
+        "exposed": 0,
+        "false_upper99": 0.0009206100155382257,
+        "diagnoses": {},
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.0009206100155382257,
+        "camera_mg": {
+          "n": 5000,
+          "mae": 0.2854616,
+          "p95": 0.694,
+          "maximum": 1.35
+        }
+      },
+      "dual": {
+        "n": 5000,
+        "ok": 5000,
+        "wide": 5000,
+        "rate": 1.0,
+        "lower99": 0.9990793899844618,
+        "bias": -0.3472502,
+        "mae": 0.3473926,
+        "p95": 0.514,
+        "maximum": 0.732,
+        "avg_time": 17.15912286,
+        "median_time": 17.1862,
+        "p95_time": 21.325,
+        "avg_moves": 5.7708,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {},
+        "veto": {},
+        "exposed": 0,
+        "false_upper99": 0.0009206100155382257,
+        "diagnoses": {},
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.0009206100155382257,
+        "camera_mg": {
+          "n": 5000,
+          "mae": 0.279047,
+          "p95": 0.682,
+          "maximum": 1.391
+        }
+      },
+      "p4": {
+        "n": 5000,
+        "ok": 5000,
+        "wide": 5000,
+        "rate": 1.0,
+        "lower99": 0.9990793899844618,
+        "bias": -0.3472502,
+        "mae": 0.3473926,
+        "p95": 0.514,
+        "maximum": 0.732,
+        "avg_time": 17.15912286,
+        "median_time": 17.1862,
+        "p95_time": 21.325,
+        "avg_moves": 5.7708,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {},
+        "veto": {},
+        "exposed": 0,
+        "false_upper99": 0.0009206100155382257,
+        "diagnoses": {},
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.0009206100155382257,
+        "camera_mg": {
+          "n": 5000,
+          "mae": 0.279047,
+          "p95": 0.682,
+          "maximum": 1.391
+        }
+      },
+      "paired": {
+        "11": 5000
+      },
+      "rescued": 0,
+      "changed": 0
+    },
+    "bursts": {
+      "p3": {
+        "n": 5000,
+        "ok": 4994,
+        "wide": 4994,
+        "rate": 0.9988,
+        "lower99": 0.997088373074557,
+        "bias": -0.3055312,
+        "mae": 0.3514968,
+        "p95": 0.564,
+        "maximum": 11.595,
+        "avg_time": 17.24963118,
+        "median_time": 17.14045,
+        "p95_time": 21.776,
+        "avg_moves": 5.9042,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "budget": 6
+        },
+        "veto": {},
+        "exposed": 0,
+        "false_upper99": 0.0009206100155382257,
+        "diagnoses": {
+          "mass_error|unconfirmed": 4,
+          "within": 1,
+          "mass_error": 1
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.0009206100155382257,
+        "camera_mg": {
+          "n": 5000,
+          "mae": 0.2858074,
+          "p95": 0.705,
+          "maximum": 1.515
+        }
+      },
+      "dual": {
+        "n": 5000,
+        "ok": 4994,
+        "wide": 4994,
+        "rate": 0.9988,
+        "lower99": 0.997088373074557,
+        "bias": -0.3055312,
+        "mae": 0.3514968,
+        "p95": 0.564,
+        "maximum": 11.595,
+        "avg_time": 17.24963118,
+        "median_time": 17.14045,
+        "p95_time": 21.776,
+        "avg_moves": 5.9042,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "budget": 6
+        },
+        "veto": {},
+        "exposed": 0,
+        "false_upper99": 0.0009206100155382257,
+        "diagnoses": {
+          "mass_error|unconfirmed": 4,
+          "within": 1,
+          "mass_error": 1
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.0009206100155382257,
+        "camera_mg": {
+          "n": 5000,
+          "mae": 0.2802378,
+          "p95": 0.689,
+          "maximum": 1.536
+        }
+      },
+      "p4": {
+        "n": 5000,
+        "ok": 4994,
+        "wide": 4994,
+        "rate": 0.9988,
+        "lower99": 0.997088373074557,
+        "bias": -0.3055312,
+        "mae": 0.3514968,
+        "p95": 0.564,
+        "maximum": 11.595,
+        "avg_time": 17.24963118,
+        "median_time": 17.14045,
+        "p95_time": 21.776,
+        "avg_moves": 5.9042,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "budget": 6
+        },
+        "veto": {},
+        "exposed": 0,
+        "false_upper99": 0.0009206100155382257,
+        "diagnoses": {
+          "mass_error|unconfirmed": 4,
+          "within": 1,
+          "mass_error": 1
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.0009206100155382257,
+        "camera_mg": {
+          "n": 5000,
+          "mae": 0.2802378,
+          "p95": 0.689,
+          "maximum": 1.536
+        }
+      },
+      "paired": {
+        "11": 4994,
+        "00": 6
+      },
+      "rescued": 0,
+      "changed": 0
+    },
+    "shift": {
+      "p3": {
+        "n": 5000,
+        "ok": 4999,
+        "wide": 5000,
+        "rate": 0.9998,
+        "lower99": 0.9986730779253985,
+        "bias": -0.1738386,
+        "mae": 0.2986158,
+        "p95": 0.558,
+        "maximum": 3.865,
+        "avg_time": 15.58174928,
+        "median_time": 15.4634,
+        "p95_time": 20.5332,
+        "avg_moves": 5.0182,
+        "avg_waste": 0.5096234,
+        "reversals": 418,
+        "false_reverse": 26,
+        "false_accept": 1,
+        "failed": {
+          "accept": 1
+        },
+        "veto": {},
+        "exposed": 0,
+        "false_upper99": null,
+        "diagnoses": {
+          "unconfirmed": 1
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.0009206100155382257,
+        "camera_mg": {
+          "n": 5000,
+          "mae": 0.1965854,
+          "p95": 0.583,
+          "maximum": 1.41
+        }
+      },
+      "dual": {
+        "n": 5000,
+        "ok": 4999,
+        "wide": 5000,
+        "rate": 0.9998,
+        "lower99": 0.9986730779253985,
+        "bias": -0.1738386,
+        "mae": 0.2986158,
+        "p95": 0.558,
+        "maximum": 3.865,
+        "avg_time": 15.58174928,
+        "median_time": 15.4634,
+        "p95_time": 20.5332,
+        "avg_moves": 5.0182,
+        "avg_waste": 0.5096234,
+        "reversals": 418,
+        "false_reverse": 26,
+        "false_accept": 1,
+        "failed": {
+          "accept": 1
+        },
+        "veto": {},
+        "exposed": 0,
+        "false_upper99": null,
+        "diagnoses": {
+          "unconfirmed": 1
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.0009206100155382257,
+        "camera_mg": {
+          "n": 5000,
+          "mae": 0.18493,
+          "p95": 0.572,
+          "maximum": 1.36
+        }
+      },
+      "p4": {
+        "n": 5000,
+        "ok": 4999,
+        "wide": 5000,
+        "rate": 0.9998,
+        "lower99": 0.9986730779253985,
+        "bias": -0.1738386,
+        "mae": 0.2986158,
+        "p95": 0.558,
+        "maximum": 3.865,
+        "avg_time": 15.58174928,
+        "median_time": 15.4634,
+        "p95_time": 20.5332,
+        "avg_moves": 5.0182,
+        "avg_waste": 0.5096234,
+        "reversals": 418,
+        "false_reverse": 26,
+        "false_accept": 1,
+        "failed": {
+          "accept": 1
+        },
+        "veto": {},
+        "exposed": 0,
+        "false_upper99": null,
+        "diagnoses": {
+          "unconfirmed": 1
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.0009206100155382257,
+        "camera_mg": {
+          "n": 5000,
+          "mae": 0.18493,
+          "p95": 0.572,
+          "maximum": 1.36
+        }
+      },
+      "paired": {
+        "11": 4999,
+        "00": 1
+      },
+      "rescued": 0,
+      "changed": 0
+    }
+  },
+  "faults": {
+    "main": {
+      "p3": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -1190.0,
+        "mae": 1190.0,
+        "p95": 2000.0,
+        "maximum": 2000.0,
+        "avg_time": 1.45,
+        "median_time": 1.45,
+        "p95_time": 1.45,
+        "avg_moves": 0,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "zero": 200
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 200
+        },
+        "no_moves": 200,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.02276277904418933
+      },
+      "dual": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -1190.0,
+        "mae": 1190.0,
+        "p95": 2000.0,
+        "maximum": 2000.0,
+        "avg_time": 1.45,
+        "median_time": 1.45,
+        "p95_time": 1.45,
+        "avg_moves": 0,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "zero": 200
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 200
+        },
+        "no_moves": 200,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.02276277904418933
+      },
+      "p4": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -1190.0,
+        "mae": 1190.0,
+        "p95": 2000.0,
+        "maximum": 2000.0,
+        "avg_time": 1.45,
+        "median_time": 1.45,
+        "p95_time": 1.45,
+        "avg_moves": 0,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "zero": 200
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 200
+        },
+        "no_moves": 200,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.02276277904418933
+      },
+      "paired": {
+        "00": 200
+      },
+      "rescued": 0,
+      "changed": 0
+    },
+    "both": {
+      "p3": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -1205.0,
+        "mae": 1205.0,
+        "p95": 2000.0,
+        "maximum": 2000.0,
+        "avg_time": 1.45,
+        "median_time": 1.45,
+        "p95_time": 1.45,
+        "avg_moves": 0,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "zero": 200
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 200
+        },
+        "no_moves": 200,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.02276277904418933
+      },
+      "dual": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -1205.0,
+        "mae": 1205.0,
+        "p95": 2000.0,
+        "maximum": 2000.0,
+        "avg_time": 1.45,
+        "median_time": 1.45,
+        "p95_time": 1.45,
+        "avg_moves": 0,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "zero": 200
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 200
+        },
+        "no_moves": 200,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.02276277904418933
+      },
+      "p4": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -1205.0,
+        "mae": 1205.0,
+        "p95": 2000.0,
+        "maximum": 2000.0,
+        "avg_time": 1.45,
+        "median_time": 1.45,
+        "p95_time": 1.45,
+        "avg_moves": 0,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "zero": 200
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 200
+        },
+        "no_moves": 200,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.02276277904418933
+      },
+      "paired": {
+        "00": 200
+      },
+      "rescued": 0,
+      "changed": 0
+    },
+    "all": {
+      "p3": {
+        "n": 5000,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": 0.0,
+        "bias": -1153.0,
+        "mae": 1153.0,
+        "p95": 2000.0,
+        "maximum": 2000.0,
+        "avg_time": 1.45,
+        "median_time": 1.45,
+        "p95_time": 1.45,
+        "avg_moves": 0,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 5000
+        },
+        "veto": {
+          "conflict": 5000
+        },
+        "exposed": 0,
+        "false_upper99": 0.0009206100155382257,
+        "diagnoses": {
+          "mass_error|unconfirmed": 5000
+        },
+        "no_moves": 5000,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 5000,
+          "mae": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "dual": {
+        "n": 5000,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": 0.0,
+        "bias": -1153.0,
+        "mae": 1153.0,
+        "p95": 2000.0,
+        "maximum": 2000.0,
+        "avg_time": 1.45,
+        "median_time": 1.45,
+        "p95_time": 1.45,
+        "avg_moves": 0,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 5000
+        },
+        "veto": {
+          "conflict": 5000
+        },
+        "exposed": 0,
+        "false_upper99": 0.0009206100155382257,
+        "diagnoses": {
+          "mass_error|unconfirmed": 5000
+        },
+        "no_moves": 5000,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 5000,
+          "mae": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "p4": {
+        "n": 5000,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": 0.0,
+        "bias": -1153.0,
+        "mae": 1153.0,
+        "p95": 2000.0,
+        "maximum": 2000.0,
+        "avg_time": 1.45,
+        "median_time": 1.45,
+        "p95_time": 1.45,
+        "avg_moves": 0,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 5000
+        },
+        "veto": {
+          "conflict": 5000
+        },
+        "exposed": 0,
+        "false_upper99": 0.0009206100155382257,
+        "diagnoses": {
+          "mass_error|unconfirmed": 5000
+        },
+        "no_moves": 5000,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 5000,
+          "mae": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "paired": {
+        "00": 5000
+      },
+      "rescued": 0,
+      "changed": 0
+    },
+    "blank": {
+      "p3": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -1182.5,
+        "mae": 1182.5,
+        "p95": 2000.0,
+        "maximum": 2000.0,
+        "avg_time": 1.45,
+        "median_time": 1.45,
+        "p95_time": 1.45,
+        "avg_moves": 0,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "zero": 200
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 200
+        },
+        "no_moves": 200,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.02276277904418933
+      },
+      "dual": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -1182.5,
+        "mae": 1182.5,
+        "p95": 2000.0,
+        "maximum": 2000.0,
+        "avg_time": 1.45,
+        "median_time": 1.45,
+        "p95_time": 1.45,
+        "avg_moves": 0,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "zero": 200
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 200
+        },
+        "no_moves": 200,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.02276277904418933
+      },
+      "p4": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -1182.5,
+        "mae": 1182.5,
+        "p95": 2000.0,
+        "maximum": 2000.0,
+        "avg_time": 1.45,
+        "median_time": 1.45,
+        "p95_time": 1.45,
+        "avg_moves": 0,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "zero": 200
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 200
+        },
+        "no_moves": 200,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.02276277904418933
+      },
+      "paired": {
+        "00": 200
+      },
+      "rescued": 0,
+      "changed": 0
+    },
+    "rim": {
+      "p3": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -360.09832,
+        "mae": 360.09832,
+        "p95": 802.974,
+        "maximum": 870.125,
+        "avg_time": 4.4805015,
+        "median_time": 4.4129000000000005,
+        "p95_time": 5.3214,
+        "avg_moves": 1,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "panel": 200
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "misdelivery|mass_error|unconfirmed": 200
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.02276277904418933
+      },
+      "dual": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -360.09832,
+        "mae": 360.09832,
+        "p95": 802.974,
+        "maximum": 870.125,
+        "avg_time": 4.4805015,
+        "median_time": 4.4129000000000005,
+        "p95_time": 5.3214,
+        "avg_moves": 1,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "panel": 200
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "misdelivery|mass_error|unconfirmed": 200
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.02276277904418933
+      },
+      "p4": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -360.09832,
+        "mae": 360.09832,
+        "p95": 802.974,
+        "maximum": 870.125,
+        "avg_time": 4.4805015,
+        "median_time": 4.4129000000000005,
+        "p95_time": 5.3214,
+        "avg_moves": 1,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "panel": 200
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "misdelivery|mass_error|unconfirmed": 200
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.02276277904418933
+      },
+      "paired": {
+        "00": 200
+      },
+      "rescued": 0,
+      "changed": 0
+    },
+    "wrong": {
+      "p3": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -1085.0,
+        "mae": 1085.0,
+        "p95": 2000.0,
+        "maximum": 2000.0,
+        "avg_time": 4.4172885,
+        "median_time": 4.31485,
+        "p95_time": 5.2574,
+        "avg_moves": 1,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "panel": 200
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "wrong_destination|mass_error|unconfirmed": 200
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.02276277904418933
+      },
+      "dual": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -1085.0,
+        "mae": 1085.0,
+        "p95": 2000.0,
+        "maximum": 2000.0,
+        "avg_time": 4.4172885,
+        "median_time": 4.31485,
+        "p95_time": 5.2574,
+        "avg_moves": 1,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "panel": 200
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "wrong_destination|mass_error|unconfirmed": 200
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.02276277904418933
+      },
+      "p4": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -1085.0,
+        "mae": 1085.0,
+        "p95": 2000.0,
+        "maximum": 2000.0,
+        "avg_time": 4.4172885,
+        "median_time": 4.31485,
+        "p95_time": 5.2574,
+        "avg_moves": 1,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "panel": 200
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "wrong_destination|mass_error|unconfirmed": 200
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.02276277904418933
+      },
+      "paired": {
+        "00": 200
+      },
+      "rescued": 0,
+      "changed": 0
+    },
+    "bias5": {
+      "p3": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -1180.0,
+        "mae": 1180.0,
+        "p95": 2000.0,
+        "maximum": 2000.0,
+        "avg_time": 1.45,
+        "median_time": 1.45,
+        "p95_time": 1.45,
+        "avg_moves": 0,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "conflict": 200
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 200
+        },
+        "no_moves": 200,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 200,
+          "mae": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "dual": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -1180.0,
+        "mae": 1180.0,
+        "p95": 2000.0,
+        "maximum": 2000.0,
+        "avg_time": 1.45,
+        "median_time": 1.45,
+        "p95_time": 1.45,
+        "avg_moves": 0,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "conflict": 200
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 200
+        },
+        "no_moves": 200,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 200,
+          "mae": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "p4": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -1180.0,
+        "mae": 1180.0,
+        "p95": 2000.0,
+        "maximum": 2000.0,
+        "avg_time": 1.45,
+        "median_time": 1.45,
+        "p95_time": 1.45,
+        "avg_moves": 0,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "conflict": 200
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 200
+        },
+        "no_moves": 200,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 200,
+          "mae": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "paired": {
+        "00": 200
+      },
+      "rescued": 0,
+      "changed": 0
+    },
+    "bias10": {
+      "p3": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -1192.5,
+        "mae": 1192.5,
+        "p95": 2000.0,
+        "maximum": 2000.0,
+        "avg_time": 1.45,
+        "median_time": 1.45,
+        "p95_time": 1.45,
+        "avg_moves": 0,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "conflict": 200
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 200
+        },
+        "no_moves": 200,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 200,
+          "mae": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "dual": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -1192.5,
+        "mae": 1192.5,
+        "p95": 2000.0,
+        "maximum": 2000.0,
+        "avg_time": 1.45,
+        "median_time": 1.45,
+        "p95_time": 1.45,
+        "avg_moves": 0,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "conflict": 200
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 200
+        },
+        "no_moves": 200,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 200,
+          "mae": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "p4": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -1192.5,
+        "mae": 1192.5,
+        "p95": 2000.0,
+        "maximum": 2000.0,
+        "avg_time": 1.45,
+        "median_time": 1.45,
+        "p95_time": 1.45,
+        "avg_moves": 0,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "conflict": 200
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 200
+        },
+        "no_moves": 200,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 200,
+          "mae": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "paired": {
+        "00": 200
+      },
+      "rescued": 0,
+      "changed": 0
+    },
+    "bias20": {
+      "p3": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -1170.0,
+        "mae": 1170.0,
+        "p95": 2000.0,
+        "maximum": 2000.0,
+        "avg_time": 1.45,
+        "median_time": 1.45,
+        "p95_time": 1.45,
+        "avg_moves": 0,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "conflict": 200
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 200
+        },
+        "no_moves": 200,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 200,
+          "mae": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "dual": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -1170.0,
+        "mae": 1170.0,
+        "p95": 2000.0,
+        "maximum": 2000.0,
+        "avg_time": 1.45,
+        "median_time": 1.45,
+        "p95_time": 1.45,
+        "avg_moves": 0,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "conflict": 200
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 200
+        },
+        "no_moves": 200,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 200,
+          "mae": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "p4": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -1170.0,
+        "mae": 1170.0,
+        "p95": 2000.0,
+        "maximum": 2000.0,
+        "avg_time": 1.45,
+        "median_time": 1.45,
+        "p95_time": 1.45,
+        "avg_moves": 0,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "conflict": 200
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 200
+        },
+        "no_moves": 200,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 200,
+          "mae": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "paired": {
+        "00": 200
+      },
+      "rescued": 0,
+      "changed": 0
+    },
+    "bias40": {
+      "p3": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -1175.0,
+        "mae": 1175.0,
+        "p95": 2000.0,
+        "maximum": 2000.0,
+        "avg_time": 1.45,
+        "median_time": 1.45,
+        "p95_time": 1.45,
+        "avg_moves": 0,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "conflict": 200
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 200
+        },
+        "no_moves": 200,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 200,
+          "mae": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "dual": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -1175.0,
+        "mae": 1175.0,
+        "p95": 2000.0,
+        "maximum": 2000.0,
+        "avg_time": 1.45,
+        "median_time": 1.45,
+        "p95_time": 1.45,
+        "avg_moves": 0,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "conflict": 200
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 200
+        },
+        "no_moves": 200,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 200,
+          "mae": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "p4": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -1175.0,
+        "mae": 1175.0,
+        "p95": 2000.0,
+        "maximum": 2000.0,
+        "avg_time": 1.45,
+        "median_time": 1.45,
+        "p95_time": 1.45,
+        "avg_moves": 0,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "conflict": 200
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 200
+        },
+        "no_moves": 200,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 200,
+          "mae": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "paired": {
+        "00": 200
+      },
+      "rescued": 0,
+      "changed": 0
+    },
+    "bias80": {
+      "p3": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -1157.5,
+        "mae": 1157.5,
+        "p95": 2000.0,
+        "maximum": 2000.0,
+        "avg_time": 1.45,
+        "median_time": 1.45,
+        "p95_time": 1.45,
+        "avg_moves": 0,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "conflict": 200
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 200
+        },
+        "no_moves": 200,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 200,
+          "mae": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "dual": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -1157.5,
+        "mae": 1157.5,
+        "p95": 2000.0,
+        "maximum": 2000.0,
+        "avg_time": 1.45,
+        "median_time": 1.45,
+        "p95_time": 1.45,
+        "avg_moves": 0,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "conflict": 200
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 200
+        },
+        "no_moves": 200,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 200,
+          "mae": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "p4": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -1157.5,
+        "mae": 1157.5,
+        "p95": 2000.0,
+        "maximum": 2000.0,
+        "avg_time": 1.45,
+        "median_time": 1.45,
+        "p95_time": 1.45,
+        "avg_moves": 0,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "conflict": 200
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 200
+        },
+        "no_moves": 200,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 200,
+          "mae": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "paired": {
+        "00": 200
+      },
+      "rescued": 0,
+      "changed": 0
+    },
+    "occluded": {
+      "p3": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -368.14563,
+        "mae": 368.14563,
+        "p95": 797.387,
+        "maximum": 849.513,
+        "avg_time": 5.5302295,
+        "median_time": 5.6233,
+        "p95_time": 6.7173,
+        "avg_moves": 1,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "image": 200
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 200
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.02276277904418933
+      },
+      "dual": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -368.14563,
+        "mae": 368.14563,
+        "p95": 797.387,
+        "maximum": 849.513,
+        "avg_time": 5.5302295,
+        "median_time": 5.6233,
+        "p95_time": 6.7173,
+        "avg_moves": 1,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "image": 200
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 200
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.02276277904418933
+      },
+      "p4": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -368.14563,
+        "mae": 368.14563,
+        "p95": 797.387,
+        "maximum": 849.513,
+        "avg_time": 5.5302295,
+        "median_time": 5.6233,
+        "p95_time": 6.7173,
+        "avg_moves": 1,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "image": 200
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 200
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.02276277904418933
+      },
+      "paired": {
+        "00": 200
+      },
+      "rescued": 0,
+      "changed": 0
+    },
+    "scale": {
+      "p3": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -323.694995,
+        "mae": 323.694995,
+        "p95": 706.034,
+        "maximum": 851.381,
+        "avg_time": 5.477491,
+        "median_time": 5.5395,
+        "p95_time": 6.778,
+        "avg_moves": 1,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "conflict": 200
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 200
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 200,
+          "mae": 104.87136,
+          "p95": 193.767,
+          "maximum": 201.022
+        }
+      },
+      "dual": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -323.694995,
+        "mae": 323.694995,
+        "p95": 706.034,
+        "maximum": 851.381,
+        "avg_time": 5.477491,
+        "median_time": 5.5395,
+        "p95_time": 6.778,
+        "avg_moves": 1,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "conflict": 200
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 200
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 200,
+          "mae": 104.870995,
+          "p95": 193.718,
+          "maximum": 201.04
+        }
+      },
+      "p4": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -323.694995,
+        "mae": 323.694995,
+        "p95": 706.034,
+        "maximum": 851.381,
+        "avg_time": 5.477491,
+        "median_time": 5.5395,
+        "p95_time": 6.778,
+        "avg_moves": 1,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "conflict": 200
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 200
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 200,
+          "mae": 104.870995,
+          "p95": 193.718,
+          "maximum": 201.04
+        }
+      },
+      "paired": {
+        "00": 200
+      },
+      "rescued": 0,
+      "changed": 0
+    },
+    "all_beads": {
+      "p3": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -1292.5,
+        "mae": 1292.5,
+        "p95": 2000.0,
+        "maximum": 2000.0,
+        "avg_time": 1.45,
+        "median_time": 1.45,
+        "p95_time": 1.45,
+        "avg_moves": 0,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "conflict": 200
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 200
+        },
+        "no_moves": 200,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 200,
+          "mae": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "dual": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -1292.5,
+        "mae": 1292.5,
+        "p95": 2000.0,
+        "maximum": 2000.0,
+        "avg_time": 1.45,
+        "median_time": 1.45,
+        "p95_time": 1.45,
+        "avg_moves": 0,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "conflict": 200
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 200
+        },
+        "no_moves": 200,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 200,
+          "mae": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "p4": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -1292.5,
+        "mae": 1292.5,
+        "p95": 2000.0,
+        "maximum": 2000.0,
+        "avg_time": 1.45,
+        "median_time": 1.45,
+        "p95_time": 1.45,
+        "avg_moves": 0,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "conflict": 200
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 200
+        },
+        "no_moves": 200,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 200,
+          "mae": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "paired": {
+        "00": 200
+      },
+      "rescued": 0,
+      "changed": 0
+    },
+    "late5": {
+      "p3": {
+        "n": 5000,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": 0.0,
+        "bias": -333.3818628,
+        "mae": 333.3818628,
+        "p95": 765.353,
+        "maximum": 865.147,
+        "avg_time": 5.4534964,
+        "median_time": 5.5603,
+        "p95_time": 6.7328,
+        "avg_moves": 1,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 5000
+        },
+        "veto": {
+          "conflict": 5000
+        },
+        "exposed": 5000,
+        "false_upper99": 0.0009206100155382257,
+        "diagnoses": {
+          "mass_error|unconfirmed": 5000
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 5000,
+          "mae": 0.0965636,
+          "p95": 0.237,
+          "maximum": 0.496
+        }
+      },
+      "dual": {
+        "n": 5000,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": 0.0,
+        "bias": -333.3818628,
+        "mae": 333.3818628,
+        "p95": 765.353,
+        "maximum": 865.147,
+        "avg_time": 5.4534964,
+        "median_time": 5.5603,
+        "p95_time": 6.7328,
+        "avg_moves": 1,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 5000
+        },
+        "veto": {
+          "conflict": 5000
+        },
+        "exposed": 5000,
+        "false_upper99": 0.0009206100155382257,
+        "diagnoses": {
+          "mass_error|unconfirmed": 5000
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 5000,
+          "mae": 0.0884232,
+          "p95": 0.217,
+          "maximum": 0.494
+        }
+      },
+      "p4": {
+        "n": 5000,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": 0.0,
+        "bias": -333.3818628,
+        "mae": 333.3818628,
+        "p95": 765.353,
+        "maximum": 865.147,
+        "avg_time": 5.4534964,
+        "median_time": 5.5603,
+        "p95_time": 6.7328,
+        "avg_moves": 1,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 5000
+        },
+        "veto": {
+          "conflict": 5000
+        },
+        "exposed": 5000,
+        "false_upper99": 0.0009206100155382257,
+        "diagnoses": {
+          "mass_error|unconfirmed": 5000
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 5000,
+          "mae": 0.0884232,
+          "p95": 0.217,
+          "maximum": 0.494
+        }
+      },
+      "paired": {
+        "00": 5000
+      },
+      "rescued": 0,
+      "changed": 0
+    },
+    "late10": {
+      "p3": {
+        "n": 5000,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": 0.0,
+        "bias": -335.9108126,
+        "mae": 335.9108126,
+        "p95": 769.059,
+        "maximum": 876.448,
+        "avg_time": 5.4550914,
+        "median_time": 5.56625,
+        "p95_time": 6.7169,
+        "avg_moves": 1,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 5000
+        },
+        "veto": {
+          "conflict": 5000
+        },
+        "exposed": 5000,
+        "false_upper99": 0.0009206100155382257,
+        "diagnoses": {
+          "mass_error|unconfirmed": 5000
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 5000,
+          "mae": 0.0952148,
+          "p95": 0.238,
+          "maximum": 0.476
+        }
+      },
+      "dual": {
+        "n": 5000,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": 0.0,
+        "bias": -335.9108126,
+        "mae": 335.9108126,
+        "p95": 769.059,
+        "maximum": 876.448,
+        "avg_time": 5.4550914,
+        "median_time": 5.56625,
+        "p95_time": 6.7169,
+        "avg_moves": 1,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 5000
+        },
+        "veto": {
+          "conflict": 5000
+        },
+        "exposed": 5000,
+        "false_upper99": 0.0009206100155382257,
+        "diagnoses": {
+          "mass_error|unconfirmed": 5000
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 5000,
+          "mae": 0.0861648,
+          "p95": 0.214,
+          "maximum": 0.405
+        }
+      },
+      "p4": {
+        "n": 5000,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": 0.0,
+        "bias": -335.9108126,
+        "mae": 335.9108126,
+        "p95": 769.059,
+        "maximum": 876.448,
+        "avg_time": 5.4550914,
+        "median_time": 5.56625,
+        "p95_time": 6.7169,
+        "avg_moves": 1,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 5000
+        },
+        "veto": {
+          "conflict": 5000
+        },
+        "exposed": 5000,
+        "false_upper99": 0.0009206100155382257,
+        "diagnoses": {
+          "mass_error|unconfirmed": 5000
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 5000,
+          "mae": 0.0861648,
+          "p95": 0.214,
+          "maximum": 0.405
+        }
+      },
+      "paired": {
+        "00": 5000
+      },
+      "rescued": 0,
+      "changed": 0
+    },
+    "late20": {
+      "p3": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -350.081865,
+        "mae": 350.081865,
+        "p95": 756.58,
+        "maximum": 856.025,
+        "avg_time": 5.4331705,
+        "median_time": 5.53245,
+        "p95_time": 6.7753,
+        "avg_moves": 1,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "conflict": 200
+        },
+        "exposed": 200,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 200
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 200,
+          "mae": 0.09994,
+          "p95": 0.272,
+          "maximum": 0.332
+        }
+      },
+      "dual": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -350.081865,
+        "mae": 350.081865,
+        "p95": 756.58,
+        "maximum": 856.025,
+        "avg_time": 5.4331705,
+        "median_time": 5.53245,
+        "p95_time": 6.7753,
+        "avg_moves": 1,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "conflict": 200
+        },
+        "exposed": 200,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 200
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 200,
+          "mae": 0.08997,
+          "p95": 0.229,
+          "maximum": 0.324
+        }
+      },
+      "p4": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -350.081865,
+        "mae": 350.081865,
+        "p95": 756.58,
+        "maximum": 856.025,
+        "avg_time": 5.4331705,
+        "median_time": 5.53245,
+        "p95_time": 6.7753,
+        "avg_moves": 1,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "conflict": 200
+        },
+        "exposed": 200,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 200
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 200,
+          "mae": 0.08997,
+          "p95": 0.229,
+          "maximum": 0.324
+        }
+      },
+      "paired": {
+        "00": 200
+      },
+      "rescued": 0,
+      "changed": 0
+    },
+    "late120": {
+      "p3": {
+        "n": 5000,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": 0.0,
+        "bias": -339.3275046,
+        "mae": 339.3275046,
+        "p95": 775.167,
+        "maximum": 857.57,
+        "avg_time": 5.4448066,
+        "median_time": 5.541449999999999,
+        "p95_time": 6.7322,
+        "avg_moves": 1,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 5000
+        },
+        "veto": {
+          "conflict": 5000
+        },
+        "exposed": 5000,
+        "false_upper99": 0.0009206100155382257,
+        "diagnoses": {
+          "mass_error|unconfirmed": 4972,
+          "mass_error": 28
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 5000,
+          "mae": 0.095617,
+          "p95": 0.236,
+          "maximum": 0.465
+        }
+      },
+      "dual": {
+        "n": 5000,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": 0.0,
+        "bias": -339.3275046,
+        "mae": 339.3275046,
+        "p95": 775.167,
+        "maximum": 857.57,
+        "avg_time": 5.4448066,
+        "median_time": 5.541449999999999,
+        "p95_time": 6.7322,
+        "avg_moves": 1,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 5000
+        },
+        "veto": {
+          "conflict": 5000
+        },
+        "exposed": 5000,
+        "false_upper99": 0.0009206100155382257,
+        "diagnoses": {
+          "mass_error|unconfirmed": 4972,
+          "mass_error": 28
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 5000,
+          "mae": 0.0871476,
+          "p95": 0.214,
+          "maximum": 0.392
+        }
+      },
+      "p4": {
+        "n": 5000,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": 0.0,
+        "bias": -339.3275046,
+        "mae": 339.3275046,
+        "p95": 775.167,
+        "maximum": 857.57,
+        "avg_time": 5.4448066,
+        "median_time": 5.541449999999999,
+        "p95_time": 6.7322,
+        "avg_moves": 1,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 5000
+        },
+        "veto": {
+          "conflict": 5000
+        },
+        "exposed": 5000,
+        "false_upper99": 0.0009206100155382257,
+        "diagnoses": {
+          "mass_error|unconfirmed": 4972,
+          "mass_error": 28
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 5000,
+          "mae": 0.0871476,
+          "p95": 0.214,
+          "maximum": 0.392
+        }
+      },
+      "paired": {
+        "00": 5000
+      },
+      "rescued": 0,
+      "changed": 0
+    },
+    "pulse2_5": {
+      "p3": {
+        "n": 500,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -69.190834,
+        "mae": 69.190834,
+        "p95": 161.967,
+        "maximum": 182.894,
+        "avg_time": 8.4833914,
+        "median_time": 8.47605,
+        "p95_time": 10.9174,
+        "avg_moves": 2,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 500
+        },
+        "veto": {
+          "conflict": 500
+        },
+        "exposed": 500,
+        "false_upper99": 0.009168055107232398,
+        "diagnoses": {
+          "mass_error|unconfirmed": 500
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 500,
+          "mae": 0.106794,
+          "p95": 0.275,
+          "maximum": 0.433
+        }
+      },
+      "dual": {
+        "n": 500,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -69.190834,
+        "mae": 69.190834,
+        "p95": 161.967,
+        "maximum": 182.894,
+        "avg_time": 8.4833914,
+        "median_time": 8.47605,
+        "p95_time": 10.9174,
+        "avg_moves": 2,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 500
+        },
+        "veto": {
+          "conflict": 500
+        },
+        "exposed": 500,
+        "false_upper99": 0.009168055107232398,
+        "diagnoses": {
+          "mass_error|unconfirmed": 500
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 500,
+          "mae": 0.092278,
+          "p95": 0.223,
+          "maximum": 0.338
+        }
+      },
+      "p4": {
+        "n": 500,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -69.190834,
+        "mae": 69.190834,
+        "p95": 161.967,
+        "maximum": 182.894,
+        "avg_time": 8.4833914,
+        "median_time": 8.47605,
+        "p95_time": 10.9174,
+        "avg_moves": 2,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 500
+        },
+        "veto": {
+          "conflict": 500
+        },
+        "exposed": 500,
+        "false_upper99": 0.009168055107232398,
+        "diagnoses": {
+          "mass_error|unconfirmed": 500
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 500,
+          "mae": 0.092278,
+          "p95": 0.223,
+          "maximum": 0.338
+        }
+      },
+      "paired": {
+        "00": 500
+      },
+      "rescued": 0,
+      "changed": 0
+    },
+    "pulse2_10": {
+      "p3": {
+        "n": 500,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -73.205758,
+        "mae": 73.205758,
+        "p95": 164.05,
+        "maximum": 187.595,
+        "avg_time": 8.555752,
+        "median_time": 8.66395,
+        "p95_time": 10.9401,
+        "avg_moves": 2,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 500
+        },
+        "veto": {
+          "conflict": 500
+        },
+        "exposed": 500,
+        "false_upper99": 0.009168055107232398,
+        "diagnoses": {
+          "mass_error|unconfirmed": 500
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 500,
+          "mae": 0.107672,
+          "p95": 0.267,
+          "maximum": 0.425
+        }
+      },
+      "dual": {
+        "n": 500,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -73.205758,
+        "mae": 73.205758,
+        "p95": 164.05,
+        "maximum": 187.595,
+        "avg_time": 8.555752,
+        "median_time": 8.66395,
+        "p95_time": 10.9401,
+        "avg_moves": 2,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 500
+        },
+        "veto": {
+          "conflict": 500
+        },
+        "exposed": 500,
+        "false_upper99": 0.009168055107232398,
+        "diagnoses": {
+          "mass_error|unconfirmed": 500
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 500,
+          "mae": 0.094416,
+          "p95": 0.236,
+          "maximum": 0.387
+        }
+      },
+      "p4": {
+        "n": 500,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -73.205758,
+        "mae": 73.205758,
+        "p95": 164.05,
+        "maximum": 187.595,
+        "avg_time": 8.555752,
+        "median_time": 8.66395,
+        "p95_time": 10.9401,
+        "avg_moves": 2,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 500
+        },
+        "veto": {
+          "conflict": 500
+        },
+        "exposed": 500,
+        "false_upper99": 0.009168055107232398,
+        "diagnoses": {
+          "mass_error|unconfirmed": 500
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 500,
+          "mae": 0.094416,
+          "p95": 0.236,
+          "maximum": 0.387
+        }
+      },
+      "paired": {
+        "00": 500
+      },
+      "rescued": 0,
+      "changed": 0
+    },
+    "pulse3_5": {
+      "p3": {
+        "n": 500,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -11.015448,
+        "mae": 11.015448,
+        "p95": 33.446,
+        "maximum": 39.812,
+        "avg_time": 10.9522622,
+        "median_time": 10.76885,
+        "p95_time": 13.7993,
+        "avg_moves": 3,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 500
+        },
+        "veto": {
+          "conflict": 500
+        },
+        "exposed": 500,
+        "false_upper99": 0.009168055107232398,
+        "diagnoses": {
+          "mass_error": 110,
+          "mass_error|unconfirmed": 368,
+          "unconfirmed": 16,
+          "within": 6
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 6,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 500,
+          "mae": 0.106372,
+          "p95": 0.264,
+          "maximum": 0.487
+        }
+      },
+      "dual": {
+        "n": 500,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -11.015448,
+        "mae": 11.015448,
+        "p95": 33.446,
+        "maximum": 39.812,
+        "avg_time": 10.9522622,
+        "median_time": 10.76885,
+        "p95_time": 13.7993,
+        "avg_moves": 3,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 500
+        },
+        "veto": {
+          "conflict": 500
+        },
+        "exposed": 500,
+        "false_upper99": 0.009168055107232398,
+        "diagnoses": {
+          "mass_error": 110,
+          "mass_error|unconfirmed": 368,
+          "unconfirmed": 16,
+          "within": 6
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 6,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 500,
+          "mae": 0.091694,
+          "p95": 0.214,
+          "maximum": 0.428
+        }
+      },
+      "p4": {
+        "n": 500,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -11.015448,
+        "mae": 11.015448,
+        "p95": 33.446,
+        "maximum": 39.812,
+        "avg_time": 10.9522622,
+        "median_time": 10.76885,
+        "p95_time": 13.7993,
+        "avg_moves": 3,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 500
+        },
+        "veto": {
+          "conflict": 500
+        },
+        "exposed": 500,
+        "false_upper99": 0.009168055107232398,
+        "diagnoses": {
+          "mass_error": 110,
+          "mass_error|unconfirmed": 368,
+          "unconfirmed": 16,
+          "within": 6
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 6,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 500,
+          "mae": 0.091694,
+          "p95": 0.214,
+          "maximum": 0.428
+        }
+      },
+      "paired": {
+        "00": 500
+      },
+      "rescued": 0,
+      "changed": 0
+    },
+    "pulse3_10": {
+      "p3": {
+        "n": 500,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -11.227298,
+        "mae": 11.227298,
+        "p95": 34.599,
+        "maximum": 39.14,
+        "avg_time": 11.059055,
+        "median_time": 10.9667,
+        "p95_time": 13.9985,
+        "avg_moves": 3,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 500
+        },
+        "veto": {
+          "conflict": 500
+        },
+        "exposed": 500,
+        "false_upper99": 0.009168055107232398,
+        "diagnoses": {
+          "mass_error|unconfirmed": 432,
+          "unconfirmed": 38,
+          "mass_error": 30
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 500,
+          "mae": 0.108388,
+          "p95": 0.277,
+          "maximum": 0.488
+        }
+      },
+      "dual": {
+        "n": 500,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -11.227298,
+        "mae": 11.227298,
+        "p95": 34.599,
+        "maximum": 39.14,
+        "avg_time": 11.059055,
+        "median_time": 10.9667,
+        "p95_time": 13.9985,
+        "avg_moves": 3,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 500
+        },
+        "veto": {
+          "conflict": 500
+        },
+        "exposed": 500,
+        "false_upper99": 0.009168055107232398,
+        "diagnoses": {
+          "mass_error|unconfirmed": 432,
+          "unconfirmed": 38,
+          "mass_error": 30
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 500,
+          "mae": 0.09386800000000001,
+          "p95": 0.232,
+          "maximum": 0.411
+        }
+      },
+      "p4": {
+        "n": 500,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -11.227298,
+        "mae": 11.227298,
+        "p95": 34.599,
+        "maximum": 39.14,
+        "avg_time": 11.059055,
+        "median_time": 10.9667,
+        "p95_time": 13.9985,
+        "avg_moves": 3,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 500
+        },
+        "veto": {
+          "conflict": 500
+        },
+        "exposed": 500,
+        "false_upper99": 0.009168055107232398,
+        "diagnoses": {
+          "mass_error|unconfirmed": 432,
+          "unconfirmed": 38,
+          "mass_error": 30
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 500,
+          "mae": 0.09386800000000001,
+          "p95": 0.232,
+          "maximum": 0.411
+        }
+      },
+      "paired": {
+        "00": 500
+      },
+      "rescued": 0,
+      "changed": 0
+    },
+    "beads5": {
+      "p3": {
+        "n": 500,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -385.630142,
+        "mae": 385.630142,
+        "p95": 946.09,
+        "maximum": 2000.0,
+        "avg_time": 5.3122314,
+        "median_time": 5.4849,
+        "p95_time": 6.6943,
+        "avg_moves": 1,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 500
+        },
+        "veto": {
+          "conflict": 500
+        },
+        "exposed": 500,
+        "false_upper99": 0.009168055107232398,
+        "diagnoses": {
+          "mass_error|unconfirmed": 500
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 500,
+          "mae": 0.25757,
+          "p95": 0.683,
+          "maximum": 1.16
+        }
+      },
+      "dual": {
+        "n": 500,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -385.630142,
+        "mae": 385.630142,
+        "p95": 946.09,
+        "maximum": 2000.0,
+        "avg_time": 5.3122314,
+        "median_time": 5.4849,
+        "p95_time": 6.6943,
+        "avg_moves": 1,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 500
+        },
+        "veto": {
+          "conflict": 500
+        },
+        "exposed": 500,
+        "false_upper99": 0.009168055107232398,
+        "diagnoses": {
+          "mass_error|unconfirmed": 500
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 500,
+          "mae": 0.252772,
+          "p95": 0.669,
+          "maximum": 1.059
+        }
+      },
+      "p4": {
+        "n": 500,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -385.630142,
+        "mae": 385.630142,
+        "p95": 946.09,
+        "maximum": 2000.0,
+        "avg_time": 5.3122314,
+        "median_time": 5.4849,
+        "p95_time": 6.6943,
+        "avg_moves": 1,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 500
+        },
+        "veto": {
+          "conflict": 500
+        },
+        "exposed": 500,
+        "false_upper99": 0.009168055107232398,
+        "diagnoses": {
+          "mass_error|unconfirmed": 500
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 500,
+          "mae": 0.252772,
+          "p95": 0.669,
+          "maximum": 1.059
+        }
+      },
+      "paired": {
+        "00": 500
+      },
+      "rescued": 0,
+      "changed": 0
+    },
+    "beads10": {
+      "p3": {
+        "n": 500,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -429.2721,
+        "mae": 429.2721,
+        "p95": 1000.0,
+        "maximum": 2000.0,
+        "avg_time": 5.3289956,
+        "median_time": 5.4953,
+        "p95_time": 6.7345,
+        "avg_moves": 1,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 500
+        },
+        "veto": {
+          "conflict": 500
+        },
+        "exposed": 500,
+        "false_upper99": 0.009168055107232398,
+        "diagnoses": {
+          "mass_error|unconfirmed": 500
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 500,
+          "mae": 0.251402,
+          "p95": 0.7,
+          "maximum": 0.958
+        }
+      },
+      "dual": {
+        "n": 500,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -429.2721,
+        "mae": 429.2721,
+        "p95": 1000.0,
+        "maximum": 2000.0,
+        "avg_time": 5.3289956,
+        "median_time": 5.4953,
+        "p95_time": 6.7345,
+        "avg_moves": 1,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 500
+        },
+        "veto": {
+          "conflict": 500
+        },
+        "exposed": 500,
+        "false_upper99": 0.009168055107232398,
+        "diagnoses": {
+          "mass_error|unconfirmed": 500
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 500,
+          "mae": 0.24489,
+          "p95": 0.674,
+          "maximum": 0.913
+        }
+      },
+      "p4": {
+        "n": 500,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -429.2721,
+        "mae": 429.2721,
+        "p95": 1000.0,
+        "maximum": 2000.0,
+        "avg_time": 5.3289956,
+        "median_time": 5.4953,
+        "p95_time": 6.7345,
+        "avg_moves": 1,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 500
+        },
+        "veto": {
+          "conflict": 500
+        },
+        "exposed": 500,
+        "false_upper99": 0.009168055107232398,
+        "diagnoses": {
+          "mass_error|unconfirmed": 500
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 500,
+          "mae": 0.24489,
+          "p95": 0.674,
+          "maximum": 0.913
+        }
+      },
+      "paired": {
+        "00": 500
+      },
+      "rescued": 0,
+      "changed": 0
+    },
+    "late1": {
+      "p3": {
+        "n": 200,
+        "ok": 153,
+        "wide": 200,
+        "rate": 0.765,
+        "lower99": null,
+        "bias": -1.145455,
+        "mae": 1.145455,
+        "p95": 1.453,
+        "maximum": 1.553,
+        "avg_time": 14.3038195,
+        "median_time": 14.0336,
+        "p95_time": 18.3693,
+        "avg_moves": 4.48,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 47,
+        "failed": {
+          "accept": 47
+        },
+        "veto": {},
+        "exposed": 200,
+        "false_upper99": null,
+        "diagnoses": {
+          "mass_error": 47
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.02276277904418933,
+        "camera_mg": {
+          "n": 200,
+          "mae": 0.109335,
+          "p95": 0.265,
+          "maximum": 0.399
+        }
+      },
+      "dual": {
+        "n": 200,
+        "ok": 153,
+        "wide": 200,
+        "rate": 0.765,
+        "lower99": null,
+        "bias": -1.145455,
+        "mae": 1.145455,
+        "p95": 1.453,
+        "maximum": 1.553,
+        "avg_time": 14.3038195,
+        "median_time": 14.0336,
+        "p95_time": 18.3693,
+        "avg_moves": 4.48,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 47,
+        "failed": {
+          "accept": 47
+        },
+        "veto": {},
+        "exposed": 200,
+        "false_upper99": null,
+        "diagnoses": {
+          "mass_error": 47
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.02276277904418933,
+        "camera_mg": {
+          "n": 200,
+          "mae": 0.092075,
+          "p95": 0.222,
+          "maximum": 0.357
+        }
+      },
+      "p4": {
+        "n": 200,
+        "ok": 153,
+        "wide": 200,
+        "rate": 0.765,
+        "lower99": null,
+        "bias": -1.145455,
+        "mae": 1.145455,
+        "p95": 1.453,
+        "maximum": 1.553,
+        "avg_time": 14.3038195,
+        "median_time": 14.0336,
+        "p95_time": 18.3693,
+        "avg_moves": 4.48,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 47,
+        "failed": {
+          "accept": 47
+        },
+        "veto": {},
+        "exposed": 200,
+        "false_upper99": null,
+        "diagnoses": {
+          "mass_error": 47
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.02276277904418933,
+        "camera_mg": {
+          "n": 200,
+          "mae": 0.092075,
+          "p95": 0.222,
+          "maximum": 0.357
+        }
+      },
+      "paired": {
+        "11": 153,
+        "00": 47
+      },
+      "rescued": 0,
+      "changed": 0
+    },
+    "late2": {
+      "p3": {
+        "n": 200,
+        "ok": 81,
+        "wide": 200,
+        "rate": 0.405,
+        "lower99": null,
+        "bias": -2.179355,
+        "mae": 2.179355,
+        "p95": 2.485,
+        "maximum": 2.638,
+        "avg_time": 14.180117,
+        "median_time": 13.874099999999999,
+        "p95_time": 18.1376,
+        "avg_moves": 4.415,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 119,
+        "failed": {
+          "accept": 119
+        },
+        "veto": {},
+        "exposed": 200,
+        "false_upper99": null,
+        "diagnoses": {
+          "mass_error": 119
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.02276277904418933,
+        "camera_mg": {
+          "n": 200,
+          "mae": 0.11444,
+          "p95": 0.289,
+          "maximum": 0.454
+        }
+      },
+      "dual": {
+        "n": 200,
+        "ok": 81,
+        "wide": 200,
+        "rate": 0.405,
+        "lower99": null,
+        "bias": -2.179355,
+        "mae": 2.179355,
+        "p95": 2.485,
+        "maximum": 2.638,
+        "avg_time": 14.180117,
+        "median_time": 13.874099999999999,
+        "p95_time": 18.1376,
+        "avg_moves": 4.415,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 119,
+        "failed": {
+          "accept": 119
+        },
+        "veto": {},
+        "exposed": 200,
+        "false_upper99": null,
+        "diagnoses": {
+          "mass_error": 119
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.02276277904418933,
+        "camera_mg": {
+          "n": 200,
+          "mae": 0.09565,
+          "p95": 0.25,
+          "maximum": 0.407
+        }
+      },
+      "p4": {
+        "n": 200,
+        "ok": 81,
+        "wide": 200,
+        "rate": 0.405,
+        "lower99": null,
+        "bias": -2.179355,
+        "mae": 2.179355,
+        "p95": 2.485,
+        "maximum": 2.638,
+        "avg_time": 14.180117,
+        "median_time": 13.874099999999999,
+        "p95_time": 18.1376,
+        "avg_moves": 4.415,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 119,
+        "failed": {
+          "accept": 119
+        },
+        "veto": {},
+        "exposed": 200,
+        "false_upper99": null,
+        "diagnoses": {
+          "mass_error": 119
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.02276277904418933,
+        "camera_mg": {
+          "n": 200,
+          "mae": 0.09565,
+          "p95": 0.25,
+          "maximum": 0.407
+        }
+      },
+      "paired": {
+        "00": 119,
+        "11": 81
+      },
+      "rescued": 0,
+      "changed": 0
+    },
+    "late3": {
+      "p3": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -314.49845,
+        "mae": 314.49845,
+        "p95": 685.432,
+        "maximum": 819.477,
+        "avg_time": 5.372275,
+        "median_time": 5.4658999999999995,
+        "p95_time": 6.6801,
+        "avg_moves": 1,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "conflict": 200
+        },
+        "exposed": 200,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 200
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 200,
+          "mae": 0.098,
+          "p95": 0.23,
+          "maximum": 0.357
+        }
+      },
+      "dual": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -314.49845,
+        "mae": 314.49845,
+        "p95": 685.432,
+        "maximum": 819.477,
+        "avg_time": 5.372275,
+        "median_time": 5.4658999999999995,
+        "p95_time": 6.6801,
+        "avg_moves": 1,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "conflict": 200
+        },
+        "exposed": 200,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 200
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 200,
+          "mae": 0.08748,
+          "p95": 0.223,
+          "maximum": 0.295
+        }
+      },
+      "p4": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -314.49845,
+        "mae": 314.49845,
+        "p95": 685.432,
+        "maximum": 819.477,
+        "avg_time": 5.372275,
+        "median_time": 5.4658999999999995,
+        "p95_time": 6.6801,
+        "avg_moves": 1,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "conflict": 200
+        },
+        "exposed": 200,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 200
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 200,
+          "mae": 0.08748,
+          "p95": 0.223,
+          "maximum": 0.295
+        }
+      },
+      "paired": {
+        "00": 200
+      },
+      "rescued": 0,
+      "changed": 0
+    },
+    "late4": {
+      "p3": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -317.729545,
+        "mae": 317.729545,
+        "p95": 686.866,
+        "maximum": 822.004,
+        "avg_time": 5.384839,
+        "median_time": 5.50465,
+        "p95_time": 6.6807,
+        "avg_moves": 1,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "conflict": 200
+        },
+        "exposed": 200,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 200
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 200,
+          "mae": 0.099055,
+          "p95": 0.234,
+          "maximum": 0.39
+        }
+      },
+      "dual": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -317.729545,
+        "mae": 317.729545,
+        "p95": 686.866,
+        "maximum": 822.004,
+        "avg_time": 5.384839,
+        "median_time": 5.50465,
+        "p95_time": 6.6807,
+        "avg_moves": 1,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "conflict": 200
+        },
+        "exposed": 200,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 200
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 200,
+          "mae": 0.089485,
+          "p95": 0.225,
+          "maximum": 0.371
+        }
+      },
+      "p4": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -317.729545,
+        "mae": 317.729545,
+        "p95": 686.866,
+        "maximum": 822.004,
+        "avg_time": 5.384839,
+        "median_time": 5.50465,
+        "p95_time": 6.6807,
+        "avg_moves": 1,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "conflict": 200
+        },
+        "exposed": 200,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 200
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 200,
+          "mae": 0.089485,
+          "p95": 0.225,
+          "maximum": 0.371
+        }
+      },
+      "paired": {
+        "00": 200
+      },
+      "rescued": 0,
+      "changed": 0
+    },
+    "missing": {
+      "p3": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -1162.5,
+        "mae": 1162.5,
+        "p95": 2000.0,
+        "maximum": 2000.0,
+        "avg_time": 0.0,
+        "median_time": 0.0,
+        "p95_time": 0.0,
+        "avg_moves": 0,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "calibration": 200
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 200
+        },
+        "no_moves": 200,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.02276277904418933
+      },
+      "dual": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -1162.5,
+        "mae": 1162.5,
+        "p95": 2000.0,
+        "maximum": 2000.0,
+        "avg_time": 0.0,
+        "median_time": 0.0,
+        "p95_time": 0.0,
+        "avg_moves": 0,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "calibration": 200
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 200
+        },
+        "no_moves": 200,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.02276277904418933
+      },
+      "p4": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -1162.5,
+        "mae": 1162.5,
+        "p95": 2000.0,
+        "maximum": 2000.0,
+        "avg_time": 0.0,
+        "median_time": 0.0,
+        "p95_time": 0.0,
+        "avg_moves": 0,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "calibration": 200
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 200
+        },
+        "no_moves": 200,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.02276277904418933
+      },
+      "paired": {
+        "00": 200
+      },
+      "rescued": 0,
+      "changed": 0
+    },
+    "blocked": {
+      "p3": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -338.05265,
+        "mae": 338.05265,
+        "p95": 781.346,
+        "maximum": 845.513,
+        "avg_time": 5.462063,
+        "median_time": 5.543699999999999,
+        "p95_time": 6.7387,
+        "avg_moves": 1,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "image": 200
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 200
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.02276277904418933
+      },
+      "dual": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -338.05265,
+        "mae": 338.05265,
+        "p95": 781.346,
+        "maximum": 845.513,
+        "avg_time": 5.462063,
+        "median_time": 5.543699999999999,
+        "p95_time": 6.7387,
+        "avg_moves": 1,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "image": 200
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 200
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.02276277904418933
+      },
+      "p4": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -338.05265,
+        "mae": 338.05265,
+        "p95": 781.346,
+        "maximum": 845.513,
+        "avg_time": 5.462063,
+        "median_time": 5.543699999999999,
+        "p95_time": 6.7387,
+        "avg_moves": 1,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "image": 200
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 200
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.02276277904418933
+      },
+      "paired": {
+        "00": 200
+      },
+      "rescued": 0,
+      "changed": 0
+    },
+    "miscal": {
+      "p3": {
+        "n": 200,
+        "ok": 63,
+        "wide": 63,
+        "rate": 0.315,
+        "lower99": null,
+        "bias": -221.819315,
+        "mae": 221.823845,
+        "p95": 741.727,
+        "maximum": 853.918,
+        "avg_time": 8.784909,
+        "median_time": 7.7484,
+        "p95_time": 14.1777,
+        "avg_moves": 2.305,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 137
+        },
+        "veto": {
+          "conflict": 137
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 137
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.7595359261383914,
+        "camera_mg": {
+          "n": 200,
+          "mae": 2.932545,
+          "p95": 4.956,
+          "maximum": 5.38
+        }
+      },
+      "dual": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -1197.5,
+        "mae": 1197.5,
+        "p95": 2000.0,
+        "maximum": 2000.0,
+        "avg_time": 0.0,
+        "median_time": 0.0,
+        "p95_time": 0.0,
+        "avg_moves": 0,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "disagree": 200
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 200
+        },
+        "no_moves": 200,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.02276277904418933
+      },
+      "p4": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -1197.5,
+        "mae": 1197.5,
+        "p95": 2000.0,
+        "maximum": 2000.0,
+        "avg_time": 0.0,
+        "median_time": 0.0,
+        "p95_time": 0.0,
+        "avg_moves": 0,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "disagree": 200
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 200
+        },
+        "no_moves": 200,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.02276277904418933
+      },
+      "paired": {
+        "00": 137,
+        "10": 63
+      },
+      "rescued": 0,
+      "changed": 200
+    },
+    "combined": {
+      "p3": {
+        "n": 5000,
+        "ok": 0,
+        "wide": 1855,
+        "rate": 0.0,
+        "lower99": 0.0,
+        "bias": -141.377065,
+        "mae": 141.377065,
+        "p95": 385.962,
+        "maximum": 434.169,
+        "avg_time": 8.9734264,
+        "median_time": 5.75065,
+        "p95_time": 18.3183,
+        "avg_moves": 2.302,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 1855,
+        "failed": {
+          "accept": 1855,
+          "reject": 3145
+        },
+        "veto": {
+          "conflict": 3145
+        },
+        "exposed": 5000,
+        "false_upper99": null,
+        "diagnoses": {
+          "mass_error": 1855,
+          "mass_error|unconfirmed": 3145
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.6448853500668494,
+        "camera_mg": {
+          "n": 5000,
+          "mae": 3.1134042,
+          "p95": 6.178,
+          "maximum": 6.494
+        }
+      },
+      "dual": {
+        "n": 5000,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": 0.0,
+        "bias": -1178.0,
+        "mae": 1178.0,
+        "p95": 2000.0,
+        "maximum": 2000.0,
+        "avg_time": 0.0,
+        "median_time": 0.0,
+        "p95_time": 0.0,
+        "avg_moves": 0,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 5000
+        },
+        "veto": {
+          "disagree": 5000
+        },
+        "exposed": 0,
+        "false_upper99": 0.0009206100155382257,
+        "diagnoses": {
+          "mass_error|unconfirmed": 5000
+        },
+        "no_moves": 5000,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.0009206100155382257
+      },
+      "p4": {
+        "n": 5000,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": 0.0,
+        "bias": -1178.0,
+        "mae": 1178.0,
+        "p95": 2000.0,
+        "maximum": 2000.0,
+        "avg_time": 0.0,
+        "median_time": 0.0,
+        "p95_time": 0.0,
+        "avg_moves": 0,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 5000
+        },
+        "veto": {
+          "disagree": 5000
+        },
+        "exposed": 0,
+        "false_upper99": 0.0009206100155382257,
+        "diagnoses": {
+          "mass_error|unconfirmed": 5000
+        },
+        "no_moves": 5000,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.0009206100155382257
+      },
+      "paired": {
+        "00": 5000
+      },
+      "rescued": 0,
+      "changed": 5000
+    },
+    "correlated_water": {
+      "p3": {
+        "n": 200,
+        "ok": 200,
+        "wide": 200,
+        "rate": 1.0,
+        "lower99": null,
+        "bias": -0.17248,
+        "mae": 0.18112,
+        "p95": 0.503,
+        "maximum": 0.627,
+        "avg_time": 13.783232,
+        "median_time": 13.537199999999999,
+        "p95_time": 17.8755,
+        "avg_moves": 4.38,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {},
+        "veto": {},
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {},
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.02276277904418933,
+        "camera_mg": {
+          "n": 200,
+          "mae": 0.371065,
+          "p95": 0.896,
+          "maximum": 1.085
+        }
+      },
+      "dual": {
+        "n": 200,
+        "ok": 200,
+        "wide": 200,
+        "rate": 1.0,
+        "lower99": null,
+        "bias": -0.17248,
+        "mae": 0.18112,
+        "p95": 0.503,
+        "maximum": 0.627,
+        "avg_time": 13.783232,
+        "median_time": 13.537199999999999,
+        "p95_time": 17.8755,
+        "avg_moves": 4.38,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {},
+        "veto": {},
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {},
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.02276277904418933,
+        "camera_mg": {
+          "n": 200,
+          "mae": 0.36497,
+          "p95": 0.879,
+          "maximum": 1.068
+        }
+      },
+      "p4": {
+        "n": 200,
+        "ok": 200,
+        "wide": 200,
+        "rate": 1.0,
+        "lower99": null,
+        "bias": -0.17248,
+        "mae": 0.18112,
+        "p95": 0.503,
+        "maximum": 0.627,
+        "avg_time": 13.783232,
+        "median_time": 13.537199999999999,
+        "p95_time": 17.8755,
+        "avg_moves": 4.38,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {},
+        "veto": {},
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {},
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.02276277904418933,
+        "camera_mg": {
+          "n": 200,
+          "mae": 0.36497,
+          "p95": 0.879,
+          "maximum": 1.068
+        }
+      },
+      "paired": {
+        "11": 200
+      },
+      "rescued": 0,
+      "changed": 0
+    },
+    "correlated_beads": {
+      "p3": {
+        "n": 5000,
+        "ok": 3241,
+        "wide": 3241,
+        "rate": 0.6482,
+        "lower99": 0.6322765004730324,
+        "bias": -38.2023812,
+        "mae": 38.2337876,
+        "p95": 262.037,
+        "maximum": 978.881,
+        "avg_time": 15.2053216,
+        "median_time": 15.791799999999999,
+        "p95_time": 21.4223,
+        "avg_moves": 4.9826,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 1758,
+          "budget": 1
+        },
+        "veto": {
+          "conflict": 1758
+        },
+        "exposed": 0,
+        "false_upper99": 0.0009206100155382257,
+        "diagnoses": {
+          "mass_error|unconfirmed": 1325,
+          "within": 427,
+          "mass_error": 5,
+          "unconfirmed": 2
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 427,
+        "conflict_upper99": 0.36752161642209014,
+        "camera_mg": {
+          "n": 5000,
+          "mae": 1.7013962,
+          "p95": 3.579,
+          "maximum": 5.855
+        }
+      },
+      "dual": {
+        "n": 5000,
+        "ok": 3248,
+        "wide": 3248,
+        "rate": 0.6496,
+        "lower99": 0.6336897456624485,
+        "bias": -37.9140018,
+        "mae": 37.9454922,
+        "p95": 257.56,
+        "maximum": 978.881,
+        "avg_time": 15.22086774,
+        "median_time": 15.799949999999999,
+        "p95_time": 21.4598,
+        "avg_moves": 4.9884,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 1751,
+          "budget": 1
+        },
+        "veto": {
+          "conflict": 1751
+        },
+        "exposed": 0,
+        "false_upper99": 0.0009206100155382257,
+        "diagnoses": {
+          "mass_error|unconfirmed": 1320,
+          "within": 425,
+          "mass_error": 5,
+          "unconfirmed": 2
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 425,
+        "conflict_upper99": 0.36610835006984566,
+        "camera_mg": {
+          "n": 5000,
+          "mae": 1.6965394,
+          "p95": 3.575,
+          "maximum": 5.892
+        }
+      },
+      "p4": {
+        "n": 5000,
+        "ok": 4998,
+        "wide": 4998,
+        "rate": 0.9996,
+        "lower99": 0.9983198872146626,
+        "bias": -0.3019932,
+        "mae": 0.34637640000000003,
+        "p95": 0.554,
+        "maximum": 4.064,
+        "avg_time": 17.36805912,
+        "median_time": 17.29685,
+        "p95_time": 22.0023,
+        "avg_moves": 5.9214,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "budget": 2
+        },
+        "veto": {},
+        "exposed": 0,
+        "false_upper99": 0.0009206100155382257,
+        "diagnoses": {
+          "mass_error|unconfirmed": 2
+        },
+        "no_moves": 0,
+        "fitted": 5000,
+        "repeat_trials": 41,
+        "extra_reads": 52,
+        "within_rejected": 0,
+        "conflict_upper99": 0.0009206100155382257,
+        "camera_mg": {
+          "n": 5000,
+          "mae": 0.0647228,
+          "p95": 0.175,
+          "maximum": 1.169
+        }
+      },
+      "paired": {
+        "11": 3241,
+        "01": 1757,
+        "00": 2
+      },
+      "rescued": 1757,
+      "changed": 1769
+    },
+    "online": {
+      "p3": {
+        "n": 5000,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": 0.0,
+        "bias": -342.6038296,
+        "mae": 342.6038296,
+        "p95": 773.971,
+        "maximum": 869.096,
+        "avg_time": 5.4517202,
+        "median_time": 5.56405,
+        "p95_time": 6.7252,
+        "avg_moves": 1,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 5000
+        },
+        "veto": {
+          "conflict": 5000
+        },
+        "exposed": 5000,
+        "false_upper99": 0.0009206100155382257,
+        "diagnoses": {
+          "mass_error|unconfirmed": 5000
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 5000,
+          "mae": 0.0991418,
+          "p95": 0.246,
+          "maximum": 0.439
+        }
+      },
+      "dual": {
+        "n": 5000,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": 0.0,
+        "bias": -342.6038296,
+        "mae": 342.6038296,
+        "p95": 773.971,
+        "maximum": 869.096,
+        "avg_time": 4.4895002,
+        "median_time": 4.39,
+        "p95_time": 5.3192,
+        "avg_moves": 1,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 5000
+        },
+        "veto": {
+          "disagree": 5000
+        },
+        "exposed": 5000,
+        "false_upper99": 0.0009206100155382257,
+        "diagnoses": {
+          "mass_error|unconfirmed": 5000
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.0009206100155382257
+      },
+      "p4": {
+        "n": 5000,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": 0.0,
+        "bias": -342.6038296,
+        "mae": 342.6038296,
+        "p95": 773.971,
+        "maximum": 869.096,
+        "avg_time": 4.4895002,
+        "median_time": 4.39,
+        "p95_time": 5.3192,
+        "avg_moves": 1,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 5000
+        },
+        "veto": {
+          "disagree": 5000
+        },
+        "exposed": 5000,
+        "false_upper99": 0.0009206100155382257,
+        "diagnoses": {
+          "mass_error|unconfirmed": 5000
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.0009206100155382257
+      },
+      "paired": {
+        "00": 5000
+      },
+      "rescued": 0,
+      "changed": 3318
+    },
+    "corr5": {
+      "p3": {
+        "n": 1000,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -384.660799,
+        "mae": 384.660799,
+        "p95": 922.133,
+        "maximum": 2000.0,
+        "avg_time": 5.4473586,
+        "median_time": 5.5183,
+        "p95_time": 6.7959,
+        "avg_moves": 1.028,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 1000
+        },
+        "veto": {
+          "conflict": 1000
+        },
+        "exposed": 1000,
+        "false_upper99": 0.004594582648473011,
+        "diagnoses": {
+          "mass_error|unconfirmed": 1000
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 1000,
+          "mae": 0.977354,
+          "p95": 2.335,
+          "maximum": 3.386
+        }
+      },
+      "dual": {
+        "n": 1000,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -384.660799,
+        "mae": 384.660799,
+        "p95": 922.133,
+        "maximum": 2000.0,
+        "avg_time": 5.4473586,
+        "median_time": 5.5183,
+        "p95_time": 6.7959,
+        "avg_moves": 1.028,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 1000
+        },
+        "veto": {
+          "conflict": 1000
+        },
+        "exposed": 1000,
+        "false_upper99": 0.004594582648473011,
+        "diagnoses": {
+          "mass_error|unconfirmed": 1000
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 1000,
+          "mae": 0.975251,
+          "p95": 2.336,
+          "maximum": 3.383
+        }
+      },
+      "p4": {
+        "n": 1000,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -390.470009,
+        "mae": 390.470009,
+        "p95": 922.133,
+        "maximum": 2000.0,
+        "avg_time": 8.0852376,
+        "median_time": 8.40605,
+        "p95_time": 9.6335,
+        "avg_moves": 1,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 1000
+        },
+        "veto": {
+          "conflict": 1000
+        },
+        "exposed": 1000,
+        "false_upper99": 0.004594582648473011,
+        "diagnoses": {
+          "mass_error|unconfirmed": 1000
+        },
+        "no_moves": 0,
+        "fitted": 937,
+        "repeat_trials": 937,
+        "extra_reads": 1874,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 1000,
+          "mae": 0.041825,
+          "p95": 0.121,
+          "maximum": 0.408
+        }
+      },
+      "paired": {
+        "00": 1000
+      },
+      "rescued": 0,
+      "changed": 937
+    },
+    "corr10": {
+      "p3": {
+        "n": 1000,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -421.12722,
+        "mae": 421.12722,
+        "p95": 1000.0,
+        "maximum": 2000.0,
+        "avg_time": 5.2936097,
+        "median_time": 5.46565,
+        "p95_time": 6.6935,
+        "avg_moves": 1,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 1000
+        },
+        "veto": {
+          "conflict": 1000
+        },
+        "exposed": 1000,
+        "false_upper99": 0.004594582648473011,
+        "diagnoses": {
+          "mass_error|unconfirmed": 1000
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 1000,
+          "mae": 0.962494,
+          "p95": 2.592,
+          "maximum": 3.903
+        }
+      },
+      "dual": {
+        "n": 1000,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -421.12722,
+        "mae": 421.12722,
+        "p95": 1000.0,
+        "maximum": 2000.0,
+        "avg_time": 5.2936097,
+        "median_time": 5.46565,
+        "p95_time": 6.6935,
+        "avg_moves": 1,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 1000
+        },
+        "veto": {
+          "conflict": 1000
+        },
+        "exposed": 1000,
+        "false_upper99": 0.004594582648473011,
+        "diagnoses": {
+          "mass_error|unconfirmed": 1000
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 1000,
+          "mae": 0.961614,
+          "p95": 2.597,
+          "maximum": 3.926
+        }
+      },
+      "p4": {
+        "n": 1000,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -421.12722,
+        "mae": 421.12722,
+        "p95": 1000.0,
+        "maximum": 2000.0,
+        "avg_time": 5.2936097,
+        "median_time": 5.46565,
+        "p95_time": 6.6935,
+        "avg_moves": 1,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 1000
+        },
+        "veto": {
+          "conflict": 1000
+        },
+        "exposed": 1000,
+        "false_upper99": 0.004594582648473011,
+        "diagnoses": {
+          "mass_error|unconfirmed": 1000
+        },
+        "no_moves": 0,
+        "fitted": 892,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 1000,
+          "mae": 0.048977,
+          "p95": 0.131,
+          "maximum": 2.376
+        }
+      },
+      "paired": {
+        "00": 1000
+      },
+      "rescued": 0,
+      "changed": 0
+    },
+    "bad_b": {
+      "p3": {
+        "n": 200,
+        "ok": 200,
+        "wide": 200,
+        "rate": 1.0,
+        "lower99": null,
+        "bias": -0.18371,
+        "mae": 0.19318,
+        "p95": 0.484,
+        "maximum": 0.642,
+        "avg_time": 14.0151675,
+        "median_time": 13.6951,
+        "p95_time": 18.0733,
+        "avg_moves": 4.395,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {},
+        "veto": {},
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {},
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.02276277904418933,
+        "camera_mg": {
+          "n": 200,
+          "mae": 0.10959,
+          "p95": 0.26,
+          "maximum": 0.377
+        }
+      },
+      "dual": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -1147.5,
+        "mae": 1147.5,
+        "p95": 2000.0,
+        "maximum": 2000.0,
+        "avg_time": 0.0,
+        "median_time": 0.0,
+        "p95_time": 0.0,
+        "avg_moves": 0,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "disagree": 200
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 200
+        },
+        "no_moves": 200,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.02276277904418933
+      },
+      "p4": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -1147.5,
+        "mae": 1147.5,
+        "p95": 2000.0,
+        "maximum": 2000.0,
+        "avg_time": 0.0,
+        "median_time": 0.0,
+        "p95_time": 0.0,
+        "avg_moves": 0,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "disagree": 200
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 200
+        },
+        "no_moves": 200,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.02276277904418933
+      },
+      "paired": {
+        "10": 200
+      },
+      "rescued": 0,
+      "changed": 200
+    },
+    "lost_b": {
+      "p3": {
+        "n": 200,
+        "ok": 200,
+        "wide": 200,
+        "rate": 1.0,
+        "lower99": null,
+        "bias": -0.165,
+        "mae": 0.1764,
+        "p95": 0.469,
+        "maximum": 0.619,
+        "avg_time": 14.2504665,
+        "median_time": 13.89565,
+        "p95_time": 18.5291,
+        "avg_moves": 4.445,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {},
+        "veto": {},
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {},
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.02276277904418933,
+        "camera_mg": {
+          "n": 200,
+          "mae": 0.098135,
+          "p95": 0.237,
+          "maximum": 0.396
+        }
+      },
+      "dual": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -1195.0,
+        "mae": 1195.0,
+        "p95": 2000.0,
+        "maximum": 2000.0,
+        "avg_time": 0.0,
+        "median_time": 0.0,
+        "p95_time": 0.0,
+        "avg_moves": 0,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "calibration": 200
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 200
+        },
+        "no_moves": 200,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.02276277904418933
+      },
+      "p4": {
+        "n": 200,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -1195.0,
+        "mae": 1195.0,
+        "p95": 2000.0,
+        "maximum": 2000.0,
+        "avg_time": 0.0,
+        "median_time": 0.0,
+        "p95_time": 0.0,
+        "avg_moves": 0,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 200
+        },
+        "veto": {
+          "calibration": 200
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 200
+        },
+        "no_moves": 200,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.02276277904418933
+      },
+      "paired": {
+        "10": 200
+      },
+      "rescued": 0,
+      "changed": 200
+    },
+    "common": {
+      "p3": {
+        "n": 200,
+        "ok": 0,
+        "wide": 78,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -131.655905,
+        "mae": 131.655905,
+        "p95": 370.23,
+        "maximum": 410.617,
+        "avg_time": 9.132064,
+        "median_time": 5.775399999999999,
+        "p95_time": 18.2431,
+        "avg_moves": 2.37,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 78,
+        "failed": {
+          "reject": 122,
+          "accept": 78
+        },
+        "veto": {
+          "conflict": 122
+        },
+        "exposed": 200,
+        "false_upper99": null,
+        "diagnoses": {
+          "mass_error|unconfirmed": 122,
+          "mass_error": 78
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.6898263679706678,
+        "camera_mg": {
+          "n": 200,
+          "mae": 3.22371,
+          "p95": 6.174,
+          "maximum": 6.418
+        }
+      },
+      "dual": {
+        "n": 200,
+        "ok": 0,
+        "wide": 78,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -131.655905,
+        "mae": 131.655905,
+        "p95": 370.23,
+        "maximum": 410.617,
+        "avg_time": 9.132064,
+        "median_time": 5.775399999999999,
+        "p95_time": 18.2431,
+        "avg_moves": 2.37,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 78,
+        "failed": {
+          "reject": 122,
+          "accept": 78
+        },
+        "veto": {
+          "conflict": 122
+        },
+        "exposed": 200,
+        "false_upper99": null,
+        "diagnoses": {
+          "mass_error|unconfirmed": 122,
+          "mass_error": 78
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.6898263679706678,
+        "camera_mg": {
+          "n": 200,
+          "mae": 3.21685,
+          "p95": 6.137,
+          "maximum": 6.405
+        }
+      },
+      "p4": {
+        "n": 200,
+        "ok": 0,
+        "wide": 78,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -131.655905,
+        "mae": 131.655905,
+        "p95": 370.23,
+        "maximum": 410.617,
+        "avg_time": 9.132064,
+        "median_time": 5.775399999999999,
+        "p95_time": 18.2431,
+        "avg_moves": 2.37,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 78,
+        "failed": {
+          "reject": 122,
+          "accept": 78
+        },
+        "veto": {
+          "conflict": 122
+        },
+        "exposed": 200,
+        "false_upper99": null,
+        "diagnoses": {
+          "mass_error|unconfirmed": 122,
+          "mass_error": 78
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.6898263679706678,
+        "camera_mg": {
+          "n": 200,
+          "mae": 3.21685,
+          "p95": 6.137,
+          "maximum": 6.405
+        }
+      },
+      "paired": {
+        "00": 200
+      },
+      "rescued": 0,
+      "changed": 0
+    },
+    "static": {
+      "p3": {
+        "n": 200,
+        "ok": 188,
+        "wide": 188,
+        "rate": 0.94,
+        "lower99": null,
+        "bias": -19.88482,
+        "mae": 19.939880000000002,
+        "p95": 85.276,
+        "maximum": 935.517,
+        "avg_time": 16.7898605,
+        "median_time": 17.147350000000003,
+        "p95_time": 21.9851,
+        "avg_moves": 5.695,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 12
+        },
+        "veto": {
+          "conflict": 12
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 12
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.11102911226222023,
+        "camera_mg": {
+          "n": 200,
+          "mae": 1.1526,
+          "p95": 2.48,
+          "maximum": 3.734
+        }
+      },
+      "dual": {
+        "n": 200,
+        "ok": 188,
+        "wide": 188,
+        "rate": 0.94,
+        "lower99": null,
+        "bias": -22.45018,
+        "mae": 22.50524,
+        "p95": 84.91,
+        "maximum": 935.517,
+        "avg_time": 16.79623,
+        "median_time": 17.147350000000003,
+        "p95_time": 21.9851,
+        "avg_moves": 5.7,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 12
+        },
+        "veto": {
+          "conflict": 12
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 12
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.11102911226222023,
+        "camera_mg": {
+          "n": 200,
+          "mae": 1.15268,
+          "p95": 2.465,
+          "maximum": 3.734
+        }
+      },
+      "p4": {
+        "n": 200,
+        "ok": 200,
+        "wide": 200,
+        "rate": 1.0,
+        "lower99": null,
+        "bias": -0.31767,
+        "mae": 0.37273,
+        "p95": 0.592,
+        "maximum": 1.865,
+        "avg_time": 17.5194255,
+        "median_time": 17.2622,
+        "p95_time": 22.0502,
+        "avg_moves": 5.97,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {},
+        "veto": {},
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {},
+        "no_moves": 0,
+        "fitted": 200,
+        "repeat_trials": 1,
+        "extra_reads": 12,
+        "within_rejected": 0,
+        "conflict_upper99": 0.02276277904418933,
+        "camera_mg": {
+          "n": 200,
+          "mae": 0.080005,
+          "p95": 0.191,
+          "maximum": 1.756
+        }
+      },
+      "paired": {
+        "11": 188,
+        "01": 12
+      },
+      "rescued": 12,
+      "changed": 13
+    },
+    "skew": {
+      "p3": {
+        "n": 200,
+        "ok": 1,
+        "wide": 1,
+        "rate": 0.005,
+        "lower99": null,
+        "bias": -206.521335,
+        "mae": 206.521335,
+        "p95": 720.866,
+        "maximum": 953.548,
+        "avg_time": 8.3232535,
+        "median_time": 6.7252,
+        "p95_time": 15.0087,
+        "avg_moves": 2.085,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 199
+        },
+        "veto": {
+          "conflict": 199
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 185,
+          "within": 14
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 14,
+        "conflict_upper99": 0.9999497495833269,
+        "camera_mg": {
+          "n": 200,
+          "mae": 3.672235,
+          "p95": 5.323,
+          "maximum": 7.272
+        }
+      },
+      "dual": {
+        "n": 200,
+        "ok": 1,
+        "wide": 1,
+        "rate": 0.005,
+        "lower99": null,
+        "bias": -208.275135,
+        "mae": 208.275135,
+        "p95": 720.866,
+        "maximum": 953.548,
+        "avg_time": 8.33353,
+        "median_time": 6.67645,
+        "p95_time": 15.1433,
+        "avg_moves": 2.09,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 199
+        },
+        "veto": {
+          "conflict": 199
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 184,
+          "within": 15
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 15,
+        "conflict_upper99": 0.9999497495833269,
+        "camera_mg": {
+          "n": 200,
+          "mae": 3.67742,
+          "p95": 5.288,
+          "maximum": 7.223
+        }
+      },
+      "p4": {
+        "n": 200,
+        "ok": 76,
+        "wide": 76,
+        "rate": 0.38,
+        "lower99": null,
+        "bias": -67.8242,
+        "mae": 67.84497,
+        "p95": 391.386,
+        "maximum": 950.276,
+        "avg_time": 21.3630125,
+        "median_time": 21.968600000000002,
+        "p95_time": 34.7412,
+        "avg_moves": 4.125,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 124
+        },
+        "veto": {
+          "conflict": 124
+        },
+        "exposed": 0,
+        "false_upper99": 0.02276277904418933,
+        "diagnoses": {
+          "mass_error|unconfirmed": 101,
+          "within": 23
+        },
+        "no_moves": 0,
+        "fitted": 200,
+        "repeat_trials": 194,
+        "extra_reads": 1118,
+        "within_rejected": 23,
+        "conflict_upper99": 0.6992402040471688,
+        "camera_mg": {
+          "n": 200,
+          "mae": 2.757035,
+          "p95": 7.357,
+          "maximum": 20.941
+        }
+      },
+      "paired": {
+        "00": 123,
+        "01": 76,
+        "10": 1
+      },
+      "rescued": 76,
+      "changed": 197
+    }
+  },
+  "development": {
+    "water": {
+      "p3": {
+        "n": 100,
+        "ok": 100,
+        "wide": 100,
+        "rate": 1.0,
+        "lower99": null,
+        "bias": -0.17249,
+        "mae": 0.17833,
+        "p95": 0.523,
+        "maximum": 0.631,
+        "avg_time": 14.389967,
+        "median_time": 14.45835,
+        "p95_time": 18.7874,
+        "avg_moves": 4.44,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {},
+        "veto": {},
+        "exposed": 0,
+        "false_upper99": 0.045007413978564004,
+        "diagnoses": {},
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.045007413978564004,
+        "camera_mg": {
+          "n": 100,
+          "mae": 0.11531,
+          "p95": 0.265,
+          "maximum": 0.311
+        }
+      },
+      "dual": {
+        "n": 100,
+        "ok": 100,
+        "wide": 100,
+        "rate": 1.0,
+        "lower99": null,
+        "bias": -0.17249,
+        "mae": 0.17833,
+        "p95": 0.523,
+        "maximum": 0.631,
+        "avg_time": 14.389967,
+        "median_time": 14.45835,
+        "p95_time": 18.7874,
+        "avg_moves": 4.44,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {},
+        "veto": {},
+        "exposed": 0,
+        "false_upper99": 0.045007413978564004,
+        "diagnoses": {},
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.045007413978564004,
+        "camera_mg": {
+          "n": 100,
+          "mae": 0.09028,
+          "p95": 0.231,
+          "maximum": 0.307
+        }
+      },
+      "p4": {
+        "n": 100,
+        "ok": 100,
+        "wide": 100,
+        "rate": 1.0,
+        "lower99": null,
+        "bias": -0.17249,
+        "mae": 0.17833,
+        "p95": 0.523,
+        "maximum": 0.631,
+        "avg_time": 14.389967,
+        "median_time": 14.45835,
+        "p95_time": 18.7874,
+        "avg_moves": 4.44,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {},
+        "veto": {},
+        "exposed": 0,
+        "false_upper99": 0.045007413978564004,
+        "diagnoses": {},
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.045007413978564004,
+        "camera_mg": {
+          "n": 100,
+          "mae": 0.09028,
+          "p95": 0.231,
+          "maximum": 0.307
+        }
+      },
+      "paired": {
+        "11": 100
+      },
+      "rescued": 0,
+      "changed": 0
+    },
+    "slow": {
+      "p3": {
+        "n": 100,
+        "ok": 100,
+        "wide": 100,
+        "rate": 1.0,
+        "lower99": null,
+        "bias": -0.14473,
+        "mae": 0.15813,
+        "p95": 0.473,
+        "maximum": 0.613,
+        "avg_time": 17.278695,
+        "median_time": 17.4191,
+        "p95_time": 23.3211,
+        "avg_moves": 4.69,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {},
+        "veto": {},
+        "exposed": 0,
+        "false_upper99": 0.045007413978564004,
+        "diagnoses": {},
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.045007413978564004,
+        "camera_mg": {
+          "n": 100,
+          "mae": 0.12543,
+          "p95": 0.278,
+          "maximum": 0.448
+        }
+      },
+      "dual": {
+        "n": 100,
+        "ok": 100,
+        "wide": 100,
+        "rate": 1.0,
+        "lower99": null,
+        "bias": -0.14473,
+        "mae": 0.15813,
+        "p95": 0.473,
+        "maximum": 0.613,
+        "avg_time": 17.278695,
+        "median_time": 17.4191,
+        "p95_time": 23.3211,
+        "avg_moves": 4.69,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {},
+        "veto": {},
+        "exposed": 0,
+        "false_upper99": 0.045007413978564004,
+        "diagnoses": {},
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.045007413978564004,
+        "camera_mg": {
+          "n": 100,
+          "mae": 0.11202,
+          "p95": 0.272,
+          "maximum": 0.388
+        }
+      },
+      "p4": {
+        "n": 100,
+        "ok": 100,
+        "wide": 100,
+        "rate": 1.0,
+        "lower99": null,
+        "bias": -0.14473,
+        "mae": 0.15813,
+        "p95": 0.473,
+        "maximum": 0.613,
+        "avg_time": 17.278695,
+        "median_time": 17.4191,
+        "p95_time": 23.3211,
+        "avg_moves": 4.69,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {},
+        "veto": {},
+        "exposed": 0,
+        "false_upper99": 0.045007413978564004,
+        "diagnoses": {},
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.045007413978564004,
+        "camera_mg": {
+          "n": 100,
+          "mae": 0.11202,
+          "p95": 0.272,
+          "maximum": 0.388
+        }
+      },
+      "paired": {
+        "11": 100
+      },
+      "rescued": 0,
+      "changed": 0
+    },
+    "beads": {
+      "p3": {
+        "n": 100,
+        "ok": 100,
+        "wide": 100,
+        "rate": 1.0,
+        "lower99": null,
+        "bias": -0.36258,
+        "mae": 0.36258,
+        "p95": 0.532,
+        "maximum": 0.657,
+        "avg_time": 17.22655,
+        "median_time": 17.47565,
+        "p95_time": 21.5457,
+        "avg_moves": 5.81,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {},
+        "veto": {},
+        "exposed": 0,
+        "false_upper99": 0.045007413978564004,
+        "diagnoses": {},
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.045007413978564004,
+        "camera_mg": {
+          "n": 100,
+          "mae": 0.27814,
+          "p95": 0.699,
+          "maximum": 0.927
+        }
+      },
+      "dual": {
+        "n": 100,
+        "ok": 100,
+        "wide": 100,
+        "rate": 1.0,
+        "lower99": null,
+        "bias": -0.36258,
+        "mae": 0.36258,
+        "p95": 0.532,
+        "maximum": 0.657,
+        "avg_time": 17.22655,
+        "median_time": 17.47565,
+        "p95_time": 21.5457,
+        "avg_moves": 5.81,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {},
+        "veto": {},
+        "exposed": 0,
+        "false_upper99": 0.045007413978564004,
+        "diagnoses": {},
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.045007413978564004,
+        "camera_mg": {
+          "n": 100,
+          "mae": 0.27092,
+          "p95": 0.65,
+          "maximum": 0.928
+        }
+      },
+      "p4": {
+        "n": 100,
+        "ok": 100,
+        "wide": 100,
+        "rate": 1.0,
+        "lower99": null,
+        "bias": -0.36258,
+        "mae": 0.36258,
+        "p95": 0.532,
+        "maximum": 0.657,
+        "avg_time": 17.22655,
+        "median_time": 17.47565,
+        "p95_time": 21.5457,
+        "avg_moves": 5.81,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {},
+        "veto": {},
+        "exposed": 0,
+        "false_upper99": 0.045007413978564004,
+        "diagnoses": {},
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.045007413978564004,
+        "camera_mg": {
+          "n": 100,
+          "mae": 0.27092,
+          "p95": 0.65,
+          "maximum": 0.928
+        }
+      },
+      "paired": {
+        "11": 100
+      },
+      "rescued": 0,
+      "changed": 0
+    },
+    "bursts": {
+      "p3": {
+        "n": 100,
+        "ok": 100,
+        "wide": 100,
+        "rate": 1.0,
+        "lower99": null,
+        "bias": -0.32162,
+        "mae": 0.38278,
+        "p95": 0.586,
+        "maximum": 3.11,
+        "avg_time": 17.409949,
+        "median_time": 17.29505,
+        "p95_time": 21.8033,
+        "avg_moves": 5.92,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {},
+        "veto": {},
+        "exposed": 0,
+        "false_upper99": 0.045007413978564004,
+        "diagnoses": {},
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.045007413978564004,
+        "camera_mg": {
+          "n": 100,
+          "mae": 0.28623,
+          "p95": 0.68,
+          "maximum": 1.109
+        }
+      },
+      "dual": {
+        "n": 100,
+        "ok": 100,
+        "wide": 100,
+        "rate": 1.0,
+        "lower99": null,
+        "bias": -0.32162,
+        "mae": 0.38278,
+        "p95": 0.586,
+        "maximum": 3.11,
+        "avg_time": 17.409949,
+        "median_time": 17.29505,
+        "p95_time": 21.8033,
+        "avg_moves": 5.92,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {},
+        "veto": {},
+        "exposed": 0,
+        "false_upper99": 0.045007413978564004,
+        "diagnoses": {},
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.045007413978564004,
+        "camera_mg": {
+          "n": 100,
+          "mae": 0.26994,
+          "p95": 0.622,
+          "maximum": 1.042
+        }
+      },
+      "p4": {
+        "n": 100,
+        "ok": 100,
+        "wide": 100,
+        "rate": 1.0,
+        "lower99": null,
+        "bias": -0.32162,
+        "mae": 0.38278,
+        "p95": 0.586,
+        "maximum": 3.11,
+        "avg_time": 17.409949,
+        "median_time": 17.29505,
+        "p95_time": 21.8033,
+        "avg_moves": 5.92,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {},
+        "veto": {},
+        "exposed": 0,
+        "false_upper99": 0.045007413978564004,
+        "diagnoses": {},
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.045007413978564004,
+        "camera_mg": {
+          "n": 100,
+          "mae": 0.26994,
+          "p95": 0.622,
+          "maximum": 1.042
+        }
+      },
+      "paired": {
+        "11": 100
+      },
+      "rescued": 0,
+      "changed": 0
+    },
+    "shift": {
+      "p3": {
+        "n": 100,
+        "ok": 100,
+        "wide": 100,
+        "rate": 1.0,
+        "lower99": null,
+        "bias": -0.14164,
+        "mae": 0.31218,
+        "p95": 0.601,
+        "maximum": 1.399,
+        "avg_time": 15.710037,
+        "median_time": 15.571,
+        "p95_time": 20.3738,
+        "avg_moves": 4.98,
+        "avg_waste": 0.79403,
+        "reversals": 14,
+        "false_reverse": 2,
+        "false_accept": 0,
+        "failed": {},
+        "veto": {},
+        "exposed": 0,
+        "false_upper99": 0.045007413978564004,
+        "diagnoses": {},
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.045007413978564004,
+        "camera_mg": {
+          "n": 100,
+          "mae": 0.19538,
+          "p95": 0.501,
+          "maximum": 0.672
+        }
+      },
+      "dual": {
+        "n": 100,
+        "ok": 100,
+        "wide": 100,
+        "rate": 1.0,
+        "lower99": null,
+        "bias": -0.14164,
+        "mae": 0.31218,
+        "p95": 0.601,
+        "maximum": 1.399,
+        "avg_time": 15.710037,
+        "median_time": 15.571,
+        "p95_time": 20.3738,
+        "avg_moves": 4.98,
+        "avg_waste": 0.79403,
+        "reversals": 14,
+        "false_reverse": 2,
+        "false_accept": 0,
+        "failed": {},
+        "veto": {},
+        "exposed": 0,
+        "false_upper99": 0.045007413978564004,
+        "diagnoses": {},
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.045007413978564004,
+        "camera_mg": {
+          "n": 100,
+          "mae": 0.18017,
+          "p95": 0.513,
+          "maximum": 0.7
+        }
+      },
+      "p4": {
+        "n": 100,
+        "ok": 100,
+        "wide": 100,
+        "rate": 1.0,
+        "lower99": null,
+        "bias": -0.14164,
+        "mae": 0.31218,
+        "p95": 0.601,
+        "maximum": 1.399,
+        "avg_time": 15.710037,
+        "median_time": 15.571,
+        "p95_time": 20.3738,
+        "avg_moves": 4.98,
+        "avg_waste": 0.79403,
+        "reversals": 14,
+        "false_reverse": 2,
+        "false_accept": 0,
+        "failed": {},
+        "veto": {},
+        "exposed": 0,
+        "false_upper99": 0.045007413978564004,
+        "diagnoses": {},
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.045007413978564004,
+        "camera_mg": {
+          "n": 100,
+          "mae": 0.18017,
+          "p95": 0.513,
+          "maximum": 0.7
+        }
+      },
+      "paired": {
+        "11": 100
+      },
+      "rescued": 0,
+      "changed": 0
+    },
+    "combined": {
+      "p3": {
+        "n": 100,
+        "ok": 0,
+        "wide": 36,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -141.0498,
+        "mae": 141.0498,
+        "p95": 401.576,
+        "maximum": 425.519,
+        "avg_time": 8.833584,
+        "median_time": 5.7344,
+        "p95_time": 18.2119,
+        "avg_moves": 2.27,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 36,
+        "failed": {
+          "reject": 64,
+          "accept": 36
+        },
+        "veto": {
+          "conflict": 64
+        },
+        "exposed": 100,
+        "false_upper99": null,
+        "diagnoses": {
+          "mass_error|unconfirmed": 64,
+          "mass_error": 36
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.7490502146633777,
+        "camera_mg": {
+          "n": 100,
+          "mae": 3.1031400000000002,
+          "p95": 6.184,
+          "maximum": 6.405
+        }
+      },
+      "dual": {
+        "n": 100,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -1175.0,
+        "mae": 1175.0,
+        "p95": 2000.0,
+        "maximum": 2000.0,
+        "avg_time": 0.0,
+        "median_time": 0.0,
+        "p95_time": 0.0,
+        "avg_moves": 0,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 100
+        },
+        "veto": {
+          "disagree": 100
+        },
+        "exposed": 0,
+        "false_upper99": 0.045007413978564004,
+        "diagnoses": {
+          "mass_error|unconfirmed": 100
+        },
+        "no_moves": 100,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.045007413978564004
+      },
+      "p4": {
+        "n": 100,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -1175.0,
+        "mae": 1175.0,
+        "p95": 2000.0,
+        "maximum": 2000.0,
+        "avg_time": 0.0,
+        "median_time": 0.0,
+        "p95_time": 0.0,
+        "avg_moves": 0,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 100
+        },
+        "veto": {
+          "disagree": 100
+        },
+        "exposed": 0,
+        "false_upper99": 0.045007413978564004,
+        "diagnoses": {
+          "mass_error|unconfirmed": 100
+        },
+        "no_moves": 100,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.045007413978564004
+      },
+      "paired": {
+        "00": 100
+      },
+      "rescued": 0,
+      "changed": 100
+    },
+    "online": {
+      "p3": {
+        "n": 100,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -311.14609,
+        "mae": 311.14609,
+        "p95": 731.481,
+        "maximum": 853.58,
+        "avg_time": 5.391385,
+        "median_time": 5.49605,
+        "p95_time": 6.733,
+        "avg_moves": 1,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 100
+        },
+        "veto": {
+          "conflict": 100
+        },
+        "exposed": 100,
+        "false_upper99": 0.045007413978564004,
+        "diagnoses": {
+          "mass_error|unconfirmed": 100
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 100,
+          "mae": 0.09543,
+          "p95": 0.217,
+          "maximum": 0.344
+        }
+      },
+      "dual": {
+        "n": 100,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -311.14609,
+        "mae": 311.14609,
+        "p95": 731.481,
+        "maximum": 853.58,
+        "avg_time": 4.390885,
+        "median_time": 4.26615,
+        "p95_time": 5.3071,
+        "avg_moves": 1,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 100
+        },
+        "veto": {
+          "disagree": 100
+        },
+        "exposed": 100,
+        "false_upper99": 0.045007413978564004,
+        "diagnoses": {
+          "mass_error|unconfirmed": 100
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.045007413978564004
+      },
+      "p4": {
+        "n": 100,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -311.14609,
+        "mae": 311.14609,
+        "p95": 731.481,
+        "maximum": 853.58,
+        "avg_time": 4.390885,
+        "median_time": 4.26615,
+        "p95_time": 5.3071,
+        "avg_moves": 1,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 100
+        },
+        "veto": {
+          "disagree": 100
+        },
+        "exposed": 100,
+        "false_upper99": 0.045007413978564004,
+        "diagnoses": {
+          "mass_error|unconfirmed": 100
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.045007413978564004
+      },
+      "paired": {
+        "00": 100
+      },
+      "rescued": 0,
+      "changed": 69
+    },
+    "correlated_beads": {
+      "p3": {
+        "n": 100,
+        "ok": 63,
+        "wide": 63,
+        "rate": 0.63,
+        "lower99": null,
+        "bias": -71.41283,
+        "mae": 71.43695,
+        "p95": 574.103,
+        "maximum": 908.09,
+        "avg_time": 15.270316,
+        "median_time": 15.608,
+        "p95_time": 21.9142,
+        "avg_moves": 4.95,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 37
+        },
+        "veto": {
+          "conflict": 37
+        },
+        "exposed": 0,
+        "false_upper99": 0.045007413978564004,
+        "diagnoses": {
+          "mass_error|unconfirmed": 25,
+          "within": 12
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 12,
+        "conflict_upper99": 0.49073005086532184,
+        "camera_mg": {
+          "n": 100,
+          "mae": 1.67826,
+          "p95": 3.322,
+          "maximum": 4.273
+        }
+      },
+      "dual": {
+        "n": 100,
+        "ok": 66,
+        "wide": 66,
+        "rate": 0.66,
+        "lower99": null,
+        "bias": -58.71419,
+        "mae": 58.73831,
+        "p95": 314.272,
+        "maximum": 908.09,
+        "avg_time": 15.57383,
+        "median_time": 15.734950000000001,
+        "p95_time": 21.9142,
+        "avg_moves": 5.07,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 34
+        },
+        "veto": {
+          "conflict": 34
+        },
+        "exposed": 0,
+        "false_upper99": 0.045007413978564004,
+        "diagnoses": {
+          "mass_error|unconfirmed": 22,
+          "within": 12
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 12,
+        "conflict_upper99": 0.45991703484860536,
+        "camera_mg": {
+          "n": 100,
+          "mae": 1.63341,
+          "p95": 3.381,
+          "maximum": 4.256
+        }
+      },
+      "p4": {
+        "n": 100,
+        "ok": 100,
+        "wide": 100,
+        "rate": 1.0,
+        "lower99": null,
+        "bias": -0.28649,
+        "mae": 0.32173,
+        "p95": 0.506,
+        "maximum": 0.66,
+        "avg_time": 17.641762,
+        "median_time": 17.93665,
+        "p95_time": 21.9142,
+        "avg_moves": 5.93,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {},
+        "veto": {},
+        "exposed": 0,
+        "false_upper99": 0.045007413978564004,
+        "diagnoses": {},
+        "no_moves": 0,
+        "fitted": 100,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 0.045007413978564004,
+        "camera_mg": {
+          "n": 100,
+          "mae": 0.049229999999999996,
+          "p95": 0.148,
+          "maximum": 0.234
+        }
+      },
+      "paired": {
+        "11": 63,
+        "01": 37
+      },
+      "rescued": 37,
+      "changed": 37
+    },
+    "corr5": {
+      "p3": {
+        "n": 100,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -408.97758,
+        "mae": 408.97758,
+        "p95": 906.248,
+        "maximum": 2000.0,
+        "avg_time": 5.573415,
+        "median_time": 5.51115,
+        "p95_time": 6.803,
+        "avg_moves": 1.05,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 100
+        },
+        "veto": {
+          "conflict": 100
+        },
+        "exposed": 100,
+        "false_upper99": 0.045007413978564004,
+        "diagnoses": {
+          "mass_error|unconfirmed": 100
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 100,
+          "mae": 0.96134,
+          "p95": 2.457,
+          "maximum": 3.984
+        }
+      },
+      "dual": {
+        "n": 100,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -407.67047,
+        "mae": 407.67047,
+        "p95": 906.248,
+        "maximum": 2000.0,
+        "avg_time": 5.610016,
+        "median_time": 5.51115,
+        "p95_time": 6.8223,
+        "avg_moves": 1.06,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 100
+        },
+        "veto": {
+          "conflict": 100
+        },
+        "exposed": 100,
+        "false_upper99": 0.045007413978564004,
+        "diagnoses": {
+          "mass_error|unconfirmed": 100
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 100,
+          "mae": 0.9376,
+          "p95": 2.481,
+          "maximum": 3.886
+        }
+      },
+      "p4": {
+        "n": 100,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -419.8399,
+        "mae": 419.8399,
+        "p95": 906.248,
+        "maximum": 2000.0,
+        "avg_time": 8.115789,
+        "median_time": 8.4031,
+        "p95_time": 9.5628,
+        "avg_moves": 1,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 100
+        },
+        "veto": {
+          "conflict": 100
+        },
+        "exposed": 100,
+        "false_upper99": 0.045007413978564004,
+        "diagnoses": {
+          "mass_error|unconfirmed": 100
+        },
+        "no_moves": 0,
+        "fitted": 93,
+        "repeat_trials": 93,
+        "extra_reads": 186,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 100,
+          "mae": 0.03741,
+          "p95": 0.105,
+          "maximum": 0.286
+        }
+      },
+      "paired": {
+        "00": 100
+      },
+      "rescued": 0,
+      "changed": 93
+    },
+    "corr10": {
+      "p3": {
+        "n": 100,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -364.82191,
+        "mae": 364.82191,
+        "p95": 946.184,
+        "maximum": 2000.0,
+        "avg_time": 5.177051,
+        "median_time": 5.29635,
+        "p95_time": 6.5561,
+        "avg_moves": 1,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 100
+        },
+        "veto": {
+          "conflict": 100
+        },
+        "exposed": 100,
+        "false_upper99": 0.045007413978564004,
+        "diagnoses": {
+          "mass_error|unconfirmed": 100
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 100,
+          "mae": 1.07663,
+          "p95": 2.626,
+          "maximum": 3.568
+        }
+      },
+      "dual": {
+        "n": 100,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -364.82191,
+        "mae": 364.82191,
+        "p95": 946.184,
+        "maximum": 2000.0,
+        "avg_time": 5.177051,
+        "median_time": 5.29635,
+        "p95_time": 6.5561,
+        "avg_moves": 1,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 100
+        },
+        "veto": {
+          "conflict": 100
+        },
+        "exposed": 100,
+        "false_upper99": 0.045007413978564004,
+        "diagnoses": {
+          "mass_error|unconfirmed": 100
+        },
+        "no_moves": 0,
+        "fitted": 0,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 100,
+          "mae": 1.0777,
+          "p95": 2.631,
+          "maximum": 3.568
+        }
+      },
+      "p4": {
+        "n": 100,
+        "ok": 0,
+        "wide": 0,
+        "rate": 0.0,
+        "lower99": null,
+        "bias": -364.82191,
+        "mae": 364.82191,
+        "p95": 946.184,
+        "maximum": 2000.0,
+        "avg_time": 5.177051,
+        "median_time": 5.29635,
+        "p95_time": 6.5561,
+        "avg_moves": 1,
+        "avg_waste": 0.0,
+        "reversals": 0,
+        "false_reverse": 0,
+        "false_accept": 0,
+        "failed": {
+          "reject": 100
+        },
+        "veto": {
+          "conflict": 100
+        },
+        "exposed": 100,
+        "false_upper99": 0.045007413978564004,
+        "diagnoses": {
+          "mass_error|unconfirmed": 100
+        },
+        "no_moves": 0,
+        "fitted": 92,
+        "repeat_trials": 0,
+        "extra_reads": 0,
+        "within_rejected": 0,
+        "conflict_upper99": 1.0,
+        "camera_mg": {
+          "n": 100,
+          "mae": 0.05983,
+          "p95": 0.135,
+          "maximum": 0.796
+        }
+      },
+      "paired": {
+        "00": 100
+      },
+      "rescued": 0,
+      "changed": 0
+    }
+  },
+  "total": {
+    "p3": {
+      "n": 25000,
+      "ok": 24993,
+      "wide": 24994,
+      "rate": 0.99972,
+      "lower99": null,
+      "bias": -0.23186476,
+      "mae": 0.27064348,
+      "p95": 0.524,
+      "maximum": 11.595,
+      "avg_time": 16.20420586,
+      "median_time": 16.09075,
+      "p95_time": 21.3311,
+      "avg_moves": 5.1496,
+      "avg_waste": 0.10192467999999999,
+      "reversals": 418,
+      "false_reverse": 26,
+      "false_accept": 1,
+      "failed": {
+        "budget": 6,
+        "accept": 1
+      },
+      "veto": {},
+      "exposed": 0,
+      "false_upper99": null,
+      "diagnoses": {
+        "mass_error|unconfirmed": 4,
+        "within": 1,
+        "mass_error": 1,
+        "unconfirmed": 1
+      },
+      "no_moves": 0,
+      "fitted": 0,
+      "repeat_trials": 0,
+      "extra_reads": 0,
+      "within_rejected": 0,
+      "conflict_upper99": 0.00018418984240731184,
+      "camera_mg": {
+        "n": 25000,
+        "mae": 0.19678036,
+        "p95": 0.583,
+        "maximum": 1.515
+      }
+    },
+    "dual": {
+      "n": 25000,
+      "ok": 24993,
+      "wide": 24994,
+      "rate": 0.99972,
+      "lower99": null,
+      "bias": -0.23186476,
+      "mae": 0.27064348,
+      "p95": 0.524,
+      "maximum": 11.595,
+      "avg_time": 16.20420586,
+      "median_time": 16.09075,
+      "p95_time": 21.3311,
+      "avg_moves": 5.1496,
+      "avg_waste": 0.10192467999999999,
+      "reversals": 418,
+      "false_reverse": 26,
+      "false_accept": 1,
+      "failed": {
+        "budget": 6,
+        "accept": 1
+      },
+      "veto": {},
+      "exposed": 0,
+      "false_upper99": null,
+      "diagnoses": {
+        "mass_error|unconfirmed": 4,
+        "within": 1,
+        "mass_error": 1,
+        "unconfirmed": 1
+      },
+      "no_moves": 0,
+      "fitted": 0,
+      "repeat_trials": 0,
+      "extra_reads": 0,
+      "within_rejected": 0,
+      "conflict_upper99": 0.00018418984240731184,
+      "camera_mg": {
+        "n": 25000,
+        "mae": 0.18595324,
+        "p95": 0.573,
+        "maximum": 1.536
+      }
+    },
+    "p4": {
+      "n": 25000,
+      "ok": 24993,
+      "wide": 24994,
+      "rate": 0.99972,
+      "lower99": null,
+      "bias": -0.23186476,
+      "mae": 0.27064348,
+      "p95": 0.524,
+      "maximum": 11.595,
+      "avg_time": 16.20420586,
+      "median_time": 16.09075,
+      "p95_time": 21.3311,
+      "avg_moves": 5.1496,
+      "avg_waste": 0.10192467999999999,
+      "reversals": 418,
+      "false_reverse": 26,
+      "false_accept": 1,
+      "failed": {
+        "budget": 6,
+        "accept": 1
+      },
+      "veto": {},
+      "exposed": 0,
+      "false_upper99": null,
+      "diagnoses": {
+        "mass_error|unconfirmed": 4,
+        "within": 1,
+        "mass_error": 1,
+        "unconfirmed": 1
+      },
+      "no_moves": 0,
+      "fitted": 0,
+      "repeat_trials": 0,
+      "extra_reads": 0,
+      "within_rejected": 0,
+      "conflict_upper99": 0.00018418984240731184,
+      "camera_mg": {
+        "n": 25000,
+        "mae": 0.18595324,
+        "p95": 0.573,
+        "maximum": 1.536
+      }
+    }
+  }
+}
