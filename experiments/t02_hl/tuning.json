@@ -1,0 +1,6 @@
+{
+  "b1": {"RUB": 0.035, "EDGE": 0.08, "WINDOW": 10, "NUDGE": 0.54},
+  "b2": {"RUB": 0.04, "EDGE": 0.17, "WINDOW": 8, "PITCH": 1.48, "NUDGE": 0.39, "FEED": 2.2, "SETTLE": 9},
+  "b3": {"RUB": 0.1, "EDGE": 0.13, "WINDOW": 6, "PITCH": 1.57, "NUDGE": 0.67, "LEAD": 4.8, "FEED": 2.25, "SETTLE": 9},
+  "b4": {"RUB": 0.035, "EDGE": 0.06, "NUDGE": 0.47, "PITCH": 1.52, "WINDOW": 9, "SETTLE": 9, "FEED": 2.3, "LEAD": 4.9, "SEAT": 12.6}
+}
