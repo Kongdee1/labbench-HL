@@ -97,3 +97,22 @@ def test_frozen_archive_matches_inputs():
         "cases"
     ]
     assert summary(rows) == json.loads((folder / "summary.json").read_text())
+
+
+def test_quarter_millisecond_contact_regression():
+    from experiments.contact.v3.check import warnings
+    from experiments.contact.v3.compare import archive, compare
+    from experiments.contact.v3.contact_check import inspect
+
+    assert len(list(compare())) == 18
+    affected = next(
+        r
+        for r in archive("sensitivity")
+        if r["name"] == "ep15" and r["seed"] == 1947679826 and r["step_ms"] == 1
+    )
+    assert "inspect_contact_overlap" in warnings(affected)
+    assert affected["seated"] == 1
+    assert not any(warnings(row) for row in archive("quarter"))
+    detail = inspect(0.00025)["worst_right_pad"]
+    assert detail["solver_mm"] <= detail["projected_x_mm"] + 0.001
+    assert 0 < detail["solver_mm"] < 0.1
