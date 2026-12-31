@@ -4,11 +4,11 @@ LabBench-HL 研究如何让机器人逐步接手实验室工作，从接收任�
 
 **[任务进度和仿真验收表](docs/ROADMAP.md#scores)**　T01、T02、T03 的 5 个分项和跨任务的单盒往返已完成冻结验证。其中 5 个通过各自的仿真验收，双件分拣仅有逐回合判据。8 项任务均未见整项最终评估达标记录。
 
-[单盒往返 h2](experiments/dry_handoff/v1/vision/summary.csv)在三组仿真中完成 90/90 次往返，占位时 30/30 次正确拒绝。原有[对照补测](experiments/dry_handoff/v1/CONTROLS.md)只供诊断。整站联调与实机试验尚未完成。
+[单盒往返 h2](experiments/dry_handoff/v1/README.md#results)在三组仿真中完成 90/90 次往返，占位时 30/30 次正确拒绝。原有[对照补测](experiments/dry_handoff/v1/CONTROLS.md)只供诊断。整站联调与实机试验尚未完成。
 
 [任务表](docs/ROADMAP.md#tasks) · [本地与云端](docs/ROADMAP.md#repos) · [实验索引](experiments/README.md) · [待办](TODO.md) · [归档规则](docs/README.md#filing) · [图解总规划](docs/plan/index.html)
 
-- **项目进度**　[当前工作](#now) · [六阶段路线](docs/ROADMAP.md#system) · [首台样机](docs/transfer/README.md) · [设备接入](docs/integration/README.md)
+- **项目进度**　[当前工作](#now) · [HL 选题与对照方案](docs/HL_COMPARISON.md) · [六阶段路线](docs/ROADMAP.md#system) · [首台样机](docs/transfer/README.md) · [设备接入](docs/integration/README.md)
 - **任务演示**　[称量场景](#watch) · [任务拆分](#tasks) · [称量之后](#operations) · [基础操作清单](docs/OPERATIONS.md)
 - **多层实验室**　[布局说明](#architecture) · [三车 v3 结构对照](experiments/multilevel/v3/index.html) · [五层三维仿真](experiments/multilevel/v1/index.html) · [仓储](docs/architecture/STORAGE.md)
 - **开发与选型**　[初始化](#start) · [目录说明](#docs) · [器材库](library/README.md) · [部件统一 STD-01](library/standards/README.md)

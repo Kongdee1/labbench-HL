@@ -8,6 +8,9 @@ T01 第五轮独立验证已完成。近期重点是核对连续取回、异常�
 
 ## 第一轮先交付什么？
 
+- [ ] **T02 对接复核** · 仿真维护者先在开发场景核对接触步长和刚度对连续到位时间的影响，提交贴壁反例。保留[原验收结果](docs/ROADMAP.md#contact)。
+- [ ] **T02 学习对照** · 独立评估者在策略开发前登记[三组仿真对照](docs/HL_COMPARISON.md#study)。固定工装、输入、预算与判据，按开局配对，分别报告最差组、违规、耗时与程序改写记录。
+
 - [x] **T01 第五轮独立验证** · [补充 v1 复核](experiments/t01_validation/r5/README.md)覆盖 18 个新开局。原图及四种干扰各 18/18，遮挡宽度 40% 时 17/18。[一次漏发抓取指令](experiments/t01_validation/r5/occlude40-failure.gif)导致超时。后续重观测策略另开开发批次。
 - [x] **DH1 仿真初筛** · [首轮](experiments/dry_handoff/v1/summary.csv) h1 视觉组 26/30，未过线。[第二轮](experiments/dry_handoff/v1/vision/summary.csv) h2 通过往返和拒绝要求。低对比压力组单列，实机未验。
 - [ ] **单盒场景评审** · 机械和评估维护者按[DH1 预案](experiments/dry_handoff/v1/PROTOCOL.md#test)核查三座布局、允许观测和[独立判据](experiments/dry_handoff/v1/TASK.md#goal)。复核首程后不复位的取回、占位和错件反例，标明 S01、S13 的候选配置限制。保留 T01-dev-1 独立回归。
