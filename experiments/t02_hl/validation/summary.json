@@ -1,0 +1,137 @@
+{
+  "wall_s": 16.865,
+  "scores": {
+    "h0": {
+      "reference": {
+        "n": 40,
+        "ok": 36,
+        "violations": 0,
+        "steps": 13855
+      },
+      "angle": {
+        "n": 40,
+        "ok": 38,
+        "violations": 0,
+        "steps": 15799
+      },
+      "fit": {
+        "n": 40,
+        "ok": 35,
+        "violations": 0,
+        "steps": 14188
+      },
+      "sensor": {
+        "n": 40,
+        "ok": 34,
+        "violations": 0,
+        "steps": 13758
+      },
+      "combined": {
+        "n": 40,
+        "ok": 35,
+        "violations": 0,
+        "steps": 16091
+      },
+      "square": {
+        "n": 40,
+        "ok": 35,
+        "violations": 0,
+        "steps": 20515
+      },
+      "stress": {
+        "n": 40,
+        "ok": 38,
+        "violations": 0,
+        "steps": 18665
+      }
+    },
+    "b4": {
+      "reference": {
+        "n": 40,
+        "ok": 37,
+        "violations": 0,
+        "steps": 13993
+      },
+      "angle": {
+        "n": 40,
+        "ok": 40,
+        "violations": 0,
+        "steps": 15815
+      },
+      "fit": {
+        "n": 40,
+        "ok": 37,
+        "violations": 0,
+        "steps": 14403
+      },
+      "sensor": {
+        "n": 40,
+        "ok": 38,
+        "violations": 0,
+        "steps": 14137
+      },
+      "combined": {
+        "n": 40,
+        "ok": 37,
+        "violations": 0,
+        "steps": 16013
+      },
+      "square": {
+        "n": 40,
+        "ok": 40,
+        "violations": 0,
+        "steps": 20979
+      },
+      "stress": {
+        "n": 40,
+        "ok": 38,
+        "violations": 0,
+        "steps": 18635
+      }
+    },
+    "h4": {
+      "reference": {
+        "n": 40,
+        "ok": 40,
+        "violations": 0,
+        "steps": 10228
+      },
+      "angle": {
+        "n": 40,
+        "ok": 40,
+        "violations": 0,
+        "steps": 11224
+      },
+      "fit": {
+        "n": 40,
+        "ok": 39,
+        "violations": 0,
+        "steps": 10394
+      },
+      "sensor": {
+        "n": 40,
+        "ok": 39,
+        "violations": 0,
+        "steps": 11206
+      },
+      "combined": {
+        "n": 40,
+        "ok": 39,
+        "violations": 0,
+        "steps": 13076
+      },
+      "square": {
+        "n": 40,
+        "ok": 38,
+        "violations": 0,
+        "steps": 14763
+      },
+      "stress": {
+        "n": 40,
+        "ok": 38,
+        "violations": 0,
+        "steps": 20477
+      }
+    }
+  }
+}
