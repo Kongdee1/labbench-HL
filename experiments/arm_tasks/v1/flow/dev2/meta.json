@@ -1,0 +1,389 @@
+{
+  "stage": "development",
+  "inputs": {
+    "files": {
+      "benchmark/__init__.py": "75dce046d4197913ba7bc13e83796dac81619639f8ee12d407a7558d50f88b7f",
+      "benchmark/isolation.py": "900491dca6c8949c046e9c118ecfc7fb86d45648782bd88d5fe977c26558027e",
+      "benchmark/record.py": "11198b08498cd4fef15b0548ce34de2987e6dc1f22a9c1cd694bde0a6a899ad6",
+      "benchmark/runner.py": "896ab6349f1f016c48a0072e21481a27d8f0331e82f5d4429d2f1f748272c81d",
+      "benchmark/t01.py": "a1272b8998661a4e15897497fc5cf896f729c2b659e630b7edc3366584126710",
+      "benchmark/worker.py": "48adf313085592c3f9f35d70c485e5937873f405ed5eaff40f5d6181b9533969",
+      "experiments/contact/audit.py": "999df20898090e3d7d91a8eaab3483ea96dcd53008980bf00412c21b76ff285c",
+      "experiments/contact/cells.py": "6ecc7fb6fba487f614566b26415123fb182154d49c898c196747fc8f86f2b238",
+      "experiments/contact/dock.py": "808b8064d376dd60f2f0d3b30b13b44b1b5fbea2fbc27e289cc9b7f019e7b96d",
+      "experiments/contact/engine.py": "173a0c771a5e5fe5a22037483ee8c474142c844206e2b59f4701230500c4ab39",
+      "experiments/contact/grip.py": "0720e3350049387568da9243ca3b01d77c8bf9388c08394666f47fbaad9980af",
+      "experiments/contact/movie.py": "cca0f890743568bf3298e0d1fa21178c3d935482041e4c6ad1bc0dd327b1ea44",
+      "experiments/contact/v2/audit.py": "6f1a51dd9c67e01af0eca48c8d01f0d1ebc435fe41727e5ad4824e6d44ef0388",
+      "experiments/contact/v2/diagnose.py": "20852a1bf7ab5104b2446dea287add00cda1b0443d286095df62ea125fe843d9",
+      "experiments/contact/v2/dock.py": "e06afeb2cad86f566dec1a25b7b30912d49f63546371b83f07ee5fb26b3a0ff9",
+      "experiments/contact/v2/fixtures.py": "7c1f1c5e0f0721fd9ef7759dc68f2d4578c4b95554f374aebc3a868812c74156",
+      "experiments/contact/v2/grip.py": "4386fd7390edb8ce90bf57e158cd734a4e84aa6e197bc2bbc8f4d94790653a81",
+      "experiments/contact/v2/movie.py": "ac5492a8d3abff7bb6c2f0a9ab47e17501afc02d2227c7bf9d7a0e52e00c03d9",
+      "experiments/contact/v2/refine.py": "d1f39c39b305678fcddabcb5936924d821ee31755f73bdf3f82cc2189c5d30df",
+      "experiments/contact/v2/run.py": "fbb05da7c80326f1f8694c0d5ef9b471cb57e50358812f41e8bb5ebb2108b38c",
+      "experiments/contact/v3/bench.py": "78d7efe4c1c5db1ff1ba7f00799896219113a0ee8c5deab50cdcc65a099bb1da",
+      "experiments/contact/v3/check.py": "4fd67b26759fe8d712c194104482bf01d234d94a226aee2880199ab7f6ec2b04",
+      "experiments/contact/v3/compare.py": "98beab5c18f3446fb5c9b87bc1897c028859dc8263861c272905502a82963d07",
+      "experiments/contact/v3/contact_check.py": "da507856369894ecf5eec9bda99649bb25344ae942eb22695725f181903fb093",
+      "experiments/contact/v3/model.py": "bf08213ad7aaf6175439ea4dc610a66892e080310655797dc1396ced6efd710d",
+      "experiments/contact/v3/motion.py": "31fada50b8919611a12edec9c5d882c88ea663aad5e175a41219972dbc665c06",
+      "experiments/contact/v3/movie.py": "b1922f90b5467b205294480e253ac766a7309caa126b407a99af9d15c783cde9",
+      "experiments/contact/v3/parts.toml": "5727e640a6dd6dacae81e2628574e69117aabdacc9f0297cf8e9e35e40475b7a",
+      "experiments/contact/v3/refine.py": "0b350248e14c7f0ff556468eb349b0d7d8e7d1d9a67f8b3b5069ca70dc1485b3",
+      "experiments/contact/v3/run.py": "f7426b4f654cbc39d0218e7689798837d0ff088ad44d7aba279b41da1190f61c",
+      "experiments/contact/worker.py": "93bbaf759b446da5513703124aa6c00e8d66ed3e524e63842e4bef310d2244d4",
+      "experiments/dry_handoff/v1/isolation.py": "c1e9c44b6ae56cd3c07844dba9aa98a368cd8794cd89b4f7235cb059761f6dcf",
+      "experiments/dry_handoff/v1/judge.py": "efaa93fe5a36642d92848a1c6b8e9a6e9d0f8171e3346d34b645da1db4e4951e",
+      "experiments/dry_handoff/v1/physics.py": "90823f423b09d16c661585e07a30e6bfd51b864fdbf458a051d96867f43fdd14",
+      "experiments/dry_handoff/v1/replay.py": "408f2dd037498809e1cc8079f2706ed18cd258d2f1088318aa6450027cbd4cd7",
+      "experiments/dry_handoff/v1/run.py": "5f9e4ed315913f3d463bd5a86bb6f5d4ff717deb96633a41e7c3a13491161da6",
+      "experiments/dry_handoff/v1/summarize.py": "b4bb8f315b0f9673a450ffde041beee1080f77854d2a52727085feb9b49f991e",
+      "experiments/dry_handoff/v1/trial.py": "40ee2bafe20c26299bc3c0e37a0ff1521c202c4728035fd95cbeec029b0183c1",
+      "experiments/dry_handoff/v1/worker.py": "f1d40d2e75a2e859822827e819baf10e9bc1c5a97e7e2aa90fa630ea3db04b55",
+      "experiments/p0/v1/PROTOCOL.md": "82592affd2762f04cb9de4f46b5cd8bc223e68538215d93128de8157f2366bbf",
+      "experiments/p0/v1/bench.py": "e5962831afd44e286883f199df43160c4ec9108dd5ef5184e65ea3c803d7cb33",
+      "experiments/p0/v1/orders.py": "0314525447ae2320ba9372b7064fa09d3a50d3be3d414f6ce44aea1aeddfc54e",
+      "experiments/p0/v1/policies/markers.py": "c01dbdc407b411699c2d3ea784f95444ff8920bb3cfce797178fab70fdf6441b",
+      "experiments/p0/v1/policies/probe.py": "57e6affe884185a6512d2e952cf782cfc4fbc69bb5e8bc6017a49f45f2598000",
+      "experiments/p0/v1/policies/receipt.py": "fa0a7340b0501b4bdb38de77bcac12f3bd7e832ff75e5568a43e127fbbe03b38",
+      "experiments/p0/v1/rack.py": "9e0283b8f59de9aa877660dd5b69ed0a1563c449cbde41b8d8ec42c09be29989",
+      "experiments/p0/v1/score.py": "e6a8c58a6ddaf437ddf3320ed6c7641c07b1eae25fcd26423c0c37a2d48ad74c",
+      "experiments/standard_parts/v1/__main__.py": "2e88fb105f18b996bc9c40cc8023c1f84f0f308ac074ddaeec5ed68e71ded26a",
+      "experiments/standard_parts/v1/cad.py": "73263a083c49742f909c26c592a9e04019f7eb2831b4b3be95f9a05670e6ce54",
+      "experiments/standard_parts/v1/cell.py": "bf7133c2d5ddd0d2ec1939ddc6adb6588bf5df98835ccd679f2465aae7770dcd",
+      "experiments/standard_parts/v1/dock.py": "f86f623ef0918beeb205de6ce67139facd9e0d2d839d28b56755541e9453600f",
+      "experiments/standard_parts/v1/dock_short.py": "2e721b2181f4a077f83355f0a95aaec28289c8c019b89a51fa0848b9781a8115",
+      "experiments/standard_parts/v1/grip.py": "643b97aad9b62913839e49527352d9969be641fd3cda353e88ff7d851a5c19bc",
+      "experiments/standard_parts/v1/run.py": "9208d575bccccc2878bfaa0b455c691cf0e0abd8140a5086c26c003e67cd1164",
+      "experiments/standard_parts/v1/stations.py": "a2a5e46f3dd4ce35a276a827200ffff49923f059b87d007d6c6a926b51a9c764",
+      "labbench/__init__.py": "fcc9069e5a5a8efe92d9cc6dc904f0c14f969393e7a9ed7d13832c96354ba565",
+      "labbench/api.py": "da9a321eecb9169cb317d49058f9705a6648a8c609ca64f024a49129e2d46cb4",
+      "labbench/cli.py": "608b38b7f575eef0c258001dfbd951efda73583b691353b57adb875dc0a0c4bd",
+      "labbench/development.toml": "83b9ba966f5d56355dc598b10f64725a894d162b5c3e0b0e6c828c7a72e55720",
+      "labbench/gravimetry.py": "4741914c4d4f091d1e0dd3cdd59e497be05f970c1ffc339d7d8d79f23f17acc0",
+      "labbench/scene.py": "d86fed366b2038fc045c5c232fa6294fb9cc4e3f688f9b4ddc6471a3fdea10f9",
+      "labbench/sim.py": "14db89fcd3d3573424a4d1b71783a5ce4a4bb233f7724ccdcfb7d836cf315e4d",
+      "labbench/task.py": "c59a80fc19d52d156be6f1fb5140edf8dd1b6f481d29fd58061b140b39e609ff",
+      "labbench/viewer.py": "d7231df12c5110ee2a34c31c82741466f6ba4061e2bb55e2147e986f80b95f8e",
+      "labbench/water_crosscheck.py": "d6269e86d0077bf829cad6a461ea8bb1d131e3b342fddc14ce9b4ff3c3b5a1f1",
+      "labbench/water_gate.py": "cb5d024b6c1f3198868970b4c55a511d081fb591e3c1fce6e7922b94862d8fe5",
+      "labbench/water_response.py": "b6fb01ca5f94fc4712019de0f9a9d5402790d5a68f8075341595b981763a0832",
+      "labbench/water_station.py": "2b7e203c4bf5aaf05f93af36e418b54c77310d7ac99579b9651674decd6e38c7",
+      "labbench/workcell.xml": "728675b0ab379163ceaf36949b55383232262914f7ce2145df6233e14c194220",
+      "library/assemblies/bench-v1.json": "0ed794c5b36915c8eb3488c9a6255535d9192cde2db5cd0a9aeaa3a31002e505",
+      "policies/dry_handoff/h2.py": "bf4654169bd720b1014a5f4c9e60586bec239d179dd9cb55cef6f67df1b15308",
+      "experiments/arm_tasks/v1/PROTOCOL.md": "62e3cf2652f21b40827a884cf7c3fdcec52cefe1692f07cb7ab222ff2142c903",
+      "experiments/arm_tasks/v1/judge.py": "40e2b4ba1f5d6c4a105ee6e555c9bb51a9871d3876fb2b65e55aef9ea3b66804",
+      "experiments/arm_tasks/v1/path.py": "64421794650fd0640b7ace7a2d5aa87b4344ef6d184c93df66bd2c25112dd77c",
+      "experiments/arm_tasks/v1/policy.py": "cd1bd40155ba1548f3a01ca518b37bc42eb1e3bb325d5e1d3d082fc24ec09b7d",
+      "experiments/arm_tasks/v1/rig.py": "8e1e1685245b96c8470e1eec5eccff5b6770c142fe0adff2d2f5a0a0ddc3df07",
+      "experiments/arm_tasks/v1/run.py": "703f42c425af66d5230104ae2b361703578f2705917ce1b9656be6b569c33086",
+      "experiments/arm_tasks/v1/study.py": "3ed30aa7b0cbca2288f8cbff1b3b282560100b81af6da4e894dc847bec1c766c",
+      "experiments/arm_reach/v1/kinematics.py": "a584c6722a9ae02a6764303c43d16a01b093ef51ae5c8dad70a8730f9828147e",
+      "library/instruments/ur12e-v1.json": "e3b6affc47cfb02b664fd075343806371748f8c422fc1265bb4391b60c55e845",
+      "library/assemblies/arm-v1.json": "0f3574200ba55c37644f873a41250efa449060e9e731fa5ed2b7d3d4891111ab",
+      "experiments/arm_tasks/v1/flow/orders.py": "2f156e5d05ca1a3d88267827acaf2ba63fa680934baee19dfa4b66a6d8146ba2",
+      "experiments/arm_tasks/v1/flow/arm.py": "b155a72d9a1ab25eef864a7fd12afd2c1a7f40a02801debc7e1e449f80393464",
+      "experiments/arm_tasks/v1/flow/study.py": "5653b2a4f5992f2177702b211290a4e2393f104be96ec13a08b36ba498313ccb",
+      "experiments/arm_tasks/v1/flow/PROTOCOL.md": "aa349b9ddde3972bb25efb8c8fa684ba5a053b971b012c8fb05ca6cf32d78fa6",
+      "library/instruments/v1.json": "3911a0752564530d7858a845d2d6ddc542b7ca9527421d7468b454712566efb4",
+      "experiments/contact/v6/parameters.json": "2b7cc0fb1b0fb0b5ca2d1af7956677935d44788776796b19f6f1992dd09b948e",
+      "experiments/p1/v1/device.py": "6df1cff82bd5a2876185582d79accf7b4e88ca33c3f08694456db7b48ddb340a",
+      "experiments/p1/v1/mass.py": "7f198f51da9ebb2a4b30f23a21a6b5fe5b624718c374447999f17e6960d89327",
+      "experiments/p1/v1/policies/adaptive.py": "8fe22b412bc31085494f36ee130d69b2ea58cc776bddf131b931bac184b783fc",
+      "experiments/contact/v6/run.py": "663c8347c39b615fac3576a51f0e2bf0978c0eed7e88451e5fc476735911ce75",
+      "experiments/contact/v6/control.py": "c698f4e18c7f5d87cfb16b820500ce9edb7de8c7bd597193da35cfe90af35573",
+      "experiments/contact/v6/view.py": "050c460a23484055255e672689e1323ff4ffe14e16a470ea7df29f8790e66354",
+      "experiments/contact/v6/contact.py": "312966f3e1b9689d9ac2a1cd7cf59207e314f86e3d9f7f47626fd09c57bade5e",
+      "experiments/contact/v7/cycle.py": "566b386eaf2f3c4e44fb3658717f87bc102b97533383dd5da9ab23b10d64adaf",
+      "experiments/contact/v7/run.py": "9f73f6ed0a0759f7b3b1efe6534758d2ae7b362d9a0b9b7591b97343d123d8a1",
+      "experiments/contact/v7/model.py": "d867805d6d2a66aec1599b2c6e64c324785d76e9dda2d763d5f80f7eae4324d7",
+      "experiments/contact/v7/view.py": "17242238b249564d16f55a38579740dac6420c292e1d7230968f1b4521e6af3c",
+      "experiments/contact/v7/assembly.py": "6791c49f24e66be9438e54f468133e7eca9b8170a63a1db505bd62799d604236"
+    },
+    "versions": [
+      "receipt",
+      "probe",
+      "markers"
+    ],
+    "python": "3.13.5",
+    "numpy": "2.6.0",
+    "mujoco": "3.17.0",
+    "pillow": "13.0.0"
+  },
+  "jobs": [
+    [
+      "P0",
+      "ep15",
+      "normal",
+      101
+    ],
+    [
+      "P0",
+      "ep20",
+      "lost_ack",
+      102
+    ],
+    [
+      "P0",
+      "c15",
+      "duplicate",
+      103
+    ],
+    [
+      "P0",
+      "c50",
+      "out_of_order",
+      104
+    ],
+    [
+      "P0",
+      "p96",
+      "delayed",
+      105
+    ],
+    [
+      "P0",
+      "p384",
+      "normal",
+      106
+    ],
+    [
+      "P1",
+      "box",
+      "fixed",
+      107
+    ],
+    [
+      "P1",
+      "box",
+      "shift",
+      108
+    ],
+    [
+      "P1",
+      "box",
+      "swap",
+      109
+    ],
+    [
+      "P1",
+      "box",
+      "occupied",
+      110
+    ],
+    [
+      "P1",
+      "box",
+      "gain",
+      111
+    ],
+    [
+      "P1",
+      "box",
+      "light",
+      112
+    ],
+    [
+      "P1",
+      "box",
+      "door_block",
+      113
+    ],
+    [
+      "P1",
+      "box",
+      "hard_seat",
+      114
+    ],
+    [
+      "P1",
+      "box",
+      "relock",
+      115
+    ],
+    [
+      "P1",
+      "box",
+      "full",
+      116
+    ],
+    [
+      "P1",
+      "box",
+      "moved",
+      117
+    ],
+    [
+      "wire",
+      "ep15",
+      "normal",
+      118
+    ],
+    [
+      "wire",
+      "ep15",
+      "lost_ack",
+      119
+    ],
+    [
+      "wire",
+      "ep15",
+      "duplicate",
+      120
+    ],
+    [
+      "wire",
+      "ep15",
+      "out_of_order",
+      121
+    ],
+    [
+      "wire",
+      "ep15",
+      "delayed",
+      122
+    ],
+    [
+      "wire",
+      "ep15",
+      "busy",
+      123
+    ],
+    [
+      "wire",
+      "ep15",
+      "wrong_id",
+      124
+    ],
+    [
+      "wire",
+      "ep15",
+      "occupied",
+      125
+    ],
+    [
+      "wire",
+      "ep15",
+      "estop",
+      126
+    ],
+    [
+      "wire",
+      "ep15",
+      "stale",
+      127
+    ],
+    [
+      "wire",
+      "ep15",
+      "offline",
+      128
+    ],
+    [
+      "wire",
+      "ep15",
+      "restart",
+      129
+    ],
+    [
+      "wire",
+      "ep15",
+      "wrong_job",
+      130
+    ],
+    [
+      "wire",
+      "ep15",
+      "wrong_tool",
+      131
+    ],
+    [
+      "wire",
+      "ep15",
+      "unlocked",
+      132
+    ],
+    [
+      "wire",
+      "ep15",
+      "not_clear",
+      133
+    ],
+    [
+      "wire",
+      "ep15",
+      "reversed",
+      134
+    ],
+    [
+      "wire",
+      "ep15",
+      "slot_full",
+      135
+    ],
+    [
+      "wire",
+      "ep15",
+      "missing_mark",
+      136
+    ],
+    [
+      "wire",
+      "ep15",
+      "overload",
+      137
+    ],
+    [
+      "wire",
+      "ep15",
+      "wrong_part",
+      138
+    ],
+    [
+      "wire",
+      "ep15",
+      "step_mismatch",
+      139
+    ],
+    [
+      "wire",
+      "ep15",
+      "missing_result",
+      140
+    ],
+    [
+      "wire",
+      "ep15",
+      "wrong_result",
+      141
+    ],
+    [
+      "wire",
+      "ep15",
+      "still_locked",
+      142
+    ],
+    [
+      "wire",
+      "ep15",
+      "home_full",
+      143
+    ],
+    [
+      "wire",
+      "ep15",
+      "flat_mismatch",
+      144
+    ],
+    [
+      "wire",
+      "ep15",
+      "missing_return",
+      145
+    ]
+  ],
+  "commit": "993806fb2c23bc1d0ca6c2923c8d97bf9dc9a126",
+  "utc": "2026-12-31T17:02:02Z"
+}
