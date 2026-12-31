@@ -31,9 +31,13 @@ def run(cue):
                     break
         s = yield from move(x, y, 0.031, 7)
         if s.joints_m[2] < 0.0325 and abs(s.forces_n[2]) < 2:
-            yield from move(x, y, 0.010, 28)
-            yield from move(x, y, 0.052, 23)
-            return
+            s = yield from move(x, y, 0.010, 28)
+            # A rim can guide a marginal probe inside while the side wall
+            # remains loaded. Unload vertically and try the adjacent site.
+            if MODE == "once" or max(map(abs, s.forces_n[:2])) < 0.001:
+                yield from move(x, y, 0.052, 23)
+                return
+            yield from move(x, y, 0.038, 17)
         # Release rim load before commanding lateral motion.
         for _ in range(8):
             s = yield Action(x, y, 0.038)

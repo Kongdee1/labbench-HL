@@ -1,0 +1,72 @@
+{
+  "once": [
+    {
+      "success": 6,
+      "n": 6,
+      "violations": 0,
+      "recovered": 0,
+      "mean_s": 3.9599999999999995
+    },
+    {
+      "success": 3,
+      "n": 6,
+      "violations": 0,
+      "recovered": 0,
+      "mean_s": 3.9599999999999995
+    },
+    {
+      "success": 0,
+      "n": 6,
+      "violations": 0,
+      "recovered": 0,
+      "mean_s": 3.9599999999999995
+    }
+  ],
+  "vision": [
+    {
+      "success": 6,
+      "n": 6,
+      "violations": 0,
+      "recovered": 0,
+      "mean_s": 3.9599999999999995
+    },
+    {
+      "success": 6,
+      "n": 6,
+      "violations": 0,
+      "recovered": 0,
+      "mean_s": 3.9599999999999995
+    },
+    {
+      "success": 0,
+      "n": 6,
+      "violations": 0,
+      "recovered": 0,
+      "mean_s": 3.1
+    }
+  ],
+  "retry": [
+    {
+      "success": 6,
+      "n": 6,
+      "violations": 0,
+      "recovered": 0,
+      "mean_s": 3.9599999999999995
+    },
+    {
+      "success": 6,
+      "n": 6,
+      "violations": 0,
+      "recovered": 0,
+      "mean_s": 3.9599999999999995
+    },
+    {
+      "success": 6,
+      "n": 6,
+      "violations": 0,
+      "recovered": 6,
+      "mean_s": 9.34
+    }
+  ],
+  "wall_time_s": 4.1088566249236465
+}

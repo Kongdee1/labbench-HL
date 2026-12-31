@@ -54,3 +54,21 @@ def run(cue):
     with sandbox(src) as ch, Dock(8, "near") as d:
         episode(d, ch)
         assert d.steps == 1
+
+
+def test_side_loaded_probe_retries_without_relaxing_clearance():
+    from experiments.contact.engine import policy
+
+    with sandbox(policy("dock", "search")) as ch, Dock(1685356778, "offset") as cell:
+        episode(cell, ch)
+        assert cell.tries > 3 and cell.result()["success"]
+
+
+def test_rgb_loss_requires_actual_second_closure():
+    from experiments.contact.engine import policy
+
+    with sandbox(policy("grip", "retry")) as ch, Grip(7, "outage") as cell:
+        episode(cell, ch)
+        assert cell.first_peak < 0.001
+        assert cell.tries == 2 and cell.result()["success"]
+        assert cell.photos[0] is None and cell.photos[1] is not None
