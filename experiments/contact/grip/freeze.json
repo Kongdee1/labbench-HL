@@ -1,0 +1,37 @@
+{
+  "task": "grip",
+  "files": {
+    "labbench/api.py": "da9a321eecb9169cb317d49058f9705a6648a8c609ca64f024a49129e2d46cb4",
+    "labbench/sim.py": "14db89fcd3d3573424a4d1b71783a5ce4a4bb233f7724ccdcfb7d836cf315e4d",
+    "labbench/scene.py": "d86fed366b2038fc045c5c232fa6294fb9cc4e3f688f9b4ddc6471a3fdea10f9",
+    "labbench/workcell.xml": "728675b0ab379163ceaf36949b55383232262914f7ce2145df6233e14c194220",
+    "labbench/task.py": "c59a80fc19d52d156be6f1fb5140edf8dd1b6f481d29fd58061b140b39e609ff",
+    "labbench/development.toml": "83b9ba966f5d56355dc598b10f64725a894d162b5c3e0b0e6c828c7a72e55720",
+    "benchmark/worker.py": "48adf313085592c3f9f35d70c485e5937873f405ed5eaff40f5d6181b9533969",
+    "configs/requirements-macos-arm64.txt": "28d7377b792b646c569ca8246310672151c6ba7216a7de32190945efa3da7778",
+    "experiments/contact/cells.py": "6ecc7fb6fba487f614566b26415123fb182154d49c898c196747fc8f86f2b238",
+    "experiments/contact/worker.py": "93bbaf759b446da5513703124aa6c00e8d66ed3e524e63842e4bef310d2244d4",
+    "experiments/contact/engine.py": "173a0c771a5e5fe5a22037483ee8c474142c844206e2b59f4701230500c4ab39",
+    "experiments/contact/STANDARD.md": "71d6f6c6815dc2ba5ebff106d83ddd4dfded7005b028e7812579e88eecafc30f",
+    "experiments/contact/EXTRA.md": "cda539fe307e0929bc990a5e32f1f957f17f4161981653b030def4384d6d9f45",
+    "experiments/contact/grip.py": "0720e3350049387568da9243ca3b01d77c8bf9388c08394666f47fbaad9980af"
+  },
+  "programs": {
+    "once": {
+      "sha256": "c50b216e0c14dfd9a7dfe810317ca94d755aaa57ad2726ba07d5e670e8a42c83",
+      "bytes": 1765
+    },
+    "vision": {
+      "sha256": "b5c64b4c4edf2aafce9f36bdc27da1f0bbc6b42784e466f803a1589d9e6f3abc",
+      "bytes": 1767
+    },
+    "retry": {
+      "sha256": "df8886e12d7b863877e8f950fdd57561ef091ed0e96a77f8cda661bc3e69d904",
+      "bytes": 1766
+    },
+    "gap": {
+      "sha256": "14579cd64e18c10ce8ffdb704bb2b5f84c32fcce9217502759c421019331d70a",
+      "bytes": 1764
+    }
+  }
+}
