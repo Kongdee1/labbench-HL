@@ -1,0 +1,9 @@
+# M1 public development distribution only. Metres, kilograms, radians.
+x_m = [-0.175, -0.085]
+abs_y_m = [0.045, 0.100]
+yaw_rad = [-0.25, 0.25]
+half_width_m = [0.015, 0.020]
+height_m = [0.044, 0.054]
+mass_kg = [0.025, 0.050]
+friction = [0.75, 1.15]
+drop_m = 0.012
