@@ -1,0 +1,7 @@
+reference seconds mean/max 7.362 19.1 attempts mean/max 7 23
+angle seconds mean/max 9.198 19.3 attempts mean/max 9.46 23
+fit seconds mean/max 7.912 19.06 attempts mean/max 7.85 23
+sensor seconds mean/max 7.065 19.1 attempts mean/max 7 23
+combined seconds mean/max 8.686 19.16 attempts mean/max 9.15 23
+square seconds mean/max 12.005 18.24 attempts mean/max 13.54 23
+stress seconds mean/max 11.411 19.98 attempts mean/max 12.15 24
