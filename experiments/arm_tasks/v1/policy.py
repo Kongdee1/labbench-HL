@@ -54,7 +54,7 @@ def stations(task):
     if task == "rack":
         return [(0, 850, 150), (0, 850, 450)]
     if task == "side":
-        return [(0, 560, 240), (0, 850, 240)]
+        return [(250, 560, 240), (0, 850, 240)]
     if task == "invert":
         return [(0, 620, 200)]
     if task == "change":

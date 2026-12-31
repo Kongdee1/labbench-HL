@@ -26,8 +26,8 @@ def check_tool(d, audit, b, fault):
         )
         require(
             policy.lock_allowed(
-                1 - i if fault == "wrong_tool" else i,
-                i,
+                "wrong" if fault == "wrong_tool" else f"tool{i}",
+                f"tool{i}",
                 seated,
                 aligned,
                 any(d.eq_active),
@@ -86,7 +86,11 @@ def run(task, seed=0, baseline=False, dt=0.001, fault="", frames=None):
                 d.qvel[:6] = vel[j] if k < len(vel) else 0
                 if task != "change":
                     d.ctrl[:] = gap[j]
-                mj.mj_step(m, d)
+                # Cancel gravity/Coriolis bias on prescribed arm DOFs only.
+                # Without this the solver treats the servo as falling for one tick.
+                mj.mj_step1(m, d)
+                d.qfrc_applied[:6] = d.qfrc_bias[:6]
+                mj.mj_step2(m, d)
                 step += 1
                 if d.time > 120:
                     raise Stop("timeout")

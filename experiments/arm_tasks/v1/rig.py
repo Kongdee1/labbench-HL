@@ -189,9 +189,9 @@ def build(task, seed, dt):
             ET.SubElement(
                 ET.SubElement(xml, "equality"),
                 "joint",
-                joint1="rise",
-                joint2="travel",
-                polycoef=vec([0, 0.006 / (2 * math.pi), 0, 0, 0]),
+                joint1="travel",
+                joint2="rise",
+                polycoef=vec([0, 2 * math.pi / 0.006, 0, 0, 0]),
                 solimp=".9999 .9999 .0001",
                 solref=".003 1",
             )
