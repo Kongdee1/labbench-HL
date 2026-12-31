@@ -2,6 +2,7 @@
 
 from hashlib import sha256
 from random import Random
+from math import radians, degrees
 from experiments.contact.v6.run import AXES, CORNERS
 from experiments.contact.v7 import cycle, model
 
@@ -28,10 +29,35 @@ class GuardedCap(cycle.Cycle):
     def close(self, seat):
         if self.observe() < 90:
             raise cycle.Stop("rebounded")
-        super().close(seat)
+        if self.press is None:
+            return super().close(seat)
+        self.body.max_load = 0.0
+        angle = self.observe()
+        z = 4.4
+        approach = self.point(radians(angle), z, 8.35)
+        self.line((cycle.PARK, *approach[1:]), "return", True)
+        self.line(approach, "return", True)
+        for _ in range(1900):
+            force = self.step(self.point(radians(angle), z, 8.35), "press", True, seat)
+            if force >= cycle.PRESTOP:
+                raise cycle.Stop("prestop")
+            command = self.press(angle, z, force)
+            if command is None:
+                break
+            angle, z = command
+        else:
+            raise cycle.Stop("timeout")
+        self.out["seat_peak_N"] = self.body.max_load
+        self.line(self.point(0, 4.5, 8.35), "release", True)
+        self.line((cycle.PARK, *self.tool[1:]), "release", True)
+        for _ in range(round(1 / cycle.DT)):
+            self.step(self.tool, "check", True)
+        self.out["closed"] = self.body.latched and degrees(self.body.angle) < 1
+        if not self.out["closed"]:
+            raise cycle.Stop("not_latched")
 
 
-def lid(seed, mode):
+def lid(seed, mode, policy):
     r = Random(seed)
     case = (
         r.choice(AXES + CORNERS),
@@ -42,6 +68,7 @@ def lid(seed, mode):
     seat = 45 if mode == "hard_seat" else r.choice([14, 27])
     trace = []
     c = GuardedCap(case, None if mode == "rebound" else model.Leaf(), seed, trace)
+    c.press = getattr(policy, "press", None)
     result = c.run(seat)
     return dict(
         case=case,
@@ -128,7 +155,7 @@ def run(policy, seed, mode):
         else:
             return stop(stage, "timeout")
         if stage == "extend":
-            cap = lid(seed, mode)
+            cap = lid(seed, mode, policy)
             result["cap"] = cap
             if cap["stop"] != "ok":
                 return stop("cap", cap["stop"])
