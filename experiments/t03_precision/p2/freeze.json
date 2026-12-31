@@ -1,0 +1,58 @@
+{
+  "reserve": 200,
+  "scores": {
+    "a4": [
+      0,
+      -1984,
+      -2984,
+      1,
+      225.02066666666667
+    ],
+    "v200": [
+      0,
+      -1998,
+      -2998,
+      1,
+      314.4123333333333
+    ],
+    "v300": [
+      0,
+      -1996,
+      -2996,
+      1,
+      314.4123333333333
+    ],
+    "v400": [
+      0,
+      -1995,
+      -2995,
+      1,
+      313.231
+    ]
+  },
+  "hashes": {
+    "experiments/t03_precision/p2/PROTOCOL.md": "2a3d28a22d948b27d9c84834bbffd986f8b823fb60083fa243fc2b3ee86341f8",
+    "experiments/t03_precision/p2/study.py": "6048fc81875dd86fe00fc8787502ebc12c0fcec9bd0834ef84d54921109b8bb4",
+    "experiments/t03_precision/p2/control.py": "a1699ffa21675eb9a1e7b3e8fddf8e05fbd1ec216ae753dff3a5cc1cf46eebbd",
+    "experiments/t03_precision/p2/vision.py": "48880bbb2745a95ccf192ed92d2d6d39871ef8978b2ac6de3ee10fb55de92bea",
+    "experiments/t03_precision/p2/optics.py": "d740c4a18d244f38c494afe1838b273ff207aa6943f82ebb81f3614f7ce06844",
+    "experiments/t03_precision/p2/development.csv.gz": "ede0f5799fee32b8b8b168c13438c0942ea9ad55875ce923609e1d8895be9742",
+    "experiments/t03_precision/p2/checks.csv.gz": "e4abfbb84b3ec0679e8cb91576217c3b9c51ef2a67ab01b126e3b4e706e2b535",
+    "experiments/t03_precision/p2/development.json": "9bc347b5cddb781f13748cffc00a73bcb27db6e66c93be9a0094cc93d4be50b1",
+    "experiments/t03_precision/a4.py": "9784ccbc99b566eefd24cff1783eebbd8373b200e9eaf7efe8769f8d3bc2f700",
+    "experiments/t03_precision/plant.py": "4230cb8b48d7d4c2e035865ce15a9685aff7347c8af19bc8800945f2e894288e",
+    "experiments/t03_precision/panel.py": "1a5cc71d0088ade0c18cd5e58402dc489a1830ba8126eeec9fd7c7808509c7de",
+    "experiments/t03_precision/analyze.py": "bb8fea9ee1b06a19d14debf1da2dc9f48304e60bf9792d45f0b47dc7324856df",
+    "experiments/t03_precision/freeze.json": "4c1fbf792f39980098dbfa0519b2c0c378635ae1c9217b57024c855f9f65f28b",
+    "labbench/gravimetry.py": "4741914c4d4f091d1e0dd3cdd59e497be05f970c1ffc339d7d8d79f23f17acc0"
+  },
+  "source": "4ff2946de1dca70cc476fd369050f7717fbbd7bd",
+  "policy_bytes": {
+    "panel.py": 939,
+    "control.py": 2637,
+    "vision.py": 971
+  },
+  "python": "3.13.5",
+  "numpy": "2.6.0",
+  "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O"
+}
