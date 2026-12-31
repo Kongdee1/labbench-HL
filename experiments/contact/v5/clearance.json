@@ -1,0 +1,1000 @@
+{
+  "python": "3.13.5",
+  "cadquery": "2.8.0",
+  "ocp": "7.9.3.1",
+  "numpy": "2.5.5",
+  "seed": null,
+  "blade_sha256": "db87954beadb8e11cad3bd656676c127ba3d81fcba93af24d9a91f3d1fc7aa1d",
+  "assemblies": [
+    {
+      "name": "ep15",
+      "nominal": 274,
+      "tangent": 222,
+      "keyframes": [
+        {
+          "pose": {
+            "angle": 0,
+            "closing": true
+          },
+          "overlaps": []
+        },
+        {
+          "pose": {
+            "angle": 30,
+            "closing": true
+          },
+          "overlaps": []
+        },
+        {
+          "pose": {
+            "angle": 55,
+            "closing": true
+          },
+          "overlaps": []
+        },
+        {
+          "pose": {
+            "angle": 90,
+            "closing": true
+          },
+          "overlaps": []
+        },
+        {
+          "pose": {
+            "angle": 110,
+            "closing": true
+          },
+          "overlaps": []
+        },
+        {
+          "pose": {
+            "angle": 0,
+            "closing": false
+          },
+          "overlaps": []
+        },
+        {
+          "pose": {
+            "angle": 30,
+            "closing": false
+          },
+          "overlaps": []
+        },
+        {
+          "pose": {
+            "angle": 55,
+            "closing": false
+          },
+          "overlaps": []
+        },
+        {
+          "pose": {
+            "angle": 90,
+            "closing": false
+          },
+          "overlaps": []
+        },
+        {
+          "pose": {
+            "angle": 110,
+            "closing": false
+          },
+          "overlaps": []
+        },
+        {
+          "pose": {
+            "angle": 0,
+            "approach": -8,
+            "gap": 1.0,
+            "closing": false
+          },
+          "overlaps": []
+        },
+        {
+          "pose": {
+            "angle": 0,
+            "approach": -8,
+            "gap": 1.0,
+            "closing": true
+          },
+          "overlaps": []
+        },
+        {
+          "pose": {
+            "angle": 110,
+            "approach": -8,
+            "gap": 1.0,
+            "closing": false
+          },
+          "overlaps": []
+        },
+        {
+          "pose": {
+            "angle": 110,
+            "approach": -8,
+            "gap": 1.0,
+            "closing": true
+          },
+          "overlaps": []
+        }
+      ],
+      "min_mm": {
+        "fixture": 12.0,
+        "barrel": 1.3,
+        "keep_mouth": 1.15634,
+        "keep_liner": 1.0,
+        "lid_shell": 0.97321,
+        "entry_exit_tab": 0.2,
+        "offset_mouth": 0.65754,
+        "offset_liner": 0.5
+      },
+      "wrist_z_mm": [
+        274.7,
+        294.3514
+      ],
+      "shell_discrepancies": [
+        {
+          "state": {
+            "angle": 5,
+            "closing": false
+          },
+          "world_mm": 0.973214,
+          "local_mm": 0.0,
+          "overlap_mm3": 0.0
+        },
+        {
+          "state": {
+            "angle": 21,
+            "closing": false
+          },
+          "world_mm": 0.0,
+          "local_mm": 0.973214,
+          "overlap_mm3": 0.0
+        },
+        {
+          "state": {
+            "angle": 31,
+            "closing": false
+          },
+          "world_mm": 0.0,
+          "local_mm": 0.973214,
+          "overlap_mm3": 0.0
+        },
+        {
+          "state": {
+            "angle": 54,
+            "closing": false
+          },
+          "world_mm": 0.0,
+          "local_mm": 0.973214,
+          "overlap_mm3": 0.0
+        },
+        {
+          "state": {
+            "angle": 60,
+            "closing": false
+          },
+          "world_mm": 0.0,
+          "local_mm": 0.973214,
+          "overlap_mm3": 0.0
+        },
+        {
+          "state": {
+            "angle": 73,
+            "closing": false
+          },
+          "world_mm": 0.973214,
+          "local_mm": 0.0,
+          "overlap_mm3": 0.0
+        },
+        {
+          "state": {
+            "angle": 83,
+            "closing": false
+          },
+          "world_mm": 0.0,
+          "local_mm": 0.973214,
+          "overlap_mm3": 0.0
+        },
+        {
+          "state": {
+            "angle": 93,
+            "closing": false
+          },
+          "world_mm": 0.973214,
+          "local_mm": 0.0,
+          "overlap_mm3": 0.0
+        },
+        {
+          "state": {
+            "angle": 104,
+            "closing": false
+          },
+          "world_mm": 0.0,
+          "local_mm": 0.973214,
+          "overlap_mm3": 0.0
+        },
+        {
+          "state": {
+            "angle": 109,
+            "closing": false
+          },
+          "world_mm": 0.973214,
+          "local_mm": 0.0,
+          "overlap_mm3": 0.0
+        },
+        {
+          "state": {
+            "angle": 109,
+            "closing": true
+          },
+          "world_mm": 0.973214,
+          "local_mm": 0.0,
+          "overlap_mm3": 0.0
+        },
+        {
+          "state": {
+            "angle": 107,
+            "closing": true
+          },
+          "world_mm": 0.973214,
+          "local_mm": 0.0,
+          "overlap_mm3": 0.0
+        },
+        {
+          "state": {
+            "angle": 104,
+            "closing": true
+          },
+          "world_mm": 0.973214,
+          "local_mm": 0.0,
+          "overlap_mm3": 0.0
+        },
+        {
+          "state": {
+            "angle": 91,
+            "closing": true
+          },
+          "world_mm": 0.973214,
+          "local_mm": 0.0,
+          "overlap_mm3": 0.0
+        },
+        {
+          "state": {
+            "angle": 85,
+            "closing": true
+          },
+          "world_mm": 0.973214,
+          "local_mm": 0.0,
+          "overlap_mm3": 0.0
+        },
+        {
+          "state": {
+            "angle": 44,
+            "closing": true
+          },
+          "world_mm": 0.0,
+          "local_mm": 0.973214,
+          "overlap_mm3": 0.0
+        },
+        {
+          "state": {
+            "angle": 40,
+            "closing": true
+          },
+          "world_mm": 0.973214,
+          "local_mm": 0.0,
+          "overlap_mm3": 0.0
+        },
+        {
+          "state": {
+            "angle": 22,
+            "closing": true
+          },
+          "world_mm": 0.973214,
+          "local_mm": 0.0,
+          "overlap_mm3": 0.0
+        },
+        {
+          "state": {
+            "angle": 5,
+            "closing": true
+          },
+          "world_mm": 0.973214,
+          "local_mm": 0.0,
+          "overlap_mm3": 0.0
+        }
+      ],
+      "offset_ear": {
+        "separated": 16,
+        "penetrating": 16,
+        "tangent": 28
+      },
+      "solids": 36,
+      "sha256": "d20951a63f42ac567c7b9545884180911d9e9e126458fc1e92fdef97287ed225",
+      "window_interference_deg_mm3": [
+        [
+          37,
+          0.00099
+        ],
+        [
+          38,
+          0.00967
+        ],
+        [
+          39,
+          0.02734
+        ],
+        [
+          40,
+          0.05408
+        ],
+        [
+          41,
+          0.09008
+        ],
+        [
+          42,
+          0.13553
+        ],
+        [
+          43,
+          0.19071
+        ],
+        [
+          44,
+          0.25595
+        ],
+        [
+          45,
+          0.33163
+        ],
+        [
+          46,
+          0.41821
+        ],
+        [
+          47,
+          0.5162
+        ],
+        [
+          48,
+          0.6259
+        ],
+        [
+          49,
+          0.74443
+        ],
+        [
+          50,
+          0.86891
+        ],
+        [
+          51,
+          0.99741
+        ],
+        [
+          52,
+          1.12812
+        ],
+        [
+          53,
+          1.25916
+        ],
+        [
+          54,
+          1.3884
+        ],
+        [
+          55,
+          1.51445
+        ],
+        [
+          56,
+          1.63738
+        ],
+        [
+          57,
+          1.75739
+        ],
+        [
+          58,
+          1.87465
+        ],
+        [
+          59,
+          1.98931
+        ],
+        [
+          60,
+          2.10153
+        ],
+        [
+          61,
+          2.21145
+        ],
+        [
+          62,
+          2.3192
+        ],
+        [
+          63,
+          2.42491
+        ],
+        [
+          64,
+          2.52869
+        ],
+        [
+          65,
+          2.63066
+        ],
+        [
+          66,
+          2.73092
+        ],
+        [
+          67,
+          2.82958
+        ],
+        [
+          68,
+          2.92673
+        ],
+        [
+          69,
+          3.02246
+        ],
+        [
+          70,
+          3.11686
+        ],
+        [
+          71,
+          3.21
+        ],
+        [
+          72,
+          3.30198
+        ],
+        [
+          73,
+          3.39286
+        ],
+        [
+          74,
+          3.48272
+        ],
+        [
+          75,
+          3.57163
+        ],
+        [
+          76,
+          3.65966
+        ],
+        [
+          77,
+          3.74687
+        ],
+        [
+          78,
+          3.83332
+        ],
+        [
+          79,
+          3.91907
+        ],
+        [
+          80,
+          4.0042
+        ],
+        [
+          81,
+          4.08874
+        ],
+        [
+          82,
+          4.17193
+        ],
+        [
+          83,
+          4.2292
+        ],
+        [
+          84,
+          4.2363
+        ],
+        [
+          85,
+          4.20961
+        ],
+        [
+          86,
+          4.1853
+        ],
+        [
+          87,
+          4.16643
+        ],
+        [
+          88,
+          4.15297
+        ],
+        [
+          89,
+          4.14491
+        ],
+        [
+          90,
+          4.14222
+        ],
+        [
+          91,
+          4.14491
+        ],
+        [
+          92,
+          4.15297
+        ],
+        [
+          93,
+          4.16643
+        ],
+        [
+          94,
+          4.1853
+        ],
+        [
+          95,
+          4.20961
+        ],
+        [
+          96,
+          4.2363
+        ],
+        [
+          97,
+          4.2292
+        ],
+        [
+          98,
+          4.17193
+        ],
+        [
+          99,
+          4.08874
+        ],
+        [
+          100,
+          4.0042
+        ],
+        [
+          101,
+          3.91907
+        ],
+        [
+          102,
+          3.83332
+        ],
+        [
+          103,
+          3.74687
+        ],
+        [
+          104,
+          3.65966
+        ],
+        [
+          105,
+          3.57163
+        ],
+        [
+          106,
+          3.48272
+        ],
+        [
+          107,
+          3.39286
+        ],
+        [
+          108,
+          3.30198
+        ],
+        [
+          109,
+          3.21
+        ],
+        [
+          110,
+          3.11686
+        ]
+      ]
+    },
+    {
+      "name": "ep20",
+      "nominal": 274,
+      "tangent": 222,
+      "keyframes": [
+        {
+          "pose": {
+            "angle": 0,
+            "closing": true
+          },
+          "overlaps": []
+        },
+        {
+          "pose": {
+            "angle": 30,
+            "closing": true
+          },
+          "overlaps": []
+        },
+        {
+          "pose": {
+            "angle": 55,
+            "closing": true
+          },
+          "overlaps": []
+        },
+        {
+          "pose": {
+            "angle": 90,
+            "closing": true
+          },
+          "overlaps": []
+        },
+        {
+          "pose": {
+            "angle": 110,
+            "closing": true
+          },
+          "overlaps": []
+        },
+        {
+          "pose": {
+            "angle": 0,
+            "closing": false
+          },
+          "overlaps": []
+        },
+        {
+          "pose": {
+            "angle": 30,
+            "closing": false
+          },
+          "overlaps": []
+        },
+        {
+          "pose": {
+            "angle": 55,
+            "closing": false
+          },
+          "overlaps": []
+        },
+        {
+          "pose": {
+            "angle": 90,
+            "closing": false
+          },
+          "overlaps": []
+        },
+        {
+          "pose": {
+            "angle": 110,
+            "closing": false
+          },
+          "overlaps": []
+        },
+        {
+          "pose": {
+            "angle": 0,
+            "approach": -8,
+            "gap": 1.0,
+            "closing": false
+          },
+          "overlaps": []
+        },
+        {
+          "pose": {
+            "angle": 0,
+            "approach": -8,
+            "gap": 1.0,
+            "closing": true
+          },
+          "overlaps": []
+        },
+        {
+          "pose": {
+            "angle": 110,
+            "approach": -8,
+            "gap": 1.0,
+            "closing": false
+          },
+          "overlaps": []
+        },
+        {
+          "pose": {
+            "angle": 110,
+            "approach": -8,
+            "gap": 1.0,
+            "closing": true
+          },
+          "overlaps": []
+        }
+      ],
+      "min_mm": {
+        "fixture": 13.0,
+        "barrel": 1.3,
+        "keep_mouth": 1.15634,
+        "keep_liner": 1.0,
+        "lid_shell": 0.97321,
+        "entry_exit_tab": 0.2,
+        "offset_mouth": 0.65754,
+        "offset_liner": 0.5
+      },
+      "wrist_z_mm": [
+        275.7,
+        295.3514
+      ],
+      "shell_discrepancies": [
+        {
+          "state": {
+            "angle": 21,
+            "closing": false
+          },
+          "world_mm": 0.973214,
+          "local_mm": 0.0,
+          "overlap_mm3": 0.0
+        },
+        {
+          "state": {
+            "angle": 23,
+            "closing": false
+          },
+          "world_mm": 0.0,
+          "local_mm": 0.973214,
+          "overlap_mm3": 0.0
+        },
+        {
+          "state": {
+            "angle": 25,
+            "closing": false
+          },
+          "world_mm": 0.973214,
+          "local_mm": 0.0,
+          "overlap_mm3": 0.0
+        },
+        {
+          "state": {
+            "angle": 64,
+            "closing": false
+          },
+          "world_mm": 0.973214,
+          "local_mm": 0.0,
+          "overlap_mm3": 0.0
+        },
+        {
+          "state": {
+            "angle": 68,
+            "closing": false
+          },
+          "world_mm": 0.973214,
+          "local_mm": 0.0,
+          "overlap_mm3": 0.0
+        },
+        {
+          "state": {
+            "angle": 69,
+            "closing": false
+          },
+          "world_mm": 0.0,
+          "local_mm": 0.973214,
+          "overlap_mm3": 0.0
+        },
+        {
+          "state": {
+            "angle": 95,
+            "closing": false
+          },
+          "world_mm": 0.973214,
+          "local_mm": 0.0,
+          "overlap_mm3": 0.0
+        },
+        {
+          "state": {
+            "angle": 99,
+            "closing": false
+          },
+          "world_mm": 0.973214,
+          "local_mm": 0.0,
+          "overlap_mm3": 0.0
+        },
+        {
+          "state": {
+            "angle": 106,
+            "closing": true
+          },
+          "world_mm": 0.973214,
+          "local_mm": 0.0,
+          "overlap_mm3": 0.0
+        },
+        {
+          "state": {
+            "angle": 87,
+            "closing": true
+          },
+          "world_mm": 0.973214,
+          "local_mm": 0.0,
+          "overlap_mm3": 0.0
+        },
+        {
+          "state": {
+            "angle": 79,
+            "closing": true
+          },
+          "world_mm": 0.973214,
+          "local_mm": 0.0,
+          "overlap_mm3": 0.0
+        },
+        {
+          "state": {
+            "angle": 68,
+            "closing": true
+          },
+          "world_mm": 0.0,
+          "local_mm": 0.973214,
+          "overlap_mm3": 0.0
+        },
+        {
+          "state": {
+            "angle": 63,
+            "closing": true
+          },
+          "world_mm": 0.0,
+          "local_mm": 0.973214,
+          "overlap_mm3": 0.0
+        },
+        {
+          "state": {
+            "angle": 62,
+            "closing": true
+          },
+          "world_mm": 0.0,
+          "local_mm": 0.973214,
+          "overlap_mm3": 0.0
+        },
+        {
+          "state": {
+            "angle": 57,
+            "closing": true
+          },
+          "world_mm": 0.0,
+          "local_mm": 0.973214,
+          "overlap_mm3": 0.0
+        },
+        {
+          "state": {
+            "angle": 54,
+            "closing": true
+          },
+          "world_mm": 0.0,
+          "local_mm": 0.973214,
+          "overlap_mm3": 0.0
+        },
+        {
+          "state": {
+            "angle": 53,
+            "closing": true
+          },
+          "world_mm": 0.0,
+          "local_mm": 0.973214,
+          "overlap_mm3": 0.0
+        },
+        {
+          "state": {
+            "angle": 40,
+            "closing": true
+          },
+          "world_mm": 0.0,
+          "local_mm": 0.973214,
+          "overlap_mm3": 0.0
+        },
+        {
+          "state": {
+            "angle": 36,
+            "closing": true
+          },
+          "world_mm": 0.0,
+          "local_mm": 0.973214,
+          "overlap_mm3": 0.0
+        },
+        {
+          "state": {
+            "angle": 31,
+            "closing": true
+          },
+          "world_mm": 0.973214,
+          "local_mm": 0.0,
+          "overlap_mm3": 0.0
+        }
+      ],
+      "offset_ear": {
+        "separated": 16,
+        "penetrating": 16,
+        "tangent": 28
+      },
+      "solids": 36,
+      "sha256": "96852083c712aaced6cbccbe1fd01fe164cf506e9b357aac152b5413c9baeee2"
+    },
+    {
+      "name": "p96",
+      "nominal": 57,
+      "tangent": 0,
+      "keyframes": [
+        {
+          "pose": {
+            "lift": 0
+          },
+          "overlaps": []
+        },
+        {
+          "pose": {
+            "lift": 56
+          },
+          "overlaps": []
+        }
+      ],
+      "min_mm": {
+        "fixture": 23.39236,
+        "plate": 23.52706
+      },
+      "wrist_z_mm": [
+        258.65,
+        314.65
+      ],
+      "shell_discrepancies": [],
+      "offset_ear": null,
+      "solids": 38,
+      "sha256": "cb2a65fed422589ec03752b4b48ce2c04bb41a9970bfb40417c0e295758b3097"
+    },
+    {
+      "name": "p384",
+      "nominal": 57,
+      "tangent": 0,
+      "keyframes": [
+        {
+          "pose": {
+            "lift": 0
+          },
+          "overlaps": []
+        },
+        {
+          "pose": {
+            "lift": 56
+          },
+          "overlaps": []
+        }
+      ],
+      "min_mm": {
+        "fixture": 23.39236,
+        "plate": 23.52706
+      },
+      "wrist_z_mm": [
+        258.65,
+        314.65
+      ],
+      "shell_discrepancies": [],
+      "offset_ear": null,
+      "solids": 46,
+      "sha256": "bf42ce058268ce5734a3032329d7f6e244b291b949ebbcea5f3cfbcc78dfb307"
+    }
+  ],
+  "sources": {
+    "v3/parts.toml": "5727e640a6dd6dacae81e2628574e69117aabdacc9f0297cf8e9e35e40475b7a",
+    "v4/assembly.py": "fcf78c19dd03db263d6f3d505dde570460b7fbedfdd7939f281aa3f37a052311",
+    "v4/verify.py": "05ff890939f787a8086d47f93e1af186bb5eb7e8cf5ded280e6339ca549cd36f",
+    "v5/assembly.py": "c43538c121696f6cd28e80ba1ac4b7fc693199581cb2e6e3fba8598b6e32aff3",
+    "v5/verify.py": "1cd5b3311929d7662640c6ade4bba85a0af3ec620e46fefc8869a2ac248bc2aa"
+  }
+}
