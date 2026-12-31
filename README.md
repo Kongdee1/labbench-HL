@@ -2,11 +2,16 @@
 
 LabBench-HL 研究如何让机器人逐步接手实验室工作，从接收任务、备料和搬运，到设备操作、质量复核、结果归档和清场。核心方法是启发式学习（HL）。编程代理根据仿真失败改进可读的控制程序，运行时只用获准的传感器信号。独立评估者在程序冻结后检查新场景。
 
-**近期先验证一件事。** 机器人能否把一个带标识的空盒送到指定位置，遇到占位就停下，并在另一次任务中取回同一件？建议先在仿真中验证，再用相同部件搭建首台样机，比较同一程序的表现。现有 T01 分拣和 T03 称量继续分开验证。整站联调与实机试验尚未完成。
+**[任务进度和仿真验收表](docs/ROADMAP.md#scores)**　T01、T02、T03 的 5 个分项和跨任务的单盒往返已完成冻结验证。其中 5 个通过各自的仿真验收，双件分拣仅有逐回合判据。8 项任务均未见整项最终评估达标记录。
 
-[图解总规划](docs/plan/index.html) · [六阶段路线与任务证据](docs/ROADMAP.md) · [首台样机](docs/transfer/README.md) · [部件统一 STD-01](library/standards/README.md) · [设备接入](docs/integration/README.md) · [仓储与布局](docs/architecture/STORAGE.md)
+[单盒往返 h2](experiments/dry_handoff/v1/vision/summary.csv)在三组仿真中完成 90/90 次往返，占位时 30/30 次正确拒绝。原有[对照补测](experiments/dry_handoff/v1/CONTROLS.md)只供诊断。整站联调与实机试验尚未完成。
 
-[三车 v3 结构对照](experiments/multilevel/v3/index.html) · [五层三维仿真](experiments/multilevel/v1/index.html) · [器材库](library/README.md) · [场景](#watch) · [任务拆分](#tasks) · [称量之后](#operations) · [基础操作清单](docs/OPERATIONS.md) · [多层实验室](#architecture) · [当前进度](#now) · [待办清单](TODO.md) · [初始化](#start) · [目录说明](#docs)
+[任务表](docs/ROADMAP.md#tasks) · [本地与云端](docs/ROADMAP.md#repos) · [实验索引](experiments/README.md) · [待办](TODO.md) · [归档规则](docs/README.md#filing) · [图解总规划](docs/plan/index.html)
+
+- **项目进度**　[当前工作](#now) · [六阶段路线](docs/ROADMAP.md#system) · [首台样机](docs/transfer/README.md) · [设备接入](docs/integration/README.md)
+- **任务演示**　[称量场景](#watch) · [任务拆分](#tasks) · [称量之后](#operations) · [基础操作清单](docs/OPERATIONS.md)
+- **多层实验室**　[布局说明](#architecture) · [三车 v3 结构对照](experiments/multilevel/v3/index.html) · [五层三维仿真](experiments/multilevel/v1/index.html) · [仓储](docs/architecture/STORAGE.md)
+- **开发与选型**　[初始化](#start) · [目录说明](#docs) · [器材库](library/README.md) · [部件统一 STD-01](library/standards/README.md)
 
 <a id="watch"></a>
 <a id="先看一次称量决策"></a>
@@ -85,14 +90,14 @@ LabBench-HL 研究如何让机器人逐步接手实验室工作，从接收任�
 
 ## 目前在做什么？
 
-截至 2026-12-31，T01 已具备在原平台继续独立验证的条件，T03 是称量研究主线。首台样机仍处于选型和验收规划阶段。[多层运输 v3](experiments/multilevel/v3/README.md#limits)下一步复查偏载、公差和接触载荷。
+截至 2026-12-31，T01 已完成第五轮独立验证，T03 仍需整站判分。[单盒往返](experiments/dry_handoff/v1/PROTOCOL.md#validation)已通过仿真初筛。[多层运输 v3](experiments/multilevel/v3/README.md#limits)下一步复查偏载、公差和接触载荷。
 
 | 工作方向 | 已有证据 | 接下来 |
 |---|---|---|
 | T03 工作站 | [v3](experiments/t03_water/v3/README.md) 在固定烧杯上串起取样、分配、称量、调整和排废 | 在 [V5.2 双端称量原型](experiments/t03_water/v5/README.md) 中补测偏位、接触假重和微量残留 |
 | T03 分配精度 | [P4.1](experiments/t03_precision/p4/README.md) 从工具已装料开始，正常条件下 25,000 次中有 24,998 次合格 | 检查两台参考仪表共同漂移时的误放行 |
 | T01 视觉分拣 | [第五轮补充 v1 独立验证](experiments/t01_validation/r5/README.md)原图及四种干扰各 18/18，40% 遮挡 17/18 | 用开发样本检查漏检后的再次观测，保留[超时回放](experiments/t01_validation/r5/occlude40-failure.gif) |
-| 抓取、对接和末端工具 | [独立分支](docs/ROADMAP.md#contact)已有方销对接、空件取放和带弹片管架的开合仿真 | 复查贴壁、退让与回扣。分支未并入主线 |
+| 抓取、对接和末端工具 | [机械分支](docs/ROADMAP.md#contact)的偏心抓取和方销对接已通过 v2 公开仿真验收，开合盖仍在开发 | 复查贴壁、退让与回扣。分支未并入主线 |
 | 规格与设备接入 | [19 项规格复核](library/standards/review.csv)及[首台装配表](library/assemblies/dry-v0.csv)已建档，均待核 | 先定指尖开度、轴速和反馈语义，再审单盒任务与模拟设备回执 |
 
 **[按优先级查看待办与验收条件](TODO.md)** · [全部实验和版本](experiments/README.md) · [P4.1 五页报告](experiments/t03_precision/p4/output/pdf/T03-P4.pdf) · [42 个计量回放](experiments/t03_precision/p4/index.html) · [第五轮白带对比](experiments/t01_dev/r5/index.html)

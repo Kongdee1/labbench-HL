@@ -2,15 +2,16 @@
 
 T01 第五轮独立验证已完成。近期重点是核对连续取回、异常拒绝和实物接口，部件统一与 T03 整站判分并行推进。2026-12-31 更新。按阶段条件安排时间，负责人用项目角色表示。完成后勾选并附可复核的提交或报告。
 
-[首批交付](#first) · [STD-01](#standards) · [当前工作](#now) · [基础动作之后](#operations) · [多层实验室](#architecture) · [联调顺序](#next) · [已完成](#done) · [依据](#sources) · [返回场景](README.md#watch)
+[任务成绩与适用范围](docs/ROADMAP.md#scores) · [归档规则](docs/README.md#filing) · [首批交付](#first) · [STD-01](#standards) · [当前工作](#now) · [基础动作之后](#operations) · [多层实验室](#architecture) · [联调顺序](#next) · [已完成](#done) · [依据](#sources) · [返回场景](README.md#watch)
 
 <a id="first"></a>
 
 ## 第一轮先交付什么？
 
 - [x] **T01 第五轮独立验证** · [补充 v1 复核](experiments/t01_validation/r5/README.md)覆盖 18 个新开局。原图及四种干扰各 18/18，遮挡宽度 40% 时 17/18。[一次漏发抓取指令](experiments/t01_validation/r5/occlude40-failure.gif)导致超时。后续重观测策略另开开发批次。
-- [ ] **单盒场景评审** · 机械和评估维护者按[迁移方案](docs/transfer/README.md#cases)分别提交三座布局、允许观测、时限与反例回放。核清 S01、S13 的候选配置限制后，再为新任务登记成功判据。保留 T01-dev-1 独立回归。
-- [ ] **同预算学习对照** · 评估维护者在单盒场景通过回放审查后登记[三组预算与选择规则](docs/transfer/README.md#study)。固定规则、调参和自主编程分别冻结，未见样本按开局配对，单列错误动作和拒绝。只在结论有依据时安排[搭机评审](docs/transfer/README.md#gates)。
+- [x] **DH1 仿真初筛** · [首轮](experiments/dry_handoff/v1/summary.csv) h1 视觉组 26/30，未过线。[第二轮](experiments/dry_handoff/v1/vision/summary.csv) h2 通过往返和拒绝要求。低对比压力组单列，实机未验。
+- [ ] **单盒场景评审** · 机械和评估维护者按[DH1 预案](experiments/dry_handoff/v1/PROTOCOL.md#test)核查三座布局、允许观测和[独立判据](experiments/dry_handoff/v1/TASK.md#goal)。复核首程后不复位的取回、占位和错件反例，标明 S01、S13 的候选配置限制。保留 T01-dev-1 独立回归。
+- [ ] **同预算学习对照** · 评估维护者按[已登记的三组预算与选择规则](experiments/dry_handoff/v1/PROTOCOL.md#dev)复核开发记录，[兼容性补测](experiments/dry_handoff/v1/CONTROLS.md)不能代替严格对照。固定规则、调参和自主编程分别冻结，未见样本按开局配对，单列错误动作和拒绝。只在结论有依据时安排[搭机评审](docs/transfer/README.md#gates)。
 - [ ] **首个设备接入** · 设备维护者先交付[模拟收件站](docs/integration/README.md#tests)的正常与故障回放。独立复核员应能从断联、重复回执、未解锁、错件和缺结果的日志还原最后位置、移动权与动作次数。
 
 <a id="standards"></a>
@@ -25,6 +26,8 @@ T01 第五轮独立验证已完成。近期重点是核对连续取回、异常�
 <a id="now"></a>
 
 ## 哪些分项课题可以并行？
+
+- [ ] **T01 遮挡漏抓** · 策略维护者另开开发批次，在下一次冻结前比较再次观测与现有程序的漏抓、误选和超时。第五轮已公开的开局只作回归。
 
 - [ ] **T03 整站判分** · 评估维护者在整站搜索前提交任务定义、事件表和回放测试。按[研究方案](docs/t03/README.md#s09)分别构造正确交付、错源、错杯、挂壁、在途未清、接触假重、超时和离秤后跌落的轨迹。判分端独立重算，不能直接采用策略的成功标记。
 - [ ] **T03 固液工作站** · 仿真维护者在 [v4 六种预设](experiments/t03_water/v4/README.md#checks)基础上补入接收容器偏位和接触假重场景。交付可复现的操作记录和质量账本，能逐步对上来源减少量、接收增量、余料、损失和排废。新原型的演示与[纯水 v3 的验证](experiments/t03_water/v3/README.md#result)分别归档。

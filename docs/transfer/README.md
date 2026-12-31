@@ -2,7 +2,7 @@
 
 [单盒交接第二轮](../../experiments/dry_handoff/v1/README.md)已完成 90/90 次主测试往返。机器人在第一次放稳后重新拍照，直接从实际落点取回原件。[低对比度回放](../../experiments/dry_handoff/v1/vision/return.mp4)展示了这一步。下一步用[同型号候选部件](../../library/assemblies/dry-v1.md)核对安装与标定差异，保留仿真程序作迁移对照。
 
-2026-12-31 设计草案，尚未评审或运行。这是 T01 与 T06 的新组合场景。原双件分拣任务、计分和冻结文件保持原样。
+2026-12-31 设计草案。仿真已登记[DH1 预案](../../experiments/dry_handoff/v1/PROTOCOL.md)，实际分组和判据以该版本为准。这是 T01 与 T06 的新组合场景。原双件分拣任务、计分和冻结文件保持原样。
 
 [选择依据](#why) · [装配清单](#build) · [验收用例](#cases) · [学习对照](#study) · [实物接入](#gates) · [依据与归档](#sources)
 
@@ -10,7 +10,7 @@
 
 ## 哪两个问题需要分别证明？
 
-- **已有程序能否泛化？** 可直接在原工作台独立验证[第五轮补充 v1](../../experiments/t01_dev/2026-12-31-r5.md#paired)。同一批 12 个开发场景在四种条件下各成功 12/12，每组 Wilson 95% 区间仍为 75.7%–100%。第三轮[两组 0/12](../../experiments/t01_validation/README.md#results)提示要检查低对比度与相似标记。旧样本只作回归。
+- **已有程序能否泛化？** [第五轮独立验证](../../experiments/t01_validation/r5/README.md)中，原图与四种干扰各 18/18，遮挡 40% 时 17/18。旧样本只作回归。原任务验证了单程抓放，连续取回和异常拒绝另验。
 - **改写代码有无增益，能否原样迁移？** 第五轮在同一程序结构中选白带阈值。单盒任务另做固定规则、调参和自主改写三方对照。若固定规则也全过，只能说明简单规则足以完成这批场景，学习优势尚不明确。
 
 现有夹爪开度上限为 72 mm。[候选孔板](../../library/parts/v1.json)底座短边 85.48 mm，连模型上段也有 81.5 mm。直接从两侧夹板需要另一套夹具。精密对接还会引入配合公差，称量要独立计量，开盖涉及回弹。先把这些变量留在台外。
@@ -82,4 +82,4 @@
 - [BENCHMARK.md](../BENCHMARK.md)、[HARDWARE_SPEC.md](../HARDWARE_SPEC.md) 和 [AGENTS.md](../../AGENTS.md) 约束评估、接口与授权。
 - [第三轮独立报告](../../experiments/t01_validation/README.md)、[第五轮开发报告](../../experiments/t01_dev/2026-12-31-r5.md)、[机械分支记录](../ROADMAP.md#contact)和[器材库](../../library/README.md)是选题依据。
 - [Jiayi Weng 的公开文章与复现附录](https://trinkle23897.github.io/beating-neural-nets/)提供方法背景。工作台、对照与预算由本项目提出。
-- 评审后按[归档规则](../../experiments/README.md#new)分别建立 `experiments/dry_handoff/v1/` 与后续 `experiments/dry_transfer/v1/`。未运行前不填结果。回到[总路线图](../ROADMAP.md)。
+- 仿真已在[单盒交接目录](../../experiments/dry_handoff/v1/PROTOCOL.md)登记。实物迁移获批后按[归档规则](../../experiments/README.md#new)另建 `experiments/dry_transfer/v1/`。回到[总路线图](../ROADMAP.md)。

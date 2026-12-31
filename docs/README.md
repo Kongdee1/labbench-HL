@@ -1,6 +1,6 @@
 # LabBench-HL 文档目录
 
-先看[图解总规划](plan/index.html)或[系统路线和任务证据](ROADMAP.md)，再按具体工作进入设计文档。实验结果只从[实验索引](../experiments/README.md)和原报告引用。待办与完成状态由[根目录清单](../TODO.md)维护。
+查验收结论看[任务进度表](ROADMAP.md#scores)，查原始证据看[实验索引](../experiments/README.md)，查下一步和责任人看[待办清单](../TODO.md)。[图解总规划](plan/index.html)说明系统如何分阶段扩展。
 
 [目录约定](#filing) · [正在做的事](../TODO.md) · [基础操作清单](OPERATIONS.md) · [任务指南](#tasks) · [规范与来源](#sources) · [返回项目首页](../README.md)
 
@@ -10,20 +10,25 @@
 
 | 任务 | 设计与操作 | 实验记录 |
 |---|---|---|
-| 首台样机与启发式学习 | [选择理由与三组对照](transfer/README.md) · [同部件装配表](../library/assemblies/dry-v0.csv) | [开发前待办](../TODO.md#first)，未运行 |
+| 首台样机与启发式学习 | [选择理由与三组对照](transfer/README.md) · [同部件装配表](../library/assemblies/dry-v0.csv) · [仿真装配](../library/assemblies/dry-v1.md) | [DH1 往返预案](../experiments/dry_handoff/v1/PROTOCOL.md) · [复验成绩](../experiments/dry_handoff/v1/vision/summary.csv) · [验收待办](../TODO.md#first) |
 | 部件、耗材、试剂瓶 | [STD-01 比选与验收](../library/standards/README.md) | [复核队列](../library/standards/review.csv)，尚无采购定型 |
 | 设备与库存 | [接入和回执](integration/README.md) · [存储分区与布局](architecture/STORAGE.md) | 先用空盒与模拟设备验证 |
 | 多层实验室 | [设计草案](architecture/README.md) · [原剖面图](architecture/index.html) · [暂用器材库](../library/README.md) | [v3 三车对照](../experiments/multilevel/v3/index.html) · [复测报告](../experiments/multilevel/v3/README.md) · [v2 接触回放](../experiments/multilevel/v2/index.html) · [干涉分析](../experiments/multilevel/v2/README.md) · [五层运动学原型](../experiments/multilevel/v1/index.html) · [原检查与局限](../experiments/multilevel/v1/README.md#checks) |
 | 跨工位搬运、开合、混匀和检测 | [操作分类与调研依据](OPERATIONS.md) · [建议研究顺序](OPERATIONS.md#plan) | [后续仿真计划](../TODO.md#operations) |
 | T03 自适应固液称量 | [调研与方案](t03/README.md) · [离线交互报告](t03/index.html) · [研究假设](t03/README.md#s07) | [工作站版本](../experiments/t03_water/README.md) · [精度与故障复核](../experiments/t03_precision/p4/README.md) |
-| T01 抓取与分拣 | [工作台操作](t01/README.md) · [开发判据](BENCHMARK.md) · [验证协议](../validation/t01/README.md) | [第五轮开发](../experiments/t01_dev/2026-12-31-r5.md) · [第三轮视觉验证](../experiments/t01_validation/README.md) |
+| T01 抓取与分拣 | [工作台操作](t01/README.md) · [开发判据](BENCHMARK.md) · [验证协议](../validation/t01/README.md) | [第五轮独立验证](../experiments/t01_validation/r5/README.md) · [第五轮开发](../experiments/t01_dev/2026-12-31-r5.md) · [第三轮视觉验证](../experiments/t01_validation/README.md) |
 | 抓取、T02 对接与 T05 翻盖 | [机械专项](ROADMAP.md#contact) | 独立分支记录，尚未合并 |
 
 <a id="filing"></a>
 
 ## 新内容放在哪里，哪些目录继续沿用？
 
-现有代码、评估、策略和实验已分开。冻结清单、离线回放和复核命令依赖原路径，继续保留。新增目录只放能使用的规划或工作表。后续任务在立项时创建版本目录，避免空目录被理解为已实现。
+**同一分项沿用同一课题目录，每轮另建版本。** 目录用小写英文和下划线，版本沿用课题惯例，如 `t01_validation/r5`、`t03_precision/p4`、`dry_handoff/v1`。已有路径、冻结文件、历史报告和回放全部保留。立项后再建目录。
+
+1. **立项时**，课题负责人用[初始化命令](../experiments/README.md#new)创建 `experiments/<课题>/<版本>/`。先提交 `PROTOCOL.md`，写清任务编号、分项、预算、判据和负责角色。跨任务研究写明关联编号。
+2. **运行时**，开发者把临时输出放在 `results/<阶段>/<运行名>/`。基线、开发和验证分开。评估者验证前核对冻结清单与哈希。最终评估原始记录留在受控位置。
+3. **复核后**，负责人在该版 `README.md` 链接预案、冻结清单、分组数据和失败记录。更新[实验索引](../experiments/README.md)、[任务表](ROADMAP.md#tasks)和[待办](../TODO.md)。跨分支证据用固定提交链接，未提交材料标明本地草稿。
+4. **登记结论时**，分别写阶段和验收范围。阶段用方案、开发、冻结验证或最终评估。每个门槛写通过、未通过、未设门槛或待核。仅开发演示、机械检查和实物记录各自单列。
 
 | 内容 | 固定入口 | 版本与维护规则 |
 |---|---|---|

@@ -115,7 +115,7 @@ summary span{width:30px}
 <div class="meta"><span>LabBench-HL　/　系统规划</span><span>2026.12.31</span></div>
 <h1>从单盒搬运<span>到自动化实验室</span></h1>
 <p>长期目标是让机器人接手从收货、备料到结果归档与清场的日常工作。第一台样机建议从一只空盒开始。先检验程序能否送对、放稳、取回，再用同一套部件比较仿真与实物。</p>
-<p class="small">已有分项仿真。单盒试验、整站验收和实物迁移尚未执行。　<a href="../ROADMAP.md">阅读完整路线图</a></p>
+<p class="small">含单盒往返在内，6 个分项已有冻结验证，5 个通过仿真验收。尚无整项通过最终评估的记录。　<a href="../ROADMAP.md#scores">查看各分项门槛与证据</a></p>
 </header>
 <details open id="layout">
 <summary><span>01</span>先把哪段交接做可靠？</summary>
@@ -205,8 +205,10 @@ summary span{width:30px}
 <details id="evidence" open>
 <summary><span>03</span>当前的仿真能证明什么？</summary>
 <dl>
-<dt>T01　双件分拣还需要新样本</dt>
-<dd><a href="../../experiments/t01_dev/2026-12-31-r5.md#paired">第五轮补充实验</a>四组各 12/12，来自同一批开发开局。<a href="../../experiments/t01_validation/README.md#results">第三轮独立验证</a>在低对比度和大同色标记下各为 0/12。两版不能互相代替。</dd>
+<dt>DH1　单盒往返通过仿真初筛</dt>
+<dd><a href="../../experiments/dry_handoff/v1/vision/summary.csv">第二轮 h2</a> 标称、视觉和机械组各完成 30/30 次往返，占位时 30/30 次正确拒绝。额外低对比度组单列。</dd>
+<dt>T01　双件分拣已验证，遮挡仍会漏抓</dt>
+<dd><a href="../../experiments/t01_validation/r5/README.md#results">第五轮独立验证</a>共用 18 个开局，原图和四种干扰各 18/18，遮挡 40% 时 17/18。<a href="../ROADMAP.md#scores">机械分支的偏心抓取</a>单独通过 v2 仿真验收。</dd>
 <dt>T02 与 T05　局部机械验证已暴露失效情况</dt>
 <dd><a href="../ROADMAP.md#contact">独立机械分支</a>的方销对接完成 318/320。带弹片空管架的开合循环在指定模型下通过 336/420，仍有 84 次预停。</dd>
 <dt>T03　分配精度与整站可靠性要分开</dt>
@@ -229,11 +231,11 @@ summary span{width:30px}
 <details open id="next">
 <summary><span>05</span>下一轮先交付哪三份记录？</summary>
 <ol>
-<li><b>独立评估者</b>核对第五轮补充策略哈希，预登记新样本分组，保留失败与回退。</li>
+<li><b>独立评估者</b>复核单盒往返、错件和占位拒绝，保留失败并单列补测对照。</li>
 <li><b>机械与控制负责人</b>填写首台装配表，提交三座布局和实物能提供的信号清单，审查单盒测试。</li>
 <li><b>设备与计量负责人</b>交付模拟收件站的失联回放及 T03 整站判分草案，核对重复动作和误放行。</li>
 </ol>
-<p>随后在单盒任务上比较固定规则、参数搜索和独立程序改写。仿真达标后另行评审实物安全与授权。<a href="../../TODO.md#first">打开待办清单</a></p>
+<p>单盒任务的<a href="../../experiments/dry_handoff/v1/CONTROLS.md">原始对照</a>因协议错误淘汰，兼容性补测只供诊断。仿真达标后另行评审实物安全与授权。<a href="../../TODO.md#first">打开待办清单</a></p>
 </details>
 <details open id="sources">
 <summary>文档与依据</summary>
@@ -241,7 +243,7 @@ summary span{width:30px}
 <p><a href="../transfer/README.md">首台迁移方案</a>　<a href="../integration/README.md">设备接入设计</a>　<a href="../../library/standards/README.md#sources">规格原文与厂商目录</a>　<a href="../architecture/STORAGE.md#sources">仓储资料</a></p>
 <p><a href="../../experiments/README.md">实验与回放索引</a>　<a href="../README.md#filing">目录与版本约定</a>　<a href="../../README.md">仓库首页</a></p>
 </details>
-<footer>主线 0b06eee　·　机械分支 5876f38　·　状态以对应版本原始记录为准</footer>
+<footer><a href="../ROADMAP.md#repos">本地与 GitHub 版本</a>　·　状态以对应版本原始记录为准</footer>
 </article></main>
 <script>
 const menu=document.getElementById('menu');
