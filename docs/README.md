@@ -11,6 +11,7 @@ T01 抓取、T02 对接和 T03 称量各自验收。这里收录研究设计、�
 | 任务 | 设计与操作 | 实验记录 |
 |---|---|---|
 | T03 自适应固液称量 | [调研与方案](t03/README.md) · [离线交互报告](t03/index.html) · [研究假设](t03/README.md#s07) | [工作站版本](../experiments/t03_water/README.md) · [双路复核验收](../experiments/t03_water/v3/README.md) |
+| 多功能末端 | [v4 翻盖与旋盖](../experiments/contact/v4/README.md) · [选型](../experiments/contact/v4/DESIGN.md) | [三维预览](../experiments/contact/v4/index.html) · [间距核验](../experiments/contact/v4/clearance.json) |
 | 空耗材机械核验 | [设备和尺寸](../experiments/contact/v3/README.md#rig) · [核验方案](../experiments/contact/v3/PLAN.md) | [v3 结果](../experiments/contact/v3/README.md#checks) · [回放](../experiments/contact/v3/demo.mp4) |
 | T01-G 抓稳与重抓 | [标准](../experiments/contact/v2/PROTOCOL.md#grip) · [项目核查](../experiments/contact/REFERENCES.md) | [抓取结果](../experiments/contact/v2/grip/README.md) |
 | T02-D 精密对接 | [标准](../experiments/contact/v2/PROTOCOL.md#dock) | [对接结果](../experiments/contact/v2/dock/README.md) |

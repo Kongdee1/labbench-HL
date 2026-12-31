@@ -2,6 +2,8 @@
 
 LabBench-HL 研究怎样用实验反馈改进机器人控制程序。[抓取与对接 v2](experiments/contact/v2/README.md) 分别通过 320/320 和 318/320 个公开仿真场景。偏心且首帧丢失时未观察到掉落，连续缺图时停止起吊。
 
+[v4 多功能末端结构评审](experiments/contact/v4/README.md)采用侧钩翻盖和浮动旋盖两个换装头。[三维预览](experiments/contact/v4/index.html) · [六套 STEP](experiments/contact/v4/labbench-v4-step.zip) · [动作清单](experiments/contact/v4/actions.csv)
+
 [空管与孔板 v3](experiments/contact/v3/README.md)按厂家尺寸模拟六种空耗材的抓取和落座。78 个公开场景完成取放，接触力仍需实测标定。[观看六路回放](experiments/contact/v3/demo.mp4) · [候选设备与耗材](experiments/contact/v3/README.md#rig)
 
 [偏心抓取](experiments/contact/v2/grip/README.md) · [方销对接](experiments/contact/v2/dock/README.md) · [误差与验收](experiments/contact/v2/PROTOCOL.md) · [v1 归档](experiments/contact/README.md) · [十个项目核查](experiments/contact/REFERENCES.md)

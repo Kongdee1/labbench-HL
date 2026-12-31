@@ -2,6 +2,8 @@
 
 [T01-G 与 T02-D](../experiments/contact/v2/README.md) 已分别通过 v2 仿真主验证。下一轮验证有效图像出现定位偏差时的滑落风险，并检查对接判定对接触求解精度的敏感性。独立称量方向继续保留 [T03 自适应固液称量与交付](t03/README.md)。[六周研究预案](t03/README.md#s10) 从固定接收端天平、烧杯和水的模拟交付开始。
 
+[v4 多功能末端结构评审](../experiments/contact/v4/README.md)采用侧钩翻盖和浮动旋盖两个换装头。[三维预览](../experiments/contact/v4/index.html) · [六套 STEP](../experiments/contact/v4/labbench-v4-step.zip) · [动作清单](../experiments/contact/v4/actions.csv)
+
 [v3 空管和孔板](../experiments/contact/v3/README.md)完成了机械与步长检查。下一个实物标定对象是空的 1.5 mL EP 管。实物执行仍需单独授权。
 
 M0 和 M1 交付可验证的工作台。在[偏心抓取诊断](../experiments/grip_check/README.md)之后，T01-dev-1 已提供[独立评分及回放](../benchmark/README.md)，并启动[公开开发搜索](../discovery/README.md)。正式评估前仍需独立评审和匹配预算的基线。后续阶段按验收结果推进，尚未承诺日历日期。
