@@ -1,0 +1,69 @@
+{
+  "revision": "6718f16da415c282ce0a099af3c0fd5999cf9d78",
+  "node": "v22.16.0",
+  "runs": [
+    {
+      "factor": 1.13,
+      "extra_uL": 12,
+      "sha256": "c4701a2643e926f83eef1985f401d43e621d3363bd56c02fa45e9d92bad13af2",
+      "task": {
+        "id": 0,
+        "rho": 0.9982,
+        "prop": 1.002,
+        "target": 500,
+        "tube": true
+      },
+      "tolerance_mg": 1,
+      "drawn_mg": 576.11,
+      "delivered_mg": 499.954,
+      "display_mg": 500,
+      "discarded_mg": 76.156,
+      "trips": 1,
+      "doses": 3,
+      "seconds": 16.932,
+      "ok": true
+    },
+    {
+      "factor": 1.02,
+      "extra_uL": 2,
+      "sha256": "7abe00711805ab4d705bff7f3ec6aa87125f82c5aa15efd6f196bb8fc79f100b",
+      "task": {
+        "id": 0,
+        "rho": 0.9982,
+        "prop": 1.002,
+        "target": 500,
+        "tube": true
+      },
+      "tolerance_mg": 1,
+      "drawn_mg": 510.439,
+      "delivered_mg": 499.954,
+      "display_mg": 500,
+      "discarded_mg": 10.485,
+      "trips": 1,
+      "doses": 3,
+      "seconds": 16.805,
+      "ok": true
+    },
+    {
+      "factor": 1,
+      "extra_uL": 0,
+      "sha256": "75653b044650875e7d292d7be755628617da86192b0bd1cedb3eba3091565c86",
+      "task": {
+        "id": 0,
+        "rho": 0.9982,
+        "prop": 1.002,
+        "target": 500,
+        "tube": true
+      },
+      "tolerance_mg": 1,
+      "drawn_mg": 500.489,
+      "delivered_mg": 499.974,
+      "display_mg": 500,
+      "discarded_mg": 0.515,
+      "trips": 2,
+      "doses": 4,
+      "seconds": 27.417,
+      "ok": true
+    }
+  ]
+}

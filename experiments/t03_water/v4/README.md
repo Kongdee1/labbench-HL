@@ -2,7 +2,7 @@
 
 2026-12-31，六种预设在固定来源杯与固定天平之间完成取样、转移、分配、读秤、补加和排余。液体默认进入 1.5 mL 微量离心管（EP 管），粉末进入 50 mL 烧杯。这里仅验证理想定位与简化物料模型中的动作和质量闭合，实物精度仍待测。
 
-**[打开交互工作站](index.html)** · [看 21 秒视频](transfer.mp4) · [操作](#watch) · [实物规格](#hardware) · [材料](#media) · [结果](#checks) · [局限](#limits) · [复现与来源](#sources)
+**[打开交互工作站](index.html)** · [看 21 秒视频](transfer.mp4) · [操作](#watch) · [实物规格](#hardware) · [材料](#media) · [结果](#checks) · [节料对照与换头方案](RESERVE.md) · [局限](#limits) · [复现与来源](#sources)
 
 <a id="watch"></a>
 
