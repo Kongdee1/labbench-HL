@@ -2,7 +2,7 @@
 
 2026-12-31 核查。DH1 仿真以 igus RG-0014 龙门、WEISS WSG 50-110 平行夹爪、Hammond 1551GBK 空盒和 Logitech C920s 顶视相机为参照。龙门可选三台 D1 控制器套装，夹爪正在退市。采购前应先确认同型号交付与维护条件。下列价格为网页观察值，未询价、下单、接线或实测。
 
-[可购件](#parts) · [规格与仿真](#model) · [自制件和待核项](#fit) · [验收顺序](#checks) · [原始资料](#sources)
+[可购件](#parts) · [规格与仿真](#model) · [自制件和待核项](#fit) · [验收顺序](#checks) · [原始资料](#sources) · [往返验证结果](../../experiments/dry_handoff/v1/README.md)
 
 <a id="parts"></a>
 

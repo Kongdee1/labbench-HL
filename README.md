@@ -45,7 +45,7 @@ LabBench-HL 研究如何让机器人逐步接手实验室工作，从接收任�
 
 ## 称量之后，机器人还要会做什么？
 
-**先验证指定位置的放置和取回。** 从[单桌小盒](docs/transfer/README.md)扩展到跨工位搬运。例如从称量区 A 拿起指定容器，送到混匀区 B。旁边的 C 即使空着也不能放错。第一版只验证放稳、松爪和退出，另测取回。后续再加入设备的门、托盘和运行状态。
+**单程取放与原件取回已有分开记录。** [观看低对比度下的原件取回](experiments/dry_handoff/v1/vision/return.mp4) · [两轮往返与误拒分析](experiments/dry_handoff/v1/README.md) · [样机选型](library/assemblies/dry-v1.md)。从[单桌小盒](docs/transfer/README.md)扩展到跨工位搬运时，还需验证设备入口、托盘锁止和允许取回的信号。
 
 | 后续研究场景 | 要拆开的动作 | 重点检查 |
 |---|---|---|
