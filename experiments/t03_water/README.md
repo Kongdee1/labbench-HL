@@ -2,7 +2,7 @@
 
 从 S1 来源杯吸水，横移到已放在固定天平上的 B1 烧杯，分配后读秤、补加、复核。[三维回放](water-station.html) 可直接用支持 WebGL 2 的本地浏览器打开。[正常流程视频](water-normal.mp4) 可离线观看。这里展示的是固定规则在简化模型中的行为，尚未运行 HL 搜索或实物实验。
 
-[观看方式](#watch) · [三组结果](#outcomes) · [模型边界](#limits) · [复现与来源](#sources)
+[新版三维回放](v2/water-station.html) · [回吸与废液试验](v2/README.md) · [观看方式](#watch) · [三组结果](#outcomes) · [模型边界](#limits) · [复现与来源](#sources)
 
 <a id="watch"></a>
 

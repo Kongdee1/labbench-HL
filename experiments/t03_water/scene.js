@@ -1,7 +1,7 @@
 import * as T from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 
-export function workcell(canvas) {
+export function workcell(canvas, withWaste=false) {
   const renderer = new T.WebGLRenderer({canvas, antialias:true,alpha:true,preserveDrawingBuffer:true});
   renderer.setPixelRatio(Math.min(1.75,window.devicePixelRatio));
   renderer.shadowMap.enabled=true;
@@ -123,9 +123,22 @@ export function workcell(canvas) {
     }
   }
   const source=beaker(-52,7,44,17),target=beaker(43,21,47,12);
+  let waste;
+  if(withWaste){
+    // W1 is outside the weighing pan. The amber collar marks the isolated drain.
+    cyl(scene,-11,1.9,0,14,2.6,graphite);
+    cyl(scene,-11,3.4,0,12.5,1.3,orange);
+    waste=beaker(-11,5,31,10);
+    ring(scene,-11,31,0,10.85,1.1,orange);
+    cyl(scene,-11,24,0,11.05,7,graphite,true);
+    ink(scene,-11,24,11.2,13,5.6,"W1","#ffbe78","#203746");
+    box(scene,-11,1.4,22,29,1.6,9,graphite,.7);
+    ink(scene,-11,2.27,22,26,5.6,"WASTE","#ffcf99",null,"bold",-Math.PI/2);
+  }
   const beads=Array.from({length:6},()=>mesh(scene,new T.SphereGeometry(1,18,12),mat(0x0293d2,.05,.18),0,0,0,false));
   const stain=mesh(scene,new T.SphereGeometry(1,24,16),orange,56,44,0);
   const views={
+    waste:[-11,33,0,.24,-.15,167],
     wide:[0,70,8,0.33,.16,428],
     source:[-52,37,0,.25,-.24,198],
     scale:[43,32,4,.18,.24,211],
@@ -144,10 +157,10 @@ export function workcell(canvas) {
     camera.lookAt(tx,ty,tz);
     head.position.set(f.tip[0],f.tip[2],-f.tip[1]);carriage.position.x=f.tip[0];
     for(const part of [rail,rod]){part.scale.y=(148-f.tip[2]-60)/76;part.position.y=60+part.scale.y*38}
-    source(f.water);target(f.inside);
+    source(f.water);target(f.inside);if(waste)waste(f.waste);
     let height=f.tool/(1000*Math.PI*4.46**2);
     tipFill.scale.y=Math.max(.01,height);tipFill.position.y=6+height/2;tipFill.visible=tipNose.visible=f.tool>0;
-    piston.position.y=7+height;shaft.scale.y=(32-piston.position.y)/12;shaft.position.y=(32+piston.position.y)/2;
+    piston.position.y=7+(f.stroke==null?height:Math.max(height,f.stroke/(1000*Math.PI*4.46**2)));shaft.scale.y=(32-piston.position.y)/12;shaft.position.y=(32+piston.position.y)/2;
     stain.visible=f.rim>0;stain.scale.set(1.45,Math.cbrt(f.rim/1000),1.6);
     beads.forEach((b,i)=>{
       const p=f.drops[i];b.visible=!!p;
