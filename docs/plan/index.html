@@ -114,7 +114,7 @@ summary span{width:30px}
 <header>
 <div class="meta"><span>LabBench-HL　/　系统规划</span><span>2027.01.01</span></div>
 <h1>从整室规划<span>到单件验证</span></h1>
-<p><a href="../architecture/mobile/index.html">打开移动工作台与整室交互总图</a>　·　<a href="../architecture/mobile/README.md#next">近期验收顺序</a></p>
+<p><a href="../architecture/mobile/index.html">打开移动工作台与整室交互总图</a>　·　<a href="../capabilities/index.html">97 项动作与工单回放</a>　·　<a href="../architecture/mobile/README.md#next">近期验收顺序</a></p>
 <figure><a href="../architecture/mobile/index.html"><img src="../architecture/mobile/room-v1.png" style="display:block;width:100%;height:auto" alt="一台移动工作台连接储存柜、大台、仪器与回收区"></a><figcaption>整室概念图，未按比例绘制。点击查看分区、工单和往返试算。下文保留单件到多层的验证顺序。</figcaption></figure>
 <p>长期目标是让机器人接手从收货、备料到结果归档与清场的日常工作。第一台样机建议从一只空盒开始。先检验程序能否送对、放稳、取回，再用同一套部件比较仿真与实物。</p>
 <p class="small">含单盒往返在内，<a href="../ROADMAP.md#scores">原装配 6 个冻结分项</a>中有 5 个通过仿真验收。<a href="../status/README.md#orders">自组龙门的 9 个分项</a>另列，重叠能力不累加。尚无整项通过最终评估的记录。</p>
@@ -198,7 +198,7 @@ summary span{width:30px}
 <ol>
 <li><b>单桌动作</b>独立判定空盒身份、释放、退出和同件取回。仿真与实物分开记录。</li>
 <li><b>设备交接</b>在目标座增加入口和锁止信号。分清已接收、已完成、允许取回，失联后不重复执行。</li>
-<li><b>计量工作站</b>串起送杯、虚拟水交付、称量和取回。独立复核来源、净量、损失和去向。</li>
+<li><b>计量工作站</b><a href="../t03/index.html#volume">移液按体积验收</a>，天平只用于校准。独立称量按质量验收。分开核对来源、接收器、损失和去向。</li>
 <li><b>多设备工单</b>为虚拟配液、模拟反应与检测关联任务、容器和结果。缺读数时保持待核。</li>
 <li><b>单层周转与扩建</b>按同一批工单比较等待、合格交付量、占地和人工干预。解决干涉后再评估多层。</li>
 <li><b>限定范围内无人值守</b>把补给、维护、回收和异常接管纳入班次记录，逐项说明还依赖哪些人工工作。</li>
@@ -208,6 +208,8 @@ summary span{width:30px}
 <details id="evidence" open>
 <summary><span>03</span>当前的仿真能证明什么？</summary>
 <dl>
+<dt>MO1　给定服务目标，模拟跨站归还</dt>
+<dd><a href="../../experiments/mobile_order/v1/README.md">程序改写后</a>正常完成 640/640 单，规定停机 1,024/1,024 单。单轴停靠、模拟读码和回执尚需替换为连续物理观测。</dd>
 <dt>DH1　单盒往返通过仿真初筛</dt>
 <dd><a href="../../experiments/dry_handoff/v1/vision/summary.csv">第二轮 h2</a> 标称、视觉和机械组各完成 30/30 次往返，占位时 30/30 次正确拒绝。额外低对比度组单列。</dd>
 <dt>T01　双件分拣已验证，遮挡仍会漏抓</dt>
@@ -235,7 +237,7 @@ summary span{width:30px}
 <summary><span>05</span>下一轮先交付哪三份记录？</summary>
 <ol>
 <li><b>系统与机械负责人</b>提交柜口、大台和仪器入口图，标出通道与检修空间，按同一批高峰工单比较移动台和固定短驳。</li>
-<li><b>视觉与评估负责人</b>交付同一空件跨站核验与取回记录。另行复查方销贴壁，登记<a href="../HL_COMPARISON.md#study">T02 三组仿真对照</a>。</li>
+<li><b>视觉与评估负责人</b>将模拟码串换成腕部图像，交付同一空件跨站核验与取回记录。另行复查方销贴壁，登记<a href="../HL_COMPARISON.md#study">T02 三组仿真对照</a>。</li>
 <li><b>设备与计量负责人</b>交付失联回放和<a href="../integration/mobile/README.md">归还与入账回执</a>，再提交<a href="../t03/MOBILE.md#study">移液整站判分草案</a>，核对重复动作和误放行。</li>
 </ol>
 <p>单盒任务的<a href="../../experiments/dry_handoff/v1/CONTROLS.md">原始对照</a>因协议错误淘汰，兼容性补测只供诊断。仿真达标后另行评审实物安全与授权。<a href="../../TODO.md#first">打开待办清单</a></p>

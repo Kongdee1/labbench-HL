@@ -4,7 +4,7 @@
 
 LabBench-HL 的长期目标是让自动化系统承担实验室的日常工作。系统接收带约束的工单，核对库存和设备，安排搬运、计量与处理，交付可追溯的结果，并处理归位、补给、回收和异常。每次扩大范围，都要说明仍由人承担的工作和接管条件。
 
-研究上，用随机物理仿真检验编程代理能否通过实验反馈改进显式控制程序。近期依据 [T01 分拣验证](../experiments/t01_validation/r5/README.md)复查遮挡漏抓，用[单盒往返验证](../experiments/dry_handoff/v1/README.md)准备模拟设备接入。[T03](t03/README.md)保留为首个正式称量课题，继续验证净交付与身份。各项分别判分。下一轮可用 [T02 对照方案](HL_COMPARISON.md#study)检验改写程序的增益。
+研究上，用随机物理仿真检验编程代理能否通过实验反馈改进显式控制程序。近期依据 [T01 分拣验证](../experiments/t01_validation/r5/README.md)复查遮挡漏抓，用[单盒往返验证](../experiments/dry_handoff/v1/README.md)准备模拟设备接入。[T03 移液](t03/VOLUME.md)以 µL 或 mL 指定交付量，天平只在校准侧工作。原[称量任务](t03/README.md)单独按质量验收。各项分别判分。下一轮可用 [T02 对照方案](HL_COMPARISON.md#study)检验改写程序的增益。
 
 [系统路线](ROADMAP.md) · [研究问题](#research) · [系统分工](#architecture) · [学习流程](#loop) · [交付边界](#limits) · [来源](#sources)
 
@@ -23,6 +23,8 @@ LabBench-HL 的长期目标是让自动化系统承担实验室的日常工作�
 <a id="architecture"></a>
 
 ## 谁负责哪些组件
+
+人或上层程序定义目的、限制和成功证据。执行层从[能力表](capabilities/README.md)中选择适用动作，满足前提才执行，缺证时停机或查询原动作。[空件工单](../experiments/mobile_order/v1/README.md)只实现其中 23 个离散命令，不能自行选实验目标。
 
 | 范围 | 责任与接口 |
 |---|---|

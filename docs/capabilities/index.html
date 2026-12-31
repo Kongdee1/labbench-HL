@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>从一张工单到 97 项机器人动作 · LabBench-HL</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <button id="menu" aria-controls="rail" aria-label="切换目录">☰</button>
+    <aside id="rail">
+      <a class="logo" href="../../README.md">LabBench-HL</a><small>全自动化实验室</small>
+      <nav>
+        <a href="#order">01　空件工单回放</a>
+        <a href="#library">02　工作能力表</a>
+        <a href="#results">03　学习对照</a>
+        <a href="#sources">04　依据与范围</a>
+      </nav>
+      <button id="expand">收起全部</button>
+      <footer>
+        <a href="actions.csv" download>下载完整表格 CSV ↓</a
+        ><a href="../architecture/mobile/index.html">交互式整室总图 ↗</a
+        ><a href="../t03/index.html#volume">移液与独立校准 ↗</a
+        ><a href="../participation/README.md">社区参与评估 ↗</a>
+      </footer>
+    </aside>
+    <main>
+      <article>
+        <header>
+          <div class="kicker"><span>LABBENCH–HL　 /　 动作与证据</span> <span>2027.01.01</span></div>
+          <h1>从一张工单到 <span>97 项动作</span></h1>
+          <p>
+            人指定目标和先后约束，程序选择可用站口，编排每次交接。先看一只空件怎样离柜、送检和归还，再查每个动作需要的证据。
+          </p>
+        </header>
+        <details id="order" open>
+          <summary>01　空件能否回到原位？</summary>
+          <div class="row">
+            <label
+              >工况
+              <select id="group"></select></label
+            ><label
+              >策略
+              <select id="version"></select></label
+            ><span id="outcome" aria-live="polite"></span>
+          </div>
+          <div id="orderInfo"></div>
+          <div class="route" id="route" aria-label="实际到过的站口"></div>
+          <div class="readout">
+            <div>
+              <div class="kicker" id="step"></div>
+              <h3 id="title"></h3>
+              <div id="message"></div>
+            </div>
+            <div>
+              <div class="kicker">异常时怎么办</div>
+              <p id="guard"></p>
+              <a id="jump" href="#library">查此动作</a>
+            </div>
+          </div>
+          <div class="scrub">
+            <button id="prev" aria-label="上一步">←</button>
+            <input id="seek" type="range" min="1" value="1" aria-label="回放步数" /><button
+              id="next"
+              aria-label="下一步"
+            >
+              →
+            </button>
+            <button id="key">下一处异常</button>
+          </div>
+          <div class="note" id="caption"></div>
+        </details>
+        <details id="library" open>
+          <summary>02　工作能力表</summary>
+          <p>
+            按单项证据梳理，每项可展开。工单回放只验证指令顺序和模拟信号，机构与视觉需各自验证。移液以 µL
+            交付，天平仅用于校准。按质量称量单独考核。
+          </p>
+          <div class="row filters">
+            <input type="search" id="search" placeholder="查动作、故障或编号" aria-label="搜索动作" />
+            <select id="category" aria-label="动作分类"></select>
+            <select id="status" aria-label="证据类型"></select
+            ><button id="clear">清空筛选</button>
+          </div>
+          <div id="count" aria-live="polite"></div>
+          <div id="rows"></div>
+        </details>
+        <details id="results" open>
+          <summary>03　改程序与增加重试有何差别？</summary>
+          <p>
+            每个条件按相同起点逐单配对。正常与外推列出完成数，故障列出正确停止数。每行可以回看一张对应工单。
+          </p>
+          <div class="scroll">
+            <table>
+              <thead id="cols"></thead>
+              <tbody id="scores"></tbody>
+            </table>
+          </div>
+          <p class="note">
+            分组复用基础地图，不可把总行数当作独立样本。见<a
+              href="../../experiments/mobile_order/v1/README.md"
+              >实验报告、失败记录与区间</a
+            >。
+          </p>
+        </details>
+        <details id="sources" open>
+          <summary>04　原件与使用范围</summary>
+          <p>
+            本页是离线记录查询。动作条目的证据来自不同装配与任务，不能合计为整机通过率。回放按登记协议取每组第一张验证单，支持同单切换策略。站点间采用直角距离，停靠只模拟单轴偏差，扫码和回执由仿真生成。
+          </p>
+          <p class="links">
+            <a href="README.md">分项与开源依据</a><a href="actions.csv">原表</a
+            ><a href="build.py">数据生成</a
+            ><a href="../../experiments/mobile_order/v1/PROTOCOL.md">预登记方案</a
+            ><a href="../../experiments/mobile_order/v1/API.md">动作接口</a
+            ><a href="../../experiments/mobile_order/v1/freeze.json">冻结清单</a
+            ><a href="../t03/VOLUME.md">体积验收</a>
+          </p>
+        </details>
+        <footer>LabBench-HL　·　仿真研究，未接入真实仪器</footer>
+      </article>
+    </main>
+    <script src="records.js"></script>
+    <script src="view.js"></script>
+  </body>
+</html>

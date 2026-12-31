@@ -1,0 +1,400 @@
+:root {
+  --paper: #f5f6f9;
+  --ink: #242633;
+  --soft: #565e72;
+  --line: #bdc1cd;
+  --red: #a6473b;
+  --title: 'Songti SC', 'Source Han Serif SC', serif;
+  --rail: 226px;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font:
+    17px/1.75 'PingFang SC',
+    'Source Han Sans SC',
+    sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  font-variant-numeric: tabular-nums;
+}
+h1,
+h3,
+.logo,
+summary {
+  font-family: var(--title);
+  line-height: 1.36;
+  font-weight: 600;
+}
+h1 {
+  font-size: 48px;
+  margin: 16px 0;
+}
+h1 span {
+  white-space: nowrap;
+}
+h3 {
+  font-size: 22px;
+  margin: 8px 0;
+}
+p {
+  max-width: 42em;
+  margin: 0 0 1em;
+}
+a,
+button.link {
+  color: var(--red);
+  text-underline-offset: 4px;
+}
+a:hover {
+  color: var(--ink);
+}
+input,
+select,
+button {
+  font: inherit;
+  color: inherit;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 5px 10px;
+  border-radius: 4px;
+  min-width: 0;
+  accent-color: var(--red);
+}
+button,
+summary,
+select,
+input[type='range'] {
+  cursor: pointer;
+}
+button:hover:not(:disabled),
+button:focus-visible {
+  border-color: var(--red);
+  color: var(--red);
+}
+button:disabled {
+  opacity: 0.4;
+  cursor: auto;
+}
+main {
+  margin-left: var(--rail);
+  padding: 32px 5% 60px;
+}
+article {
+  max-width: 1060px;
+  margin: auto;
+}
+aside {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 2;
+  width: var(--rail);
+  padding: 37px 20px 24px 25px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--line);
+  overflow: auto;
+  background: var(--paper);
+}
+.logo {
+  color: var(--ink);
+  font-size: 21px;
+  text-decoration: none;
+}
+aside nav {
+  margin: 42px 0 30px;
+}
+aside a {
+  display: block;
+  margin: 9px 0;
+}
+aside nav a {
+  font-size: 15px;
+  margin: 0;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  color: var(--soft);
+}
+aside nav a:first-child {
+  border-top: 1px solid var(--line);
+}
+aside nav a[aria-current] {
+  color: var(--red);
+  font-weight: 600;
+}
+aside footer {
+  margin-top: auto;
+}
+#menu {
+  position: fixed;
+  z-index: 3;
+  left: calc(var(--rail) - 42px);
+  top: 43px;
+  border: 0;
+  padding: 0 6px;
+}
+.hide aside {
+  display: none;
+}
+.hide main {
+  margin-left: 0;
+}
+.hide #menu {
+  left: 8px;
+}
+details {
+  border-top: 1px solid var(--line);
+  padding: 0 0 24px;
+  margin: 12px 0 0;
+  scroll-margin-top: 18px;
+}
+summary {
+  display: flex;
+  font-size: 26px;
+  padding: 18px 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary:after {
+  content: '+';
+  color: var(--soft);
+}
+details[open] > summary:after {
+  content: '−';
+}
+details:not([open]) {
+  padding: 0;
+}
+.kicker,
+.row,
+.route,
+.scrub {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.kicker,
+footer,
+small,
+.note,
+#expand,
+#count,
+.links,
+#jump {
+  font-size: 14px;
+  color: var(--soft);
+}
+#jump {
+  color: var(--red);
+}
+.kicker {
+  justify-content: space-between;
+  letter-spacing: 0.045em;
+}
+#outcome {
+  margin-left: auto;
+  font-weight: 600;
+}
+#orderInfo {
+  margin: 16px 0 8px;
+  color: var(--soft);
+}
+.route {
+  padding: 8px 0 23px;
+  gap: 8px;
+}
+.route span {
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.route b {
+  font-weight: 400;
+  color: var(--soft);
+}
+.route .now {
+  background: var(--ink);
+  color: var(--paper);
+}
+.readout {
+  min-height: 163px;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 22px;
+  padding: 16px 20px;
+  border-block: 1px solid var(--line);
+  background: #fff;
+}
+.readout p {
+  margin: 7px 0 0;
+}
+.scrub {
+  margin: 17px 0 12px;
+  flex-wrap: nowrap;
+}
+.scrub input {
+  flex: 1;
+  padding: 0;
+}
+.scrub button {
+  white-space: nowrap;
+}
+.filters input {
+  flex: 1;
+  min-width: 170px;
+}
+#count {
+  margin: 16px 0;
+}
+#rows details {
+  padding: 0;
+  margin: 0;
+}
+#rows summary {
+  font: inherit;
+  font-size: 16px;
+  display: grid;
+  grid-template-columns: 90px 1.6fr 1fr 92px 14px;
+  padding: 12px 0;
+}
+#rows summary span {
+  color: var(--soft);
+  font-size: 14px;
+}
+#rows details[open] summary {
+  color: var(--red);
+}
+dl {
+  margin: 0;
+  padding: 8px 12px 15px;
+  background: white;
+  display: grid;
+  grid-template-columns: 5em 1fr;
+  gap: 6px 14px;
+  font-size: 16px;
+}
+dt {
+  color: var(--soft);
+}
+dd {
+  margin: 0;
+}
+.scroll {
+  overflow: auto;
+}
+table {
+  width: 100%;
+  text-align: right;
+  border-collapse: collapse;
+  white-space: nowrap;
+  margin-bottom: 14px;
+}
+td,
+th {
+  border-bottom: 1px solid var(--line);
+  padding: 7px 12px;
+}
+td:first-child,
+th:first-child {
+  text-align: left;
+  padding-left: 0;
+}
+.link {
+  border: none;
+  text-decoration: underline;
+  padding: 0;
+}
+.links a {
+  display: inline-block;
+  margin-right: 18px;
+}
+@media (max-width: 960px) {
+  main {
+    margin: 0;
+    padding: 50px 5%;
+  }
+  #menu,
+  .hide #menu {
+    left: 10px;
+    top: 8px;
+    border: 1px solid var(--line);
+  }
+  aside {
+    padding-top: 50px;
+    box-shadow: 0 0 0 100vw #24263333;
+  }
+  details {
+    scroll-margin-top: 45px;
+  }
+}
+@media (max-width: 700px) {
+  body {
+    font-size: 16px;
+  }
+  h1 {
+    font-size: 32px;
+  }
+  summary {
+    font-size: 22px;
+  }
+  .readout {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    padding: 12px;
+  }
+  .kicker,
+  .route,
+  .scrub,
+  .row {
+    gap: 6px;
+  }
+  .kicker {
+    font-size: 12px;
+  }
+  .route span {
+    padding: 3px 6px;
+    font-size: 14px;
+  }
+  #outcome {
+    margin-left: 0;
+    width: 100%;
+  }
+  .filters input {
+    flex-basis: 100%;
+  }
+  .filters select {
+    max-width: 100%;
+  }
+  #rows summary {
+    grid-template-columns: 62px 1fr 60px 13px;
+    font-size: 15px;
+  }
+  #rows summary span:nth-child(3) {
+    display: none;
+  }
+  #rows summary span {
+    font-size: 12px;
+  }
+  dl {
+    font-size: 15px;
+    grid-template-columns: 4em 1fr;
+    gap: 4px 8px;
+  }
+  input,
+  button,
+  select {
+    padding: 4px 6px;
+  }
+  .scrub button {
+    font-size: 14px;
+  }
+}

@@ -1,5 +1,7 @@
 # LabBench-HL 实验与回放索引
 
+[MO1 空件编排](mobile_order/v1/README.md)比较单纯增加重试与改写决策逻辑。可查[逐步回放与能力表](../docs/capabilities/index.html)、[体积校准接口示例](../docs/t03/VOLUME.md#example)及[英文复现说明](mobile_order/v1/REPRODUCE.md)。
+
 [阶段总报告与下一轮计划](../docs/status/README.md)统一列出 P0–P2 的能力边界、工单和未完成项。运行 `.venv/bin/python -m experiments.status` 可复核归档。
 
 本目录归档可复核的实验方案、数据和报告。[任务进度表](../docs/ROADMAP.md#scores)汇总各项学习与仿真验收结果。开发、验证和演示记录分开阅读，日常运行输出留在 [results](../results/README.md)。

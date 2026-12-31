@@ -1,5 +1,7 @@
 # LabBench-HL 文档目录
 
+**[97 项能力与工单回放](capabilities/index.html) · [按动作查验收要求](capabilities/README.md) · [移液体积与校准](t03/VOLUME.md) · [参与翁家翌的 HL 社区](participation/README.md)**
+
 **[全自动化实验室总图](architecture/mobile/index.html) · [移动工作台和整室规划](architecture/mobile/README.md) · [耗材与移液](t03/MOBILE.md) · [外部结果接口](integration/mobile/README.md)**
 
 [阶段总报告与下一轮计划](status/README.md)统一列出 P0–P2 的能力边界、工单和未完成项。运行 `.venv/bin/python -m experiments.status` 可复核归档。
@@ -14,6 +16,7 @@
 
 | 任务 | 设计与操作 | 实验记录 |
 |---|---|---|
+| 空件跨站自动编排 | [能力表 CSV](capabilities/actions.csv) · [工单目标](../experiments/mobile_order/order.json) | [MO1 冻结验证](../experiments/mobile_order/v1/README.md) · [英文复现说明](../experiments/mobile_order/v1/REPRODUCE.md) |
 | 移动工作台与整室 | [分区、视觉与路线](architecture/mobile/README.md) · [交互图](architecture/mobile/index.html) | [验证范围](architecture/mobile/README.md#evidence) · [下一轮优先级](architecture/mobile/README.md#next) |
 | 首台样机与启发式学习 | [选择理由与三组对照](transfer/README.md) · [同部件装配表](../library/assemblies/dry-v0.csv) · [仿真装配](../library/assemblies/dry-v1.md) | [DH1 往返预案](../experiments/dry_handoff/v1/PROTOCOL.md) · [复验报告](../experiments/dry_handoff/v1/README.md#results) · [验收待办](../TODO.md#first) |
 | 部件、耗材、试剂瓶 | [STD-01 比选与验收](../library/standards/README.md) | [复核队列](../library/standards/review.csv)，尚无采购定型 |
