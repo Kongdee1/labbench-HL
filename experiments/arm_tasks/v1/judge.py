@@ -39,7 +39,9 @@ class Audit:
         self.carry = False
         self.lift = 0
         self.extent = False
-        self.peak = 0
+        self.contact_count = 0
+        self.closed = False
+        self.stowed = set()
         self.sites = stations(task)
         self.returned = 0
         self.dt = m.opt.timestep
@@ -85,6 +87,7 @@ class Audit:
                     support.add(self.names[g])
         self.support = support
         self.grasped = len(fingers) == 2
+        self.contact_count = len(fingers)
         if self.task == "change":
             for i in (0, 1):
                 if d.eq_active[i]:
@@ -147,6 +150,11 @@ class Audit:
                 self.lift = 0
                 self.clear = False
         if event == "rest":
+            require(
+                self.carry is False
+                and move.target == self.sites[int(self.destination[4:])],
+                "wrong_destination",
+            )
             row.update(
                 error_mm=round(error(self.item, move.target), 4),
                 offset_mm=(self.item.xpos * 1000 - move.target).round(4).tolist(),
@@ -159,7 +167,11 @@ class Audit:
             self.returned += 1
             self.stable = 0
         if event == "extent":
-            pos = angle(self.item) if task == "invert" else travel(d, task)
+            pos = (
+                math.degrees(math.acos(np.clip(self.item.xmat[8], -1, 1)))
+                if task == "invert"
+                else travel(d, task)
+            )
             row["extent"] = round(pos, 4)
             require(
                 pos >= dict(drawer=120, door=55, screw=110, lid=90, invert=175)[task],
@@ -177,7 +189,8 @@ class Audit:
                 self.extent and abs(pos) <= (2 if task == "drawer" else 3), "not_closed"
             )
             if move.label == "withdraw":
-                require(not self.grasped, "attached")
+                require(self.contact_count == 0, "attached")
+                self.closed = True
         if task == "change":
             i = move.target[0]
             row["id"] = i
@@ -197,6 +210,7 @@ class Audit:
                         "tool_park",
                     )
                 self.returned += 1
+                self.stowed.add(i)
 
     def finish(self):
         if self.task in FREE or self.task == "change":
@@ -208,4 +222,16 @@ class Audit:
         if self.task in ("drawer", "door", "lid", "screw", "invert"):
             require(self.extent, "not_opened")
         if self.task == "change":
-            require(self.proofs == 4, "no_proof")
+            require(self.proofs == 4 and self.stowed == {0, 1}, "no_proof")
+        if self.task in ("drawer", "door", "lid", "screw"):
+            require(self.closed, "no_withdrawal")
+
+    def release(self):
+        if self.task in FREE:
+            actual = self.item.xpos * 1000
+            goal = self.sites[int(self.destination[4:])]
+            require(
+                self.grasped and np.linalg.norm(actual - goal) <= 3,
+                "release_off_target",
+            )
+        self.carry = False

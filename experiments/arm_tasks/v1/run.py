@@ -47,6 +47,12 @@ def run(task, seed=0, baseline=False, dt=0.001, fault="", frames=None):
     audit = Audit(m, d, task)
     phases = []
     peak = 0.0
+    torque = 0.0
+    if fault == "out_of_reach":
+        if not path.solutions(task, (1700.0, 600.0, 300.0), 0):
+            fault_code = "travel"
+        else:
+            raise RuntimeError("unexpected reach")
     step = 0
     reason = "ok"
     speed = np.radians(path.SPEC["joint_speed_max_deg_s"])
@@ -62,6 +68,8 @@ def run(task, seed=0, baseline=False, dt=0.001, fault="", frames=None):
             mass_g=900 if fault == "overload" else 50,
         )
         require(state == "ok", state)
+        if fault == "out_of_reach":
+            raise Stop(fault_code)
         for b, refs, gap, hold in path.segments(task, baseline, dt):
             phases.append(b.label)
             if step == 0:
@@ -69,7 +77,7 @@ def run(task, seed=0, baseline=False, dt=0.001, fault="", frames=None):
                 if task != "change":
                     d.qpos[6:8] = gap[0]
             if b.label in ("open", "release"):
-                audit.carry = False
+                audit.release()
             vel = np.diff(refs, axis=0) / dt
             require(
                 np.all(abs(vel) <= speed + 1e-8) and np.all(abs(refs) <= bounds),
@@ -81,6 +89,8 @@ def run(task, seed=0, baseline=False, dt=0.001, fault="", frames=None):
                 "jaw_limit",
             )
             for k in range(len(vel) + hold):
+                if fault == "interrupt" and step >= round(0.4 / dt):
+                    raise Stop("estop")
                 j = min(k, len(vel))
                 d.qpos[:6] = refs[j]
                 d.qvel[:6] = vel[j] if k < len(vel) else 0
@@ -92,24 +102,28 @@ def run(task, seed=0, baseline=False, dt=0.001, fault="", frames=None):
                 d.qfrc_applied[:6] = d.qfrc_bias[:6]
                 mj.mj_step2(m, d)
                 step += 1
+                torque = max(torque, abs(d.qfrc_constraint[5]))
                 if d.time > 120:
                     raise Stop("timeout")
                 if task != "change":
                     peak = max(peak, abs(d.actuator_force[0]), abs(d.actuator_force[1]))
                     require(peak <= 6.0001, "force")
                 audit.step(b, k >= len(vel))
-                if step % 20 == 0:
+                if step % 20 == 0 or step == 1:
                     require(
                         not d.warning.number.any() and np.isfinite(d.qpos).all(),
                         "solver",
                     )
-                    if frames is not None:
+                    if frames is not None and (
+                        step == 1 or step % round(0.08 / dt) == 0
+                    ):
                         frames.append(
                             dict(
                                 t=round(d.time, 4),
                                 phase=b.label,
-                                xyz=d.xpos.copy().round(6).tolist(),
-                                quat=d.xquat.copy().round(6).tolist(),
+                                xyz=(1000 * d.geom_xpos).round(2).tolist(),
+                                rotation=d.geom_xmat.round(5).tolist(),
+                                active=d.eq_active.tolist(),
                             )
                         )
             if b.event == "grasp":
@@ -135,6 +149,7 @@ def run(task, seed=0, baseline=False, dt=0.001, fault="", frames=None):
         reason=reason,
         steps=step,
         seconds=round(d.time, 4),
+        peak_q6_constraint_Nm=round(float(torque), 6),
         peak_finger_N=round(float(peak), 4),
         phases=phases,
         events=audit.events,
