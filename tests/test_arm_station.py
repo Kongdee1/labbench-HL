@@ -147,3 +147,73 @@ def test_transport_stress(rows):
     assert not policy.transport_permit(False, 0, 500, 0.9982)
     assert not policy.transport_permit(True, 1.1, 500, 0.9982)
     assert not policy.transport_permit(True, 0, 51000, 0.9982)
+
+
+def test_serial_regression_and_new_jobs():
+    from experiments.arm_station.v1.series import recheck
+
+    folder = HERE / "series"
+    old = study.read(folder / "validation")
+    assert sum(r["closed"] for r in old) == 11
+    assert len([r for r in old if not r["ok"] and r["stop"] == "P1"]) == 6
+    for regression, name in ((True, "regression"), (False, "recheck")):
+        rows = study.read(folder / name)
+        assert [r["job"] for r in rows] == recheck.jobs(regression)
+        assert all(r["ok"] for r in rows)
+        assert sum(r["closed"] for r in rows) == (7 if regression else 18)
+    assert set(j[5] for j in recheck.jobs(False)).isdisjoint(j["job"][5] for j in old)
+    swapped = next(
+        x["stages"]["P1"]["result"]["stages"] for x in rows if x["job"][2] == "swap"
+    )
+    assert recheck.home(swapped)
+    swapped["return"]["dest"] = 0
+    assert not recheck.home(swapped)
+
+
+def test_repetition_and_bias():
+    from experiments.arm_station.v1.trace import study as trace
+
+    folder = HERE / "trace/validation"
+    results = json.loads((folder / "levels.json").read_text())
+    points = {r["mg"]: r for r in results["levels"]}
+    assert points[0]["new"] <= 10 and points[0.003]["new"] >= 990
+    assert points[0.003]["old"] == results["rejected_with_bias"] == 0
+    packets = trace.samples(123, "new", 0)
+    assert trace.classify(packets[:-1], "new") == "incomplete"
+    packets[10]["certified"] = False
+    assert trace.classify(packets, "new") == "evidence"
+    rows = study.read(folder)
+    assert len(rows) == 6 and all(study.status(r) for r in rows)
+    assert sum(r["closed"] for r in rows) == 3
+
+
+def test_integrated_release_and_faults():
+    from experiments.arm_station.v1.integrated import study as full
+
+    folder = HERE / "integrated/validation"
+    rows = study.read(folder)
+    meta = json.loads((folder / "meta.json").read_text())
+    assert meta["extra"] == {
+        str(p.relative_to(study.ROOT)): study.base.digest(p) for p in full.FILES
+    }
+    assert meta["jobs"] == full.jobs() == [x["job"] for x in rows]
+    assert len(rows) == 43 and all(
+        x["verified"] and x["ok"] and full.audit(x) for x in rows
+    )
+    assert Counter(x["job"][4] for x in rows if x["closed"]) == {
+        "normal": 18,
+        "trace": 3,
+    }
+    assert Counter(x["stop"] for x in rows if not x["closed"]) == {
+        "liquid": 21,
+        "P1": 1,
+    }
+    assert {x["job"][4] for x in rows if x["stop"] == "liquid"} == set(orders.FAULTS)
+    row = deepcopy(rows[0])
+    screen = next(e for e in row["stages"]["liquid"]["log"] if e["action"] == "screen")
+    screen["clean"]["samples"][0]["batch"][-1]["used"] = True
+    assert not full.audit(row)
+    door = next(x for x in rows if x["stop"] == "P1")
+    assert "liquid" not in door["stages"]
+    door["stages"]["liquid"] = rows[0]["stages"]["liquid"]
+    assert not full.audit(door)
