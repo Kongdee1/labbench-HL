@@ -1,0 +1,22 @@
+{
+  "hashes": {
+    "p3/PROTOCOL.md": "294c27db77b821981f4c6d4c72ca706739b31d34fdf81aa65f224a337d57a319",
+    "p3/metrology.py": "79ff1944d574ba0b03e3110d2d160ffcdd176fb30354e589b9123ac63c83353a",
+    "p3/microscope.py": "e1b227043e71a49b35291613117a0885175c0f0fd945fefc8749fcc9acbbac11",
+    "p3/experiment.py": "6f8180fa5c2a8c6bebe4c649e86d83dc9bb1c91ac85527d9892be0b004634ecd",
+    "p3/development.csv.gz": "b5e40e402f4ff324ce88431692c8a3b7e198a7f4b771d64d3ad9e832483de2a7",
+    "p3/development.json": "e7f787ed9c246a5b7a96418f4ce7637f0e4d8e1b1db023136e1e094048e70caa",
+    "p2/zero-freeze.json": "908ca6f94912a0327aca58c8eff0e5728eba73bf44a783a48ad45bb0a05011a5"
+  },
+  "reserve": 200,
+  "policy_bytes": {
+    "panel.py": 939,
+    "zero.py": 809,
+    "vision.py": 971,
+    "control.py": 2637,
+    "metrology.py": 2995
+  },
+  "python": "3.13.5",
+  "numpy": "2.6.0",
+  "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O"
+}
