@@ -1,0 +1,52 @@
+{
+  "root": "P3-ca09a7707a5963f185338aa9d3ebd209",
+  "test": {
+    "water": 5000,
+    "slow": 5000,
+    "beads": 5000,
+    "bursts": 5000,
+    "shift": 5000
+  },
+  "faults": {
+    "main": 200,
+    "both": 200,
+    "all": 5000,
+    "blank": 200,
+    "rim": 200,
+    "wrong": 200,
+    "bias5": 200,
+    "bias10": 200,
+    "bias20": 200,
+    "bias40": 200,
+    "bias80": 200,
+    "occluded": 200,
+    "scale": 200,
+    "all_beads": 200,
+    "late5": 5000,
+    "late10": 5000,
+    "late20": 200,
+    "late120": 5000,
+    "pulse2_5": 500,
+    "pulse2_10": 500,
+    "pulse3_5": 500,
+    "pulse3_10": 500,
+    "beads5": 500,
+    "beads10": 500,
+    "late1": 200,
+    "late2": 200,
+    "late3": 200,
+    "late4": 200,
+    "missing": 200,
+    "blocked": 200,
+    "miscal": 200,
+    "combined": 200,
+    "correlated_water": 200,
+    "correlated_beads": 200
+  },
+  "arms": [
+    "p21",
+    "nominal",
+    "p3"
+  ],
+  "freeze": "53c4d2a1b8c871e24b7ed8f9ac0928b4c70c1c7bc9244eecb8ac6be15a430137"
+}
