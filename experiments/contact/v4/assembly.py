@@ -321,7 +321,18 @@ class Cell:
                 GOLD,
                 "carrier",
             )
-        self.add("guide", box(0, 41.25, base + 140, 32, 13.5, 86, 2), TEAL, "float")
+        # Capture the rail on both sides. The brake block is an envelope only.
+        # A holding brake or equivalent is necessary after thread disengagement.
+        for side in (-1, 1):
+            self.add(
+                "rail_cheek" + str(side),
+                box(side * 17, 54.25, base + 140, 5, 12.5, 76),
+                TEAL,
+                "float",
+            )
+        self.add("carriage_back", box(0, 62.75, base + 140, 39, 4.5, 76), TEAL, "float")
+        self.add("brake", box(0, 69, base + 140, 26, 8, 30, 1), NAVY, "float")
+        self.add("guide", box(0, 41.25, base + 140, 39, 13.5, 86, 2), TEAL, "float")
         self.add(
             "EHMD_upper",
             box(0, 3.25, base + 102.6 + 56.5, 56, 62.5, 113, 6),
