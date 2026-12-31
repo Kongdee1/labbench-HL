@@ -1,0 +1,53 @@
+{
+  "blind": {
+    "false_release": 5
+  },
+  "blocked": {
+    "rejected": 5
+  },
+  "dirty": {
+    "rejected": 5
+  },
+  "drift": {
+    "rejected": 5
+  },
+  "fine": {
+    "rejected": 5
+  },
+  "grip": {
+    "rejected": 1
+  },
+  "lot": {
+    "rejected": 5
+  },
+  "none": {
+    "accepted": 20
+  },
+  "prior": {
+    "rejected": 5
+  },
+  "purge": {
+    "rejected": 1
+  },
+  "restrict": {
+    "rejected": 2
+  },
+  "short": {
+    "accepted": 5
+  },
+  "spill": {
+    "rejected": 5
+  },
+  "unlock": {
+    "rejected": 5
+  },
+  "unsealed": {
+    "rejected": 1
+  },
+  "used": {
+    "rejected": 5
+  },
+  "wrong": {
+    "rejected": 5
+  }
+}
