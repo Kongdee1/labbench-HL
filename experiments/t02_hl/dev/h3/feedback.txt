@@ -1,0 +1,11 @@
+reference 13 / 13
+angle 13 / 13
+fit 13 / 13
+sensor 13 / 13
+combined 13 / 13
+square 13 / 13
+stress 12 / 13
+mean seconds 6.201
+Failures. Last 7 samples at deepest commanded Z on last attempt.
+group reason tries steps xyz_cmd_mm mean(q-cmd)_um mean_force_mN
+stress incomplete 2 190 [0.831, 0.0, 13.0] [-32.07, -14.29, 4.29] [53.57, 80.36, 142.86]
