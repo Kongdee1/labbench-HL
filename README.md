@@ -1,0 +1,72 @@
+# LabBench-HL · T01 实验工作台
+
+LabBench-HL 研究如何通过仿真实验改进机器人控制程序。M0 和 M1 提供可复现的 MuJoCo 桌面工作台，可手动移动 XYZ 机械手、开合平行夹指并查看接触。当前只验证物理与接口，尚无自动分拣策略或正式任务成绩。
+
+[启动工作台](#start) · [键盘操作](#keys) · [验证与复现](#check) · [项目资料](#docs)
+
+![正面相机显示桌面上方的龙门和夹指，左侧有橙色样品瓶和青色方块，右侧有对应颜色的双槽样品架](assets/t01.png)
+
+图中两件样品已经落稳，夹指仍位于中央。来源为 [T01 原始仿真帧](assets/t01.png)，开发种子 42，仿真时间 0.5 s，未裁切。
+
+<a id="start"></a>
+
+## 如何在 Apple Silicon 上启动
+
+在仓库根目录运行。已验证环境为 macOS arm64 和 Python 3.13.5。窗口及 RGB 需要图形会话与 OpenGL，物理步进可关闭图像。当前工作区已安装时只需执行最后一行。
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -c configs/requirements-macos-arm64.txt -e '.[test]'
+.venv/bin/python -m pip check
+.venv/bin/labbench --seed 42
+```
+
+其他平台可在独立虚拟环境执行 `.venv/bin/python -m pip install -e '.[test]'` 让安装器选择依赖。仅本机锁定组合经过验证。
+
+<a id="keys"></a>
+
+## 如何操作夹爪
+
+先在高处对齐物体，再下移和闭合夹指。窗口左上角显示仿真时间、位置和开度，单位为秒和毫米。切换视角可检查深度。关闭窗口或按 Esc 退出。
+
+| 按键 | 操作 |
+|---|---|
+| A / D | 左移 / 右移 |
+| S / W | 向前 / 向后 |
+| Q / E | 下降 / 上升 |
+| J / K | 闭合 / 张开 |
+| Tab / R | 切换视角 / 重置同一场景 |
+
+<a id="check"></a>
+
+## 如何验证与复现
+
+以下命令分别运行测试、短时启动窗口、保存 RGB 图和记录重力诊断。诊断需在有提交历史的 Git 工作区运行。为另一次记录指定新文件名可保留原件。
+
+```sh
+.venv/bin/python -m pytest -q
+.venv/bin/labbench --seed 42 --frames 10
+.venv/bin/labbench --seed 42 --snapshot results/t01-42.png
+.venv/bin/python scripts/check_m1.py > results/physics-$(date -u +%Y%m%dT%H%M%SZ).json
+```
+
+下面的例子仅推进一个控制周期，省略图像。启用 RGB 时使用 `Workcell()`。
+
+```python
+from labbench.api import Action
+from labbench.sim import Workcell
+
+with Workcell(rgb=False) as env:
+    observation = env.reset(seed=42)
+    observation = env.step(Action(x=0.02, y=0.0, z=0.10, gap=0.07))
+    print(observation.time_s, observation.joints_m)
+```
+
+<a id="docs"></a>
+
+## 项目资料与来源
+
+- [PROJECT_SPEC.md](docs/PROJECT_SPEC.md) 概述研究目标、开发流程与当前边界。[ROADMAP.md](docs/ROADMAP.md) 列出验收标准和下一阶段。
+- [BENCHMARK.md](docs/BENCHMARK.md) 说明 T01 开发场景和轨道隔离。[HARDWARE_SPEC.md](docs/HARDWARE_SPEC.md) 给出单位、坐标、限位和实物授权条件。
+- [REFERENCES.md](docs/REFERENCES.md) 列出上游源码、许可与依赖。[PROJECT_BRIEF.md](docs/sources/PROJECT_BRIEF.md) 是原始需求存档。[AGENTS.md](AGENTS.md) 规定研究边界。
+- [requirements-macos-arm64.txt](configs/requirements-macos-arm64.txt) 锁定本机依赖。[development.toml](labbench/development.toml) 设置公开场景分布。[实验记录](experiments/) 保存已审阅的诊断。
