@@ -1,0 +1,43 @@
+{
+  "version": "arm-v1",
+  "simulation_only": true,
+  "arm": "../instruments/ur12e-v1.json",
+  "shared": "bench-v1.json",
+  "optional_rail": {
+    "name": "Ewellix SLIDEKIT 2.0",
+    "axis": "X",
+    "max_catalog_stroke_mm": 3000,
+    "source": "https://www.universal-robots.com/marketplace/products/01tP40000071NNMIA2/"
+  },
+  "design": {
+    "tool": "flat",
+    "adapter_mm": 20,
+    "adapter_g": 125,
+    "empty_box_g": 50,
+    "box_extent_below_tip_mm": 8,
+    "tool_xy_margin_mm": 80,
+    "tool_z_margin_mm": 20,
+    "step_mm": 25,
+    "min_shoulder_radius_mm": 50,
+    "singularity_margin_deg": 5,
+    "max_sample_joint_delta_deg": 15
+  },
+  "layout": {
+    "base_z_mm": 0,
+    "station_y_mm": 600,
+    "station_z_mm": 12,
+    "low_transfer_z_mm": 160,
+    "high_transfer_z_mm": 380,
+    "side_entry_mm": [[0,730,240],[0,850,240]],
+    "obstacle_xyz_size_mm": [-400,600,0,200,200,260],
+    "stations": ["A","B","C"],
+    "visit": ["A","B","C","B","A"]
+  },
+  "cases": {
+    "near": {"pitch_mm":800,"rail_half_mm":0,"high":false,"obstacle":false},
+    "blocked": {"pitch_mm":800,"rail_half_mm":0,"high":false,"obstacle":true},
+    "raised": {"pitch_mm":800,"rail_half_mm":0,"high":true,"obstacle":true},
+    "wide": {"pitch_mm":1400,"rail_half_mm":0,"high":false,"obstacle":false},
+    "slide": {"pitch_mm":1400,"rail_half_mm":600,"high":false,"obstacle":false}
+  }
+}
