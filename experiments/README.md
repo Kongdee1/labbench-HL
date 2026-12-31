@@ -8,6 +8,8 @@
 
 ## T03 称量与分配
 
+[T03-P3 毫克级视觉计量](t03_precision/p3/README.md)验证 +5 和 +10 mg 迟发偏差、料面分辨率及密度标定失准。[五页报告](t03_precision/p3/output/pdf/T03-P3.pdf) · [18 个逐帧回放](t03_precision/p3/index.html) · [同帧测量对照](t03_precision/p3/matched.json)
+
 [T03-P2.1 间歇给料与独立视觉](t03_precision/p2/README.md)验证空杯零点、出料控制和三路共偏故障。[五页报告](t03_precision/p2/output/pdf/T03-P2.pdf) · [19 个双画面回放](t03_precision/p2/index.html) · [追加验证](t03_precision/p2/zero-metrics.json)
 
 [T03-P1 自适应精度报告](t03_precision/README.md)单独检验水样和惰性颗粒的分配与复核。[PDF](t03_precision/output/pdf/T03-P1.pdf) · [逐帧读表](t03_precision/index.html) · [冻结清单](t03_precision/freeze.json) · [配对结果](t03_precision/archive/test.csv.gz)

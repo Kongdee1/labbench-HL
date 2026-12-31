@@ -2,7 +2,9 @@
 
 2026-12-31，在已装料、已去皮、固定接收杯的模型中，冻结程序 A4 达到 **99.864%** 合格率。目标质量允许误差为 ±0.2%。全部 34 次失败都集中在间歇颗粒组，该组单侧 99% 置信下界为 **98.9974%**。本次没有进行实物试验。
 
-[查看新版 T03-P2.1 及独立视觉故障测试](p2/README.md) · [新版 PDF](p2/output/pdf/T03-P2.pdf) · [新版交互回放](p2/index.html)
+[最新 T03-P3 毫克级视觉计量](p3/README.md) · [最新 PDF](p3/output/pdf/T03-P3.pdf) · [最新交互回放](p3/index.html)
+
+[T03-P2.1 及独立视觉故障测试](p2/README.md) · [P2 PDF](p2/output/pdf/T03-P2.pdf) · [P2 交互回放](p2/index.html)
 
 **[五页报告 PDF](output/pdf/T03-P1.pdf)** · **[离线交互报告与 14 个逐帧案例](index.html)** · [六个问题](#claims) · [结果](#results) · [复现](#reproduce) · [来源](#source)
 

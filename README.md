@@ -8,11 +8,17 @@ LabBench-HL 研究怎样用实验反馈改进机器人控制程序。当前主�
 
 ## 自适应称量与分配测试
 
-**[最新五页报告](experiments/t03_precision/p2/output/pdf/T03-P2.pdf)** · [双画面回放与故障对照](experiments/t03_precision/p2/index.html) · [T03-P2.1 源码、数据与复现](experiments/t03_precision/p2/README.md)
+**[最新五页报告](experiments/t03_precision/p3/output/pdf/T03-P3.pdf)** · [18 个计量回放](experiments/t03_precision/p3/index.html) · [T03-P3 源码、数据与复现](experiments/t03_precision/p3/README.md)
+
+T03-P3 在分配仿真中合格 24,994/25,000 次，五组单侧 99% 置信下界最低为 99.7088%。加入高分辨率料面图和同批密度标定后，三路仪表出料后同时偏高 +5、+10 mg 时各拒绝 5,000/5,000 次。标定本身失准时仍可能误放行。
+
+### T03-P2.1
+
+**[五页报告](experiments/t03_precision/p2/output/pdf/T03-P2.pdf)** · [双画面回放与故障对照](experiments/t03_precision/p2/index.html) · [T03-P2.1 源码、数据与复现](experiments/t03_precision/p2/README.md)
 
 T03-P2.1 在分配仿真中通过 24,998/25,000 次，间歇颗粒组的单侧 99% 下界为 99.8320%。三路仪表出料后同偏 +120 mg 时，杯侧视觉拒绝了全部 5,000 次。迟发的 +5 和 +10 mg 偏差仍会漏检。
 
-### 上一轮 T03-P1
+### T03-P1
 
 **[五页研究报告](experiments/t03_precision/output/pdf/T03-P1.pdf)** · [交互报告与 14 个读表回放](experiments/t03_precision/index.html) · [源码、数据和复现说明](experiments/t03_precision/README.md)
 
