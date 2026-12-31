@@ -1,0 +1,99 @@
+{
+  "sourceCommit": "7cf49e1",
+  "inputs": "slow-lift.json metadata, including SHA-256 and runtime versions",
+  "scope": "development only, independently repeated on the archived source commit",
+  "f": 4,
+  "mu": 0.15,
+  "dt": 0.001,
+  "randomSeed": null,
+  "cases": [
+    {
+      "change": "integrator implicit",
+      "id": "gl100",
+      "failures": [
+        "载具失去支撑"
+      ],
+      "unsupportedSteps": 39,
+      "maxTiltDeg": 0.011059611973982959,
+      "peakHookN": 3.1916246969532835
+    },
+    {
+      "change": "vertical dof_armature = 2 kg, reset constants",
+      "id": "gl100",
+      "failures": [],
+      "unsupportedSteps": 0,
+      "maxTiltDeg": 0.006013627817428931,
+      "peakHookN": 2.0618189105055102
+    },
+    {
+      "change": "vertical velocity feedback = 350 N s/m",
+      "id": "gl100",
+      "failures": [],
+      "unsupportedSteps": 0,
+      "maxTiltDeg": 0.006026248960279706,
+      "peakHookN": 2.06116769661047
+    },
+    {
+      "change": "toeL and toeR solref[0] = 0.009 s",
+      "id": "gl100",
+      "failures": [
+        "载具失去支撑"
+      ],
+      "unsupportedSteps": 15,
+      "maxTiltDeg": 0.027125767466892884,
+      "peakHookN": 2.4054808428140437
+    },
+    {
+      "change": "toeL, toeR and plate solref[0] = 0.009 s",
+      "id": "gl100",
+      "failures": [
+        "载具失去支撑"
+      ],
+      "unsupportedSteps": 7,
+      "maxTiltDeg": 0.02608363433669977,
+      "peakHookN": 2.3924144947021544
+    },
+    {
+      "change": "integrator implicit",
+      "id": "gl250",
+      "failures": [],
+      "unsupportedSteps": 0,
+      "maxTiltDeg": 0.011261842684864149,
+      "peakHookN": 4.781959277095281
+    },
+    {
+      "change": "vertical dof_armature = 2 kg, reset constants",
+      "id": "gl250",
+      "failures": [],
+      "unsupportedSteps": 0,
+      "maxTiltDeg": 0.008064869785588754,
+      "peakHookN": 3.2326983685046558
+    },
+    {
+      "change": "vertical velocity feedback = 350 N s/m",
+      "id": "gl250",
+      "failures": [],
+      "unsupportedSteps": 0,
+      "maxTiltDeg": 0.008281611945385762,
+      "peakHookN": 3.23313089562023
+    },
+    {
+      "change": "toeL and toeR solref[0] = 0.009 s",
+      "id": "gl250",
+      "failures": [],
+      "unsupportedSteps": 0,
+      "maxTiltDeg": 0.030787282795847686,
+      "peakHookN": 3.7862564571072013
+    },
+    {
+      "change": "toeL, toeR and plate solref[0] = 0.009 s",
+      "id": "gl250",
+      "failures": [
+        "载具失去支撑"
+      ],
+      "unsupportedSteps": 2,
+      "maxTiltDeg": 0.026442278208321193,
+      "peakHookN": 3.5626897235713715
+    }
+  ]
+}

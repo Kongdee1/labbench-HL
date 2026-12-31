@@ -51,6 +51,7 @@
 | 项目 | 已有材料与验收缺口 |
 |---|---|
 | 单盒交接 DH1（T01、T06） | [首轮选优](../experiments/dry_handoff/v1/SELECTION.md)、[第二轮视觉复验](../experiments/dry_handoff/v1/vision/PROTOCOL.md)与[成绩](#scores)。样机标定与实机迁移待评审 |
+| 单臂工作岛 | 2027-01-01 [v2 支撑边与整机接触](../experiments/multilevel/island_v2/README.md#contact)在 15 张工单、4 组条件下通过 60/60，独立台架从 [v1 的 10/12](../experiments/multilevel/island_v1/README.md#fit)升至 12/12。装配公差和故障恢复待核。仅作机械开发，不计入任务通过数 |
 | 多层运输 | [v1 运动学](../experiments/multilevel/v1/README.md#checks)、[v2 接触检查](../experiments/multilevel/v2/README.md#results)。[v3 配对检查](../experiments/multilevel/v3/README.md#results)在 1 ms 步长下原位整程由 0/15 提高到 15/15，下移后侧推虽落座但有碰撞，按原规则 0/3。未做策略搜索 |
 | STD-01 部件统一 | [19 项复核队列](../library/standards/review.csv)，先核对首台装配的开度、速度和反馈 |
 | 设备接入与仓储 | [模拟收件站](integration/README.md)与[库存事件](architecture/STORAGE.md#ledger)已有[P2 协议测试](../experiments/p2/v1/README.md#resume)，真实驱动和库存联调待验 |

@@ -39,6 +39,10 @@
 
 ## 哪些差异会改变设计？
 
+[单臂工作岛 v2](../experiments/multilevel/island_v2/README.md#fit)沿用原瓶库，单件底座、双托钩、供液塔和升降驱动另存为[暂用装配](assemblies/island-b-v2.json)。[复核表 B2-01 至 B2-08](review-island-b-v2.json)记录旧塔侵入、原指形不匹配和整件超秤量程三项冲突。最小立杆侧隙约 1.218 mm，仍需扣除公差和变形。未新增确认型号。
+
+[方案 B 单臂工作岛 v1](../experiments/multilevel/island_v1/README.md#fit)在 2027-01-01 追加[暂用装配](assemblies/island-b-v1.json)和[复核表 B01–B09](review-island-b-v1.json)。三种瓶沿用原库。新臂、夹具、双匣和接收滑座按概念件管理，未并入首版型号计数。优先核对低摩擦失抓、螺纹与夹指重叠、供液塔间隙和称量范围。
+
 [三车 v3 参数](contact-v3.json)和[改版记录](review-v3.json)对应 S15–S19。三维回放与求解器共享[装配几何](../experiments/multilevel/v3/assembly.json)。原位取放通过 15/15，侧推时仍有内衬和侧板接触。详见[v3 报告](../experiments/multilevel/v3/README.md#fit)。原库未改，五项继续待核。
 
 三车接触验证增加了[五项冲突和待核条件](review-v2.json)。原尺寸支脚会撞转盘。下移 8 mm 仅用于定位原因，转盘与横梁外廓的重叠反而从 2.50 mm 增至 10.50 mm。原表未变。[接触参数](contact-v2.json)中的尺寸单位为 mm，时间单位为 s，质量和摩擦均为假设。见[接触检查报告](../experiments/multilevel/v2/README.md#fit)。

@@ -1,0 +1,5807 @@
+{
+  "units": "mm, s, rad",
+  "samples": 100146,
+  "maxStep": 0.04,
+  "numpy": "2.6.0",
+  "sha256": {
+    "sweep.py": "96c906c679f2bb5dbe1a32584178f5581d5f27dbe1df3b4afc067fe64732ec69",
+    "checks.json": "fadfb1fc772618a6a9cf74698a9d47cab438849d3d20515a7f327cbba546199d",
+    "traces.json": "7e75fa99593b881f80e1e53a0c40a72fb21881842d9d9951c22b50fad02ebc3c",
+    "island-b-v1.json": "fc873dcc64f57592df3283a2274e9a732e3514950ace7d0531ff8341e54e9417",
+    "island-b-v2.json": "fdb41b0444a7fb59ccf96daf1fe3250edd1e20c87b3bf5876baecaacf5ff71c6",
+    "v1.json": "07b31ef2f74bfa57a28d02976a54bde882df602b95fb519fbe38eb4dc06c8190",
+    "model.py": "e335bd6e62e43ce314a1ccec3a0772b7411cc04aa70c100a7aae5488ef1aeb98",
+    "audit.js": "953b5b42bf2273bb51e5d4c2726cb8092c61e518fee29fee0309f4b4ba402975"
+  },
+  "limits": [
+    "Recorded poses only. Coordinates rounded to 0.01 mm, angles and quaternion components to 1e-6.",
+    "Box SAT uses 15 axes. Positive gap is a lower bound. Near zero needs full-step contact review.",
+    "No inference about motion between samples, hardware deflection, tolerances or contact forces.",
+    "Expected toe-lip support, guide contact, bottle-liner and current seat contacts are not failure gates.",
+    "loadedDepth is X engagement at the worse inner edge endpoint while both hooks carry and base Y >= 213.",
+    "Run and frame indices are zero-based. seatEdge measures plate containment on the recorded supporting seat.",
+    "toeTopPlane is vertical clearance above the infinite deck Y=14 seat plane.",
+    "oldTower is a geometric overlay of the old tower only. No old-layout dynamics were rerun.",
+    "Nominal outlet gap is from the bottle rim. Nozzle datum for v1 is from island_v1/audit.js."
+  ],
+  "nominal": {
+    "gl100": {
+      "v1": {
+        "carrierTower": 4.0,
+        "nearest": "lipL",
+        "bottleOutlet": 81
+      },
+      "v2": {
+        "carrierTower": 37.589892258425,
+        "nearest": "plate",
+        "bottleOutlet": 102
+      }
+    },
+    "gl250": {
+      "v1": {
+        "carrierTower": 4.0,
+        "nearest": "lipL",
+        "bottleOutlet": 43
+      },
+      "v2": {
+        "carrierTower": 37.589892258425,
+        "nearest": "plate",
+        "bottleOutlet": 64
+      }
+    },
+    "gl500": {
+      "v1": {
+        "carrierTower": -2.0,
+        "nearest": "insertN",
+        "bottleOutlet": 5
+      },
+      "v2": {
+        "carrierTower": 34.0,
+        "nearest": "insertN",
+        "bottleOutlet": 26
+      }
+    }
+  },
+  "worst": {
+    "carrierC": {
+      "run": 39,
+      "mm": 22.2599,
+      "t": 44.84,
+      "frame": 1156,
+      "pair": "lipL / C.west"
+    },
+    "carrierTower": {
+      "run": 44,
+      "mm": 33.43,
+      "t": 28.36,
+      "frame": 731,
+      "pair": "insertN / B.tower"
+    },
+    "guideLink": {
+      "run": 0,
+      "mm": 138.2923,
+      "t": 0.0,
+      "frame": 0,
+      "pair": "guide / upper"
+    },
+    "jawInventory": {
+      "run": 1,
+      "mm": 74.0,
+      "t": 4.24,
+      "frame": 109,
+      "pair": "stemL / I01"
+    },
+    "loadedDepth": {
+      "run": 39,
+      "mm": 10.2181,
+      "t": 22.4,
+      "frame": 576,
+      "pair": "toeR / lipR"
+    },
+    "oldTower": {
+      "run": 44,
+      "mm": -2.57,
+      "t": 28.36,
+      "frame": 731,
+      "pair": "insertN / B.tower"
+    },
+    "quillLink": {
+      "run": 0,
+      "mm": 160.2923,
+      "t": 0.0,
+      "frame": 0,
+      "pair": "quill / upper"
+    },
+    "seatEdge": {
+      "run": 34,
+      "mm": 11.9399,
+      "t": 60.32,
+      "frame": 1556,
+      "pair": "plate / O Z"
+    },
+    "stemLip": {
+      "run": 39,
+      "mm": 1.2181,
+      "t": 22.4,
+      "frame": 576,
+      "pair": "stemL / lipL"
+    },
+    "stemStop": {
+      "run": 0,
+      "mm": 3.9809,
+      "t": 55.56,
+      "frame": 1431,
+      "pair": "stemR / stopRS"
+    },
+    "toePlate": {
+      "run": 34,
+      "mm": 8.648,
+      "t": 15.4725,
+      "frame": 396,
+      "pair": "toeL / plate"
+    },
+    "toeStop": {
+      "run": 0,
+      "mm": 3.7303,
+      "t": 55.56,
+      "frame": 1431,
+      "pair": "toeR / stopRS"
+    },
+    "toeTopPlane": {
+      "run": 0,
+      "mm": 16.0,
+      "t": 6.102,
+      "frame": 157,
+      "pair": "toeL / seat plane"
+    },
+    "toeWeb": {
+      "run": 39,
+      "mm": 3.2181,
+      "t": 22.4,
+      "frame": 576,
+      "pair": "toeL / webL"
+    }
+  },
+  "cases": [
+    {
+      "id": "gl100",
+      "f": 1,
+      "mu": 0.58,
+      "dt": 0.001,
+      "samples": 1667,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 37.1653,
+          "t": 25.0,
+          "frame": 646,
+          "pair": "plate / B.tower"
+        },
+        "oldTower": {
+          "mm": 3.51,
+          "t": 25.0,
+          "frame": 646,
+          "pair": "lipL / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.96,
+          "t": 40.92,
+          "frame": 1057,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 13.0,
+          "t": 0.04,
+          "frame": 1,
+          "pair": "plate / I Z"
+        },
+        "stemLip": {
+          "mm": 1.3813,
+          "t": 54.96,
+          "frame": 1415,
+          "pair": "stemR / lipR"
+        },
+        "stemStop": {
+          "mm": 3.9809,
+          "t": 55.56,
+          "frame": 1431,
+          "pair": "stemR / stopRS"
+        },
+        "jawInventory": {
+          "mm": 79.9478,
+          "t": 6.752,
+          "frame": 174,
+          "pair": "toeR / I02"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 6.102,
+          "frame": 157,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.3813,
+          "t": 54.96,
+          "frame": 1415,
+          "pair": "toeR / webR"
+        },
+        "toePlate": {
+          "mm": 8.6978,
+          "t": 56.739,
+          "frame": 1461,
+          "pair": "toeR / plate"
+        },
+        "toeStop": {
+          "mm": 3.7303,
+          "t": 55.56,
+          "frame": 1431,
+          "pair": "toeR / stopRS"
+        },
+        "loadedDepth": {
+          "mm": 10.3814,
+          "t": 54.96,
+          "frame": 1415,
+          "pair": "toeL / lipL"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl100",
+      "f": 2,
+      "mu": 0.58,
+      "dt": 0.001,
+      "samples": 1667,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 37.2003,
+          "t": 25.76,
+          "frame": 664,
+          "pair": "plate / B.tower"
+        },
+        "oldTower": {
+          "mm": 3.55,
+          "t": 25.76,
+          "frame": 664,
+          "pair": "lipL / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.83,
+          "t": 41.64,
+          "frame": 1073,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 17.75,
+          "t": 41.68,
+          "frame": 1074,
+          "pair": "plate / C Z"
+        },
+        "stemLip": {
+          "mm": 1.6707,
+          "t": 55.36,
+          "frame": 1426,
+          "pair": "stemR / lipR"
+        },
+        "stemStop": {
+          "mm": 4.2496,
+          "t": 55.88,
+          "frame": 1440,
+          "pair": "stemR / stopRS"
+        },
+        "jawInventory": {
+          "mm": 74.0,
+          "t": 4.24,
+          "frame": 109,
+          "pair": "stemL / I01"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 6.435,
+          "frame": 165,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.6707,
+          "t": 55.36,
+          "frame": 1426,
+          "pair": "toeR / webR"
+        },
+        "toePlate": {
+          "mm": 8.8149,
+          "t": 57.1,
+          "frame": 1471,
+          "pair": "toeR / plate"
+        },
+        "toeStop": {
+          "mm": 3.9034,
+          "t": 55.88,
+          "frame": 1440,
+          "pair": "toeR / stopRS"
+        },
+        "loadedDepth": {
+          "mm": 10.6707,
+          "t": 55.36,
+          "frame": 1426,
+          "pair": "toeL / lipL"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl100",
+      "f": 3,
+      "mu": 0.58,
+      "dt": 0.001,
+      "samples": 1670,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 37.2266,
+          "t": 26.64,
+          "frame": 687,
+          "pair": "plate / B.tower"
+        },
+        "oldTower": {
+          "mm": 3.58,
+          "t": 26.64,
+          "frame": 687,
+          "pair": "lipL / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.68,
+          "t": 42.52,
+          "frame": 1097,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 17.77,
+          "t": 42.6,
+          "frame": 1099,
+          "pair": "plate / C Z"
+        },
+        "stemLip": {
+          "mm": 1.6196,
+          "t": 20.68,
+          "frame": 533,
+          "pair": "stemL / lipL"
+        },
+        "stemStop": {
+          "mm": 4.4716,
+          "t": 56.32,
+          "frame": 1453,
+          "pair": "stemR / stopRS"
+        },
+        "jawInventory": {
+          "mm": 74.0,
+          "t": 4.36,
+          "frame": 112,
+          "pair": "stemL / I01"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 6.861,
+          "frame": 176,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.6196,
+          "t": 20.68,
+          "frame": 533,
+          "pair": "toeL / webL"
+        },
+        "toePlate": {
+          "mm": 8.8107,
+          "t": 13.78,
+          "frame": 354,
+          "pair": "toeL / plate"
+        },
+        "toeStop": {
+          "mm": 4.005,
+          "t": 56.32,
+          "frame": 1453,
+          "pair": "toeL / stopLS"
+        },
+        "loadedDepth": {
+          "mm": 10.6197,
+          "t": 20.68,
+          "frame": 533,
+          "pair": "toeR / lipR"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl100",
+      "f": 4,
+      "mu": 0.58,
+      "dt": 0.001,
+      "samples": 1669,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 37.2177,
+          "t": 27.542,
+          "frame": 710,
+          "pair": "plate / B.tower"
+        },
+        "oldTower": {
+          "mm": 3.5699,
+          "t": 27.542,
+          "frame": 710,
+          "pair": "lipL / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.53,
+          "t": 43.44,
+          "frame": 1120,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 17.77,
+          "t": 43.48,
+          "frame": 1121,
+          "pair": "plate / C Z"
+        },
+        "stemLip": {
+          "mm": 1.468,
+          "t": 21.56,
+          "frame": 555,
+          "pair": "stemL / lipL"
+        },
+        "stemStop": {
+          "mm": 4.396,
+          "t": 56.92,
+          "frame": 1468,
+          "pair": "stemL / stopLS"
+        },
+        "jawInventory": {
+          "mm": 74.0,
+          "t": 4.4,
+          "frame": 113,
+          "pair": "stemL / I01"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 7.303,
+          "frame": 187,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.468,
+          "t": 21.56,
+          "frame": 555,
+          "pair": "toeL / webL"
+        },
+        "toePlate": {
+          "mm": 8.7493,
+          "t": 14.68,
+          "frame": 376,
+          "pair": "toeL / plate"
+        },
+        "toeStop": {
+          "mm": 4.0497,
+          "t": 56.56,
+          "frame": 1458,
+          "pair": "toeR / stopRS"
+        },
+        "loadedDepth": {
+          "mm": 10.4681,
+          "t": 21.56,
+          "frame": 555,
+          "pair": "toeR / lipR"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl100",
+      "f": 5,
+      "mu": 0.58,
+      "dt": 0.001,
+      "samples": 1670,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 37.1741,
+          "t": 28.334,
+          "frame": 730,
+          "pair": "plate / B.tower"
+        },
+        "oldTower": {
+          "mm": 3.52,
+          "t": 28.334,
+          "frame": 730,
+          "pair": "lipL / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.37,
+          "t": 44.24,
+          "frame": 1140,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 12.03,
+          "t": 58.12,
+          "frame": 1498,
+          "pair": "plate / O Z"
+        },
+        "stemLip": {
+          "mm": 1.3116,
+          "t": 22.36,
+          "frame": 575,
+          "pair": "stemL / lipL"
+        },
+        "stemStop": {
+          "mm": 4.2623,
+          "t": 56.76,
+          "frame": 1463,
+          "pair": "stemL / stopLS"
+        },
+        "jawInventory": {
+          "mm": 74.0,
+          "t": 4.44,
+          "frame": 114,
+          "pair": "stemL / I01"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 7.7,
+          "frame": 197,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.3116,
+          "t": 22.36,
+          "frame": 575,
+          "pair": "toeL / webL"
+        },
+        "toePlate": {
+          "mm": 8.6901,
+          "t": 15.473,
+          "frame": 396,
+          "pair": "toeL / plate"
+        },
+        "toeStop": {
+          "mm": 3.9671,
+          "t": 56.6,
+          "frame": 1459,
+          "pair": "toeR / stopRS"
+        },
+        "loadedDepth": {
+          "mm": 10.3117,
+          "t": 22.36,
+          "frame": 575,
+          "pair": "toeR / lipR"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl250",
+      "f": 1,
+      "mu": 0.58,
+      "dt": 0.001,
+      "samples": 1667,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 37.1652,
+          "t": 25.0,
+          "frame": 646,
+          "pair": "plate / B.tower"
+        },
+        "oldTower": {
+          "mm": 3.5099,
+          "t": 25.0,
+          "frame": 646,
+          "pair": "lipL / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.96,
+          "t": 40.92,
+          "frame": 1057,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 13.0,
+          "t": 0.04,
+          "frame": 1,
+          "pair": "plate / I Z"
+        },
+        "stemLip": {
+          "mm": 1.3821,
+          "t": 55.12,
+          "frame": 1419,
+          "pair": "stemR / lipR"
+        },
+        "stemStop": {
+          "mm": 3.9816,
+          "t": 55.44,
+          "frame": 1427,
+          "pair": "stemR / stopRS"
+        },
+        "jawInventory": {
+          "mm": 79.9478,
+          "t": 6.752,
+          "frame": 174,
+          "pair": "toeR / I02"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 6.102,
+          "frame": 157,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.3821,
+          "t": 55.12,
+          "frame": 1419,
+          "pair": "toeR / webR"
+        },
+        "toePlate": {
+          "mm": 8.6978,
+          "t": 56.739,
+          "frame": 1461,
+          "pair": "toeR / plate"
+        },
+        "toeStop": {
+          "mm": 3.7319,
+          "t": 55.52,
+          "frame": 1430,
+          "pair": "toeL / stopLS"
+        },
+        "loadedDepth": {
+          "mm": 10.3821,
+          "t": 55.12,
+          "frame": 1419,
+          "pair": "toeL / lipL"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl250",
+      "f": 2,
+      "mu": 0.58,
+      "dt": 0.001,
+      "samples": 1667,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 37.2003,
+          "t": 25.76,
+          "frame": 664,
+          "pair": "plate / B.tower"
+        },
+        "oldTower": {
+          "mm": 3.55,
+          "t": 25.76,
+          "frame": 664,
+          "pair": "lipL / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.83,
+          "t": 41.64,
+          "frame": 1073,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 17.75,
+          "t": 41.68,
+          "frame": 1074,
+          "pair": "plate / C Z"
+        },
+        "stemLip": {
+          "mm": 1.6726,
+          "t": 55.4,
+          "frame": 1427,
+          "pair": "stemR / lipR"
+        },
+        "stemStop": {
+          "mm": 4.2485,
+          "t": 55.8,
+          "frame": 1437,
+          "pair": "stemR / stopRS"
+        },
+        "jawInventory": {
+          "mm": 74.0,
+          "t": 4.24,
+          "frame": 109,
+          "pair": "stemL / I01"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 6.435,
+          "frame": 165,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.6726,
+          "t": 55.4,
+          "frame": 1427,
+          "pair": "toeR / webR"
+        },
+        "toePlate": {
+          "mm": 8.8149,
+          "t": 57.1,
+          "frame": 1471,
+          "pair": "toeR / plate"
+        },
+        "toeStop": {
+          "mm": 3.9028,
+          "t": 55.8,
+          "frame": 1437,
+          "pair": "toeR / stopRS"
+        },
+        "loadedDepth": {
+          "mm": 10.6726,
+          "t": 55.4,
+          "frame": 1427,
+          "pair": "toeL / lipL"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl250",
+      "f": 3,
+      "mu": 0.58,
+      "dt": 0.001,
+      "samples": 1670,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 37.2265,
+          "t": 26.64,
+          "frame": 687,
+          "pair": "plate / B.tower"
+        },
+        "oldTower": {
+          "mm": 3.5799,
+          "t": 26.64,
+          "frame": 687,
+          "pair": "lipL / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.6799,
+          "t": 47.72,
+          "frame": 1230,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 17.78,
+          "t": 42.6,
+          "frame": 1099,
+          "pair": "plate / C Z"
+        },
+        "stemLip": {
+          "mm": 1.6221,
+          "t": 20.8,
+          "frame": 536,
+          "pair": "stemL / lipL"
+        },
+        "stemStop": {
+          "mm": 4.4716,
+          "t": 56.32,
+          "frame": 1453,
+          "pair": "stemR / stopRS"
+        },
+        "jawInventory": {
+          "mm": 74.0,
+          "t": 4.36,
+          "frame": 112,
+          "pair": "stemL / I01"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 6.861,
+          "frame": 176,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.6221,
+          "t": 20.8,
+          "frame": 536,
+          "pair": "toeL / webL"
+        },
+        "toePlate": {
+          "mm": 8.8107,
+          "t": 13.78,
+          "frame": 354,
+          "pair": "toeL / plate"
+        },
+        "toeStop": {
+          "mm": 4.0048,
+          "t": 56.32,
+          "frame": 1453,
+          "pair": "toeL / stopLS"
+        },
+        "loadedDepth": {
+          "mm": 10.6222,
+          "t": 20.8,
+          "frame": 536,
+          "pair": "toeR / lipR"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl250",
+      "f": 4,
+      "mu": 0.58,
+      "dt": 0.001,
+      "samples": 1669,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 37.2177,
+          "t": 27.542,
+          "frame": 710,
+          "pair": "plate / B.tower"
+        },
+        "oldTower": {
+          "mm": 3.5699,
+          "t": 27.542,
+          "frame": 710,
+          "pair": "lipL / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.53,
+          "t": 43.44,
+          "frame": 1120,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 17.77,
+          "t": 43.48,
+          "frame": 1121,
+          "pair": "plate / C Z"
+        },
+        "stemLip": {
+          "mm": 1.4688,
+          "t": 21.6,
+          "frame": 556,
+          "pair": "stemL / lipL"
+        },
+        "stemStop": {
+          "mm": 4.3941,
+          "t": 56.68,
+          "frame": 1462,
+          "pair": "stemL / stopLS"
+        },
+        "jawInventory": {
+          "mm": 74.0,
+          "t": 4.4,
+          "frame": 113,
+          "pair": "stemL / I01"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 7.303,
+          "frame": 187,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.4688,
+          "t": 21.6,
+          "frame": 556,
+          "pair": "toeL / webL"
+        },
+        "toePlate": {
+          "mm": 8.7493,
+          "t": 14.68,
+          "frame": 376,
+          "pair": "toeL / plate"
+        },
+        "toeStop": {
+          "mm": 4.0479,
+          "t": 56.68,
+          "frame": 1462,
+          "pair": "toeR / stopRS"
+        },
+        "loadedDepth": {
+          "mm": 10.469,
+          "t": 21.6,
+          "frame": 556,
+          "pair": "toeR / lipR"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl250",
+      "f": 5,
+      "mu": 0.58,
+      "dt": 0.001,
+      "samples": 1670,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 37.174,
+          "t": 28.334,
+          "frame": 730,
+          "pair": "plate / B.tower"
+        },
+        "oldTower": {
+          "mm": 3.5199,
+          "t": 28.334,
+          "frame": 730,
+          "pair": "lipL / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.3699,
+          "t": 44.84,
+          "frame": 1156,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 12.0299,
+          "t": 58.12,
+          "frame": 1498,
+          "pair": "plate / O Z"
+        },
+        "stemLip": {
+          "mm": 1.3092,
+          "t": 22.4,
+          "frame": 576,
+          "pair": "stemL / lipL"
+        },
+        "stemStop": {
+          "mm": 4.2596,
+          "t": 56.68,
+          "frame": 1461,
+          "pair": "stemL / stopLS"
+        },
+        "jawInventory": {
+          "mm": 74.0,
+          "t": 4.44,
+          "frame": 114,
+          "pair": "stemL / I01"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 7.7,
+          "frame": 197,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.3093,
+          "t": 22.4,
+          "frame": 576,
+          "pair": "toeL / webL"
+        },
+        "toePlate": {
+          "mm": 8.69,
+          "t": 40.554,
+          "frame": 1044,
+          "pair": "toeL / plate"
+        },
+        "toeStop": {
+          "mm": 3.9635,
+          "t": 56.64,
+          "frame": 1460,
+          "pair": "toeR / stopRS"
+        },
+        "loadedDepth": {
+          "mm": 10.3094,
+          "t": 22.4,
+          "frame": 576,
+          "pair": "toeR / lipR"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl500",
+      "f": 1,
+      "mu": 0.58,
+      "dt": 0.001,
+      "samples": 1667,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 33.5098,
+          "t": 25.0,
+          "frame": 646,
+          "pair": "insertN / B.tower"
+        },
+        "oldTower": {
+          "mm": -2.4902,
+          "t": 25.0,
+          "frame": 646,
+          "pair": "insertN / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.9599,
+          "t": 41.12,
+          "frame": 1062,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 13.0,
+          "t": 0.96,
+          "frame": 25,
+          "pair": "plate / I Z"
+        },
+        "stemLip": {
+          "mm": 1.3813,
+          "t": 54.96,
+          "frame": 1415,
+          "pair": "stemR / lipR"
+        },
+        "stemStop": {
+          "mm": 3.9824,
+          "t": 55.52,
+          "frame": 1430,
+          "pair": "stemR / stopRS"
+        },
+        "jawInventory": {
+          "mm": 79.9473,
+          "t": 7.36,
+          "frame": 190,
+          "pair": "toeR / I02"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 6.102,
+          "frame": 157,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.3813,
+          "t": 54.96,
+          "frame": 1415,
+          "pair": "toeR / webR"
+        },
+        "toePlate": {
+          "mm": 8.707,
+          "t": 56.739,
+          "frame": 1461,
+          "pair": "toeR / plate"
+        },
+        "toeStop": {
+          "mm": 3.7318,
+          "t": 55.52,
+          "frame": 1430,
+          "pair": "toeL / stopLS"
+        },
+        "loadedDepth": {
+          "mm": 10.3813,
+          "t": 54.96,
+          "frame": 1415,
+          "pair": "toeL / lipL"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl500",
+      "f": 2,
+      "mu": 0.58,
+      "dt": 0.001,
+      "samples": 1667,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 33.5499,
+          "t": 28.32,
+          "frame": 729,
+          "pair": "insertN / B.tower"
+        },
+        "oldTower": {
+          "mm": -2.4501,
+          "t": 28.32,
+          "frame": 729,
+          "pair": "insertN / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.8299,
+          "t": 42.08,
+          "frame": 1084,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 17.76,
+          "t": 41.72,
+          "frame": 1075,
+          "pair": "plate / C Z"
+        },
+        "stemLip": {
+          "mm": 1.6715,
+          "t": 55.32,
+          "frame": 1425,
+          "pair": "stemR / lipR"
+        },
+        "stemStop": {
+          "mm": 4.2483,
+          "t": 55.84,
+          "frame": 1439,
+          "pair": "stemR / stopRS"
+        },
+        "jawInventory": {
+          "mm": 74.0,
+          "t": 4.24,
+          "frame": 109,
+          "pair": "stemL / I01"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 6.435,
+          "frame": 165,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.6715,
+          "t": 55.32,
+          "frame": 1425,
+          "pair": "toeR / webR"
+        },
+        "toePlate": {
+          "mm": 8.824,
+          "t": 57.1,
+          "frame": 1471,
+          "pair": "toeR / plate"
+        },
+        "toeStop": {
+          "mm": 3.9018,
+          "t": 55.84,
+          "frame": 1439,
+          "pair": "toeL / stopLS"
+        },
+        "loadedDepth": {
+          "mm": 10.6716,
+          "t": 55.32,
+          "frame": 1425,
+          "pair": "toeL / lipL"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl500",
+      "f": 3,
+      "mu": 0.58,
+      "dt": 0.001,
+      "samples": 1670,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 33.5798,
+          "t": 26.64,
+          "frame": 687,
+          "pair": "insertN / B.tower"
+        },
+        "oldTower": {
+          "mm": -2.4202,
+          "t": 26.64,
+          "frame": 687,
+          "pair": "insertN / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.6799,
+          "t": 43.52,
+          "frame": 1123,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 17.78,
+          "t": 42.6,
+          "frame": 1099,
+          "pair": "plate / C Z"
+        },
+        "stemLip": {
+          "mm": 1.6145,
+          "t": 20.8,
+          "frame": 536,
+          "pair": "stemL / lipL"
+        },
+        "stemStop": {
+          "mm": 4.4701,
+          "t": 56.24,
+          "frame": 1450,
+          "pair": "stemR / stopRS"
+        },
+        "jawInventory": {
+          "mm": 74.0,
+          "t": 4.36,
+          "frame": 112,
+          "pair": "stemL / I01"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 6.861,
+          "frame": 176,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.6145,
+          "t": 20.8,
+          "frame": 536,
+          "pair": "toeL / webL"
+        },
+        "toePlate": {
+          "mm": 8.8107,
+          "t": 18.68,
+          "frame": 481,
+          "pair": "toeL / plate"
+        },
+        "toeStop": {
+          "mm": 4.0043,
+          "t": 56.32,
+          "frame": 1453,
+          "pair": "toeL / stopLS"
+        },
+        "loadedDepth": {
+          "mm": 10.6147,
+          "t": 20.8,
+          "frame": 536,
+          "pair": "toeR / lipR"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl500",
+      "f": 4,
+      "mu": 0.58,
+      "dt": 0.001,
+      "samples": 1669,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 33.5698,
+          "t": 27.542,
+          "frame": 710,
+          "pair": "insertN / B.tower"
+        },
+        "oldTower": {
+          "mm": -2.4302,
+          "t": 27.542,
+          "frame": 710,
+          "pair": "insertN / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.5299,
+          "t": 49.2,
+          "frame": 1268,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 17.7798,
+          "t": 43.52,
+          "frame": 1122,
+          "pair": "plate / C Z"
+        },
+        "stemLip": {
+          "mm": 1.4645,
+          "t": 21.68,
+          "frame": 558,
+          "pair": "stemL / lipL"
+        },
+        "stemStop": {
+          "mm": 4.3927,
+          "t": 56.671,
+          "frame": 1461,
+          "pair": "stemL / stopLS"
+        },
+        "jawInventory": {
+          "mm": 74.0,
+          "t": 4.4,
+          "frame": 113,
+          "pair": "stemL / I01"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 7.303,
+          "frame": 187,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.4645,
+          "t": 21.68,
+          "frame": 558,
+          "pair": "toeL / webL"
+        },
+        "toePlate": {
+          "mm": 8.7493,
+          "t": 19.594,
+          "frame": 504,
+          "pair": "toeL / plate"
+        },
+        "toeStop": {
+          "mm": 4.0466,
+          "t": 56.671,
+          "frame": 1461,
+          "pair": "toeR / stopRS"
+        },
+        "loadedDepth": {
+          "mm": 10.4646,
+          "t": 21.68,
+          "frame": 558,
+          "pair": "toeR / lipR"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl500",
+      "f": 5,
+      "mu": 0.58,
+      "dt": 0.001,
+      "samples": 1670,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 33.5198,
+          "t": 28.334,
+          "frame": 730,
+          "pair": "insertN / B.tower"
+        },
+        "oldTower": {
+          "mm": -2.4802,
+          "t": 28.334,
+          "frame": 730,
+          "pair": "insertN / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.3699,
+          "t": 49.84,
+          "frame": 1284,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 12.0299,
+          "t": 61.08,
+          "frame": 1575,
+          "pair": "plate / O Z"
+        },
+        "stemLip": {
+          "mm": 1.304,
+          "t": 22.4,
+          "frame": 576,
+          "pair": "stemL / lipL"
+        },
+        "stemStop": {
+          "mm": 4.2606,
+          "t": 56.72,
+          "frame": 1462,
+          "pair": "stemL / stopLS"
+        },
+        "jawInventory": {
+          "mm": 74.0,
+          "t": 4.44,
+          "frame": 114,
+          "pair": "stemL / I01"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 7.7,
+          "frame": 197,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.304,
+          "t": 22.4,
+          "frame": 576,
+          "pair": "toeL / webL"
+        },
+        "toePlate": {
+          "mm": 8.69,
+          "t": 15.473,
+          "frame": 396,
+          "pair": "toeL / plate"
+        },
+        "toeStop": {
+          "mm": 3.9597,
+          "t": 56.6,
+          "frame": 1459,
+          "pair": "toeR / stopRS"
+        },
+        "loadedDepth": {
+          "mm": 10.3041,
+          "t": 22.4,
+          "frame": 576,
+          "pair": "toeR / lipR"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl100",
+      "f": 1,
+      "mu": 0.15,
+      "dt": 0.001,
+      "samples": 1667,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 37.1653,
+          "t": 25.0,
+          "frame": 646,
+          "pair": "plate / B.tower"
+        },
+        "oldTower": {
+          "mm": 3.51,
+          "t": 25.0,
+          "frame": 646,
+          "pair": "lipL / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.96,
+          "t": 40.92,
+          "frame": 1057,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 13.0,
+          "t": 0.04,
+          "frame": 1,
+          "pair": "plate / I Z"
+        },
+        "stemLip": {
+          "mm": 1.3813,
+          "t": 54.96,
+          "frame": 1415,
+          "pair": "stemR / lipR"
+        },
+        "stemStop": {
+          "mm": 3.9829,
+          "t": 55.44,
+          "frame": 1427,
+          "pair": "stemR / stopRS"
+        },
+        "jawInventory": {
+          "mm": 79.9478,
+          "t": 6.752,
+          "frame": 174,
+          "pair": "toeR / I02"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 6.102,
+          "frame": 157,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.3813,
+          "t": 54.96,
+          "frame": 1415,
+          "pair": "toeR / webR"
+        },
+        "toePlate": {
+          "mm": 8.6978,
+          "t": 56.739,
+          "frame": 1461,
+          "pair": "toeR / plate"
+        },
+        "toeStop": {
+          "mm": 3.7325,
+          "t": 55.52,
+          "frame": 1430,
+          "pair": "toeL / stopLS"
+        },
+        "loadedDepth": {
+          "mm": 10.3814,
+          "t": 54.96,
+          "frame": 1415,
+          "pair": "toeL / lipL"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl100",
+      "f": 2,
+      "mu": 0.15,
+      "dt": 0.001,
+      "samples": 1667,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 37.2003,
+          "t": 25.76,
+          "frame": 664,
+          "pair": "plate / B.tower"
+        },
+        "oldTower": {
+          "mm": 3.55,
+          "t": 25.76,
+          "frame": 664,
+          "pair": "lipL / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.83,
+          "t": 41.64,
+          "frame": 1073,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 17.75,
+          "t": 41.68,
+          "frame": 1074,
+          "pair": "plate / C Z"
+        },
+        "stemLip": {
+          "mm": 1.671,
+          "t": 55.36,
+          "frame": 1426,
+          "pair": "stemR / lipR"
+        },
+        "stemStop": {
+          "mm": 4.2496,
+          "t": 55.88,
+          "frame": 1440,
+          "pair": "stemR / stopRS"
+        },
+        "jawInventory": {
+          "mm": 74.0,
+          "t": 4.24,
+          "frame": 109,
+          "pair": "stemL / I01"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 6.435,
+          "frame": 165,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.671,
+          "t": 55.36,
+          "frame": 1426,
+          "pair": "toeR / webR"
+        },
+        "toePlate": {
+          "mm": 8.8149,
+          "t": 57.1,
+          "frame": 1471,
+          "pair": "toeR / plate"
+        },
+        "toeStop": {
+          "mm": 3.9034,
+          "t": 55.88,
+          "frame": 1440,
+          "pair": "toeR / stopRS"
+        },
+        "loadedDepth": {
+          "mm": 10.671,
+          "t": 55.36,
+          "frame": 1426,
+          "pair": "toeL / lipL"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl100",
+      "f": 3,
+      "mu": 0.15,
+      "dt": 0.001,
+      "samples": 1670,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 37.2266,
+          "t": 26.64,
+          "frame": 687,
+          "pair": "plate / B.tower"
+        },
+        "oldTower": {
+          "mm": 3.58,
+          "t": 26.64,
+          "frame": 687,
+          "pair": "lipL / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.68,
+          "t": 42.52,
+          "frame": 1097,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 17.77,
+          "t": 42.6,
+          "frame": 1099,
+          "pair": "plate / C Z"
+        },
+        "stemLip": {
+          "mm": 1.6196,
+          "t": 20.68,
+          "frame": 533,
+          "pair": "stemL / lipL"
+        },
+        "stemStop": {
+          "mm": 4.4716,
+          "t": 56.32,
+          "frame": 1453,
+          "pair": "stemR / stopRS"
+        },
+        "jawInventory": {
+          "mm": 74.0,
+          "t": 4.36,
+          "frame": 112,
+          "pair": "stemL / I01"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 6.861,
+          "frame": 176,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.6196,
+          "t": 20.68,
+          "frame": 533,
+          "pair": "toeL / webL"
+        },
+        "toePlate": {
+          "mm": 8.8107,
+          "t": 13.78,
+          "frame": 354,
+          "pair": "toeL / plate"
+        },
+        "toeStop": {
+          "mm": 4.005,
+          "t": 56.32,
+          "frame": 1453,
+          "pair": "toeL / stopLS"
+        },
+        "loadedDepth": {
+          "mm": 10.6197,
+          "t": 20.68,
+          "frame": 533,
+          "pair": "toeR / lipR"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl100",
+      "f": 4,
+      "mu": 0.15,
+      "dt": 0.001,
+      "samples": 1669,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 37.2178,
+          "t": 27.542,
+          "frame": 710,
+          "pair": "plate / B.tower"
+        },
+        "oldTower": {
+          "mm": 3.57,
+          "t": 27.542,
+          "frame": 710,
+          "pair": "lipL / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.53,
+          "t": 43.44,
+          "frame": 1120,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 17.77,
+          "t": 43.48,
+          "frame": 1121,
+          "pair": "plate / C Z"
+        },
+        "stemLip": {
+          "mm": 1.468,
+          "t": 21.56,
+          "frame": 555,
+          "pair": "stemL / lipL"
+        },
+        "stemStop": {
+          "mm": 4.3959,
+          "t": 57.48,
+          "frame": 1482,
+          "pair": "stemL / stopLS"
+        },
+        "jawInventory": {
+          "mm": 74.0,
+          "t": 4.4,
+          "frame": 113,
+          "pair": "stemL / I01"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 7.303,
+          "frame": 187,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.468,
+          "t": 21.56,
+          "frame": 555,
+          "pair": "toeL / webL"
+        },
+        "toePlate": {
+          "mm": 8.7493,
+          "t": 14.68,
+          "frame": 376,
+          "pair": "toeL / plate"
+        },
+        "toeStop": {
+          "mm": 4.0496,
+          "t": 57.76,
+          "frame": 1489,
+          "pair": "toeR / stopRS"
+        },
+        "loadedDepth": {
+          "mm": 10.4681,
+          "t": 21.56,
+          "frame": 555,
+          "pair": "toeR / lipR"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl100",
+      "f": 5,
+      "mu": 0.15,
+      "dt": 0.001,
+      "samples": 1670,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 37.1741,
+          "t": 28.334,
+          "frame": 730,
+          "pair": "plate / B.tower"
+        },
+        "oldTower": {
+          "mm": 3.52,
+          "t": 28.334,
+          "frame": 730,
+          "pair": "lipL / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.37,
+          "t": 44.24,
+          "frame": 1140,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 12.03,
+          "t": 58.12,
+          "frame": 1498,
+          "pair": "plate / O Z"
+        },
+        "stemLip": {
+          "mm": 1.3116,
+          "t": 22.36,
+          "frame": 575,
+          "pair": "stemL / lipL"
+        },
+        "stemStop": {
+          "mm": 4.2625,
+          "t": 56.76,
+          "frame": 1463,
+          "pair": "stemL / stopLS"
+        },
+        "jawInventory": {
+          "mm": 74.0,
+          "t": 4.44,
+          "frame": 114,
+          "pair": "stemL / I01"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 7.7,
+          "frame": 197,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.3116,
+          "t": 22.36,
+          "frame": 575,
+          "pair": "toeL / webL"
+        },
+        "toePlate": {
+          "mm": 8.6901,
+          "t": 15.473,
+          "frame": 396,
+          "pair": "toeL / plate"
+        },
+        "toeStop": {
+          "mm": 3.9671,
+          "t": 56.6,
+          "frame": 1459,
+          "pair": "toeR / stopRS"
+        },
+        "loadedDepth": {
+          "mm": 10.3117,
+          "t": 22.36,
+          "frame": 575,
+          "pair": "toeR / lipR"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl250",
+      "f": 1,
+      "mu": 0.15,
+      "dt": 0.001,
+      "samples": 1667,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 37.1652,
+          "t": 25.0,
+          "frame": 646,
+          "pair": "plate / B.tower"
+        },
+        "oldTower": {
+          "mm": 3.5099,
+          "t": 25.0,
+          "frame": 646,
+          "pair": "lipL / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.96,
+          "t": 40.92,
+          "frame": 1057,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 13.0,
+          "t": 0.04,
+          "frame": 1,
+          "pair": "plate / I Z"
+        },
+        "stemLip": {
+          "mm": 1.3821,
+          "t": 55.12,
+          "frame": 1419,
+          "pair": "stemR / lipR"
+        },
+        "stemStop": {
+          "mm": 3.9816,
+          "t": 55.44,
+          "frame": 1427,
+          "pair": "stemR / stopRS"
+        },
+        "jawInventory": {
+          "mm": 79.9478,
+          "t": 6.752,
+          "frame": 174,
+          "pair": "toeR / I02"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 6.102,
+          "frame": 157,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.3821,
+          "t": 55.12,
+          "frame": 1419,
+          "pair": "toeR / webR"
+        },
+        "toePlate": {
+          "mm": 8.6978,
+          "t": 56.739,
+          "frame": 1461,
+          "pair": "toeR / plate"
+        },
+        "toeStop": {
+          "mm": 3.7319,
+          "t": 55.52,
+          "frame": 1430,
+          "pair": "toeL / stopLS"
+        },
+        "loadedDepth": {
+          "mm": 10.3821,
+          "t": 55.12,
+          "frame": 1419,
+          "pair": "toeL / lipL"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl250",
+      "f": 2,
+      "mu": 0.15,
+      "dt": 0.001,
+      "samples": 1667,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 37.2003,
+          "t": 25.76,
+          "frame": 664,
+          "pair": "plate / B.tower"
+        },
+        "oldTower": {
+          "mm": 3.55,
+          "t": 25.76,
+          "frame": 664,
+          "pair": "lipL / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.83,
+          "t": 41.64,
+          "frame": 1073,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 17.75,
+          "t": 41.68,
+          "frame": 1074,
+          "pair": "plate / C Z"
+        },
+        "stemLip": {
+          "mm": 1.6726,
+          "t": 55.4,
+          "frame": 1427,
+          "pair": "stemR / lipR"
+        },
+        "stemStop": {
+          "mm": 4.2485,
+          "t": 55.8,
+          "frame": 1437,
+          "pair": "stemR / stopRS"
+        },
+        "jawInventory": {
+          "mm": 74.0,
+          "t": 4.24,
+          "frame": 109,
+          "pair": "stemL / I01"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 6.435,
+          "frame": 165,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.6726,
+          "t": 55.4,
+          "frame": 1427,
+          "pair": "toeR / webR"
+        },
+        "toePlate": {
+          "mm": 8.8149,
+          "t": 57.1,
+          "frame": 1471,
+          "pair": "toeR / plate"
+        },
+        "toeStop": {
+          "mm": 3.9028,
+          "t": 55.8,
+          "frame": 1437,
+          "pair": "toeR / stopRS"
+        },
+        "loadedDepth": {
+          "mm": 10.6726,
+          "t": 55.4,
+          "frame": 1427,
+          "pair": "toeL / lipL"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl250",
+      "f": 3,
+      "mu": 0.15,
+      "dt": 0.001,
+      "samples": 1670,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 37.2265,
+          "t": 26.64,
+          "frame": 687,
+          "pair": "plate / B.tower"
+        },
+        "oldTower": {
+          "mm": 3.5799,
+          "t": 26.64,
+          "frame": 687,
+          "pair": "lipL / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.68,
+          "t": 42.52,
+          "frame": 1097,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 17.78,
+          "t": 42.6,
+          "frame": 1099,
+          "pair": "plate / C Z"
+        },
+        "stemLip": {
+          "mm": 1.6156,
+          "t": 20.76,
+          "frame": 535,
+          "pair": "stemL / lipL"
+        },
+        "stemStop": {
+          "mm": 4.4716,
+          "t": 56.32,
+          "frame": 1453,
+          "pair": "stemR / stopRS"
+        },
+        "jawInventory": {
+          "mm": 74.0,
+          "t": 4.36,
+          "frame": 112,
+          "pair": "stemL / I01"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 6.861,
+          "frame": 176,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.6156,
+          "t": 20.76,
+          "frame": 535,
+          "pair": "toeL / webL"
+        },
+        "toePlate": {
+          "mm": 8.8107,
+          "t": 13.78,
+          "frame": 354,
+          "pair": "toeL / plate"
+        },
+        "toeStop": {
+          "mm": 4.0048,
+          "t": 56.32,
+          "frame": 1453,
+          "pair": "toeL / stopLS"
+        },
+        "loadedDepth": {
+          "mm": 10.6157,
+          "t": 20.76,
+          "frame": 535,
+          "pair": "toeR / lipR"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl250",
+      "f": 4,
+      "mu": 0.15,
+      "dt": 0.001,
+      "samples": 1669,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 37.2177,
+          "t": 27.542,
+          "frame": 710,
+          "pair": "plate / B.tower"
+        },
+        "oldTower": {
+          "mm": 3.5699,
+          "t": 27.542,
+          "frame": 710,
+          "pair": "lipL / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.53,
+          "t": 43.44,
+          "frame": 1120,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 17.77,
+          "t": 43.48,
+          "frame": 1121,
+          "pair": "plate / C Z"
+        },
+        "stemLip": {
+          "mm": 1.4684,
+          "t": 21.6,
+          "frame": 556,
+          "pair": "stemL / lipL"
+        },
+        "stemStop": {
+          "mm": 4.3941,
+          "t": 56.68,
+          "frame": 1462,
+          "pair": "stemL / stopLS"
+        },
+        "jawInventory": {
+          "mm": 74.0,
+          "t": 4.4,
+          "frame": 113,
+          "pair": "stemL / I01"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 7.303,
+          "frame": 187,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.4684,
+          "t": 21.6,
+          "frame": 556,
+          "pair": "toeL / webL"
+        },
+        "toePlate": {
+          "mm": 8.7493,
+          "t": 14.68,
+          "frame": 376,
+          "pair": "toeL / plate"
+        },
+        "toeStop": {
+          "mm": 4.0479,
+          "t": 56.68,
+          "frame": 1462,
+          "pair": "toeR / stopRS"
+        },
+        "loadedDepth": {
+          "mm": 10.4685,
+          "t": 21.6,
+          "frame": 556,
+          "pair": "toeR / lipR"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl250",
+      "f": 5,
+      "mu": 0.15,
+      "dt": 0.001,
+      "samples": 1670,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 37.174,
+          "t": 28.334,
+          "frame": 730,
+          "pair": "plate / B.tower"
+        },
+        "oldTower": {
+          "mm": 3.5199,
+          "t": 28.334,
+          "frame": 730,
+          "pair": "lipL / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.3699,
+          "t": 44.84,
+          "frame": 1156,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 12.0299,
+          "t": 58.12,
+          "frame": 1498,
+          "pair": "plate / O Z"
+        },
+        "stemLip": {
+          "mm": 1.3092,
+          "t": 22.4,
+          "frame": 576,
+          "pair": "stemL / lipL"
+        },
+        "stemStop": {
+          "mm": 4.2597,
+          "t": 56.68,
+          "frame": 1461,
+          "pair": "stemL / stopLS"
+        },
+        "jawInventory": {
+          "mm": 74.0,
+          "t": 4.44,
+          "frame": 114,
+          "pair": "stemL / I01"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 7.7,
+          "frame": 197,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.3093,
+          "t": 22.4,
+          "frame": 576,
+          "pair": "toeL / webL"
+        },
+        "toePlate": {
+          "mm": 8.69,
+          "t": 40.554,
+          "frame": 1044,
+          "pair": "toeL / plate"
+        },
+        "toeStop": {
+          "mm": 3.9635,
+          "t": 56.64,
+          "frame": 1460,
+          "pair": "toeR / stopRS"
+        },
+        "loadedDepth": {
+          "mm": 10.3094,
+          "t": 22.4,
+          "frame": 576,
+          "pair": "toeR / lipR"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl500",
+      "f": 1,
+      "mu": 0.15,
+      "dt": 0.001,
+      "samples": 1667,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 33.5098,
+          "t": 25.0,
+          "frame": 646,
+          "pair": "insertN / B.tower"
+        },
+        "oldTower": {
+          "mm": -2.4902,
+          "t": 25.0,
+          "frame": 646,
+          "pair": "insertN / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.9599,
+          "t": 41.4,
+          "frame": 1069,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 13.0,
+          "t": 0.96,
+          "frame": 25,
+          "pair": "plate / I Z"
+        },
+        "stemLip": {
+          "mm": 1.3816,
+          "t": 54.96,
+          "frame": 1415,
+          "pair": "stemR / lipR"
+        },
+        "stemStop": {
+          "mm": 3.9825,
+          "t": 55.52,
+          "frame": 1430,
+          "pair": "stemR / stopRS"
+        },
+        "jawInventory": {
+          "mm": 79.9478,
+          "t": 6.752,
+          "frame": 174,
+          "pair": "toeR / I02"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 6.102,
+          "frame": 157,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.3816,
+          "t": 54.96,
+          "frame": 1415,
+          "pair": "toeR / webR"
+        },
+        "toePlate": {
+          "mm": 8.707,
+          "t": 56.739,
+          "frame": 1461,
+          "pair": "toeR / plate"
+        },
+        "toeStop": {
+          "mm": 3.7316,
+          "t": 55.52,
+          "frame": 1430,
+          "pair": "toeL / stopLS"
+        },
+        "loadedDepth": {
+          "mm": 10.3816,
+          "t": 54.96,
+          "frame": 1415,
+          "pair": "toeL / lipL"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl500",
+      "f": 2,
+      "mu": 0.15,
+      "dt": 0.001,
+      "samples": 1667,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 33.5499,
+          "t": 26.56,
+          "frame": 685,
+          "pair": "insertN / B.tower"
+        },
+        "oldTower": {
+          "mm": -2.4501,
+          "t": 26.56,
+          "frame": 685,
+          "pair": "insertN / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.8299,
+          "t": 42.0,
+          "frame": 1082,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 17.7599,
+          "t": 41.72,
+          "frame": 1075,
+          "pair": "plate / C Z"
+        },
+        "stemLip": {
+          "mm": 1.6716,
+          "t": 55.32,
+          "frame": 1425,
+          "pair": "stemR / lipR"
+        },
+        "stemStop": {
+          "mm": 4.2486,
+          "t": 55.84,
+          "frame": 1439,
+          "pair": "stemR / stopRS"
+        },
+        "jawInventory": {
+          "mm": 74.0,
+          "t": 4.24,
+          "frame": 109,
+          "pair": "stemL / I01"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 6.435,
+          "frame": 165,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.6716,
+          "t": 55.32,
+          "frame": 1425,
+          "pair": "toeR / webR"
+        },
+        "toePlate": {
+          "mm": 8.8239,
+          "t": 57.12,
+          "frame": 1472,
+          "pair": "toeR / plate"
+        },
+        "toeStop": {
+          "mm": 3.9019,
+          "t": 55.84,
+          "frame": 1439,
+          "pair": "toeL / stopLS"
+        },
+        "loadedDepth": {
+          "mm": 10.6716,
+          "t": 55.32,
+          "frame": 1425,
+          "pair": "toeL / lipL"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl500",
+      "f": 3,
+      "mu": 0.15,
+      "dt": 0.001,
+      "samples": 1670,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 33.5798,
+          "t": 26.64,
+          "frame": 687,
+          "pair": "insertN / B.tower"
+        },
+        "oldTower": {
+          "mm": -2.4202,
+          "t": 26.64,
+          "frame": 687,
+          "pair": "insertN / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.6799,
+          "t": 43.0,
+          "frame": 1109,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 17.7799,
+          "t": 42.6,
+          "frame": 1099,
+          "pair": "plate / C Z"
+        },
+        "stemLip": {
+          "mm": 1.6173,
+          "t": 20.72,
+          "frame": 534,
+          "pair": "stemL / lipL"
+        },
+        "stemStop": {
+          "mm": 4.4718,
+          "t": 56.248,
+          "frame": 1451,
+          "pair": "stemR / stopRS"
+        },
+        "jawInventory": {
+          "mm": 74.0,
+          "t": 4.36,
+          "frame": 112,
+          "pair": "stemL / I01"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 6.861,
+          "frame": 176,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.6173,
+          "t": 20.72,
+          "frame": 534,
+          "pair": "toeL / webL"
+        },
+        "toePlate": {
+          "mm": 8.8107,
+          "t": 18.68,
+          "frame": 481,
+          "pair": "toeL / plate"
+        },
+        "toeStop": {
+          "mm": 4.0066,
+          "t": 56.24,
+          "frame": 1450,
+          "pair": "toeR / stopRS"
+        },
+        "loadedDepth": {
+          "mm": 10.6174,
+          "t": 20.72,
+          "frame": 534,
+          "pair": "toeR / lipR"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl500",
+      "f": 4,
+      "mu": 0.15,
+      "dt": 0.001,
+      "samples": 1669,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 33.5698,
+          "t": 27.542,
+          "frame": 710,
+          "pair": "insertN / B.tower"
+        },
+        "oldTower": {
+          "mm": -2.4302,
+          "t": 27.542,
+          "frame": 710,
+          "pair": "insertN / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.5299,
+          "t": 49.2,
+          "frame": 1268,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 17.7799,
+          "t": 43.52,
+          "frame": 1122,
+          "pair": "plate / C Z"
+        },
+        "stemLip": {
+          "mm": 1.4644,
+          "t": 21.68,
+          "frame": 558,
+          "pair": "stemL / lipL"
+        },
+        "stemStop": {
+          "mm": 4.3931,
+          "t": 56.671,
+          "frame": 1461,
+          "pair": "stemL / stopLS"
+        },
+        "jawInventory": {
+          "mm": 74.0,
+          "t": 4.4,
+          "frame": 113,
+          "pair": "stemL / I01"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 7.303,
+          "frame": 187,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.4645,
+          "t": 21.68,
+          "frame": 558,
+          "pair": "toeL / webL"
+        },
+        "toePlate": {
+          "mm": 8.7493,
+          "t": 14.68,
+          "frame": 376,
+          "pair": "toeL / plate"
+        },
+        "toeStop": {
+          "mm": 4.0473,
+          "t": 56.56,
+          "frame": 1458,
+          "pair": "toeR / stopRS"
+        },
+        "loadedDepth": {
+          "mm": 10.4646,
+          "t": 21.68,
+          "frame": 558,
+          "pair": "toeR / lipR"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl500",
+      "f": 5,
+      "mu": 0.15,
+      "dt": 0.001,
+      "samples": 1670,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 33.5198,
+          "t": 28.334,
+          "frame": 730,
+          "pair": "insertN / B.tower"
+        },
+        "oldTower": {
+          "mm": -2.4802,
+          "t": 28.334,
+          "frame": 730,
+          "pair": "insertN / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.3699,
+          "t": 44.56,
+          "frame": 1148,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 12.0299,
+          "t": 61.12,
+          "frame": 1576,
+          "pair": "plate / O Z"
+        },
+        "stemLip": {
+          "mm": 1.3047,
+          "t": 22.44,
+          "frame": 577,
+          "pair": "stemL / lipL"
+        },
+        "stemStop": {
+          "mm": 4.2606,
+          "t": 56.72,
+          "frame": 1462,
+          "pair": "stemL / stopLS"
+        },
+        "jawInventory": {
+          "mm": 74.0,
+          "t": 4.44,
+          "frame": 114,
+          "pair": "stemL / I01"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 7.7,
+          "frame": 197,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.3047,
+          "t": 22.44,
+          "frame": 577,
+          "pair": "toeL / webL"
+        },
+        "toePlate": {
+          "mm": 8.69,
+          "t": 15.48,
+          "frame": 397,
+          "pair": "toeL / plate"
+        },
+        "toeStop": {
+          "mm": 3.9596,
+          "t": 56.6,
+          "frame": 1459,
+          "pair": "toeR / stopRS"
+        },
+        "loadedDepth": {
+          "mm": 10.3048,
+          "t": 22.44,
+          "frame": 577,
+          "pair": "toeR / lipR"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl100",
+      "f": 1,
+      "mu": 0.58,
+      "dt": 0.0005,
+      "samples": 1670,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 37.1566,
+          "t": 25.04,
+          "frame": 648,
+          "pair": "plate / B.tower"
+        },
+        "oldTower": {
+          "mm": 3.5,
+          "t": 25.04,
+          "frame": 648,
+          "pair": "lipL / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.96,
+          "t": 40.92,
+          "frame": 1057,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 13.0,
+          "t": 0.04,
+          "frame": 1,
+          "pair": "plate / I Z"
+        },
+        "stemLip": {
+          "mm": 1.2809,
+          "t": 55.2,
+          "frame": 1424,
+          "pair": "stemR / lipR"
+        },
+        "stemStop": {
+          "mm": 4.0103,
+          "t": 55.4,
+          "frame": 1429,
+          "pair": "stemR / stopRS"
+        },
+        "jawInventory": {
+          "mm": 79.9478,
+          "t": 6.752,
+          "frame": 174,
+          "pair": "toeR / I02"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 6.102,
+          "frame": 157,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.2809,
+          "t": 55.2,
+          "frame": 1424,
+          "pair": "toeR / webR"
+        },
+        "toePlate": {
+          "mm": 8.6593,
+          "t": 56.739,
+          "frame": 1464,
+          "pair": "toeR / plate"
+        },
+        "toeStop": {
+          "mm": 3.7995,
+          "t": 55.68,
+          "frame": 1437,
+          "pair": "toeL / stopLS"
+        },
+        "loadedDepth": {
+          "mm": 10.2809,
+          "t": 55.2,
+          "frame": 1424,
+          "pair": "toeL / lipL"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl100",
+      "f": 2,
+      "mu": 0.58,
+      "dt": 0.0005,
+      "samples": 1669,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 37.1828,
+          "t": 25.744,
+          "frame": 665,
+          "pair": "plate / B.tower"
+        },
+        "oldTower": {
+          "mm": 3.53,
+          "t": 25.744,
+          "frame": 665,
+          "pair": "lipL / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.8,
+          "t": 41.64,
+          "frame": 1075,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 18.25,
+          "t": 41.72,
+          "frame": 1077,
+          "pair": "plate / C Z"
+        },
+        "stemLip": {
+          "mm": 1.6232,
+          "t": 55.56,
+          "frame": 1433,
+          "pair": "stemR / lipR"
+        },
+        "stemStop": {
+          "mm": 4.2577,
+          "t": 55.88,
+          "frame": 1442,
+          "pair": "stemR / stopRS"
+        },
+        "jawInventory": {
+          "mm": 74.0,
+          "t": 4.24,
+          "frame": 109,
+          "pair": "stemL / I01"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 6.4345,
+          "frame": 165,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.6232,
+          "t": 55.56,
+          "frame": 1433,
+          "pair": "toeR / webR"
+        },
+        "toePlate": {
+          "mm": 8.7942,
+          "t": 57.0995,
+          "frame": 1473,
+          "pair": "toeR / plate"
+        },
+        "toeStop": {
+          "mm": 3.9326,
+          "t": 55.76,
+          "frame": 1438,
+          "pair": "toeR / stopRS"
+        },
+        "loadedDepth": {
+          "mm": 10.6232,
+          "t": 55.56,
+          "frame": 1433,
+          "pair": "toeL / lipL"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl100",
+      "f": 3,
+      "mu": 0.58,
+      "dt": 0.0005,
+      "samples": 1670,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 37.1828,
+          "t": 26.68,
+          "frame": 689,
+          "pair": "plate / B.tower"
+        },
+        "oldTower": {
+          "mm": 3.53,
+          "t": 26.68,
+          "frame": 689,
+          "pair": "lipL / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.63,
+          "t": 42.56,
+          "frame": 1098,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 18.25,
+          "t": 42.6,
+          "frame": 1099,
+          "pair": "plate / C Z"
+        },
+        "stemLip": {
+          "mm": 1.5828,
+          "t": 20.6,
+          "frame": 531,
+          "pair": "stemL / lipL"
+        },
+        "stemStop": {
+          "mm": 4.465,
+          "t": 56.12,
+          "frame": 1447,
+          "pair": "stemR / stopRS"
+        },
+        "jawInventory": {
+          "mm": 74.0,
+          "t": 4.36,
+          "frame": 112,
+          "pair": "stemL / I01"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 6.8605,
+          "frame": 176,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.5828,
+          "t": 20.6,
+          "frame": 531,
+          "pair": "toeL / webL"
+        },
+        "toePlate": {
+          "mm": 8.79,
+          "t": 13.7795,
+          "frame": 354,
+          "pair": "toeL / plate"
+        },
+        "toeStop": {
+          "mm": 3.9995,
+          "t": 57.36,
+          "frame": 1479,
+          "pair": "toeR / stopRS"
+        },
+        "loadedDepth": {
+          "mm": 10.5828,
+          "t": 20.6,
+          "frame": 531,
+          "pair": "toeR / lipR"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl100",
+      "f": 4,
+      "mu": 0.58,
+      "dt": 0.0005,
+      "samples": 1669,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 37.1652,
+          "t": 27.5415,
+          "frame": 710,
+          "pair": "plate / B.tower"
+        },
+        "oldTower": {
+          "mm": 3.5099,
+          "t": 27.5415,
+          "frame": 710,
+          "pair": "lipL / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.45,
+          "t": 43.44,
+          "frame": 1120,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 18.22,
+          "t": 43.48,
+          "frame": 1121,
+          "pair": "plate / C Z"
+        },
+        "stemLip": {
+          "mm": 1.4055,
+          "t": 21.56,
+          "frame": 555,
+          "pair": "stemL / lipL"
+        },
+        "stemStop": {
+          "mm": 4.3305,
+          "t": 57.4,
+          "frame": 1480,
+          "pair": "stemL / stopLS"
+        },
+        "jawInventory": {
+          "mm": 74.0,
+          "t": 4.4,
+          "frame": 113,
+          "pair": "stemL / I01"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 7.303,
+          "frame": 187,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.4055,
+          "t": 21.56,
+          "frame": 555,
+          "pair": "toeL / webL"
+        },
+        "toePlate": {
+          "mm": 8.7174,
+          "t": 14.68,
+          "frame": 376,
+          "pair": "toeL / plate"
+        },
+        "toeStop": {
+          "mm": 3.9996,
+          "t": 56.48,
+          "frame": 1456,
+          "pair": "toeR / stopRS"
+        },
+        "loadedDepth": {
+          "mm": 10.4055,
+          "t": 21.56,
+          "frame": 555,
+          "pair": "toeR / lipR"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl100",
+      "f": 5,
+      "mu": 0.58,
+      "dt": 0.0005,
+      "samples": 1670,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 37.0954,
+          "t": 28.36,
+          "frame": 731,
+          "pair": "plate / B.tower"
+        },
+        "oldTower": {
+          "mm": 3.43,
+          "t": 28.36,
+          "frame": 731,
+          "pair": "lipL / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.27,
+          "t": 44.24,
+          "frame": 1140,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 11.9399,
+          "t": 60.32,
+          "frame": 1556,
+          "pair": "plate / O Z"
+        },
+        "stemLip": {
+          "mm": 1.2245,
+          "t": 22.28,
+          "frame": 573,
+          "pair": "stemL / lipL"
+        },
+        "stemStop": {
+          "mm": 4.1502,
+          "t": 56.76,
+          "frame": 1463,
+          "pair": "stemL / stopLS"
+        },
+        "jawInventory": {
+          "mm": 74.0,
+          "t": 4.44,
+          "frame": 114,
+          "pair": "stemL / I01"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 7.7,
+          "frame": 197,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.2245,
+          "t": 22.28,
+          "frame": 573,
+          "pair": "toeL / webL"
+        },
+        "toePlate": {
+          "mm": 8.648,
+          "t": 15.4725,
+          "frame": 396,
+          "pair": "toeL / plate"
+        },
+        "toeStop": {
+          "mm": 3.9137,
+          "t": 56.72,
+          "frame": 1462,
+          "pair": "toeR / stopRS"
+        },
+        "loadedDepth": {
+          "mm": 10.2245,
+          "t": 22.28,
+          "frame": 573,
+          "pair": "toeR / lipR"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl250",
+      "f": 1,
+      "mu": 0.58,
+      "dt": 0.0005,
+      "samples": 1670,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 37.1566,
+          "t": 25.04,
+          "frame": 648,
+          "pair": "plate / B.tower"
+        },
+        "oldTower": {
+          "mm": 3.5,
+          "t": 25.04,
+          "frame": 648,
+          "pair": "lipL / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.96,
+          "t": 40.92,
+          "frame": 1057,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 13.0,
+          "t": 0.04,
+          "frame": 1,
+          "pair": "plate / I Z"
+        },
+        "stemLip": {
+          "mm": 1.2823,
+          "t": 55.32,
+          "frame": 1427,
+          "pair": "stemR / lipR"
+        },
+        "stemStop": {
+          "mm": 4.0101,
+          "t": 55.443,
+          "frame": 1431,
+          "pair": "stemR / stopRS"
+        },
+        "jawInventory": {
+          "mm": 79.9478,
+          "t": 6.752,
+          "frame": 174,
+          "pair": "toeR / I02"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 6.102,
+          "frame": 157,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.2823,
+          "t": 55.32,
+          "frame": 1427,
+          "pair": "toeR / webR"
+        },
+        "toePlate": {
+          "mm": 8.6593,
+          "t": 56.739,
+          "frame": 1464,
+          "pair": "toeR / plate"
+        },
+        "toeStop": {
+          "mm": 3.7987,
+          "t": 55.443,
+          "frame": 1431,
+          "pair": "toeL / stopLS"
+        },
+        "loadedDepth": {
+          "mm": 10.2823,
+          "t": 55.32,
+          "frame": 1427,
+          "pair": "toeL / lipL"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl250",
+      "f": 2,
+      "mu": 0.58,
+      "dt": 0.0005,
+      "samples": 1669,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 37.1827,
+          "t": 25.744,
+          "frame": 665,
+          "pair": "plate / B.tower"
+        },
+        "oldTower": {
+          "mm": 3.5299,
+          "t": 25.744,
+          "frame": 665,
+          "pair": "lipL / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.7999,
+          "t": 42.24,
+          "frame": 1091,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 18.25,
+          "t": 41.72,
+          "frame": 1077,
+          "pair": "plate / C Z"
+        },
+        "stemLip": {
+          "mm": 1.623,
+          "t": 55.44,
+          "frame": 1430,
+          "pair": "stemR / lipR"
+        },
+        "stemStop": {
+          "mm": 4.2578,
+          "t": 55.72,
+          "frame": 1437,
+          "pair": "stemR / stopRS"
+        },
+        "jawInventory": {
+          "mm": 74.0,
+          "t": 4.24,
+          "frame": 109,
+          "pair": "stemL / I01"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 6.4345,
+          "frame": 165,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.623,
+          "t": 55.44,
+          "frame": 1430,
+          "pair": "toeR / webR"
+        },
+        "toePlate": {
+          "mm": 8.7941,
+          "t": 57.0995,
+          "frame": 1473,
+          "pair": "toeR / plate"
+        },
+        "toeStop": {
+          "mm": 3.9332,
+          "t": 55.88,
+          "frame": 1442,
+          "pair": "toeL / stopLS"
+        },
+        "loadedDepth": {
+          "mm": 10.623,
+          "t": 55.44,
+          "frame": 1430,
+          "pair": "toeL / lipL"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl250",
+      "f": 3,
+      "mu": 0.58,
+      "dt": 0.0005,
+      "samples": 1670,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 37.1828,
+          "t": 26.68,
+          "frame": 689,
+          "pair": "plate / B.tower"
+        },
+        "oldTower": {
+          "mm": 3.53,
+          "t": 26.68,
+          "frame": 689,
+          "pair": "lipL / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.6299,
+          "t": 43.16,
+          "frame": 1114,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 18.2499,
+          "t": 42.6,
+          "frame": 1099,
+          "pair": "plate / C Z"
+        },
+        "stemLip": {
+          "mm": 1.5812,
+          "t": 20.68,
+          "frame": 533,
+          "pair": "stemL / lipL"
+        },
+        "stemStop": {
+          "mm": 4.4646,
+          "t": 56.08,
+          "frame": 1446,
+          "pair": "stemR / stopRS"
+        },
+        "jawInventory": {
+          "mm": 74.0,
+          "t": 4.36,
+          "frame": 112,
+          "pair": "stemL / I01"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 6.8605,
+          "frame": 176,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.5812,
+          "t": 20.68,
+          "frame": 533,
+          "pair": "toeL / webL"
+        },
+        "toePlate": {
+          "mm": 8.79,
+          "t": 13.7795,
+          "frame": 354,
+          "pair": "toeL / plate"
+        },
+        "toeStop": {
+          "mm": 3.9989,
+          "t": 56.2,
+          "frame": 1449,
+          "pair": "toeR / stopRS"
+        },
+        "loadedDepth": {
+          "mm": 10.5812,
+          "t": 20.68,
+          "frame": 533,
+          "pair": "toeR / lipR"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl250",
+      "f": 4,
+      "mu": 0.58,
+      "dt": 0.0005,
+      "samples": 1669,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 37.1652,
+          "t": 27.5415,
+          "frame": 710,
+          "pair": "plate / B.tower"
+        },
+        "oldTower": {
+          "mm": 3.5099,
+          "t": 27.5415,
+          "frame": 710,
+          "pair": "lipL / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.45,
+          "t": 43.44,
+          "frame": 1120,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 18.23,
+          "t": 43.52,
+          "frame": 1122,
+          "pair": "plate / C Z"
+        },
+        "stemLip": {
+          "mm": 1.4069,
+          "t": 21.6,
+          "frame": 556,
+          "pair": "stemL / lipL"
+        },
+        "stemStop": {
+          "mm": 4.3298,
+          "t": 56.68,
+          "frame": 1462,
+          "pair": "stemL / stopLS"
+        },
+        "jawInventory": {
+          "mm": 74.0,
+          "t": 4.4,
+          "frame": 113,
+          "pair": "stemL / I01"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 7.303,
+          "frame": 187,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.4069,
+          "t": 21.6,
+          "frame": 556,
+          "pair": "toeL / webL"
+        },
+        "toePlate": {
+          "mm": 8.7174,
+          "t": 14.68,
+          "frame": 376,
+          "pair": "toeL / plate"
+        },
+        "toeStop": {
+          "mm": 3.9993,
+          "t": 56.68,
+          "frame": 1462,
+          "pair": "toeL / stopLS"
+        },
+        "loadedDepth": {
+          "mm": 10.4069,
+          "t": 21.6,
+          "frame": 556,
+          "pair": "toeR / lipR"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl250",
+      "f": 5,
+      "mu": 0.58,
+      "dt": 0.0005,
+      "samples": 1670,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 37.0954,
+          "t": 28.36,
+          "frame": 731,
+          "pair": "plate / B.tower"
+        },
+        "oldTower": {
+          "mm": 3.43,
+          "t": 28.36,
+          "frame": 731,
+          "pair": "lipL / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.2599,
+          "t": 44.84,
+          "frame": 1156,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 11.9399,
+          "t": 60.32,
+          "frame": 1556,
+          "pair": "plate / O Z"
+        },
+        "stemLip": {
+          "mm": 1.2181,
+          "t": 22.4,
+          "frame": 576,
+          "pair": "stemL / lipL"
+        },
+        "stemStop": {
+          "mm": 4.1488,
+          "t": 56.88,
+          "frame": 1466,
+          "pair": "stemL / stopLS"
+        },
+        "jawInventory": {
+          "mm": 74.0,
+          "t": 4.44,
+          "frame": 114,
+          "pair": "stemL / I01"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 7.7,
+          "frame": 197,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.2181,
+          "t": 22.4,
+          "frame": 576,
+          "pair": "toeL / webL"
+        },
+        "toePlate": {
+          "mm": 8.648,
+          "t": 40.554,
+          "frame": 1044,
+          "pair": "toeL / plate"
+        },
+        "toeStop": {
+          "mm": 3.9123,
+          "t": 56.68,
+          "frame": 1461,
+          "pair": "toeR / stopRS"
+        },
+        "loadedDepth": {
+          "mm": 10.2181,
+          "t": 22.4,
+          "frame": 576,
+          "pair": "toeR / lipR"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl500",
+      "f": 1,
+      "mu": 0.58,
+      "dt": 0.0005,
+      "samples": 1670,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 33.4998,
+          "t": 25.002,
+          "frame": 647,
+          "pair": "insertN / B.tower"
+        },
+        "oldTower": {
+          "mm": -2.5002,
+          "t": 25.002,
+          "frame": 647,
+          "pair": "insertN / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.9599,
+          "t": 42.84,
+          "frame": 1107,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 13.0,
+          "t": 0.72,
+          "frame": 19,
+          "pair": "plate / I Z"
+        },
+        "stemLip": {
+          "mm": 1.2801,
+          "t": 55.72,
+          "frame": 1438,
+          "pair": "stemR / lipR"
+        },
+        "stemStop": {
+          "mm": 4.0099,
+          "t": 55.48,
+          "frame": 1432,
+          "pair": "stemR / stopRS"
+        },
+        "jawInventory": {
+          "mm": 79.9478,
+          "t": 6.752,
+          "frame": 174,
+          "pair": "toeR / I02"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 6.102,
+          "frame": 157,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.2801,
+          "t": 55.72,
+          "frame": 1438,
+          "pair": "toeR / webR"
+        },
+        "toePlate": {
+          "mm": 8.6686,
+          "t": 56.739,
+          "frame": 1464,
+          "pair": "toeR / plate"
+        },
+        "toeStop": {
+          "mm": 3.7991,
+          "t": 55.48,
+          "frame": 1432,
+          "pair": "toeL / stopLS"
+        },
+        "loadedDepth": {
+          "mm": 10.2819,
+          "t": 55.48,
+          "frame": 1432,
+          "pair": "toeL / lipL"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl500",
+      "f": 2,
+      "mu": 0.58,
+      "dt": 0.0005,
+      "samples": 1669,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 33.5297,
+          "t": 25.744,
+          "frame": 665,
+          "pair": "insertN / B.tower"
+        },
+        "oldTower": {
+          "mm": -2.4703,
+          "t": 25.744,
+          "frame": 665,
+          "pair": "insertN / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.7999,
+          "t": 42.24,
+          "frame": 1091,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 18.2499,
+          "t": 41.72,
+          "frame": 1077,
+          "pair": "plate / C Z"
+        },
+        "stemLip": {
+          "mm": 1.6246,
+          "t": 55.52,
+          "frame": 1432,
+          "pair": "stemR / lipR"
+        },
+        "stemStop": {
+          "mm": 4.2556,
+          "t": 55.8,
+          "frame": 1439,
+          "pair": "stemR / stopRS"
+        },
+        "jawInventory": {
+          "mm": 74.0,
+          "t": 4.24,
+          "frame": 109,
+          "pair": "stemL / I01"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 6.4345,
+          "frame": 165,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.6246,
+          "t": 55.52,
+          "frame": 1432,
+          "pair": "toeR / webR"
+        },
+        "toePlate": {
+          "mm": 8.8032,
+          "t": 57.12,
+          "frame": 1474,
+          "pair": "toeR / plate"
+        },
+        "toeStop": {
+          "mm": 3.932,
+          "t": 55.8,
+          "frame": 1439,
+          "pair": "toeL / stopLS"
+        },
+        "loadedDepth": {
+          "mm": 10.6246,
+          "t": 55.52,
+          "frame": 1432,
+          "pair": "toeL / lipL"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl500",
+      "f": 3,
+      "mu": 0.58,
+      "dt": 0.0005,
+      "samples": 1670,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 33.5299,
+          "t": 28.92,
+          "frame": 746,
+          "pair": "insertN / B.tower"
+        },
+        "oldTower": {
+          "mm": -2.4701,
+          "t": 28.92,
+          "frame": 746,
+          "pair": "insertN / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.6299,
+          "t": 48.24,
+          "frame": 1244,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 18.2599,
+          "t": 42.6,
+          "frame": 1099,
+          "pair": "plate / C Z"
+        },
+        "stemLip": {
+          "mm": 1.5764,
+          "t": 20.72,
+          "frame": 534,
+          "pair": "stemL / lipL"
+        },
+        "stemStop": {
+          "mm": 4.4625,
+          "t": 56.24,
+          "frame": 1450,
+          "pair": "stemR / stopRS"
+        },
+        "jawInventory": {
+          "mm": 74.0,
+          "t": 4.36,
+          "frame": 112,
+          "pair": "stemL / I01"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 6.8605,
+          "frame": 176,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.5764,
+          "t": 20.72,
+          "frame": 534,
+          "pair": "toeL / webL"
+        },
+        "toePlate": {
+          "mm": 8.79,
+          "t": 13.7795,
+          "frame": 354,
+          "pair": "toeL / plate"
+        },
+        "toeStop": {
+          "mm": 3.9981,
+          "t": 56.24,
+          "frame": 1450,
+          "pair": "toeR / stopRS"
+        },
+        "loadedDepth": {
+          "mm": 10.5765,
+          "t": 20.72,
+          "frame": 534,
+          "pair": "toeR / lipR"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl500",
+      "f": 4,
+      "mu": 0.58,
+      "dt": 0.0005,
+      "samples": 1669,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 33.5098,
+          "t": 27.5415,
+          "frame": 710,
+          "pair": "insertN / B.tower"
+        },
+        "oldTower": {
+          "mm": -2.4902,
+          "t": 27.5415,
+          "frame": 710,
+          "pair": "insertN / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.4499,
+          "t": 45.84,
+          "frame": 1182,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 18.2299,
+          "t": 43.52,
+          "frame": 1122,
+          "pair": "plate / C Z"
+        },
+        "stemLip": {
+          "mm": 1.4021,
+          "t": 21.6,
+          "frame": 556,
+          "pair": "stemL / lipL"
+        },
+        "stemStop": {
+          "mm": 4.3288,
+          "t": 56.671,
+          "frame": 1461,
+          "pair": "stemL / stopLS"
+        },
+        "jawInventory": {
+          "mm": 74.0,
+          "t": 4.4,
+          "frame": 113,
+          "pair": "stemL / I01"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 7.303,
+          "frame": 187,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.4021,
+          "t": 21.6,
+          "frame": 556,
+          "pair": "toeL / webL"
+        },
+        "toePlate": {
+          "mm": 8.7174,
+          "t": 14.68,
+          "frame": 376,
+          "pair": "toeL / plate"
+        },
+        "toeStop": {
+          "mm": 3.9977,
+          "t": 56.44,
+          "frame": 1455,
+          "pair": "toeR / stopRS"
+        },
+        "loadedDepth": {
+          "mm": 10.4021,
+          "t": 21.6,
+          "frame": 556,
+          "pair": "toeR / lipR"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl500",
+      "f": 5,
+      "mu": 0.58,
+      "dt": 0.0005,
+      "samples": 1670,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 33.43,
+          "t": 28.36,
+          "frame": 731,
+          "pair": "insertN / B.tower"
+        },
+        "oldTower": {
+          "mm": -2.57,
+          "t": 28.36,
+          "frame": 731,
+          "pair": "insertN / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.2699,
+          "t": 48.28,
+          "frame": 1243,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 11.9399,
+          "t": 59.28,
+          "frame": 1529,
+          "pair": "plate / O Z"
+        },
+        "stemLip": {
+          "mm": 1.2229,
+          "t": 22.4,
+          "frame": 576,
+          "pair": "stemL / lipL"
+        },
+        "stemStop": {
+          "mm": 4.1492,
+          "t": 56.88,
+          "frame": 1466,
+          "pair": "stemL / stopLS"
+        },
+        "jawInventory": {
+          "mm": 74.0,
+          "t": 4.44,
+          "frame": 114,
+          "pair": "stemL / I01"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 7.7,
+          "frame": 197,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.2229,
+          "t": 22.4,
+          "frame": 576,
+          "pair": "toeL / webL"
+        },
+        "toePlate": {
+          "mm": 8.648,
+          "t": 15.48,
+          "frame": 397,
+          "pair": "toeL / plate"
+        },
+        "toeStop": {
+          "mm": 3.9145,
+          "t": 56.68,
+          "frame": 1461,
+          "pair": "toeR / stopRS"
+        },
+        "loadedDepth": {
+          "mm": 10.2229,
+          "t": 22.4,
+          "frame": 576,
+          "pair": "toeR / lipR"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl100",
+      "f": 1,
+      "mu": 0.15,
+      "dt": 0.0005,
+      "samples": 1670,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 37.1566,
+          "t": 25.04,
+          "frame": 648,
+          "pair": "plate / B.tower"
+        },
+        "oldTower": {
+          "mm": 3.5,
+          "t": 25.04,
+          "frame": 648,
+          "pair": "lipL / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.96,
+          "t": 40.92,
+          "frame": 1057,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 13.0,
+          "t": 0.04,
+          "frame": 1,
+          "pair": "plate / I Z"
+        },
+        "stemLip": {
+          "mm": 1.2809,
+          "t": 55.2,
+          "frame": 1424,
+          "pair": "stemR / lipR"
+        },
+        "stemStop": {
+          "mm": 4.0103,
+          "t": 55.4,
+          "frame": 1429,
+          "pair": "stemR / stopRS"
+        },
+        "jawInventory": {
+          "mm": 79.9478,
+          "t": 6.752,
+          "frame": 174,
+          "pair": "toeR / I02"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 6.102,
+          "frame": 157,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.2809,
+          "t": 55.2,
+          "frame": 1424,
+          "pair": "toeR / webR"
+        },
+        "toePlate": {
+          "mm": 8.6593,
+          "t": 56.739,
+          "frame": 1464,
+          "pair": "toeR / plate"
+        },
+        "toeStop": {
+          "mm": 3.7995,
+          "t": 55.68,
+          "frame": 1437,
+          "pair": "toeL / stopLS"
+        },
+        "loadedDepth": {
+          "mm": 10.2809,
+          "t": 55.2,
+          "frame": 1424,
+          "pair": "toeL / lipL"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl100",
+      "f": 2,
+      "mu": 0.15,
+      "dt": 0.0005,
+      "samples": 1669,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 37.1827,
+          "t": 25.744,
+          "frame": 665,
+          "pair": "plate / B.tower"
+        },
+        "oldTower": {
+          "mm": 3.5299,
+          "t": 25.744,
+          "frame": 665,
+          "pair": "lipL / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.8,
+          "t": 41.64,
+          "frame": 1075,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 18.25,
+          "t": 41.72,
+          "frame": 1077,
+          "pair": "plate / C Z"
+        },
+        "stemLip": {
+          "mm": 1.6228,
+          "t": 55.48,
+          "frame": 1431,
+          "pair": "stemR / lipR"
+        },
+        "stemStop": {
+          "mm": 4.2577,
+          "t": 55.88,
+          "frame": 1442,
+          "pair": "stemR / stopRS"
+        },
+        "jawInventory": {
+          "mm": 74.0,
+          "t": 4.24,
+          "frame": 109,
+          "pair": "stemL / I01"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 6.4345,
+          "frame": 165,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.6228,
+          "t": 55.48,
+          "frame": 1431,
+          "pair": "toeR / webR"
+        },
+        "toePlate": {
+          "mm": 8.7942,
+          "t": 57.0995,
+          "frame": 1473,
+          "pair": "toeR / plate"
+        },
+        "toeStop": {
+          "mm": 3.9326,
+          "t": 55.76,
+          "frame": 1438,
+          "pair": "toeR / stopRS"
+        },
+        "loadedDepth": {
+          "mm": 10.6228,
+          "t": 55.48,
+          "frame": 1431,
+          "pair": "toeL / lipL"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl100",
+      "f": 3,
+      "mu": 0.15,
+      "dt": 0.0005,
+      "samples": 1670,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 37.1828,
+          "t": 26.68,
+          "frame": 689,
+          "pair": "plate / B.tower"
+        },
+        "oldTower": {
+          "mm": 3.53,
+          "t": 26.68,
+          "frame": 689,
+          "pair": "lipL / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.63,
+          "t": 42.56,
+          "frame": 1098,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 18.25,
+          "t": 42.6,
+          "frame": 1099,
+          "pair": "plate / C Z"
+        },
+        "stemLip": {
+          "mm": 1.5828,
+          "t": 20.6,
+          "frame": 531,
+          "pair": "stemL / lipL"
+        },
+        "stemStop": {
+          "mm": 4.465,
+          "t": 56.12,
+          "frame": 1447,
+          "pair": "stemR / stopRS"
+        },
+        "jawInventory": {
+          "mm": 74.0,
+          "t": 4.36,
+          "frame": 112,
+          "pair": "stemL / I01"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 6.8605,
+          "frame": 176,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.5828,
+          "t": 20.6,
+          "frame": 531,
+          "pair": "toeL / webL"
+        },
+        "toePlate": {
+          "mm": 8.79,
+          "t": 13.7795,
+          "frame": 354,
+          "pair": "toeL / plate"
+        },
+        "toeStop": {
+          "mm": 3.9998,
+          "t": 57.36,
+          "frame": 1479,
+          "pair": "toeR / stopRS"
+        },
+        "loadedDepth": {
+          "mm": 10.5828,
+          "t": 20.6,
+          "frame": 531,
+          "pair": "toeR / lipR"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl100",
+      "f": 4,
+      "mu": 0.15,
+      "dt": 0.0005,
+      "samples": 1669,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 37.1652,
+          "t": 27.5415,
+          "frame": 710,
+          "pair": "plate / B.tower"
+        },
+        "oldTower": {
+          "mm": 3.5099,
+          "t": 27.5415,
+          "frame": 710,
+          "pair": "lipL / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.45,
+          "t": 43.44,
+          "frame": 1120,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 18.22,
+          "t": 43.48,
+          "frame": 1121,
+          "pair": "plate / C Z"
+        },
+        "stemLip": {
+          "mm": 1.4055,
+          "t": 21.56,
+          "frame": 555,
+          "pair": "stemL / lipL"
+        },
+        "stemStop": {
+          "mm": 4.3305,
+          "t": 57.36,
+          "frame": 1479,
+          "pair": "stemL / stopLS"
+        },
+        "jawInventory": {
+          "mm": 74.0,
+          "t": 4.4,
+          "frame": 113,
+          "pair": "stemL / I01"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 7.303,
+          "frame": 187,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.4055,
+          "t": 21.56,
+          "frame": 555,
+          "pair": "toeL / webL"
+        },
+        "toePlate": {
+          "mm": 8.7174,
+          "t": 14.68,
+          "frame": 376,
+          "pair": "toeL / plate"
+        },
+        "toeStop": {
+          "mm": 3.9996,
+          "t": 56.48,
+          "frame": 1456,
+          "pair": "toeR / stopRS"
+        },
+        "loadedDepth": {
+          "mm": 10.4055,
+          "t": 21.56,
+          "frame": 555,
+          "pair": "toeR / lipR"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl100",
+      "f": 5,
+      "mu": 0.15,
+      "dt": 0.0005,
+      "samples": 1670,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 37.0954,
+          "t": 28.36,
+          "frame": 731,
+          "pair": "plate / B.tower"
+        },
+        "oldTower": {
+          "mm": 3.43,
+          "t": 28.36,
+          "frame": 731,
+          "pair": "lipL / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.27,
+          "t": 44.24,
+          "frame": 1140,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 11.9399,
+          "t": 60.36,
+          "frame": 1557,
+          "pair": "plate / O Z"
+        },
+        "stemLip": {
+          "mm": 1.2245,
+          "t": 22.28,
+          "frame": 573,
+          "pair": "stemL / lipL"
+        },
+        "stemStop": {
+          "mm": 4.1502,
+          "t": 56.76,
+          "frame": 1463,
+          "pair": "stemL / stopLS"
+        },
+        "jawInventory": {
+          "mm": 74.0,
+          "t": 4.44,
+          "frame": 114,
+          "pair": "stemL / I01"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 7.7,
+          "frame": 197,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.2245,
+          "t": 22.28,
+          "frame": 573,
+          "pair": "toeL / webL"
+        },
+        "toePlate": {
+          "mm": 8.648,
+          "t": 15.4725,
+          "frame": 396,
+          "pair": "toeL / plate"
+        },
+        "toeStop": {
+          "mm": 3.9137,
+          "t": 56.72,
+          "frame": 1462,
+          "pair": "toeR / stopRS"
+        },
+        "loadedDepth": {
+          "mm": 10.2245,
+          "t": 22.28,
+          "frame": 573,
+          "pair": "toeR / lipR"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl250",
+      "f": 1,
+      "mu": 0.15,
+      "dt": 0.0005,
+      "samples": 1670,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 37.1566,
+          "t": 25.04,
+          "frame": 648,
+          "pair": "plate / B.tower"
+        },
+        "oldTower": {
+          "mm": 3.5,
+          "t": 25.04,
+          "frame": 648,
+          "pair": "lipL / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.96,
+          "t": 40.92,
+          "frame": 1057,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 13.0,
+          "t": 0.04,
+          "frame": 1,
+          "pair": "plate / I Z"
+        },
+        "stemLip": {
+          "mm": 1.2823,
+          "t": 55.32,
+          "frame": 1427,
+          "pair": "stemR / lipR"
+        },
+        "stemStop": {
+          "mm": 4.0101,
+          "t": 55.443,
+          "frame": 1431,
+          "pair": "stemR / stopRS"
+        },
+        "jawInventory": {
+          "mm": 79.9478,
+          "t": 6.752,
+          "frame": 174,
+          "pair": "toeR / I02"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 6.102,
+          "frame": 157,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.2823,
+          "t": 55.32,
+          "frame": 1427,
+          "pair": "toeR / webR"
+        },
+        "toePlate": {
+          "mm": 8.6593,
+          "t": 56.739,
+          "frame": 1464,
+          "pair": "toeR / plate"
+        },
+        "toeStop": {
+          "mm": 3.7987,
+          "t": 55.443,
+          "frame": 1431,
+          "pair": "toeL / stopLS"
+        },
+        "loadedDepth": {
+          "mm": 10.2823,
+          "t": 55.32,
+          "frame": 1427,
+          "pair": "toeL / lipL"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl250",
+      "f": 2,
+      "mu": 0.15,
+      "dt": 0.0005,
+      "samples": 1669,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 37.1827,
+          "t": 25.744,
+          "frame": 665,
+          "pair": "plate / B.tower"
+        },
+        "oldTower": {
+          "mm": 3.5299,
+          "t": 25.744,
+          "frame": 665,
+          "pair": "lipL / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.8,
+          "t": 41.64,
+          "frame": 1075,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 18.25,
+          "t": 41.72,
+          "frame": 1077,
+          "pair": "plate / C Z"
+        },
+        "stemLip": {
+          "mm": 1.623,
+          "t": 55.44,
+          "frame": 1430,
+          "pair": "stemR / lipR"
+        },
+        "stemStop": {
+          "mm": 4.2576,
+          "t": 55.72,
+          "frame": 1437,
+          "pair": "stemR / stopRS"
+        },
+        "jawInventory": {
+          "mm": 74.0,
+          "t": 4.24,
+          "frame": 109,
+          "pair": "stemL / I01"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 6.4345,
+          "frame": 165,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.623,
+          "t": 55.44,
+          "frame": 1430,
+          "pair": "toeR / webR"
+        },
+        "toePlate": {
+          "mm": 8.7941,
+          "t": 57.0995,
+          "frame": 1473,
+          "pair": "toeR / plate"
+        },
+        "toeStop": {
+          "mm": 3.9333,
+          "t": 55.88,
+          "frame": 1442,
+          "pair": "toeL / stopLS"
+        },
+        "loadedDepth": {
+          "mm": 10.623,
+          "t": 55.44,
+          "frame": 1430,
+          "pair": "toeL / lipL"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl250",
+      "f": 3,
+      "mu": 0.15,
+      "dt": 0.0005,
+      "samples": 1670,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 37.1828,
+          "t": 26.68,
+          "frame": 689,
+          "pair": "plate / B.tower"
+        },
+        "oldTower": {
+          "mm": 3.53,
+          "t": 26.68,
+          "frame": 689,
+          "pair": "lipL / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.6299,
+          "t": 43.16,
+          "frame": 1114,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 18.2499,
+          "t": 42.6,
+          "frame": 1099,
+          "pair": "plate / C Z"
+        },
+        "stemLip": {
+          "mm": 1.5812,
+          "t": 20.68,
+          "frame": 533,
+          "pair": "stemL / lipL"
+        },
+        "stemStop": {
+          "mm": 4.4645,
+          "t": 56.08,
+          "frame": 1446,
+          "pair": "stemR / stopRS"
+        },
+        "jawInventory": {
+          "mm": 74.0,
+          "t": 4.36,
+          "frame": 112,
+          "pair": "stemL / I01"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 6.8605,
+          "frame": 176,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.5812,
+          "t": 20.68,
+          "frame": 533,
+          "pair": "toeL / webL"
+        },
+        "toePlate": {
+          "mm": 8.79,
+          "t": 13.7795,
+          "frame": 354,
+          "pair": "toeL / plate"
+        },
+        "toeStop": {
+          "mm": 3.9988,
+          "t": 56.2,
+          "frame": 1449,
+          "pair": "toeR / stopRS"
+        },
+        "loadedDepth": {
+          "mm": 10.5812,
+          "t": 20.68,
+          "frame": 533,
+          "pair": "toeR / lipR"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl250",
+      "f": 4,
+      "mu": 0.15,
+      "dt": 0.0005,
+      "samples": 1669,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 37.1652,
+          "t": 27.5415,
+          "frame": 710,
+          "pair": "plate / B.tower"
+        },
+        "oldTower": {
+          "mm": 3.5099,
+          "t": 27.5415,
+          "frame": 710,
+          "pair": "lipL / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.4499,
+          "t": 44.04,
+          "frame": 1136,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 18.2299,
+          "t": 43.52,
+          "frame": 1122,
+          "pair": "plate / C Z"
+        },
+        "stemLip": {
+          "mm": 1.4069,
+          "t": 21.6,
+          "frame": 556,
+          "pair": "stemL / lipL"
+        },
+        "stemStop": {
+          "mm": 4.3298,
+          "t": 56.68,
+          "frame": 1462,
+          "pair": "stemL / stopLS"
+        },
+        "jawInventory": {
+          "mm": 74.0,
+          "t": 4.4,
+          "frame": 113,
+          "pair": "stemL / I01"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 7.303,
+          "frame": 187,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.4069,
+          "t": 21.6,
+          "frame": 556,
+          "pair": "toeL / webL"
+        },
+        "toePlate": {
+          "mm": 8.7174,
+          "t": 14.68,
+          "frame": 376,
+          "pair": "toeL / plate"
+        },
+        "toeStop": {
+          "mm": 3.9993,
+          "t": 56.68,
+          "frame": 1462,
+          "pair": "toeL / stopLS"
+        },
+        "loadedDepth": {
+          "mm": 10.4069,
+          "t": 21.6,
+          "frame": 556,
+          "pair": "toeR / lipR"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl250",
+      "f": 5,
+      "mu": 0.15,
+      "dt": 0.0005,
+      "samples": 1670,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 37.0953,
+          "t": 28.36,
+          "frame": 731,
+          "pair": "plate / B.tower"
+        },
+        "oldTower": {
+          "mm": 3.4299,
+          "t": 28.36,
+          "frame": 731,
+          "pair": "lipL / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.2699,
+          "t": 44.84,
+          "frame": 1156,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 11.9399,
+          "t": 60.32,
+          "frame": 1556,
+          "pair": "plate / O Z"
+        },
+        "stemLip": {
+          "mm": 1.2181,
+          "t": 22.4,
+          "frame": 576,
+          "pair": "stemL / lipL"
+        },
+        "stemStop": {
+          "mm": 4.1488,
+          "t": 56.88,
+          "frame": 1466,
+          "pair": "stemL / stopLS"
+        },
+        "jawInventory": {
+          "mm": 74.0,
+          "t": 4.44,
+          "frame": 114,
+          "pair": "stemL / I01"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 7.7,
+          "frame": 197,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.2181,
+          "t": 22.4,
+          "frame": 576,
+          "pair": "toeL / webL"
+        },
+        "toePlate": {
+          "mm": 8.648,
+          "t": 15.4725,
+          "frame": 396,
+          "pair": "toeL / plate"
+        },
+        "toeStop": {
+          "mm": 3.9123,
+          "t": 56.68,
+          "frame": 1461,
+          "pair": "toeR / stopRS"
+        },
+        "loadedDepth": {
+          "mm": 10.2181,
+          "t": 22.4,
+          "frame": 576,
+          "pair": "toeR / lipR"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl500",
+      "f": 1,
+      "mu": 0.15,
+      "dt": 0.0005,
+      "samples": 1670,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 33.4998,
+          "t": 25.002,
+          "frame": 647,
+          "pair": "insertN / B.tower"
+        },
+        "oldTower": {
+          "mm": -2.5002,
+          "t": 25.002,
+          "frame": 647,
+          "pair": "insertN / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.9599,
+          "t": 41.64,
+          "frame": 1076,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 13.0,
+          "t": 0.72,
+          "frame": 19,
+          "pair": "plate / I Z"
+        },
+        "stemLip": {
+          "mm": 1.2799,
+          "t": 56.24,
+          "frame": 1451,
+          "pair": "stemR / lipR"
+        },
+        "stemStop": {
+          "mm": 4.0094,
+          "t": 56.24,
+          "frame": 1451,
+          "pair": "stemR / stopRS"
+        },
+        "jawInventory": {
+          "mm": 79.9478,
+          "t": 6.752,
+          "frame": 174,
+          "pair": "toeR / I02"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 6.102,
+          "frame": 157,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.2799,
+          "t": 56.24,
+          "frame": 1451,
+          "pair": "toeR / webR"
+        },
+        "toePlate": {
+          "mm": 8.6686,
+          "t": 56.739,
+          "frame": 1464,
+          "pair": "toeR / plate"
+        },
+        "toeStop": {
+          "mm": 3.7991,
+          "t": 55.48,
+          "frame": 1432,
+          "pair": "toeL / stopLS"
+        },
+        "loadedDepth": {
+          "mm": 10.2819,
+          "t": 55.48,
+          "frame": 1432,
+          "pair": "toeL / lipL"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl500",
+      "f": 2,
+      "mu": 0.15,
+      "dt": 0.0005,
+      "samples": 1669,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 33.5298,
+          "t": 25.744,
+          "frame": 665,
+          "pair": "insertN / B.tower"
+        },
+        "oldTower": {
+          "mm": -2.4702,
+          "t": 25.744,
+          "frame": 665,
+          "pair": "insertN / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.7999,
+          "t": 47.32,
+          "frame": 1221,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 18.25,
+          "t": 41.72,
+          "frame": 1077,
+          "pair": "plate / C Z"
+        },
+        "stemLip": {
+          "mm": 1.6244,
+          "t": 55.72,
+          "frame": 1437,
+          "pair": "stemR / lipR"
+        },
+        "stemStop": {
+          "mm": 4.2557,
+          "t": 55.8,
+          "frame": 1439,
+          "pair": "stemR / stopRS"
+        },
+        "jawInventory": {
+          "mm": 74.0,
+          "t": 4.24,
+          "frame": 109,
+          "pair": "stemL / I01"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 6.4345,
+          "frame": 165,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.6244,
+          "t": 55.72,
+          "frame": 1437,
+          "pair": "toeR / webR"
+        },
+        "toePlate": {
+          "mm": 8.8032,
+          "t": 57.0995,
+          "frame": 1473,
+          "pair": "toeR / plate"
+        },
+        "toeStop": {
+          "mm": 3.932,
+          "t": 55.8,
+          "frame": 1439,
+          "pair": "toeL / stopLS"
+        },
+        "loadedDepth": {
+          "mm": 10.6244,
+          "t": 55.72,
+          "frame": 1437,
+          "pair": "toeL / lipL"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl500",
+      "f": 3,
+      "mu": 0.15,
+      "dt": 0.0005,
+      "samples": 1670,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 33.53,
+          "t": 26.68,
+          "frame": 689,
+          "pair": "insertN / B.tower"
+        },
+        "oldTower": {
+          "mm": -2.47,
+          "t": 26.68,
+          "frame": 689,
+          "pair": "insertN / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.6299,
+          "t": 42.56,
+          "frame": 1098,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 18.26,
+          "t": 42.6,
+          "frame": 1099,
+          "pair": "plate / C Z"
+        },
+        "stemLip": {
+          "mm": 1.5764,
+          "t": 20.72,
+          "frame": 534,
+          "pair": "stemL / lipL"
+        },
+        "stemStop": {
+          "mm": 4.4624,
+          "t": 56.24,
+          "frame": 1450,
+          "pair": "stemR / stopRS"
+        },
+        "jawInventory": {
+          "mm": 74.0,
+          "t": 4.36,
+          "frame": 112,
+          "pair": "stemL / I01"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 6.8605,
+          "frame": 176,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.5764,
+          "t": 20.72,
+          "frame": 534,
+          "pair": "toeL / webL"
+        },
+        "toePlate": {
+          "mm": 8.79,
+          "t": 13.7795,
+          "frame": 354,
+          "pair": "toeL / plate"
+        },
+        "toeStop": {
+          "mm": 3.9981,
+          "t": 56.24,
+          "frame": 1450,
+          "pair": "toeR / stopRS"
+        },
+        "loadedDepth": {
+          "mm": 10.5765,
+          "t": 20.72,
+          "frame": 534,
+          "pair": "toeR / lipR"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl500",
+      "f": 4,
+      "mu": 0.15,
+      "dt": 0.0005,
+      "samples": 1669,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 33.5098,
+          "t": 27.5415,
+          "frame": 710,
+          "pair": "insertN / B.tower"
+        },
+        "oldTower": {
+          "mm": -2.4902,
+          "t": 27.5415,
+          "frame": 710,
+          "pair": "insertN / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.4499,
+          "t": 44.96,
+          "frame": 1160,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 18.2298,
+          "t": 43.52,
+          "frame": 1122,
+          "pair": "plate / C Z"
+        },
+        "stemLip": {
+          "mm": 1.405,
+          "t": 21.68,
+          "frame": 558,
+          "pair": "stemL / lipL"
+        },
+        "stemStop": {
+          "mm": 4.3288,
+          "t": 56.671,
+          "frame": 1461,
+          "pair": "stemL / stopLS"
+        },
+        "jawInventory": {
+          "mm": 74.0,
+          "t": 4.4,
+          "frame": 113,
+          "pair": "stemL / I01"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 7.303,
+          "frame": 187,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.4051,
+          "t": 21.68,
+          "frame": 558,
+          "pair": "toeL / webL"
+        },
+        "toePlate": {
+          "mm": 8.7174,
+          "t": 14.68,
+          "frame": 376,
+          "pair": "toeL / plate"
+        },
+        "toeStop": {
+          "mm": 3.9976,
+          "t": 56.64,
+          "frame": 1460,
+          "pair": "toeR / stopRS"
+        },
+        "loadedDepth": {
+          "mm": 10.4051,
+          "t": 21.68,
+          "frame": 558,
+          "pair": "toeR / lipR"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    },
+    {
+      "id": "gl500",
+      "f": 5,
+      "mu": 0.15,
+      "dt": 0.0005,
+      "samples": 1670,
+      "maxStep": 0.04,
+      "minima": {
+        "carrierTower": {
+          "mm": 33.43,
+          "t": 30.04,
+          "frame": 774,
+          "pair": "insertN / B.tower"
+        },
+        "oldTower": {
+          "mm": -2.57,
+          "t": 30.04,
+          "frame": 774,
+          "pair": "insertN / B.tower"
+        },
+        "carrierC": {
+          "mm": 22.2599,
+          "t": 49.44,
+          "frame": 1273,
+          "pair": "lipL / C.west"
+        },
+        "seatEdge": {
+          "mm": 11.9399,
+          "t": 61.04,
+          "frame": 1574,
+          "pair": "plate / O Z"
+        },
+        "stemLip": {
+          "mm": 1.2228,
+          "t": 22.4,
+          "frame": 576,
+          "pair": "stemL / lipL"
+        },
+        "stemStop": {
+          "mm": 4.1487,
+          "t": 56.88,
+          "frame": 1466,
+          "pair": "stemL / stopLS"
+        },
+        "jawInventory": {
+          "mm": 74.0,
+          "t": 4.44,
+          "frame": 114,
+          "pair": "stemL / I01"
+        },
+        "toeTopPlane": {
+          "mm": 16.0,
+          "t": 7.7,
+          "frame": 197,
+          "pair": "toeL / seat plane"
+        },
+        "toeWeb": {
+          "mm": 3.2229,
+          "t": 22.4,
+          "frame": 576,
+          "pair": "toeL / webL"
+        },
+        "toePlate": {
+          "mm": 8.648,
+          "t": 15.4725,
+          "frame": 396,
+          "pair": "toeL / plate"
+        },
+        "toeStop": {
+          "mm": 3.9145,
+          "t": 56.68,
+          "frame": 1461,
+          "pair": "toeR / stopRS"
+        },
+        "loadedDepth": {
+          "mm": 10.2229,
+          "t": 22.4,
+          "frame": 576,
+          "pair": "toeR / lipR"
+        },
+        "guideLink": {
+          "mm": 138.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "guide / upper"
+        },
+        "quillLink": {
+          "mm": 160.2923,
+          "t": 0.0,
+          "frame": 0,
+          "pair": "quill / upper"
+        }
+      }
+    }
+  ]
+}

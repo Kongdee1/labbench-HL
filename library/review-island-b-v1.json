@@ -1,0 +1,69 @@
+{
+  "assembly": "assemblies/island-b-v1.json",
+  "status": "provisional",
+  "review": [
+    {
+      "id": "B01",
+      "type": "冲突",
+      "name": "500 mL 瓶低摩擦失抓",
+      "detail": "两指各限力 18 N，摩擦系数 0.15 时，静态摩擦上限约 5.4 N。暂用总质量 0.67 kg，重力约 6.57 N。两种步长都没有提起。先改有支撑边的单件底座，再复测。",
+      "source": "../experiments/multilevel/island_v1/grip.json"
+    },
+    {
+      "id": "B02",
+      "type": "冲突",
+      "name": "瓶颈螺纹与夹指重叠",
+      "detail": "台架按直径 44 mm 光颈，显示模型螺纹外径 45 mm，夹紧时每侧相差 0.5 mm。需实测瓶颈、接触高度和软垫压缩量。",
+      "source": "models/v1.js"
+    },
+    {
+      "id": "B03",
+      "type": "冲突",
+      "name": "整瓶核量超出候选秤量程",
+      "detail": "WXS 候选上限 220 g。250 和 500 mL 瓶的暂用总质量已达 400 和 670 g，未计座重与新增水量。当前仅做水量记账，需另选量程并做独立核量。",
+      "source": "instruments/v1.json"
+    },
+    {
+      "id": "B04",
+      "type": "待核",
+      "name": "新臂和夹具没有选型",
+      "detail": "两节 330、300 mm 的水平关节臂及 104 mm 宽夹具均为概念件。库内 WSG 外形宽 146 mm，另一分支用 WPG。不能替换后沿用本次净空和用时。须按实物复核载荷、速度、安装孔与线缆。",
+      "source": "assemblies/island-b-v1.json"
+    },
+    {
+      "id": "B05",
+      "type": "待核",
+      "name": "双匣增加一根抽拉轴",
+      "detail": "为匹配不同起止格，本版用两只五格匣，各有一根抽拉轴，另有 B、C 两个接收滑座。整匣移动会带动邻瓶。需核滑轨、端限位、遮光和装满后的防倾倒。",
+      "source": "../docs/architecture/LAYOUT.md#choices"
+    },
+    {
+      "id": "B06",
+      "type": "待核",
+      "name": "水源与仪器接口",
+      "detail": "1 L 是模拟水初值，外壳只表安装占位。出口、液位和仪器回执均为模拟信号。需核实际出水口、外壳、阀、门锁、检修与接液空间。",
+      "source": "assemblies/island-b-v1.json"
+    },
+    {
+      "id": "B07",
+      "type": "待核",
+      "name": "供液塔仅留 3 mm",
+      "detail": "500 mL 瓶外径 86 mm。接收座完全进入时，瓶心离塔前面 46 mm，余量只有 3 mm。须复核定位误差、瓶体公差和软管走向。",
+      "source": "../experiments/multilevel/island_v1/checks.json"
+    },
+    {
+      "id": "B08",
+      "type": "冲突",
+      "name": "三车旧取液头不能直接代替固定水源",
+      "detail": "原 dispenser 的暂用量程为 100–1000 µL，原动作是取出。8 mL 加入是新工单的虚拟服务，超出原单次范围。三车只对齐排程，不认可旧头可直接执行。",
+      "source": "instruments/v1.json"
+    },
+    {
+      "id": "B09",
+      "type": "已改待核",
+      "name": "滑座进入供液塔底部",
+      "detail": "初稿滑座后缘与落地塔身重叠 22.5 mm。现将塔身底部抬至 40 mm，在后侧留 12 mm 厚立脚，重查滑座和导轨。支承刚度及紧固位置仍待核。",
+      "source": "assemblies/island-b-v1.json"
+    }
+  ]
+}
