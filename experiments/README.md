@@ -2,6 +2,8 @@
 
 本目录归档可复核的实验方案、数据和报告。[任务进度表](../docs/ROADMAP.md#scores)汇总各项学习与仿真验收结果。开发、验证和演示记录分开阅读，日常运行输出留在 [results](../results/README.md)。
 
+[六轴臂整站联测](arm_station/v1/README.md) · [逐单复核](arm_station/v1/index.html) · [工单数据](arm_station/v1/orders.csv) · [逐杯数据](arm_station/v1/cups.csv)。区分三杯初验和 P0、P1 串联后的加强复检。
+
 [六轴臂移液与称量](arm_metering/v1/README.md) · [五种配置回放](arm_metering/v1/index.html) · [逐次数据](arm_metering/v1/validation.csv)。固定天平接收，水、甘油与干粉分别统计。
 
 [六轴臂 P0、P1 七项操作](arm_tasks/v1/README.md) · [九场景三维回放](arm_tasks/v1/index.html) · [混合工单对照](arm_tasks/v1/README.md#orders) · [逐单数据](arm_tasks/v1/paired.csv)。动作检查、整单和故障分别统计。

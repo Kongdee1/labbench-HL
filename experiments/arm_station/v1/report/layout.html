@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>六轴机械臂整站验收记录 | LabBench-HL</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#242633;background:#f5f6f9;font:17px/1.75 "PingFang SC","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
+a,b,summary::marker{color:#a6473b}a{text-underline-offset:4px}p{max-width:42em;margin:0 0 1em}
+aside{position:fixed;inset:0 auto 0 0;width:208px;background:#f5f6f9;border-right:1px solid #bdc1cd;padding:32px 22px;z-index:1}
+nav a{display:block;margin:1.1em 0;text-decoration:none}main{margin-left:208px;max-width:1210px;padding:32px 5vw}
+.hide aside{width:94px;padding:32px 12px}.hide main{margin-left:94px}.hide nav{display:none}
+button,select{font:inherit;color:inherit;border:1px solid #bdc1cd;border-radius:5px;padding:5px 10px;background:#f5f6f9;max-width:100%;cursor:pointer}
+button:hover,select:hover{border-color:#a6473b}h1,summary,strong{font:600 26px/1.4 "Songti SC","Noto Serif CJK SC",serif}
+h1{font-size:48px;margin:8px 0 12px}small,figcaption,caption,.note{font-size:14px;color:#565e72;overflow-wrap:anywhere}
+details{border-top:1px solid #bdc1cd;padding:16px 0;margin:0 0 1.5em;scroll-margin-top:10px}summary{cursor:pointer;margin-bottom:16px}
+section,.filters{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}section div{flex:1 0 130px;border-top:1px solid #bdc1cd;padding-top:12px}
+strong{display:block;font-size:32px}table{border-collapse:collapse;text-align:right;width:100%;margin:10px 0 16px}th,td{padding:6px 8px;border-bottom:1px solid #bdc1cd;white-space:nowrap}th{font-size:14px;color:#565e72}th:first-child,td:first-child,caption{text-align:left}
+figure{margin:0 0 18px}.scroll{overflow:auto}#events{max-height:415px}thead{position:sticky;top:0;background:#f5f6f9}
+.line{display:grid;grid-template-columns:4em auto 5em;align-items:center;margin:7px 0;gap:8px;font-size:14px}
+.line span:last-child{text-align:right}.bar{height:15px;background:#bdc1cd;display:flex}.bar i{border-right:1px solid #f5f6f9;background:#565e72}
+.bar i:nth-child(2){background:#242633}.bar i:nth-child(3){background:#a6473b}
+@media(max-width:780px){body{font-size:16px}aside,.hide aside{width:100%;bottom:auto;padding:8px 14px;border:0;border-bottom:1px solid #bdc1cd}nav{padding:5px 0}nav a{display:inline-block;margin:4px 12px 4px 0;font-size:14px}main,.hide main{margin:0;padding:76px 16px 24px}h1,strong{font-size:32px}summary{font-size:22px}details{scroll-margin-top:66px}th,td{padding:6px 4px;font-size:14px}.filters{gap:6px}select{font-size:14px}}
+</style></head>
+<body><aside><button id="menu" aria-expanded="true" aria-controls="nav">收起目录</button>
+<nav id="nav"><a href="#scores">01　整站成绩</a><a href="#review">02　逐单复核</a><a href="#trace">03　微量残留</a><a href="#load">04　带液搬运</a><a href="#sources">05　数据来源</a></nav></aside>
+<main><small>LABBENCH-HL　 /　 2027.01.01　 /　 公开仿真</small>
+<h1>六轴机械臂整站验收</h1>
+<p>P0 空件归架、P1 门屉与复称完成后，再交付三杯液体。正常组合全部闭单。<b>单杯最快 127.55 秒</b>，仍超过原 T03 的 60 秒目标。各段按回执串联，尚未接入实物。</p>
+<section><div><strong>18 / 18</strong>正常闭单</div><div><strong>54 杯</strong>正常交付</div><div><strong>3 / 3</strong>更换后交付</div><div><strong>22 / 22</strong>故障正确中止</div></section>
+<details id="scores" open><summary>哪种配置用时最短？</summary>
+<div class="scroll"><table><caption>最终联测正常组 · 每单三杯，计时仅含液体段</caption>
+<thead><tr><th>介质和工具</th><th>单数</th><th>中位数 (s)</th><th>最大绝对偏差 (mg)</th></tr></thead><tbody id="summary"></tbody></table></div>
+<p>水依次分装 500、1,000 和 500 mg。甘油每杯 500 mg，正位移头 L2 比空气置换头 L1 的三杯中位用时少约 103 秒。54 杯中有 3 杯补加超过两次。</p></details>
+<details id="review" open><summary>每张工单在哪一步结束？</summary>
+<div class="filters"><select id="set" aria-label="批次"><option value="integrated">最终联测 · 43 单</option><option value="liquid">三杯初验 · 49 例</option></select><select id="pick" aria-label="选择工单"></select></div>
+<p id="route"></p><div id="outcome" aria-live="polite"></div>
+<figure><div id="bars"></div><figcaption id="legend">每行以 200 秒为满格。依次为取杯至开盖、复检、给料、复称至归架。中止时只画已记录的时间。</figcaption></figure>
+<div class="scroll" id="events" tabindex="0"><table><thead><tr><th>工序</th><th>累计 (s)</th><th>分段 (s)</th><th>结果</th></tr></thead><tbody id="steps"></tbody></table></div>
+<small>按原始事件记录展示。准备和定位计入液体段总用时，图中只画各杯。</small></details>
+<details id="trace" open><summary>加强复检能看见多小的残留？</summary>
+<p>独立噪声下，0.003 mg 检出 1,000 次。给样品通道加入 −0.003 mg 固定偏差后，同一档 <b>1,000 次全部漏检</b>。重复读取无法消除这种偏差。</p>
+<table><caption>每档 1,000 次配对仿真，空白一行反映误拦</caption><thead><tr><th>残留 (mg)</th><th>单组拦截</th><th>16 组拦截</th></tr></thead><tbody id="levels"></tbody></table>
+<p>有接触历史或检出残留时隔离原件，更换后复检。每件多用 18 秒。未测实物清洗和传感器检出限。</p></details>
+<details id="load" open><summary>带液搬运能否发现失重？</summary>
+<p>54 杯正常运输最大倾角 0.142°，模拟途中损失合计 0 mg。人为注入 6 mg 泄漏后，接收秤拦下了工单，未归档该杯。</p>
+<table><caption>独立水载荷试验 · 各一次，未计入正常交付</caption><thead><tr><th>装量 (mL)</th><th>最高升幅 (mm)</th><th>最小净空 (mm)</th></tr></thead><tbody><tr><td>25</td><td>0.311</td><td>33.645</td></tr><tr><td>45</td><td>0.323</td><td>15.999</td></tr><tr><td>50</td><td>0.315</td><td>11.598</td></tr></tbody></table>
+<p>净空指估算的最高液面与盖底的距离。模型未验证真实杯盖密封和液滴飞溅。</p></details>
+<details id="sources" open><summary>如何复核数据？</summary>
+<p><a href="README.md">方法与复跑</a>　<a href="integrated/validation/summary.json">整站原始摘要</a>　<a href="orders.csv">逐单 CSV</a>　<a href="cups.csv">逐杯 CSV</a>　<a href="trace/validation/levels.json">残留对照</a>　<a href="validation/rows.jsonl.gz">三杯及载荷记录</a></p></details>
+</main><script>
+const data=/*DATA*/;
+const $=id=>document.getElementById(id),group={water:'水 L1',glycerolAir:'甘油 L1',glycerolPD:'甘油 L2'};
+const title={reserve:'预约',dock:'方销定位',identify:'核对杯号',place:'取杯上秤',tare:'去皮',open:'开盖',screen:'复检',dispense:'给料',weigh:'复称',close:'合盖',permit:'转运许可',move:'带液搬运',receive:'接收复核',archive:'归档',close_order:'结单',P1:'门屉'};
+const faults={normal:'正常',door_block:'门受阻',occupied:'占位',wrong_source:'错源',wrong_cup:'错杯',contact:'接触假重',certificate:'缺证明',sensor:'对照失效',persistent:'持续残留',used:'旧耗材',unlock:'工具失锁',jam:'开盖卡滞',gain:'增益异常',stale:'旧读数',drift:'漂移',spill:'洒落',lid_block:'合盖卡滞',full:'高液位',leak:'途中泄漏',estop:'急停',duplicate:'重复杯号',rack_busy:'归架占用',pin_missing:'标记缺失',trace:'微量残留',previous:'既往接触',half:'半步长',loaded:'大装量'};
+function menu(hide){document.body.classList.toggle('hide',hide);$('menu').innerText=hide?'目录':'收起目录';$('menu').setAttribute('aria-expanded',String(!hide))}
+$('menu').onclick=()=>menu(!document.body.classList.contains('hide'));
+const mobile=matchMedia('(max-width:780px)');menu(mobile.matches);mobile.onchange=()=>menu(mobile.matches);
+document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>{document.querySelector(a.hash).open=true;if(mobile.matches)menu(true)});
+function tr(...cells){return '<tr>'+cells.map(x=>'<td>'+x+'</td>').join('')+'</tr>'}
+$('summary').innerHTML=Object.keys(group).map(g=>{let m=data.metrics.integrated[g];return tr(group[g],m.closed+'/'+m.n,m.median_s.toFixed(2),m.max_mg.toFixed(3))}).join('');
+$('levels').innerHTML=data.levels.map(x=>tr(x.mg.toFixed(3),x.old,x.new)).join('');
+let rows;
+function choices(){
+ rows=data.orders.filter(x=>x.batch===$('set').value);
+ $('pick').innerHTML=rows.map((r,i)=>'<option value="'+i+'">'+r.number+'　'+faults[r.mode]+'　'+(group[r.group]||'')+'</option>').join('');
+ draw()
+}
+function draw(){
+ const r=rows[+$('pick').value], integrated=r.batch==='integrated';
+ $('route').textContent=integrated?'P0　'+r.part+'　→　P1　'+({fixed:'原位',shift:'平移',swap:'换位',door_block:'门受阻'})[r.layout]+(r.group?'　→　'+group[r.group]:''):'三杯初验　'+(group[r.group]||'');
+ $('outcome').textContent=r.mode==='loaded'?'单独压力试验，见带液搬运一节。':(r.closed?'已闭单':'中止于'+title[r.stop])+'　归档 '+r.archived+' 杯'+(r.seed?'　液体段 '+r.liquid_s.toFixed(2)+' s　开局 '+r.seed:'　未启动液体段');
+ if(r.mode==='leak')$('outcome').textContent+='。注入 6 mg 途中损失，末次复称低于容差下限。';
+ if(r.mode==='persistent')$('outcome').textContent+='。第二杯换件后仍检出残留，未继续给料。';
+ let last=0, bars=[[0,0,0,0],[0,0,0,0],[0,0,0,0]];
+ $('steps').innerHTML=r.events.map(([i,k,t,ok,mg,deg,ns])=>{
+ const dt=t-last;last=t;
+ if(i>=0&&k!=='close_order')bars[i][k==='screen'?1:k==='dispense'?2:['identify','place','tare','open'].includes(k)?0:3]+=dt;
+ const value=mg!=null?mg.toFixed(3)+' mg':deg!=null?deg.toFixed(3)+'°':ns>1?'换件复检':'通过';
+ return tr((i>=0&&k!=='close_order'?i+1+' · ':'')+title[k],t.toFixed(2),dt.toFixed(2),ok?value:'<b>中止</b>'+(mg!=null?' '+value:''))
+ }).join('');
+ $('events').scrollTop=0;
+ $('events').hidden=$('legend').hidden=!r.events.length;
+ $('bars').innerHTML=bars.map((s,i)=>{const t=s.reduce((a,b)=>a+b);return t?'<div class="line">第 '+(i+1)+' 杯<div class="bar">'+s.map((v,j)=>'<i title="'+['上秤开盖','复检','给料','复称归架'][j]+' '+v.toFixed(2)+' s" style="width:'+v/2+'%"></i>').join('')+'</div><span>'+t.toFixed(2)+' s</span></div>':''}).join('')
+}
+$('pick').onchange=draw;$('set').onchange=choices;choices()
+</script></body></html>

@@ -4,9 +4,11 @@ LabBench-HL 研究如何让机器人逐步接手实验室工作，从接收任�
 
 **[任务进度和仿真验收表](docs/ROADMAP.md#scores)**　T01、T02、T03 的 5 个分项和跨任务的单盒往返已完成冻结验证。其中 5 个通过各自的仿真验收，双件分拣仅有逐回合判据。8 项任务均未见整项最终评估达标记录。
 
-[单盒往返 h2](experiments/dry_handoff/v1/README.md#results)在三组仿真中完成 90/90 次往返，占位时 30/30 次正确拒绝。原有[对照补测](experiments/dry_handoff/v1/CONTROLS.md)只供诊断。整站联调与实机试验尚未完成。
+[单盒往返 h2](experiments/dry_handoff/v1/README.md#results)在三组仿真中完成 90/90 次往返，占位时 30/30 次正确拒绝。原有[对照补测](experiments/dry_handoff/v1/CONTROLS.md)只供诊断。该单盒版本尚未接入实机。
 
 **[首台共用零部件与 STEP 图](library/assemblies/bench-v1.md)**　[换件复测和下一批任务](experiments/standard_parts/v1/README.md)单列开发结果，原装配冻结成绩保持不变。
+
+**[六轴臂整站联测](experiments/arm_station/v1/README.md)**　[逐单查看](experiments/arm_station/v1/index.html)覆盖 P0、P1 与三杯交付。正常完成 18 单共 54 杯，另有 3 单换件后完成、22 单按预期中止。单杯超时和样品通道偏差仍待解决。
 
 **[六轴臂移液、液体转移与称量](experiments/arm_metering/v1/README.md)**　[三维回放](experiments/arm_metering/v1/index.html)覆盖纯水两种目标、甘油双头及氯化钠给料。100 次新扰动交付合格，另测微量残留时 5 次均误放行。
 
@@ -103,7 +105,7 @@ LabBench-HL 研究如何让机器人逐步接手实验室工作，从接收任�
 
 | 工作方向 | 已有证据 | 接下来 |
 |---|---|---|
-| T03 工作站 | [v3](experiments/t03_water/v3/README.md) 在固定烧杯上串起取样、分配、称量、调整和排废 | 在 [V5.2 双端称量原型](experiments/t03_water/v5/README.md) 中补测偏位、接触假重和微量残留 |
+| T03 工作站 | [v3](experiments/t03_water/v3/README.md) 在固定烧杯上串起取样、分配、称量、调整和排废 | 按[整站联测](experiments/arm_station/v1/README.md#next)复查通道偏差、小量泄漏和单杯超时 |
 | T03 分配精度 | [P4.1](experiments/t03_precision/p4/README.md) 从工具已装料开始，正常条件下 25,000 次中有 24,998 次合格 | 检查两台参考仪表共同漂移时的误放行 |
 | T01 视觉分拣 | [第五轮补充 v1 独立验证](experiments/t01_validation/r5/README.md)原图及四种干扰各 18/18，40% 遮挡 17/18 | 用开发样本检查漏检后的再次观测，保留[超时回放](experiments/t01_validation/r5/occlude40-failure.gif) |
 | 抓取、对接和末端工具 | [机械专项](docs/ROADMAP.md#contact)的偏心抓取和方销对接已通过 v2 公开仿真验收，开合盖仍在开发 | 复查贴壁、退让与回扣，按原判据记录失败 |

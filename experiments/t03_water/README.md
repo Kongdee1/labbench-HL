@@ -1,5 +1,7 @@
 # T03 固液称量工作站 · 回放与版本记录
 
+**[六轴臂三杯整站联测](../arm_station/v1/README.md)**　[逐单核对](../arm_station/v1/index.html)包含上秤、分液、换件复检和带液交付。
+
 **[六轴臂移液与称量回放](../arm_metering/v1/index.html)**　[五种配置与误放行记录](../arm_metering/v1/README.md)采用固定接收天平，保留下列各版的独立成绩。
 
 **[V5.2 双移液头与双端称量](v5/index.html)** 干粉正常关阀直返，异常时清理或隔离。甘油默认选正位移头，可切换空气置换头，比较精度、排废和耗时。[视频](v5/transfer.mp4) · [耗时与损耗对照](v5/README.md)

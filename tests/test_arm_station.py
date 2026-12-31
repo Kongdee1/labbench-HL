@@ -217,3 +217,17 @@ def test_integrated_release_and_faults():
     assert "liquid" not in door["stages"]
     door["stages"]["liquid"] = rows[0]["stages"]["liquid"]
     assert not full.audit(door)
+
+
+def test_public_station_report_matches_archived_rows(tmp_path):
+    from experiments.arm_station.v1.report import export
+    import csv
+
+    export.main(tmp_path)
+    for name in ("cups.csv", "orders.csv", "metrics.json", "index.html"):
+        assert (tmp_path / name).read_bytes() == (HERE / name).read_bytes()
+    with (tmp_path / "cups.csv").open() as f:
+        rows = list(csv.DictReader(f))
+    assert Counter(r["batch"] for r in rows) == {"integrated": 54, "liquid": 72}
+    assert all(float(r["cup_s"]) > 60 for r in rows)
+    assert sum(int(r["topups"]) > 2 for r in rows if r["batch"] == "integrated") == 3
