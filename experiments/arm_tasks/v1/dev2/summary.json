@@ -1,0 +1,119 @@
+{
+  "cross": {
+    "baseline": {
+      "collision:tower+palm": 1
+    },
+    "nominal": {
+      "ok": 1
+    },
+    "perturbed": {
+      "ok": 4
+    },
+    "half": {},
+    "fault": {}
+  },
+  "side": {
+    "baseline": {
+      "collision:seat0+palm": 1
+    },
+    "nominal": {
+      "ok": 1
+    },
+    "perturbed": {
+      "ok": 4
+    },
+    "half": {},
+    "fault": {}
+  },
+  "change": {
+    "baseline": {
+      "ok": 1
+    },
+    "nominal": {
+      "ok": 1
+    },
+    "perturbed": {
+      "ok": 4
+    },
+    "half": {},
+    "fault": {}
+  },
+  "drawer": {
+    "baseline": {
+      "ok": 1
+    },
+    "nominal": {
+      "ok": 1
+    },
+    "perturbed": {
+      "ok": 4
+    },
+    "half": {},
+    "fault": {}
+  },
+  "door": {
+    "baseline": {
+      "lost_grip": 1
+    },
+    "nominal": {
+      "ok": 1
+    },
+    "perturbed": {
+      "ok": 4
+    },
+    "half": {},
+    "fault": {}
+  },
+  "screw": {
+    "baseline": {
+      "ok": 1
+    },
+    "nominal": {
+      "ok": 1
+    },
+    "perturbed": {
+      "ok": 4
+    },
+    "half": {},
+    "fault": {}
+  },
+  "lid": {
+    "baseline": {
+      "collision:left+panel": 1
+    },
+    "nominal": {
+      "ok": 1
+    },
+    "perturbed": {
+      "ok": 4
+    },
+    "half": {},
+    "fault": {}
+  },
+  "invert": {
+    "baseline": {
+      "collision:seat0+palm": 1
+    },
+    "nominal": {
+      "ok": 1
+    },
+    "perturbed": {
+      "ok": 4
+    },
+    "half": {},
+    "fault": {}
+  },
+  "rack": {
+    "baseline": {
+      "collision:seat0+palm": 1
+    },
+    "nominal": {
+      "ok": 1
+    },
+    "perturbed": {
+      "ok": 4
+    },
+    "half": {},
+    "fault": {}
+  }
+}
