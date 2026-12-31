@@ -8,7 +8,13 @@ LabBench-HL 研究怎样用实验反馈改进机器人控制程序。当前主�
 
 ## 自适应称量与分配测试
 
-**[最新五页报告](experiments/t03_precision/p3/output/pdf/T03-P3.pdf)** · [18 个计量回放](experiments/t03_precision/p3/index.html) · [T03-P3 源码、数据与复现](experiments/t03_precision/p3/README.md)
+**[最新五页报告](experiments/t03_precision/p4/output/pdf/T03-P4.pdf)** · [42 个逐帧回放](experiments/t03_precision/p4/index.html) · [T03-P4.1 程序、记录与复现](experiments/t03_precision/p4/README.md)
+
+T03-P4.1 在分配仿真中合格 24,998/25,000 次，五组单侧 99% 置信下界最低为 99.8320%。单个参考仪表偏高 0.3% 叠加工作仪表偏高 5 mg 时，两种时序分别拒绝 5,000/5,000 次。相关颗粒组视觉误拒 1/5,000 次。两台参考仪表一起偏高时仍有漏检。
+
+### T03-P3
+
+**[五页报告](experiments/t03_precision/p3/output/pdf/T03-P3.pdf)** · [18 个计量回放](experiments/t03_precision/p3/index.html) · [T03-P3 源码、数据与复现](experiments/t03_precision/p3/README.md)
 
 T03-P3 在分配仿真中合格 24,994/25,000 次，五组单侧 99% 置信下界最低为 99.7088%。加入高分辨率料面图和同批密度标定后，三路仪表出料后同时偏高 +5、+10 mg 时各拒绝 5,000/5,000 次。标定本身失准时仍可能误放行。
 
