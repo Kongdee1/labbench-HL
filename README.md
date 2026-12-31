@@ -8,6 +8,8 @@ LabBench-HL 研究如何让机器人逐步接手实验室工作，从接收任�
 
 **[首台共用零部件与 STEP 图](library/assemblies/bench-v1.md)**　[换件复测和下一批任务](experiments/standard_parts/v1/README.md)单列开发结果，原装配冻结成绩保持不变。
 
+**[六轴臂移液、液体转移与称量](experiments/arm_metering/v1/README.md)**　[三维回放](experiments/arm_metering/v1/index.html)覆盖纯水两种目标、甘油双头及氯化钠给料。100 次新扰动交付合格，另测微量残留时 5 次均误放行。
+
 **[六轴臂 P0、P1 逐项结果](experiments/arm_tasks/v1/README.md)**　[三维回放](experiments/arm_tasks/v1/index.html)覆盖七项操作、九个场景。[同批工单](experiments/arm_tasks/v1/paired.csv)中，六轴臂送取、本站带标记对接完成 27/27，无标记组完成 25/27。仅限公开仿真。
 
 **[多台工作台如何共用六轴臂](library/assemblies/arm-v1.md)**　[三维回放](experiments/arm_reach/v1/index.html)比较固定底座、水平滑台、侧向进退和工具受阻。[试算报告](experiments/arm_reach/v1/README.md)列出布局假设与验证边界。
