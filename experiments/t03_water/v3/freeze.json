@@ -1,0 +1,57 @@
+{
+  "seeds": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "trials": 160,
+  "limit_ug": 1000,
+  "scores": [
+    [
+      16,
+      -16,
+      16,
+      null
+    ],
+    [
+      0,
+      -16,
+      0,
+      1000
+    ],
+    [
+      0,
+      -16,
+      0,
+      3000
+    ],
+    [
+      0,
+      -16,
+      0,
+      6000
+    ],
+    [
+      0,
+      -16,
+      8,
+      15000
+    ]
+  ],
+  "python": "3.13.5",
+  "dependencies": {
+    "mujoco": "3.17.0",
+    "numpy": "2.6.0"
+  },
+  "sha256": {
+    "gravimetry.py": "4741914c4d4f091d1e0dd3cdd59e497be05f970c1ffc339d7d8d79f23f17acc0",
+    "water_station.py": "2b7e203c4bf5aaf05f93af36e418b54c77310d7ac99579b9651674decd6e38c7",
+    "water_response.py": "b6fb01ca5f94fc4712019de0f9a9d5402790d5a68f8075341595b981763a0832",
+    "water_crosscheck.py": "d6269e86d0077bf829cad6a461ea8bb1d131e3b342fddc14ce9b4ff3c3b5a1f1",
+    "water_gate.py": "cb5d024b6c1f3198868970b4c55a511d081fb591e3c1fce6e7922b94862d8fe5",
+    "study.py": "718a07cb0d92fbb69efdf6ce46bc4bbebf76e6bae8993776cd06408b0fc2cd24",
+    "PROTOCOL.md": "8a983421ca20a07b1a3c9ba34819a3fcb8d6f07df6dd35ab55e2e2f74c69ccff",
+    "development.csv": "34a9af9743c09e415d7702ad93ae8b4b67d818295590a549c6fd50baa18fa9c9"
+  }
+}
