@@ -2,6 +2,8 @@
 
 LabBench-HL 研究怎样用实验反馈改进机器人控制程序。[抓取与对接 v2](experiments/contact/v2/README.md) 分别通过 320/320 和 318/320 个公开仿真场景。偏心且首帧丢失时未观察到掉落，连续缺图时停止起吊。
 
+[v6 单片撬头偏差补偿与回弹](experiments/contact/v6/README.md)保留 v5 结构，比较四种开盖轨迹及松手后的盖角。[交互回放](experiments/contact/v6/index.html) · [开发记录](experiments/contact/v6/review.json)
+
 [v5 单片撬盖](experiments/contact/v5/README.md)取消 A 头侧面转轴，改用一片固定圆头撬片。[三维预览](experiments/contact/v5/index.html) · [单件 STEP](experiments/contact/v5/blade.step) · [装配包](experiments/contact/v5/labbench-v5-step.zip)
 
 [v4 多功能末端结构评审](experiments/contact/v4/README.md)采用侧钩翻盖和浮动旋盖两个换装头。[三维预览](experiments/contact/v4/index.html) · [六套 STEP](experiments/contact/v4/labbench-v4-step.zip) · [动作清单](experiments/contact/v4/actions.csv)

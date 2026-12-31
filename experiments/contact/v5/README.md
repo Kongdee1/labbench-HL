@@ -2,6 +2,8 @@
 
 2026-12-31 UTC，LabBench-HL v5 结构评审。A 头只增加一块固定撬片，现有 XYZ 龙门带它从外侧托起、退出、换面回压。推荐先验证外耳下方平整的空管。两种管型的简化模型都能走完预设路径，单轴偏差 0.5 mm 就可能失去接触。真实卡扣、耐久性和回弹仍待测。
 
+[v6 锁钩与回弹仿真](../v6/README.md)沿用本页撬片，增加了位置偏差补偿。[查看截面回放](../v6/index.html)
+
 **[离线三维预览](index.html)** · **[撬片 STEP](blade.step)** · [四套 A 头装配与撬片](labbench-v5-step.zip) · [原版 B 头旋盖](../v4/README.md#rotary)
 
 [单片结构](#blade) · [闭孔比较](#opening) · [耗材取舍](#tubes) · [几何检查](#checks) · [复现与来源](#sources)
