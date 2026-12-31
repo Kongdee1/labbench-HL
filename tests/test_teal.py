@@ -61,3 +61,17 @@ def test_merge_aligned_stripe_only_and_ignore_border_noise():
     rgb[255:261, 230:250] = teal
     assert pickup(0) == core
     assert 0 < pickup().y < core.y
+
+
+@pytest.mark.parametrize("start", [None, 15, 445])
+def test_post_search_audit_distinguishes_missing_block_and_skipped_vial(start):
+    from experiments.t01_dev.audit import block_error_mm
+
+    actions = [dict(x=0, y=0)] * 1000
+    if start is not None:
+        actions[start] = dict(x=-0.122, y=0.062)
+        actions[start + 220] = dict(x=0.17, y=0.075)
+    frame = {"objects": {"block": {"pose": {"xyz_m": [-0.123, 0.064, 0.025]}}}}
+    trace = {"actions": actions, "frames": [frame] * 16}
+    expected = (None, None) if start is None else (1.0, -2.0)
+    assert block_error_mm(trace) == expected

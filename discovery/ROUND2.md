@@ -2,7 +2,7 @@
 
 假设青色标记把方块包围框拉向右侧，按形状筛选并合并白带两侧区域能改善定位。仅变更方块视觉程序。沿用[首轮](README.md)的颜色阈值、样品瓶 20 mm 反投影高度、控制序列、场景、预算、排序和 [T01-dev-1 判据](../docs/BENCHMARK.md#evaluation)。
 
-[视觉方法](#vision) · [预算和比较](#design) · [复跑](#run) · [来源](#sources)
+[两轮结果对比](../experiments/t01_dev/2026-12-31-r2.md) · [视觉方法](#vision) · [预算和比较](#design) · [复跑](#run) · [来源](#sources)
 
 <a id="vision"></a>
 

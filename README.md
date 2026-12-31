@@ -2,7 +2,7 @@
 
 LabBench-HL 研究如何通过仿真实验改进机器人控制程序。M0 和 M1 提供可复现的 MuJoCo 桌面工作台，可手动移动 XYZ 机械手、开合平行夹指并查看接触。首个研究项目聚焦圆柱试件的抓稳判断。T01-dev-1 已支持独立判分、受限策略进程和公开场景下的自动搜索。结果只供开发诊断。
 
-[独立判据](docs/BENCHMARK.md#evaluation) · [策略搜索](discovery/README.md) · [首轮分拣结果](experiments/t01_dev/README.md) · [首轮抓取实验](experiments/grip_check/README.md) · [启动工作台](#start) · [键盘操作](#keys) · [验证与复现](#check) · [项目资料](#docs)
+[独立判据](docs/BENCHMARK.md#evaluation) · [策略搜索](discovery/README.md) · [第二轮分拣对比](experiments/t01_dev/2026-12-31-r2.md) · [首轮分拣结果](experiments/t01_dev/README.md) · [首轮抓取实验](experiments/grip_check/README.md) · [启动工作台](#start) · [键盘操作](#keys) · [验证与复现](#check) · [项目资料](#docs)
 
 ![正面相机显示桌面上方的龙门和夹指，左侧有橙色样品瓶和青色方块，右侧有对应颜色的双槽样品架](assets/t01.png)
 
