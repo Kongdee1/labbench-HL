@@ -1,0 +1,4 @@
+group,seed,reason,attempts,final_deep_samples,max_streak,negative_margin,depth_mm,error_mm,clearance_um,lateral_n
+sensor,138158858645,incomplete,2,42,4,36,22.99624,1.000034,-0.034316,0.018173
+combined,137811075861,incomplete,4,42,6,34,23.10204,0.680205,-0.490862,0.012588
+stress,138643656874,incomplete,16,42,4,36,22.99418,0.672876,-0.428562,0.056344

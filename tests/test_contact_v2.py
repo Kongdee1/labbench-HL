@@ -61,3 +61,38 @@ def test_archived_slips(seed):
     with GripV2(seed, "blind") as cell, sandbox(source("grip", "v2")) as channel:
         row, _ = trial(cell, channel)
         assert row["success"] and cell.streak >= 51 and not cell.fault
+
+
+def test_deep_but_side_loaded_probe_requires_correction():
+    from experiments.contact.v2.run import source, sandbox, trial
+
+    with (
+        DockV2(35384133130, "reference") as cell,
+        sandbox(source("dock", "v2")) as channel,
+    ):
+        row, _ = trial(cell, channel)
+        assert row["success"] and row["blocked"] and cell.tries > 4
+        assert cell.lowest >= 0.010 and not cell.in_contact
+
+
+def test_new_probe_cannot_inherit_previous_dwell():
+    with DockV2(22, "combined") as cell:
+        a = cell.assembly
+        x, y = (a.x - a.tip_x) / 1000, (a.y - a.tip_y) / 1000
+        for z, n in [(0.039, 52), (0.011, 45), (0.052, 30)]:
+            for _ in range(n):
+                cell.apply(Action(x, y, z))
+        assert cell.result()["success"]
+        for z in [0.031, 0.052]:
+            for _ in range(24):
+                cell.apply(Action(x, y, z))
+        assert not cell.fault and not cell.finished() and cell.errors is None
+
+
+def test_two_missed_frames_do_not_authorize_lift():
+    from experiments.contact.v2.run import source, sandbox, trial
+
+    with GripV2(21, "blackout") as cell, sandbox(source("grip", "v2")) as channel:
+        row, _ = trial(cell, channel)
+        assert row["reason"] == "incomplete" and row["frames"] == [None, None]
+        assert not row["raised"] and row["attempts"] == 0
