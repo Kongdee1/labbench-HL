@@ -41,7 +41,7 @@ def robot(xml, world, task):
         ET.SubElement(
             body,
             "geom",
-            type="capsule",
+            type="cylinder" if i == 5 else "capsule",
             fromto=mm([0, 0, 0, a, 0, d]),
             size=str(r),
             name=f"arm{i}",
@@ -171,7 +171,13 @@ def build(task, seed, dt):
         if task == "screw":
             parent = ET.SubElement(world, "body", name="thread", pos=mm(pivot))
             ET.SubElement(
-                parent, "joint", name="rise", type="slide", axis="0 0 1", damping="2"
+                parent,
+                "joint",
+                name="rise",
+                type="slide",
+                axis="0 0 1",
+                damping="2",
+                range="0 .0022",
             )
             ET.SubElement(
                 parent,
@@ -186,6 +192,7 @@ def build(task, seed, dt):
                 joint1="rise",
                 joint2="travel",
                 polycoef=vec([0, 0.006 / (2 * math.pi), 0, 0, 0]),
+                solimp=".9999 .9999 .0001",
                 solref=".003 1",
             )
             pivot = (0, 0, 0)

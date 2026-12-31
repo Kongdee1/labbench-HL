@@ -78,7 +78,8 @@ def transfer(task, baseline):
         if task == "cross":
             return [(x, y, 160 if baseline else 380), (x, y, z + 48), (x, y, z - 2)]
         outside = 710 if task == "rack" or i else 500
-        return [(x, outside, z + 40), (x, y + 25, z + 40), (x, y + 25, z)]
+        front = y + (25 if baseline else -6)
+        return [(x, outside, z + 40), (x, front, z + 40), (x, front, z)]
 
     for index, (a, b) in enumerate(zip(order, order[1:])):
         src, dst = approach(a), approach(b)
@@ -130,7 +131,7 @@ def turn(task, angle):
 def operate(task, baseline):
     site = stations(task)[0]
     invert = task == "invert"
-    tip = (0, 645, 200) if invert else turn(task, 0)
+    tip = (0, 645 if baseline else 614, 200) if invert else turn(task, 0)
     above = (
         (tip[0], tip[1], tip[2] + 130)
         if task == "screw"

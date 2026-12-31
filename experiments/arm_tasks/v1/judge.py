@@ -149,6 +149,7 @@ class Audit:
         if event == "rest":
             row.update(
                 error_mm=round(error(self.item, move.target), 4),
+                offset_mm=(self.item.xpos * 1000 - move.target).round(4).tolist(),
                 angle_deg=round(angle(self.item), 3),
                 lift_mm=round(float(self.lift), 3),
                 stable_s=round(self.stable * self.dt, 4),

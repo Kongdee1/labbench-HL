@@ -68,6 +68,10 @@ def compile_path(task, baseline=False):
             paths = candidates
             durations.append(duration(a, b, baseline) / steps)
         stops.append((start, len(durations)))
+    # Prefer wrist above the handle on the door swing, leaving space for the palm.
+    if task == "door" and not baseline:
+        paths = sorted(paths, key=lambda item: item[0][4] < 0)
+        paths = [item for item in paths if item[0][4] > 0 and item[0][0] < 0] or paths
     q = np.array(min(paths, key=lambda item: item[1])[2])
     times = np.maximum(
         durations, np.max(abs(np.diff(q, axis=0, prepend=q[:1])) / speeds, axis=1)
