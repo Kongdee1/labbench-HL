@@ -17,22 +17,62 @@ def plan():
                 yield i * 0.00152, j * 0.00152
 
 
+def readings(a, n):
+    data = []
+    for _ in range(n):
+        data.append((yield a))
+    return data
+
+
+def mean(seq, axis):
+    return sum(s.forces_n[axis] for s in seq) / len(seq)
+
+
 def run(cue):
-    yield from moves(Action(z=0.039), 29)
-    for x, y in plan():
-        yield from moves(Action(x, y, 0.039), 8)
-        s = yield from moves(Action(x, y, 0.031), 10)
-        if s.joints_m[2] < 0.032 and abs(s.forces_n[2]) < 1.5:
+    rest = yield from readings(Action(z=0.039), 48)
+    zero = [mean(rest[-18:], i) for i in (0, 1)]
+    noisy = any(abs(s.forces_n[0]) + abs(s.forces_n[1]) > 0.001 for s in rest[-18:])
+    planned = iter(plan())
+    fix = None
+    for _ in range(25):
+        x, y = fix or next(planned)
+        fix = None
+        yield from moves(Action(x, y, 0.039), 9)
+        z = 0.031
+        samples = yield from readings(Action(x, y, z), 11)
+        if samples[-1].joints_m[2] < 0.032 and abs(samples[-1].forces_n[2]) < 1.5:
             for z in (0.027, 0.023, 0.019, 0.015, 0.011):
-                s = yield from moves(Action(x, y, z), 7)
+                samples = yield from readings(Action(x, y, z), 8)
+                s = samples[-1]
                 if s.joints_m[2] - z > 0.0008 or abs(s.forces_n[2]) > 1.5:
                     break
             else:
-                s = yield from moves(Action(x, y, 0.011), 14)
-                if max(abs(s.forces_n[0]), abs(s.forces_n[1])) < 0.23:
-                    yield from moves(Action(x, y, 0.052), 23)
-                    return
-        s = yield from moves(Action(x, y, 0.039), 17)
+                samples = yield from readings(Action(x, y, z), 18)
+
+        s = samples[-1]
+        side = [mean(samples[3:], i) - zero[i] for i in (0, 1)]
+        lateral = max(map(abs, side))
+        if (
+            z == 0.011
+            and s.joints_m[2] < 0.012
+            and lateral < (0.055 if noisy else 0.001)
+        ):
+            yield from moves(Action(x, y, 0.052), 23)
+            return
+
+        # Under compression the motor pulls toward the requested location.
+        # Reverse that effort only after lifting clear of the face.
+        if lateral > (0.14 if z == 0.031 else 0.001) and (
+            z < 0.031 or s.joints_m[2] < 0.0337
+        ):
+
+            def relief(f, k):
+                if abs(f) < max(0.24 * lateral, 0.04 if noisy else 0.0005):
+                    return 0.0
+                return math.copysign(min(0.00135, abs(f) / k + 0.00043), f)
+
+            fix = x - relief(side[0], 2400), y - relief(side[1], 2600)
+        s = yield from moves(Action(x, y, 0.039), 10 if z == 0.031 else 19)
         if s.joints_m[2] < 0.037 or abs(s.forces_n[2]) > 1.5:
             break
     yield from moves(Action(x, y, 0.052), 15)
