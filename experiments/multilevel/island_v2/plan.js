@@ -36,11 +36,11 @@ export function plan(id, f) {
       const k = arm.L1 * a * a + arm.L2 * b * b;
       dt = Math.max(dt, Math.sqrt(((10 / Math.sqrt(3)) * span + 1.875 ** 2 * k) / arm.tipAcceleration));
     }
-    if (end[3] !== start[3]) dt = (1.875 * Math.abs(end[3] - start[3])) / arm.verticalSpeed;
+    if (end[3] !== start[3]) dt = (1.875 * Math.abs(end[3] - start[3])) / arm.verticalCommand;
     // Approach the underside at rest, so the 2 mm running clearance cannot
     // turn into an impact. Reverse the same curve to set down before opening.
     const takeUp = holder === 'arm' && start[3] !== end[3] ? 0.2 : 0;
-    if (takeUp) dt += takeUp - (1.875 * arm.takeup) / arm.verticalSpeed;
+    if (takeUp) dt += takeUp - (1.875 * arm.takeup) / arm.verticalCommand;
     pieces.push({
       takeUp,
       name,

@@ -22,6 +22,7 @@ INPUTS = [
     "commands.js",
     "model.py",
     "run.py",
+    "speed.py",
     "batch.py",
     "../../../library/assemblies/island-b-v2.json",
     "../../../library/assemblies/island-b-v1.json",

@@ -9,6 +9,7 @@ import subprocess
 import mujoco as mj
 import numpy as np
 
+from speed import velocity_peaks
 from model import ARM, HERE, L, PARTS, SITES, build, slot
 
 
@@ -289,6 +290,7 @@ def evaluate(q, mu, dt, ts, seg, pose, touch, peak, m, collisions, warnings):
         transfer=transfers,
         release=openings,
         peakActuator=peak.tolist(),
+        speed=velocity_peaks(pose, dt),
         linerPeak=touch[:, 8].max(),
         unsupportedSteps=int(airborne.sum()),
     )

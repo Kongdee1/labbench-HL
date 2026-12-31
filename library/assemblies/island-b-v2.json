@@ -30,6 +30,7 @@
     "minY": 85,
     "maxY": 405,
     "verticalSpeed": 350,
+    "verticalCommand": 349,
     "gripSeconds": 0.65,
     "forceLimitPerFingerN": 18,
     "carryBottom": 218,
