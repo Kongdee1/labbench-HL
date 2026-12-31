@@ -1,0 +1,746 @@
+[
+  {
+    "variant": "marked",
+    "group": "P0",
+    "name": "ep15",
+    "mode": "normal",
+    "seed": 2149082099,
+    "ok": true
+  },
+  {
+    "variant": "blind",
+    "group": "P0",
+    "name": "ep15",
+    "mode": "normal",
+    "seed": 2149082099,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "P0",
+    "name": "ep20",
+    "mode": "lost_ack",
+    "seed": 2580187999,
+    "ok": true
+  },
+  {
+    "variant": "blind",
+    "group": "P0",
+    "name": "ep20",
+    "mode": "lost_ack",
+    "seed": 2580187999,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "P0",
+    "name": "c15",
+    "mode": "duplicate",
+    "seed": 2860450067,
+    "ok": true
+  },
+  {
+    "variant": "blind",
+    "group": "P0",
+    "name": "c15",
+    "mode": "duplicate",
+    "seed": 2860450067,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "P0",
+    "name": "c50",
+    "mode": "out_of_order",
+    "seed": 2801675480,
+    "ok": true
+  },
+  {
+    "variant": "blind",
+    "group": "P0",
+    "name": "c50",
+    "mode": "out_of_order",
+    "seed": 2801675480,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "P0",
+    "name": "p96",
+    "mode": "delayed",
+    "seed": 2246014557,
+    "ok": true
+  },
+  {
+    "variant": "blind",
+    "group": "P0",
+    "name": "p96",
+    "mode": "delayed",
+    "seed": 2246014557,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "P0",
+    "name": "p384",
+    "mode": "normal",
+    "seed": 2825238819,
+    "ok": true
+  },
+  {
+    "variant": "blind",
+    "group": "P0",
+    "name": "p384",
+    "mode": "normal",
+    "seed": 2825238819,
+    "ok": false
+  },
+  {
+    "variant": "marked",
+    "group": "P1",
+    "name": "box",
+    "mode": "fixed",
+    "seed": 2693410866,
+    "ok": true
+  },
+  {
+    "variant": "blind",
+    "group": "P1",
+    "name": "box",
+    "mode": "fixed",
+    "seed": 2693410866,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "P1",
+    "name": "box",
+    "mode": "shift",
+    "seed": 3081920841,
+    "ok": true
+  },
+  {
+    "variant": "blind",
+    "group": "P1",
+    "name": "box",
+    "mode": "shift",
+    "seed": 3081920841,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "P1",
+    "name": "box",
+    "mode": "swap",
+    "seed": 2448681023,
+    "ok": true
+  },
+  {
+    "variant": "blind",
+    "group": "P1",
+    "name": "box",
+    "mode": "swap",
+    "seed": 2448681023,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "P1",
+    "name": "box",
+    "mode": "occupied",
+    "seed": 2837338750,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "P1",
+    "name": "box",
+    "mode": "gain",
+    "seed": 2525425249,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "P1",
+    "name": "box",
+    "mode": "light",
+    "seed": 3011771202,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "P1",
+    "name": "box",
+    "mode": "door_block",
+    "seed": 2391937051,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "P1",
+    "name": "box",
+    "mode": "hard_seat",
+    "seed": 3081858370,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "P1",
+    "name": "box",
+    "mode": "relock",
+    "seed": 2156039352,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "P1",
+    "name": "box",
+    "mode": "full",
+    "seed": 2344488883,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "P1",
+    "name": "box",
+    "mode": "moved",
+    "seed": 2449312327,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "wire",
+    "name": "ep15",
+    "mode": "normal",
+    "seed": 2537308779,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "wire",
+    "name": "ep15",
+    "mode": "lost_ack",
+    "seed": 3046633605,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "wire",
+    "name": "ep15",
+    "mode": "duplicate",
+    "seed": 2687760441,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "wire",
+    "name": "ep15",
+    "mode": "out_of_order",
+    "seed": 2631990066,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "wire",
+    "name": "ep15",
+    "mode": "delayed",
+    "seed": 2365311745,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "wire",
+    "name": "ep15",
+    "mode": "busy",
+    "seed": 3084789531,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "wire",
+    "name": "ep15",
+    "mode": "wrong_id",
+    "seed": 2788812601,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "wire",
+    "name": "ep15",
+    "mode": "occupied",
+    "seed": 2449328185,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "wire",
+    "name": "ep15",
+    "mode": "estop",
+    "seed": 2724326424,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "wire",
+    "name": "ep15",
+    "mode": "stale",
+    "seed": 2354213161,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "wire",
+    "name": "ep15",
+    "mode": "offline",
+    "seed": 2337214169,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "wire",
+    "name": "ep15",
+    "mode": "restart",
+    "seed": 2751981075,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "wire",
+    "name": "ep15",
+    "mode": "wrong_job",
+    "seed": 2818418858,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "wire",
+    "name": "ep15",
+    "mode": "wrong_tool",
+    "seed": 2900978084,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "wire",
+    "name": "ep15",
+    "mode": "unlocked",
+    "seed": 3069288506,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "wire",
+    "name": "ep15",
+    "mode": "not_clear",
+    "seed": 2395553135,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "wire",
+    "name": "ep15",
+    "mode": "reversed",
+    "seed": 3096717754,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "wire",
+    "name": "ep15",
+    "mode": "slot_full",
+    "seed": 2332742887,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "wire",
+    "name": "ep15",
+    "mode": "missing_mark",
+    "seed": 2343095547,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "wire",
+    "name": "ep15",
+    "mode": "overload",
+    "seed": 2947309462,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "wire",
+    "name": "ep15",
+    "mode": "wrong_part",
+    "seed": 2933989563,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "wire",
+    "name": "ep15",
+    "mode": "step_mismatch",
+    "seed": 2767029222,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "wire",
+    "name": "ep15",
+    "mode": "missing_result",
+    "seed": 2159683603,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "wire",
+    "name": "ep15",
+    "mode": "wrong_result",
+    "seed": 2630384044,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "wire",
+    "name": "ep15",
+    "mode": "still_locked",
+    "seed": 3072482689,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "wire",
+    "name": "ep15",
+    "mode": "home_full",
+    "seed": 2988335249,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "wire",
+    "name": "ep15",
+    "mode": "flat_mismatch",
+    "seed": 2926713345,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "wire",
+    "name": "ep15",
+    "mode": "missing_return",
+    "seed": 2604464501,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "P0",
+    "name": "ep15",
+    "mode": "normal",
+    "seed": 2849765832,
+    "ok": true
+  },
+  {
+    "variant": "blind",
+    "group": "P0",
+    "name": "ep15",
+    "mode": "normal",
+    "seed": 2849765832,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "P0",
+    "name": "ep20",
+    "mode": "lost_ack",
+    "seed": 2793646866,
+    "ok": true
+  },
+  {
+    "variant": "blind",
+    "group": "P0",
+    "name": "ep20",
+    "mode": "lost_ack",
+    "seed": 2793646866,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "P0",
+    "name": "c15",
+    "mode": "duplicate",
+    "seed": 3034209278,
+    "ok": true
+  },
+  {
+    "variant": "blind",
+    "group": "P0",
+    "name": "c15",
+    "mode": "duplicate",
+    "seed": 3034209278,
+    "ok": false
+  },
+  {
+    "variant": "marked",
+    "group": "P0",
+    "name": "c50",
+    "mode": "out_of_order",
+    "seed": 2176622089,
+    "ok": true
+  },
+  {
+    "variant": "blind",
+    "group": "P0",
+    "name": "c50",
+    "mode": "out_of_order",
+    "seed": 2176622089,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "P0",
+    "name": "p96",
+    "mode": "delayed",
+    "seed": 2623846150,
+    "ok": true
+  },
+  {
+    "variant": "blind",
+    "group": "P0",
+    "name": "p96",
+    "mode": "delayed",
+    "seed": 2623846150,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "P0",
+    "name": "p384",
+    "mode": "normal",
+    "seed": 2541168105,
+    "ok": true
+  },
+  {
+    "variant": "blind",
+    "group": "P0",
+    "name": "p384",
+    "mode": "normal",
+    "seed": 2541168105,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "P1",
+    "name": "box",
+    "mode": "fixed",
+    "seed": 2430802565,
+    "ok": true
+  },
+  {
+    "variant": "blind",
+    "group": "P1",
+    "name": "box",
+    "mode": "fixed",
+    "seed": 2430802565,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "P1",
+    "name": "box",
+    "mode": "shift",
+    "seed": 2246930540,
+    "ok": true
+  },
+  {
+    "variant": "blind",
+    "group": "P1",
+    "name": "box",
+    "mode": "shift",
+    "seed": 2246930540,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "P1",
+    "name": "box",
+    "mode": "swap",
+    "seed": 2129759931,
+    "ok": true
+  },
+  {
+    "variant": "blind",
+    "group": "P1",
+    "name": "box",
+    "mode": "swap",
+    "seed": 2129759931,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "P0",
+    "name": "ep15",
+    "mode": "normal",
+    "seed": 2964731778,
+    "ok": true
+  },
+  {
+    "variant": "blind",
+    "group": "P0",
+    "name": "ep15",
+    "mode": "normal",
+    "seed": 2964731778,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "P0",
+    "name": "ep20",
+    "mode": "lost_ack",
+    "seed": 2860625959,
+    "ok": true
+  },
+  {
+    "variant": "blind",
+    "group": "P0",
+    "name": "ep20",
+    "mode": "lost_ack",
+    "seed": 2860625959,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "P0",
+    "name": "c15",
+    "mode": "duplicate",
+    "seed": 2372406221,
+    "ok": true
+  },
+  {
+    "variant": "blind",
+    "group": "P0",
+    "name": "c15",
+    "mode": "duplicate",
+    "seed": 2372406221,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "P0",
+    "name": "c50",
+    "mode": "out_of_order",
+    "seed": 2534743535,
+    "ok": true
+  },
+  {
+    "variant": "blind",
+    "group": "P0",
+    "name": "c50",
+    "mode": "out_of_order",
+    "seed": 2534743535,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "P0",
+    "name": "p96",
+    "mode": "delayed",
+    "seed": 2256274285,
+    "ok": true
+  },
+  {
+    "variant": "blind",
+    "group": "P0",
+    "name": "p96",
+    "mode": "delayed",
+    "seed": 2256274285,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "P0",
+    "name": "p384",
+    "mode": "normal",
+    "seed": 2793916163,
+    "ok": true
+  },
+  {
+    "variant": "blind",
+    "group": "P0",
+    "name": "p384",
+    "mode": "normal",
+    "seed": 2793916163,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "P1",
+    "name": "box",
+    "mode": "fixed",
+    "seed": 2603124802,
+    "ok": true
+  },
+  {
+    "variant": "blind",
+    "group": "P1",
+    "name": "box",
+    "mode": "fixed",
+    "seed": 2603124802,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "P1",
+    "name": "box",
+    "mode": "shift",
+    "seed": 2218545667,
+    "ok": true
+  },
+  {
+    "variant": "blind",
+    "group": "P1",
+    "name": "box",
+    "mode": "shift",
+    "seed": 2218545667,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "P1",
+    "name": "box",
+    "mode": "swap",
+    "seed": 2383589290,
+    "ok": true
+  },
+  {
+    "variant": "blind",
+    "group": "P1",
+    "name": "box",
+    "mode": "swap",
+    "seed": 2383589290,
+    "ok": true
+  },
+  {
+    "variant": "sensor",
+    "group": "pin",
+    "name": "marker",
+    "mode": "missing",
+    "seed": 2742327755,
+    "ok": true
+  },
+  {
+    "variant": "sensor",
+    "group": "pin",
+    "name": "marker",
+    "mode": "inconsistent",
+    "seed": 2894159669,
+    "ok": true
+  },
+  {
+    "variant": "sensor",
+    "group": "pin",
+    "name": "marker",
+    "mode": "range",
+    "seed": 2304055519,
+    "ok": true
+  }
+]

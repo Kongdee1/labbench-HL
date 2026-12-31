@@ -96,3 +96,65 @@ def test_scan_and_fault_boundaries():
         else:
             pair[1]["reserved"] = True
         assert orders.pick_home(pair) is None
+
+
+def test_marker_anomalies_inhibit_probe():
+    from experiments.arm_tasks.v1.flow.marked.study import register
+
+    assert register([]) is None
+    assert register([[0, 0], [1, 1], [0, 1]]) is None
+    assert register([[4.2, 0]] * 3) is None
+    assert register([[0, 0], [0, 0], [float("inf"), 0]]) is None
+    assert register([[1, 2], [1.04, 2], [3.5, 2]]) == pytest.approx([0.00102, 0.002])
+
+
+def test_paired_draw_and_fresh_arm_order_records():
+    from experiments.arm_tasks.v1.flow.marked import study as marked
+
+    frozen = read(marked.FREEZE)
+    assert frozen["inputs"]["files"] == marked.signature()["files"]
+    assert (
+        study.arm.digest(marked.HERE / frozen["development"] / "rows.json")
+        == frozen["rows"]
+    )
+    folder = marked.HERE / "validation"
+    rows = read(folder / "rows.json")
+    jobs = [list(j) for j in marked.jobs("validation")]
+    assert len(rows) == len(jobs) == 93
+    assert jobs == read(folder / "meta.json")["jobs"]
+    assert jobs == [
+        [r[k] for k in ("variant", "group", "name", "mode", "seed")] for r in rows
+    ]
+    assert read(folder / "summary.json") == [
+        {k: v for k, v in r.items() if k != "result"} for r in rows
+    ]
+    paired = {"marked": set(), "blind": set()}
+    for r in rows:
+        data = r["result"]
+        if r["variant"] == "sensor":
+            assert (
+                data["steps"] == 0
+                and not data["moves"]
+                and data["reason"] == "unregistered"
+            )
+            continue
+        if r["group"] == "P1":
+            assert orders.audit(data, r["mode"]) == r["ok"]
+            if r["mode"] in orders.BLOCK:
+                assert not data["closed"] and r["ok"]
+                continue
+            pin = data["stages"]["pin"]
+        else:
+            assert wire.audit(data)["ok"] == r["ok"]
+            if r["group"] == "wire":
+                assert r["ok"]
+                continue
+            pin = next(e["outcome"] for e in data["log"] if e["event"] == "dock")
+        paired[r["variant"]].add((r["group"], r["name"], r["mode"], r["seed"]))
+        assert pin["attempts"] <= 25 and pin["seconds"] <= 30 and pin["peak_z_n"] <= 15
+        if r["variant"] == "marked":
+            assert tuple(pin["registered_m"]) == marked.register(pin["readings"])
+            assert r["ok"] and pin["success"] and pin["error_at_hold"] <= 1
+        else:
+            assert "registered_m" not in pin
+    assert paired["blind"] == paired["marked"] and len(paired["marked"]) == 27
