@@ -2,6 +2,8 @@
 
 我们的目标是让一套机器人系统接收工单，到不同柜子取件，完成转移、称量与设备交接，把结果归到正确的容器和孔位，再清退耗材、归还原件。**人或上层程序确定实验目标、先决条件和验收要求，机器人负责把目标排成可执行的动作。** 当前处于仿真与设计阶段，部件均暂用。
 
+**[H1 从取件到八区色标复核](experiments/device_handoff/v1/index.html)** · [整单实验报告](experiments/device_handoff/v1/README.md) · [模拟仪器与回执](docs/integration/mobile/H1.md) · [576 张验证单](experiments/device_handoff/v1/validation/orders.csv)
+
 **[97 项工作能力与工单回放](docs/capabilities/index.html)** · [C3 逐项优化报告](experiments/capabilities/v3/README.md) · [97 项对照表](experiments/capabilities/v3/validation/actions.csv) · [逐次改善与回退](experiments/capabilities/v3/paired.csv) · [四档体积误差](experiments/capabilities/v3/validation/volumes.csv)
 
 [C2 连续工单报告](experiments/capabilities/v2/README.md) · [逐项执行表](experiments/capabilities/v2/coverage.csv) · [97 项观测值](experiments/capabilities/v2/measurements.csv) · [C1 参数](experiments/capabilities/v1/parameters.csv) · [机构冲突](experiments/capabilities/v1/compatibility.csv) · [原表](docs/capabilities/actions.csv) · [启发式学习结果](experiments/mobile_order/v1/README.md) · [体积移液与校准](docs/t03/VOLUME.md) · [社区参与评估](docs/participation/README.md) · [English reproduction](experiments/mobile_order/v1/REPRODUCE.md)
@@ -36,6 +38,8 @@
 <a id="evidence"></a>
 
 ## 已经验证了哪些能力？
+
+[H1 整单仿真](experiments/device_handoff/v1/README.md#flow)已把取件、工具、体积、称量、色标、读数和归还接在一起。2027-01-01，192 张常规单全部结单。384 张挑战单中，96 张恢复后结单，288 张按预期停机。两台本地模拟仪器分别返回八区读数与黑白参考。[四张读数修正后误差上升的工单](experiments/device_handoff/v1/index.html#compare)单独保留。运行 `.venv/bin/python -m experiments.device_handoff.v1 --matrix` 可从一个起点复测 24 种场景。
 
 [C3 逐项优化](experiments/capabilities/v3/README.md#scores)为 95 个执行编号补充输入检查，另核对 2 种评估记录。2027-01-01，冻结后用 32 个新公开起点重跑 C2、C3，常规单均完成 256/256。另用各 512 张规划清单对照，换头次数减少 50.4%，计划总时长缩短 8.3%。96 段模拟停靠的平均偏差由 0.073 降到 0.031 mm，其中 9 段上升。常规移液绝对误差第 95 百分位由 0.594 降至 0.513 µL，[部分目标档与负漂移仍有回退](experiments/capabilities/v3/README.md#volume)。
 

@@ -2,6 +2,8 @@
 
 人或上层程序确定目标、先后约束和验收条件。机器人在工单允许的范围内选择动作、核对证据、处理例外。**15 类、97 个编号都已接入可运行的仿真工单。** 每个编号都可查常规执行、故障、缺证和关键观测值。这里区分原始资料、C1 单项试验、C2 连续工单和[首轮移动工单 MO1](../../experiments/mobile_order/v1/PROTOCOL.md)。硬件未验收。
 
+[H1 一张工单串联各类能力](../../experiments/device_handoff/v1/README.md#flow)在常规路径调用 91 个编号，卡滞隔离路径补充 6 个 ERR 编号。[逐步回放](../../experiments/device_handoff/v1/index.html)可查看 576 张验证单。
+
 [交互工作表与工单回放](index.html) · [C3 逐项优化](#c3) · [97 项对照](../../experiments/capabilities/v3/validation/actions.csv) · [C2 连续工单](#c2) · [逐项执行](../../experiments/capabilities/v2/coverage.csv) · [观测分布](../../experiments/capabilities/v2/measurements.csv) · [C1 参数](../../experiments/capabilities/v1/parameters.csv) · [C1 结果](#c1) · [逐项工作表 CSV](actions.csv) · [能力总览](#groups) · [编排示例](#order) · [移液与校准](#volume) · [异常与优化](#tests) · [资料与依据](#sources)
 
 <a id="c3"></a>

@@ -1,5 +1,7 @@
 # LabBench-HL 实验与回放索引
 
+[H1 数字色标整单](device_handoff/v1/README.md)复用 C3 动作，接入本地模拟参考表和八区读数台。可[逐步回放](device_handoff/v1/index.html)、[下载 576 张验证单](device_handoff/v1/validation/orders.csv)或[重跑实验](device_handoff/v1/README.md#run)。
+
 [C3 逐项优化](capabilities/v3/README.md)补充 95 项输入检查和 2 项评估记录核查，复测工具切换、排程、停靠和数字体积误差。用 `python3 -m experiments.capabilities.v3` 执行示例。可查[逐项拦截](capabilities/v3/validation/actions.csv)、[配对变化](capabilities/v3/paired.csv)和[分档误差](capabilities/v3/validation/volumes.csv)。
 
 [C2 五类连续工单](capabilities/v2/README.md)覆盖 97 个编号。运行 `python3 -m experiments.capabilities.v2` 执行五张示例单。可查[逐项执行与拦截](capabilities/v2/coverage.csv)、[观测统计](capabilities/v2/measurements.csv)、[四档体积误差](capabilities/v2/volumes.csv)和[额外接触复核](capabilities/v2/README.md#contact)。

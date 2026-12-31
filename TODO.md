@@ -14,6 +14,8 @@
 - [x] [C2 连续工单](experiments/capabilities/v2/README.md#results)覆盖 97 个编号。正常组 256/256 完成，第 6 帧明确放行后 32/32 取回，超出查询期限 64/64 停机。每个编号的故障和缺证结果见[执行表](experiments/capabilities/v2/coverage.csv)。
 - [x] [C2 虚拟体积](experiments/capabilities/v2/README.md#volume)按四档体积分组，滞留量翻倍从 78/128 提升至 128/128。常规组虽全部合格，四档绝对误差的第 95 百分位均有回退。
 - [x] [C3 逐项对照](experiments/capabilities/v3/README.md#checks)覆盖 95 项动作输入与 2 项评估记录，附加回放包含同一动作在工单内的重复调用。另已比较工具切换、计划总时长、停靠偏差、四档体积和两个方向的信号漂移。
+- [x] [H1 八区色标工单](experiments/device_handoff/v1/README.md)串联从取件到归还入账的 91 个编号，另测 6 个隔离与恢复编号。192 张常规单、384 张挑战单均符合预期。
+- [ ] 集成负责人用两张工单竞争同一模拟读数位，验收唯一占用、错件拒绝和中断后零重复启动。计量负责人另取开发样本改变参考噪声和通道相对漂移，复核[四张修正后误差上升的记录](experiments/device_handoff/v1/index.html#compare)。
 - [ ] 计量负责人按[分档回退记录](experiments/capabilities/v3/README.md#volume)另设开发组，优先检查常规 150 µL、滞留翻倍 350 和 420 µL、负漂移。导航负责人从[逐次明细](experiments/capabilities/v3/paired.csv)复核 9 段偏差上升的停靠。集成负责人用独立故障类型复测连续交接、并发和断联重启。
 - [ ] [机构复核](experiments/capabilities/v2/README.md#contact)保留 P0 原定位及 12 次换用配准程序后的拒绝。机构负责人需核对轻载盖与 P1 力通道，保留 6 N 冲突，在真实载荷范围内复测三车侧推。
 - [ ] 社区材料负责人按[参与核对表](docs/participation/README.md)核对根许可、模型披露和可见提交，优先准备跨领域案例。桌面原题与真机挑战分开。

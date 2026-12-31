@@ -1,5 +1,7 @@
 # 设备接入先用模拟收件站验证交接与断线恢复
 
+2027-01-01，[H1 整单实验](../../experiments/device_handoff/v1/README.md)已接入模拟工作台、D01 读数台、R01 参考表和本地持久记录。见[模拟设备能力表](mobile/H1.md)与[16 类故障回放](../../experiments/device_handoff/v1/index.html#faults)。以下保留原接口设计。
+
 移动工作台的结果回传见[设备归还与外部入账](mobile/README.md)。示例可离线检查，尚未接入真实设备或外部结果系统。
 
 2027-01-01 更新　[P2 停机恢复与连续五单](../../experiments/p2/v1/README.md#resume)验证了模拟设备的原动作查询、丢回执与进程退出后核账。设备断电和实物重新定位仍待验证。
