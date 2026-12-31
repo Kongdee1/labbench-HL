@@ -12,39 +12,45 @@ from statistics import mean
 from PIL import Image
 
 from study import HERE, ARMS, FAULT, TEST, case, execute, frozen, sha, Controller
+import followup as zero
 from analyze import summary
 from panel import read
 
 
-def load(name, groups):
-    path = HERE / "archive" / name
+def load(name, groups, extra=False):
+    arms = zero.ARMS if extra else ARMS
+    prefix = "zero-" if extra else ""
+    path = HERE / ("validation" if extra else "archive") / name
     info = json.loads(path.with_suffix(".json").read_text())
     raw = gzip.decompress(path.with_suffix(".csv.gz").read_bytes())
-    assert info["manifest"] == sha(HERE / "manifest.json")
+    assert info["manifest"] == sha(HERE / (prefix + "manifest.json"))
+    replay = json.loads((HERE / "replay" / (prefix + name + ".json")).read_text())
+    assert all(replay[k] == info[k] for k in ("rows", "manifest", "sha256"))
     assert info["sha256"] == hashlib.sha256(raw).hexdigest()
     rows = list(csv.DictReader(StringIO(raw.decode())))
-    assert len(rows) == info["rows"] == sum(groups.values()) * len(ARMS)
+    assert len(rows) == info["rows"] == sum(groups.values()) * len(arms)
     expected = (
-        (g, str(i), a) for g, n in groups.items() for i in range(n) for a in ARMS
+        (g, str(i), a) for g, n in groups.items() for i in range(n) for a in arms
     )
     for r, key in zip(rows, expected, strict=True):
         assert (r["group"], r["index"], r["arm"]) == key
-    return {a: rows[i :: len(ARMS)] for i, a in enumerate(ARMS)}
+    return {a: rows[i :: len(arms)] for i, a in enumerate(arms)}
 
 
 def summarize(rows, groups):
+    arms = list(rows)
     stats = {}
     for g in [*groups, "total"]:
         data = {
-            a: [r for r in rows[a] if g == "total" or r["group"] == g] for a in ARMS
+            a: [r for r in rows[a] if g == "total" or r["group"] == g] for a in arms
         }
         info = stats[g] = {a: summary(d) for a, d in data.items()}
-        v = data["vision"]
+        v = data[arms[2]]
         info["paired"] = Counter(
-            r["ok"] + s["ok"] for r, s in zip(data["a4"], v, strict=True)
+            r["ok"] + s["ok"] for r, s in zip(data[arms[0]], v, strict=True)
         )
         info["changed"] = sum(
-            r["actions"] != s["actions"] for r, s in zip(data["meter"], v, strict=True)
+            r["actions"] != s["actions"] for r, s in zip(data[arms[1]], v, strict=True)
         )
         info["veto"] = Counter(r["veto"] for r in v if r["veto"])
         info["failures"] = Counter(
@@ -82,9 +88,13 @@ def trace(root, reserve, row):
     group, idx = row["group"], int(row["index"])
     scene = case(root, group, idx)
     frames = []
-    out = execute(scene, group, "vision", reserve, frames)
+    extra = row["arm"] == "guard"
+    run = zero.execute if extra else execute
+    out = run(scene, group, row["arm"], reserve, frames)
     assert all(("" if v is None else str(v)) == row[k] for k, v in out.items())
-    policy = Controller(scene.target, scene.water, reserve)
+    policy = (zero.ZeroCheck if extra else Controller)(
+        scene.target, scene.water, reserve
+    )
     log = []
     for panel, side, act, truth, opt, gap, t in frames:
         assert policy.step(panel, side) == act
@@ -151,5 +161,33 @@ def main():
     )
 
 
+def follow_up():
+    cfg = frozen()
+    plan = json.loads((HERE / "zero-manifest.json").read_text())
+    assert plan["freeze"] == sha(HERE / "zero-freeze.json")
+    assert (
+        zero.hashes() == json.loads((HERE / "zero-freeze.json").read_text())["hashes"]
+    )
+    assert plan["test"] == TEST and plan["faults"] == zero.FAULTS
+    test, faults = load("test", TEST, True), load("faults", zero.FAULTS, True)
+    stats = dict(
+        test=summarize(test, TEST),
+        faults=summarize(faults, zero.FAULTS),
+        camera=calibration(test["guard"]),
+    )
+    (HERE / "zero-metrics.json").write_text(json.dumps(stats, indent=2) + chr(10))
+    selected = [
+        next(r for r in faults["guard"] if r["group"] == g)
+        for g in ("late120", "bias5", "late5", "late10")
+    ]
+    selected.append(next(r for r in test["guard"] if int(r["waste"])))
+    selected.extend(r for r in test["guard"] if r["ok"] == "0")
+    traces = [trace(plan["root"], cfg["reserve"], r) for r in selected]
+    (HERE / "zero-examples.json").write_text(
+        json.dumps(traces, separators=(",", ":")) + chr(10)
+    )
+
+
 if __name__ == "__main__":
     main()
+    follow_up()
