@@ -1,0 +1,49 @@
+{
+  "wall_s": 4.968,
+  "scores": {
+    "h1": {
+      "reference": {
+        "n": 13,
+        "ok": 13,
+        "violations": 0,
+        "steps": 4785
+      },
+      "angle": {
+        "n": 13,
+        "ok": 13,
+        "violations": 0,
+        "steps": 5979
+      },
+      "fit": {
+        "n": 13,
+        "ok": 13,
+        "violations": 0,
+        "steps": 5144
+      },
+      "sensor": {
+        "n": 13,
+        "ok": 13,
+        "violations": 0,
+        "steps": 4592
+      },
+      "combined": {
+        "n": 13,
+        "ok": 12,
+        "violations": 0,
+        "steps": 5646
+      },
+      "square": {
+        "n": 13,
+        "ok": 12,
+        "violations": 0,
+        "steps": 7551
+      },
+      "stress": {
+        "n": 13,
+        "ok": 13,
+        "violations": 0,
+        "steps": 7255
+      }
+    }
+  }
+}
