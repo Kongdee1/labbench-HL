@@ -1,0 +1,14 @@
+{
+  "experiments/contact/v3/PLAN.md": "98692b747cb6dfaa11e495e4a79875368dbaf03fb5cfd589effc17f37e33ac95",
+  "experiments/contact/v3/model.py": "bf08213ad7aaf6175439ea4dc610a66892e080310655797dc1396ced6efd710d",
+  "experiments/contact/v3/parts.toml": "5727e640a6dd6dacae81e2628574e69117aabdacc9f0297cf8e9e35e40475b7a",
+  "experiments/contact/v3/motion.py": "31fada50b8919611a12edec9c5d882c88ea663aad5e175a41219972dbc665c06",
+  "experiments/contact/v3/bench.py": "78d7efe4c1c5db1ff1ba7f00799896219113a0ee8c5deab50cdcc65a099bb1da",
+  "experiments/contact/v3/run.py": "f7426b4f654cbc39d0218e7689798837d0ff088ad44d7aba279b41da1190f61c",
+  "experiments/contact/v3/sources.json": "9d5b3e5dc507cb6f095c340e16c4b7bc537a875960f61f0717c66b3a26708603",
+  "labbench/workcell.xml": "728675b0ab379163ceaf36949b55383232262914f7ce2145df6233e14c194220",
+  "labbench/scene.py": "d86fed366b2038fc045c5c232fa6294fb9cc4e3f688f9b4ddc6471a3fdea10f9",
+  "labbench/api.py": "da9a321eecb9169cb317d49058f9705a6648a8c609ca64f024a49129e2d46cb4",
+  "labbench/task.py": "c59a80fc19d52d156be6f1fb5140edf8dd1b6f481d29fd58061b140b39e609ff",
+  "labbench/development.toml": "83b9ba966f5d56355dc598b10f64725a894d162b5c3e0b0e6c828c7a72e55720"
+}
