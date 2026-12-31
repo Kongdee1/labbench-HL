@@ -1,3 +1,4 @@
+import { pistonArea } from './flow.js';
 import * as T from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -12,6 +13,7 @@ import {
   BIN,
   DUST,
   rack,
+  pdRack,
   tipAt,
   docks,
   parked,
@@ -309,7 +311,7 @@ export function model(canvas) {
   }
   const readout = sign(tool, 0, 133, 10.1, 46, 7, 'TARE', '#85ffe1', '#122e39');
   const indicator = material(0xca573e);
-  const tones = [teal, material(0x3a6698), material(0xac692e), material(0x77669b)];
+  const tones = [teal, material(0x3a6698), material(0xac692e), material(0x77669b), material(0x514cb1)];
   const units = docks.map((xy, i) => {
     const pad = at(xy, 0),
       body = at(xy, parked);
@@ -322,13 +324,30 @@ export function model(canvas) {
     }
     box(pad, 0, 56, -22, 40, 88, 5, white, 2);
     box(pad, 0, 12, 25, 58, 20, 6, tones[i], 2);
-    sign(pad, 0, 12, 28.2, 53, 12, ['L1  LIQUID', 'P1  NaCl', 'P2  DRY', 'P3  MIX'][i], '#ffffff', null);
+    sign(
+      pad,
+      0,
+      12,
+      28.2,
+      53,
+      12,
+      ['L1  AIR', 'P1  NaCl', 'P2  DRY', 'P3  MIX', 'L2  PISTON'][i],
+      '#ffffff',
+      null,
+    );
     cyl(body, 0, 96.3, 0, 22.5, 7.4, alloy);
     ring(body, 94, 22.3, 0.6, tones[i]);
     cyl(body, 0, 86.3, 0, 14, 12.6, white);
     ring(body, 84, 14, 0.85, tones[i]);
-    sign(body, 0, 88, 14.2, 16, 6, ['L1', 'P1', 'P2', 'P3'][i], '#12323e', null);
+    sign(body, 0, 88, 14.2, 16, 6, ['L1', 'P1', 'P2', 'P3', 'L2'][i], '#12323e', null);
     for (const a of [0, 1.57, 3.14, 4.71]) bolt(body, 16 * Math.cos(a), 100, 16 * Math.sin(a), 1.5);
+    if (i === 4) {
+      cyl(body, 0, 75.5, 0, 6, 9, tones[i], 9);
+      ring(body, 73, 6.45, 0.48, silver);
+      cyl(body, 0, 70, 0, 3.65, 3, silver);
+      for (const x of [-1, 1]) box(body, x * 4.9, 74, 0, 1.4, 6, 2.8, amber, 0.3);
+      return { body, pad };
+    }
     if (!i) {
       cyl(body, 0, 75.5, 0, 5, 9, teal, 9);
       cyl(body, 0, 70, 0, 3.7, 3, silver);
@@ -356,19 +375,47 @@ export function model(canvas) {
   tipShape(pip);
   const coating = cyl(pip, 0, 22, 0, 0.65, 37, glass(0.43, 0xdc9523), 2.37, true);
   const aspirate = cyl(pip, 0, 0, 0, 0.45, 1, fluid, 3.82);
-  const fresh = at(rack, 0);
-  box(fresh, 0, 6, 0, 58, 12, 58, dark, 3);
-  for (const x of [-26, 26]) box(fresh, x, 41, 0, 3, 65, 49, pp);
-  for (let k = -24; k <= 24; k += 12) {
-    box(fresh, k, 74, 0, 2, 3, 52, teal, 0.6);
-    box(fresh, 0, 74, k, 52, 3, 2, teal, 0.6);
+  // CP1000 reference envelope. The tapered nose and telescopic drive are approximations.
+  function cartridge(g) {
+    cyl(g, 0, 4, 0, 0.86, 8, pp, 1.15, true);
+    ring(g, 0.14, 0.685, 0.175, silver);
+    cyl(g, 0, 13, 0, 1.15, 10, pp, 3.7, true);
+    cyl(g, 0, 41.2, 0, 3.7, 46.4, pp, 3.7, true);
+    cyl(g, 0, 67.4, 0, 4.7, 6, tones[4]);
+    ring(g, 65, 4.39, 0.3, white);
+    for (let i = 0; i <= 10; i++)
+      box(g, -1, 18 + (i * 100) / pistonArea, 3.5, i % 5 ? 1.2 : 2.5, 0.19, 0.16, dark);
+    const piston = group(g, 0, 18, 0);
+    cyl(piston, 0, 2, 0, 2.78, 4, white);
+    cyl(piston, 0, 0.65, 0, 2.8, 1.3, tones[4]);
+    ring(piston, 3.2, 2.65, 0.14, black);
+    const rod = cyl(g, 0, 44, 0, 1.58, 44, silver);
+    return { piston, rod };
   }
-  sign(fresh, 0, 6, 29.1, 47, 8, 'FRESH  /  16', '#83e2d7', null);
-  const tips = Array.from({ length: 16 }, (_, i) => {
-    const g = at(tipAt(i), 12);
-    tipShape(g);
-    return g;
-  });
+  const cp = group(scene),
+    { piston, rod } = cartridge(cp);
+  const barrel = cyl(cp, 0, 18, 0, 2.8, 1, fluid);
+  const throat = cyl(cp, 0, 4, 0, 0.51, 8, fluid);
+  const cone = cyl(cp, 0, 13, 0, 0.51, 10, fluid, 2.8);
+  function buildRack(pd) {
+    const fresh = at(pd ? pdRack : rack, 0),
+      tone = pd ? tones[4] : teal;
+    box(fresh, 0, 6, 0, 58, 12, 58, dark, 3);
+    for (const x of [-26, 26]) box(fresh, x, 41, 0, 3, 65, 49, pp);
+    for (let k = -24; k <= 24; k += 12) {
+      box(fresh, k, 74, 0, 2, 3, 52, tone, 0.6);
+      box(fresh, 0, 74, k, 52, 3, 2, tone, 0.6);
+    }
+    sign(fresh, 0, 6, 29.1, 47, 8, pd ? 'CP1000  /  16' : 'AIR  /  16', '#83e2d7', null);
+    return Array.from({ length: 16 }, (_, i) => {
+      const g = at(tipAt(i, pd), 12);
+      if (pd) cartridge(g);
+      else tipShape(g);
+      return g;
+    });
+  }
+  const tips = buildRack(false),
+    pistons = buildRack(true);
   for (const [xy, w, h, title] of [
     [BIN, 58, 83, 'TIPS'],
     [DUST, 39, 64, 'DUST'],
@@ -447,9 +494,21 @@ export function model(canvas) {
           3.5 + (active && ['dose', 'discard'].includes(e.kind) ? 3 * Math.sin(Math.PI * u) : 0);
       }
     });
-    tips.forEach((tip, i) => (tip.visible = i >= s.tips));
-    pip.visible = s.tip;
+    tips.forEach((tip, i) => (tip.visible = i >= (plan.pd ? plan.stock.tips : s.tips)));
+    pistons.forEach((tip, i) => (tip.visible = i >= (plan.pd ? s.tips : plan.stock.pistons)));
+    pip.visible = s.tip && !plan.pd;
+    cp.visible = s.tip && plan.pd;
     pip.position.copy(point([x, y], z - (e.kind === 'eject' ? 90 * u * u : 0)));
+    cp.position.copy(pip.position);
+    if (cp.visible) {
+      const stroke = Math.max(0, s.load - s.film) / c.rho / pistonArea;
+      piston.position.y = 18 + stroke;
+      rod.scale.y = (66 - piston.position.y - 4) / 44;
+      rod.position.y = (66 + piston.position.y + 4) / 2;
+      barrel.visible = throat.visible = cone.visible = stroke > 0.0001;
+      barrel.scale.y = Math.max(0.001, stroke);
+      barrel.position.y = 18 + stroke / 2;
+    }
     ep.visible = c.tube;
     cup.visible = !c.tube;
     fluid.color.set(color);
@@ -523,7 +582,7 @@ export function model(canvas) {
       const full = pose([150, 154], 203, [312, 388, 1330]);
       const station = pose(docks[plan.slot], 107, [62, 72, 284]);
       const receiver = pose(DST, c.tube ? 103 : 112, c.tube ? [51, 56, 163] : [53, 65, 217]);
-      const pickup = pose(S, 97, [-67, 107, 244]);
+      const pickup = pose(S, 126, [-43, 45, 191]);
       const follow = (a, v) => {
         focus.lerp(a[0], v);
         off.lerp(a[1], v);
@@ -535,7 +594,8 @@ export function model(canvas) {
           const weight = Math.min(clamp((s.t - a.a.t + 0.85) / 0.85), clamp((a.b.t + 0.9 - s.t) / 0.9));
           if (!weight) continue;
           if (['scan', 'lock', 'unlock'].includes(a.kind)) follow(station, weight);
-          if (a.kind === 'fit') follow(pose(rack, 85, [58, 95, 230]), weight);
+          if (['fit', 'grip'].includes(a.kind))
+            follow(pose(plan.pd ? pdRack : rack, 85, [58, 95, 230]), weight);
           if (
             !powder &&
             (['sample', 'settle', 'film'].includes(a.kind) ||

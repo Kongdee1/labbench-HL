@@ -12,7 +12,17 @@ import {
   HIGH,
 } from '../v4/engine.js';
 import { hydraulics, aspiration, progress } from './flow.js';
-import { checkTool, toolFor, names, pickup, correction, portion, reconcile } from './policy.js';
+import {
+  PD,
+  inRange,
+  checkTool,
+  toolFor,
+  names,
+  pickup,
+  correction,
+  portion,
+  reconcile,
+} from './policy.js';
 export {
   media,
   base,
@@ -30,16 +40,21 @@ export const S = [48, 158],
   W = [116, 49],
   BIN = [40, 48],
   DUST = [115, 109];
-export const docks = [35, 108, 181, 254].map((x) => [x, 284]);
+export const docks = [20, 150, 215, 280, 85].map((x) => [x, 284]);
 export const parked = 22,
   rack = [116, 175],
-  tipAt = (i) => [rack[0] - 18 + (i % 4) * 12, rack[1] - 18 + Math.floor(i / 4) * 12];
+  pdRack = [49, 223];
+export function tipAt(i, pd = false) {
+  const [x, y] = pd ? pdRack : rack;
+  return [x - 18 + (i % 4) * 12, y - 18 + Math.floor(i / 4) * 12];
+}
 export const stages = ['换头', '取样', '转移', '分配', '双称', '清退', '归位', '核验'];
 export const faults = {
   none: '正常交付',
   short: '供料不足 4%',
   purge: '针道异常清理',
   unsealed: '关阀未确认',
+  grip: '活塞夹持失败',
   restrict: '吸液阻力异常',
   wrong: '错装工具',
   lot: '批次不符',
@@ -55,12 +70,15 @@ export const faults = {
 };
 export function supported(c, key) {
   if (['purge', 'unsealed'].includes(key)) return media[c.id].powder;
+  if (key === 'grip') return toolFor(c) === PD;
   if (key === 'restrict') return !media[c.id].powder && hydraulics(c).limited;
   return true;
 }
-export const config = (i) => ({ ...preset(i), lot: 'A', fault: 'none' });
+export const config = (i) => ({ ...preset(i), head: 'auto', lot: 'A', fault: 'none' });
 export const validate = (c) =>
   validateV4(c) ||
+  (!['auto', 'pd', 'air'].includes(c.head) ? '请选择移液头。' : '') ||
+  (c.head === 'pd' && (c.id >= 3 || !inRange(c)) ? '正位移头限液体，单次目标 100–1,000 µL。' : '') ||
   (!Object.hasOwn(faults, c.fault) || !supported(c, c.fault) || !['A', 'B'].includes(c.lot)
     ? '检查批次与场景。'
     : '');
@@ -68,15 +86,16 @@ export function inventory() {
   return {
     heads: names.map((_, slot) => ({
       slot,
-      material: slot ? slot + 2 : null,
+      material: slot && slot !== PD ? slot + 2 : null,
       batch: 'A',
-      custody: slot ? slot + 2 + '/A' : 'dry',
+      custody: slot && slot !== PD ? slot + 2 + '/A' : 'dry',
       clean: true,
       residue: 0,
       volume: 12000,
       heel: 0,
     })),
     tips: 0,
+    pistons: 0,
     quarantined: false,
   };
 }
@@ -86,12 +105,14 @@ export function plan(input, previous = inventory(), noise = {}) {
   const err = validate(c);
   if (err) throw Error(err);
   const stock = structuredClone(previous),
-    slot = toolFor(c.id),
+    slot = toolFor(c),
+    pd = slot === PD,
+    bin = pd ? 'pistons' : 'tips',
     head = stock.heads[slot],
     dock = docks[slot];
   const powder = media[c.id].powder,
     vis = powder ? 0 : Math.log10(1 + c.prop) / 3.3;
-  const h = powder ? null : hydraulics(c);
+  const h = powder ? null : hydraulics(c, pd, noise.geometry);
   const viscous = h?.limited;
   const carried = powder ? head.heel : 0;
   const fault = c.fault,
@@ -104,7 +125,7 @@ export function plan(input, previous = inventory(), noise = {}) {
     pos: stock.home || xyz([146, 210], HIGH),
     mounted: false,
     tip: false,
-    tips: stock.tips,
+    tips: stock[bin],
     src: initial - carried,
     retained: carried,
     sealed: powder,
@@ -123,7 +144,7 @@ export function plan(input, previous = inventory(), noise = {}) {
     trace: 0,
     foreign: 0,
   };
-  const startTips = stock.tips;
+  const startTips = stock[bin];
   let trips = 0,
     doses = 0,
     reason = '',
@@ -160,13 +181,20 @@ export function plan(input, previous = inventory(), noise = {}) {
   // Simulator-only transducers. Powder stock stays inside its dedicated head.
   const resolution = noise.step ?? 1;
   // 93.8 g coupled pair, plus assumed per-adapter dry mass and a disposable tip.
-  const emptyMg = 93800 + (powder ? 95000 : 54000);
-  const fullMg = emptyMg + (powder ? initial : 2100 + 1000 * c.rho);
+  const emptyMg = 93800 + (powder ? 95000 : pd ? 72000 : 54000);
+  const disposableMg = pd ? 3400 : 2100;
+  const fullMg = emptyMg + (powder ? initial : disposableMg + 1000 * c.rho);
   const receiverMg = (c.tube ? 24000 : 52000) + c.target;
+  let measurement = 0;
   function weigh(stage, label, shift = 0) {
     const net = powder ? state.src + state.load + state.retained : state.load;
-    const tare = emptyMg + (state.tip ? 2100 : 0);
-    const gross = tare + net + shift + (noise.tool ?? 0) * Math.sin(events.length * 7);
+    const tare = emptyMg + (state.tip ? disposableMg : 0);
+    const gross =
+      tare +
+      net +
+      shift +
+      (noise.tool ?? 0) *
+        Math.sin(noise.phase === undefined ? events.length * 7 : noise.phase + 7 * measurement++);
     const value = Math.round((gross - tare) / resolution) * resolution;
     add(stage, label, 0.52, { coarse: value }, 'coarse');
     return value;
@@ -190,7 +218,7 @@ export function plan(input, previous = inventory(), noise = {}) {
     visit(5, BIN, 94, '移至废枪头箱');
     add(
       5,
-      '脱卸一次性枪头',
+      pd ? '释放毛细管与活塞' : '脱卸一次性枪头',
       0.7,
       {
         tip: false,
@@ -231,7 +259,7 @@ export function plan(input, previous = inventory(), noise = {}) {
       locked: fault !== 'unlock',
       trace: head.residue >= 0.1,
     };
-    if (fault === 'wrong') scan.slot = (slot + 1) % 4;
+    if (fault === 'wrong') scan.slot = (slot + 1) % names.length;
     if (fault === 'lot') scan.batch = 'B';
     if (fault === 'used' && powder) scan.clean = false;
     add(0, '读取身份与批次', 0.6, { trace: head.residue, scan }, 'scan');
@@ -254,11 +282,16 @@ export function plan(input, previous = inventory(), noise = {}) {
       if (gap <= 0) return stop('超量隔离 · 禁止回源');
       if (!powder && (!state.tip || last <= filmEstimate + 0.5)) {
         release();
-        if (stock.tips >= 16) return stop('新枪头不足');
-        visit(1, tipAt(stock.tips), 12, '定位新枪头');
+        if (stock[bin] >= 16) return stop('新枪头不足');
+        if (pd && trips) return stop('单支行程不足 · 隔离');
+        visit(1, tipAt(stock[bin], pd), 12, pd ? '定位毛细管活塞组件' : '定位新枪头');
         if (fault === 'used') return stop('枪头使用记录异常');
-        stock.tips++;
-        add(1, '压装过滤枪头', 0.56, { tip: true, tips: stock.tips }, 'fit');
+        stock[bin]++;
+        add(1, pd ? '锁紧 CP1000 毛细管' : '压装过滤枪头', 0.56, { tip: true, tips: stock[bin] }, 'fit');
+        if (pd) {
+          add(1, '检查活塞夹持', 0.45, {}, 'grip');
+          if (fault === 'grip') return stop('活塞未夹紧 · 隔离');
+        }
         lift(1);
         add(1, '空枪头去皮', 0.52, { coarse: 0 }, 'tare');
         let stroke = 0;
@@ -275,7 +308,7 @@ export function plan(input, previous = inventory(), noise = {}) {
           };
           if (viscous) {
             const a = aspiration(vol, h, fault === 'restrict' ? 4 : 1);
-            const label = stroke ? '限速补吸' : '限压慢吸';
+            const label = stroke ? '限速补吸' : pd ? '正位移 · 活塞直接吸取' : '空气置换 · 限压慢吸';
             // A restricted tip trips the pressure monitor before a full stroke.
             const maxDrop = 24;
             if (a.pressure > maxDrop) {
@@ -300,7 +333,7 @@ export function plan(input, previous = inventory(), noise = {}) {
               -a.pressure * Math.exp(-a.hold / a.tau),
               a.tau,
             );
-            const film = round(state.load * h.film);
+            const film = round(state.load * h.film * (noise.wetting ?? 1));
             move(1, '慢速脱离液面', xyz(S, z + 10), 6);
             add(1, '检查挂液', 0.65, { film, pressure: 0 }, 'film');
           } else {
@@ -311,6 +344,7 @@ export function plan(input, previous = inventory(), noise = {}) {
               'sample',
             );
           }
+          events.findLast((e) => e.kind === 'sample').command_uL = vol;
           stroke += vol;
           move(1, '离开液面', xyz(S, 123));
           last = weigh(1, '静置 · 工具端粗称');
@@ -355,7 +389,9 @@ export function plan(input, previous = inventory(), noise = {}) {
       const old = state.reading,
         command = portion(c, gap, gain, powder);
       const factor =
-        (powder ? (0.74 + 0.26 * c.prop) * (1 + 0.013 * Math.sin(1.9 * doses)) : 1 - 0.057 * vis - 0.003) *
+        (powder
+          ? (0.74 + 0.26 * c.prop) * (1 + 0.013 * Math.sin(1.9 * doses))
+          : 1 - 0.057 * vis * (noise.lagScale ?? h.compliance / 2.5) - 0.003) *
         (noise.flow ?? (powder && fault === 'short' ? 0.96 : 1));
       const quantum = powder ? 0.12 : 0.001;
       const dose = round(
@@ -391,10 +427,14 @@ export function plan(input, previous = inventory(), noise = {}) {
         },
         'dose',
       );
+      if (!powder) events.at(-1).command_uL = command / c.rho;
       doses++;
       head.residue = state.trace;
       const fine = meter(
-        state.cup + state.foreign + (fault === 'fine' ? 5 : 0) + (noise.fine ?? 0) * Math.sin(doses * 2),
+        state.cup +
+          state.foreign +
+          (fault === 'fine' ? 5 : 0) +
+          (noise.fine ?? 0) * Math.sin((noise.phase ?? 0) + doses * 2),
       );
       add(4, '固定天平 · 等待稳定', 1.25 + vis * 0.6, { reading: fine }, 'weigh');
       const next = weigh(4, '工具端复称', fault === 'drift' ? 5 : 0);
@@ -446,6 +486,8 @@ export function plan(input, previous = inventory(), noise = {}) {
     c,
     h,
     carried,
+    pd,
+    powder,
     events,
     initial,
     final: state,

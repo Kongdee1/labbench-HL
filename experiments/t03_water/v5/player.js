@@ -1,4 +1,5 @@
-import { names } from './policy.js';
+import { pistonArea } from './flow.js';
+import { names, inRange } from './policy.js';
 import { supported, faults, media, stages, config, validate, plan, sample } from './engine.js';
 import { model } from './model.js';
 const $ = (id) => document.getElementById(id);
@@ -55,7 +56,11 @@ function draw() {
   if (missed) $('action').textContent = '误放行 · 事后核验失败';
   $('action').classList.toggle('bad', held);
   $('safety').classList.toggle('hold', held);
-  $('device').textContent = names[run.slot] + ' · ' + (s.mounted ? '已锁紧' : '工具库');
+  $('device').textContent =
+    names[run.slot] +
+    (run.pd ? ' 正位移' : run.powder ? '' : ' 空气置换') +
+    ' · ' +
+    (s.mounted ? '已锁紧' : '工具库');
   $('interlock').textContent = missed
     ? '异物 ' + s.foreign.toFixed(2) + ' mg'
     : held
@@ -64,17 +69,18 @@ function draw() {
         ? '归位完成'
         : !s.checked
           ? '等待联锁'
-          : run.slot
+          : run.powder
             ? '专瓶 · 批次 ' + c.lot
             : s.tip
-              ? '过滤枪头 #' + s.tips
+              ? (run.pd ? 'CP1000 #' : '过滤枪头 #') + s.tips
               : '接口已核验';
-  const powder = !!run.slot,
+  const powder = run.powder,
     limited = run.h?.limited;
   const k = s.e.kind;
   const service = run.c.fault === 'purge';
   const sampling = ['sample', 'settle'].includes(k);
   $('process').hidden = !powder && !limited;
+  $('processBar').style.background = '';
   if (powder) {
     const closed = s.sealed && !['dose', 'discard'].includes(k);
     $('processTitle').textContent =
@@ -89,6 +95,18 @@ function draw() {
             ? '针道留存 ' + (s.retained + s.load).toFixed(3) + ' mg'
             : '正常任务 · 关阀直返';
     $('processBar').style.width = (k === 'seal' ? 100 * s.u : closed ? 100 : 0) + '%';
+  } else if (run.pd) {
+    const stroke = Math.max(0, s.load - s.film) / c.rho / pistonArea;
+    $('processTitle').textContent = 'L2 正位移 · ' + s.pressure.toFixed(2) + ' kPa';
+    $('processValue').textContent = stroke.toFixed(2) + ' mm 行程';
+    $('processNote').textContent =
+      k === 'sample'
+        ? '活塞限速 ' + run.h.rate.toFixed(1) + ' µL/s'
+        : k === 'dose' && s.e.command_uL < 100
+          ? '小行程补加 · 未标定'
+          : (s.load / c.rho).toFixed(1) + ' µL · 毛细管活塞';
+    $('processBar').style.width = Math.min(100, s.load / c.rho / 10) + '%';
+    $('processBar').style.background = '#514cb1';
   } else if (limited) {
     $('processTitle').textContent =
       sampling || s.pressure < -0.01
@@ -162,6 +180,7 @@ function update(previous) {
   play(false);
   const c = {
     id,
+    head: $('head').value,
     fault: $('fault').value,
     lot: 'A',
     target: $('target').valueAsNumber,
@@ -172,6 +191,7 @@ function update(previous) {
   for (const opt of $('fault').options) opt.disabled = !supported(c, opt.value);
   if (!supported(c, c.fault)) $('fault').value = c.fault = 'none';
   const error = validate(c);
+  $('pair').disabled = !!error || media[id].powder || !inRange(c) || c.fault !== 'none';
   $('error').textContent = error;
   for (const b of [$('play'), $('run'), $('seek'), $('reset'), $('record'), ...$('steps').children])
     b.disabled = !!error;
@@ -179,11 +199,13 @@ function update(previous) {
   $('tol').textContent = error ? '' : '容差 ±' + (c.target * 0.002).toFixed(2) + ' mg';
   if (error) return;
   run = plan(c, previous);
-  $('steps').children[5].textContent = run.slot ? (c.fault === 'purge' ? '清理' : '关阀') : '清退';
-  if (!run.slot)
-    $('assume').textContent = run.h.limited
-      ? '高黏度模型 · 限压慢吸、浸没等待、慢速提离。'
-      : '预设参考 20 °C。颜色仅用于区分样品。';
+  $('steps').children[5].textContent = run.powder ? (c.fault === 'purge' ? '清理' : '关阀') : '清退';
+  if (!run.powder)
+    $('assume').textContent = run.pd
+      ? 'L2 正位移 · CP1000，微量补加为仿真假设。'
+      : run.h.limited
+        ? '高黏度模型 · 限压慢吸、浸没等待、慢速提离。'
+        : '预设参考 20 °C。颜色仅用于区分样品。';
   trace = Array.from(
     { length: 231 },
     (_, i) => i + ',' + (60 - (49 * sample(run, (i / 230) * run.end).reading) / c.target),
@@ -207,6 +229,9 @@ function choose(i, previous) {
       ? '堆积密度参考氯化钠样品。流动系数为假设值。'
       : '惰性颗粒代理。堆积密度和流动系数均为假设值。'
     : '预设参考 20 °C。颜色仅用于区分样品。';
+  $('head').disabled = p;
+  $('head').value = 'auto';
+  $('head').options[0].textContent = p ? '专属粉末头' : '自动选择';
   $('vessel').value = c.tube ? 'ep' : 'cup';
   $('vessel').options[0].disabled = p;
   view('auto');
@@ -232,7 +257,7 @@ stages.forEach((stage, i) => {
       'move',
       'dose',
       'compare',
-      run.slot ? (run.c.fault === 'purge' ? 'discard' : 'seal') : 'eject',
+      run.powder ? (run.c.fault === 'purge' ? 'discard' : 'seal') : 'eject',
       'unlock',
       'finish',
     ][i];
@@ -244,7 +269,7 @@ stages.forEach((stage, i) => {
   $('steps').append(b);
 });
 for (const b of $('views').children) b.onclick = () => view(b.dataset.mode);
-for (const k of ['rho', 'prop', 'target', 'vessel', 'fault'])
+for (const k of ['rho', 'prop', 'target', 'vessel', 'fault', 'head'])
   $(k).oninput = () => {
     endBatch();
     update();
@@ -289,7 +314,7 @@ $('record').onclick = () => {
   );
   $('export').onclick = () => {
     const log = {
-      simulation: 'T03-v5.1',
+      simulation: 'T03-v5.2',
       material: media[id].name,
       config: run.c,
       units: {
@@ -309,18 +334,56 @@ $('record').onclick = () => {
     };
     const url = URL.createObjectURL(new Blob([JSON.stringify(log, null, 2)], { type: 'application/json' }));
     const a = document.createElement('a');
-    a.download = 'T03-v5.1-' + media[id].name + '-' + run.c.target + 'mg.json';
+    a.download = 'T03-v5.2-' + media[id].name + '-' + run.c.target + 'mg.json';
     a.href = url;
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+};
+$('pair').onclick = () => {
+  const c = run.c;
+  const pair = ['air', 'pd'].map((head) => plan({ ...c, head }));
+  const metric = (title, fn) =>
+    '<tr><td>' + title + '</td>' + pair.map((r) => '<td>' + fn(r) + '</td>').join('') + '</tr>';
+  info(
+    '双头对照 · ' + media[id].name + ' / ' + c.target + ' mg',
+    '<p>两次独立仿真均从初始库存出发。' +
+      c.prop +
+      ' mPa·s，' +
+      c.rho +
+      ' g/mL，容差 ±' +
+      run.tolerance.toFixed(2) +
+      ' mg。</p>' +
+      '<table class="pairTable"><tr><th>单次仿真</th><th>L1 空气置换</th><th>L2 正位移</th></tr>' +
+      metric('核验', (r) => (r.ok ? '通过' : '隔离')) +
+      metric('交付偏差 (mg)', (r) => (r.final.cup - c.target).toFixed(3)) +
+      metric('排废合计 (mg)', (r) => r.final.waste.toFixed(3)) +
+      metric('其中挂液 (mg)', (r) => r.final.tipWaste.toFixed(3)) +
+      metric('吸取及等待 (s)', (r) =>
+        r.events
+          .filter((e) => ['sample', 'settle'].includes(e.kind))
+          .reduce((n, e) => n + e.b.t - e.a.t, 0)
+          .toFixed(2),
+      ) +
+      metric('累计时间 (s)', (r) => r.end.toFixed(2)) +
+      '</table><p>偏差取自仿真账本。若任务隔离，时间和排废只计至停机。L2 标称范围 100–1,000 µL，微量补加未经实物验证。</p><button id="swap" class="primary">播放' +
+      (run.pd ? '空气置换' : '正位移') +
+      '过程</button>',
+  );
+  $('swap').onclick = () => {
+    $('dialog').close();
+    endBatch();
+    $('head').value = run.pd ? 'air' : 'pd';
+    update();
+    play(true);
   };
 };
 $('spec').onclick = () =>
   info(
     '模型与规格',
     '<p>三轴行程 300 × 300 × 180 mm。坐标以名义出料口为基准。快换器参考 ATI QC-001，直径 45 mm，耦合高度 16.9 mm。对接时核验身份、批次、接触历史和锁紧信号。</p>' +
-      '<p>液体装一次性过滤枪头，余液和用过的枪头分别收集。粉末采用各自专属的 16 mL 储瓶与 2.5 mm 分配针。正常分配后关闭出料口，留粉封存在专瓶针道内，同批次下次优先使用。仅异常清理前往废粉口，随后隔离。</p>' +
-      '<p>高黏度液体采用等效流阻与气垫模型，速度和挂壁量均未实测。工具粗称假设 1 mg 分度，固定天平按 0.1 mg 读数。比较每次工具失重与接收增重，差值超过 1.6 mg 即停机。演示容差 ±0.2%。</p>' +
+      '<p>L1 使用过滤枪头，L2 使用独立毛细管和接液活塞，余液和用过的枪头分别收集。粉末采用各自专属的 16 mL 储瓶与 2.5 mm 分配针。正常分配后关闭出料口，留粉封存在专瓶针道内，同批次下次优先使用。仅异常清理前往废粉口，随后隔离。</p>' +
+      '<p>黏度 ≥100 mPa·s 且目标在 100–950 µL 时自动选 L2。Gilson CP1000 长 70.4 mm，尖端内径 1.02 mm。自动驱动和小于 100 µL 的补加未经标定。两种头均模拟流阻、弹性滞后和挂壁。工具粗称假设 1 mg 分度，固定天平按 0.1 mg 读数。比较每次工具失重与接收增重，差值超过 1.6 mg 即停机。演示容差 ±0.2%。</p>' +
       '<p>单次运行默认重置。连续演示在六个任务间保留枪头消耗、工具状态和专瓶库存，外部更换液源和接收容器。残留标志为模拟信号，不能证明实物洁净。仿真未连接硬件。<a href="README.md" target="_blank">规格与测试</a></p>',
   );
 scene.controls.addEventListener('change', () => {
@@ -348,7 +411,7 @@ function tick(now) {
   if (dirty) draw();
   requestAnimationFrame(tick);
 }
-choose(0);
+choose(2);
 requestAnimationFrame(tick);
 window.station = {
   choose,

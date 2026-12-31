@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-const baseline = JSON.parse(readFileSync('history/bb6fa29/checks.json'));
+const baseline = JSON.parse(readFileSync('history/64d8774/checks.json'));
 import { hydraulics, aspiration } from './flow.js';
 import {
   config,
@@ -18,6 +18,7 @@ import {
   BIN,
   DUST,
   rack,
+  pdRack,
   docks,
   tipAt,
   parked,
@@ -34,6 +35,13 @@ const fmt = (v) => Number(v.toFixed(4));
 const xy = (pos, point) => assert.deepEqual(pos.slice(0, 2), point);
 function verify(r) {
   const { c, events, slot, initial, final, accepted } = r;
+  if (r.pd && accepted) {
+    assert.equal(r.trips, 1);
+    assert.ok(
+      events.filter((e) => e.kind === 'sample').reduce((sum, e) => sum + e.command_uL, 0) <= 1000.00001,
+    );
+    assert.ok(events.some((e) => e.kind === 'grip'));
+  }
   for (const { kind, a, b } of events) {
     assert.ok(b.t > a.t);
     assert.ok(b.pos.every((x, i) => x >= 0 && x <= [300, 300, 180][i]));
@@ -52,32 +60,32 @@ function verify(r) {
       assert.ok(!a.tip && b.mounted !== a.mounted);
     }
     if (kind === 'fit') {
-      xy(a.pos, tipAt(a.tips));
+      xy(a.pos, tipAt(a.tips, r.pd));
       assert.ok(!a.tip && b.tip && b.tips === a.tips + 1);
     }
     if (kind === 'eject') {
       xy(a.pos, BIN);
       assert.ok(a.tip && !b.tip && b.load === 0);
     }
-    if (kind === 'sample' && !slot) {
+    if (kind === 'sample' && !r.powder) {
       xy(a.pos, S);
       assert.ok(a.tip && !a.used && b.load > a.load);
     }
     if (kind === 'discard') {
-      xy(a.pos, slot ? DUST : W);
-      if (slot) assert.equal(c.fault, 'purge');
+      xy(a.pos, r.powder ? DUST : W);
+      if (r.powder) assert.equal(c.fault, 'purge');
     }
-    if (slot && kind === 'move') assert.ok(a.sealed, 'movement before seal confirmation');
-    if (slot && c.fault !== 'purge') {
+    if (r.powder && kind === 'move') assert.ok(a.sealed, 'movement before seal confirmation');
+    if (r.powder && c.fault !== 'purge') {
       for (const xy of [W, DUST, BIN]) assert.ok(b.pos[0] !== xy[0] || b.pos[1] !== xy[1]);
     }
     if (kind === 'settle') {
       xy(a.pos, S);
-      assert.ok(b.load > a.load && Math.abs(b.pressure) < Math.abs(a.pressure));
+      assert.ok(b.load >= a.load && Math.abs(b.pressure) < Math.abs(a.pressure));
     }
     if (kind === 'dose') {
       xy(a.pos, T);
-      assert.ok(a.checked && a.mounted && (slot || a.tip) && a.pos[2] > rim(c.tube));
+      assert.ok(a.checked && a.mounted && (r.powder || a.tip) && a.pos[2] > rim(c.tube));
       assert.ok(b.cup > a.cup && b.cup / c.rho <= (c.tube ? 1500 : 50000));
     }
     if (kind === 'coarse') assert.ok(a.mounted && Number.isFinite(b.coarse));
@@ -85,11 +93,11 @@ function verify(r) {
       assert.ok(Math.abs(s.src + s.load + s.retained + s.waste + s.cup + s.spill - initial) < 1e-6);
       assert.ok(Math.min(s.src, s.load, s.waste, s.cup, s.spill) >= -1e-8);
       assert.ok(s.film <= s.load + 0.00001 && s.tipWaste <= s.waste + 1e-9);
-      if (!slot) assert.ok(s.load / c.rho <= 1000.003);
+      if (!r.powder) assert.ok(s.load / c.rho <= 1000.003);
     }
   }
   if (accepted) {
-    if (slot) {
+    if (r.powder) {
       const after = events.slice(events.findIndex((e) => e.kind === 'retain') + 1);
       const travel = after.filter((e) => e.kind === 'move' && e.a.pos[2] === e.b.pos[2]);
       assert.equal(travel.length, 1);
@@ -113,6 +121,7 @@ function summary(r) {
   const a = r.final;
   return {
     name: media[r.c.id].name,
+    slot: r.slot,
     mg: r.c.target,
     tube: r.c.tube,
     received_mg: a.cup,
@@ -123,7 +132,7 @@ function summary(r) {
     spill_mg: a.spill,
     aspiration_s: fmt(
       r.events
-        .filter((e) => ['sample', 'settle'].includes(e.kind) && !r.slot)
+        .filter((e) => ['sample', 'settle'].includes(e.kind) && !r.powder)
         .reduce((sum, e) => sum + e.b.t - e.a.t, 0),
     ),
     seconds: fmt(r.end),
@@ -137,8 +146,16 @@ for (let id = 0; id < 6; id++) {
   const c = config(id),
     r = plan(c);
   if (traces) {
-    for (const fault of ['none', ...(id >= 3 ? ['purge', 'unsealed'] : id === 2 ? ['restrict'] : [])]) {
-      const route = fault === 'none' ? r : plan({ ...c, fault });
+    for (const fault of [
+      'none',
+      ...(id >= 3 ? ['purge', 'unsealed'] : id === 2 ? ['restrict', 'air', 'air-restrict'] : []),
+    ]) {
+      const route =
+        fault === 'none'
+          ? r
+          : fault.startsWith('air')
+            ? plan({ ...c, head: 'air', fault: fault === 'air' ? 'none' : 'restrict' })
+            : plan({ ...c, fault });
       const frames = [];
       for (let k = 0; k <= Math.ceil(route.end * 100); k++) {
         const s = sample(route, k / 100);
@@ -146,7 +163,9 @@ for (let id = 0; id < 6; id++) {
       }
       defaults.push({
         name: media[id].name + (fault === 'none' ? '' : ' / ' + fault),
-        slot: r.slot,
+        slot: route.slot,
+        pd: route.pd,
+        powder: route.powder,
         tube: c.tube,
         frames,
       });
@@ -156,7 +175,7 @@ for (let id = 0; id < 6; id++) {
   const old = baseline.defaults[id].v5;
   verify(r);
   defaults.push({
-    previous_v5: old,
+    previous_v51: old,
     v5: summary(r),
     flow_model: r.h,
     profile: r.events
@@ -220,6 +239,8 @@ if (traces) {
       BIN,
       DUST,
       rack,
+      pdRack,
+      pdTips: Array.from({ length: 16 }, (_, i) => tipAt(i, true)),
       docks,
       parked,
       tips: Array.from({ length: 16 }, (_, i) => tipAt(i)),
@@ -260,7 +281,8 @@ if (traces) {
     const r = plan(config(id), stock);
     verify(r);
     assert.ok(r.ok);
-    assert.equal(r.stock.tips, stock.tips + (id < 3 ? 1 : 0));
+    assert.equal(r.stock.tips, stock.tips + (r.slot === 0 ? 1 : 0));
+    assert.equal(r.stock.pistons, stock.pistons + Number(r.pd));
     if (id >= 3) assert.ok(r.stock.heads[r.slot].volume < stock.heads[r.slot].volume);
     if (id >= 3) assert.equal(r.carried, stock.heads[r.slot].heel);
     stock = r.stock;
@@ -270,8 +292,41 @@ if (traces) {
       carried_mg: r.carried,
       retained_mg: r.final.retained,
       tips: stock.tips,
-      bottles_uL: stock.heads.slice(1).map((v) => fmt(v.volume)),
+      pistons: stock.pistons,
+      bottles_uL: stock.heads.slice(1, 4).map((v) => fmt(v.volume)),
     });
+  }
+  // Check the two liquid drives separately to avoid conflating a tool change with viscosity.
+  for (const head of ['pd', 'air']) {
+    let previousTime = 0;
+    for (const prop of [100, 500, 1000, 1412, 2000]) {
+      const r = plan({ ...config(2), head, prop });
+      verify(r);
+      assert.ok(r.ok && summary(r).aspiration_s > previousTime);
+      previousTime = summary(r).aspiration_s;
+    }
+  }
+  for (const [vol, pd] of [
+    [99, false],
+    [100, true],
+    [950, true],
+    [951, false],
+    [1001, false],
+  ]) {
+    const c = { ...config(2), rho: 1.5, target: vol * 1.5 };
+    assert.equal(plan(c).pd, pd);
+    assert.equal(!!validate({ ...c, head: 'pd' }), vol < 100 || vol > 1000);
+  }
+  const empty = inventory();
+  empty.pistons = 16;
+  assert.ok(!plan(config(2), empty).accepted);
+  assert.ok(plan({ ...config(2), head: 'air' }, empty).ok);
+  assert.throws(() => plan({ ...config(2), head: 'pd', target: 100 }));
+  assert.equal(plan({ ...config(2), target: 100 }).slot, 0);
+  for (const fault of ['restrict', 'prior', 'fine', 'dirty', 'drift', 'wrong', 'spill', 'used']) {
+    const airCase = plan({ ...config(2), head: 'air', fault });
+    verify(airCase);
+    assert.ok(!airCase.accepted);
   }
   const series = [];
   for (const id of [3, 4, 5]) {
@@ -299,7 +354,7 @@ if (traces) {
   }
   const viscosity = [];
   for (const prop of [1.002, 100, 500, 1000, 1412, 2000]) {
-    const r = plan({ ...config(2), prop });
+    const r = plan({ ...config(2), prop, head: 'air' });
     verify(r);
     viscosity.push({
       ...summary(r),
@@ -366,9 +421,14 @@ if (traces) {
       {
         node: process.version,
         sha256: Object.fromEntries(
-          ['engine.js', 'policy.js', 'flow.js', '../v4/engine.js', 'history/bb6fa29/checks.json'].map(
-            (f) => [f, hash(f)],
-          ),
+          [
+            'test.mjs',
+            'engine.js',
+            'policy.js',
+            'flow.js',
+            '../v4/engine.js',
+            'history/64d8774/checks.json',
+          ].map((f) => [f, hash(f)]),
         ),
         defaults,
         grid_passed: count,

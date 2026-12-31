@@ -1,8 +1,15 @@
 // Policy inputs are job settings, measurements and actuator acknowledgements only.
-export const toolFor = (id) => (id < 3 ? 0 : id - 2);
-export const names = ['L1', 'P1', 'P2', 'P3'];
+export const PD = 4;
+export const inRange = (c) => c.target / c.rho >= 100 && c.target / c.rho <= 1000;
+export function toolFor(c) {
+  if (c.id >= 3) return c.id - 2;
+  return c.head === 'pd' || (c.head === 'auto' && c.prop >= 100 && inRange(c) && c.target / c.rho <= 950)
+    ? PD
+    : 0;
+}
+export const names = ['L1', 'P1', 'P2', 'P3', 'L2'];
 export function checkTool(c, scan) {
-  if (scan.slot !== toolFor(c.id) || scan.batch !== c.lot || scan.material !== (c.id < 3 ? null : c.id))
+  if (scan.slot !== toolFor(c) || scan.batch !== c.lot || scan.material !== (c.id < 3 ? null : c.id))
     return '工具或批次不匹配';
   if (!scan.custody || scan.custody !== (c.id < 3 ? 'dry' : c.id + '/' + c.lot))
     return '接触记录异常 · 隔离';
@@ -12,7 +19,7 @@ export function checkTool(c, scan) {
 }
 export function pickup(c, gap, h) {
   if (h.limited) {
-    // Reserve one mg of air-lag uncertainty in addition to the normal margin.
+    // Same 3 mg reserve for both liquid drives.
     return Math.min(1000, Math.ceil(((gap + 3) / (1 - h.film) / c.rho) * 10) / 10);
   }
   // A viscosity prior, then a stationary check before leaving the source.

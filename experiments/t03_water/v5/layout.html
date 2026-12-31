@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>LabBench-HL · V5.1 自动换头工作站</title>
+  <title>LabBench-HL · V5.2 自动换头工作站</title>
   <style>
     * {
       box-sizing: border-box;
@@ -665,6 +665,39 @@
         margin: 0 0 4px;
       }
     }
+    .fields label {
+      min-width: 0;
+    }
+    .fields select {
+      font-size: 14px;
+      padding: 9px 5px;
+    }
+    #pair {
+      color: #00685d;
+      font-weight: 600;
+    }
+    .pairTable {
+      border-collapse: collapse;
+      width: 100%;
+      font-variant-numeric: tabular-nums;
+    }
+    .pairTable td,
+    .pairTable th {
+      text-align: right;
+      border-bottom: 1px solid #d5e0e1;
+      padding: 8px 2px;
+    }
+    .pairTable :first-child {
+      text-align: left;
+    }
+    .pairTable td:last-child {
+      color: #514cb1;
+    }
+    @media (max-width: 500px) {
+      .pairTable {
+        font-size: 12px;
+      }
+    }
   </style>
   <body>
     <header>
@@ -675,10 +708,10 @@
             <path d="M11 22h6" /></svg
           >LabBench-HL
         </div>
-        <span class="title">自动换头 · 双端称量</span>
+        <span class="title">双移液头 · 双端称量</span>
       </div>
       <div class="row">
-        <span class="chip">T03 / V5.1　仿真</span><button id="spec">模型与规格 ↗</button>
+        <span class="chip">T03 / V5.2　仿真</span><button id="spec">模型与规格 ↗</button>
       </div>
     </header>
     <main>
@@ -754,13 +787,25 @@
           <p class="note" id="assume"></p>
         </div>
         <div>
-          <h2>02　目标设定</h2>
-          <label
-            >接收容器<select id="vessel">
-              <option value="ep">EP 管　1.5 mL</option>
-              <option value="cup">低型烧杯　50 mL</option>
-            </select></label
-          >
+          <div class="spread">
+            <h2>02　目标设定</h2>
+            <button class="thin" id="pair">双头对照 ↗</button>
+          </div>
+          <div class="fields">
+            <label
+              >移液头<select id="head">
+                <option value="auto">自动选择</option>
+                <option value="air">L1 空气置换</option>
+                <option value="pd">L2 正位移</option>
+              </select></label
+            >
+            <label
+              >接收容器<select id="vessel">
+                <option value="ep">EP 管 1.5 mL</option>
+                <option value="cup">烧杯 50 mL</option>
+              </select></label
+            >
+          </div>
         </div>
         <div>
           <label>目标质量 · mg<input id="target" type="number" min="100" max="2000" step="any" /></label>

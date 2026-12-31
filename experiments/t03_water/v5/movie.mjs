@@ -38,14 +38,12 @@ try {
     { stdio: ['pipe', 'inherit', 'inherit'] },
   );
   const done = once(ff, 'close');
-  for (const id of [3, 2, 4]) {
+  for (const id of ['air', 'pd']) {
     const duration = await page.evaluate((i) => {
-      station.choose(i);
-      if (i === 4) {
-        const fault = document.getElementById('fault');
-        fault.value = 'purge';
-        fault.dispatchEvent(new Event('input'));
-      }
+      station.choose(2);
+      const head = document.querySelector('#head');
+      head.value = i;
+      head.dispatchEvent(new Event('input'));
       document.querySelector('#speed').value = '4×';
       return station.plan.end;
     }, id);
@@ -58,6 +56,9 @@ try {
       if (k % 80 === 0) console.log({ id, k, n });
     }
   }
+  await page.click('#pair');
+  const summary = await page.screenshot({ type: 'jpeg', quality: 96 });
+  for (let j = 0; j < fps * 4; j++) if (!ff.stdin.write(summary)) await once(ff.stdin, 'drain');
   ff.stdin.end();
   if ((await done)[0] !== 0) throw Error('Video export failed');
 } finally {

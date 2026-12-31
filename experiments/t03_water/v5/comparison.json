@@ -1,0 +1,1131 @@
+{
+  "node": "v22.16.0",
+  "sha256": {
+    "compare.mjs": "06bfd2407ea0933e8ecebed85e63752b16ee1e4c5bff83b79483f91baefb9562",
+    "engine.js": "9d4611233766735ba2cc5dae76137e1dd3cdbf49c1d78e1d4604aaf008087ea5",
+    "flow.js": "e05e2cd380b11501ff74a6520eea6825db516f4f2b57bc2fbda7468cb931e282",
+    "policy.js": "fdcc8c24097b6d76feda254b4b4fbee9b49fc13fb8dfc719493c09c9cbcb7e1a",
+    "../v4/engine.js": "c4701a2643e926f83eef1985f401d43e621d3363bd56c02fa45e9d92bad13af2"
+  },
+  "seed": 521412,
+  "base": {
+    "id": 2,
+    "rho": 1.26,
+    "prop": 1412,
+    "target": 500,
+    "tube": true,
+    "head": "auto",
+    "lot": "A",
+    "fault": "none"
+  },
+  "viscosities": [
+    100,
+    500,
+    1000,
+    1412,
+    2000
+  ],
+  "volumes": [
+    150,
+    250,
+    400,
+    600,
+    900
+  ],
+  "reference": {
+    "air": {
+      "ok": true,
+      "accepted": true,
+      "reason": "",
+      "error_mg": 0.005999999999971806,
+      "discard_mg": 6.01,
+      "film_mg": 3.542,
+      "held_mg": 0,
+      "time_s": 91.11891685600631,
+      "move_s": 28.019069859889782,
+      "draw_s": 23.561903916610948,
+      "dose_s": 21.865985941045224,
+      "strokes_uL": [
+        402.1
+      ],
+      "commands_uL": [
+        369,
+        48.4,
+        3.6000000000000005
+      ]
+    },
+    "pd": {
+      "ok": true,
+      "accepted": true,
+      "reason": "",
+      "error_mg": 0.05700000000001637,
+      "discard_mg": 6.589,
+      "film_mg": 3.547,
+      "held_mg": 0,
+      "time_s": 64.59511777007266,
+      "move_s": 27.578756482038237,
+      "draw_s": 10.048295169509949,
+      "dose_s": 10.578547206030066,
+      "strokes_uL": [
+        402.1
+      ],
+      "commands_uL": [
+        369,
+        27.400000000000002,
+        2.1
+      ]
+    }
+  },
+  "sensitivity": {
+    "pd_air_bore": {
+      "ok": true,
+      "accepted": true,
+      "reason": "",
+      "error_mg": 0.05700000000001637,
+      "discard_mg": 6.589,
+      "film_mg": 3.547,
+      "held_mg": 0,
+      "time_s": 76.91404559212599,
+      "move_s": 27.578756482038216,
+      "draw_s": 16.220263918076842,
+      "dose_s": 16.71169187545356,
+      "strokes_uL": [
+        402.1
+      ],
+      "commands_uL": [
+        369,
+        27.400000000000002,
+        2.1
+      ]
+    },
+    "pd_common_gain": {
+      "ok": true,
+      "accepted": true,
+      "reason": "",
+      "error_mg": 0.005999999999971806,
+      "discard_mg": 6.64,
+      "film_mg": 3.547,
+      "held_mg": 0,
+      "time_s": 64.59416165267778,
+      "move_s": 27.578756482038237,
+      "draw_s": 10.048295169509949,
+      "dose_s": 10.577591088635188,
+      "strokes_uL": [
+        402.1
+      ],
+      "commands_uL": [
+        369,
+        48.4,
+        3.6000000000000005
+      ]
+    },
+    "pd_half_film": {
+      "ok": true,
+      "accepted": true,
+      "reason": "",
+      "error_mg": 0.05700000000001637,
+      "discard_mg": 6.589,
+      "film_mg": 1.773,
+      "held_mg": 0,
+      "time_s": 64.59511777007266,
+      "move_s": 27.578756482038237,
+      "draw_s": 10.048295169509949,
+      "dose_s": 10.578547206030066,
+      "strokes_uL": [
+        402.1
+      ],
+      "commands_uL": [
+        369,
+        27.400000000000002,
+        2.1
+      ]
+    },
+    "pd_double_film": {
+      "ok": true,
+      "accepted": true,
+      "reason": "",
+      "error_mg": -0.44700000000000273,
+      "discard_mg": 7.093,
+      "film_mg": 7.093,
+      "held_mg": 0,
+      "time_s": 64.0444095290372,
+      "move_s": 27.578756482038244,
+      "draw_s": 10.048295169509949,
+      "dose_s": 10.569098516480686,
+      "strokes_uL": [
+        402.1
+      ],
+      "commands_uL": [
+        369,
+        27.400000000000002,
+        2.1
+      ]
+    }
+  },
+  "pairedSensitivity": {
+    "air_bore": {
+      "rejected": 0,
+      "reasons": {},
+      "false_release": 0,
+      "paired": {
+        "n": 500,
+        "bias_mg": 0.00146,
+        "sd_mg": 0.05471,
+        "mae_mg": 0.04299,
+        "p95_abs_mg": 0.105,
+        "discard_mg": 5.33796,
+        "film_mg": 3.56466,
+        "time_s": 83.4152,
+        "move_s": 32.27657,
+        "draw_s": 16.98502,
+        "dose_s": 16.70997,
+        "sub100": 500
+      }
+    },
+    "common_gain": {
+      "rejected": 0,
+      "reasons": {},
+      "false_release": 0,
+      "paired": {
+        "n": 500,
+        "bias_mg": -0.00827,
+        "sd_mg": 0.05121,
+        "mae_mg": 0.04181,
+        "p95_abs_mg": 0.095,
+        "discard_mg": 5.34769,
+        "film_mg": 3.56466,
+        "time_s": 70.98887,
+        "move_s": 32.27657,
+        "draw_s": 10.70507,
+        "dose_s": 10.57732,
+        "sub100": 500
+      }
+    },
+    "common_compliance": {
+      "rejected": 0,
+      "reasons": {},
+      "false_release": 0,
+      "paired": {
+        "n": 500,
+        "bias_mg": -0.00889,
+        "sd_mg": 0.05129,
+        "mae_mg": 0.04204,
+        "p95_abs_mg": 0.095,
+        "discard_mg": 5.18598,
+        "film_mg": 3.56355,
+        "time_s": 83.46153,
+        "move_s": 32.42403,
+        "draw_s": 18.85906,
+        "dose_s": 13.70247,
+        "sub100": 500
+      }
+    }
+  },
+  "glycerol": {
+    "pairs": 500,
+    "both": 500,
+    "air": {
+      "rejected": 0,
+      "reasons": {},
+      "false_release": 0,
+      "paired": {
+        "n": 500,
+        "bias_mg": -0.00889,
+        "sd_mg": 0.05129,
+        "mae_mg": 0.04204,
+        "p95_abs_mg": 0.095,
+        "discard_mg": 5.18598,
+        "film_mg": 3.56355,
+        "time_s": 104.54638,
+        "move_s": 32.86434,
+        "draw_s": 31.11362,
+        "dose_s": 21.86553,
+        "sub100": 500
+      }
+    },
+    "pd": {
+      "rejected": 0,
+      "reasons": {},
+      "false_release": 0,
+      "paired": {
+        "n": 500,
+        "bias_mg": 0.00146,
+        "sd_mg": 0.05471,
+        "mae_mg": 0.04299,
+        "p95_abs_mg": 0.105,
+        "discard_mg": 5.33796,
+        "film_mg": 3.56466,
+        "time_s": 70.98905,
+        "move_s": 32.27657,
+        "draw_s": 10.70507,
+        "dose_s": 10.57751,
+        "sub100": 500
+      }
+    }
+  },
+  "grid": {
+    "pairs": 2500,
+    "both": 2491,
+    "air": {
+      "rejected": 8,
+      "reasons": {
+        "无出料 · 隔离": 8
+      },
+      "false_release": 0,
+      "paired": {
+        "n": 2491,
+        "bias_mg": -0.03436,
+        "sd_mg": 0.18486,
+        "mae_mg": 0.07423,
+        "p95_abs_mg": 0.125,
+        "discard_mg": 4.4704,
+        "film_mg": 2.88491,
+        "time_s": 91.25052,
+        "move_s": 32.57457,
+        "draw_s": 23.44638,
+        "dose_s": 17.44591,
+        "sub100": 2491
+      }
+    },
+    "pd": {
+      "rejected": 2,
+      "reasons": {
+        "无出料 · 隔离": 2
+      },
+      "false_release": 0,
+      "paired": {
+        "n": 2491,
+        "bias_mg": -0.02456,
+        "sd_mg": 0.17034,
+        "mae_mg": 0.06696,
+        "p95_abs_mg": 0.121,
+        "discard_mg": 4.60993,
+        "film_mg": 2.88563,
+        "time_s": 66.1903,
+        "move_s": 31.95247,
+        "draw_s": 8.88555,
+        "dose_s": 8.7516,
+        "sub100": 2491
+      }
+    }
+  },
+  "byViscosity": [
+    {
+      "prop": 100,
+      "pairs": 500,
+      "both": 500,
+      "air": {
+        "rejected": 0,
+        "reasons": {},
+        "false_release": 0,
+        "paired": {
+          "n": 500,
+          "bias_mg": 0.00105,
+          "sd_mg": 0.05309,
+          "mae_mg": 0.04333,
+          "p95_abs_mg": 0.102,
+          "discard_mg": 1.8329,
+          "film_mg": 0.2864,
+          "time_s": 53.81615,
+          "move_s": 32.49705,
+          "draw_s": 2.33542,
+          "dose_s": 2.74791,
+          "sub100": 500
+        }
+      },
+      "pd": {
+        "rejected": 0,
+        "reasons": {},
+        "false_release": 0,
+        "paired": {
+          "n": 500,
+          "bias_mg": 0.00099,
+          "sd_mg": 0.05224,
+          "mae_mg": 0.04305,
+          "p95_abs_mg": 0.098,
+          "discard_mg": 1.99864,
+          "film_mg": 0.28649,
+          "time_s": 51.65561,
+          "move_s": 31.86718,
+          "draw_s": 1.78582,
+          "dose_s": 1.83471,
+          "sub100": 500
+        }
+      }
+    },
+    {
+      "prop": 500,
+      "pairs": 500,
+      "both": 500,
+      "air": {
+        "rejected": 0,
+        "reasons": {},
+        "false_release": 0,
+        "paired": {
+          "n": 500,
+          "bias_mg": -0.00912,
+          "sd_mg": 0.07416,
+          "mae_mg": 0.04711,
+          "p95_abs_mg": 0.104,
+          "discard_mg": 3.02765,
+          "film_mg": 1.45636,
+          "time_s": 70.68185,
+          "move_s": 32.53922,
+          "draw_s": 11.7075,
+          "dose_s": 9.29882,
+          "sub100": 500
+        }
+      },
+      "pd": {
+        "rejected": 0,
+        "reasons": {},
+        "false_release": 0,
+        "paired": {
+          "n": 500,
+          "bias_mg": -0.00606,
+          "sd_mg": 0.06029,
+          "mae_mg": 0.04463,
+          "p95_abs_mg": 0.106,
+          "discard_mg": 3.15984,
+          "film_mg": 1.45669,
+          "time_s": 58.28223,
+          "move_s": 31.94096,
+          "draw_s": 4.95067,
+          "dose_s": 4.91959,
+          "sub100": 500
+        }
+      }
+    },
+    {
+      "prop": 1000,
+      "pairs": 500,
+      "both": 500,
+      "air": {
+        "rejected": 0,
+        "reasons": {},
+        "false_release": 0,
+        "paired": {
+          "n": 500,
+          "bias_mg": -0.02441,
+          "sd_mg": 0.15817,
+          "mae_mg": 0.0645,
+          "p95_abs_mg": 0.114,
+          "discard_mg": 4.53366,
+          "film_mg": 2.92796,
+          "time_s": 91.82939,
+          "move_s": 32.68672,
+          "draw_s": 23.59888,
+          "dose_s": 17.53546,
+          "sub100": 500
+        }
+      },
+      "pd": {
+        "rejected": 0,
+        "reasons": {},
+        "false_release": 0,
+        "paired": {
+          "n": 500,
+          "bias_mg": -0.00957,
+          "sd_mg": 0.12211,
+          "mae_mg": 0.05516,
+          "p95_abs_mg": 0.113,
+          "discard_mg": 4.6752,
+          "film_mg": 2.92874,
+          "time_s": 66.65702,
+          "move_s": 32.09898,
+          "draw_s": 8.92932,
+          "dose_s": 8.81176,
+          "sub100": 500
+        }
+      }
+    },
+    {
+      "prop": 1412,
+      "pairs": 500,
+      "both": 499,
+      "air": {
+        "rejected": 1,
+        "reasons": {
+          "无出料 · 隔离": 1
+        },
+        "false_release": 0,
+        "paired": {
+          "n": 499,
+          "bias_mg": -0.05676,
+          "sd_mg": 0.23101,
+          "mae_mg": 0.09734,
+          "p95_abs_mg": 0.443,
+          "discard_mg": 5.68688,
+          "film_mg": 4.07972,
+          "time_s": 108.31888,
+          "move_s": 32.53765,
+          "draw_s": 33.0973,
+          "dose_s": 24.25746,
+          "sub100": 499
+        }
+      },
+      "pd": {
+        "rejected": 0,
+        "reasons": {},
+        "false_release": 0,
+        "paired": {
+          "n": 499,
+          "bias_mg": -0.03914,
+          "sd_mg": 0.21323,
+          "mae_mg": 0.08277,
+          "p95_abs_mg": 0.177,
+          "discard_mg": 5.8,
+          "film_mg": 4.08059,
+          "time_s": 72.70884,
+          "move_s": 31.87575,
+          "draw_s": 12.16276,
+          "dose_s": 11.96136,
+          "sub100": 499
+        }
+      }
+    },
+    {
+      "prop": 2000,
+      "pairs": 500,
+      "both": 492,
+      "air": {
+        "rejected": 7,
+        "reasons": {
+          "无出料 · 隔离": 7
+        },
+        "false_release": 0,
+        "paired": {
+          "n": 492,
+          "bias_mg": -0.08338,
+          "sd_mg": 0.28347,
+          "mae_mg": 0.11963,
+          "p95_abs_mg": 0.769,
+          "discard_mg": 7.31892,
+          "film_mg": 5.72191,
+          "time_s": 132.29722,
+          "move_s": 32.61276,
+          "draw_s": 46.88716,
+          "dose_s": 33.663,
+          "sub100": 492
+        }
+      },
+      "pd": {
+        "rejected": 2,
+        "reasons": {
+          "无出料 · 隔离": 2
+        },
+        "false_release": 0,
+        "paired": {
+          "n": 492,
+          "bias_mg": -0.06979,
+          "sd_mg": 0.2755,
+          "mae_mg": 0.1099,
+          "p95_abs_mg": 0.589,
+          "discard_mg": 7.464,
+          "film_mg": 5.72343,
+          "time_s": 81.91236,
+          "move_s": 31.97979,
+          "draw_s": 16.73126,
+          "dose_s": 16.35871,
+          "sub100": 492
+        }
+      }
+    }
+  ],
+  "nominal": [
+    {
+      "vol": 100,
+      "head": "air",
+      "error_mg": -1.43969,
+      "film_mg": 0.87807,
+      "draw_s": 11.78875
+    },
+    {
+      "vol": 100,
+      "head": "pd",
+      "error_mg": -0.882,
+      "film_mg": 0.882,
+      "draw_s": 2.91217
+    },
+    {
+      "vol": 250,
+      "head": "air",
+      "error_mg": -2.82805,
+      "film_mg": 2.20061,
+      "draw_s": 17.63441
+    },
+    {
+      "vol": 250,
+      "head": "pd",
+      "error_mg": -2.205,
+      "film_mg": 2.205,
+      "draw_s": 6.45543
+    },
+    {
+      "vol": 500,
+      "head": "air",
+      "error_mg": -5.03546,
+      "film_mg": 4.40559,
+      "draw_s": 27.37717
+    },
+    {
+      "vol": 500,
+      "head": "pd",
+      "error_mg": -4.41,
+      "film_mg": 4.41,
+      "draw_s": 12.36086
+    },
+    {
+      "vol": 900,
+      "head": "air",
+      "error_mg": -8.56347,
+      "film_mg": 7.93359,
+      "draw_s": 42.9656
+    },
+    {
+      "vol": 900,
+      "head": "pd",
+      "error_mg": -7.938,
+      "film_mg": 7.938,
+      "draw_s": 21.80955
+    },
+    {
+      "vol": 1000,
+      "head": "air",
+      "error_mg": -9.44547,
+      "film_mg": 8.81559,
+      "draw_s": 46.8627
+    },
+    {
+      "vol": 1000,
+      "head": "pd",
+      "error_mg": -8.82,
+      "film_mg": 8.82,
+      "draw_s": 24.17172
+    }
+  ],
+  "failures": [
+    {
+      "main": false,
+      "prop": 1412,
+      "target": 1134,
+      "i": 28,
+      "noise": {
+        "fill": 0.9678640324156731,
+        "flow": 0.9759988344833255,
+        "wetting": 1.2914034638088197,
+        "tool": 0.18,
+        "fine": 0.03,
+        "phase": 4.1074979264157445
+      },
+      "air": {
+        "ok": false,
+        "accepted": false,
+        "reason": "无出料 · 隔离",
+        "error_mg": -2.2950000000000728,
+        "discard_mg": 0,
+        "film_mg": 0,
+        "held_mg": 10.324,
+        "time_s": 131.86597478719895,
+        "move_s": 22.656690507936318,
+        "draw_s": 52.306959042135645,
+        "dose_s": 41.40406587611869,
+        "strokes_uL": [
+          908.8,
+          28.4
+        ],
+        "commands_uL": [
+          837.0000000000001,
+          131.4,
+          9.8
+        ]
+      },
+      "pd": {
+        "ok": true,
+        "accepted": true,
+        "reason": "",
+        "error_mg": -1.4079999999999018,
+        "discard_mg": 10.332,
+        "film_mg": 10.332,
+        "held_mg": 0,
+        "time_s": 95.54677854145794,
+        "move_s": 32.85330576476723,
+        "draw_s": 23.238279614187306,
+        "dose_s": 22.436933801495087,
+        "strokes_uL": [
+          908.8,
+          28.4
+        ],
+        "commands_uL": [
+          837.0000000000001,
+          82.7,
+          6.2
+        ]
+      }
+    },
+    {
+      "main": false,
+      "prop": 2000,
+      "target": 756,
+      "i": 21,
+      "noise": {
+        "fill": 0.9681962449010462,
+        "flow": 1.0079732655361295,
+        "wetting": 1.2902647280599921,
+        "tool": 0.18,
+        "fine": 0.03,
+        "phase": 3.5407303478940046
+      },
+      "air": {
+        "ok": false,
+        "accepted": false,
+        "reason": "无出料 · 隔离",
+        "error_mg": -1.5760000000000218,
+        "discard_mg": 0,
+        "film_mg": 0,
+        "held_mg": 9.776,
+        "time_s": 136.84793029034427,
+        "move_s": 22.65271973314033,
+        "draw_s": 56.97171785043221,
+        "dose_s": 41.64281247660648,
+        "strokes_uL": [
+          608.5,
+          18.6
+        ],
+        "commands_uL": [
+          558,
+          70,
+          5.3
+        ]
+      },
+      "pd": {
+        "ok": true,
+        "accepted": true,
+        "reason": "",
+        "error_mg": -0.7699999999999818,
+        "discard_mg": 9.787,
+        "film_mg": 9.787,
+        "held_mg": 0,
+        "time_s": 93.31687148307276,
+        "move_s": 32.849334989971254,
+        "draw_s": 22.081845667186677,
+        "dose_s": 21.28501059574961,
+        "strokes_uL": [
+          608.5,
+          18.6
+        ],
+        "commands_uL": [
+          558,
+          37,
+          2.7
+        ]
+      }
+    },
+    {
+      "main": false,
+      "prop": 2000,
+      "target": 756,
+      "i": 35,
+      "noise": {
+        "fill": 0.9629657626058906,
+        "flow": 1.0308885780349373,
+        "wetting": 1.2192928147967903,
+        "tool": 0.18,
+        "fine": 0.03,
+        "phase": 4.337391845277381
+      },
+      "air": {
+        "ok": false,
+        "accepted": false,
+        "reason": "无出料 · 隔离",
+        "error_mg": -1.4279999999999973,
+        "discard_mg": 0,
+        "film_mg": 0,
+        "held_mg": 9.234,
+        "time_s": 137.0255334696886,
+        "move_s": 22.65271973314033,
+        "draw_s": 57.14283724325881,
+        "dose_s": 41.649296263124256,
+        "strokes_uL": [
+          608.5,
+          21.7
+        ],
+        "commands_uL": [
+          558,
+          56.9,
+          4.3
+        ]
+      },
+      "pd": {
+        "ok": true,
+        "accepted": true,
+        "reason": "",
+        "error_mg": -0.6000000000000227,
+        "discard_mg": 9.244,
+        "film_mg": 9.244,
+        "held_mg": 0,
+        "time_s": 93.42510717994327,
+        "move_s": 32.849334989971254,
+        "draw_s": 22.185567117622462,
+        "dose_s": 21.28952484218432,
+        "strokes_uL": [
+          608.5,
+          21.7
+        ],
+        "commands_uL": [
+          558,
+          24.6,
+          1.8999999999999997
+        ]
+      }
+    },
+    {
+      "main": false,
+      "prop": 2000,
+      "target": 756,
+      "i": 99,
+      "noise": {
+        "fill": 0.9707629299070686,
+        "flow": 0.9906925645843148,
+        "wetting": 1.299626083439216,
+        "tool": 0.18,
+        "fine": 0.03,
+        "phase": 5.740500777619217
+      },
+      "air": {
+        "ok": false,
+        "accepted": false,
+        "reason": "无出料 · 隔离",
+        "error_mg": -1.5639999999999645,
+        "discard_mg": 0,
+        "film_mg": 0,
+        "held_mg": 9.848,
+        "time_s": 136.7601363161444,
+        "move_s": 22.65271973314033,
+        "draw_s": 56.88339816381203,
+        "dose_s": 41.64333818902682,
+        "strokes_uL": [
+          608.5,
+          17
+        ],
+        "commands_uL": [
+          558,
+          80.2,
+          6.1
+        ]
+      },
+      "pd": {
+        "ok": true,
+        "accepted": true,
+        "reason": "",
+        "error_mg": -0.7709999999999582,
+        "discard_mg": 9.859,
+        "film_mg": 9.859,
+        "held_mg": 0,
+        "time_s": 93.26331127684414,
+        "move_s": 32.849334989971254,
+        "draw_s": 22.028312015348845,
+        "dose_s": 21.284984041358797,
+        "strokes_uL": [
+          608.5,
+          17
+        ],
+        "commands_uL": [
+          558,
+          46.6,
+          3.5
+        ]
+      }
+    },
+    {
+      "main": false,
+      "prop": 2000,
+      "target": 1134,
+      "i": 6,
+      "noise": {
+        "fill": 0.9660881202947348,
+        "flow": 1.0357526248320936,
+        "wetting": 1.2755055896472185,
+        "tool": 0.18,
+        "fine": 0.03,
+        "phase": 4.0133670243658415
+      },
+      "air": {
+        "ok": false,
+        "accepted": false,
+        "reason": "无出料 · 隔离",
+        "error_mg": -3.086999999999989,
+        "discard_mg": 0,
+        "film_mg": 0,
+        "held_mg": 14.485,
+        "time_s": 170.7115047325215,
+        "move_s": 22.65669050793629,
+        "draw_s": 74.33757623212584,
+        "dose_s": 58.13655776229413,
+        "strokes_uL": [
+          911.5,
+          30.2
+        ],
+        "commands_uL": [
+          837.0000000000001,
+          81.3,
+          6.1
+        ]
+      },
+      "pd": {
+        "ok": true,
+        "accepted": true,
+        "reason": "",
+        "error_mg": -2.1920000000000073,
+        "discard_mg": 14.497,
+        "film_mg": 14.497,
+        "held_mg": 0,
+        "time_s": 113.84669592636537,
+        "move_s": 32.8533057647672,
+        "draw_s": 32.60789995979859,
+        "dose_s": 31.284809971634317,
+        "strokes_uL": [
+          911.5,
+          30.2
+        ],
+        "commands_uL": [
+          837.0000000000001,
+          33.1,
+          2.4
+        ]
+      }
+    },
+    {
+      "main": false,
+      "prop": 2000,
+      "target": 1134,
+      "i": 50,
+      "noise": {
+        "fill": 0.971320210499689,
+        "flow": 1.0056494274362922,
+        "wetting": 1.2406662404071538,
+        "tool": 0.18,
+        "fine": 0.03,
+        "phase": 0.16183916291931416
+      },
+      "air": {
+        "ok": true,
+        "accepted": true,
+        "reason": "",
+        "error_mg": -2.211999999999989,
+        "discard_mg": 14.096,
+        "film_mg": 14.096,
+        "held_mg": 0,
+        "time_s": 182.197327485075,
+        "move_s": 33.29361914261881,
+        "draw_s": 74.07813715267905,
+        "dose_s": 58.17489095961193,
+        "strokes_uL": [
+          911.5,
+          25.5
+        ],
+        "commands_uL": [
+          837.0000000000001,
+          107.1,
+          8
+        ]
+      },
+      "pd": {
+        "ok": false,
+        "accepted": false,
+        "reason": "无出料 · 隔离",
+        "error_mg": -2.314000000000078,
+        "discard_mg": 0,
+        "film_mg": 0,
+        "held_mg": 14.094,
+        "time_s": 101.92794315861684,
+        "move_s": 22.191814560887934,
+        "draw_s": 32.423878031606066,
+        "dose_s": 31.281570335957625,
+        "strokes_uL": [
+          911.5,
+          24.7
+        ],
+        "commands_uL": [
+          837.0000000000001,
+          57.3,
+          4.4
+        ]
+      }
+    },
+    {
+      "main": false,
+      "prop": 2000,
+      "target": 1134,
+      "i": 53,
+      "noise": {
+        "fill": 0.9632041128631681,
+        "flow": 0.9908125676587224,
+        "wetting": 1.2105067954864352,
+        "tool": 0.18,
+        "fine": 0.03,
+        "phase": 2.7792397066951042
+      },
+      "air": {
+        "ok": false,
+        "accepted": false,
+        "reason": "无出料 · 隔离",
+        "error_mg": -2.865000000000009,
+        "discard_mg": 0,
+        "film_mg": 0,
+        "held_mg": 13.741,
+        "time_s": 170.8537099422284,
+        "move_s": 22.65669050793629,
+        "draw_s": 74.4700557620561,
+        "dose_s": 58.146283442070796,
+        "strokes_uL": [
+          911.5,
+          32.6
+        ],
+        "commands_uL": [
+          837.0000000000001,
+          120.3,
+          9
+        ]
+      },
+      "pd": {
+        "ok": true,
+        "accepted": true,
+        "reason": "",
+        "error_mg": -1.9580000000000837,
+        "discard_mg": 13.752,
+        "film_mg": 13.752,
+        "held_mg": 0,
+        "time_s": 113.93321013156755,
+        "move_s": 32.85330576476723,
+        "draw_s": 32.68820043755532,
+        "dose_s": 31.291023699079773,
+        "strokes_uL": [
+          911.5,
+          32.6
+        ],
+        "commands_uL": [
+          837.0000000000001,
+          69.9,
+          5.2
+        ]
+      }
+    },
+    {
+      "main": false,
+      "prop": 2000,
+      "target": 1134,
+      "i": 54,
+      "noise": {
+        "fill": 0.9656857382785529,
+        "flow": 1.0059016543254256,
+        "wetting": 1.2253860018681735,
+        "tool": 0.18,
+        "fine": 0.03,
+        "phase": 2.8944582744223553
+      },
+      "air": {
+        "ok": false,
+        "accepted": false,
+        "reason": "无出料 · 隔离",
+        "error_mg": -2.9890000000000327,
+        "discard_mg": 0,
+        "film_mg": 0,
+        "held_mg": 13.91,
+        "time_s": 170.7157980506211,
+        "move_s": 22.65669050793629,
+        "draw_s": 74.33757623212584,
+        "dose_s": 58.14085108039376,
+        "strokes_uL": [
+          911.5,
+          30.2
+        ],
+        "commands_uL": [
+          837.0000000000001,
+          106.9,
+          8
+        ]
+      },
+      "pd": {
+        "ok": true,
+        "accepted": true,
+        "reason": "",
+        "error_mg": -2.0950000000000273,
+        "discard_mg": 13.921,
+        "film_mg": 13.921,
+        "held_mg": 0,
+        "time_s": 113.84927170227226,
+        "move_s": 32.853305764767214,
+        "draw_s": 32.60789995979859,
+        "dose_s": 31.28738574754125,
+        "strokes_uL": [
+          911.5,
+          30.2
+        ],
+        "commands_uL": [
+          837.0000000000001,
+          57.2,
+          4.2
+        ]
+      }
+    },
+    {
+      "main": false,
+      "prop": 2000,
+      "target": 1134,
+      "i": 82,
+      "noise": {
+        "fill": 0.9612324927281588,
+        "flow": 0.9688021149858832,
+        "wetting": 1.2949923634063452,
+        "tool": 0.18,
+        "fine": 0.03,
+        "phase": 0.05591752736089084
+      },
+      "air": {
+        "ok": false,
+        "accepted": false,
+        "reason": "无出料 · 隔离",
+        "error_mg": -3.40300000000002,
+        "discard_mg": 0,
+        "film_mg": 0,
+        "held_mg": 14.706,
+        "time_s": 170.9571000515655,
+        "move_s": 22.65669050793629,
+        "draw_s": 74.59701531157262,
+        "dose_s": 58.12271400189138,
+        "strokes_uL": [
+          911.5,
+          34.9
+        ],
+        "commands_uL": [
+          837.0000000000001,
+          140.7,
+          10.6
+        ]
+      },
+      "pd": {
+        "ok": false,
+        "accepted": false,
+        "reason": "无出料 · 隔离",
+        "error_mg": -3.439000000000078,
+        "discard_mg": 0,
+        "film_mg": 0,
+        "held_mg": 14.705,
+        "time_s": 102.21257967352243,
+        "move_s": 22.19181456088794,
+        "draw_s": 32.73838823615328,
+        "dose_s": 31.25169664631599,
+        "strokes_uL": [
+          911.5,
+          34.1
+        ],
+        "commands_uL": [
+          837.0000000000001,
+          89.1,
+          6.7
+        ]
+      }
+    }
+  ]
+}

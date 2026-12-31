@@ -4,91 +4,105 @@
   "tests": [
     {
       "name": "水",
-      "frames": 4238,
+      "frames": 4251,
       "max_fk_error_mm": 2.842170943040401e-14,
       "guard_contacts": 0,
       "overtravel_controls": 5
     },
     {
       "name": "PBS",
-      "frames": 4236,
+      "frames": 4249,
       "max_fk_error_mm": 2.842170943040401e-14,
       "guard_contacts": 0,
       "overtravel_controls": 5
     },
     {
       "name": "甘油",
-      "frames": 9100,
+      "frames": 6461,
       "max_fk_error_mm": 2.842170943040401e-14,
       "guard_contacts": 0,
       "overtravel_controls": 5
     },
     {
       "name": "甘油 / restrict",
-      "frames": 1846,
+      "frames": 1576,
+      "max_fk_error_mm": 2.842170943040401e-14,
+      "guard_contacts": 0,
+      "overtravel_controls": 3
+    },
+    {
+      "name": "甘油 / air",
+      "frames": 9113,
+      "max_fk_error_mm": 2.842170943040401e-14,
+      "guard_contacts": 0,
+      "overtravel_controls": 5
+    },
+    {
+      "name": "甘油 / air-restrict",
+      "frames": 1858,
       "max_fk_error_mm": 2.842170943040401e-14,
       "guard_contacts": 0,
       "overtravel_controls": 3
     },
     {
       "name": "氯化钠",
-      "frames": 2669,
-      "max_fk_error_mm": 3.1776437161565096e-14,
+      "frames": 2636,
+      "max_fk_error_mm": 2.842170943040401e-14,
       "guard_contacts": 0,
       "overtravel_controls": 2
     },
     {
       "name": "氯化钠 / purge",
-      "frames": 2459,
+      "frames": 2440,
       "max_fk_error_mm": 2.842170943040401e-14,
       "guard_contacts": 0,
       "overtravel_controls": 2
     },
     {
       "name": "氯化钠 / unsealed",
-      "frames": 2041,
+      "frames": 2022,
       "max_fk_error_mm": 2.842170943040401e-14,
       "guard_contacts": 0,
       "overtravel_controls": 2
     },
     {
       "name": "酵母干粉",
-      "frames": 2738,
+      "frames": 2740,
       "max_fk_error_mm": 2.842170943040401e-14,
       "guard_contacts": 0,
       "overtravel_controls": 2
     },
     {
       "name": "酵母干粉 / purge",
-      "frames": 2550,
+      "frames": 2555,
       "max_fk_error_mm": 2.842170943040401e-14,
       "guard_contacts": 0,
       "overtravel_controls": 2
     },
     {
       "name": "酵母干粉 / unsealed",
-      "frames": 2132,
+      "frames": 2137,
       "max_fk_error_mm": 2.842170943040401e-14,
       "guard_contacts": 0,
       "overtravel_controls": 2
     },
     {
       "name": "酵母培养基",
-      "frames": 2848,
+      "frames": 2871,
       "max_fk_error_mm": 2.842170943040401e-14,
       "guard_contacts": 0,
       "overtravel_controls": 2
     },
     {
       "name": "酵母培养基 / purge",
-      "frames": 2661,
+      "frames": 2679,
       "max_fk_error_mm": 2.842170943040401e-14,
       "guard_contacts": 0,
       "overtravel_controls": 2
     },
     {
       "name": "酵母培养基 / unsealed",
-      "frames": 2244,
+      "frames": 2261,
       "max_fk_error_mm": 2.842170943040401e-14,
       "guard_contacts": 0,
       "overtravel_controls": 2

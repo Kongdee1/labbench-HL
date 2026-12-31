@@ -11,9 +11,9 @@
 
 ## 如何看一次固液取样与转移？
 
-[打开 V5.1 三维工作站](experiments/t03_water/v5/index.html) · [观看 42 秒干粉直返与甘油慢吸视频](experiments/t03_water/v5/transfer.mp4) · [耗时、排废与故障报告](experiments/t03_water/v5/README.md) · [v4 对照](experiments/t03_water/v4/README.md)
+[打开 V5.2 三维工作站](experiments/t03_water/v5/index.html) · [观看 47 秒甘油双头对照视频](experiments/t03_water/v5/transfer.mp4) · [耗时、排废与故障报告](experiments/t03_water/v5/README.md) · [v4 对照](experiments/t03_water/v4/README.md)
 
-选择样品和目标质量后，点击“运行仿真”。“连续演示”串联六个默认任务。甘油限压慢吸，粉末专瓶关阀确认后直接归库。工具粗称与固定天平复核质量。无接触记录且低于检测阈值的异物仍可能漏检。
+选择样品和目标质量后，点击“运行仿真”。“连续演示”串联六个默认任务。甘油默认用正位移头，点击“双头对照”可比较空气置换与正位移的误差、排废和耗时。粉末专瓶关阀确认后直接归库。工具粗称与固定天平复核质量。无接触记录且低于检测阈值的异物仍可能漏检。
 
 ## 一次交付中，机器人为什么要停下来？
 
@@ -77,7 +77,7 @@
 
 | 工作方向 | 已有证据 | 接下来 |
 |---|---|---|
-| T03 工作站 | [v3](experiments/t03_water/v3/README.md) 在固定烧杯上串起取样、分配、称量、调整和排废 | 在 [V5.1 双端称量原型](experiments/t03_water/v5/README.md) 中补测偏位、接触假重和微量残留 |
+| T03 工作站 | [v3](experiments/t03_water/v3/README.md) 在固定烧杯上串起取样、分配、称量、调整和排废 | 在 [V5.2 双端称量原型](experiments/t03_water/v5/README.md) 中补测偏位、接触假重和微量残留 |
 | T03 分配精度 | [P4.1](experiments/t03_precision/p4/README.md) 从工具已装料开始，正常条件下 25,000 次中有 24,998 次合格 | 检查两台参考仪表共同漂移时的误放行 |
 | T01 视觉分拣 | [第五轮补充实验](experiments/t01_dev/2026-12-31-r5.md) 无干扰开发场景完成 12/12，恢复第四轮全部 6 个历史失败条件 | 用新样本独立验证冻结的 v1 |
 | 抓取、对接和末端工具 | [独立分支记录](docs/ROADMAP.md#contact)包含方销对接、空管与孔板取放仿真和开合盖几何检查 | 复查贴壁失败和工具间隙。相关实现尚未并入主线 |

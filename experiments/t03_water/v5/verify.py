@@ -48,15 +48,20 @@ def xml(trace, case, mounted, tip, consumed):
     else:
         fixed.append(vessel(trace["T"], 74, 21, 60, 19))
     # 12 mm pitch rack. Each 10 mm socket leaves a 2 mm web between bores.
-    rx, ry = trace["rack"]
-    for k in [-24,-12,0,12,24]:
-        fixed += [box(rx+k,ry,74,2,56,3), box(rx,ry+k,74,56,2,3)]
-    for j, (tx, ty) in enumerate(trace["tips"][consumed:]):
-        if mounted and not case["slot"] and not tip and j==0:
-            # Hollow receiving collar with a 3.8 mm radius opening.
-            fixed.append(vessel((tx,ty),76,4.6,6,3.8))
-        else:
-            fixed.append(cylinder(tx,ty,47,4.6,70))
+    for pd in [False, True]:
+        rx, ry = trace["pdRack" if pd else "rack"]
+        if pd:
+            fixed.append(box(rx,ry,5.95,58,58,11.9))
+        for k in [-24,-12,0,12,24]:
+            fixed += [box(rx+k,ry,74,2,56,3), box(rx,ry+k,74,56,2,3)]
+        active = not case["powder"] and pd == case["pd"]
+        radius, height = (4.7, 70.4) if pd else (4.6, 70)
+        sockets = trace["pdTips" if pd else "tips"]
+        for j, (tx, ty) in enumerate(sockets[consumed if active else 0:]):
+            if mounted and active and not tip and j == 0:
+                fixed.append(vessel((tx,ty),76,radius,height-64,3.8))
+            else:
+                fixed.append(cylinder(tx,ty,12+height/2,radius,height))
     rest = trace["parked"]
     for i, (dx, dy) in enumerate(trace["docks"]):
         fixed += [box(dx,dy,9,64,56,18), box(dx,dy+22,56,40,5,88)]
@@ -68,12 +73,12 @@ def xml(trace, case, mounted, tip, consumed):
               cylinder(0,0,237,12,198)]
     if mounted:
         moving += [cylinder(0,0,96.3,22.5,7.4), cylinder(0,0,86.3,14,12.6)]
-        if case["slot"]:
+        if case["powder"]:
             moving += [cylinder(0,0,40,12.4,80)]
         else:
             moving += [cylinder(0,0,75.6,9,9), cylinder(0,0,70,3.7,3)]
             if tip:
-                moving += [cylinder(0,0,35,4.6,70)]
+                moving += [cylinder(0,0,35.2,4.7,70.4) if case["pd"] else cylinder(0,0,35,4.6,70)]
     return f"""
     <mujoco model="V5 XYZ">
       <compiler angle="radian"/>
@@ -107,7 +112,7 @@ def verify(trace, case):
             data = mujoco.MjData(model)
             phases[phase] = model, data
             # Shift the flange into a neighbouring parked head as a positive control.
-            dx, dy = trace["docks"][(case["slot"]+1) % 4]
+            dx, dy = trace["docks"][(case["slot"]+1) % len(trace["docks"])]
             data.qpos[:] = np.array([dy, dx, trace["parked"]-4]) / 1000
             mujoco.mj_forward(model, data)
             assert data.ncon > 0, "overtravel into an occupied tool position was missed"
