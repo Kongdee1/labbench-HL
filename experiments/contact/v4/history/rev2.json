@@ -1,0 +1,289 @@
+{
+  "stage": "public deterministic geometry",
+  "python": "3.13.5",
+  "cadquery": "2.8.0",
+  "hashes": {
+    "v4/assembly.py": "012f2044196310aae0dc657bc864ff3ad26bd4f841495a169711f377ea77bd79",
+    "v4/verify.py": "05ff890939f787a8086d47f93e1af186bb5eb7e8cf5ded280e6339ca549cd36f",
+    "v4/DESIGN.md": "0ef4e055799cc05446c22b1ef0b0e6f3915aa2a896b8868e76a23ac96d924ab8",
+    "v3/parts.toml": "5727e640a6dd6dacae81e2628574e69117aabdacc9f0297cf8e9e35e40475b7a"
+  },
+  "assemblies": [
+    {
+      "name": "ep15",
+      "solid_count": 42,
+      "keyframes": [
+        {
+          "state": {},
+          "overlaps": []
+        },
+        {
+          "state": {
+            "angle": 55,
+            "play": 0.8
+          },
+          "overlaps": []
+        },
+        {
+          "state": {
+            "angle": 110,
+            "play": -0.8
+          },
+          "overlaps": []
+        },
+        {
+          "state": {
+            "angle": 110,
+            "approach": 8.0
+          },
+          "overlaps": []
+        },
+        {
+          "state": {
+            "approach": 8.0
+          },
+          "overlaps": []
+        }
+      ],
+      "sampled_poses": 160,
+      "nominal_poses": 130,
+      "wrist_z_mm": [
+        277.9,
+        279.659
+      ],
+      "minimum_mm": {
+        "nominal_station_to_keep_fixed": 15.2,
+        "nominal_station_to_keep_moving": 14.85,
+        "nominal_keep_fixed": 2.35,
+        "nominal_keep_moving": 2.2,
+        "nominal_fixture": 8.62569,
+        "offset_station_to_keep_fixed": 15.2,
+        "offset_station_to_keep_moving": 14.85,
+        "offset_keep_fixed": 1.85,
+        "offset_keep_moving": 1.7,
+        "offset_fixture": 8.87764
+      },
+      "step_sha256": "25a7d1c4daf6b7c2b773c36816262b80b0a53c964a83053f2d55a357ee2d7d1d"
+    },
+    {
+      "name": "ep20",
+      "solid_count": 42,
+      "keyframes": [
+        {
+          "state": {},
+          "overlaps": []
+        },
+        {
+          "state": {
+            "angle": 55,
+            "play": 0.8
+          },
+          "overlaps": []
+        },
+        {
+          "state": {
+            "angle": 110,
+            "play": -0.8
+          },
+          "overlaps": []
+        },
+        {
+          "state": {
+            "angle": 110,
+            "approach": 8.0
+          },
+          "overlaps": []
+        },
+        {
+          "state": {
+            "approach": 8.0
+          },
+          "overlaps": []
+        }
+      ],
+      "sampled_poses": 160,
+      "nominal_poses": 130,
+      "wrist_z_mm": [
+        278.9,
+        280.659
+      ],
+      "minimum_mm": {
+        "nominal_station_to_keep_fixed": 16.2,
+        "nominal_station_to_keep_moving": 15.85,
+        "nominal_keep_fixed": 2.35,
+        "nominal_keep_moving": 2.2,
+        "nominal_fixture": 9.47642,
+        "offset_station_to_keep_fixed": 16.2,
+        "offset_station_to_keep_moving": 15.85,
+        "offset_keep_fixed": 1.85,
+        "offset_keep_moving": 1.7,
+        "offset_fixture": 9.73717
+      },
+      "step_sha256": "373f6b0ccb04bcfc939c993d718264fe7b281a7fadcc4d5acf9dd505269e7046"
+    },
+    {
+      "name": "c15",
+      "solid_count": 40,
+      "keyframes": [
+        {
+          "state": {},
+          "overlaps": []
+        },
+        {
+          "state": {
+            "spread": 3
+          },
+          "overlaps": []
+        },
+        {
+          "state": {
+            "angle": 165,
+            "rise": 3
+          },
+          "overlaps": []
+        },
+        {
+          "state": {
+            "angle": 720,
+            "rise": 8,
+            "lift": 16
+          },
+          "overlaps": []
+        },
+        {
+          "state": {
+            "rise": 12
+          },
+          "overlaps": []
+        }
+      ],
+      "sampled_poses": 100,
+      "nominal_poses": 70,
+      "wrist_z_mm": [
+        406.8,
+        423.8
+      ],
+      "minimum_mm": {
+        "nominal_station_to_keep_fixed": 46.2,
+        "nominal_station_to_keep_moving": 38.35,
+        "nominal_keep_fixed": 2.425,
+        "nominal_keep_moving": 1.25,
+        "nominal_fixture": 41.0,
+        "offset_station_to_keep_fixed": 46.2,
+        "offset_station_to_keep_moving": 38.35,
+        "offset_keep_fixed": 1.94204,
+        "offset_keep_moving": 0.76704,
+        "offset_fixture": 40.5
+      },
+      "step_sha256": "c5e2ab719267f5ab6b57fb8fcf78a95ea0350172b388f32b11a8f53e924594e9"
+    },
+    {
+      "name": "c50",
+      "solid_count": 40,
+      "keyframes": [
+        {
+          "state": {},
+          "overlaps": []
+        },
+        {
+          "state": {
+            "spread": 3
+          },
+          "overlaps": []
+        },
+        {
+          "state": {
+            "angle": 165,
+            "rise": 3
+          },
+          "overlaps": []
+        },
+        {
+          "state": {
+            "angle": 720,
+            "rise": 8,
+            "lift": 16
+          },
+          "overlaps": []
+        },
+        {
+          "state": {
+            "rise": 12
+          },
+          "overlaps": []
+        }
+      ],
+      "sampled_poses": 100,
+      "nominal_poses": 70,
+      "wrist_z_mm": [
+        401.8,
+        418.8
+      ],
+      "minimum_mm": {
+        "nominal_station_to_keep_fixed": 41.2,
+        "nominal_station_to_keep_moving": 30.95,
+        "nominal_keep_fixed": 2.3,
+        "nominal_keep_moving": 1.25,
+        "nominal_fixture": 36.0,
+        "offset_station_to_keep_fixed": 41.2,
+        "offset_station_to_keep_moving": 30.95,
+        "offset_keep_fixed": 1.81704,
+        "offset_keep_moving": 0.76704,
+        "offset_fixture": 35.5
+      },
+      "step_sha256": "37f3ba6ac54b20ca497854225800c9d2625d7997bab42331f84c23d0ade479c1"
+    },
+    {
+      "name": "p96",
+      "solid_count": 44,
+      "keyframes": [
+        {
+          "state": {},
+          "overlaps": []
+        },
+        {
+          "state": {
+            "lift": 56
+          },
+          "overlaps": []
+        }
+      ],
+      "sampled_poses": 57,
+      "nominal_poses": 57,
+      "wrist_z_mm": [
+        258.65,
+        314.65
+      ],
+      "minimum_mm": {
+        "nominal_fixture": 5.95
+      },
+      "step_sha256": "5400906482ff8c87a220e92686e17726facb99035b065dd2f8bbc893808fbcc9"
+    },
+    {
+      "name": "p384",
+      "solid_count": 52,
+      "keyframes": [
+        {
+          "state": {},
+          "overlaps": []
+        },
+        {
+          "state": {
+            "lift": 56
+          },
+          "overlaps": []
+        }
+      ],
+      "sampled_poses": 57,
+      "nominal_poses": 57,
+      "wrist_z_mm": [
+        258.65,
+        314.65
+      ],
+      "minimum_mm": {
+        "nominal_fixture": 5.95
+      },
+      "step_sha256": "e628135e25205c7ae5582a9474e061ece478cc16841090d0925484917b8dff45"
+    }
+  ]
+}

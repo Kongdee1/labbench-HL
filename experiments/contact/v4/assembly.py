@@ -18,7 +18,7 @@ TEAL = "147d81"
 GOLD = "ef9231"
 DARK = "344459"
 BLUE = "356dac"
-RUBBER = "354354"
+IVORY = "dbe3ec"
 RED = "cb554b"
 HINGE = 6.5
 SIDE = 88.0
@@ -151,6 +151,15 @@ class Cell:
             LIGHT,
             "object",
         )
+        # Shallow row-index marks on the skirt distinguish both plate variants.
+        for j in range(p["grid"][0]):
+            u = (j - (p["grid"][0] - 1) / 2) * p["pitch"]
+            self.add(
+                "index_" + str(j),
+                box(u, -p["length"] / 2 - 0.05, 7.5, 1.5, 0.1, 2),
+                BLUE,
+                "object",
+            )
         self.add("plate_seat", box(0, 0, 2.5, 98, 139, 5, 5), TEAL, "fixture")
         for i in (-1, 1):
             for j in (-1, 1):
@@ -229,6 +238,15 @@ class Cell:
                 "lid",
             )
             self.add("hinge", axle(0.85, -2, 4, HINGE, h - 1), NAVY, "lid")
+            # Rigid equivalent of the hinge web. An actual PP living hinge flexes.
+            web = box(0, 5.9, h - 2.6, 3, 2.4, 1.2).cut(cylinder(r, h - 4, 3))
+            self.add("hinge_root", web, BLUE, "object")
+            self.add(
+                "hinge_web",
+                box(0, 6.8, h - 1.75, 3, 0.5, 0.5).cut(axle(0.85, -2, 4, HINGE, h - 1)),
+                BLUE,
+                "object",
+            )
             self.add("plug", tube(4.25, 3.6, h - 4, 2), BLUE, "lid")
             self.add("keep_liner", cylinder(5.7, h - 4.15, 2.25), RED, "keep_moving")
 
@@ -295,6 +313,14 @@ class Cell:
         self.add(
             "slide_rail", box(0, 54, base + 137.6, 28, 12, 180, 2), NAVY, "carrier"
         )
+        # Brackets at both travel limits of a guided floating carriage.
+        for label, level in (("low", 94), ("high", 198)):
+            self.add(
+                "limit_" + label,
+                box(0, 43, base + level, 25, 10, 6, 1),
+                GOLD,
+                "carrier",
+            )
         self.add("guide", box(0, 41.25, base + 140, 32, 13.5, 86, 2), TEAL, "float")
         self.add(
             "EHMD_upper",
@@ -409,6 +435,3 @@ class Cell:
             asm.add(placed(p.shape, poses[p.group]), name=p.name, color=color)
         asm.export(str(path))
         return len(asm.objects) - 1
-
-
-IVORY = "dbe3ec"

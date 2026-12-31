@@ -108,6 +108,9 @@ def review(job):
         pos = c.transforms(**state)
         parts = {k: placed(obj, pos[k]) for k, obj in compounds.items()}
         strokes.append(c.flange + pos["carrier"][2, 3])
+        if not c.plate:
+            for key in ("keep_fixed", "keep_moving"):
+                measure(label + "station_to_" + key, parts["fixture"], parts[key])
         for tool in tools:
             for key in ("keep_fixed", "keep_moving", "fixture"):
                 if key in parts:
