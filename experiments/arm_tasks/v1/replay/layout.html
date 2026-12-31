@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>机械臂 P0 与 P1 | 九项接触仿真</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f9;color:#242633;font:17px/1.75 "PingFang SC","Noto Sans CJK SC",sans-serif}
+aside{position:fixed;inset:0 auto 0 0;width:212px;padding:32px 20px;border-right:1px solid #bdc1cd;background:#f5f6f9;z-index:2}
+small,figcaption,#read{font-size:14px;color:#565e72}a{color:#a6473b;text-decoration:none}aside a{display:block;margin:1em 0}
+main{margin-left:212px;padding:32px 5vw;max-width:1550px}h1,summary{font:600 26px/1.4 'Songti SC','Noto Serif CJK SC',serif}h1{font-size:48px;margin:4px 0 12px}
+p{max-width:42em;margin:0 0 1em}details{border-top:1px solid #bdc1cd;padding:16px 0;margin-bottom:1.5em}summary{cursor:pointer;margin-bottom:16px}
+button,select{background:#fff;color:#242633;border:1px solid #bdc1cd;border-radius:6px;padding:6px 12px;font:inherit;font-size:15px;cursor:pointer}
+button:hover,button:focus,select:focus{border-color:#a6473b}#play{background:#a6473b;color:white}button:disabled{opacity:.45}
+.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}#stage{height:clamp(370px,53vh,680px);position:relative;margin:14px 0;background:#e9edf3;border-radius:8px}
+canvas{display:block;width:100%;height:100%}figure{margin:0}#read{position:absolute;top:14px;left:16px;pointer-events:none}input{accent-color:#a6473b;flex:1;min-width:110px}
+#note{margin:.6em 0}#toggle{margin-bottom:18px}body.hide aside{width:66px;padding:25px 9px}body.hide main{margin-left:66px}body.hide nav{display:none}
+@media(max-width:760px){aside,body.hide aside{width:100%;bottom:auto;height:auto;border-right:none;border-bottom:1px solid #bdc1cd;padding:7px 12px;display:flex;align-items:center;gap:12px}
+nav{display:flex;gap:12px;font-size:14px}aside a,#toggle{margin:0}nav small{display:none}main,body.hide main{margin:0;padding:72px 14px 30px}h1{font-size:32px}summary{font-size:22px}body{font-size:16px}#stage{height:350px}details{scroll-margin-top:62px}#read{right:8px}}
+#read{background:#f5f6f9e8;border-radius:6px;padding:3px 10px}#stage{overflow:hidden}#note{min-height:1.75em}
+#measure{display:block;margin:0 0 .5em;color:#565e72;font-variant-numeric:tabular-nums}#count{font-variant-numeric:tabular-nums}
+@media(max-width:760px){#read{right:auto;font-size:12px}.controls{gap:6px}select,button{font-size:14px;padding:5px 7px}#step{min-width:78px}#count{font-size:12px}}
+</style>
+<aside><button id="toggle" aria-expanded="true">目录</button><nav><small>LABBENCH · ARM 02</small><a href="#view">三维回放</a><a href="#limits">适用范围</a><a href="#sources">来源</a></nav></aside>
+<main>
+<small>LabBench-HL　/　UR12e-1300　/　2027-01-01</small>
+<h1>六轴臂如何完成七项操作？</h1>
+<p>在九个独立的空件场景中，机械臂完成了跨台交接、换工具和设备操作。这里回放每个场景的标称运行，可跳至抓取、到位或释放时刻。</p>
+<details id="view" open><summary>机械臂与工件的接触过程</summary>
+<div class="controls"><select aria-label="操作场景" id="scenario">
+<option value="cross">P0　跨台搬运</option><option value="side">P0　侧面装卸</option><option value="change">P0　工具换装</option>
+<option value="drawer">P1　抽屉开合</option><option value="door">P1　仪器门开合</option><option value="screw">P1　旋盖往返</option>
+<option value="lid">P1　翻盖开合</option><option value="invert">P1　空件翻转</option><option value="rack">P1　多层架取放</option></select>
+<button id="wide">全景</button><button id="focus">跟随工件</button>
+<select id="event" aria-label="跳至检查点"><option>跳至检查点</option></select></div>
+<figure><div id="stage"><canvas aria-label="六轴臂在仿真工位上与空件或工具接触"></canvas><span id="read">读取标称运行记录…</span></div>
+<div class="controls"><button id="play" disabled>播放</button><input type="range" min="0" value="0" id="step" aria-label="仿真采样帧"><small id="count"></small>
+<select id="speed" aria-label="回放速度"><option value="1">1×</option><option value="2">2×</option><option value="4" selected>4×</option><option value="8">8×</option></select></div>
+<p id="note"></p><span id="measure"></span>
+<figcaption>橙色为工件、把手或可换指，深色标记帮助辨认方向。拖动旋转，滚轮或双指缩放。几何来自 <a href="rig.py">rig.py</a>，网格和虚线路径只供定位。按仿真时间回放，每 80 ms 采样一次，检查点显示最近帧。</figcaption></figure>
+</details>
+<details id="limits" open><summary>这些动作验证到了哪一步？</summary>
+<p>九个场景各有 10 次公开扰动复验，共完成 90 次。另做了 9 次半步长复查和 92 次故障拒绝或中止检查。各场景独立初始化，未做整线连续运行或实机测试。</p>
+<p>六个臂关节按轨迹运动，接触模型使用简化外壳。工具换装只检查对接、锁定跟随与归架。旋盖只检查受限行程，翻盖只检查回位。详见<a href="README.md#limits">验收边界</a>。</p></details>
+<details id="sources" open><summary>来源与数据</summary><p><a href="README.md">逐项报告</a> · <a href="PROTOCOL.md">验收预案</a> · <a href="dev2/rows.jsonl">标称及开发记录</a> · <a href="validation/rows.jsonl">公开复验</a> · <a href="replay/record.py">回放生成程序</a></p></details>
+</main>
+<script>/*APP*/</script>
+</html>
