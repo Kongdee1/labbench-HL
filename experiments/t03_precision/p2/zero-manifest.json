@@ -1,0 +1,36 @@
+{
+  "root": "zero-9662026a1b6b9d217c94c9911ebc5aef",
+  "test": {
+    "water": 5000,
+    "slow": 5000,
+    "beads": 5000,
+    "bursts": 5000,
+    "shift": 5000
+  },
+  "faults": {
+    "main": 200,
+    "both": 200,
+    "all": 5000,
+    "blank": 200,
+    "rim": 200,
+    "wrong": 200,
+    "bias5": 200,
+    "bias10": 200,
+    "bias20": 200,
+    "bias40": 200,
+    "bias80": 200,
+    "occluded": 200,
+    "scale": 200,
+    "all_beads": 200,
+    "late5": 200,
+    "late10": 200,
+    "late20": 200,
+    "late120": 5000
+  },
+  "arms": [
+    "vision",
+    "zero",
+    "guard"
+  ],
+  "freeze": "908ca6f94912a0327aca58c8eff0e5728eba73bf44a783a48ad45bb0a05011a5"
+}
