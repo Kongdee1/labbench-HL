@@ -32,7 +32,11 @@ def feedback(directory):
         if key not in packets:
             continue
         samples = packets[key]
-        moves = [item[1:4] for item in actions[key] for _ in range(item[0])]
+        if row["reason"] not in ("incomplete", "ok") or int(row["steps"]) == 1500:
+            samples = samples[:-1]  # Termination replaces the last packet.
+        if not samples:
+            continue
+        moves = [item[1:4] for item in actions[key] for _ in range(item[0])][:len(samples)]
         start = max((i for i in range(1,len(moves)) if moves[i][2] < .034 <= moves[i-1][2]), default=0)
         cmd = min(moves[start:], key=lambda a:a[2])
         data = [s for a,s in zip(moves[start:], samples[start:]) if a == cmd][-7:]
