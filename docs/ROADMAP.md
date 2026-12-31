@@ -4,7 +4,7 @@
 
 M0 和 M1 交付可验证的工作台。在[偏心抓取诊断](../experiments/grip_check/README.md)之后，T01-dev-1 已提供[独立评分及回放](../benchmark/README.md)，并完成[第五轮开发搜索](../experiments/t01_dev/2026-12-31-r5.md)。正式评估前仍需独立评审和匹配预算的基线。后续阶段按验收结果推进，尚未承诺日历日期。
 
-[当前待办](../TODO.md) · [阶段验收](#milestones) · [任务范围](#tasks) · [接触分支](#contact) · [来源](#sources)
+[当前待办](../TODO.md) · [阶段验收](#milestones) · [任务范围](#tasks) · [基础操作清单](OPERATIONS.md) · [接触分支](#contact) · [来源](#sources)
 
 <a id="milestones"></a>
 
@@ -27,11 +27,13 @@ M0 和 M1 交付可验证的工作台。在[偏心抓取诊断](../experiments/g
 | T01 | 抓取、分拣与放置 | [第三轮](../experiments/t01_validation/README.md)有独立视觉验证。[第五轮补充 v1](../experiments/t01_dev/r5/clean/selection.json)已冻结，仍需新样本验证 |
 | T02 | 精密插入与对接 | [接触分支](#contact)已测试方销对接。主线尚未合入 |
 | T03 | 自适应固液称量与交付 | [固定天平工作站](../experiments/t03_water/README.md)与[分配精度实验](../experiments/t03_precision/p4/README.md)分别验证。下一步统一交付判分，检验共同漂移 |
-| T04 | 混合与搅拌 | 规划。先定义混合程度如何观测、何时停止 |
-| T05 | 铰接物体操作 | [接触分支](#contact)已进行首轮翻盖机构几何检查。旋盖单独设计，尚未完成控制验收 |
-| T06 | 实验室重配置 | 规划。先定义工具换装、工位定位与重新标定 |
-| T07 | 浓度构建 | 规划。先约定净交付量、混合与浓度复核的接口 |
-| T08 | 自主实验 | 规划。先定义任务组合、资源调度和异常停止 |
+| T04 | 混合与搅拌 | 规划。先验证[往复与轨道振荡](OPERATIONS.md#mix)，再比较搅拌、摇摆和颠倒。分别评价轨迹、均匀程度和损失 |
+| T05 | 铰接物体操作 | [接触分支](#contact)已进行首轮翻盖机构几何检查。旋盖单独设计，尚未完成控制验收。后续扩展到[门、抽屉与锁扣](OPERATIONS.md#handling) |
+| T06 | 实验室重配置 | 规划。先为[跨区取放](OPERATIONS.md#handoff)定义工位位置和占用状态，再研究工具换装与重新标定 |
+| T07 | 浓度构建 | 规划。按[每个容器或孔位](OPERATIONS.md#transfer)核对净交付量、混匀程度与最终浓度 |
+| T08 | 自主实验 | 规划。用[模拟设备](OPERATIONS.md#instruments)验证接收、处理、检测、结果归属与中断恢复 |
+
+跨区取放复用 T01 的抓放能力和 T06 的工位信息。先在独立仿真场景验证指定位置的放置和取回，再逐步增加 T02 入口对接、T05 开合和 T08 设备交接。各阶段分别验收，原 T01-dev-1 保持不变。见[近期任务分工](../TODO.md#operations)。
 
 <a id="contact"></a>
 
@@ -58,4 +60,4 @@ git show 2bfa7fa:experiments/contact/v4/history/rev1.json
 
 ## 来源与版本说明
 
-[PROJECT_BRIEF.md 第 5、13、14 节](sources/PROJECT_BRIEF.md) 指定 M0、M1 和任务清单。M2 起的拆分为本次建议，须在开发前确定具体预算和协议。见 [BENCHMARK.md](BENCHMARK.md)。
+[PROJECT_BRIEF.md 第 5、13、14 节](sources/PROJECT_BRIEF.md) 指定 M0、M1 和任务清单。M2 起的拆分为本次建议，须在开发前确定具体预算和协议。见 [BENCHMARK.md](BENCHMARK.md)。后续操作分类的标准和仪器资料见 [OPERATIONS.md](OPERATIONS.md#sources)。
