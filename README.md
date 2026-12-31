@@ -4,7 +4,7 @@
 
 换一台秤、改变工位布局，原来的程序还能做对吗？LabBench-HL 用随机仿真研究这个问题。这里的启发式学习（HL）以可读的控制程序为模型。编程代理根据失败记录改进控制程序，运行时机器人只读取允许的传感器信号。程序冻结后，由独立评估者检查结果。各环节目前分开验证，尚未完成整站联调或实物实验。
 
-[场景](#watch) · [任务拆分](#tasks) · [称量之后](#operations) · [基础操作清单](docs/OPERATIONS.md) · [当前进度](#now) · [待办清单](TODO.md) · [初始化](#start) · [目录说明](#docs)
+[场景](#watch) · [任务拆分](#tasks) · [称量之后](#operations) · [基础操作清单](docs/OPERATIONS.md) · [多层实验室](#architecture) · [当前进度](#now) · [待办清单](TODO.md) · [初始化](#start) · [目录说明](#docs)
 
 <a id="watch"></a>
 <a id="先看一次称量决策"></a>
@@ -52,6 +52,16 @@
 | [处理与检测](docs/OPERATIONS.md#instruments) | 控温、等待、离心、过滤、磁分离、读板、成像 | 区分设备已接收和已完成，结果能追溯到样品与孔位 |
 
 以上是研究计划。[完整操作清单与调研依据](docs/OPERATIONS.md) · [近期仿真待办](TODO.md#operations) · [T01–T08 路线图](docs/ROADMAP.md#tasks)
+
+<a id="architecture"></a>
+
+## 多张实验台如何组成一座实验室？
+
+设想上层正在混匀，下层正在称量。容器随托盘在格架间移动，升降车负责换层，各工位的工具只在本地操作。供水和废液分开管理。如果下层杯子倾倒，哪些工位需要停？如果杯子已送到上层却没收到回执，谁能移动它？
+
+[切换 6 个交接步骤和 6 个异常案例](docs/architecture/index.html) · [多层空间、跨层取液与故障恢复设计](docs/architecture/README.md) · [原型验证计划](TODO.md#architecture)
+
+这是面向机器人重新设计空间的方案。交互图展示建议的处置规则，尚未验证整站物理行为。
 
 <a id="now"></a>
 

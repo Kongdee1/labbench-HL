@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>多层实验室 · 容器交接与异常处置</title>
+<style>
+:root{--bg:#F5F6F9;--ink:#242633;--note:#565E72;--rule:#BDC1CD;--key:#A6473B;--serif:"Songti SC","Source Han Serif SC",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "PingFang SC","Source Han Sans SC",sans-serif}
+button,a{color:var(--key);cursor:pointer;text-underline-offset:.2em}
+button{background:transparent;color:var(--note);font:inherit;font-size:15px;padding:5px 12px;border:1px solid var(--rule);border-radius:6px}
+button:hover{border-color:var(--key)}
+button[aria-pressed=true]{background:var(--key);color:white;border-color:var(--key)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--key);outline-offset:3px}
+#menu{position:fixed;top:16px;left:16px;z-index:3;background:var(--bg)}
+nav{position:fixed;inset:0 auto 0 0;width:208px;padding:89px 20px 30px;background:var(--bg);border-right:1px solid var(--rule);z-index:2;overflow:auto}
+nav a{display:block;padding:12px 0;text-decoration:none;color:var(--note);border-bottom:1px solid var(--rule);font-size:15px}
+nav a:hover{color:var(--key)}
+main{margin-left:208px;padding:38px 5vw 80px}
+nav[hidden]+main{margin-left:0}
+article{margin:auto;max-width:1040px}
+header small,figcaption,footer,.meta{font-size:14px;color:var(--note)}
+header small{letter-spacing:1.4px}
+h1,summary{font:600 48px/1.32 var(--serif)}
+h1{margin:12px 0}
+p{max-width:42em;margin:.55em 0 1.1em}
+details{border-top:1px solid var(--rule);padding:20px 0 24px;scroll-margin-top:60px}
+summary{font-size:26px;cursor:pointer}
+summary::marker{font-size:.63em;color:var(--key)}
+[open] summary{margin-bottom:18px}
+.controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0}
+.controls span{font-size:14px;color:var(--note);min-width:64px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 236px;align-items:start;gap:16px;margin:18px 0 12px}
+figure{margin:0}
+@media(max-width:1110px){.stage{display:block}#status{margin-top:12px}}
+svg{display:block;width:100%;height:auto;background:white;border:1px solid var(--rule);border-radius:8px}
+svg text{fill:var(--ink);font-size:17px}
+svg .fine{fill:var(--note);font-size:15px}
+.frame{fill:var(--bg);stroke:var(--rule);stroke-width:1.5}
+.machine{fill:white;stroke:var(--note);stroke-width:2;stroke-linejoin:round}
+.rail{fill:none;stroke:var(--rule);stroke-width:5}
+.active{fill:#A6473B0C;stroke:var(--key);stroke-width:2}
+.blocked{fill:url(#hatch);stroke:var(--key);stroke-width:2}
+figcaption{margin:6px 0}
+#status{padding:8px 16px;border-left:3px solid var(--key)}
+#status strong{font-weight:600}
+#status p{margin:.25em 0}
+ul{padding-left:1.2em;max-width:44em}
+li{margin-bottom:10px}
+footer{border-top:1px solid var(--rule);padding-top:20px}
+@media(max-width:940px){main{margin:0;padding:68px 4vw}body::before{content:"";position:fixed;inset:0 0 auto;height:60px;background:var(--bg);z-index:1;border-bottom:1px solid var(--rule)}#menu{top:10px}nav{box-shadow:8px 0 30px #24263312}}
+@media(max-width:650px){body{font-size:16px}h1{font-size:32px}summary{font-size:22px}.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.controls span{grid-column:1/-1}button{font-size:14px;padding:5px 9px}svg .fine{display:none}svg text{font-size:24px}figcaption{font-size:14px}}
+</style>
+</head>
+<body>
+<button id="menu" aria-controls="toc" aria-expanded="true">收起目录</button>
+<nav id="toc" aria-label="页面目录">
+<a href="#flow">01　跨层交接</a>
+<a href="#tool">02　取液与多头</a>
+<a href="#limits">03　隔离和复位</a>
+<a href="#refs">04　方案与来源</a>
+</nav>
+<main><article>
+<header>
+<small>LABBENCH-HL　/　空间方案 01</small>
+<h1>一只杯子怎么换层？</h1>
+<p>容器随底托移动，工具留在工位。以编号 07 的带盖杯从二层称量位送到三层混匀位为例，选择交接步骤或异常，查看谁能移动它、哪些区域需要停止。</p>
+</header>
+<details id="flow" open>
+<summary>跨层交接与故障处置</summary>
+<div class="controls" id="steps" role="group" aria-label="正常交接"><span>正常交接</span>
+<button>① 预留</button><button>② 取出</button><button>③ 升层</button><button>④ 放置</button><button>⑤ 接收</button><button>⑥ 取回</button></div>
+<div class="controls" id="faults" role="group" aria-label="独立异常案例"><span>异常案例</span>
+<button>容器倾倒</button><button>伸叉卡住</button><button>回执丢失</button><button>供水中断</button><button>废液已满</button><button>双头争位</button></div>
+<div class="stage">
+<figure>
+<svg viewBox="0 0 840 425" role="img" aria-labelledby="title desc">
+<title id="title">三层实验室正面剖面示意</title>
+<desc id="desc">左边为格架，中间为共用升降通道，右边是混匀、称量和暂存位，最右侧示意彼此独立的供水和回收接口。</desc>
+<defs>
+<pattern id="hatch" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)"><rect width="10" height="10" fill="#fff"/><path d="M 0 0 V10" stroke="#A6473B" stroke-opacity=".25" stroke-width="4"/></pattern>
+<g id="bottle" class="machine">
+<path d="M-10 0V-33L-5-39V-47H5V-39L10-33V0Z"/><path d="M-7-48H7M-10-18H10"/>
+</g>
+<g id="flat" class="machine"><path d="M-36-6H36V0H-36Z"/><path d="M-24 0V4M24 0V4"/></g>
+</defs>
+<g text-anchor="middle">
+<text x="159" y="32">多层格架</text><text x="360" y="32">升降车</text><text x="566" y="32">独立操作舱</text><text x="758" y="32">设施接口</text>
+<text x="27" y="113">3F</text><text x="27" y="230">2F</text><text x="27" y="350">1F</text>
+</g>
+<g class="frame">
+<rect x="54" y="51" width="212" height="109"/><rect x="54" y="169" width="212" height="109"/><rect x="54" y="287" width="212" height="109"/>
+<rect id="lift" x="277" y="51" width="164" height="345"/>
+<rect id="b" x="452" y="51" width="225" height="109"/><rect id="a" x="452" y="169" width="225" height="109"/>
+<rect id="q" x="452" y="287" width="225" height="109"/>
+<rect id="water" x="693" y="51" width="132" height="149"/><rect id="waste" x="693" y="223" width="132" height="173"/>
+</g>
+<g class="rail"><path d="M54 160H266M54 278H266M54 396H266M452 160H677M452 278H677M452 396H677M298 54V394M420 54V394"/></g>
+<text x="70" y="82">备料</text><text x="70" y="201">高瓶</text><text x="70" y="319">空托</text>
+<use href="#bottle" x="90" y="145"/><use href="#bottle" x="128" y="145"/><use href="#bottle" x="166" y="145"/><use href="#bottle" x="204" y="145"/>
+<g transform="translate(169 263) scale(1.5 1.65)"><use href="#bottle"/></g><g transform="translate(221 263) scale(1.5 1.65)"><use href="#bottle"/></g>
+<use href="#flat" x="113" y="375"/><use href="#flat" x="113" y="361"/><use href="#flat" x="207" y="375"/>
+<g class="machine">
+<path d="M70 147H247V155H70ZM70 265H247V273H70ZM70 381H247V390H70Z"/>
+<path d="M465 132H570V141H465ZM479 141L490 154M547 141L558 154M479 154L490 141M547 154L558 141"/>
+<path d="M465 250H570V258H465ZM478 258H557V273H478Z"/>
+<path d="M624 181H657V204H624ZM636 204V228L641 239L645 228V204"/>
+<path d="M468 360V382H656V360H648V374H476V360Z"/>
+<path d="M730 118V155H786V118M751 118V105H766V118M722 118H794M743 134H775"/>
+<path d="M718 306V367H752V306ZM765 306V367H799V306ZM726 306V299H744V306M773 306V299H791V306"/>
+</g>
+<text x="588" y="87">B 混匀</text><text class="fine" x="587" y="116">独立支承</text>
+<text x="544" y="198">A 称量</text><text class="fine" x="613" y="263">取液头</text>
+<text x="468" y="319">待核暂存</text><text class="fine" x="468" y="347">只接收无泄漏托盘</text>
+<g text-anchor="middle"><text x="758" y="85">纯水</text><text class="fine" x="758" y="182">逐点计量</text><text x="758" y="258">废液</text><text class="fine" x="758" y="282">分类收集</text></g>
+<path d="M675 187H707V138H730" stroke="#565E72" stroke-width="2" fill="none"/>
+<path d="M675 252H703V288H734V299" stroke="#565E72" stroke-width="2" stroke-dasharray="5 3" fill="none"/>
+<g id="car" class="machine"><path d="M289 0H429V12H289ZM310 12L330 23H389L410 12"/><rect x="340" y="13" width="38" height="12" rx="4"/></g>
+<path id="fork" d="M359 245H517" stroke="#A6473B" stroke-width="5" visibility="hidden"/>
+<g id="tray"><use href="#flat"/><g id="cup"><path d="M-17-47H17L15-7H-15Z" fill="#fff" stroke="#A6473B" stroke-width="2"/><path d="M-20-50H20" stroke="#A6473B" stroke-width="6"/><text x="0" y="-18" style="fill:#A6473B;font-size:18px" text-anchor="middle">07</text></g></g>
+</svg>
+<figcaption>图 1　正面示意，未按比例。红框标出当前涉及区域，斜纹表示限制进入或使用。每个按钮展示独立的设计情景，未运行物理仿真。</figcaption>
+</figure>
+<div id="status" aria-live="polite"><strong id="heading"></strong><p id="decision"></p><p class="meta" id="condition"></p></div>
+</div>
+</details>
+<details id="tool" open><summary>各层取液和多头并行</summary>
+<p>低频小瓶整托送到 A，在上方无遮挡处核对瓶口和液面。高频访问的层可比较抽拉式托盘和本层取液头。纯水由独立接口送至用水点，各层分别确认交付量。</p>
+<p>上层 B 混匀时，下层 A 可以准备下一件。若振动影响天平，读数时段暂停振源或等待稳定。不同工具进入同一格之前必须先取得该格操作权。</p>
+</details>
+<details id="limits"><summary>倾倒后为什么不直接扶起？</summary>
+<p>容器姿态恢复以后，剩余量、泄漏范围和去向仍然未知。先保留现场与记录，限制相关工位、下层和共享通道。范围无法确认时扩大停机。授权人员确认清场和物料处置后，才可恢复相关任务。</p>
+<p>一层的独立承接和传感器覆盖都要验证。图中的暂存位只接收无外泄风险的待核容器。现场互锁与停止由独立系统负责。</p>
+</details>
+<details id="refs"><summary>方案与资料来源</summary>
+<p>图示为 LabBench-HL 的设计假设。参阅<a href="README.md">完整方案和对照试验</a>及<a href="../../TODO.md#architecture">待办清单</a>。</p>
+<ul>
+<li>立体工位参考 <a href="https://apps.thermofisher.com/apps/lahr/LA_Online_Help_Resource/en-us/Content/Topics/Platforms/inSPIRE/%28General%29/ISPR%20about.htm">Thermo Fisher inSPIRE</a> 和 <a href="https://www.automata.tech/linq/bench">Automata LINQ</a>。</li>
+<li>并行操作和液体模块参考 <a href="https://lifesciences.tecan.com/fluent-laboratory-automation-workstation">Tecan Fluent</a> 与 <a href="https://www.hamiltoncompany.com/other-robotics/liquid-dispenser-module">Hamilton Liquid Dispenser Module</a>。</li>
+<li>泄漏承接与分类收集参考 <a href="https://www.lehman.edu/administration/environmental-health-safety/hazardous-waste-regulated-waste/hazardous-waste-training-notes/">Lehman College 废弃物管理说明</a>。</li>
+</ul></details>
+<footer>LabBench-HL　·　2026-12-31　·　概念设计，实物接入需另行审查</footer>
+</article></main>
+<script>
+const byId = id => document.getElementById(id);
+const narrow = matchMedia('(max-width: 940px)');
+function setMenu(open) {
+  byId('toc').hidden = !open;
+  byId('menu').textContent = open ? '收起目录' : '展开目录';
+  byId('menu').setAttribute('aria-expanded', String(open));
+}
+setMenu(!narrow.matches);
+narrow.onchange = () => setMenu(!narrow.matches);
+byId('menu').onclick = () => setMenu(byId('toc').hidden);
+function reveal(hash) {
+  const section = byId(hash.slice(1));
+  if (section && section.tagName === 'DETAILS') section.open = true;
+}
+document.querySelectorAll('nav a').forEach(a => a.onclick = () => {
+  reveal(a.hash);
+  if (narrow.matches) setMenu(false);
+});
+reveal(location.hash);
+window.onhashchange = () => reveal(location.hash);
+// 每个画面都是独立的规则示例，坐标以示意图为准。
+const scenes = [
+  ['a',2,'a lift b','','A 持有 07 · 目的地已预留','确认三层 B 空闲、净高足够，升降车与通道都已预留。','只有 A 的工具退出，搬运叉才能进入。'],
+  ['car',2,'a lift','','升降车持有 07 · 位于二层','核对容器和底托，确认车上支撑可靠，A 无遗留物。','伸叉完全收回并锁定后才允许升层。'],
+  ['car',3,'lift b','','升降车持有 07 · 到达三层','复核层号和 B 的占用状态。相邻空格不能代替指定目的地。','B 的工具退出、入口开放后才允许送入。'],
+  ['b',3,'lift b','','B 已支撑 07 · 交接未完成','容器已放下，升降车仍保留操作权。B 核对身份、落座和姿态。','伸叉退出、两端记录一致后，B 才能接手。'],
+  ['b',3,'b','','B 接收 07 · 升降车可离开','第一版跨层放置到此结束。接收回执只证明容器已交接。','另行验证设备是否完成处理，以及是否允许取回。'],
+  ['car',3,'lift b','','升降车重新持有 07 · 回程另计','假设 B 已允许取回、A 已重新预留。升降车从 B 接回同一件。','回到 A 仍需单独核对落座和释放。不能仅凭最终位置判定往返成功。'],
+  ['a',2,'','a q water lift b waste','A 疑似泄漏 · 停止整组派发','示例假设泄漏边界未知。停止相关运动与供液，封锁共用通道、下层及关联设施。保持现场，不将杯子移到暂存位。','确认影响范围、清场、剩余量与物料去向后，由授权人员决定复位或作废。'],
+  ['a',2,'','a lift','支撑不明 · 冻结 A 与升降车','伸叉卡在 A 的入口。保持防坠约束，禁止强拉、松开或跨层。','查清两侧实际支撑和姿态，退路确认前不自动回零。'],
+  ['b',3,'','lift b','B 有容器 · 操作权待核','接收回执未到。保留原动作号和占位，查询两端记录、容器身份与伸叉状态。','不能把超时当成空位。只有状态唯一时才能接续，禁止重复送入。'],
+  ['a',2,'','a water','供水不可用 · 暂停需水动作','保留已交付量和未结请求。B 只有在确认物理隔离且无需供水时才可继续。','恢复后逐点核对实际交付量和可用信号，不补发整笔请求。'],
+  ['a',2,'','a waste','废液容量不足 · 暂停相关任务','不再接收依赖该收集端的新任务，保留未结预留量。不能自动改送其他类别的接收端。','授权维护后重新核对接收端身份、剩余容量和传感器。'],
+  ['a',2,'a','lift','取液头占用 A · 搬运叉等待','同一格只允许一个工具进入。这里假设升降车正在等候，尚未伸叉。','确认工具退出和工作区释放后再派发。若共享振动影响称量，还需等待稳定。']
+];
+const buttons = [...document.querySelectorAll('.controls button')];
+function show(i) {
+  const [where,floor,active,blocked,title,text,condition]=scenes[i];
+  buttons.forEach((button,j) => button.setAttribute('aria-pressed',String(j===i)));
+  document.querySelectorAll('.frame rect').forEach(r => {
+    r.setAttribute('class', r.id && blocked.split(' ').includes(r.id) ? 'blocked' :
+      r.id && active.split(' ').includes(r.id) ? 'active' : '');
+  });
+  const y = floor === 2 ? 250 : 132;
+  byId('car').setAttribute('transform','translate(0 '+y+')');
+  byId('tray').setAttribute('transform','translate('+(where==='car'?359:517)+' '+y+')');
+  byId('cup').setAttribute('transform',i===6?'translate(-32 -24) rotate(90)':'');
+  byId('fork').setAttribute('visibility',i===7?'visible':'hidden');
+  byId('heading').textContent=title;
+  byId('decision').textContent=text;
+  byId('condition').textContent=condition;
+}
+buttons.forEach((button,i) => button.onclick=()=>show(i));
+show(0);
+</script>
+</body>
+</html>
