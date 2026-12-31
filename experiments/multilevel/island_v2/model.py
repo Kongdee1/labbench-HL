@@ -110,7 +110,7 @@ def build(order, mu, dt, obstacle=False):
         [box("B.connector", L["connector"][:3], L["connector"][3:]), cylinder("B.nozzle", *L["nozzle"])]
     )
     if obstacle:
-        xml.append(box("obstruction", [0, 40, -585], [70, 60, 12]))
+        xml.append(box("obstruction", L["probe"][:3], L["probe"][3:]))
     for seat in "ABC":
         x, z = L[seat]
         w, h, d = L["trackSize"]

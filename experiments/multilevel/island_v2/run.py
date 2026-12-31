@@ -106,7 +106,13 @@ def solve(q, mu, dt, obstacle=False):
             if tag is None:
                 key = names[a] + " / " + names[b]
                 if key not in collisions:
-                    collisions[key] = dict(pair=key, t=k * dt, step=q["pieces"][seg[k]]["name"])
+                    collisions[key] = dict(
+                        pair=key,
+                        t=k * dt,
+                        step=q["pieces"][seg[k]]["name"],
+                        pos=(con[j].pos * 1000).tolist(),
+                        overlap=-1000 * con[j].dist,
+                    )
                 continue
             if addr < 0 or forces[addr] <= 0:
                 continue
@@ -128,7 +134,22 @@ def solve(q, mu, dt, obstacle=False):
         if collisions and obstacle:
             break
     if obstacle:
-        return dict(id=q["id"], f=q["f"], dt=dt, mu=mu, contacts=list(collisions.values()), end=k * dt)
+        end = k + 1
+        angle = tilt(pose[:end, 20:24])
+        offset = 1000 * np.linalg.norm(pose[:end, [10, 12]] - pose[:end, [17, 19]], axis=1)
+        record = dict(
+            id=q["id"],
+            f=q["f"],
+            dt=dt,
+            mu=mu,
+            contacts=list(collisions.values()),
+            end=k * dt,
+            stepCount=end,
+            peakHook=touch[:end, :2].max(),
+            maxTilt=angle.max(),
+            maxOffset=offset.max(),
+        )
+        return record, encode(ts[:end], seg[:end], pose[:end], touch[:end], angle, offset, dt)
     return evaluate(q, mu, dt, ts, seg, pose, touch, peak, m, list(collisions.values()), d.warning.number)
 
 

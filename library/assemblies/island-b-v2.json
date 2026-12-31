@@ -34,7 +34,7 @@
     "forceLimitPerFingerN": 18,
     "carryBottom": 218,
     "openHalf": 88,
-    "closedHalf": 64.8,
+    "closedHalf": 66,
     "reference": 176,
     "takeup": 2,
     "tipAcceleration": 1100
@@ -211,6 +211,14 @@
       66,
       46,
       62
+    ],
+    "probe": [
+      0,
+      40,
+      -585,
+      70,
+      60,
+      12
     ]
   },
   "service": {

@@ -173,6 +173,9 @@ def main():
                 flush=True,
             )
         probes = list(pool.map(execute, [(q, 0.15, 0.001, True) for q in orders if q["f"] == 4]))
+    probes, blocked = zip(*probes)
+    write("blocked.json", blocked)
+    metadata["blockedSHA256"] = hashlib.sha256((HERE / "blocked.json").read_bytes()).hexdigest()
     assert inputs == {p: hashlib.sha256((HERE / p).read_bytes()).hexdigest() for p in INPUTS}
     metrics = summary(runs)
     metrics["comparison"] = compare(runs[:15])
