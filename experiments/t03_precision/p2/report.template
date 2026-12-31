@@ -1,0 +1,152 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LabBench-HL | 间歇给料与视觉复核 · T03-P2.1 验收报告</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#F5F6F9;--ink:#242633;--dim:#565E72;--line:#BDC1CD;--red:#A6473B}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.75 "PingFang SC","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,summary{font-family:"Songti SC","Noto Serif CJK SC",serif;font-weight:600;line-height:1.3}
+h1{font-size:48px;margin:25px 0 18px;letter-spacing:-1px}h2,summary{font-size:26px;margin:0 0 22px}h3{font-size:21px;margin:32px 0 12px}
+p{margin:0 0 1em}a{color:var(--red);text-underline-offset:4px;text-decoration-thickness:1px}strong{font-weight:600}
+main{max-width:806px;margin:0 auto;padding:50px 48px 90px}body:not(.hide){padding-left:232px}
+aside{position:fixed;left:0;top:0;width:232px;bottom:0;padding:54px 22px;border-right:1px solid var(--line);background:var(--paper);z-index:3}
+aside a{display:block;text-decoration:none;color:var(--dim);font-size:14px;padding:13px 0;border-bottom:1px solid var(--line)}
+aside a:hover,aside a.active{color:var(--red)}aside small{display:block;color:var(--dim);margin-bottom:32px}
+.hide aside{display:none}button,select{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:7px 10px;font:inherit;cursor:pointer}button:hover,select:hover{border-color:var(--red)}
+#menu{position:fixed;top:10px;left:18px;z-index:4;font-size:13px}
+.eyebrow{color:var(--red);font:600 13px/1.6 Menlo,monospace;letter-spacing:1.4px;text-transform:uppercase}
+.kicker{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:0 0 14px;margin:0 0 22px;color:var(--dim);font:13px/1.6 Menlo,monospace}
+.kicker b{color:var(--red)}
+section{scroll-margin:24px;margin-bottom:65px}summary{cursor:pointer;display:flex;justify-content:space-between;gap:10px}summary::after{content:"+";color:var(--red)}details[open]>summary::after{content:"−"}summary::-webkit-details-marker{display:none}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;margin:22px 0;gap:14px}
+.cards strong{display:block;font-size:31px;letter-spacing:-1.3px;line-height:1.45}.cards span,.note,figcaption,.source{color:var(--dim);font-size:14px;line-height:1.65}
+figure{margin:18px 0}figcaption,.source{margin:9px 0 17px}.scroll{overflow:auto}table{width:100%;font-size:15px;line-height:1.55;border-collapse:collapse;white-space:nowrap}
+td,th{text-align:right;padding:8px 5px;border-bottom:1px solid var(--line)}th{font-weight:550;background:#e9ebf1}td:first-child,th:first-child{text-align:left}td:last-child,th:last-child{padding-right:10px}
+tr.focus{color:var(--red);font-weight:600}em{font-style:normal;color:var(--red);font-weight:600}
+svg{display:block;width:100%;height:auto}
+.call{border-left:3px solid var(--red);padding-left:16px;margin:20px 0}
+.step{display:flex;gap:12px;font-size:15px;align-items:center;flex-wrap:wrap;margin:15px 0}
+.paperlinks{display:none}#history{display:flex;gap:3px;list-style:none;margin:12px 0 16px;padding:0}#history li{flex:1;min-width:0;padding:5px 0;border-top:2px solid var(--line);text-align:center;font-size:12px;color:var(--dim)}
+#history li.selected{color:var(--red);border-top-color:var(--red);font-weight:600}
+input{flex:1;min-width:70px;accent-color:var(--red)}.screen{display:grid;grid-template-columns:228px 1fr;align-items:center;gap:18px;margin:14px 0}.screen img{width:100%;image-rendering:pixelated}
+#log{font-size:15px}#log div{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid var(--line)}
+#log b{font-family:Menlo,monospace;font-weight:500}
+code{font: .88em Menlo,monospace;overflow-wrap:anywhere}
+@media(max-width:950px){body:not(.hide){padding-left:0}main{padding:58px 22px 50px}aside{box-shadow:4px 0 50px #24263324}}
+@media(max-width:600px){body{font-size:16px}h1{font-size:32px}summary,h2{font-size:22px}h3{font-size:19px}.cards{grid-template-columns:1fr 1fr}.cards strong{font-size:23px}.screen{grid-template-columns:1fr}.screen img{max-width:228px}table{font-size:13px}.kicker{font-size:11px}.eyebrow{font-size:11px}#example{max-width:100%}figure .scroll svg{min-width:545px}}
+@page{size:A4;margin:18mm 19mm 18mm;@bottom-left{content:"LABBENCH-HL    /    T03-P2                                           2026.12.31";font:9pt Menlo;color:#565E72}@bottom-right{content:counter(page)"   /   "counter(pages);font:9pt Menlo;color:#565E72}}
+@media print{.paperlinks{display:block}#history li{font-size:9pt}
+html,body{background:white;font-size:11pt;line-height:1.65;-webkit-print-color-adjust:exact}body:not(.hide){padding:0}
+main{padding:0;max-width:none}aside,#menu,.step,.webonly,summary::after{display:none!important}
+section{margin:0;break-before:page}section:first-child{break-before:auto}
+summary,h2{font-size:16pt;margin:0 0 12pt}h1{font-size:24pt;margin:16pt 0 12pt}h3{font-size:14pt;margin:16pt 0 7pt}
+.kicker{font-size:9pt;margin:0 0 12pt;padding-bottom:8pt}.eyebrow{font-size:9pt}
+.cards{padding:9pt 0;margin:12pt 0}.cards strong{font-size:21pt}.cards span,figcaption,.source,.note{font-size:9pt}
+figcaption,.source{margin:6pt 0 11pt}figure{margin:10pt 0}.call{margin:11pt 0}table,#log{font-size:10pt}td,th{padding:5pt 4pt}.scroll{overflow:visible}a{color:var(--red)}.screen{grid-template-columns:174px 1fr;margin:11pt 0}p{margin:0 0 9pt}}
+aside{overflow:auto}.duo{display:grid;grid-template-columns:96px 152px 1fr;align-items:center;gap:24px;margin:24px 0}.duo img{width:100%;height:auto;image-rendering:pixelated}.duo div{text-align:center}.duo .note{display:block}
+#log div{align-items:baseline;gap:8px;text-align:left}#log b{text-align:right;white-space:nowrap}
+#history li{line-height:1.45}#log div:last-child{color:var(--red)}.toc{font-size:14px;display:flex;gap:15px;flex-wrap:wrap;margin:16px 0 28px}
+@media(max-width:670px){.duo{grid-template-columns:80px 135px;justify-content:center;gap:12px 30px}#log{grid-column:1/-1;min-width:285px;justify-self:center}.toc{gap:8px}#history li{font-size:10px}}
+@media print{body{line-height:1.75}.duo{margin:14px 0}.toc{font-size:9pt;margin:9pt 0 16pt}.duo .note{font-size:9pt}.scroll table{line-height:1.45}td,th{padding:4.5pt 4pt}.screenonly{display:none}p{orphans:2;widows:2}}
+</style>
+<body><button id="menu" aria-expanded="true">收起目录</button>
+<aside><div class="eyebrow">LABBENCH-HL</div><small>称量与分配 · T03-P2.1</small>
+<a href="#result">01　五组验收</a><a href="#feed">02　间歇给料</a><a href="#image">03　双画面回放</a><a href="#drift">04　三路同时偏高</a><a href="#audit">05　复现与来源</a>
+</aside>
+<main>
+<section id="result">
+<div class="kicker"><b>LABBENCH-HL　/　T03-P2.1</b><span>2026.12.31　·　仿真研究报告</span></div>
+<h1>间歇颗粒称量达标，<br>杯侧视觉拦下大幅偏差</h1>
+<p>在固定烧杯和天平的仿真中，新程序对间歇出料颗粒的合格率达到 <strong>99.96%</strong>。水样出料后三路仪表同时偏高 120 mg 时，视觉复核拒绝了全部 5,000 次。迟发的 5 和 10 mg 偏差仍会导致误放行。</p>
+<nav class="toc"><a href="#result">五组验收</a><a href="#feed">间歇给料</a><a href="#image">双画面回放</a><a href="#drift">共偏故障</a><a href="#audit">复现与来源</a></nav>
+<details open><summary>五组的置信下界都超过了 99%</summary>
+<div class="cards"><div><strong>24,998</strong><span>合格次数 / 25,000 次</span></div><div><strong>99.8320%</strong><span>间歇组的单侧 99% 下界</span></div><div><strong>0.274 mg</strong><span>全部试次的平均绝对误差</span></div></div>
+@@main@@
+<p class="source">表 1　每组 5,000 次，均为 P2.1 新场景。误差按杯内最终质量计算，包含失败。P95 表示 95% 试次的绝对误差不超过该值。见<a href="validation/test.csv.gz">逐次记录</a>和<a href="zero-metrics.json">统计表</a>。</p>
+<h3>怎样才算一次合格交付</h3>
+<p>目标随机取 500、1,000 或 2,000 mg，允许误差分别为 ±1、±2 或 ±4 mg。容器、落点、稳定读数与杯内质量都要通过独立审核，程序还须明确放行。60 秒内最多给料 8 次，水样允许回吸至废液缸一次。拒绝和超限都计失败。</p>
+<p class="note">沿用<a href="../analyze.py">原统计方法</a>，每组算单侧 99% Clopper–Pearson 精确下界，五组同时覆盖率至少 95%。每组至少需 4,967 次合格。实验从工具已装料、空杯已去皮开始，结论限于这一段合成仿真。</p>
+</details></section>
+<section id="feed"><div class="kicker"><b>02　/　控制策略</b><span>配对比较　·　±0.2%</span></div>
+<details open><summary>给料改进挽回了 37 次间歇颗粒交付</summary>
+<p>颗粒偶尔堵住出口，下一次脉冲又可能多落几粒。旧程序在接近目标时仍可能加得过多，随后拒绝交付。新版依据稳定读数的增量估计实际出料比例，跳过近乎空打的脉冲，在末段减小补加量。</p>
+<p>接近目标时，程序尝试为额外落料留出 0.35 mg，同时保留至少 45% 的剩余补加量作为下限。已给料七次后，允许在容差内提前结束，并向内留出 0.20 mg 的读数余量。审核仍按原容差执行。</p>
+<h3>同一批场景里，哪项改动起了作用</h3>
+@@paired@@
+<p class="source">表 2　<a href="archive/test.csv.gz">P2 主试验</a>的间歇组，每种方法各 5,000 次。三种方法遇到相同的出料扰动。A4 是<a href="../a4.py">旧控制程序</a>。本表与第 1 页使用不同的随机场景。</p>
+<p>旧版通过的 4,955 次全部保留。旧版拒绝的 37 次，杯内质量其实都已达标。新程序在这些场景中全部合格，另有 8 次两版均用尽次数。加上视觉后，主试验五组的 25,000 条动作序列均未改变。</p>
+<div class="call">交付率提高伴随精度取舍。间歇组平均绝对误差从 0.248 增至 0.359 mg，平均偏差从 −0.168 变成 −0.316 mg，成品更常略低于目标。两版均未在主试验误放行。</div>
+<h3>两次未交付，杯内还差多少</h3>
+<p>追加的 P2.1 验证重新抽样，配对的两版在间歇组均通过 4,998 次。两次失败的目标均为 500 mg，第九次加料请求均被拒绝。场景 1033 差 0.897 mg，杯内已达标但程序没有放行。场景 1605 多次未出料，最终差 31.288 mg。</p>
+<p class="note">P2.1 中，空杯检查让全组平均时间从 14.78 增至 16.22 秒。流量突变组出现 24 次不必要回吸，均在杯内质量尚未超过上限时移出了水。见<a href="zero-metrics.json">配对统计</a>和<a href="zero-examples.json">失败帧</a>。</p>
+</details></section>
+<section id="image"><div class="kicker"><b>03　/　视觉计量</b><span>双路 RGB　·　按动作回放</span></div>
+<details open><summary>三块表读数相近，杯里有多少</summary>
+<p>主秤、复核秤和工具净失重可以一起读高。侧面相机另看杯中料面，按体积估算质量。水样与仪表中位数相差超过 14 mg、颗粒超过 45 mg，程序就停止操作。看不清刻度或料面时也拒绝继续。</p>
+<figure>
+<div class="step"><select aria-label="选择回放场景" id="example"></select><button id="prev">上一步</button><button id="next">下一步</button></div>
+<div class="step"><input id="seek" aria-label="决策帧" type="range" min="0" step="1"><span id="counter"></span></div>
+<div class="duo">
+<div><img id="side" alt="独立的侧面相机图像，显示杯壁两枚刻度标志及料面"><span class="note">杯侧视图</span></div>
+<div><img id="rgb" alt="三路仪表，依次为主秤、复核秤、工具净失重"><span class="note">三路仪表 · 0.1 mg</span></div>
+<div id="log" aria-live="polite"></div>
+</div>
+<ol id="history"></ol><figcaption id="caption"></figcaption>
+</figure>
+<p>两枚红色标记对应 0 和 3 mL。程序在 96 × 240 像素的图像中取 56 列，平均料面高度，按水样 1.00、颗粒 0.80 g/mL 换算。程序根据目标、材料、76 × 60 的仪表图和历史响应决定给料量，侧视图负责核对。</p>
+@@camera@@
+<p class="source">表 3　<a href="zero-metrics.json">P2.1 全部终帧</a>的视觉估计与杯内账本比较，单位为 mg。相机精度不足以单独判断 ±0.2% 是否达标。图像出自<a href="optics.py">合成相机</a>和<a href="../plant.py">仪表模拟器</a>，按原比例显示。</p>
+<p class="note">相机从杯内体积生成轮廓，独立于仪表偏置，但两者共用模拟过程。位置、亮度、密度、表面和尺度会变化。透明水样用蓝色轮廓近似，尚未模拟折射、反光和真实遮挡分布。</p>
+</details></section>
+<section id="drift"><div class="kicker"><b>04　/　故障注入</b><span>误放行次数　·　拒绝另计</span></div>
+<details open><summary>空杯检查拦截初始偏差，视觉核对出料后漂移</summary>
+<p>在 <a href="metrics.json">P2 主试验</a>中，三路仪表同时偏高 120 mg 时，A4 误放行 4,946/5,000 次。仅改给料后误放行 4,981 次，加入视觉后为零。小偏差仍会漏检，因此 P2.1 在首次给料前加了一次空杯读数，零点须在 ±0.5 mg 内。</p>
+@@bias@@
+<p class="source">表 4　<a href="validation/faults.csv.gz">P2.1 水样配对故障</a>，各方法均有三路仪表和新版给料。前三个结果列为误放行次数，最后一列为联合检查的拒绝次数。常驻偏差从去皮后的第一次刷新起出现，迟发偏差从第一次给料起出现。</p>
+<p>迟发 +120 mg 时，仅检查零点还会误回吸 511 次。加入视觉后误回吸和误放行均为零，5,000 次全部拒绝，成功交付为零。对这一工况，零误放行对应的单侧 99% 精确概率上限为 0.0921%。</p>
+<div class="call">迟发 +5 mg 的场景 0 中，仪表读到 499.500 mg，视觉估计 494.795 mg，两者相差 4.705 mg，低于 14 mg 阈值。杯内实际只有 494.569 mg，超出 500 ± 1 mg 的范围，程序仍然放行。</div>
+<p class="note">另测单秤偏高、双秤偏高、工具读数缺失、外壁挂料、错杯、侧视遮挡、视觉尺度偏大 12%、间歇颗粒三路同偏 120 mg，分别拒绝 200/200 次。遮挡与比例失准会中断本可完成的任务。见<a href="zero-metrics.json">分项统计</a>。</p>
+</details></section>
+<section id="audit"><div class="kicker"><b>05　/　复现与来源</b><span>两个冻结版本　·　分开计分</span></div>
+<details open><summary>怎样复核这两轮结果</summary>
+<p>控制程序由编码代理根据开发试验改写，无示教、神经网络或梯度训练。程序接收目标、是否可回吸和两张 RGB 图。可回吸标志同时区分水样与颗粒。容器内质量、真密度、故障标签和随机种子均留在仿真及审核端。</p>
+<h3>如何选择末段参数</h3>
+<p>开发集含 2,000 个间歇场景及其他四组各 250 个。0.20、0.30、0.40 mg 三档余量在间歇组分别合格 1,998、1,996、1,995 次，三档均无误放行。依照预案选 0.20 mg。连同 A4 共 12,000 条记录，另做 300 次故障检查。P2.1 只做 400 次时序检查，不再调参。</p>
+@@audit@@
+<p class="source">表 5　各轮独立抽取新随机根。含三种方法，初跑 6 进程，复跑 4 进程。两轮共 212,400 条测试记录，解压后逐字节一致。复跑不增加样本量。开发与测试使用相同工况分布，尚未证明跨分布泛化。</p>
+<p>程序体积按 UTF-8 源文件计，包含仪表识别、给料、侧视估算和新版零点检查，不含环境、参数文件与依赖。运行环境为 Python 3.13.5 和 NumPy 2.6.0，哈希见两版冻结清单。</p>
+<h3>下一步先验证迟发的小偏差</h3>
+<p>下一轮用独立的高分辨率料面图和已校准的密度范围，专测出料中途出现的 1–15 mg 漂移。同时记录正常任务误拒率，避免靠一律停机取得零误放行。真实天平和相机仍待独立验证。</p>
+<p class="source">原始文件位于 <code>experiments/t03_precision/p2/</code>。<br>
+<a href="PROTOCOL.md">PROTOCOL.md</a> · <a href="development.json">development.json</a> · <a href="freeze.json">freeze.json</a> · <a href="manifest.json">manifest.json</a> · <a href="metrics.json">metrics.json</a> · <a href="archive/faults.csv.gz">archive/faults.csv.gz</a><br>
+<a href="ZERO.md">ZERO.md</a> · <a href="zero-freeze.json">zero-freeze.json</a> · <a href="zero-manifest.json">zero-manifest.json</a> · <a href="zero-metrics.json">zero-metrics.json</a> · <a href="README.md">README.md</a><br>
+<a href="control.py">control.py</a> · <a href="vision.py">vision.py</a> · <a href="zero.py">zero.py</a> · <a href="study.py">study.py</a> · <a href="followup.py">followup.py</a> · <a href="review.py">review.py</a> · <a href="../index.html">P1 原报告</a></p>
+</details></section></main>
+<script>
+const data=@@data@@, $=id=>document.getElementById(id);
+const titles=['三路 +120 mg','间歇颗粒恢复','间歇颗粒超限','常规水样','慢响应水样','自由颗粒','流量突变','三路 +5 mg 漏检','三路 +20 mg','颗粒三路 +120 mg','视觉尺度偏大','视野遮挡','迟发 +120 mg','开工 +5 mg','迟发 +5 mg 漏检','迟发 +10 mg 漏检','超量回吸','达标未放行','连续空打'];
+const amount=v=>typeof v==='number'?(v/1000).toFixed(3)+' mg':v==='wait'?'待稳定':'—';
+const screen=()=>{
+ const id=+$('example').value,run=data[id],k=+$('seek').value,f=run.frames[k];
+ $('counter').textContent=(k+1)+' / '+run.frames.length;
+ $('prev').disabled=k===0;$('next').disabled=k===run.frames.length-1;
+ $('rgb').src=f.panel;$('side').src=f.side;
+ const blocked=k===run.frames.length-1&&run.outcome==='budget';
+ const action=blocked?'超限未执行':f.act==='accept'?(run.false_accept?'误放行':'合格放行'):f.act==='reject'?'拒绝':f.act===0?'等待':(f.act>0?'加料 ':'移出 ')+amount(Math.abs(f.act));
+ $('log').innerHTML=[['目标',amount(run.target)],['时间',f.time.toFixed(2)+' s'],['仪表中位数',amount(f.meter)],['视觉估计',amount(f.opt)],['仪表减视觉',amount(f.gap)],['杯内审核值',amount(f.truth)],['决定',action]].map(([key,val])=>'<div><span>'+key+'</span><b>'+val+'</b></div>').join('');
+ $('history').replaceChildren(...run.frames.map((v,j)=>{
+   let li=document.createElement("li");
+   li.textContent=j===run.frames.length-1&&run.outcome==='budget'?'超限':v.act==="accept"?(run.false_accept?'误放':'放行'):v.act==="reject"?"拒绝":v.act===0?"等待":v.act>0?"加料":"移出";
+   if(j===k)li.className="selected";return li;
+ }));
+ $('caption').textContent=(id<12?'P2':'P2.1')+'　'+titles[id]+' · 场景 '+run.index+'。画面为动作前的模拟传感器输入。杯内审核值仅用于事后判分，横线表示本步未输出估计。';
+};
+data.forEach((d,i)=>$('example').add(new Option((i<12?"P2 · ":"P2.1 · ")+titles[i]+' · '+d.index,i)));
+function load(id,k){$('example').value=id;$('seek').max=data[id].frames.length-1;$('seek').value=k??data[id].frames.length-1;screen()}
+$('example').onchange=e=>load(+e.target.value);$('prev').onclick=()=>{$('seek').stepDown();screen()};$('next').onclick=()=>{$('seek').stepUp();screen()};$('seek').oninput=screen;load(12);
+function menu(hidden){document.body.classList.toggle('hide',hidden);$('menu').textContent=hidden?'展开目录':'收起目录';$('menu').setAttribute('aria-expanded',!hidden)}
+menu(innerWidth<951);$('menu').onclick=()=>menu(!document.body.classList.contains('hide'));
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.onclick=()=>{document.querySelector(a.hash+' details').open=true;if(innerWidth<951)menu(true)});
+function mark(){let id='result';for(const s of document.querySelectorAll('section'))if(s.getBoundingClientRect().top<140)id=s.id;document.querySelectorAll('aside a').forEach(a=>a.classList.toggle('active',a.hash==='#'+id))}
+addEventListener('scroll',mark);mark();
+addEventListener('beforeprint',()=>{document.querySelectorAll('details').forEach(x=>x.open=true);load(12)});
+</script></body></html>
