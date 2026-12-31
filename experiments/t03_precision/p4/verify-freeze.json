@@ -1,0 +1,11 @@
+{
+  "hashes": {
+    "VERIFY.md": "1088778783ba50af20b41d521c5cb14c335794503dd8aa14d4c3bbafb83b6a41",
+    "verify.py": "183f899ba701b2dff704e41a64e661cac24e0dc948c817e0ecf66ab98f7b43d0",
+    "adaptive.py": "96a1f8a9b9e6cedc38cd2407997b6b6c0b9687a89aaf2aca04dd447094fa97ad",
+    "freeze.json": "bb21e804bc2a83180ffa2829724444a93ae8b3cb0a6ec481cd26abe56de36b0d",
+    "manifest.json": "0dcc79f8f44f1fb63621d027aa3dfbce05df759a31500225997a9f85cccf6ecd",
+    "texture-check.json": "3b3910aaf69660e4d26dd39d564e07c017ce311e918e7286b6e856c8fa8c4f03"
+  },
+  "policy_bytes": 15663
+}
