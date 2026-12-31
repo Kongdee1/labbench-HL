@@ -142,9 +142,7 @@ class Station:
             self.inventory = self.inventory.move(L.TOOL, L.TRANSIT, ug)
             # Simulated rim failure deflects the final two parcels of the trim.
             dx = B1_R + 0.5 if deflect else 0
-            radius = hypot(x + dx - TARGET_X, y)
-            surface = B1_BASE + self.inventory.inside_target / (1000 * pi * B1_R**2)
-            landing = surface if radius < B1_R else B1_TOP if radius <= B1_R + 1 else 0
+            landing, _ = self._destination(x + dx, y)
             self.drops.append(Drop(ug, x, y, z, k, landing, dx))
         visible = []
         pending = []
@@ -162,28 +160,30 @@ class Station:
                 )
                 pending.append(drop)
             else:
-                radius = hypot(drop.x + drop.dx - TARGET_X, drop.y)
-                place = (
-                    L.INSIDE
-                    if radius < B1_R
-                    else L.OUTSIDE
-                    if radius <= B1_R + 1
-                    else L.LOST
-                )
+                _, place = self._destination(drop.x + drop.dx, drop.y)
                 self.inventory = self.inventory.move(L.TRANSIT, place, drop.mass)
         self.drops = pending
         return visible
+
+    def _destination(self, x, y):
+        radius = hypot(x - TARGET_X, y)
+        if radius < B1_R:
+            return B1_BASE + self.inventory.inside_target / (
+                1000 * pi * B1_R**2
+            ), L.INSIDE
+        if radius <= B1_R + 1:
+            return B1_TOP, L.OUTSIDE
+        return 0, L.LOST
+
+    def _travel_allowed(self, x, y, z):
+        return z >= B1_TOP or hypot(x - SOURCE_X, y) < SOURCE_R - 2
 
     def tick(self, *, take=0, release=0, deflect=False):
         if len(self.frames) >= 60 * HZ:
             raise TimeoutError("Simulated cycle limit")
         mj.mj_step(self.model, self.data, nstep=10)
         x, y, z = self.tip
-        if (
-            self.data.warning.number.any()
-            or z < B1_TOP
-            and hypot(x - SOURCE_X, y) >= SOURCE_R - 2
-        ):
+        if self.data.warning.number.any() or not self._travel_allowed(x, y, z):
             raise RuntimeError("Travel guard")
         visible = self._liquid(take, release, deflect)
         inv = self.inventory
