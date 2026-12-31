@@ -100,15 +100,13 @@ def robot(xml, world, task):
 
 def variation(seed):
     if seed == 0:
-        return 1.0, 0.85, 0.0, 0.0
+        return 1.0, 0.85, 0.0, 1.0
     u = np.random.default_rng(seed).uniform
     return u(0.85, 1.15), u(0.65, 1.0), u(-0.6, 0.6), u(0.85, 1.15)
 
 
 def build(task, seed, dt):
     scale, mu, dx, drag = variation(seed)
-    if not seed:
-        drag = 1.0
     xml = ET.Element("mujoco")
     ET.SubElement(xml, "compiler", angle="radian", autolimits="true")
     ET.SubElement(
@@ -146,14 +144,45 @@ def build(task, seed, dt):
     elif task == "change":
         eq = ET.SubElement(xml, "equality")
         for i, (u, v, w) in enumerate(places):
-            box(world, f"seat{i}", (u, v, w - 73), (180, 120, 16))
+            # Hold each parked module by both ends of its palm. Fingers hang freely.
+            for side in (-1, 1):
+                box(world, f"stand{i}_{side}", (u + side * 48, v, w - 45), (12, 64, 80))
             module = ET.SubElement(
                 world, "body", name=f"module{i}", pos=mm((u + dx, v, w))
             )
             ET.SubElement(module, "freejoint")
             box(
-                module, f"head{i}", (0, 0, 0), (110, 46, 130), (0.84 + i * 0.02) * scale
+                module,
+                f"head{i}",
+                (0, 0, 30),
+                TOOL["size_mm"],
+                TOOL["mass_g"] * 0.001 * scale,
             )
+            for side in (-1, 1):
+                # Interchangeable parked heads, jaws fixed open, no powered fingers in this fixture.
+                if i == 0:
+                    box(
+                        module,
+                        f"flat{side}",
+                        (side * 32.5, 0, -35),
+                        (7, 20, 60),
+                        0.045 * scale,
+                    )
+                else:
+                    box(
+                        module,
+                        f"stem{side}",
+                        (side * 37, 0, -35),
+                        (6, 16, 60),
+                        0.039 * scale,
+                    )
+                    box(
+                        module,
+                        f"pad{side}",
+                        (side * 31.5, 0, -61.5),
+                        (5, 16, 7),
+                        0.006 * scale,
+                    )
             ET.SubElement(
                 eq,
                 "weld",

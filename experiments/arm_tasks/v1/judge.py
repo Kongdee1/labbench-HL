@@ -56,7 +56,8 @@ class Audit:
 
         if task == "change":
             for i in (0, 1):
-                allow(f"head{i}", f"seat{i}")
+                for side in (-1, 1):
+                    allow(f"head{i}", f"stand{i}_{side}")
                 allow(f"head{i}", "adapter")
         else:
             for pad in ("left", "right"):
@@ -85,6 +86,12 @@ class Audit:
             for g in (a, b):
                 if self.names[g].startswith("seat"):
                     support.add(self.names[g])
+                if self.names[g].startswith("stand"):
+                    support.add(self.names[g])
+        if self.task == "change":
+            support = {
+                f"seat{i}" for i in (0, 1) if {f"stand{i}_-1", f"stand{i}_1"} <= support
+            }
         self.support = support
         self.grasped = len(fingers) == 2
         self.contact_count = len(fingers)

@@ -48,13 +48,10 @@ def run(task, seed=0, baseline=False, dt=0.001, fault="", frames=None):
     phases = []
     peak = 0.0
     torque = 0.0
-    if fault == "out_of_reach":
-        if not path.solutions(task, (1700.0, 600.0, 300.0), 0):
-            fault_code = "travel"
-        else:
-            raise RuntimeError("unexpected reach")
     step = 0
     reason = "ok"
+    carrying = False
+    locked = None
     speed = np.radians(path.SPEC["joint_speed_max_deg_s"])
     bounds = np.radians(path.SPEC["joint_limit_abs_deg"])
     try:
@@ -69,7 +66,7 @@ def run(task, seed=0, baseline=False, dt=0.001, fault="", frames=None):
         )
         require(state == "ok", state)
         if fault == "out_of_reach":
-            raise Stop(fault_code)
+            require(path.solutions(task, (1700.0, 600.0, 300.0), 0), "travel")
         for b, refs, gap, hold in path.segments(task, baseline, dt):
             phases.append(b.label)
             if step == 0:
@@ -78,6 +75,7 @@ def run(task, seed=0, baseline=False, dt=0.001, fault="", frames=None):
                     d.qpos[6:8] = gap[0]
             if b.label in ("open", "release"):
                 audit.release()
+                carrying = False
             vel = np.diff(refs, axis=0) / dt
             require(
                 np.all(abs(vel) <= speed + 1e-8) and np.all(abs(refs) <= bounds),
@@ -103,6 +101,22 @@ def run(task, seed=0, baseline=False, dt=0.001, fault="", frames=None):
                 mj.mj_step2(m, d)
                 step += 1
                 torque = max(torque, abs(d.qfrc_constraint[5]))
+                if task == "screw":
+                    # Simulated torque channel only. No real load rating is inferred.
+                    observed = (
+                        0.4
+                        if fault == "jam" and b.label == "operate"
+                        else abs(d.qfrc_constraint[5])
+                    )
+                    require(observed < 0.25, "torque_stop")
+                if locked is not None:
+                    lock_switch = bool(d.eq_active[locked]) and fault != "lost_lock"
+                    require(lock_switch, "lock_feedback")
+                if carrying:
+                    sensed_gap = (
+                        58 if fault == "slip" and k >= 5 else sum(d.qpos[6:8]) * 1000
+                    )
+                    require(30 < sensed_gap < 43, "grip_feedback")
                 if d.time > 120:
                     raise Stop("timeout")
                 if task != "change":
@@ -134,9 +148,15 @@ def run(task, seed=0, baseline=False, dt=0.001, fault="", frames=None):
                     ),
                     "grip_signal",
                 )
+                carrying = True
             if task == "change":
                 check_tool(d, audit, b, fault)
+                if b.event == "lock":
+                    locked = b.target[0]
+                if b.event == "unlock":
+                    locked = None
             audit.check(b)
+        require(not d.warning.number.any() and np.isfinite(d.qpos).all(), "solver")
         audit.finish()
     except Stop as e:
         reason = str(e)

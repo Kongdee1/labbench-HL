@@ -28,6 +28,9 @@ FAULTS = dict(
     unlocked="unlocked",
     wrong_tool="dock_denied",
     no_grip="grip_signal",
+    lost_lock="lock_feedback",
+    jam="torque_stop",
+    slip="grip_feedback",
 )
 
 
@@ -69,7 +72,16 @@ def play(job):
     r["variation"] = list(rig.variation(seed))
     r["ok"] = r["reason"] == FAULTS.get(fault, "ok") and (
         not fault
-        or fault in ("unlocked", "wrong_tool", "interrupt", "no_grip")
+        or fault
+        in (
+            "unlocked",
+            "wrong_tool",
+            "interrupt",
+            "no_grip",
+            "jam",
+            "lost_lock",
+            "slip",
+        )
         or not r["steps"]
     )
     return r
@@ -86,9 +98,14 @@ def jobs(stage, seed_list):
             for seed in seed_list:
                 yield task, seed, False, 0.001, ""
             for fault in FAULTS:
-                if fault in ("unlocked", "wrong_tool") and task != "change":
+                if (
+                    fault in ("unlocked", "wrong_tool", "lost_lock")
+                    and task != "change"
+                ):
                     continue
-                if fault == "no_grip" and task == "change":
+                if fault == "jam" and task != "screw":
+                    continue
+                if fault in ("no_grip", "slip") and task == "change":
                     continue
                 yield task, 0, False, 0.001, fault
 
