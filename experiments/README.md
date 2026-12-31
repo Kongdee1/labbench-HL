@@ -1,48 +1,36 @@
-# M1 工作台验证记录
+# LabBench-HL 实验与回放索引
 
-2026-12-31 在 Apple Silicon 本机验证提交 `078eb05f7302bf54fb882e0baef1472ca5b525f8`。开发环境和独立安装的 wheel 均通过 16 项测试。样品瓶能通过夹指接触离开桌面，释放后由重力落回。本次没有运行分拣策略或实物实验。
+本目录归档可复核的实验方案、数据和报告。T03 是当前称量课题，T01 是前期抓取与分拣课题。开发、验证和演示记录分开阅读，日常运行输出留在 [results](../results/README.md)。
 
-[T01 首轮策略搜索](t01_dev/README.md) · [抓稳判断实验](grip_check/README.md) · [验证结果](#observed) · [复跑方式](#replay) · [限制与来源](#limits)
+[T03 称量](#water) · [T01 分拣](#sorting) · [M1 物理验证](#observed) · [项目首页](../README.md)
+
+<a id="water"></a>
+
+## T03 纯水称量
+
+[工作站版本目录](t03_water/README.md)提供各版离线回放。研究假设和实施顺序见[T03 方案](../docs/t03/README.md)。
+
+| 版本 | 目的 | 记录 |
+|---|---|---|
+| [v3 双路复核](t03_water/v3/README.md) | 比较单路与双路判定 | [预案](t03_water/v3/PROTOCOL.md) · [开发](t03_water/v3/development.csv) · [冻结](t03_water/v3/freeze.json) · [验证](t03_water/v3/validation.csv) · [演示](t03_water/v3/examples.json) |
+| [v2 超量回吸](t03_water/v2/README.md) | 检验取样延迟、称量偏置和余水处理 | [配对方案](t03_water/v2/PROTOCOL.md) · [回吸方案](t03_water/v2/WASTE.md) · [开发记录](t03_water/v2/runs.csv) |
+| [v1 首轮演示](t03_water/README.md#v1) | 贯通取样、分配、补加和检测 | [演示记录](t03_water/record.json) · [轨迹](t03_water/traces.json) |
+
+<a id="sorting"></a>
+
+## T01 抓取与视觉分拣
+
+- [抓稳判断](grip_check/README.md)记录夹指接触与抓取诊断。
+- 公开开发依次为[首轮定位](t01_dev/README.md)、[第二轮青色区域筛选](t01_dev/2026-12-31-r2.md)、[第三轮白带识别](t01_dev/2026-12-31-r3.md)。
+- [独立视觉验证](t01_validation/README.md)使用单独的[冻结方案](../validation/t01/README.md)，保留失败样本与[逐回合结果](t01_validation/2026-12-31-visual-v1/pairs.csv)。
 
 <a id="observed"></a>
 
-## 观察到了什么
+## M1 工作台物理验证
 
-首版假设是自由物体会落到桌面，且只靠夹指接触即可提起样品瓶。没有先前版本或搜索预算，策略版本和哈希均不适用。下列命令均使用 macOS arm64、Python 3.13.5 和 MuJoCo 3.17.0。
-
-| 项目 | 输入与观察 |
-|---|---|
-| 重力与支撑 | 开发种子 0、17、42、101，各 25 个控制周期。8 次物体高度变化在 12.0098–12.0100 mm 内，均接触桌面。[原始记录](2026-12-31-m1-physics.json) |
-| 夹持与释放 | 种子 42，237 个控制周期。读取调试位姿以对齐夹指。瓶心高度约从 24.18 mm 升至 82.32 mm，双指接触且瓶底脱离桌面。松开后回到约 24.18 mm。[接触测试](../tests/test_workcell.py) |
-| 重复性 | 种子 42 重置后重复 30 步，观测及位姿相同。切换到种子 43 时布局改变。种子 3 的初始 RGB 重置后可复现 |
-| 安装与显示 | 可编辑安装和 wheel 安装均通过依赖检查、16 项测试与 10 帧窗口启动。种子 42 的两张 PNG 逐字节一致。[存档 PNG](../assets/t01.png) |
-
-早期正面相机截断了上梁，调整视野后重新生成截图。最终回归未观察到失败。窗口测试覆盖启动和渲染，按键映射由单元测试抽查，未逐键进行人工验收。
+首版重力、支撑、夹持和释放诊断收录于 [2026-12-31-m1-physics.md](2026-12-31-m1-physics.md#observed)，对应[原始记录](2026-12-31-m1-physics.json)。
 
 <a id="replay"></a>
-
-## 如何复跑安装包检查
-
-先按 [README.md](../README.md#start) 安装开发环境。以下命令将测试复制到独立临时目录，避免误导入工作区源码。仅适用于本机已验证的环境组合。
-
-```sh
-work=$(mktemp -d)
-.venv/bin/python -m pip wheel --no-deps --wheel-dir "$work" .
-python3 -m venv "$work/clean"
-"$work/clean/bin/python" -m pip install -c configs/requirements-macos-arm64.txt "$work"/*.whl pytest
-cp tests/test_workcell.py "$work/"
-(
-  cd "$work" || exit 1
-  clean/bin/python -m pip check
-  clean/bin/python -m pytest -q test_workcell.py
-  clean/bin/labbench --seed 42 --frames 10
-  clean/bin/labbench --seed 42 --snapshot wheel.png
-)
-cmp assets/t01.png "$work/wheel.png"
-```
-
 <a id="limits"></a>
 
-## 限制与来源
-
-[check_m1.py](../scripts/check_m1.py) 记录高度、配置哈希和软件版本，桌面接触由 [test_workcell.py](../tests/test_workcell.py) 另行断言。以上均为公开开发场景的工程诊断，无法据此推断未见场景成功率、跨平台像素一致性或实物性能。下一步按 [ROADMAP.md](../docs/ROADMAP.md#milestones) 审查 T01 独立判分用例。
+[复跑安装包检查](2026-12-31-m1-physics.md#replay) · [限制与来源](2026-12-31-m1-physics.md#limits) · [工作台操作](../docs/t01/README.md)

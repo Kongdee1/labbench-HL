@@ -1,8 +1,28 @@
-# T03 水样工作站 · 固定天平闭环演示
+# T03 纯水称量工作站 · 回放与版本记录
+
+当前版本为 [v3 双路称量复核](v3/README.md)。下载 [water-station.html](v3/water-station.html) 后直接用浏览器打开。点击“首轮判定”可以比较主秤和参照读数，再切换 C 与 D 查看两种决策。
+
+[版本选择](#versions) · [第一版记录](#v1) · [研究方案](../../docs/t03/README.md) · [全部实验](../README.md)
+
+<a id="versions"></a>
+
+## 选择要看的实验
+
+| 版本 | 重点 | 回放与记录 |
+|---|---|---|
+| v3 | 双路复核、参照中断和共同偏差 | [回放](v3/water-station.html) · [验收](v3/README.md) · [冻结参数](v3/freeze.json) · [验证数据](v3/validation.csv) |
+| v2 | 延迟取样、补加、超量回吸和废液缸 | [回放](v2/water-station.html) · [视频](v2/water-over.mp4) · [开发对照](v2/README.md) |
+| v1 | 取样到检测的首个完整周期 | [回放](water-station.html) · [视频](water-normal.mp4) · [演示记录](record.json) |
+
+首版程序和视频沿用本目录原路径。后续版本分别保存在 `v2/` 和 `v3/`。复现时按各版本的说明运行，使用单独副本保留原数据。
+
+<a id="v1"></a>
+
+## 第一版固定天平闭环演示
 
 从 S1 来源杯吸水，横移到已放在固定天平上的 B1 烧杯，分配后读秤、补加、复核。[三维回放](water-station.html) 可直接用支持 WebGL 2 的本地浏览器打开。[正常流程视频](water-normal.mp4) 可离线观看。这里展示的是固定规则在简化模型中的行为，尚未运行 HL 搜索或实物实验。
 
-[新版三维回放](v2/water-station.html) · [回吸与废液试验](v2/README.md) · [观看方式](#watch) · [三组结果](#outcomes) · [模型边界](#limits) · [复现与来源](#sources)
+[观看方式](#watch) · [三组结果](#outcomes) · [模型边界](#limits) · [复现与来源](#sources)
 
 <a id="watch"></a>
 

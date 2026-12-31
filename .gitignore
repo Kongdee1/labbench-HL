@@ -1,11 +1,24 @@
+# Python environments, builds and test caches
 .venv/
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.ruff_cache/
 *.egg-info/
 build/
 dist/
+.coverage
+htmlcov/
+
+# Offline viewer dependencies and regenerated replay inputs
+node_modules/
+/experiments/t03_water/v*/traces.json
+
+# Local configuration and runtime output
+.env
+.env.*
+!.env.example
 .DS_Store
 MUJOCO_LOG.TXT
-results/*
-!results/README.md
+/results/*
+!/results/README.md
