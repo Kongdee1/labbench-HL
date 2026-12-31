@@ -190,7 +190,7 @@ def order(do, seed, mode):
         assert duplicate["value"] == 0
     completion = do("DEV02", key=received["accepted"], item=item)["change"]
     count = 6 if mode == "slow" else 4
-    feedback = [[item, 0, 1]] * count
+    feedback = [[item, 0, 1] for _ in range(count)]
     if mode != "locked":
         feedback[-1][1] = 1
     returned = do("DEV03", item=item, frames=feedback)["change"]["retrieve"]

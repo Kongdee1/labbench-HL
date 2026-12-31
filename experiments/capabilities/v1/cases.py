@@ -129,9 +129,9 @@ def samples(seed):
         dict(
             goals=[["carry", "mm", x]],
             tools=[
-                ["wide", "carry", "mm", 1, 100],
-                [tool, "carry", "mm", 10, 65],
-                ["near", "carry", "mg", 10, 60],
+                ["wide", "carry", "mm", 1, 100, True],
+                [tool, "carry", "mm", 10, 65, True],
+                ["near", "carry", "mg", 10, 60, True],
             ],
         ),
         dict(goals=[["carry", "mm", 110]]),
@@ -141,7 +141,7 @@ def samples(seed):
     jobs = [
         ["move", ["arm"], n, []],
         ["read", ["eye"], n + 1, []],
-        ["wait", ["arm"], 3, []],
+        ["wait", ["arm"], 3, ["move"]],
         ["join", ["arm", "eye"], 2, ["wait", "read"]],
     ]
     add(
