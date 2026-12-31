@@ -2,6 +2,8 @@
 
 本目录归档可复核的实验方案、数据和报告。[T01-G 偏心抓取](contact/v2/grip/README.md)和 [T02-D 精密对接](contact/v2/dock/README.md)采用[独立验收标准](contact/v2/PROTOCOL.md)，与原有 T01 分拣和 T03 称量分别记录。开发、验证和演示记录分开阅读，日常运行输出留在 [results](../results/README.md)。
 
+[v3 空管与孔板机械核验](contact/v3/README.md)单列真实型号、耗材图纸、夹具参数和步长异常。[实测记录表](contact/v3/measurements.csv)尚未填写。
+
 [T03 称量](#water) · [T01 分拣](#sorting) · [M1 物理验证](#observed) · [项目首页](../README.md)
 
 <a id="water"></a>

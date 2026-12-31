@@ -2,6 +2,8 @@
 
 LabBench-HL 研究怎样用实验反馈改进机器人控制程序。[抓取与对接 v2](experiments/contact/v2/README.md) 分别通过 320/320 和 318/320 个公开仿真场景。偏心且首帧丢失时未观察到掉落，连续缺图时停止起吊。
 
+[空管与孔板 v3](experiments/contact/v3/README.md)按厂家尺寸模拟六种空耗材的抓取和落座。78 个公开场景完成取放，接触力仍需实测标定。[观看六路回放](experiments/contact/v3/demo.mp4) · [候选设备与耗材](experiments/contact/v3/README.md#rig)
+
 [偏心抓取](experiments/contact/v2/grip/README.md) · [方销对接](experiments/contact/v2/dock/README.md) · [误差与验收](experiments/contact/v2/PROTOCOL.md) · [v1 归档](experiments/contact/README.md) · [十个项目核查](experiments/contact/REFERENCES.md)
 
 **T03 纯水称量工作站** 已在仿真中跑通取样、转移、分配、称量、补加、超量回吸和排废。接收烧杯预先放在固定天平上，粉末称量、实物操作和完整的 T03 自主程序搜索尚未完成。
