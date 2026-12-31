@@ -1,0 +1,21 @@
+{
+  "root": "377f1aa3bb9e4c50d2776905a74cebc7",
+  "freeze": "4c1fbf792f39980098dbfa0519b2c0c378635ae1c9217b57024c855f9f65f28b",
+  "trials": 5000,
+  "diagnostic": 200,
+  "groups": [
+    "water",
+    "slow",
+    "beads",
+    "bursts",
+    "shift"
+  ],
+  "faults": [
+    "main",
+    "both",
+    "all",
+    "blank",
+    "rim",
+    "wrong"
+  ]
+}
