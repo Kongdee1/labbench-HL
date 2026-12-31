@@ -43,7 +43,10 @@ def trajectory(name, dt):
             ramp = 0.1
             cruise = float(max(abs(goal - previous) / speed))
             total = cruise + ramp
-            t = np.arange(1, int(np.ceil(total / dt)) + 1) * dt
+            t = (
+                np.arange(1, int(np.ceil(total * 1000 - 1e-9)) * round(0.001 / dt) + 1)
+                * dt
+            )
             edge = np.minimum(t, np.maximum(0, total - t))
             distance = np.where(edge < ramp, edge**2 / (2 * ramp), edge - ramp / 2)
             fraction = np.where(

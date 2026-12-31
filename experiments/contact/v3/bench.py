@@ -23,7 +23,8 @@ def trial(name, seed, dt=0.001, render=None):
     ctrl_offset = np.array([v.dx, v.dy, v.dz, 0, 0]) / 1000
     bias = np.array([0.0, 0.0, 9.81 * m.body_subtreemass[m.body("tool").id]])
     peak = best = grip_time = settled = 0
-    overlap = max_speed = 0
+    overlap = max_speed = pad_peak = 0
+    wrench = np.zeros(6)
     goal = d.body("target")
     limit_speed = np.array(D["speed"]) * dt * 0.001 + 1e-12
     fmax, tmax = np.asarray(W["force_range"]), np.asarray(W["torque_range"])
@@ -74,6 +75,8 @@ def trial(name, seed, dt=0.001, render=None):
                 contacts.add(a)
             if (a in fingers and b == item.id) or (b in fingers and a == item.id):
                 overlap = max(overlap, -1000 * d.contact.dist[j])
+                mj.mj_contactForce(m, d, j, wrench)
+                pad_peak = max(pad_peak, abs(wrench[0]))
             if (a in robot and b in fixtures) or (b in robot and a in fixtures):
                 reason = "tool_collision"
         x, y, z = item.xpos * 1000
@@ -133,6 +136,7 @@ def trial(name, seed, dt=0.001, render=None):
         seconds=round(d.time, 4),
         peak_z_n=round(peak, 4),
         read_peak_z_n=round(measured, 4),
+        peak_single_contact_n=round(pad_peak, 5),
         max_pad_overlap_mm=round(overlap, 5),
         max_z_mm_s=round(max_speed, 4),
         best_mm=round(best, 3),
