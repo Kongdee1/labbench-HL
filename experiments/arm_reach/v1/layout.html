@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>跨台运动 | UR12e 六轴臂</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f9;color:#242633;font:17px/1.75 "PingFang SC","Noto Sans CJK SC",sans-serif}
+aside{position:fixed;inset:0 auto 0 0;width:212px;padding:32px 20px;border-right:1px solid #bdc1cd;background:#f5f6f9;z-index:2}
+small,figcaption,#read{font-size:14px;color:#565e72}a{color:#a6473b;text-decoration:none}aside a{display:block;margin:1em 0}
+main{margin-left:212px;padding:32px 5vw;max-width:1550px}h1,summary{font:600 26px/1.4 'Songti SC','Noto Serif CJK SC',serif}h1{font-size:48px;margin:4px 0 12px}
+p{max-width:42em;margin:0 0 1em}details{border-top:1px solid #bdc1cd;padding:16px 0;margin-bottom:1.5em}summary{cursor:pointer;margin-bottom:16px}
+button,select{background:#fff;color:#242633;border:1px solid #bdc1cd;border-radius:6px;padding:6px 12px;font:inherit;font-size:15px;cursor:pointer}
+button:hover,button:focus,select:focus{border-color:#a6473b}#play{background:#a6473b;color:white}button:disabled{opacity:.45}
+.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}#stage{height:clamp(370px,51vh,680px);position:relative;margin:14px 0;background:#e9edf3;border-radius:8px}
+canvas{display:block;width:100%;height:100%}figure{margin:0}#read{position:absolute;top:14px;left:16px;pointer-events:none}input{accent-color:#a6473b;flex:1;min-width:110px}
+#note{margin:.6em 0}#toggle{margin-bottom:18px}body.hide aside{width:66px;padding:25px 9px}body.hide main{margin-left:66px}body.hide nav{display:none}
+@media(max-width:760px){aside,body.hide aside{width:100%;bottom:auto;height:auto;border-right:none;border-bottom:1px solid #bdc1cd;padding:7px 12px;display:flex;align-items:center;gap:12px}
+nav{display:flex;gap:12px;font-size:14px}aside a,#toggle{margin:0}nav small{display:none}main,body.hide main{margin:0;padding:72px 14px 30px}h1{font-size:32px}summary{font-size:22px}body{font-size:16px}#stage{height:350px}details{scroll-margin-top:62px}#read{right:8px}}
+</style>
+<aside><button id="toggle" aria-expanded="true">目录</button><nav><small>LABBENCH · ARM 01</small><a href="#view">三维回放</a><a href="#limits">适用范围</a><a href="#sources">来源</a></nav></aside>
+<main>
+<small>LabBench-HL　/　UR12e-1300　/　2027-01-01</small>
+<h1>六轴臂能跨几张工作台？</h1>
+<p>在示例布局中，固定底座可覆盖三个相距 800 mm 的交接点。间距增至 1,400 mm 时，需要移动底座或重新排布工位。</p>
+<details id="view" open><summary>跨台路径与障碍</summary>
+<div class="controls"><select aria-label="布局" id="scenario"><option value="near">三台相邻 · 固定底座</option><option value="blocked">低位受阻 · 160 mm</option><option value="raised">高位绕障 · 380 mm</option><option value="wide">三台分散 · 固定底座</option><option value="slide">三台分散 · 加水平滑台</option><option value="side">侧向入口 · 空工具</option></select>
+<button id="reset">重置视角</button><button id="plan">俯视</button></div>
+<figure><div id="stage"><canvas aria-label="六轴机械臂在工作台上方的运动示意"></canvas><span id="read"></span></div>
+<div class="controls"><button id="play">播放</button><input type="range" min="0" value="0" id="step" aria-label="路径采样点"><small id="count"></small></div>
+<p id="note"></p>
+<figcaption>拖动旋转，滚轮或双指缩放。虚线为工具中心路径，红色标记为首个失败点。按采样顺序播放，未按实际速度计时。图形依据 <a href="checks.json">checks.json</a> 对应的名义几何生成。</figcaption></figure>
+</details>
+<details id="limits" open><summary>怎样理解这些位置？</summary><p>基座与台面等高。A、B、C 表示三个交接位置，距基座线 600 mm。台面和连杆外壳为示意。工具朝下时仅对指定障碍检查工具包络。侧向案例只检查空工具进退。未验证整臂防撞、抓持稳定、门锁或实际节拍。</p></details>
+<details id="sources" open><summary>来源与数据</summary><p><a href="README.md">试算说明</a> · <a href="../../../library/assemblies/arm-v1.json">布局配置</a> · <a href="../../../library/instruments/ur12e-v1.json">六轴臂参数</a> · <a href="https://www.universal-robots.com/articles/ur/application-installation/dh-parameters-for-calculations-of-kinematics-and-dynamics/">厂家连杆表</a></p></details>
+</main>
+<script>/*APP*/</script>
+</html>

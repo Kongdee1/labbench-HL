@@ -1,0 +1,176 @@
+{
+  "stage": "development",
+  "commit": "4161b535e1d8857fc041eece6c4c38d1868ac0e6",
+  "python": "3.13.5",
+  "numpy": "2.6.0",
+  "seed": null,
+  "sha256": {
+    "arm-v1.json": "0f3574200ba55c37644f873a41250efa449060e9e731fa5ed2b7d3d4891111ab",
+    "ur12e-v1.json": "e3b6affc47cfb02b664fd075343806371748f8c422fc1265bb4391b60c55e845",
+    "bench-v1.json": "0ed794c5b36915c8eb3488c9a6255535d9192cde2db5cd0a9aeaa3a31002e505",
+    "kinematics.py": "a584c6722a9ae02a6764303c43d16a01b093ef51ae5c8dad70a8730f9828147e",
+    "run.py": "d3845a9cb652aec1b83a5e497e65061993961d393968bf422960552eb18280d1"
+  },
+  "tool_length_mm": 150,
+  "moving_load_g": 1015,
+  "cases": {
+    "near": {
+      "arm": {
+        "status": "sampled",
+        "samples": 189,
+        "waypoints": 15,
+        "max_jump_deg": 3.3132,
+        "min_deg": [
+          46.899,
+          -132.656,
+          -133.951,
+          -63.528,
+          90.0,
+          -43.101
+        ],
+        "max_deg": [
+          153.159,
+          -91.484,
+          -81.264,
+          -30.505,
+          90.0,
+          63.159
+        ]
+      },
+      "gantry": {
+        "xyz_span_mm": [
+          1600,
+          0,
+          148
+        ],
+        "within_travel": false
+      }
+    },
+    "blocked": {
+      "arm": {
+        "status": "tool_obstacle",
+        "phase": "above_B",
+        "sample": 21,
+        "xyz_mm": [
+          -575.0,
+          600.0,
+          160.0
+        ]
+      },
+      "gantry": {
+        "xyz_span_mm": [
+          1600,
+          0,
+          148
+        ],
+        "within_travel": false
+      }
+    },
+    "raised": {
+      "arm": {
+        "status": "sampled",
+        "samples": 279,
+        "waypoints": 15,
+        "max_jump_deg": 3.2953,
+        "min_deg": [
+          46.899,
+          -132.656,
+          -133.951,
+          -82.993,
+          90.0,
+          -43.101
+        ],
+        "max_deg": [
+          153.159,
+          -80.591,
+          -67.949,
+          -30.505,
+          90.0,
+          63.159
+        ]
+      },
+      "gantry": {
+        "xyz_span_mm": [
+          1600,
+          0,
+          368
+        ],
+        "within_travel": false
+      }
+    },
+    "wide": {
+      "arm": {
+        "status": "no_pose",
+        "phase": "above_A",
+        "sample": 0,
+        "xyz_mm": [
+          -1400.0,
+          600.0,
+          160.0
+        ]
+      },
+      "gantry": {
+        "xyz_span_mm": [
+          2800,
+          0,
+          148
+        ],
+        "within_travel": false
+      }
+    },
+    "slide": {
+      "arm": {
+        "status": "sampled",
+        "samples": 285,
+        "waypoints": 19,
+        "max_jump_deg": 3.3132,
+        "min_deg": [
+          46.899,
+          -132.656,
+          -133.951,
+          -63.528,
+          90.0,
+          -43.101
+        ],
+        "max_deg": [
+          153.159,
+          -91.484,
+          -81.264,
+          -30.505,
+          90.0,
+          63.159
+        ]
+      },
+      "gantry": {
+        "xyz_span_mm": [
+          2800,
+          0,
+          148
+        ],
+        "within_travel": false
+      }
+    }
+  },
+  "side": {
+    "status": "sampled",
+    "samples": 11,
+    "waypoints": 3,
+    "max_jump_deg": 2.6534,
+    "min_deg": [
+      107.367,
+      -105.215,
+      -133.886,
+      -133.865,
+      -72.633,
+      -180.0
+    ],
+    "max_deg": [
+      112.072,
+      -95.082,
+      -120.921,
+      -131.032,
+      -67.928,
+      -180.0
+    ]
+  }
+}
