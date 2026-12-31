@@ -1,0 +1,8 @@
+编号,部件,数量,单位,方式,型号或尺寸mm,分项,状态,定型前核对,来源或仓库路径
+R01,六轴机械臂与控制柜,1,套,询价,Universal Robots UR12e-1300,T01 DH1 T06,候选,底座刚度和空间及重心载荷曲线,library/instruments/ur12e-v1.json
+R02,固定基座,1,套,选配,按现场支撑结构核定,R01,待核,倾覆力矩及动态挠度和定位基准,library/assemblies/arm-v1.md
+R03,水平滑台,1,套,远距备选,Ewellix SLIDEKIT 2.0 示意有效行程1200,T06,候选,替代固定安装并复核支撑和停靠互锁,https://www.universal-robots.com/marketplace/products/01tP40000071NNMIA2/
+R04,法兰转接件,1,套,询价或自制,ISO 9409-1-50-4-M6 至 WPG 100-090,R01 A02,待设计,孔向紧固与定位及工具中心标定,library/assemblies/bench-v1-cad.json
+R05,夹爪独立供电与随动线缆,1,套,询价,24 VDC Ethernet,A02,待核,峰值电流弯折半径断电保持与故障状态,https://weiss-robotics.com/en/servo-electric/wpg-series/
+R06,工位定位与交接座,3,套,复用,B06 加独立到位检测,DH1,示例,分别标定身份占位和实际释放状态,library/assemblies/bench-v1.csv
+R07,工作区防护及互锁,1,套,独立评审,覆盖六轴和可选滑台全行程,全台,待核,人员进入设备开门失联与复位,docs/HARDWARE_SPEC.md

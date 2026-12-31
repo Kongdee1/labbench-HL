@@ -4,6 +4,8 @@
 
 建议先研究**多层货架、共用搬运通道、独立操作舱和分区水路**。容器随托盘移动，精密工具留在工位。本页保留 2026-12-31 的早期构想。首版实现已扩展为[五层、三站、三车的交互原型](../../experiments/multilevel/v1/README.md)，采用 A 核验、B 取液、C 复核。下文中的两层对照和三层剖面仅为历史设计。[v2 接触检查](../../experiments/multilevel/v2/README.md#results)显示原尺寸整程 0/15。[v3 机械改版](../../experiments/multilevel/v3/README.md#results)原位整程 15/15，仍须核对公差与载荷。近期以单层周转为基线。
 
+单层周转补充[固定六轴臂与滑台的三站试算](../../experiments/arm_reach/v1/README.md)，按交接点间距选择，并保留本站精密工具。
+
 [从单桌到房间的仓储与布局](STORAGE.md) · [交互剖面图](index.html) · [已有系统](#precedents) · [空间与运动](#layout) · [跨层取液](#liquid) · [交接](#handoff) · [供水与废液](#services) · [故障恢复](#recovery) · [验证顺序](#study) · [来源](#sources)
 
 <a id="precedents"></a>

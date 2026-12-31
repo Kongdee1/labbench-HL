@@ -8,6 +8,8 @@ LabBench-HL 研究如何让机器人逐步接手实验室工作，从接收任�
 
 **[首台共用零部件与 STEP 图](library/assemblies/bench-v1.md)**　[换件复测和下一批任务](experiments/standard_parts/v1/README.md)单列开发结果，原装配冻结成绩保持不变。
 
+**[多台工作台如何共用六轴臂](library/assemblies/arm-v1.md)**　[三维回放](experiments/arm_reach/v1/index.html)比较固定底座、水平滑台、侧向进退和工具受阻。[试算报告](experiments/arm_reach/v1/README.md)列出布局假设与验证边界。
+
 [任务表](docs/ROADMAP.md#tasks) · [本地与云端](docs/ROADMAP.md#repos) · [实验索引](experiments/README.md) · [待办](TODO.md) · [归档规则](docs/README.md#filing) · [图解总规划](docs/plan/index.html)
 
 - **项目进度**　[当前工作](#now) · [HL 选题与对照方案](docs/HL_COMPARISON.md) · [六阶段路线](docs/ROADMAP.md#system) · [首台样机](docs/transfer/README.md) · [设备接入](docs/integration/README.md)
