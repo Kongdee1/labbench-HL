@@ -1,5 +1,5 @@
 // Z up in mm. Feed eight world points from kinematics.forward, never controller commands.
-export function armModel(T, parent, side = false) {
+export function armModel(T, parent, side = false, flatTool = true) {
   const V = T.Vector3,
     up = new V(0, 1, 0);
   const root = new T.Group();
@@ -47,9 +47,11 @@ export function armModel(T, parent, side = false) {
       mesh.position.x += x;
     });
   }
-  end([100, 54, 20], 0, 140, silver);
-  end([110, 46, 70], 0, 95, ink);
-  for (const x of [-25, 25]) end([7, 20, 60], x, 30, 0xa6473b);
+  if (flatTool) {
+    end([100, 54, 20], 0, 140, silver);
+    end([110, 46, 70], 0, 95, ink);
+    for (const x of [-25, 25]) end([7, 20, 60], x, 30, 0xa6473b);
+  }
   return (coords) => {
     const points = coords.map((p) => new V(...p));
     moves.forEach((move) => move(points));

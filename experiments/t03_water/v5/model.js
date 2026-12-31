@@ -23,7 +23,7 @@ import {
   smooth,
 } from './engine.js';
 
-export function model(canvas) {
+export function model(canvas, armFactory = null) {
   const renderer = new T.WebGLRenderer({
     canvas,
     alpha: true,
@@ -60,7 +60,7 @@ export function model(canvas) {
   controls.enablePan = true;
   controls.maxPolarAngle = 1.53;
   controls.minDistance = 36;
-  controls.maxDistance = 2000;
+  controls.maxDistance = armFactory ? 4200 : 2000;
   const material = (color, metalness = 0.08, roughness = 0.44) =>
     new T.MeshStandardMaterial({ color, metalness, roughness });
   const white = material(0xf4f6f6),
@@ -171,20 +171,22 @@ export function model(canvas) {
   box(scene, 0, -14, 0, 446, 24, 428, dark, 7);
   box(scene, 0, -3, 0, 442, 6, 424, silver, 3);
   box(scene, 0, -0.95, 0, 362, 2, 339, white, 1);
-  for (const x of [-203, 203])
-    for (const z of [-185, 185]) {
-      cyl(scene, x, -27, z, 13, 8, ink);
-      box(scene, x, 129, z, 22, 258, 26, alloy, 2);
-      for (const dx of [-5, 5]) box(scene, x + dx, 129, z + 13.1, 3, 254, 0.6, grey);
-      box(scene, x, 10, z, 32, 20, 34, teal, 3);
-      box(scene, x, 250, z, 28, 20, 34, dark, 2);
+  if (!armFactory) {
+    for (const x of [-203, 203])
+      for (const z of [-185, 185]) {
+        cyl(scene, x, -27, z, 13, 8, ink);
+        box(scene, x, 129, z, 22, 258, 26, alloy, 2);
+        for (const dx of [-5, 5]) box(scene, x + dx, 129, z + 13.1, 3, 254, 0.6, grey);
+        box(scene, x, 10, z, 32, 20, 34, teal, 3);
+        box(scene, x, 250, z, 28, 20, 34, dark, 2);
+      }
+    for (const x of [-203, 203]) {
+      box(scene, x, 268, -44, 26, 24, 470, alloy, 2);
+      box(scene, x, 282, -44, 10, 5, 466, grey, 1);
+      box(scene, x, 268, 193, 26, 24, 5, dark, 1);
+      box(scene, x, 268, -289, 43, 43, 47, dark, 3);
+      for (const y of [263, 273]) box(scene, x, y, 191, 15, 2, 3, ink);
     }
-  for (const x of [-203, 203]) {
-    box(scene, x, 268, -44, 26, 24, 470, alloy, 2);
-    box(scene, x, 282, -44, 10, 5, 466, grey, 1);
-    box(scene, x, 268, 193, 26, 24, 5, dark, 1);
-    box(scene, x, 268, -289, 43, 43, 47, dark, 3);
-    for (const y of [263, 273]) box(scene, x, y, 191, 15, 2, 3, ink);
   }
   for (let i = -150; i <= 150; i += 25) {
     box(scene, i, 0.14, 0, 0.18, 0.1, 310, alloy);
@@ -195,7 +197,9 @@ export function model(canvas) {
   for (let i = 0; i < 3; i++) box(scene, 160 + i * 12, -14, 214, 7, 3, 2, i ? grey : lightTeal);
   const bridge = group(scene),
     slide = group(bridge),
-    tool = group(slide);
+    tool = group(armFactory ? scene : slide);
+  const drawArm = armFactory?.(scene, tool);
+  bridge.visible = !drawArm;
   for (const x of [-203, 203]) {
     box(bridge, x, 292, -80, 36, 17, 56, teal, 3);
     for (let dx of [-10, 10]) for (let z of [-100, -60]) bolt(bridge, x + dx, 301, z);
@@ -464,6 +468,10 @@ export function model(canvas) {
     bridge.position.z = 150 - y;
     slide.position.x = x - 150;
     tool.position.y = z;
+    if (drawArm) {
+      tool.position.copy(point([x, y], z));
+      drawArm(plan, s);
+    }
     const stopped = e.kind === 'stop',
       stage = e.stage;
     statusRing.material = stopped ? indicator : s.mounted ? lightTeal : amber;
@@ -579,7 +587,9 @@ export function model(canvas) {
       const focus = point([150, 154], 157),
         off = new T.Vector3(203, 286, 817);
       const pose = (xy, h, v) => [point(xy, h), new T.Vector3(...v)];
-      const full = pose([150, 154], 203, [312, 388, 1330]);
+      const full = armFactory
+        ? pose([150, -165], 375, [2050, 625, -1110])
+        : pose([150, 154], 203, [312, 388, 1330]);
       const station = pose(docks[plan.slot], 107, [62, 72, 284]);
       const receiver = pose(DST, c.tube ? 103 : 112, c.tube ? [51, 56, 163] : [53, 65, 217]);
       const pickup = pose(S, 126, [-43, 45, 191]);
@@ -625,6 +635,7 @@ export function model(canvas) {
         follow(
           {
             full,
+            deck: pose([150, 150], 144, [440, 310, 690]),
             source: pickup,
             dock: station,
             dest: receiver,

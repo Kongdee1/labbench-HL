@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>T03 · 六轴臂移液与称量</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f9;color:#242633;font:17px/1.75 "PingFang SC","Noto Sans CJK SC",sans-serif}
+aside{position:fixed;inset:0 auto 0 0;width:212px;padding:32px 20px;border-right:1px solid #bdc1cd;background:#f5f6f9;z-index:2}
+small,figcaption,#read{font-size:14px;color:#565e72}a{color:#a6473b;text-decoration:none}aside a{display:block;margin:1em 0}
+main{margin-left:212px;padding:32px 5vw;max-width:1550px}h1,summary{font:600 26px/1.4 'Songti SC','Noto Serif CJK SC',serif}h1{font-size:48px;margin:4px 0 12px}
+p{max-width:42em;margin:0 0 1em}details{border-top:1px solid #bdc1cd;padding:16px 0;margin-bottom:1.5em}summary{cursor:pointer;margin-bottom:16px}
+button,select{background:#fff;color:#242633;border:1px solid #bdc1cd;border-radius:6px;padding:6px 12px;font:inherit;font-size:15px;cursor:pointer}
+button:hover,button:focus,select:focus{border-color:#a6473b}#play{background:#a6473b;color:white}button:disabled{opacity:.45}
+.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}#stage{height:clamp(370px,53vh,680px);position:relative;margin:14px 0;background:#e9edf3;border-radius:8px}
+canvas{display:block;width:100%;height:100%}figure{margin:0}#read{position:absolute;top:14px;left:16px;pointer-events:none}input{accent-color:#a6473b;flex:1;min-width:110px}
+#note{margin:.6em 0}#toggle{margin-bottom:18px}body.hide aside{width:66px;padding:25px 9px}body.hide main{margin-left:66px}body.hide nav{display:none}
+@media(max-width:760px){aside,body.hide aside{width:100%;bottom:auto;height:auto;border-right:none;border-bottom:1px solid #bdc1cd;padding:7px 12px;display:flex;align-items:center;gap:12px}
+nav{display:flex;gap:12px;font-size:14px}aside a,#toggle{margin:0}nav small{display:none}main,body.hide main{margin:0;padding:72px 14px 30px}h1{font-size:32px}summary{font-size:22px}body{font-size:16px}#stage{height:350px}details{scroll-margin-top:62px}#read{right:8px}}
+#read{background:#f5f6f9e8;border-radius:6px;padding:3px 10px}#stage{overflow:hidden}#note{min-height:1.75em}
+#measure{display:block;margin:0 0 .5em;color:#565e72;font-variant-numeric:tabular-nums}#count{font-variant-numeric:tabular-nums}
+@media(max-width:760px){#read{right:auto;font-size:12px}.controls{gap:6px}select,button{font-size:14px;padding:5px 7px}#step{min-width:78px}#count{font-size:12px}}
+#values{display:flex;flex-wrap:wrap;gap:8px 26px;margin:.65em 0;font-variant-numeric:tabular-nums}
+#values small{display:block}#values span{font-size:18px}#measure{margin-top:1em}#stage{height:clamp(340px,49vh,600px)}
+#read{max-width:94%}#event{max-width:250px}
+@media(max-width:760px){#values>div{min-width:43%}#stage{height:329px}#event{max-width:90vw}#values span{font-size:16px}}
+</style>
+<aside><button id="toggle" aria-expanded="true">目录</button><nav><small>LABBENCH · T03</small><a href="#view">三维回放</a><a href="#limits">误放行</a><a href="#sources">来源</a></nav></aside>
+<main>
+<small>LabBench-HL　/　UR12e-1300　/　2027-01-01</small>
+<h1>六轴臂移液与称量</h1>
+<p>五种配置各完成 20 次公开扰动交付。这里回放标称工单，可在全景查看臂姿，在取样和接收位查看分次给料。微量残留仍会漏检。</p>
+<details id="view" open><summary>从取工具到复称</summary>
+<div class="controls">
+<select id="job" aria-label="工单"><option value="water500">水 500 mg · L1</option><option value="water1000">水 1,000 mg · L1</option><option value="glycerolAir">甘油 500 mg · L1</option><option value="glycerolPD">甘油 500 mg · L2</option><option value="salt500">氯化钠 500 mg · 干粉</option></select>
+<select id="camera" aria-label="视角"><option value="full">机械臂全景</option><option value="auto">自动跟随</option><option value="deck">工作台</option><option value="dock">工具库</option><option value="source">取样杯</option><option value="dest">接收天平</option><option value="tool">工具近景</option></select>
+<select id="event" aria-label="跳至动作"></select>
+</div>
+<figure><div id="stage"><canvas aria-label="机械臂取样、分配、交叉称量及归位"></canvas><span id="read"></span></div>
+<div class="controls"><button id="play">播放</button><input id="step" type="range" min="0" max="10000" value="0" aria-label="仿真时间"><small id="count"></small>
+<select id="speed" aria-label="播放速度"><option value="1">1×</option><option value="2">2×</option><option value="4" selected>4×</option><option value="8">8×</option></select></div>
+<div id="values"><div><small>工具秤</small><span id="tool"></span></div><div><small>固定天平</small><span id="scale"></span></div><div><small>杯内净增量</small><span id="cup"></span></div><div><small>累计排废</small><span id="waste"></span></div></div>
+<figcaption>拖动旋转，滚轮或双指缩放。工具秤与天平显示最近读数。杯内量和废料量来自仿真账本，仅供复核。L1 为空气置换，L2 为正位移。液面和颗粒为示意。<a href="validation.csv">查看逐次数据</a></figcaption></figure>
+<p id="measure"></p>
+</details>
+<details id="limits" open><summary>为什么复称仍会漏检？</summary>
+<p id="miss"></p>
+<p>重量相符只能说明质量在容差内。液体最小补加指令低至 1.3 µL，现有模型没有验证对应的实物精度。工具和接收容器的受力、驱动、振动及清洁仍须单独验证。</p></details>
+<details id="sources" open><summary>来源与数据</summary><p><a href="README.md">实验报告</a> · <a href="PROTOCOL.md">验收预案</a> · <a href="validation/rows.jsonl.gz">复验记录</a> · <a href="../../t03_water/v5/README.md">原工作站</a> · <a href="motion.py">运动校核</a></p></details></main>
+<script>/*APP*/</script></html>
