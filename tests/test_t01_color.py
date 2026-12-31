@@ -64,3 +64,82 @@ def test_reject_unstriped_decoy_and_flat_frames():
     image = camera(rgb, "teal26", dict(distractor_xy=(280, 250)))
     assert targets(candidate([1, 55]), image)[1] == Action()
     assert targets(candidate([1, 55]), np.full_like(rgb, 127)) == [Action(), Action()]
+
+
+def test_overlay_recovers_marker_center_without_using_controller_code():
+    import math
+
+    from discovery.verify_round4 import targets
+
+    focal = 240 / math.tan(math.radians(37 / 2))
+    v = (240 - 247) / focal
+    depth = (0.84 - 0.026) / (0.61 - 0.7924 * v)
+    actions = [dict(x=0, y=0)] * 1000
+    actions[445] = dict(
+        x=depth * (280 - 320) / focal, y=-0.96 + depth * (0.7924 + 0.61 * v)
+    )
+    actions[665] = dict(x=0.17, y=0.075)
+    assert targets(actions) == {"block": [280, 247]}
+    assert targets([]) == {}
+
+
+def test_incomplete_comparison_rejected(tmp_path):
+    from discovery.round4 import LOCK, MAX_STEPS, VERSION
+    from discovery.verify_round4 import verify_design
+
+    partial = dict(
+        plan=PLAN,
+        lock=LOCK,
+        version=VERSION,
+        max_steps=MAX_STEPS,
+        search=[{}] * 4,
+        comparison={"r3": {}},
+    )
+    with pytest.raises(ValueError, match="incomplete"):
+        verify_design(tmp_path, partial)
+
+
+def test_split_diagnostics_exclude_skipped_commands():
+    from discovery.verify_round4 import summarize
+
+    base = dict(
+        phase="comparison",
+        version="r4",
+        arm="contrast35",
+        success=0,
+        vial_command=1,
+        vial_grasp=1,
+        vial_stable=1,
+        block_command=0,
+        block_grasp=0,
+        block_stable=0,
+        marker_target=0,
+        block_pickup_mm=None,
+        violations="timeout",
+    )
+    success = dict(
+        base,
+        block_pickup_mm=2.5,
+        block_command=1,
+        block_grasp=1,
+        block_stable=1,
+        success=1,
+        violations="",
+    )
+    other = dict(success, phase="search", version="v2")
+    comparison, search = summarize([base, success, other])
+    assert comparison["n"] == 2 and comparison["timeouts"] == 1
+    assert comparison["block_mean_pickup_mm"] == 2.5
+    assert search["success"] == search["n"] == 1
+
+
+def test_offline_teal_areas_detect_join_without_counting_distractor():
+    from discovery.verify_round4 import teal_areas
+
+    bounds = (229, 231, 249, 265)
+    rgb = camera(synthetic(), "teal26_contrast35", dict(distractor_xy=(280, 250)))
+    assert teal_areas(rgb, bounds, False) == []
+    assert teal_areas(rgb, bounds, True) == [400, 180]
+    rgb = rgb.copy()
+    rgb[251:256, 229] = rgb[250, 229]
+    assert teal_areas(rgb, bounds, True) == [585]

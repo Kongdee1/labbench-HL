@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>T01 第四轮实验 · 两轮抓取目标对比</title>
+<style>
+:root{--bg:#F5F6F9;--ink:#242633;--muted:#565E72;--line:#BDC1CD;--red:#A6473B;--side:202px;scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "PingFang SC","Source Han Sans SC",sans-serif}
+main{margin-left:var(--side);padding:40px clamp(24px,4vw,74px) 90px}
+article{max-width:960px;margin:auto}
+h1,h2,summary{font-family:"Songti SC","Source Han Serif SC",serif;font-weight:600}
+h1{font-size:clamp(34px,4vw,48px);line-height:1.25;margin:.3em 0}
+h2,summary{font-size:26px}
+p{max-width:42em;margin:1em 0}
+small,.caption,aside,button,select,.result,.info{font-size:14px;color:var(--muted)}
+nav{display:flex;gap:22px;flex-direction:column;position:fixed;top:0;left:0;bottom:0;width:var(--side);padding:88px 20px;border-right:1px solid var(--line);background:var(--bg);z-index:2}
+a{color:var(--red);text-underline-offset:4px}
+nav a{text-decoration:none;color:var(--ink)}
+nav b, .result, .label{color:var(--red)}
+button,select{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:7px 12px;font-family:inherit;cursor:pointer;line-height:1.5}
+button:hover,select:hover{border-color:var(--muted)}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+#toggle{position:fixed;top:21px;left:18px;z-index:3}
+.hide nav{display:none}
+.hide main{margin-left:0}
+details{border-top:1px solid var(--line);margin:34px 0;scroll-margin:24px}
+summary{cursor:pointer;padding:14px 0}
+summary::marker{color:var(--red);font-size:16px}
+.controls,.selector,.conditions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.controls{justify-content:space-between;gap:12px}
+.conditions button[aria-pressed=true]{color:var(--ink);border-color:var(--ink);font-weight:600;box-shadow:inset 0 -2px var(--ink)}
+.selector{gap:4px}
+.info{margin:12px 0 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+figure{margin:0;min-width:0}
+header{display:flex;align-items:center;justify-content:space-between;margin:13px 0 8px}
+svg{width:100%;display:block;background:var(--line)}
+svg image{image-rendering:pixelated}
+figcaption{font-size:14px;color:var(--muted);margin:7px 0}
+table{border-collapse:collapse;width:100%;text-align:left;font-variant-numeric:tabular-nums}
+th,td{padding:9px 6px;border-bottom:1px solid var(--line)}
+tr.current th{color:var(--red)}
+.figures .caption{margin-top:10px}
+@media(max-width:1050px){.controls{align-items:flex-start;flex-direction:column}}
+@media(max-width:840px){
+main,.hide main{margin:0;padding:76px 20px}
+nav{padding-top:84px;box-shadow:4px 0 15px #2426331a}
+body{font-size:16px}
+details{scroll-margin:72px}
+h1{font-size:32px}
+summary{font-size:22px}
+}
+@media(max-width:600px){.grid{grid-template-columns:1fr;gap:6px}.conditions button{padding:6px 9px}td,th{font-size:14px}}
+</style>
+</head>
+<body>
+<button id="toggle" aria-expanded="true" aria-controls="nav">收起目录</button>
+<aside>
+<nav id="nav" aria-label="目录">
+<strong>LabBench-HL · T01</strong>
+<a href="#top">实验概况</a>
+<a href="#frames"><b>01</b>　抓取目标</a>
+<a href="#stats"><b>02</b>　成功次数</a>
+<a href="#methods"><b>03</b>　方法和来源</a>
+</nav>
+</aside>
+<main id="top"><article>
+<small>T01-dev-1　/　开发实验　/　2026-12-31</small>
+<h1>两轮抓取目标对比</h1>
+<p>在未参与选优的 12 个新开发场景中，第四轮把同色标记误选从 12 次降至 0 次，但在无干扰时漏抓了 1 次方块。切换条件和场景，可在相同画面上对照两轮的抓取位置。</p>
+<details open id="frames" class="figures"><summary>干扰怎样改变了抓取目标？</summary>
+<div class="controls">
+<div class="conditions" role="group" aria-label="视觉条件"></div>
+<div class="selector"><button id="prev" aria-label="上一场景">‹</button><select id="seed" aria-label="场景"></select><button id="next" aria-label="下一场景">›</button></div>
+</div>
+<div class="info" id="description"></div>
+<div class="grid" id="grid" aria-live="polite"></div>
+<div class="caption">图为策略第 15 帧实际输入的供料区局部。十字标注抓取指令的投影位置，未发出指令的物体不标记。图下误差是指令与方块中心之间的水平距离。<a id="original" href="#" target="_blank" rel="noopener">查看 640 × 480 原图</a></div>
+</details>
+<details open id="stats"><summary>每种条件下完成了多少次双件分拣？</summary>
+<table><thead><tr><th>条件</th><th>第三轮</th><th>第四轮</th><th>失败转成功</th><th>成功转失败</th></tr></thead><tbody id="totals"></tbody></table>
+<p class="caption">每行按同一批 12 个种子配对。各行使用相同场景，不能合并当作独立样本。成功须满足完整抓取、入槽、释放与持续稳定要求，且没有违规。</p>
+</details>
+<details id="methods"><summary>怎样核对指令和原始结果？</summary>
+<p>从实际动作记录读取每件物体的接近目标，按固定相机标定投回图像。瓶和方块采用的反投影高度分别为 20 mm 和 26 mm。目标点只反映定位，最终判分取决于完整的接触与运动轨迹。</p>
+<p>“瞄准干扰标记”表示方块指令投影距合成标记中心不超过 1 像素。组合条件先放置标记，再降低整幅图像的对比度。实验只改变相机图像，不添加物理碰撞体。</p>
+<p><a href="../2026-12-31-r4.md">实验报告</a> · <a href="episodes.csv">逐回合记录</a> · <a href="report.json">原始清单</a> · <a href="../../../discovery/ROUND4.md">预设协议</a> · <a href="../../../docs/BENCHMARK.md#evaluation">判分标准</a></p>
+</details>
+</article></main>
+<script src="panel.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const small=matchMedia('(max-width:840px)');
+function menu(show){document.body.classList.toggle('hide',!show);$('toggle').setAttribute('aria-expanded',String(show));$('toggle').textContent=show?'收起目录':'显示目录'}
+menu(!small.matches);
+$('toggle').onclick=()=>menu(document.body.classList.contains('hide'));
+small.onchange=()=>menu(!small.matches);
+document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>{if(a.hash!=='#top')$(a.hash.slice(1)).open=true;if(small.matches)menu(false)});
+const options={
+ clean:['无干扰','原始相机画面'],
+ contrast35:['低对比度','保留 35% 对比度，两件物体和背景都向中灰靠近'],
+ teal26:['同色干扰','带白纹的青色方块是目标，旁边的纯色正方形是 26 px 干扰标记'],
+ teal26_contrast35:['两项叠加','同时出现 26 px 同色标记和 35% 对比度']
+};
+let arm='teal26';
+const seeds=Object.keys(panel).sort((a,b)=>Number(a)-Number(b));
+seeds.forEach((s,i)=>$('seed').add(new Option('场景 '+String(i+1).padStart(2,'0')+' · '+s,s)));
+for(const [id,[title]] of Object.entries(options)){
+ const btn=document.createElement('button');btn.dataset.arm=id;btn.textContent=title;
+ btn.onclick=()=>{arm=id;render()};
+ document.querySelector('.conditions').appendChild(btn);
+ const pairs=seeds.map(s=>panel[s][id]);
+ const count=f=>pairs.filter(f).length;
+ const tr=document.createElement('tr');tr.dataset.row=id;
+ tr.innerHTML='<th>'+title+'</th><td>'+count(v=>v.r3.success)+'/12</td><td>'+count(v=>v.r4.success)+'/12</td><td>'+count(v=>!v.r3.success&&v.r4.success)+'</td><td>'+count(v=>v.r3.success&&!v.r4.success)+'</td>';
+ $('totals').appendChild(tr);
+}
+function mark([x,y],name){
+ return '<g transform="translate('+x+' '+y+')" fill="none" stroke="#242633" stroke-width=".65"><path d="M-5 0 H-2 M2 0 H5 M0 -5 V-2 M0 2 V5" stroke="#F5F6F9" stroke-width="1.9"/><path d="M-5 0 H-2 M2 0 H5 M0 -5 V-2 M0 2 V5"/><circle r="6" stroke="#F5F6F9" stroke-width="1.9"/><circle r="6"/><circle r=".7" fill="#A6473B" stroke="none"/><title>'+name+'</title></g>';
+}
+function render(){
+ const s=$('seed').value, src='frames/'+s+'-'+arm+'.png';
+ document.querySelectorAll('[data-arm]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.arm===arm)));
+ document.querySelectorAll('[data-row]').forEach(tr=>tr.classList.toggle('current',tr.dataset.row===arm));
+ $('description').textContent=options[arm][1];
+ $('original').href=src;
+ $('grid').innerHTML=['r3','r4'].map((key,i)=>{
+  const item=panel[s][arm][key],name=i?'第四轮':'第三轮', p=item.pixels;
+  const status=(what,target,ok)=>what+(target?(ok?'放稳':'未放稳'):'未发指令');
+  const message=status('样品瓶',p.vial,item.vial_stable)+' · '+(item.marker_target?'瞄准干扰标记':status('方块',p.block,item.block_stable));
+  const mm=item.block_pickup_mm;
+  const symbols=(p.vial?mark(p.vial,'样品瓶'):'')+(p.block?mark(p.block,'方块'):'');
+  return '<figure><header><strong>'+name+'</strong><span class="result">'+(item.success?'双件成功':'未完成')+'</span></header><svg role="img" aria-label="'+name+'，'+message+'" viewBox="174 208 152 142"><image href="'+src+'" width="640" height="480"/>'+symbols+'</svg><figcaption>'+message+'<br>方块定位误差　'+(mm==null?'无指令':mm.toFixed(2)+' mm')+'</figcaption></figure>';
+ }).join('');
+}
+$('seed').onchange=render;
+function step(delta){$('seed').selectedIndex=($('seed').selectedIndex+delta+seeds.length)%seeds.length;render()}
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);render();
+</script>
+</body>
+</html>

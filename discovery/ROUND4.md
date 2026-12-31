@@ -2,7 +2,7 @@
 
 第三轮冻结策略在[独立视觉验证](../experiments/t01_validation/README.md)中出现两类故障。假设把图像亮度拉伸至可用范围可恢复颜色识别，优先检查白带可区分真实方块和更大的纯色标记。只改传感器策略，保留投影、动作序列、仿真、隔离及 T01-dev-1 判据。
 
-[样本](#samples) · [搜索](#search) · [复跑与来源](#run)
+[第四轮实验结果](../experiments/t01_dev/2026-12-31-r4.md) · [样本](#samples) · [搜索](#search) · [复跑与来源](#run)
 
 <a id="samples"></a>
 
