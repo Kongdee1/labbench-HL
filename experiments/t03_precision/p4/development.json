@@ -1,0 +1,19 @@
+{
+  "rows": 3000,
+  "seconds": 4.691,
+  "jobs": 8,
+  "sha256": "998d466874ee21bd231ea14622bd7d2acf8b0ab5b72818012e9aa32593564e36",
+  "groups": {
+    "water": 100,
+    "slow": 100,
+    "beads": 100,
+    "bursts": 100,
+    "shift": 100,
+    "combined": 100,
+    "online": 100,
+    "correlated_beads": 100,
+    "corr5": 100,
+    "corr10": 100
+  },
+  "root": "P4-dev"
+}
