@@ -2,6 +2,8 @@
 
 本目录归档可复核的实验方案、数据和报告。[任务进度表](../docs/ROADMAP.md#scores)汇总各项学习与仿真验收结果。开发、验证和演示记录分开阅读，日常运行输出留在 [results](../results/README.md)。
 
+[六轴臂 P0、P1 七项操作](arm_tasks/v1/README.md) · [九场景三维回放](arm_tasks/v1/index.html) · [混合工单对照](arm_tasks/v1/README.md#orders) · [逐单数据](arm_tasks/v1/paired.csv)。动作检查、整单和故障分别统计。
+
 [六轴臂跨台试算](arm_reach/v1/README.md)与[三维回放](arm_reach/v1/index.html)用于比较固定底座、水平滑台和原龙门行程。
 
 [共用零部件 bench-v1](standard_parts/v1/README.md)提供统一开发入口、逐项换件复测、失败案例和下一批实验室任务。

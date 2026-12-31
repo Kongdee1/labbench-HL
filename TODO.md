@@ -2,6 +2,8 @@
 
 T01 第五轮独立验证已完成。近期重点是核对连续取回、异常拒绝和实物接口，部件统一与 T03 整站判分并行推进。2026-12-31 更新。按阶段条件安排时间，负责人用项目角色表示。完成后勾选并附可复核的提交或报告。
 
+2027-01-01 更新　[六轴臂七项动作与带标记工单](experiments/arm_tasks/v1/README.md)已通过本轮公开仿真。下一轮先查标记共同漂移，再联调换头抓取和门内装卸，见[执行与验收安排](experiments/arm_tasks/v1/README.md#next)。
+
 [任务成绩与适用范围](docs/ROADMAP.md#scores) · [归档规则](docs/README.md#filing) · [首批交付](#first) · [STD-01](#standards) · [当前工作](#now) · [基础动作之后](#operations) · [多层实验室](#architecture) · [联调顺序](#next) · [已完成](#done) · [依据](#sources) · [返回场景](README.md#watch)
 
 <a id="first"></a>
