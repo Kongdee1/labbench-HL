@@ -1,0 +1,14 @@
+.reference{padding:6px 10px;margin:0 0 8px;background:#f5f4fa;border-radius:7px;color:#56516d;font-size:13px;line-height:1.7}
+.reference strong{font-weight:550;color:#61459c}
+.legend{color:#61459c}
+#compare{white-space:nowrap;font-size:13px;background:#eaf4f3;color:var(--sea);font-weight:600}
+#compare:disabled{opacity:.5;cursor:default}
+#graph{height:clamp(96px,13vh,165px)}
+aside{gap:8px;padding:16px 21px 12px}
+.sep{padding-top:9px}
+dl div{padding:2px 0}
+@media(max-width:940px){aside{padding:12px}.reference{font-size:12px}.sep{padding-top:0}#graph{height:106px}}
+@media(max-width:590px){.reference{font-size:10px;padding:4px}.reference .row{gap:1px;flex-wrap:wrap}
+#compare{padding:6px;font-size:11px}.legend{font-size:9px}#profile{max-width:126px}.controls{gap:3px}
+#rate{min-width:43px}#clock{font-size:11px}#restart{width:23px}#graph{height:88px}}
+@media(max-width:355px){#compare{font-size:10px;padding:3px}#profile{max-width:98px}}

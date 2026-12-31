@@ -3,6 +3,11 @@ import runs from './traces.json';
 const $=s=>document.getElementById(s);
 const names={over:"真实超量",false_over:"偏置造成假超量",normal:"常规取水",slow:"响应慢",vibration:"天平振动",bias:"天平偏置",low:"水位过低",missing:"探测信号缺失",rim:"外壁挂液"};
 const rules={A:"固定时序",B:"反馈等待",C:"允许回吸"};
+const dual="reference" in runs[0].frames[0];
+if(dual){
+ Object.assign(names,{negative:"主秤偏低",reference_bias:"参照偏高",offline:"参照中断",common:"两路同时偏高",bias:"主秤偏高 24 mg"});
+ Object.assign(rules,{C:"仅主秤",D:"双路复核"});
+}
 const phases=[
  ["去皮",["weigh","zero"]],["取样",["lower","sample","relax"]],["转移",["lift","transfer","align"]],
  ["分配",["bulk"]],["称量",["settle","confirm"]],["调整",["feedback","trim","recheck","dip","recover","withdraw"]],
@@ -36,7 +41,7 @@ const texts={
  pass:["交付合格",""],
  fail:["交付未通过",""]
 };
-const reasons={over:"杯内超量，已停止给料。",under:"两次补加后仍然不足。",level:"液面未获双通道确认，停止取水。",inspect:"水挂在杯外，秤盘增量不能代表杯内质量。",candidate:"秤读数在容差内，但杯内实际水量不足。",timeout:"取样响应超时。",unstable:"称量未稳定。",disagree:"两次超量判定不一致。"};
+const reasons={conflict:"两路称量不一致，停止调整。仅排出工具余水，本次交付不合格。",no_reference:"参照信号缺失，停止调整并拒绝放行。",over:"杯内超量，已停止给料。",under:"两次补加后仍然不足。",level:"液面未获双通道确认，停止取水。",inspect:"水挂在杯外，秤盘增量不能代表杯内质量。",candidate:"秤读数在容差内，但杯内实际水量不足。",timeout:"取样响应超时。",unstable:"称量未稳定。",disagree:"两次超量判定不一致。"};
 let cell;
 try{cell=workcell($("lab"),true)}catch(e){
  const fallback=document.createElement("p");fallback.textContent="此浏览器未启用 WebGL 2，请打开配套的 MP4 视频。";fallback.style.cssText="position:absolute;top:40%;left:10%";$("view").append(fallback);
@@ -72,6 +77,14 @@ function graph(k){
  ctx.strokeStyle="#00736d";ctx.lineJoin="round";ctx.lineWidth=2;ctx.stroke();
  ctx.lineTo(X(k),Y(0));ctx.lineTo(X(zero),Y(0));ctx.closePath();ctx.fillStyle="#008f8111";ctx.fill();
  ctx.fillStyle="#00736d";ctx.beginPath();ctx.arc(X(k),Y(frames[k].reading/1000),3.4,0,7);ctx.fill()
+ if(dual){
+  ctx.beginPath();ctx.setLineDash([4,4]);ctx.strokeStyle="#7452b1";ctx.lineWidth=1.8;
+  for(let j=zero;j<=k;j++){
+   const value=frames[j].reference;
+   if(value!=null)ctx.lineTo(X(j),Y(value/1000));
+  }
+  ctx.stroke();ctx.setLineDash([]);
+ }
 }
 function signals(k){
  const f=frames[k];
@@ -107,11 +120,18 @@ function render(k,force=false){
  if(cell)cell.draw(f,camera(k));
  $("weightLabel").textContent=f.tared?"天平净增量":"空杯毛重";
  $("weight").textContent=num(f.reading);
+ if(dual){
+  const gap=f.reference==null?null:Math.abs(f.reading-f.reference);
+  if(f.tared)$("weightLabel").textContent="主秤净增量";
+  $("reference").textContent=f.reference==null?(f.tared?"信号缺失":"待去皮"):(f.refStable?"稳定 ":"响应中 ")+num(f.reference)+" mg";
+  $("gap").textContent=(gap==null?"—":num(gap)+" mg")+(run.limit_ug==null?" · 仅显示":" / 允许 "+num(run.limit_ug)+" mg");
+  $("gap").classList.toggle("warn",!!f.blocked);
+ }
  $("stable").textContent=f.stable?"已稳定":s==="recover"?"接触中":"响应中";
  $("stable").style.color=f.stable?"var(--sea)":"var(--warn)";
  const high=f.tared&&f.reading>1010000,done=s==="pass"||s==="fail";
  $("weight").className=high?"warn":"";
- $("outcome").classList.toggle("warn",!f.clean||high||s==="fail");
+ $("outcome").classList.toggle("warn",!f.clean||high||!!f.blocked||s==="fail");
  for(let [id,value] of Object.entries({taken:frames[0].water-f.water,left:f.tool,air:f.flight,inside:f.inside,rim:f.rim,waste:f.waste})) $(id).textContent=metric(value);
  $("rim").className=f.rim?"warn":"";
  $("index").textContent="0"+(pi+1);
@@ -121,6 +141,10 @@ function render(k,force=false){
  if(s==="dip")why="两次读数都超过上限。计划回吸 "+num(f.request)+" mg，进入杯内后暂停判定。";
  if(s==="recover")why="计划移出 "+num(f.request)+" mg，已移出 "+metric(f.recovered)+"。接触期间读数不参与判断。";
  if(s==="dump")why=(f.recovered?"回吸水和工具余水一并排入 W1。":"将工具余水排入 W1。")+"已收集 "+metric(f.waste)+"，工具内保留少量水膜。";
+ if(f.blocked==="conflict"&&(s==="clear"||s==="settle")){
+  title="两路读数冲突";
+  why="主秤 "+num(f.reading)+" mg，参照 "+num(f.reference)+" mg。取消调整，保留 B1 杯内的水。";
+ }
  if(s==="pass")why="B1 实收 "+num(f.inside,3)+" mg，废液 "+num(f.waste,3)+" mg，工具残留 "+num(f.tool,3)+" mg。";
  if(s==="fail"){why=reasons[run.decision]||"未能确认交付。";if(run.decision==="candidate")title="控制器误放行"}
  $("step").textContent=title;$("message").textContent=why;
@@ -129,6 +153,8 @@ function render(k,force=false){
  if(pi===5)info=[(run.recovery?"回吸":"补加")+"请求 "+num(f.request)+" mg","首轮稳定读数 "+num(run.first)+" mg"];
  if(pi===6||pi===7)info=["已回吸 "+metric(f.recovered),"W1 已接收 "+metric(f.waste)];
  if(!f.clean)info=["外壁检测异常","发现杯外附着，需独立核对"];
+ if(f.blocked==="conflict")info=["停止调整 · 称量不一致","保持 B1 原状，余水排入 W1"];
+ if(f.blocked==="no_reference")info=["停止调整 · 缺少参照","不使用单路读数决定补加或回吸"];
  if(done)info=[s==="pass"?"检测通过 · B1":run.decision==="candidate"?"控制器通过 · 真值复核失败":"拒绝放行","杯内实际偏差 "+(f.inside>1000000?"+":"")+num(f.inside-1000000,3)+" mg"];
  $("decision").textContent=info[0];$("detail").textContent=info[1];
  $("seek").value=k;$("clock").textContent=time(Math.min(run.simulation_s,k/run.hz))+" / "+time(run.simulation_s);
@@ -139,6 +165,13 @@ function jump(k,play=false){clock=k;playing=play;last=performance.now();icon();r
 function load(index){
  caseId=index;run=runs[index];frames=run.frames;starts={};
  frames.forEach((f,k)=>{starts[f.stage]??=k});
+ if(dual){
+  $("compare").disabled=starts.settle==null;
+  $("compare").onclick=()=>{
+   const first=frames.findIndex((f,k)=>k>starts.settle&&f.stage!=="settle");
+   jump(first-1);
+  };
+ }
  $("seek").max=frames.length-1;$("phases").replaceChildren();
  phases.forEach(([title,stages],i)=>{
   const b=document.createElement("button");
@@ -162,7 +195,7 @@ function load(index){
  });
  setActive("views",view);jump(0,!capture)
 }
-for(const [id,label] of Object.entries(names))$("profile").add(new Option(label,id));
+for(const id of new Set(runs.map(r=>r.scenario)))$("profile").add(new Option(names[id],id));
 $("profile").onchange=e=>load(runs.findIndex(r=>r.scenario===e.target.value));
 [...$("views").children].forEach((b,i)=>b.onclick=()=>{view=i;setActive("views",i);render(frameIndex,true)});
 $("play").onclick=()=>jump(clock>=frames.length-1?0:clock,!playing);

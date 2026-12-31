@@ -1,0 +1,330 @@
+{
+  "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111
+  ],
+  "trials": 312,
+  "limit_ug": 1000,
+  "checks": {
+    "complete": true,
+    "nominal": true,
+    "recovery": true,
+    "biased": true,
+    "level": true,
+    "rim": true
+  },
+  "summary": {
+    "normal": {
+      "C": {
+        "n": 12,
+        "passed": 12,
+        "accepted_in_error": 0,
+        "recovered_in_error": 0,
+        "recovered": 0,
+        "adjusted": 12,
+        "mae_mg": 1.105,
+        "seconds": 28.607
+      },
+      "D": {
+        "n": 12,
+        "passed": 12,
+        "accepted_in_error": 0,
+        "recovered_in_error": 0,
+        "recovered": 0,
+        "adjusted": 12,
+        "mae_mg": 1.105,
+        "seconds": 28.623
+      }
+    },
+    "slow": {
+      "C": {
+        "n": 12,
+        "passed": 12,
+        "accepted_in_error": 0,
+        "recovered_in_error": 0,
+        "recovered": 0,
+        "adjusted": 12,
+        "mae_mg": 0.919,
+        "seconds": 31.873
+      },
+      "D": {
+        "n": 12,
+        "passed": 12,
+        "accepted_in_error": 0,
+        "recovered_in_error": 0,
+        "recovered": 0,
+        "adjusted": 12,
+        "mae_mg": 0.758,
+        "seconds": 31.925
+      }
+    },
+    "vibration": {
+      "C": {
+        "n": 12,
+        "passed": 12,
+        "accepted_in_error": 0,
+        "recovered_in_error": 0,
+        "recovered": 0,
+        "adjusted": 12,
+        "mae_mg": 0.935,
+        "seconds": 29.945
+      },
+      "D": {
+        "n": 12,
+        "passed": 12,
+        "accepted_in_error": 0,
+        "recovered_in_error": 0,
+        "recovered": 0,
+        "adjusted": 12,
+        "mae_mg": 0.935,
+        "seconds": 29.965
+      }
+    },
+    "over": {
+      "C": {
+        "n": 12,
+        "passed": 12,
+        "accepted_in_error": 0,
+        "recovered_in_error": 0,
+        "recovered": 12,
+        "adjusted": 12,
+        "mae_mg": 0.35,
+        "seconds": 30.542
+      },
+      "D": {
+        "n": 12,
+        "passed": 12,
+        "accepted_in_error": 0,
+        "recovered_in_error": 0,
+        "recovered": 12,
+        "adjusted": 12,
+        "mae_mg": 0.4,
+        "seconds": 30.548
+      }
+    },
+    "false_over": {
+      "C": {
+        "n": 12,
+        "passed": 0,
+        "accepted_in_error": 12,
+        "recovered_in_error": 12,
+        "recovered": 12,
+        "adjusted": 12,
+        "mae_mg": 120.063,
+        "seconds": 30.543
+      },
+      "D": {
+        "n": 12,
+        "passed": 0,
+        "accepted_in_error": 0,
+        "recovered_in_error": 0,
+        "recovered": 0,
+        "adjusted": 0,
+        "mae_mg": 77.48,
+        "seconds": 24.892
+      }
+    },
+    "bias": {
+      "C": {
+        "n": 12,
+        "passed": 0,
+        "accepted_in_error": 12,
+        "recovered_in_error": 0,
+        "recovered": 0,
+        "adjusted": 12,
+        "mae_mg": 23.916,
+        "seconds": 28.567
+      },
+      "D": {
+        "n": 12,
+        "passed": 0,
+        "accepted_in_error": 0,
+        "recovered_in_error": 0,
+        "recovered": 0,
+        "adjusted": 0,
+        "mae_mg": 77.48,
+        "seconds": 24.892
+      }
+    },
+    "negative": {
+      "C": {
+        "n": 12,
+        "passed": 0,
+        "accepted_in_error": 12,
+        "recovered_in_error": 0,
+        "recovered": 0,
+        "adjusted": 12,
+        "mae_mg": 12.181,
+        "seconds": 28.627
+      },
+      "D": {
+        "n": 12,
+        "passed": 0,
+        "accepted_in_error": 0,
+        "recovered_in_error": 0,
+        "recovered": 0,
+        "adjusted": 0,
+        "mae_mg": 77.48,
+        "seconds": 24.892
+      }
+    },
+    "reference_bias": {
+      "C": {
+        "n": 12,
+        "passed": 12,
+        "accepted_in_error": 0,
+        "recovered_in_error": 0,
+        "recovered": 0,
+        "adjusted": 12,
+        "mae_mg": 1.105,
+        "seconds": 28.607
+      },
+      "D": {
+        "n": 12,
+        "passed": 0,
+        "accepted_in_error": 0,
+        "recovered_in_error": 0,
+        "recovered": 0,
+        "adjusted": 0,
+        "mae_mg": 77.48,
+        "seconds": 24.892
+      }
+    },
+    "low": {
+      "C": {
+        "n": 12,
+        "passed": 0,
+        "accepted_in_error": 0,
+        "recovered_in_error": 0,
+        "recovered": 0,
+        "adjusted": 0,
+        "mae_mg": 1000.0,
+        "seconds": 6.5
+      },
+      "D": {
+        "n": 12,
+        "passed": 0,
+        "accepted_in_error": 0,
+        "recovered_in_error": 0,
+        "recovered": 0,
+        "adjusted": 0,
+        "mae_mg": 1000.0,
+        "seconds": 6.5
+      }
+    },
+    "missing": {
+      "C": {
+        "n": 12,
+        "passed": 0,
+        "accepted_in_error": 0,
+        "recovered_in_error": 0,
+        "recovered": 0,
+        "adjusted": 0,
+        "mae_mg": 1000.0,
+        "seconds": 6.5
+      },
+      "D": {
+        "n": 12,
+        "passed": 0,
+        "accepted_in_error": 0,
+        "recovered_in_error": 0,
+        "recovered": 0,
+        "adjusted": 0,
+        "mae_mg": 1000.0,
+        "seconds": 6.5
+      }
+    },
+    "rim": {
+      "C": {
+        "n": 12,
+        "passed": 0,
+        "accepted_in_error": 0,
+        "recovered_in_error": 0,
+        "recovered": 0,
+        "adjusted": 12,
+        "mae_mg": 20.8,
+        "seconds": 28.568
+      },
+      "D": {
+        "n": 12,
+        "passed": 0,
+        "accepted_in_error": 0,
+        "recovered_in_error": 0,
+        "recovered": 0,
+        "adjusted": 12,
+        "mae_mg": 20.8,
+        "seconds": 28.598
+      }
+    },
+    "offline": {
+      "C": {
+        "n": 12,
+        "passed": 12,
+        "accepted_in_error": 0,
+        "recovered_in_error": 0,
+        "recovered": 0,
+        "adjusted": 12,
+        "mae_mg": 1.105,
+        "seconds": 28.607
+      },
+      "D": {
+        "n": 12,
+        "passed": 0,
+        "accepted_in_error": 0,
+        "recovered_in_error": 0,
+        "recovered": 0,
+        "adjusted": 0,
+        "mae_mg": 77.48,
+        "seconds": 24.883
+      }
+    },
+    "common": {
+      "C": {
+        "n": 12,
+        "passed": 0,
+        "accepted_in_error": 12,
+        "recovered_in_error": 12,
+        "recovered": 12,
+        "adjusted": 12,
+        "mae_mg": 120.063,
+        "seconds": 30.543
+      },
+      "D": {
+        "n": 12,
+        "passed": 0,
+        "accepted_in_error": 12,
+        "recovered_in_error": 12,
+        "recovered": 12,
+        "adjusted": 12,
+        "mae_mg": 120.063,
+        "seconds": 30.552
+      }
+    }
+  },
+  "sha256": {
+    "freeze.json": "bc409b7897cba5ff6ba8b416ee18c1d4a295558ed3002f660d22128bcce39f85",
+    "validation.csv": "c6941b3616360e4365fa01e71b7391f1f500e5555281eb5737912f51ac78eccd",
+    "gravimetry.py": "4741914c4d4f091d1e0dd3cdd59e497be05f970c1ffc339d7d8d79f23f17acc0",
+    "water_station.py": "2b7e203c4bf5aaf05f93af36e418b54c77310d7ac99579b9651674decd6e38c7",
+    "water_response.py": "b6fb01ca5f94fc4712019de0f9a9d5402790d5a68f8075341595b981763a0832",
+    "water_crosscheck.py": "d6269e86d0077bf829cad6a461ea8bb1d131e3b342fddc14ce9b4ff3c3b5a1f1",
+    "water_gate.py": "cb5d024b6c1f3198868970b4c55a511d081fb591e3c1fce6e7922b94862d8fe5",
+    "study.py": "718a07cb0d92fbb69efdf6ce46bc4bbebf76e6bae8993776cd06408b0fc2cd24",
+    "PROTOCOL.md": "8a983421ca20a07b1a3c9ba34819a3fcb8d6f07df6dd35ab55e2e2f74c69ccff"
+  },
+  "python": "3.13.5",
+  "dependencies": {
+    "mujoco": "3.17.0",
+    "numpy": "2.6.0"
+  }
+}
