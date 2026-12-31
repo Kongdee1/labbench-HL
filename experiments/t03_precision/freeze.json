@@ -1,0 +1,99 @@
+{
+  "source": "942404215f9cc6343d40a31c110830a56f1951ee",
+  "scores": {
+    "once": [
+      -6,
+      0,
+      106958.00666666667,
+      4.105577833333333
+    ],
+    "p65": [
+      -539,
+      1,
+      1519.4416666666666,
+      17.098144166666668
+    ],
+    "p80": [
+      -597,
+      0,
+      1082.08,
+      12.574154166666666
+    ],
+    "p95": [
+      -484,
+      0,
+      11853.991666666667,
+      8.420970333333333
+    ],
+    "p100": [
+      -432,
+      0,
+      25572.751666666667,
+      7.5677856666666665
+    ],
+    "a1": [
+      -574,
+      1,
+      1880.03,
+      10.3576315
+    ],
+    "a2": [
+      -600,
+      0,
+      948.1866666666666,
+      12.436566166666667
+    ],
+    "a3": [
+      -598,
+      0,
+      194.31666666666666,
+      12.902158333333333
+    ],
+    "a4": [
+      -600,
+      0,
+      199.83666666666667,
+      13.399765833333333
+    ]
+  },
+  "adaptive": "a4",
+  "proportional": "p80",
+  "bytes": {
+    "panel.py": 939,
+    "a4.py": 1891
+  },
+  "python": "3.13.5",
+  "numpy": "2.6.0",
+  "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+  "sha256": {
+    "experiments/t03_precision/PROTOCOL.md": "37f8fd3dc4bf2d47c1c7c82be53e51eec8100901bbf36cfa5001a8daf28e1c85",
+    "labbench/gravimetry.py": "4741914c4d4f091d1e0dd3cdd59e497be05f970c1ffc339d7d8d79f23f17acc0",
+    "experiments/t03_precision/plant.py": "4230cb8b48d7d4c2e035865ce15a9685aff7347c8af19bc8800945f2e894288e",
+    "experiments/t03_precision/evaluate.py": "b327cb6adcdefc913c4cf5768b253df4bc87fb2049d84044661c71aaf593cb2c",
+    "experiments/t03_precision/develop.py": "f87f328408f8617bdc1fd3d622322fb294d1766784f8541a3184e1419153ab1c",
+    "experiments/t03_precision/panel.py": "1a5cc71d0088ade0c18cd5e58402dc489a1830ba8126eeec9fd7c7808509c7de",
+    "experiments/t03_precision/baseline.py": "c01b303225249ce4b2c6d9dc471a158ab279619f5058cdff22796dad10fdb96a",
+    "experiments/t03_precision/a1.py": "866912cfbc5d73ad613fff66ae341fd2136bd3abdbb8dc26bd73d6995725cb5d",
+    "experiments/t03_precision/a2.py": "3c14d74054e63962f6deda694ee0dc14ff5d179967d25149ee2e99058f77748f",
+    "experiments/t03_precision/a3.py": "f7b47ceacd4f19d0b071eabe892e1d5666eadf6653ab5266dd783f7631a89b42",
+    "experiments/t03_precision/a4.py": "9784ccbc99b566eefd24cff1783eebbd8373b200e9eaf7efe8769f8d3bc2f700",
+    "experiments/t03_precision/development/a1.csv": "9756f33ed2f3fd72d3ce26a39d20b2c0255ac524e21964cabc61eb5b796bec9a",
+    "experiments/t03_precision/development/a1.sha256": "64bf5ca3397265afbc8875bce267dd4000e2b94ba7350aaa8e3224b09bd652a4",
+    "experiments/t03_precision/development/a2.csv": "be25ad82c7e1707838c6c294f28abf47eb664f26d933ff65d076d3fe53f027d3",
+    "experiments/t03_precision/development/a2.sha256": "2de80f2473aa2f0fbfe294ef8b1d3c0a9a4428e660d2d1d692d84b0d45768f21",
+    "experiments/t03_precision/development/a3.csv": "75b155a9a3a6ef6690e1f5a069b45f33885658b09fbb851809779ba15a000f6d",
+    "experiments/t03_precision/development/a3.sha256": "5e78ce6c9f26b603033da411c1ba0e698a59b49660008e4b8fa674addd3a1c03",
+    "experiments/t03_precision/development/a4.csv": "94a8b8bb4004de65041e4bcd60dcb2856eb0ad2f1bb5596557c66ee4cbbc3b6c",
+    "experiments/t03_precision/development/a4.sha256": "31a6d58071012a230dd586c4a478baefb6afcd63044fa028fb2797bc90c34219",
+    "experiments/t03_precision/development/once.csv": "d535064c2603e1f9bf32dd86ca397766773dedffacd22d6099fc946041c3f41c",
+    "experiments/t03_precision/development/once.sha256": "cd99cfa2f7ff608e8db6dfad4770143e02eaef1dab69618c25a372bed34bf5dc",
+    "experiments/t03_precision/development/p100.csv": "f87246b442b59de0feaf5149fa5b85cc907f8252ff6d92b80163c5e63f6fc85e",
+    "experiments/t03_precision/development/p100.sha256": "9e7f32328bd5c61976f5eb6389dfd310ddc527f9bda75c7242f8db51fe6758fb",
+    "experiments/t03_precision/development/p65.csv": "2230354183a0561ad3ccfb86fdda320342e8ff56b9055fb1cd34665650ae5f3b",
+    "experiments/t03_precision/development/p65.sha256": "1082cc56683159e2c29330f52f8a6a3074575f09c25c10ce2687bb0edbacef91",
+    "experiments/t03_precision/development/p80.csv": "4a91b27e6a72ca78fbada7e6bd8d418f1a568456913bb118dfe0fd76c37cb903",
+    "experiments/t03_precision/development/p80.sha256": "c51ad2ee8f4bd8762671b2543b139a9a7838176ff25987dcb09afbc154d82bff",
+    "experiments/t03_precision/development/p95.csv": "3c25441306cac70f013c94084e9572b4806f264d7bbdc06523e89148f9434108",
+    "experiments/t03_precision/development/p95.sha256": "31cca395bc890c22e74f0dce6a0eae531ce9b4eb2564346579b114c32feed64d"
+  }
+}
