@@ -1,0 +1,103 @@
+{
+  "track": "development/oracle-fixture",
+  "timestamp_utc": "2026-12-31T10:18:23.716419+00:00",
+  "version": "5a599eb24aec7f6d07e423a434fee35670fa2def",
+  "dirty": false,
+  "policy": "fixed diagnostic and two sensor checks, v1",
+  "full_script_sha256": "d539842c6fe174e2dffaaba06921b225fe81cc1a5c02ba495f6b4523283ecede",
+  "full_script_bytes": 5921,
+  "protocol_sha256": "d3f670ab5179b9955933fbde3f80e51c18ea9092f7adb2296acbbbae9c030f46",
+  "trials_sha256": "40b4ead235434ca6fde497393524d68dbcf9a95349d24fbc592268b431148803",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "steps_per_trial": 237,
+  "simulation_wall_s": 25.77032854105346,
+  "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+  "python": "3.13.5",
+  "dependencies": [
+    "absl-py==2.5.1",
+    "etils==1.15.0",
+    "fsspec==2026.9.0",
+    "glfw==2.11.1",
+    "iniconfig==2.3.1",
+    "labbench-hl==0.1.0",
+    "mujoco==3.17.0",
+    "numpy==2.6.0",
+    "packaging==26.4",
+    "pillow==13.0.0",
+    "pip==25.1.1",
+    "pluggy==1.7.0",
+    "Pygments==2.21.1",
+    "PyOpenGL==4.0.0",
+    "pytest==9.2.0",
+    "typing_extensions==4.16.0",
+    "websockets==17.4",
+    "zipp==4.1.2"
+  ],
+  "summary": {
+    "count_order": [
+      "false_pass",
+      "false_reject",
+      "true_pass",
+      "true_reject"
+    ],
+    "rate_order": [
+      "failed_among_passes",
+      "pass_among_failures",
+      "reject_among_successes"
+    ],
+    "A": [
+      200,
+      0,
+      392,
+      8
+    ],
+    "B": [
+      133,
+      0,
+      392,
+      75
+    ],
+    "B_minus_A": [
+      -0.08450450450450447,
+      -0.3221153846153847,
+      0.0
+    ],
+    "paired_seed_bootstrap_95_low_high": [
+      [
+        -0.09753679612206662,
+        -0.3666666666666666,
+        0.0
+      ],
+      [
+        -0.07135163957008664,
+        -0.2769878982633667,
+        0.0
+      ]
+    ]
+  }
+}
