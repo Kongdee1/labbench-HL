@@ -2,6 +2,8 @@
 
 截至 2026-12-31，首版收录 18 项零件与耗材、18 项器械与结构参考。**36 项均为暂用，未确认采购型号、接口或装配方案。** 这里统一编号、单位、来源和模型入口。实际采用哪一件，要和具体安装结构一起确认。
 
+自组龙门可查[四根模组和配件询价表](assemblies/diy-v1.md)、[布置 B](../experiments/p0/diy/layout.step)和[公开仿真结果](../experiments/p0/diy/README.md)。
+
 新开发优先查 [bench-v1 共用部件和适用工位](assemblies/bench-v1.md)。[换件复测](../experiments/standard_parts/v1/README.md)保留原时限和失败记录。
 
 [STD-01 部件与耗材统一](standards/README.md) · [19 项复核队列](standards/review.csv) · [首台装配表](assemblies/dry-v0.csv) · [使用方法](#use) · [分类](#items) · [冲突](#review) · [来源](#sources) · [五层原型](../experiments/multilevel/v1/README.md)
