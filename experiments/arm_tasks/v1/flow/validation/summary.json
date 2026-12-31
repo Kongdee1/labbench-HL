@@ -1,0 +1,317 @@
+[
+  {
+    "group": "P0",
+    "name": "ep15",
+    "mode": "normal",
+    "seed": 289617236,
+    "ok": true
+  },
+  {
+    "group": "P0",
+    "name": "ep20",
+    "mode": "lost_ack",
+    "seed": 416017406,
+    "ok": true
+  },
+  {
+    "group": "P0",
+    "name": "c15",
+    "mode": "duplicate",
+    "seed": 842865196,
+    "ok": true
+  },
+  {
+    "group": "P0",
+    "name": "c50",
+    "mode": "out_of_order",
+    "seed": 46837763,
+    "ok": false
+  },
+  {
+    "group": "P0",
+    "name": "p96",
+    "mode": "delayed",
+    "seed": 490292021,
+    "ok": false
+  },
+  {
+    "group": "P0",
+    "name": "p384",
+    "mode": "normal",
+    "seed": 761890450,
+    "ok": true
+  },
+  {
+    "group": "P1",
+    "name": "box",
+    "mode": "fixed",
+    "seed": 129395562,
+    "ok": true
+  },
+  {
+    "group": "P1",
+    "name": "box",
+    "mode": "shift",
+    "seed": 566529835,
+    "ok": true
+  },
+  {
+    "group": "P1",
+    "name": "box",
+    "mode": "swap",
+    "seed": 352526943,
+    "ok": true
+  },
+  {
+    "group": "P1",
+    "name": "box",
+    "mode": "occupied",
+    "seed": 25383690,
+    "ok": true
+  },
+  {
+    "group": "P1",
+    "name": "box",
+    "mode": "gain",
+    "seed": 416220179,
+    "ok": true
+  },
+  {
+    "group": "P1",
+    "name": "box",
+    "mode": "light",
+    "seed": 200575456,
+    "ok": true
+  },
+  {
+    "group": "P1",
+    "name": "box",
+    "mode": "door_block",
+    "seed": 410652369,
+    "ok": true
+  },
+  {
+    "group": "P1",
+    "name": "box",
+    "mode": "hard_seat",
+    "seed": 331823180,
+    "ok": true
+  },
+  {
+    "group": "P1",
+    "name": "box",
+    "mode": "relock",
+    "seed": 553631552,
+    "ok": true
+  },
+  {
+    "group": "P1",
+    "name": "box",
+    "mode": "full",
+    "seed": 37949706,
+    "ok": true
+  },
+  {
+    "group": "P1",
+    "name": "box",
+    "mode": "moved",
+    "seed": 345781647,
+    "ok": true
+  },
+  {
+    "group": "wire",
+    "name": "ep15",
+    "mode": "normal",
+    "seed": 960763924,
+    "ok": true
+  },
+  {
+    "group": "wire",
+    "name": "ep15",
+    "mode": "lost_ack",
+    "seed": 545089322,
+    "ok": true
+  },
+  {
+    "group": "wire",
+    "name": "ep15",
+    "mode": "duplicate",
+    "seed": 49351580,
+    "ok": true
+  },
+  {
+    "group": "wire",
+    "name": "ep15",
+    "mode": "out_of_order",
+    "seed": 496894192,
+    "ok": true
+  },
+  {
+    "group": "wire",
+    "name": "ep15",
+    "mode": "delayed",
+    "seed": 768810592,
+    "ok": true
+  },
+  {
+    "group": "wire",
+    "name": "ep15",
+    "mode": "busy",
+    "seed": 393560010,
+    "ok": true
+  },
+  {
+    "group": "wire",
+    "name": "ep15",
+    "mode": "wrong_id",
+    "seed": 965181772,
+    "ok": true
+  },
+  {
+    "group": "wire",
+    "name": "ep15",
+    "mode": "occupied",
+    "seed": 107608879,
+    "ok": true
+  },
+  {
+    "group": "wire",
+    "name": "ep15",
+    "mode": "estop",
+    "seed": 745808187,
+    "ok": true
+  },
+  {
+    "group": "wire",
+    "name": "ep15",
+    "mode": "stale",
+    "seed": 236956427,
+    "ok": true
+  },
+  {
+    "group": "wire",
+    "name": "ep15",
+    "mode": "offline",
+    "seed": 706712447,
+    "ok": true
+  },
+  {
+    "group": "wire",
+    "name": "ep15",
+    "mode": "restart",
+    "seed": 773213230,
+    "ok": true
+  },
+  {
+    "group": "wire",
+    "name": "ep15",
+    "mode": "wrong_job",
+    "seed": 920246239,
+    "ok": true
+  },
+  {
+    "group": "wire",
+    "name": "ep15",
+    "mode": "wrong_tool",
+    "seed": 480071848,
+    "ok": true
+  },
+  {
+    "group": "wire",
+    "name": "ep15",
+    "mode": "unlocked",
+    "seed": 492070908,
+    "ok": true
+  },
+  {
+    "group": "wire",
+    "name": "ep15",
+    "mode": "not_clear",
+    "seed": 14381289,
+    "ok": true
+  },
+  {
+    "group": "wire",
+    "name": "ep15",
+    "mode": "reversed",
+    "seed": 13822407,
+    "ok": true
+  },
+  {
+    "group": "wire",
+    "name": "ep15",
+    "mode": "slot_full",
+    "seed": 49496788,
+    "ok": true
+  },
+  {
+    "group": "wire",
+    "name": "ep15",
+    "mode": "missing_mark",
+    "seed": 338051816,
+    "ok": true
+  },
+  {
+    "group": "wire",
+    "name": "ep15",
+    "mode": "overload",
+    "seed": 323780580,
+    "ok": true
+  },
+  {
+    "group": "wire",
+    "name": "ep15",
+    "mode": "wrong_part",
+    "seed": 546225026,
+    "ok": true
+  },
+  {
+    "group": "wire",
+    "name": "ep15",
+    "mode": "step_mismatch",
+    "seed": 830539278,
+    "ok": true
+  },
+  {
+    "group": "wire",
+    "name": "ep15",
+    "mode": "missing_result",
+    "seed": 314481634,
+    "ok": true
+  },
+  {
+    "group": "wire",
+    "name": "ep15",
+    "mode": "wrong_result",
+    "seed": 583040533,
+    "ok": true
+  },
+  {
+    "group": "wire",
+    "name": "ep15",
+    "mode": "still_locked",
+    "seed": 888268916,
+    "ok": true
+  },
+  {
+    "group": "wire",
+    "name": "ep15",
+    "mode": "home_full",
+    "seed": 818613009,
+    "ok": true
+  },
+  {
+    "group": "wire",
+    "name": "ep15",
+    "mode": "flat_mismatch",
+    "seed": 315322528,
+    "ok": true
+  },
+  {
+    "group": "wire",
+    "name": "ep15",
+    "mode": "missing_return",
+    "seed": 447506497,
+    "ok": true
+  }
+]
