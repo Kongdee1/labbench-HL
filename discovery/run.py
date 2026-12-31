@@ -21,7 +21,11 @@ SEEDS = (30, 31, 32)
 ROUNDS = 4
 
 
-def propose(history):
+TEMPLATES = {1: "policies/t01.py", 2: "policies/t01_teal.py"}
+OPTIMIZERS = {1: "discovery/propose.py", 2: "discovery/propose_teal.py"}
+
+
+def propose(history, round_id=1):
     # No evaluator, rollouts, seed list or project files in the optimizer.
     bootstrap = """
 import json,sys
@@ -30,12 +34,12 @@ restrict()
 code,history = json.load(sys.stdin)
 scope = {}
 exec(compile(code,'<optimizer>','exec'),scope)
-print(scope['propose'](history))
+print(json.dumps(scope['propose'](history)))
 """
     with tempfile.TemporaryDirectory() as empty:
         reply = subprocess.run(
             [sys.executable, "-IB", "-c", bootstrap],
-            input=json.dumps([(ROOT / "discovery/propose.py").read_text(), history]),
+            input=json.dumps([(ROOT / OPTIMIZERS[round_id]).read_text(), history]),
             cwd=empty,
             env={},
             capture_output=True,
@@ -43,19 +47,36 @@ print(scope['propose'](history))
             check=True,
             timeout=5,
         )
-    mm = int(reply.stdout)
-    if not 14 <= mm <= 32 or any(mm == previous for previous, _ in history):
-        raise ValueError("Unapproved or repeated candidate")
-    return mm
+    settings = json.loads(reply.stdout)
+    if settings in [previous for previous, _ in history]:
+        raise ValueError("Repeated candidate")
+    if round_id == 1:
+        if type(settings) is not int or not 14 <= settings <= 32:
+            raise ValueError("Unapproved height")
+    elif (
+        not isinstance(settings, list)
+        or len(settings) != 2
+        or not all(type(v) is int for v in settings)
+        or settings[0] not in (14, 20, 26, 29)
+        or settings[1] not in (0, 10)
+    ):
+        raise ValueError("Unapproved teal settings")
+    return settings
 
 
-def candidate(mm):
-    source = (ROOT / "policies/t01.py").read_bytes()
-    if source.count(b"PLANE_MM = 20\n") != 1:
-        raise ValueError("Unexpected policy template")
-    return FrozenPolicy(
-        source.replace(b"PLANE_MM = 20\n", f"PLANE_MM = {mm}\n".encode())
+def candidate(mm, gap_px=None):
+    source = (ROOT / TEMPLATES[1 if gap_px is None else 2]).read_bytes()
+    edits = (
+        {"PLANE_MM": (20, mm)}
+        if gap_px is None
+        else {"TEAL_MM": (20, mm), "GAP_PX": (10, gap_px)}
     )
+    for name, (initial, value) in edits.items():
+        original = f"{name} = {initial}\n".encode()
+        if source.count(original) != 1 or type(value) is not int:
+            raise ValueError("Unexpected policy template or setting")
+        source = source.replace(original, f"{name} = {value}\n".encode())
+    return FrozenPolicy(source)
 
 
 def rank(results):
@@ -84,13 +105,14 @@ def command(*args):
     return subprocess.check_output(args, cwd=ROOT, text=True).strip()
 
 
-def run(output):
+def run(output, round_id=1):
     if command("git", "status", "--porcelain"):
         raise RuntimeError("Commit the experiment inputs first")
     started = time.monotonic()
     report = dict(
         timestamp_utc=datetime.now(timezone.utc).isoformat(),
         track="development/sensors",
+        round_id=round_id,
         version=VERSION,
         commit=command("git", "rev-parse", "HEAD"),
         platform=platform.platform(),
@@ -103,11 +125,16 @@ def run(output):
             for name in (
                 "labbench/development.toml",
                 "labbench/workcell.xml",
-                "policies/t01.py",
-                "discovery/propose.py",
+                TEMPLATES[round_id],
+                OPTIMIZERS[round_id],
+                "benchmark/t01.py",
             )
         },
-        hypothesis="Changing RGB back-projection height can improve pickup alignment and sorting.",
+        hypothesis=(
+            "Changing RGB back-projection height can improve pickup alignment and sorting."
+            if round_id == 1
+            else "Rejecting trim and joining aligned teal regions across a stripe can improve block pickup without changing vial handling."
+        ),
         budget=dict(rounds=ROUNDS, public_seeds=SEEDS, max_steps=MAX_STEPS),
         limitations="Paired development scenes only. No recovery, baseline, held-out or physical runs. Token and per-worker peak memory data unavailable.",
         iterations=[],
@@ -115,8 +142,9 @@ def run(output):
     history = []
     output.mkdir(parents=True, exist_ok=False)
     for index in range(ROUNDS):
-        mm = propose(history)
-        policy = candidate(mm)
+        settings = propose(history, round_id)
+        mm, gap = (settings, None) if round_id == 1 else settings
+        policy = candidate(mm, gap)
         folder = output / f"v{index}"
         folder.mkdir()
         path = folder / "policy.py"
@@ -128,20 +156,21 @@ def run(output):
             trials.append(trial)
             print(
                 index,
-                mm,
+                settings,
                 seed,
                 trial["score"]["success"],
                 trial["score"]["violations"],
                 flush=True,
             )
         quality = rank(trials)
-        history.append((mm, quality))
+        history.append((settings, quality))
         report["iterations"].append(
             dict(
                 version=f"v{index}",
                 plane_mm=mm,
                 rank=quality,
-                change_mm=mm - history[-2][0] if index else None,
+                gap_px=gap,
+                change_mm=mm - report["iterations"][-1]["plane_mm"] if index else None,
                 source_bytes=len(frozen.source),
                 sha256=frozen.sha256,
                 success_rate=quality[0] / len(SEEDS),
@@ -159,7 +188,8 @@ def run(output):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run_id")
+    parser.add_argument("--round", type=int, choices=(1, 2), default=1)
     args = parser.parse_args()
     if Path(args.run_id).name != args.run_id or args.run_id in ("", ".", ".."):
         parser.error("Use a new directory name under results/development")
-    run(ROOT / "results/development" / args.run_id)
+    run(ROOT / "results/development" / args.run_id, args.round)

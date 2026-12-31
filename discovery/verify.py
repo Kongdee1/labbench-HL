@@ -17,16 +17,21 @@ from .run import ROUNDS, SEEDS, candidate, rank
 def verify(folder: Path, report: Path):
     record = json.loads(report.read_text())
     versions = record["iterations"]
+    round_id = record.get("round_id", 1)
     if (
         record["version"] != VERSION
         or record["track"] != "development/sensors"
+        or round_id not in (1, 2)
         or len(versions) != ROUNDS
     ):
         raise ValueError("Wrong protocol or incomplete run")
     for index, row in enumerate(versions):
         root = folder / f"v{index}"
         policy = FrozenPolicy.load(root / "policy.py", row["sha256"])
-        if row["version"] != root.name or policy != candidate(row["plane_mm"]):
+        gap = row.get("gap_px")
+        if (gap is None) != (round_id == 1):
+            raise ValueError("Wrong policy family")
+        if row["version"] != root.name or policy != candidate(row["plane_mm"], gap):
             raise ValueError("Unexpected policy")
         trials = row["trials"]
         if tuple(t["seed"] for t in trials) != SEEDS:
