@@ -1,8 +1,8 @@
 # T03 移液按体积验收，天平只用于独立校准
 
-移液工单指定接收器和交付体积，单位为 µL 或 mL。计量人员在独立校准任务中使用天平，移液程序只读取经批准的校准版本及作业传感器。仿真评估者在交付结束后独立核对器内体积。**现有毫克级试验仍按原质量判据保留。** [C2 四档体积对照](../../experiments/capabilities/v2/README.md#volume)在常规和虚拟滞留量翻倍两组各通过 128/128 张仿真单。常规误差有回退。尚未通过整机或实物验收。
+移液工单指定接收器和交付体积，单位为 µL 或 mL。计量人员在独立校准任务中使用天平，移液程序只读取经批准的校准版本及作业传感器。仿真评估者在交付结束后独立核对器内体积。**现有毫克级试验仍按原质量判据保留。** [C3 配对复测](../../experiments/capabilities/v3/README.md#volume)中，常规和虚拟滞留翻倍两组各通过 128/128 单。两组整体误差下降，部分档位有回退。尚未通过整机或实物验收。
 
-[工单与编排](#order) · [天平如何校准](#calibration) · [离线检查](#example) · [C2 体积结果](#c2) · [学习怎样比较](#study) · [如何验收](#accept) · [来源](#sources) · [交互示例](index.html#volume)
+[工单与编排](#order) · [天平如何校准](#calibration) · [离线检查](#example) · [C3 配对复测](#c3) · [C2 体积结果](#c2) · [学习怎样比较](#study) · [如何验收](#accept) · [来源](#sources) · [交互示例](index.html#volume)
 
 <a id="order"></a>
 
@@ -47,6 +47,14 @@ python3 -B docs/t03/calibration/check.py -v
 
 八项测试检查工单、校准、边界和反例能否正确区分。**通过这些检查只代表示例符合接口预期。** 这里没有测量真实精度、运行流体仿真或做策略学习。两点线性关系、容差和有效期不可用于实物。
 
+<a id="c3"></a>
+
+## C3 在哪些档位仍有回退？
+
+2027-01-01，用[同一批新起点](../../experiments/capabilities/v3/validation/start.json)重新运行 C2 和 C3，两版保持 ±2 µL 容差，均在规定范围内完成体积交付。绝对误差第 95 百分位在常规组从 0.594 降至 0.513 µL，在滞留翻倍组从 1.146 降至 1.075 µL。常规组平均有符号偏差从 +0.0150 增至 +0.0316 µL。
+
+按[分档记录](../../experiments/capabilities/v3/validation/volumes.csv)检查，常规 150 µL、滞留翻倍 350 与 420 µL，以及额外施加负漂移时的两组整体第 95 百分位均上升。每档复用同一组 32 个起点。C2 历史报告的样本和本轮不同，应分别阅读。
+
 <a id="c2"></a>
 
 ## 新增虚拟信号对体积误差有什么影响？
@@ -84,12 +92,13 @@ python3 -B docs/t03/calibration/check.py -v
 
 全量报告分配单数、合格率、拒绝、超时、误放行及其分母。按工具、目标和条件分别列出有符号偏差、绝对误差的中位数与第 95 百分位、重复性标准差（µL）、周期（s）和损耗（µL）。另报缺测率，不能把缺测当零误差。体积性能的整理与报告可参考 [ISO 23783-3][iso3]。
 
-**下一项交付**由计量与评估负责人在 [C2 公开复测](../../experiments/capabilities/v2/README.md#next)基础上另行登记常规精度回退限制，改变传感器漂移与滞留的相关性，给出量程和不确定度预算。独立审查通过后再冻结协议。实际量程、容差、样本量和驱动型号均待定。
+**下一项交付**由计量与评估负责人在 [C3 公开复测](../../experiments/capabilities/v3/README.md#next)基础上另行登记分档精度回退限制，改变传感器漂移与滞留的相关性，给出量程和不确定度预算。独立审查通过后再冻结协议。实际量程、容差、样本量和驱动型号均待定。
 
 <a id="sources"></a>
 
 ## 哪些旧证据仍然适用？
 
+- [C3 配对结果 README.md](../../experiments/capabilities/v3/README.md#volume) · [四档汇总 volumes.csv](../../experiments/capabilities/v3/validation/volumes.csv) · [入选参数 freeze.json](../../experiments/capabilities/v3/freeze.json)
 - [C2 仿真 quantity.py](../../experiments/capabilities/v2/quantity.py) · [观测表 measurements.csv](../../experiments/capabilities/v2/measurements.csv) · [公开验证 report.json](../../experiments/capabilities/v2/validation/report.json)
 - [example.json](calibration/example.json) · [check.py](calibration/check.py) · [runtime.py](calibration/runtime.py) · [五种交互情形](index.html#volume)
 - [固定杯 v3 README.md](../../experiments/t03_water/v3/README.md#result)和[已装料分配 P4.1 README.md](../../experiments/t03_precision/p4/README.md#results)保留原称量成绩，可用来设计偏差与异常反例。

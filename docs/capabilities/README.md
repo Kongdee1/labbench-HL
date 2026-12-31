@@ -2,11 +2,21 @@
 
 人或上层程序确定目标、先后约束和验收条件。机器人在工单允许的范围内选择动作、核对证据、处理例外。**15 类、97 个编号都已接入可运行的仿真工单。** 每个编号都可查常规执行、故障、缺证和关键观测值。这里区分原始资料、C1 单项试验、C2 连续工单和[首轮移动工单 MO1](../../experiments/mobile_order/v1/PROTOCOL.md)。硬件未验收。
 
-[交互工作表与工单回放](index.html) · [C2 连续工单](#c2) · [逐项执行](../../experiments/capabilities/v2/coverage.csv) · [观测分布](../../experiments/capabilities/v2/measurements.csv) · [C1 参数](../../experiments/capabilities/v1/parameters.csv) · [C1 结果](#c1) · [逐项工作表 CSV](actions.csv) · [能力总览](#groups) · [编排示例](#order) · [移液与校准](#volume) · [异常与优化](#tests) · [资料与依据](#sources)
+[交互工作表与工单回放](index.html) · [C3 逐项优化](#c3) · [97 项对照](../../experiments/capabilities/v3/validation/actions.csv) · [C2 连续工单](#c2) · [逐项执行](../../experiments/capabilities/v2/coverage.csv) · [观测分布](../../experiments/capabilities/v2/measurements.csv) · [C1 参数](../../experiments/capabilities/v1/parameters.csv) · [C1 结果](#c1) · [逐项工作表 CSV](actions.csv) · [能力总览](#groups) · [编排示例](#order) · [移液与校准](#volume) · [异常与优化](#tests) · [资料与依据](#sources)
+
+<a id="c3"></a>
+
+## 逐项优化后怎样查看同一观测下的两版判断？
+
+打开[逐项对照](index.html#improve)，选择动作编号和该动作在工单里的调用次序。展开对照可以核对改动字段和拦截原因。在仓库根目录运行 `python3 -m experiments.capabilities.v3` 执行五张常规示例单，运行 `python3 -m experiments.capabilities.v3 PICK06 --probe` 复核同一件物品四次交接时的占位冲突。
+
+2027-01-01，[C3 逐项复测](../../experiments/capabilities/v3/README.md#checks)给 95 个执行编号补充观测检查，另核对 VOL07、MIX06 两类评估记录。原有判据不变。每个编号另加一种已知矛盾，逐次配对回放 5,280 次，其中有 4,119 种不同的编号与输入组合。单步回放不能替代整单停机验证。
+
+[按编号看改动](../../experiments/capabilities/v3/README.md#actions) · [工具、排程、停靠和移液配对明细](../../experiments/capabilities/v3/paired.csv) · [分档误差与回退](../../experiments/capabilities/v3/README.md#volume)
 
 <a id="c2"></a>
 
-## 怎样运行任意编号并检查是否影响下一步？
+## 怎样回放 C2 原工单并核对后续动作？
 
 在仓库根目录运行 `python3 -m experiments.capabilities.v2` 执行五张示例单。追加编号如 `PICK06` 可核对四次交接。用 `--fault OPEN02` 模拟抽屉受阻，用 `--missing TIP04` 查看回收证据缺失时保留的现场。详见[运行说明](../../experiments/capabilities/v2/README.md#use)。
 
@@ -100,6 +110,8 @@
 <a id="sources"></a>
 
 ## 原始清单、实验和开源设计参考
+
+[C3 预登记](../../experiments/capabilities/v3/PROTOCOL.md) · [C3 报告](../../experiments/capabilities/v3/README.md) · [验证汇总](../../experiments/capabilities/v3/validation/report.json)
 
 [C2 预登记](../../experiments/capabilities/v2/PROTOCOL.md) · [C2 报告](../../experiments/capabilities/v2/README.md) · [逐单汇总](../../experiments/capabilities/v2/validation/report.json) · [体积分档](../../experiments/capabilities/v2/volumes.csv)
 

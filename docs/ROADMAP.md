@@ -1,6 +1,6 @@
 # LabBench-HL 任务进度与路线图 · 九个工作站分项通过公开仿真
 
-[整室规划与移动工作台](architecture/mobile/README.md)已有[空件工单编排验证](../experiments/mobile_order/v1/README.md)。2027-01-01，[97 项工作能力](capabilities/README.md)已接入 [C2 五类仿真工单](../experiments/capabilities/v2/README.md#results)，常规完成 256/256 单。下一阶段验证腕部识别与连续接触。以下分项成绩保留各自的原判据。
+[整室规划与移动工作台](architecture/mobile/README.md)已有[空件工单编排验证](../experiments/mobile_order/v1/README.md)。2027-01-01，[97 项工作能力](capabilities/README.md)已接入 [C2 五类仿真工单](../experiments/capabilities/v2/README.md#results)，常规完成 256/256 单。[C3 逐项优化](../experiments/capabilities/v3/README.md#scores)保留全部常规完成记录，额外清单的换头次数减少 50.4%。下一阶段复核停靠和体积偏差回退，验证腕部识别与连续接触。以下分项成绩保留各自的原判据。
 
 2027-01-01 · [阶段总报告](status/README.md)汇总三轮工单与下一步计划。[P0](../experiments/p0/diy/README.md)完成 29/30，[P1](../experiments/p1/v1/README.md)完成 24/24，[P2](../experiments/p2/v1/README.md)完成 32/32。原装配结果按冻结版本保留。工作站优先级 P1、P2 与 T03 给料精度的同名版本分开统计。
 
