@@ -7,3 +7,5 @@
 [第三轮](../discovery/ROUND3.md)仅授权 [t01_stripe.py](t01_stripe.py) 的冻结副本，允许替换方块反投影高度 `TEAL_MM`（20、23、26、29 mm）和支持列比例 `SUPPORT_PCT`（55、85）。预设的第二轮 v2 仅作同场景对照，不向搜索程序提供源码或结果。前两轮原件不变。
 
 [第四轮](../discovery/ROUND4.md)仅授权 [t01_color.py](t01_color.py) 副本中的 `COLOR_MODE` 和 `PAIR_PCT`，组合限定为 (1,0)、(0,55)、(1,55)、(2,55)、(1,80)。第三轮 v0 仍从[冻结清单](../validation/t01/freeze.json)指定的提交读取，只作对照。禁止使用旧验证样本选优。
+
+[第五轮](../discovery/ROUND5.md)仅授权 [t01_inner.py](t01_inner.py) 副本的 `INNER_PCT`，允许 35、55、75、90。保留第三轮和第四轮原件。搜索程序只接收自身试过的参数和汇总排名，不能接触对照程序、场景或比较结果。
