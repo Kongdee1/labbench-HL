@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>LabBench-HL · 五层实验室</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --ink: #192c40;
+        --muted: #557083;
+        --line: #d6e0e6;
+        --a: #006f72;
+        --warn: #ac432a;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        font:
+          15px/1.55 'PingFang SC',
+          'Microsoft YaHei',
+          sans-serif;
+        background: #f3f6f9;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+        accent-color: var(--a);
+      }
+      button,
+      select {
+        border: 1px solid var(--line);
+        background: white;
+        border-radius: 7px;
+        cursor: pointer;
+        padding: 7px 12px;
+      }
+      button:hover,
+      select:hover {
+        border-color: var(--a);
+      }
+      button.on {
+        color: var(--a);
+        border-color: #409a98;
+        background: #e5f5f3;
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      button.main {
+        background: var(--a);
+        color: white;
+        border-color: var(--a);
+        font-weight: 600;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      header,
+      footer,
+      .row,
+      .tabs,
+      .tools {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      header {
+        background: #fff;
+        border-bottom: 1px solid var(--line);
+        padding: 12px 24px;
+        min-height: 68px;
+      }
+      h1 {
+        font:
+          600 24px 'Songti SC',
+          serif;
+      }
+      .brand {
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        border-right: 1px solid var(--line);
+        padding-right: 16px;
+        margin-right: 6px;
+      }
+      .logo {
+        display: grid;
+        gap: 3px;
+        width: 28px;
+        transform: skewY(-14deg);
+      }
+      .logo i {
+        display: block;
+        height: 6px;
+        background: #087379;
+        border-radius: 1px;
+      }
+      .logo i:nth-child(2) {
+        background: #60afb0;
+      }
+      small,
+      .note,
+      .meta,
+      label {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .right {
+        margin-left: auto;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 348px;
+        min-height: 600px;
+        height: calc(100dvh - 221px);
+      }
+      #viewport {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(150deg, #f4f8fc, #e2eaf1 70%, #dbe5ec);
+      }
+      canvas {
+        display: block;
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+        cursor: grab;
+      }
+      canvas:active {
+        cursor: grabbing;
+      }
+      .tools {
+        position: absolute;
+        top: 14px;
+        left: 18px;
+        right: 18px;
+        flex-wrap: wrap;
+        pointer-events: none;
+      }
+      .tools button {
+        padding: 6px 12px;
+        font-size: 14px;
+        pointer-events: auto;
+        box-shadow: 0 2px 6px #15375109;
+      }
+      #runstate {
+        position: absolute;
+        bottom: 16px;
+        left: 20px;
+        background: #163349ed;
+        color: white;
+        padding: 9px 16px;
+        border-radius: 9px;
+        pointer-events: none;
+        font-weight: 500;
+        max-width: 90%;
+      }
+      #runstate span {
+        color: #9ce5de;
+        margin-right: 14px;
+      }
+      #hint {
+        position: absolute;
+        bottom: 24px;
+        right: 20px;
+        color: #506a7b;
+        font-size: 13px;
+      }
+      aside {
+        background: white;
+        padding: 18px 20px;
+        border-left: 1px solid var(--line);
+        overflow-y: auto;
+      }
+      section + section {
+        border-top: 1px solid var(--line);
+        margin-top: 17px;
+        padding-top: 14px;
+      }
+      h2 {
+        font-size: 16px;
+        margin-bottom: 10px;
+      }
+      .row > * {
+        min-width: 0;
+        flex: 1;
+      }
+      .tabs > * {
+        flex: 1;
+        padding: 8px 2px;
+        font-size: 14px;
+      }
+      #bottles button {
+        font-weight: 600;
+        font-size: 14px;
+      }
+      #bottles small {
+        display: block;
+        font-weight: 400;
+      }
+      select {
+        padding: 5px 8px;
+        width: 100%;
+      }
+      .row {
+        margin-top: 10px;
+      }
+      input[type='range'] {
+        width: 100%;
+        margin: 0;
+        cursor: pointer;
+        min-width: 60px;
+      }
+      .readings {
+        background: #f3f7fa;
+        border-radius: 9px;
+        padding: 11px 12px;
+        font-size: 13px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+      }
+      .readings span {
+        color: var(--muted);
+      }
+      .readings b {
+        font-size: 16px;
+        display: block;
+        font-weight: 600;
+        letter-spacing: 0.1px;
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
+      }
+      #action {
+        margin-top: 10px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      #cars {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 12px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      #cars strong {
+        color: var(--a);
+      }
+      #cars strong:nth-child(2) {
+        color: #b55018;
+      }
+      #cars strong:last-child {
+        color: #445894;
+      }
+      footer {
+        display: block;
+        padding: 13px 24px;
+        background: white;
+        border-top: 1px solid var(--line);
+      }
+      .play {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .play button {
+        min-width: 74px;
+      }
+      .play select {
+        width: 88px;
+      }
+      #time {
+        font-size: 14px;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
+      #steps {
+        display: grid;
+        grid-template-columns: repeat(8, 1fr);
+        gap: 7px;
+        margin: 12px 0;
+      }
+      #steps button {
+        border: none;
+        background: #f1f5f8;
+        font-size: 14px;
+        padding: 7px 4px;
+      }
+      #steps button.on {
+        color: white;
+        background: var(--a);
+      }
+      #alert {
+        border: 1px solid #ebc1ae;
+        color: #8a301b;
+        background: #fff6ed;
+        padding: 14px;
+        border-radius: 10px;
+        position: absolute;
+        top: 69px;
+        left: 18px;
+        max-width: 330px;
+        right: 18px;
+        box-shadow: 0 8px 30px #25394c19;
+      }
+      #alert button {
+        margin-top: 9px;
+        color: var(--warn);
+      }
+      dialog {
+        width: min(760px, 95%);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 22px;
+        max-height: 85dvh;
+        color: var(--ink);
+      }
+      dialog::backdrop {
+        background: #11253570;
+      }
+      dialog h3 {
+        margin: 16px 0 6px;
+      }
+      dialog p {
+        margin-bottom: 10px;
+      }
+      dialog summary {
+        cursor: pointer;
+      }
+      dialog details {
+        padding: 8px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      a {
+        color: var(--a);
+      }
+      pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        font-size: 13px;
+      }
+      #log {
+        font-size: 14px;
+        line-height: 1.9;
+      }
+      #status {
+        color: var(--a);
+        font-weight: 500;
+      }
+      @media (min-width: 821px) and (max-height: 1030px) {
+        aside {
+          padding: 12px 17px;
+        }
+        section + section {
+          margin-top: 10px;
+          padding-top: 10px;
+        }
+        h2 {
+          margin-bottom: 6px;
+        }
+        .row {
+          margin-top: 7px;
+        }
+        .readings {
+          gap: 5px;
+        }
+        #cars {
+          margin: 7px 0 3px;
+        }
+      }
+      @media (max-width: 1150px) {
+        #hint,
+        header .note {
+          display: none;
+        }
+        .brand {
+          font-size: 14px;
+        }
+        main {
+          grid-template-columns: minmax(0, 1fr) 310px;
+        }
+        aside {
+          padding: 13px;
+        }
+        #steps button {
+          font-size: 13px;
+        }
+      }
+      @media (max-width: 820px) {
+        header {
+          padding: 10px;
+          flex-wrap: wrap;
+          min-height: unset;
+          gap: 7px;
+        }
+        .brand {
+          display: none;
+        }
+        h1 {
+          font-size: 20px;
+        }
+        header button {
+          font-size: 13px;
+          padding: 5px 8px;
+        }
+        main {
+          display: contents;
+        }
+        body {
+          display: flex;
+          flex-direction: column;
+        }
+        #viewport {
+          height: 57dvh;
+          min-height: 400px;
+        }
+        .tools {
+          top: 8px;
+          left: 8px;
+          right: 8px;
+          gap: 4px;
+        }
+        .tools button {
+          font-size: 12px;
+          padding: 6px 8px;
+        }
+        #runstate {
+          bottom: 10px;
+          left: 10px;
+          font-size: 13px;
+        }
+        footer {
+          padding: 10px;
+          order: 2;
+        }
+        aside {
+          order: 3;
+          overflow: visible;
+          padding: 18px;
+        }
+        #steps {
+          grid-template-columns: repeat(4, 1fr);
+          margin: 9px 0;
+        }
+        .play {
+          gap: 5px;
+          flex-wrap: wrap;
+        }
+        .play button {
+          font-size: 13px;
+          min-width: 52px;
+          padding: 6px;
+        }
+        .play input {
+          order: 5;
+          width: 100%;
+          margin: 6px 0;
+        }
+        #time {
+          margin-left: auto;
+        }
+        .play select {
+          width: 65px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <span class="logo"><i></i><i></i><i></i></span><span class="brand">LabBench-HL</span>
+      <h1>五层实验室</h1>
+      <span class="note">三站 · 三车　/　运动学原型 01</span>
+      <button class="right" id="library">器材与冲突</button><button id="history">动作记录</button>
+    </header>
+    <main>
+      <div id="viewport">
+        <canvas aria-label="可旋转的五层实验室三维视图"></canvas>
+        <div class="tools">
+          <button data-view="overview">全景</button><button data-view="follow">跟随</button
+          ><button data-view="bridge">交接</button><button data-view="pump">取液</button
+          ><button class="right" id="tags">标注</button>
+        </div>
+        <div id="runstate"></div>
+        <span id="hint">拖动旋转 · 滚轮缩放 · 右键平移</span>
+        <div id="alert" role="alert" hidden>
+          <b id="issue"></b>
+          <p id="effect"></p>
+          <button id="clear"></button>
+        </div>
+      </div>
+      <aside>
+        <section>
+          <h2>01　选择试剂瓶 <small> / 无盖 GL 45</small></h2>
+          <div class="tabs" id="bottles"></div>
+          <div class="row">
+            <label>起点 · 左列<select id="from"></select></label
+            ><label>终点 · 右列<select id="to"></select></label>
+          </div>
+          <div class="row">
+            <label for="volume">取液量</label><output id="value" style="text-align: right"></output>
+          </div>
+          <input type="range" id="volume" min="100" max="1000" step="50" value="800" />
+        </section>
+        <section>
+          <h2>02　运行条件</h2>
+          <div class="tabs" id="modes">
+            <button data-fault="none">正常</button><button data-fault="jam">伸叉卡住</button
+            ><button data-fault="spill">瓶体倾倒</button>
+          </div>
+          <p class="note" id="action"></p>
+          <div class="row">
+            <button class="main" id="run">从头运行</button><button id="jump">跳至交接</button>
+          </div>
+        </section>
+        <section>
+          <h2>03　实时状态　<small id="status"></small></h2>
+          <div class="readings">
+            <span>托盘位置<b id="owner"></b></span><span>瓶高 · mm<b id="height"></b></span>
+            <span>液面高 · mm<b id="depth"></b></span><span>吸头高 · mm<b id="tip"></b></span>
+            <span>瓶内 · mL<b id="source"></b></span><span>工具内 · µL<b id="tool"></b></span>
+            <span>接收杯 · µL<b id="dest"></b></span><span>洒出 · mL<b id="spill"></b></span>
+          </div>
+          <div id="cars"></div>
+          <small>液面与吸头高度以 B 站托盘上表面为零。</small>
+        </section>
+      </aside>
+    </main>
+    <footer>
+      <div class="play">
+        <button class="main" id="play">播放</button><button id="reset">复位</button
+        ><input aria-label="时间轴" type="range" id="timeline" min="0" step="0.01" value="0" /><span
+          id="time"
+        ></span>
+        <select id="speed" aria-label="回放速度">
+          <option value=".5">0.5×</option>
+          <option>1×</option>
+          <option selected>2×</option>
+          <option>4×</option>
+          <option>8×</option>
+        </select>
+      </div>
+      <div id="steps"></div>
+      <p class="meta">
+        暂用设计 ·
+        仅模拟水。动作和体积按模型计算，未验证碰撞动力学、真实流体或设备兼容性。更改参数会重置演示。
+      </p>
+    </footer>
+    <dialog id="details">
+      <button style="float: right" onclick="this.closest('dialog').close()">关闭</button>
+      <div id="content"></div>
+    </dialog>
+    <script>
+      /*APP*/
+    </script>
+  </body>
+</html>

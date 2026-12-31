@@ -2,7 +2,11 @@
 
 本目录归档可复核的实验方案、数据和报告。T03 是当前称量课题，T01 是前期抓取与分拣课题。开发、验证和演示记录分开阅读，日常运行输出留在 [results](../results/README.md)。
 
-[当前待办](../TODO.md) · [新建实验](#new) · [T03 称量](#water) · [T01 分拣](#sorting) · [M1 物理验证](#observed) · [项目首页](../README.md)
+[五层实验室](multilevel/v1/README.md) · [当前待办](../TODO.md) · [新建实验](#new) · [T03 称量](#water) · [T01 分拣](#sorting) · [M1 物理验证](#observed) · [项目首页](../README.md)
+
+## 多层实验室原型
+
+[五层三维仿真](multilevel/v1/index.html)展示三台升降车、三个工作站、不同瓶高与两种异常。[验证记录](multilevel/v1/README.md#checks)与[暂用器材库](../library/README.md)分别说明运动学边界和选型差异。
 
 <a id="water"></a>
 

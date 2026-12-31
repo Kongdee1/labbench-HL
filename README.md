@@ -4,7 +4,7 @@
 
 换一台秤、改变工位布局，原来的程序还能做对吗？LabBench-HL 用随机仿真研究这个问题。这里的启发式学习（HL）以可读的控制程序为模型。编程代理根据失败记录改进控制程序，运行时机器人只读取允许的传感器信号。程序冻结后，由独立评估者检查结果。各环节目前分开验证，尚未完成整站联调或实物实验。
 
-[场景](#watch) · [任务拆分](#tasks) · [称量之后](#operations) · [基础操作清单](docs/OPERATIONS.md) · [多层实验室](#architecture) · [当前进度](#now) · [待办清单](TODO.md) · [初始化](#start) · [目录说明](#docs)
+[五层三维仿真](experiments/multilevel/v1/index.html) · [器材库](library/README.md) · [场景](#watch) · [任务拆分](#tasks) · [称量之后](#operations) · [基础操作清单](docs/OPERATIONS.md) · [多层实验室](#architecture) · [当前进度](#now) · [待办清单](TODO.md) · [初始化](#start) · [目录说明](#docs)
 
 <a id="watch"></a>
 <a id="先看一次称量决策"></a>
@@ -57,11 +57,17 @@
 
 ## 多张实验台如何组成一座实验室？
 
-设想上层正在混匀，下层正在称量。容器随托盘在格架间移动，升降车负责换层，各工位的工具只在本地操作。供水和废液分开管理。如果下层杯子倾倒，哪些工位需要停？如果杯子已送到上层却没收到回执，谁能移动它？
+**[打开五层、三站、三车的交互三维原型](experiments/multilevel/v1/index.html)** · [操作与验证记录](experiments/multilevel/v1/README.md) · [暂用零件、器械和冲突说明](library/README.md)
+
+指定起止层和瓶高，观察三台升降车如何在二层、四层接力。A 站核验，B 站取液并分配，C 站复核。选择“伸叉卡住”或“瓶体倾倒”，可直达异常时刻，查看哪些动作还能继续。
+
+![五层格架和三台升降车，黄色托盘上的无盖瓶是本次搬运对象](experiments/multilevel/v1/preview.png)
+
+图 1　[五层原型](experiments/multilevel/v1/README.md#use)默认设置。运动和水量使用简化模型，未验证实体装配、碰撞动力学或真实液体。
 
 [切换 6 个交接步骤和 6 个异常案例](docs/architecture/index.html) · [多层空间、跨层取液与故障恢复设计](docs/architecture/README.md) · [原型验证计划](TODO.md#architecture)
 
-这是面向机器人重新设计空间的方案。交互图展示建议的处置规则，尚未验证整站物理行为。
+早期三层剖面图保留供水、废液和断联等处置建议。五层原型暂未模拟这些设施。
 
 <a id="now"></a>
 
@@ -116,6 +122,7 @@ python3 -m venv .venv
 
 | 目录 | 内容 |
 |---|---|
+| [library/](library/README.md) | [零件](library/parts/v1.json)、[器械](library/instruments/v1.json)、[三维构件](library/models/v1.js)和[待核差异](library/review-v1.json) |
 | [docs/](docs/README.md) · [assets/](assets/) | 研究方案、接口规范、原始需求和公共图片 |
 | [labbench/](labbench/) · [configs/](configs/) | 仿真环境、传感器与动作接口、依赖约束 |
 | [policies/](policies/README.md) · [discovery/](discovery/README.md) | 授权策略、搜索程序和每轮开发计划 |

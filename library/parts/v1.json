@@ -1,0 +1,310 @@
+{
+  "ep15": {
+    "name": "Safe-Lock 1.5 mL",
+    "status": "provisional",
+    "basis": "legacy-mixed",
+    "origin": "57f8bf1:experiments/contact/v3/parts.toml",
+    "spec": {
+      "label": "Safe-Lock 1.5 mL",
+      "diameter": 10.8,
+      "body": 38.9,
+      "height": 41,
+      "taper": 18.9,
+      "tab_span": 20,
+      "estimate": {
+        "mass": 1.0,
+        "cap": 13,
+        "cap_h": 4.1,
+        "tip": 5.4
+      }
+    },
+    "url": "https://www.eppendorf.com/product-media/doc/en/140027_Technical-Data/Eppendorf_Consumables_Technical-data_Safe-Lock-Tube-15-mL_Safe-Lock-15-mL-technical-drawing.pdf",
+    "sha256": "f62ad456464047ea8108fb5117638e03036be7c08880748bf9060ebdecb7fa58"
+  },
+  "ep20": {
+    "name": "Safe-Lock 2.0 mL",
+    "status": "provisional",
+    "basis": "legacy-mixed",
+    "origin": "57f8bf1:experiments/contact/v3/parts.toml",
+    "spec": {
+      "label": "Safe-Lock 2.0 mL",
+      "diameter": 10.8,
+      "body": 40,
+      "height": 42,
+      "taper": 7.7,
+      "tab_span": 20,
+      "estimate": {
+        "mass": 1.2,
+        "cap": 13,
+        "cap_h": 4.0,
+        "tip": 2.0
+      }
+    },
+    "url": "https://www.eppendorf.com/product-media/doc/en/140034_Technical-Data/Eppendorf_Consumables_Technical-data_Safe-Lock-Tube-20-mL_Safe-Lock-20-mL-technical-drawing.pdf",
+    "sha256": "03a3adcfe777f85662550b0d85c1a64b715ba812afc087848c33588dc09ff5c3"
+  },
+  "c15": {
+    "name": "Conical 15 mL",
+    "status": "provisional",
+    "basis": "legacy-mixed",
+    "origin": "57f8bf1:experiments/contact/v3/parts.toml",
+    "spec": {
+      "label": "Conical 15 mL",
+      "diameter": 17.15,
+      "body": 119.4,
+      "height": 121,
+      "taper": 21.72,
+      "cap": 22.3,
+      "cap_h": 10.4,
+      "estimate": {
+        "mass": 6.5,
+        "tip": 5.5
+      }
+    },
+    "url": "https://www.eppendorf.com/product-media/doc/en/2076715/Consumables_Technical-data_Conical-Tube-SafeCode-15-mL-screw-cap_Conical-Tube-SafeCode-15-mL-screw-cap-Technical-Drawing.pdf",
+    "sha256": "9dbc0d2debd6278ab7800d3e95052e2648099670b865d12bc141f6d46e77603e"
+  },
+  "c50": {
+    "name": "Conical 50 mL",
+    "status": "provisional",
+    "basis": "legacy-mixed",
+    "origin": "57f8bf1:experiments/contact/v3/parts.toml",
+    "spec": {
+      "label": "Conical 50 mL",
+      "diameter": 29.8,
+      "body": 114.6,
+      "height": 116,
+      "taper": 15.2,
+      "cap": 34.7,
+      "cap_h": 12.8,
+      "estimate": {
+        "mass": 12.5,
+        "tip": 6
+      }
+    },
+    "url": "https://www.eppendorf.com/product-media/doc/en/2076730/Consumables_Technical-data_Conical-Tube-SafeCode-50-mL-screw-cap_Conical-Tube-SafeCode-50-mL-screw-cap-Technical-Drawing.pdf",
+    "sha256": "9a32bce255af1802806a7d4fe55eeedf2528273f5c2237be2b33e297ae092155"
+  },
+  "p96": {
+    "name": "Microplate 96 V PP",
+    "status": "provisional",
+    "basis": "legacy-mixed",
+    "origin": "57f8bf1:experiments/contact/v3/parts.toml",
+    "spec": {
+      "label": "Microplate 96 V PP",
+      "width": 85.48,
+      "length": 127.76,
+      "height": 14.35,
+      "upper_width": 81.5,
+      "upper_length": 123.4,
+      "grid": [
+        8,
+        12
+      ],
+      "pitch": 9,
+      "opening": 7,
+      "shape": "circle",
+      "estimate": {
+        "mass": 23,
+        "skirt_h": 5
+      }
+    },
+    "url": "https://www.eppendorf.com/product-media/doc/en/127681_Technical-Data/Eppendorf_Consumables_Technical-data_Microplate-96-V-Microplate-96-V-Technical-Drawing.pdf",
+    "sha256": "df570e964eb5550b3e519e5898e597fe776f993c77c98cfc622010c94d893d8e"
+  },
+  "p384": {
+    "name": "Microplate 384 V PP / SafeCode",
+    "status": "provisional",
+    "basis": "legacy-mixed",
+    "origin": "57f8bf1:experiments/contact/v3/parts.toml",
+    "spec": {
+      "label": "Microplate 384 V PP / SafeCode",
+      "width": 85.48,
+      "length": 127.76,
+      "height": 14.35,
+      "upper_width": 81.5,
+      "upper_length": 123.4,
+      "grid": [
+        16,
+        24
+      ],
+      "pitch": 4.5,
+      "opening": 3.8,
+      "shape": "square",
+      "estimate": {
+        "mass": 28,
+        "skirt_h": 5
+      }
+    },
+    "url": "https://www.eppendorf.com/product-media/doc/en/127693_Technical-Data/Eppendorf_Consumables_Technical-data_Microplate-384-V-Microplate-384-V-Technical-Drawing.pdf",
+    "sha256": "235009e2d1d5b6848819b9c95c03010769f9d8da461e0307203d87f59366b1f7"
+  },
+  "beaker50": {
+    "name": "DWK DURAN 211061706",
+    "status": "provisional",
+    "basis": "legacy-mixed",
+    "origin": "6718f16:experiments/t03_water/v4/README.md",
+    "spec": {
+      "diameter": 42,
+      "height": 60,
+      "capacityML": 50,
+      "estimate": {
+        "innerDiameter": 38
+      }
+    },
+    "url": "https://www.dwk.com/duran-beaker-low-form-with-spout-50-ml-211061706"
+  },
+  "ep15-open": {
+    "name": "Safe-Lock 1.5 mL · T03 开口",
+    "status": "provisional",
+    "basis": "legacy-mixed",
+    "origin": "6718f16:experiments/t03_water/v4/README.md",
+    "spec": {
+      "body": 38.9,
+      "diameter": 10.8,
+      "innerDiameter": 8.7,
+      "estimate": {
+        "taper": 17
+      }
+    },
+    "url": "https://www.eppendorf.com/product-media/doc/en/140027_Technical-Data/Eppendorf_Consumables_Technical-data_Safe-Lock-Tube-15-mL_Safe-Lock-15-mL-technical-drawing.pdf#page=1"
+  },
+  "interface78": {
+    "name": "开合盖头定位板",
+    "status": "provisional",
+    "basis": "concept",
+    "origin": "57f8bf1:experiments/contact/v4/README.md",
+    "spec": {
+      "size": [
+        78,
+        74,
+        6
+      ]
+    }
+  },
+  "gl100": {
+    "name": "DURAN GL 45 · 100 mL",
+    "status": "provisional",
+    "basis": "catalog-envelope",
+    "origin": "DWK 218012409",
+    "spec": {
+      "diameter": 56,
+      "height": 100,
+      "capacityML": 100,
+      "thread": "GL 45",
+      "estimate": {
+        "wall": 2,
+        "bottom": 4
+      }
+    },
+    "url": "https://www.dwk.com/duran-original-gl-45-laboratory-bottle-clear-without-screw-cap-and-pouring-ring-100-ml-218012409"
+  },
+  "gl250": {
+    "name": "DURAN GL 45 · 250 mL",
+    "status": "provisional",
+    "basis": "catalog-envelope",
+    "origin": "DWK 218013602",
+    "spec": {
+      "diameter": 70,
+      "height": 138,
+      "capacityML": 250,
+      "thread": "GL 45",
+      "estimate": {
+        "wall": 2,
+        "bottom": 4
+      }
+    },
+    "url": "https://www.dwk.com/na/duran-original-gl-45-laboratory-bottle-clear-without-screw-cap-and-pouring-ring-250-ml-218013602"
+  },
+  "gl500": {
+    "name": "DURAN GL 45 · 500 mL",
+    "status": "provisional",
+    "basis": "catalog-envelope",
+    "origin": "DWK 218014401",
+    "spec": {
+      "diameter": 86,
+      "height": 176,
+      "capacityML": 500,
+      "thread": "GL 45",
+      "estimate": {
+        "wall": 2,
+        "bottom": 4
+      }
+    },
+    "url": "https://www.dwk.com/duran-original-gl-45-laboratory-bottle-clear-without-screw-cap-and-pouring-ring-500-ml-218014401"
+  },
+  "tray": {
+    "name": "方形托盘与双向插槽",
+    "status": "provisional",
+    "basis": "concept",
+    "origin": "LabBench-HL / grid-v1",
+    "spec": {
+      "width": 150,
+      "depth": 150,
+      "height": 18,
+      "foot": 13
+    }
+  },
+  "rack": {
+    "name": "单列货架",
+    "status": "provisional",
+    "basis": "concept",
+    "origin": "LabBench-HL / grid-v1",
+    "spec": {
+      "pitch": 300,
+      "width": 640,
+      "first": 160,
+      "levels": 5,
+      "rear": -175,
+      "front": 155
+    }
+  },
+  "fork": {
+    "name": "双向伸缩叉",
+    "status": "provisional",
+    "basis": "concept",
+    "origin": "LabBench-HL / grid-v1",
+    "spec": {
+      "width": 13,
+      "length": 118,
+      "thickness": 6,
+      "spacing": 66,
+      "lift": 14,
+      "reach": 340,
+      "jamStop": 146
+    }
+  },
+  "bridge": {
+    "name": "中继支座",
+    "status": "provisional",
+    "basis": "concept",
+    "origin": "LabBench-HL / grid-v1",
+    "spec": {
+      "width": 180,
+      "levels": [
+        2,
+        4
+      ]
+    }
+  },
+  "rocker4": {
+    "name": "翻盖摇臂与侧钩",
+    "basis": "concept",
+    "status": "provisional",
+    "origin": "57f8bf1:experiments/contact/v4/README.md",
+    "spec": {
+      "offset": 88
+    }
+  },
+  "blade5": {
+    "name": "单片固定翻盖撬头",
+    "basis": "concept",
+    "status": "provisional",
+    "origin": "da168bc:experiments/contact/v5/README.md",
+    "spec": {
+      "thickness": 4,
+      "tipRadius": 2,
+      "width": 14.5
+    }
+  }
+}

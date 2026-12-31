@@ -1,0 +1,13 @@
+{
+  "name": "labbench-multilevel",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node v1/build.js",
+    "test": "node --test v1/test.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.10",
+    "three": "0.180.0"
+  }
+}

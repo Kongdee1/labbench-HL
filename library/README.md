@@ -1,0 +1,61 @@
+# 零件与器械库 · 暂用规格和待核冲突
+
+截至 2026-12-31，首版收录 18 项零件与耗材、18 项器械与结构参考。**36 项均为暂用，未确认采购型号、接口或装配方案。** 这里统一编号、单位、来源和模型入口。实际采用哪一件，要和具体安装结构一起确认。
+
+[使用方法](#use) · [分类](#items) · [冲突](#review) · [来源](#sources) · [五层原型](../experiments/multilevel/v1/README.md)
+
+<a id="use"></a>
+
+## 新任务如何复用已有部件？
+
+1. 建模者先查[零件表](parts/v1.json)和[器械表](instruments/v1.json)，选定版本和编号，再检查[冲突记录](review-v1.json)。五层原型内的“器材与冲突”可离线展开全部记录。
+2. 规格来自条目的 `spec`。机械尺寸和行程默认 mm，速度 mm/s，质量 g，力 N，扭矩 N·m。体积、毫克分度等例外以字段后缀为准。旧图纸的轴序保留在来源中，安装时单独记录坐标变换。
+3. 新模型优先复用[三维构件](models/v1.js)。目前可生成无盖瓶、接收杯和托盘。其余条目只保留规格、来源或原理说明。五层架和专用工位的装配关系见[模型](../experiments/multilevel/v1/model.js)。
+4. 如果同名对象存在不同取值，保留原记录，按配置或版本另设编号，在冲突表中记录差异、影响和待核依据。历史实验仍读取原版本。
+5. 后续确认时，由机械维护者把实际型号、图纸版本、安装接口、运动包络、负载和实测依据绑定到具体装配。复核通过后再发布新版本。产品目录中的单个尺寸不能自动确认整套装配。
+
+<a id="items"></a>
+
+## 两个目录分别放什么？
+
+| 目录与编号 | 用途和边界 |
+|---|---|
+| [parts/v1.json](parts/v1.json) 的 gl100、gl250、gl500、beaker50 | 无盖瓶和接收杯。仅外形尺寸参考目录，瓶肩、壁厚、内腔、液位和陈列瓶盖暂按近似处理 |
+| 同表的 ep15、ep15-open、ep20、c15、c50、p96、p384 | 接触分支的空管、孔板及 T03 的开口 EP 管。分开保存带盖与开口几何 |
+| 同表的 interface78、rocker4、blade5 | 接触分支的定位板、摇臂和固定撬头。保留旧设计和新候选 |
+| 同表的 rack、tray、fork、bridge | 五层架、托盘、伸叉和交接支座。项目假设 |
+| [instruments/v1.json](instruments/v1.json) 的 gantry、gripper、wrist、ehmd | 接触分支的龙门、搬运夹爪、腕部传感器和转爪 |
+| 同表的 xy300、zeus、wxs、thief、qc001、tal221、qh008 | T03 v4 和 V5 的运动、取料、快换、称量和专瓶候选 |
+| 同表的 car、reader、dispenser、check | 五层原型的升降车、A 核验、B 取液、C 复核，均为自定义机构 |
+| 同表的 inspire、linq、fluent | 厂商原理参考，未导入第三方 CAD，也未声明可直接拼装 |
+
+记录中的 `status` 全为 `provisional`。`basis` 区分目录外形（catalog-envelope）、历史模型混合值（legacy-mixed）、项目假设（concept）和原理参考（principle）。`origin` 标识提交或厂家，`url` 指向资料，`estimate` 标识原表已区分的估计项。旧记录中的 SHA-256 来自接触分支，未重新下载核验。
+
+<a id="review"></a>
+
+## 哪些差异会改变设计？
+
+完整的 11 条记录见 [review-v1.json](review-v1.json)。优先核对以下四类。
+
+| 问题 | 影响 |
+|---|---|
+| 量程冲突 | 500 mL 瓶按 80% 装入模拟水约 400 g，已超过 WXS 的 220 g 量程。五层原型只计算体积，不对整瓶称重 |
+| 安装冲突 | 300 × 300 mm 平面运动与 500 × 500 × 200 mm 三轴龙门需分别设计。Mini45 与 QC-001 外径均为 45 mm，孔系、载荷路径与厚度仍需核对 |
+| 口径不同 | EP 管身高 38.9 mm、带盖总高 41 mm，指代不同。两版锥段 17 和 18.9 mm 的差异会影响低液位估算 |
+| 候选分叉 | 侧轴摇臂与固定撬头、取粉杆与专瓶、T03 短枪头与本原型长吸头的运动路径或工具接口不同，保留各自记录 |
+
+<a id="sources"></a>
+
+## 来源与版本
+
+- 称量主线的 [T03 v4 README.md](../experiments/t03_water/v4/README.md#hardware) 和 [T03 V5 README.md](../experiments/t03_water/v5/README.md#hardware) 分别按提交 `6718f16` 和 `bb6fa29` 摘录。
+- [接触分支索引](../docs/ROADMAP.md#contact)对应 `labbench/grip-dock-v1`。v3 参数和 v4 末端取自 `57f8bf1`，v5 固定撬头取自 `da168bc`。可在具有这些 Git 对象的仓库中只读查看原件。
+
+```sh
+git show 57f8bf1:experiments/contact/v3/parts.toml
+git show 57f8bf1:experiments/contact/v3/sources.json
+git show 57f8bf1:experiments/contact/v4/README.md
+git show da168bc:experiments/contact/v5/README.md
+```
+
+- 新瓶型的目录尺寸来自 DWK [100 mL](https://www.dwk.com/duran-original-gl-45-laboratory-bottle-clear-without-screw-cap-and-pouring-ring-100-ml-218012409)、[250 mL](https://www.dwk.com/na/duran-original-gl-45-laboratory-bottle-clear-without-screw-cap-and-pouring-ring-250-ml-218013602)、[500 mL](https://www.dwk.com/duran-original-gl-45-laboratory-bottle-clear-without-screw-cap-and-pouring-ring-500-ml-218014401)。三家平台资料见[原型参考](../experiments/multilevel/v1/README.md#sources)。

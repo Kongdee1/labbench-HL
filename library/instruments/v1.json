@@ -1,0 +1,257 @@
+{
+  "gantry": {
+    "name": "igus DLE-RG-0014-AC-500-500-200",
+    "status": "provisional",
+    "basis": "legacy-mixed",
+    "origin": "57f8bf1:experiments/contact/v3/parts.toml",
+    "spec": {
+      "model": "igus DLE-RG-0014-AC-500-500-200",
+      "travel": [
+        500,
+        500,
+        200
+      ],
+      "payload": 10000,
+      "repeatability": 0.5,
+      "max_z_speed": 20
+    },
+    "url": "https://www.igus.com/product/dle-rg-0014?artnr=DLE-RG-0014-01"
+  },
+  "gripper": {
+    "name": "Weiss Robotics WSG 50-110",
+    "status": "provisional",
+    "basis": "legacy-mixed",
+    "origin": "57f8bf1:experiments/contact/v3/parts.toml",
+    "spec": {
+      "model": "Weiss Robotics WSG 50-110",
+      "stroke": 110,
+      "size": [
+        146,
+        50,
+        97
+      ],
+      "mass": 1200,
+      "force": [
+        5,
+        80
+      ],
+      "max_finger_speed": 420,
+      "max_finger_length": 170,
+      "max_finger_mass": 300,
+      "friction_payload": 800
+    },
+    "url": "https://weiss-robotics.com/en/servo-electric/wsg-series/"
+  },
+  "wrist": {
+    "name": "ATI Mini45 SI-145-5",
+    "status": "provisional",
+    "basis": "legacy-mixed",
+    "origin": "57f8bf1:experiments/contact/v3/parts.toml",
+    "spec": {
+      "model": "ATI Mini45 SI-145-5",
+      "diameter": 45,
+      "height": 15.7,
+      "mass": 91.7,
+      "force_range": [
+        145,
+        145,
+        290
+      ],
+      "torque_range": [
+        5,
+        5,
+        5
+      ],
+      "force_quantum": 0.0625
+    },
+    "url": "https://www.ati-ia.com/products/ft/ft_models.aspx?id=Mini45"
+  },
+  "xy300": {
+    "name": "igus DLE-FG-0001",
+    "status": "provisional",
+    "basis": "legacy-mixed",
+    "origin": "6718f16:experiments/t03_water/v4/README.md",
+    "spec": {
+      "travel": [
+        300,
+        300
+      ]
+    },
+    "url": "https://www.igus.com/product/dle-fg-0001"
+  },
+  "zeus": {
+    "name": "Hamilton ZEUS",
+    "status": "provisional",
+    "basis": "legacy-mixed",
+    "origin": "6718f16:experiments/t03_water/v4/README.md",
+    "spec": {
+      "size": [
+        45,
+        118,
+        337
+      ],
+      "zTravel": 180,
+      "volumeUL": [
+        1,
+        1000
+      ]
+    },
+    "url": "https://assets-oem.hamiltoncompany.com/File-Uploads/ZEUS_Specsheet_EN.pdf#page=3"
+  },
+  "wxs": {
+    "name": "METTLER TOLEDO WXS204S/15",
+    "status": "provisional",
+    "basis": "legacy-mixed",
+    "origin": "6718f16:experiments/t03_water/v4/README.md",
+    "spec": {
+      "size": [
+        127,
+        213,
+        70
+      ],
+      "pan": 50,
+      "capacityG": 220,
+      "resolutionMG": 0.1
+    },
+    "url": "https://www.mt.com/ca/en/home/products/Industrial_Weighing_Solutions/high-precision-weigh-sensors/weigh-module-wxs204s-15-11121023.html"
+  },
+  "thief": {
+    "name": "PowderThief 1030AT-100",
+    "status": "provisional",
+    "basis": "legacy-mixed",
+    "origin": "6718f16:experiments/t03_water/v4/README.md",
+    "spec": {
+      "shaftDiameter": 12.5,
+      "capacityML": 1
+    },
+    "url": "https://sampling.com/download/specification_sheets/1030AT_spec_sheet.pdf#page=1"
+  },
+  "ehmd": {
+    "name": "Festo EHMD-50-RE-GE-15",
+    "status": "provisional",
+    "basis": "legacy-mixed",
+    "origin": "57f8bf1:experiments/contact/v4/README.md",
+    "spec": {
+      "strokePerJaw": 15,
+      "torqueNm": 1
+    },
+    "url": "https://ftp.festo.com/Public/PNEUMATIC/SOFTWARE_SERVICE/Documentation/2025/EN_US/EHMD_ENUS.PDF#page=20"
+  },
+  "car": {
+    "name": "升降车",
+    "status": "provisional",
+    "basis": "concept",
+    "origin": "LabBench-HL / grid-v1",
+    "spec": {
+      "verticalSpeed": 480,
+      "horizontalSpeed": 330
+    }
+  },
+  "reader": {
+    "name": "A · 到位与身份核对",
+    "status": "provisional",
+    "basis": "concept",
+    "origin": "LabBench-HL / grid-v1",
+    "spec": {
+      "floor": 1
+    }
+  },
+  "dispenser": {
+    "name": "B · 双轴取液与分配",
+    "status": "provisional",
+    "basis": "concept",
+    "origin": "LabBench-HL / grid-v1",
+    "spec": {
+      "floor": 5,
+      "offset": 155,
+      "clear": 214,
+      "tipLength": 126,
+      "volumeUL": [
+        100,
+        1000
+      ],
+      "travel": 180,
+      "immersion": 3
+    }
+  },
+  "check": {
+    "name": "C · 姿态复核与暂存",
+    "status": "provisional",
+    "basis": "concept",
+    "origin": "LabBench-HL / grid-v1",
+    "spec": {
+      "floor": 3
+    }
+  },
+  "inspire": {
+    "name": "Thermo Fisher inSPIRE",
+    "status": "provisional",
+    "basis": "principle",
+    "origin": "厂商产品资料",
+    "spec": {
+      "reference": "立体工位围绕搬运机构"
+    },
+    "url": "https://apps.thermofisher.com/apps/lahr/LA_Online_Help_Resource/en-us/Content/Topics/Platforms/inSPIRE/%28General%29/ISPR%20about.htm"
+  },
+  "linq": {
+    "name": "Automata LINQ Bench",
+    "status": "provisional",
+    "basis": "principle",
+    "origin": "厂商产品资料",
+    "spec": {
+      "reference": "多高度平台与线性拼接"
+    },
+    "url": "https://www.automata.tech/linq/bench"
+  },
+  "fluent": {
+    "name": "Tecan Fluent",
+    "status": "provisional",
+    "basis": "principle",
+    "origin": "厂商产品资料",
+    "spec": {
+      "reference": "搬运与移液分臂并行"
+    },
+    "url": "https://lifesciences.tecan.com/fluent-laboratory-automation-workstation"
+  },
+  "qc001": {
+    "name": "ATI QC-001",
+    "basis": "legacy-mixed",
+    "status": "provisional",
+    "origin": "bb6fa29:experiments/t03_water/v5/README.md",
+    "spec": {
+      "diameter": 45,
+      "coupledHeight": 16.9,
+      "coupledMassG": 93.8
+    },
+    "url": "https://www.ati-ia.com/Library/documents/QC-001_Flyer.pdf#page=1"
+  },
+  "tal221": {
+    "name": "TAL221",
+    "basis": "legacy-mixed",
+    "status": "provisional",
+    "origin": "bb6fa29:experiments/t03_water/v5/README.md",
+    "spec": {
+      "size": [
+        47,
+        12,
+        6
+      ],
+      "capacityG": 500,
+      "estimate": {
+        "resolutionMG": 1
+      }
+    },
+    "url": "https://www.sparkfun.com/mini-load-cell-500g-straight-bar-tal221.html"
+  },
+  "qh008": {
+    "name": "METTLER TOLEDO QH008-BNMP",
+    "basis": "legacy-mixed",
+    "status": "provisional",
+    "origin": "bb6fa29:experiments/t03_water/v5/README.md",
+    "spec": {
+      "capacityML": 16,
+      "needleDiameter": 2.5
+    },
+    "url": "https://www.mt.com/us/en/home/products/Laboratory_Weighing_Solutions/weighing-accessories/dosing-accessories/Dosing-head-QH008-BNMP.html"
+  }
+}
