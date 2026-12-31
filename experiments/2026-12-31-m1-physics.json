@@ -1,0 +1,58 @@
+{
+  "timestamp_utc": "2026-12-31T10:15:02.917240+00:00",
+  "track": "development/infrastructure",
+  "hypothesis": "Both free bodies fall under gravity and settle on the deck.",
+  "policy": null,
+  "policy_sha256": null,
+  "commit": "078eb05f7302bf54fb882e0baef1472ca5b525f8",
+  "dirty": false,
+  "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+  "python": "3.13.5",
+  "dependencies": [
+    "absl-py==2.5.1",
+    "etils==1.15.0",
+    "fsspec==2026.9.0",
+    "glfw==2.11.1",
+    "iniconfig==2.3.1",
+    "labbench-hl==0.1.0",
+    "mujoco==3.17.0",
+    "numpy==2.6.0",
+    "packaging==26.4",
+    "pillow==13.0.0",
+    "pip==25.1.1",
+    "pluggy==1.7.0",
+    "Pygments==2.21.1",
+    "PyOpenGL==4.0.0",
+    "pytest==9.2.0",
+    "typing_extensions==4.16.0",
+    "websockets==17.4",
+    "zipp==4.1.2"
+  ],
+  "files_sha256": {
+    "labbench/development.toml": "83b9ba966f5d56355dc598b10f64725a894d162b5c3e0b0e6c828c7a72e55720",
+    "labbench/workcell.xml": "728675b0ab379163ceaf36949b55383232262914f7ce2145df6233e14c194220"
+  },
+  "budget": "25 hold steps per public seed, no policy search",
+  "changes": "Initial M1 physics validation",
+  "limitations": "No sorting score or hardware execution",
+  "drops_mm": {
+    "0": {
+      "vial": 12.009920182847418,
+      "block": 12.009836086785766
+    },
+    "17": {
+      "vial": 12.009994520245378,
+      "block": 12.009836086785734
+    },
+    "42": {
+      "vial": 12.009924702146208,
+      "block": 12.00983608678579
+    },
+    "101": {
+      "vial": 12.009929978261253,
+      "block": 12.009836086785738
+    }
+  },
+  "failures": [],
+  "elapsed_s": 0.3169705418404192
+}

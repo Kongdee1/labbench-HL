@@ -69,4 +69,4 @@ with Workcell(rgb=False) as env:
 - [PROJECT_SPEC.md](docs/PROJECT_SPEC.md) 概述研究目标、开发流程与当前边界。[ROADMAP.md](docs/ROADMAP.md) 列出验收标准和下一阶段。
 - [BENCHMARK.md](docs/BENCHMARK.md) 说明 T01 开发场景和轨道隔离。[HARDWARE_SPEC.md](docs/HARDWARE_SPEC.md) 给出单位、坐标、限位和实物授权条件。
 - [REFERENCES.md](docs/REFERENCES.md) 列出上游源码、许可与依赖。[PROJECT_BRIEF.md](docs/sources/PROJECT_BRIEF.md) 是原始需求存档。[AGENTS.md](AGENTS.md) 规定研究边界。
-- [requirements-macos-arm64.txt](configs/requirements-macos-arm64.txt) 锁定本机依赖。[development.toml](labbench/development.toml) 设置公开场景分布。[实验记录](experiments/) 保存已审阅的诊断。
+- [requirements-macos-arm64.txt](configs/requirements-macos-arm64.txt) 锁定本机依赖。[development.toml](labbench/development.toml) 设置公开场景分布。[实验记录](experiments/README.md) 保存已审阅的诊断。
