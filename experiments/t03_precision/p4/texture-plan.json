@@ -1,0 +1,11 @@
+{
+  "method": "de0cedeac7df0081980a17a97a8d564b9ef958fe8710a4157a3a04601a70c29d",
+  "freeze": "bb21e804bc2a83180ffa2829724444a93ae8b3cb0a6ec481cd26abe56de36b0d",
+  "laws": [
+    "uniform",
+    "gaussian",
+    "skew"
+  ],
+  "n": 500,
+  "root": "415103b72a7a399cbaeabd945e33932c"
+}
