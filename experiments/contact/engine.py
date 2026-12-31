@@ -49,7 +49,14 @@ def sources(kind):
     paths += ["benchmark/worker.py", "configs/requirements-macos-arm64.txt"]
     paths += [
         "experiments/contact/" + n
-        for n in ("cells.py", "worker.py", "engine.py", "STANDARD.md", kind + ".py")
+        for n in (
+            "cells.py",
+            "worker.py",
+            "engine.py",
+            "STANDARD.md",
+            "EXTRA.md",
+            kind + ".py",
+        )
     ]
     return {name: digest((ROOT / name).read_bytes()) for name in paths}
 
@@ -59,13 +66,16 @@ def policy(kind, mode):
     return b"MODE = " + repr(mode).encode() + b"\n" + raw
 
 
+EXTRA_MODES = ("gap", "retry")
+
+
 def hashes(kind):
     return {
         "task": kind,
         "files": sources(kind),
         "programs": {
             m: dict(sha256=digest(policy(kind, m)), bytes=len(policy(kind, m)))
-            for m in MODES[kind]
+            for m in (*MODES[kind], *(("gap",) if kind == "grip" else ()))
         },
     }
 
@@ -123,12 +133,23 @@ def episode(cell, channel):
         sock.sendall(b"S" + struct.pack("!11d", s.time_s, *s.joints_m, *s.forces_n))
 
 
+class BlindFirst(Grip):
+    """Additional paired challenge, unchanged referee."""
+
+    def photo(self):
+        if not self.photos:
+            self.photos.append(None)
+            return None
+        return super().photo()
+
+
 def batch(job):
-    kind, mode, src, cases, out = job
+    kind, mode, src, cases, out, blind = job
+    fixture = BlindFirst if blind else (Grip if kind == "grip" else Dock)
     rows = []
     with sandbox(src) as channel:
         for seed, group in cases:
-            with (Grip if kind == "grip" else Dock)(seed, group) as cell:
+            with fixture(seed, group) as cell:
                 episode(cell, channel)
                 path = out / mode / f"{seed}.csv.gz"
                 with gzip.open(path, "wt", newline="") as f:
@@ -150,7 +171,10 @@ def batch(job):
     return rows
 
 
-def evaluate(kind, out, stage, n, modes, workers):
+def evaluate(kind, out, stage, n, modes, workers, blind=False):
+    strata = GROUPS[kind][:2] if blind else GROUPS[kind]
+    if blind:
+        modes = EXTRA_MODES
     snapshot = hashes(kind)
     if stage == "validation":
         frozen = json.loads((HERE / kind / "freeze.json").read_text())
@@ -159,17 +183,18 @@ def evaluate(kind, out, stage, n, modes, workers):
     out.mkdir(parents=True, exist_ok=False)
     root = secrets.randbits(64) if stage == "validation" else 101
     rng = np.random.default_rng(root)
-    ids = rng.choice(2**31 - 1, size=n * 3, replace=False)
+    ids = rng.choice(2**31 - 1, size=n * len(strata), replace=False)
     if stage == "validation":
-        ids += 2**32
+        ids += 2**33 if blind else 2**32
     cases = [
         (int(seed), group)
-        for group, arr in zip(GROUPS[kind], ids.reshape(3, n))
+        for group, arr in zip(strata, ids.reshape(len(strata), n))
         for seed in arr
     ]
     manifest = dict(
         **snapshot,
         stage=stage,
+        blind=blind,
         root=root,
         cases=cases,
         commit=git("rev-parse", "HEAD"),
@@ -190,7 +215,7 @@ def evaluate(kind, out, stage, n, modes, workers):
             raise ValueError("Policy changed")
         (out / mode).mkdir()
         for i in range(0, len(cases), 12):
-            jobs.append((kind, mode, src, cases[i : i + 12], out))
+            jobs.append((kind, mode, src, cases[i : i + 12], out, blind))
     t = time.monotonic()
     rows = []
     with ProcessPoolExecutor(max_workers=workers) as pool:
@@ -205,8 +230,7 @@ def evaluate(kind, out, stage, n, modes, workers):
     summary = {}
     for mode in modes:
         sets = [
-            [r for r in rows if r["mode"] == mode and r["group"] == g]
-            for g in GROUPS[kind]
+            [r for r in rows if r["mode"] == mode and r["group"] == g] for g in strata
         ]
         summary[mode] = [
             dict(
@@ -219,7 +243,7 @@ def evaluate(kind, out, stage, n, modes, workers):
             for s in sets
         ]
     summary["wall_time_s"] = time.monotonic() - t
-    if stage == "validation":
+    if stage == "validation" and not blind:
         groups = summary[modes[-1]]
         summary["pass"] = (
             all(x["success"] >= 61 and not x["violations"] for x in groups)
@@ -237,7 +261,10 @@ def main():
     p.add_argument("out", type=Path, nargs="?")
     p.add_argument("--per-group", type=int, default=6)
     p.add_argument("--jobs", type=int, default=4)
+    p.add_argument("--blind", action="store_true")
     a = p.parse_args()
+    if a.blind and (a.task != "grip" or a.stage == "freeze"):
+        p.error("blind diagnostic applies only to grip runs")
     if a.stage == "freeze":
         dst = HERE / a.task / "freeze.json"
         dst.parent.mkdir(exist_ok=True)
@@ -249,7 +276,7 @@ def main():
     n = 64 if a.stage == "validation" else a.per_group
     if a.stage == "dev" and not 0 < 3 * n * len(MODES[a.task]) <= 240:
         p.error("development budget exceeded")
-    evaluate(a.task, a.out, a.stage, n, MODES[a.task], a.jobs)
+    evaluate(a.task, a.out, a.stage, n, MODES[a.task], a.jobs, a.blind)
 
 
 if __name__ == "__main__":
