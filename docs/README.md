@@ -10,13 +10,14 @@
 
 | 任务 | 设计与操作 | 实验记录 |
 |---|---|---|
-| 首台样机与启发式学习 | [选择理由与三组对照](transfer/README.md) · [同部件装配表](../library/assemblies/dry-v0.csv) | [开发前待办](../TODO.md#first)，未运行 |
+| 启发式学习（HL） | [Weng 的要求、已公开的解法与任务比较](HL_COMPARISON.md) | [T02 三组对照设计](HL_COMPARISON.md#study)，尚未运行 |
+| 单盒交接与最后的硬件迁移 | [模拟交接和迁移条件](transfer/README.md) · [同部件装配表](../library/assemblies/dry-v0.csv) | [主线 DH1 开发记录](HL_COMPARISON.md#evidence)，尚未实物迁移 |
 | 部件、耗材、试剂瓶 | [STD-01 比选与验收](../library/standards/README.md) | [复核队列](../library/standards/review.csv)，尚无采购定型 |
 | 设备与库存 | [接入和回执](integration/README.md) · [存储分区与布局](architecture/STORAGE.md) | 先用空盒与模拟设备验证 |
 | 多层实验室 | [设计草案](architecture/README.md) · [原剖面图](architecture/index.html) · [暂用器材库](../library/README.md) | [三车接触回放](../experiments/multilevel/v2/index.html) · [干涉分析](../experiments/multilevel/v2/README.md) · [五层运动学原型](../experiments/multilevel/v1/index.html) · [原检查与局限](../experiments/multilevel/v1/README.md#checks) |
 | 跨工位搬运、开合、混匀和检测 | [操作分类与调研依据](OPERATIONS.md) · [建议研究顺序](OPERATIONS.md#plan) | [后续仿真计划](../TODO.md#operations) |
 | T03 自适应固液称量 | [调研与方案](t03/README.md) · [离线交互报告](t03/index.html) · [研究假设](t03/README.md#s07) | [工作站版本](../experiments/t03_water/README.md) · [精度与故障复核](../experiments/t03_precision/p4/README.md) |
-| T01 抓取与分拣 | [工作台操作](t01/README.md) · [开发判据](BENCHMARK.md) · [验证协议](../validation/t01/README.md) | [第五轮开发](../experiments/t01_dev/2026-12-31-r5.md) · [第三轮视觉验证](../experiments/t01_validation/README.md) |
+| T01 抓取与分拣 | [工作台操作](t01/README.md) · [开发判据](BENCHMARK.md) · [验证协议](../validation/t01/README.md) | [第五轮独立验证摘要](HL_COMPARISON.md#evidence) · [第五轮开发](../experiments/t01_dev/2026-12-31-r5.md) · [第三轮视觉验证](../experiments/t01_validation/README.md) |
 | 抓取、T02 对接与 T05 翻盖 | [机械专项](ROADMAP.md#contact) | 独立分支记录，尚未合并 |
 
 <a id="filing"></a>

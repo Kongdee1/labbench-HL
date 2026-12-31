@@ -113,12 +113,12 @@ summary span{width:30px}
 <main id="overview"><article>
 <header>
 <div class="meta"><span>LabBench-HL　/　系统规划</span><span>2026.12.31</span></div>
-<h1>从单盒搬运<span>到自动化实验室</span></h1>
-<p>长期目标是让机器人接手从收货、备料到结果归档与清场的日常工作。第一台样机建议从一只空盒开始。先检验程序能否送对、放稳、取回，再用同一套部件比较仿真与实物。</p>
-<p class="small">已有分项仿真。单盒试验、整站验收和实物迁移尚未执行。　<a href="../ROADMAP.md">阅读完整路线图</a></p>
+<h1>从操作仿真<span>到自动化实验室</span></h1>
+<p>长期目标是让机器人接手从收货、备料到结果归档与清场的日常工作。先用方销对接检验启发式学习（HL）能否改善接触纠错，再用模拟水交付检查仪表误判。单盒交接用于模拟设备接入，硬件迁移放到最后。</p>
+<p class="small"><a href="../HL_COMPARISON.md">对照 Weng 的挑战，为什么先选 T02？</a>　<a href="../ROADMAP.md">阅读完整路线图</a></p>
 </header>
 <details open id="layout">
-<summary><span>01</span>先把哪段交接做可靠？</summary>
+<summary><span>01</span>设备之间如何模拟交接？</summary>
 <div class="tools">
 <div class="switch" role="group" aria-label="空间尺度">
 <button aria-pressed="true" aria-controls="desk">单桌</button>
@@ -205,10 +205,10 @@ summary span{width:30px}
 <details id="evidence" open>
 <summary><span>03</span>当前的仿真能证明什么？</summary>
 <dl>
-<dt>T01　双件分拣还需要新样本</dt>
-<dd><a href="../../experiments/t01_dev/2026-12-31-r5.md#paired">第五轮补充实验</a>四组各 12/12，来自同一批开发开局。<a href="../../experiments/t01_validation/README.md#results">第三轮独立验证</a>在低对比度和大同色标记下各为 0/12。两版不能互相代替。</dd>
+<dt>T01　双件分拣在遮挡下仍会漏检</dt>
+<dd><a href="../HL_COMPARISON.md#evidence">第五轮补充 v1 独立验证</a>共用 18 个新开局。常规和四种干扰各通过 18/18，遮挡宽度 40% 时通过 17/18。执行中物体被推走后的恢复能力需另测。</dd>
 <dt>T02 与 T05　局部机械验证已暴露失效情况</dt>
-<dd><a href="../ROADMAP.md#contact">独立机械分支</a>的方销对接完成 318/320。带弹片空管架的开合循环在指定模型下通过 336/420，仍有 84 次预停。</dd>
+<dd><a href="../ROADMAP.md#contact">独立机械分支</a>的方销对接合计 318/320，联合误差组 63/64。带弹片空管架的开合循环通过 336/420，仍有 84 次预停。工装改进和控制程序改进分开验证。</dd>
 <dt>T03　分配精度与整站可靠性要分开</dt>
 <dd><a href="../../experiments/t03_precision/p4/README.md#results">P4.1 正常组</a>合格 24,998/25,000，起点是工具已装料、接收杯固定。特定共同偏差下误放行 63/200，整站还须核对取样、搬运和错杯。</dd>
 <dt>T04、T06、T07、T08　从动作走向组合验收</dt>
@@ -219,7 +219,7 @@ summary span{width:30px}
 <summary><span>04</span>先统一哪些规格？</summary>
 <p>统一载具的定位面、可抓区域、身份与交接记录。板架、高瓶和枪头盒按实际用途分别选型。现成组合满足要求就直接采用，缺口优先用外部内衬和托座解决。</p>
 <dl>
-<dt>首台先查开度与反馈</dt>
+<dt>模型先查开度与反馈</dt>
 <dd>主线夹爪最大开度 72 mm，孔板底座短边 85.48 mm。先做小盒，整板另选夹具。候选轴速、指尖净开度与力反馈需要逐项核对。<a href="../../library/assemblies/dry-v0.csv">首台装配表</a></dd>
 <dt>库位按含盖组合分配</dt>
 <dd>同为 500 mL GL 45 的两款瓶，无盖与带盖环组合高度相差 5 mm。储存要检查托底、通道净空、标识可见性和产品规定的储存条件。<a href="../../library/standards/README.md#options">具体货号与图纸</a></dd>
@@ -229,11 +229,11 @@ summary span{width:30px}
 <details open id="next">
 <summary><span>05</span>下一轮先交付哪三份记录？</summary>
 <ol>
-<li><b>独立评估者</b>核对第五轮补充策略哈希，预登记新样本分组，保留失败与回退。</li>
-<li><b>机械与控制负责人</b>填写首台装配表，提交三座布局和实物能提供的信号清单，审查单盒测试。</li>
+<li><b>仿真维护者</b>复查方销贴壁时的连续到位记录，标明哪些失败对仿真步长敏感。</li>
+<li><b>独立评估者</b>登记 T02 的三组对照。用同一工装比较固定规则、只调参数与代理改写程序，单列最差组和违规。</li>
 <li><b>设备与计量负责人</b>交付模拟收件站的失联回放及 T03 整站判分草案，核对重复动作和误放行。</li>
 </ol>
-<p>随后在单盒任务上比较固定规则、参数搜索和独立程序改写。仿真达标后另行评审实物安全与授权。<a href="../../TODO.md#first">打开待办清单</a></p>
+<p>各组冻结后用新开局配对复测。硬件在仿真通过后另行评审和授权。<a href="../../TODO.md#first">打开待办清单</a></p>
 </details>
 <details open id="sources">
 <summary>文档与依据</summary>
@@ -241,7 +241,7 @@ summary span{width:30px}
 <p><a href="../transfer/README.md">首台迁移方案</a>　<a href="../integration/README.md">设备接入设计</a>　<a href="../../library/standards/README.md#sources">规格原文与厂商目录</a>　<a href="../architecture/STORAGE.md#sources">仓储资料</a></p>
 <p><a href="../../experiments/README.md">实验与回放索引</a>　<a href="../README.md#filing">目录与版本约定</a>　<a href="../../README.md">仓库首页</a></p>
 </details>
-<footer>主线 0b06eee　·　机械分支 5876f38　·　状态以对应版本原始记录为准</footer>
+<footer>T01 主线 69f96c4　·　机械分支 5876f38　·　状态以对应版本原始记录为准</footer>
 </article></main>
 <script>
 const menu=document.getElementById('menu');

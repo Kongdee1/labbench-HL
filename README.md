@@ -1,10 +1,10 @@
-# LabBench-HL · 从单盒搬运到自动化实验室
+# LabBench-HL · 从操作仿真到自动化实验室
 
 LabBench-HL 研究如何让机器人逐步接手实验室工作，从接收任务、备料和搬运，到设备操作、质量复核、结果归档和清场。核心方法是启发式学习（HL）。编程代理根据仿真失败改进可读的控制程序，运行时只用获准的传感器信号。独立评估者在程序冻结后检查新场景。
 
-**近期先验证一件事。** 机器人能否把一个带标识的空盒送到指定位置，遇到占位就停下，并在另一次任务中取回同一件？建议先在仿真中验证，再用相同部件搭建首台样机，比较同一程序的表现。现有 T01 分拣和 T03 称量继续分开验证。整站联调与实机试验尚未完成。
+**近期先在仿真里检验 HL。** 建议用 T02 方销对接比较固定规则、只调参数和代理改写程序，观察遇到贴壁时能否恢复。T01 分拣作视觉参照，T03 称量检验仪表出错时能否避免误放行。单盒交接用于设备接入仿真。硬件迁移放在最后。
 
-[图解总规划](docs/plan/index.html) · [六阶段路线与任务证据](docs/ROADMAP.md) · [首台样机](docs/transfer/README.md) · [部件统一 STD-01](library/standards/README.md) · [设备接入](docs/integration/README.md) · [仓储与布局](docs/architecture/STORAGE.md)
+[Weng 挑战与 HL 选题](docs/HL_COMPARISON.md) · [图解总规划](docs/plan/index.html) · [六阶段路线与任务证据](docs/ROADMAP.md) · [单盒交接与迁移](docs/transfer/README.md) · [部件统一 STD-01](library/standards/README.md) · [设备接入](docs/integration/README.md) · [仓储与布局](docs/architecture/STORAGE.md)
 
 [三车接触回放](experiments/multilevel/v2/index.html) · [五层三维仿真](experiments/multilevel/v1/index.html) · [器材库](library/README.md) · [场景](#watch) · [任务拆分](#tasks) · [称量之后](#operations) · [基础操作清单](docs/OPERATIONS.md) · [多层实验室](#architecture) · [当前进度](#now) · [待办清单](TODO.md) · [初始化](#start) · [目录说明](#docs)
 
@@ -81,15 +81,15 @@ LabBench-HL 研究如何让机器人逐步接手实验室工作，从接收任�
 
 ## 目前在做什么？
 
-截至 2026-12-31，T01 已具备在原平台继续独立验证的条件，T03 是称量研究主线。首台样机仍处于选型和验收规划阶段。多层运输须先解决[原尺寸整程 0/15 的干涉问题](experiments/multilevel/v2/README.md#results)。
+截至 2026-12-31，[T02 的两次对接失败](docs/HL_COMPARISON.md#evidence)还需复核接触模型与连续到位判据。三组同预算对照、整站联调与硬件迁移尚未完成。多层运输须先解决[原尺寸整程 0/15 的干涉问题](experiments/multilevel/v2/README.md#results)。
 
 | 工作方向 | 已有证据 | 接下来 |
 |---|---|---|
 | T03 工作站 | [v3](experiments/t03_water/v3/README.md) 在固定烧杯上串起取样、分配、称量、调整和排废 | 在 [V5.2 双端称量原型](experiments/t03_water/v5/README.md) 中补测偏位、接触假重和微量残留 |
 | T03 分配精度 | [P4.1](experiments/t03_precision/p4/README.md) 从工具已装料开始，正常条件下 25,000 次中有 24,998 次合格 | 检查两台参考仪表共同漂移时的误放行 |
-| T01 视觉分拣 | [第五轮补充实验](experiments/t01_dev/2026-12-31-r5.md) 无干扰开发场景完成 12/12，恢复第四轮全部 6 个历史失败条件 | 用新样本独立验证冻结的 v1 |
+| T01 视觉分拣 | [主线第五轮独立验证](docs/HL_COMPARISON.md#evidence)原图及四种干扰各 18/18，遮挡宽度 40% 时 17/18 | 在新的开发场景中检验漏检后再次观察能否恢复 |
 | 抓取、对接和末端工具 | [独立分支](docs/ROADMAP.md#contact)已有方销对接、空件取放和带弹片管架的开合仿真 | 复查贴壁、退让与回扣。分支未并入主线 |
-| 规格与设备接入 | [19 项规格复核](library/standards/review.csv)及[首台装配表](library/assemblies/dry-v0.csv)已建档，均待核 | 先定指尖开度、轴速和反馈语义，再审单盒任务与模拟设备回执 |
+| 规格与设备接入 | [19 项规格复核](library/standards/review.csv)及[装配表](library/assemblies/dry-v0.csv)已建档，均待核 | 先核对单盒任务与模拟设备回执。未实测的部件参数标为建模假设 |
 
 **[按优先级查看待办与验收条件](TODO.md)** · [全部实验和版本](experiments/README.md) · [P4.1 五页报告](experiments/t03_precision/p4/output/pdf/T03-P4.pdf) · [42 个计量回放](experiments/t03_precision/p4/index.html) · [第五轮白带对比](experiments/t01_dev/r5/index.html)
 
