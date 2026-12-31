@@ -1,0 +1,129 @@
+{
+  "start": 31000,
+  "seeds": 12,
+  "actions": 97,
+  "python": "3.13.5",
+  "versions": {
+    "c0": {
+      "params": {
+        "gain": 0.22,
+        "threshold": 165,
+        "compensation": 0
+      },
+      "counts": {
+        "normal": 1129,
+        "fault": 1164,
+        "missing": 1164,
+        "errors": 0,
+        "scaled_error": 65.71634322
+      },
+      "sha256": "96c8c3e99690f9f3b885b0a4268d2be7f61b1497433643723b63f48471a61993"
+    },
+    "c1": {
+      "params": {
+        "gain": 0.22,
+        "threshold": 165,
+        "compensation": 1
+      },
+      "counts": {
+        "normal": 1136,
+        "fault": 1164,
+        "missing": 1164,
+        "errors": 0,
+        "scaled_error": 53.523215748
+      },
+      "sha256": "e52e8c0808233c878ba12a894d2191923b509b7820c412bc9d05278941c65084"
+    },
+    "c2": {
+      "params": {
+        "gain": 0.22,
+        "threshold": 85,
+        "compensation": 0
+      },
+      "counts": {
+        "normal": 1145,
+        "fault": 1164,
+        "missing": 1164,
+        "errors": 0,
+        "scaled_error": 65.71634322
+      },
+      "sha256": "fe0a46a1f83cc4ecfe6b7c6a5d52c29fe0f634d70c9153fdcb3730454a389642"
+    },
+    "c3": {
+      "params": {
+        "gain": 0.22,
+        "threshold": 85,
+        "compensation": 1
+      },
+      "counts": {
+        "normal": 1152,
+        "fault": 1164,
+        "missing": 1164,
+        "errors": 0,
+        "scaled_error": 53.523215748
+      },
+      "sha256": "0bd2d09d478f3918acf457be52ebf4ff03b1505a54980f6a8d6eeee6e6eb9641"
+    },
+    "c4": {
+      "params": {
+        "gain": 0.55,
+        "threshold": 165,
+        "compensation": 0
+      },
+      "counts": {
+        "normal": 1141,
+        "fault": 1164,
+        "missing": 1164,
+        "errors": 0,
+        "scaled_error": 14.326690163
+      },
+      "sha256": "b4ade318f7b029da1fb9a3f06e0f474db4570d42296b2682808442b5722c0d4e"
+    },
+    "c5": {
+      "params": {
+        "gain": 0.55,
+        "threshold": 165,
+        "compensation": 1
+      },
+      "counts": {
+        "normal": 1148,
+        "fault": 1164,
+        "missing": 1164,
+        "errors": 0,
+        "scaled_error": 2.133562691
+      },
+      "sha256": "16b86af1442cec68951048a730db2d145bc530945780080a8cfb50e2e246dd56"
+    },
+    "c6": {
+      "params": {
+        "gain": 0.55,
+        "threshold": 85,
+        "compensation": 0
+      },
+      "counts": {
+        "normal": 1157,
+        "fault": 1164,
+        "missing": 1164,
+        "errors": 0,
+        "scaled_error": 14.326690163
+      },
+      "sha256": "0c4e30cbf12e1917994cc99210bc8396be68f2024bb7cfff974399a87bab074d"
+    },
+    "c7": {
+      "params": {
+        "gain": 0.55,
+        "threshold": 85,
+        "compensation": 1
+      },
+      "counts": {
+        "normal": 1164,
+        "fault": 1164,
+        "missing": 1164,
+        "errors": 0,
+        "scaled_error": 2.133562691
+      },
+      "sha256": "e813a9f035c996f03ab8390b11a3c6b80294adfff184c012c62ab15b44b6a24f"
+    }
+  },
+  "selected": "c7"
+}
