@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>LabBench-HL · 固液转移工作站</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f5f6f9;
+      color: #193640;
+      font:
+        15px/1.5 'PingFang SC',
+        'Noto Sans CJK SC',
+        sans-serif;
+      --green: #00796e;
+      --line: #d4dfe1;
+      --gray: #58717c;
+    }
+    button,
+    input,
+    select {
+      color: inherit;
+      font: inherit;
+    }
+    button,
+    select {
+      cursor: pointer;
+    }
+    button,
+    select,
+    input {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      padding: 8px 13px;
+    }
+    button:hover,
+    select:hover {
+      border-color: var(--green);
+    }
+    button:active {
+      transform: scale(0.98);
+    }
+    button.on {
+      background: #e8f6f2;
+      color: #006c61;
+      border-color: #319389;
+      font-weight: 600;
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+    header,
+    .row,
+    .spread,
+    footer,
+    .modes {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .spread,
+    header {
+      justify-content: space-between;
+    }
+    header {
+      background: #12323e;
+      color: #f3f9fa;
+      padding: 0 28px;
+      height: 65px;
+    }
+    .logo {
+      letter-spacing: -0.6px;
+      font-size: 21px;
+      font-weight: 650;
+    }
+    .logo svg {
+      vertical-align: middle;
+      margin-right: 9px;
+    }
+    .title {
+      padding-left: 16px;
+      margin-left: 8px;
+      border-left: 1px solid #53717a;
+      letter-spacing: 1px;
+    }
+    .chip {
+      font:
+        12px Menlo,
+        monospace;
+      color: #99e5d2;
+      letter-spacing: 1px;
+    }
+    header button {
+      background: #284753;
+      color: white;
+      border-color: #43616b;
+      font-size: 13px;
+    }
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 344px;
+      min-height: 715px;
+      height: calc(100dvh - 65px);
+    }
+    section {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .stage {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 44% 38%, #fcfdfa, #dce6e9 80%, #cedade);
+    }
+    canvas {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      display: block;
+    }
+    .top {
+      position: absolute;
+      top: 20px;
+      left: 25px;
+      right: 23px;
+      pointer-events: none;
+      flex-wrap: wrap;
+      align-items: flex-start;
+    }
+    .eyebrow {
+      font:
+        600 12px/1.6 Menlo,
+        monospace;
+      letter-spacing: 1px;
+      color: var(--green);
+    }
+    h1 {
+      font:
+        600 26px/1.4 'Songti SC',
+        serif;
+      margin: 5px 0;
+    }
+    .modes {
+      padding: 4px;
+      background: #ffffffdb;
+      pointer-events: auto;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px #14343f0b;
+      gap: 2px;
+    }
+    .modes button {
+      border: none;
+      background: transparent;
+      font-size: 13px;
+      padding: 6px 11px;
+    }
+    .modes button.on {
+      color: white;
+      background: #234b56;
+      border-radius: 7px;
+    }
+    .axes {
+      position: absolute;
+      bottom: 14px;
+      left: 22px;
+      font:
+        12px/2 Menlo,
+        monospace;
+      background: #ffffffec;
+      padding: 4px 12px;
+      border-radius: 6px;
+      color: #34515d;
+    }
+    .hint {
+      position: absolute;
+      bottom: 16px;
+      right: 20px;
+      font-size: 12px;
+      color: #3d5a64;
+      background: #eff7f7c9;
+      border-radius: 5px;
+      padding: 5px 10px;
+    }
+    aside {
+      background: white;
+      border-left: 1px solid var(--line);
+      padding: 21px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      overflow: auto;
+    }
+    h2 {
+      font-size: 16px;
+      margin: 0 0 10px;
+    }
+    small,
+    .sub,
+    label,
+    summary {
+      font-size: 13px;
+      color: var(--gray);
+    }
+    summary {
+      cursor: pointer;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+    .grid button {
+      padding: 9px 1px;
+      font-size: 14px;
+    }
+    .grid button span {
+      display: block;
+      font:
+        11px/1.7 Menlo,
+        monospace;
+      opacity: 0.8;
+    }
+    .fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+    input,
+    select {
+      width: 100%;
+      min-width: 0;
+      margin-top: 4px;
+    }
+    input {
+      font:
+        16px Menlo,
+        monospace;
+      padding: 10px;
+    }
+    #target {
+      font-size: 21px;
+      color: #163f49;
+    }
+    .targets {
+      display: flex;
+      gap: 6px;
+    }
+    .targets button {
+      flex: 1;
+      font-size: 13px;
+      padding: 6px 4px;
+    }
+    .note {
+      font-size: 12px;
+      color: #617883;
+      margin: 6px 0 0;
+    }
+    #error {
+      margin: 3px 0;
+      font-size: 13px;
+      color: #a6473b;
+    }
+    #report {
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+    }
+    .data {
+      display: flex;
+      justify-content: space-between;
+      color: #516674;
+      font-size: 13px;
+      margin: 5px 0;
+    }
+    .data b {
+      color: #203c46;
+      font:
+        13px Menlo,
+        monospace;
+    }
+    .primary {
+      background: var(--green);
+      font-weight: 600;
+      color: white;
+      border: 1px solid var(--green);
+      padding: 11px 18px;
+    }
+    #run {
+      width: 100%;
+      font-size: 16px;
+    }
+    .thin {
+      border: none;
+      color: var(--green);
+      padding: 0;
+      font-size: 13px;
+    }
+    .feedback {
+      padding: 12px 23px;
+      background: white;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1.6fr;
+      gap: 16px;
+      border-top: 1px solid var(--line);
+    }
+    .feedback strong {
+      display: block;
+      font:
+        600 23px/1.5 Menlo,
+        monospace;
+      letter-spacing: -1px;
+    }
+    .feedback strong span {
+      font-size: 13px;
+      letter-spacing: 0;
+    }
+    .feedback div:first-child {
+      color: #00796e;
+    }
+    #plot {
+      height: 65px;
+      width: 100%;
+    }
+    footer {
+      flex-direction: column;
+      padding: 11px 23px 18px;
+      background: #fbfcfc;
+      border-top: 1px solid var(--line);
+    }
+    footer .row {
+      width: 100%;
+    }
+    #steps {
+      display: flex;
+      width: 100%;
+      gap: 4px;
+    }
+    #steps button {
+      flex: 1;
+      font-size: 13px;
+      white-space: nowrap;
+      padding: 5px 1px;
+      background: none;
+      border: 0;
+      border-top: 3px solid var(--line);
+      border-radius: 0;
+      color: var(--gray);
+    }
+    #steps .on {
+      color: var(--green);
+      border-color: var(--green);
+      background: #e9f6f3;
+    }
+    #seek {
+      padding: 0;
+      accent-color: var(--green);
+      margin: 0;
+      cursor: pointer;
+    }
+    #time {
+      font:
+        12px Menlo,
+        monospace;
+      white-space: nowrap;
+    }
+    #play,
+    #reset {
+      padding: 7px;
+      min-width: 38px;
+    }
+    #speed {
+      width: 83px;
+      margin: 0;
+      padding: 7px;
+      font-size: 13px;
+    }
+    dialog {
+      border: none;
+      border-radius: 16px;
+      width: min(660px, 93vw);
+      color: inherit;
+      padding: 27px;
+      box-shadow: 0 15px 90px #1234;
+    }
+    dialog::backdrop {
+      background: #15323e88;
+    }
+    dialog p {
+      line-height: 1.8;
+    }
+    dialog a {
+      color: #046d63;
+    }
+    #log {
+      font:
+        13px/1.85 Menlo,
+        monospace;
+      white-space: pre-wrap;
+    }
+    @media (max-height: 820px) and (min-width: 901px) {
+      aside {
+        gap: 10px;
+        padding-top: 14px;
+      }
+      aside h2 {
+        margin-bottom: 6px;
+      }
+      .grid button {
+        padding: 6px 1px;
+      }
+      .feedback {
+        padding: 8px 20px;
+      }
+    }
+    @media (max-width: 1060px) {
+      .modes button {
+        padding: 5px 7px;
+      }
+      .hint {
+        display: none;
+      }
+      .top {
+        top: 12px;
+        left: 14px;
+        right: 14px;
+      }
+      .feedback strong {
+        font-size: 18px;
+      }
+    }
+    @media (max-width: 900px) {
+      header {
+        padding: 0 14px;
+        height: 58px;
+      }
+      .title,
+      .chip {
+        display: none;
+      }
+      main {
+        display: block;
+        height: auto;
+      }
+      section {
+        height: clamp(630px, 88dvh, 890px);
+      }
+      .feedback {
+        grid-template-columns: 1fr 1fr 1fr;
+        padding: 10px 12px;
+        gap: 5px;
+      }
+      .feedback svg {
+        display: none;
+      }
+      aside {
+        overflow: visible;
+        border-top: 1px solid var(--line);
+        padding: 15px;
+      }
+      footer {
+        padding: 10px 9px;
+      }
+      .axes {
+        left: 10px;
+        bottom: 9px;
+        font-size: 11px;
+      }
+      .top {
+        display: block;
+      }
+      .modes {
+        width: max-content;
+        max-width: 100%;
+      }
+      .modes button {
+        font-size: 12px;
+      }
+      h1 {
+        font-size: 21px;
+      }
+      #steps button {
+        font-size: 12px;
+      }
+      #time {
+        font-size: 10px;
+      }
+      #speed {
+        min-width: 65px;
+        padding: 6px 3px;
+      }
+      .feedback strong {
+        font-size: 16px;
+      }
+      .feedback strong span {
+        font-size: 11px;
+      }
+    }
+    .top > div:first-child {
+      background: #f6fafbea;
+      padding: 7px 13px;
+      border-radius: 8px;
+      box-shadow: 0 1px 10px #27353508;
+    }
+    h1 {
+      margin: 1px 0;
+    }
+    .modes {
+      margin-top: 3px;
+    }
+    @media (max-width: 900px) {
+      .top > div:first-child {
+        width: max-content;
+        max-width: 100%;
+      }
+    }
+  </style>
+  <body>
+    <header>
+      <div class="row">
+        <div class="logo">
+          <svg width="27" height="30" viewBox="0 0 28 30" fill="none" stroke="#70dbbf" stroke-width="2.4">
+            <path d="M9 3h10m-8 0v8L3 25q-1 2 2 2h18q3 0 2-2l-8-14V3M7 18h14" />
+            <path d="M11 22h6" /></svg
+          >LabBench-HL
+        </div>
+        <span class="title">固液取样与转移工作站</span>
+      </div>
+      <div class="row">
+        <span class="chip">T03 / V4　仿真</span><button id="spec">模型与规格 ↗</button>
+      </div>
+    </header>
+    <main>
+      <section>
+        <div class="stage">
+          <canvas id="world" aria-label="可旋转的三轴取样与分配工作站"></canvas>
+          <div class="spread top">
+            <div>
+              <div class="eyebrow" id="stage"></div>
+              <h1 id="action"></h1>
+            </div>
+            <div class="modes" id="views">
+              <button data-mode="auto" class="on">跟随</button><button data-mode="full">全机</button
+              ><button data-mode="source">取样</button><button data-mode="dest">接收</button>
+            </div>
+          </div>
+          <div class="axes" id="axes"></div>
+          <div class="hint">拖动旋转 · 滚轮缩放</div>
+        </div>
+        <div class="feedback">
+          <div><small id="scale">接收净重</small><strong id="mass"></strong></div>
+          <div><small>工具载量</small><strong id="load"></strong></div>
+          <div><small>剩余目标</small><strong id="gap"></strong></div>
+          <svg
+            id="plot"
+            viewBox="0 0 230 68"
+            preserveAspectRatio="none"
+            aria-label="天平读数随时间变化，虚线为目标质量"
+          ></svg>
+        </div>
+        <footer>
+          <div id="steps"></div>
+          <div class="row">
+            <button id="play" class="primary">▶</button><button id="reset" aria-label="回到起点">↺</button
+            ><input type="range" id="seek" min="0" step=".01" aria-label="时间轴" /><span id="time"></span
+            ><select id="speed" aria-label="播放速度">
+              <option>0.5×</option>
+              <option selected>1×</option>
+              <option>2×</option>
+              <option>4×</option>
+            </select>
+          </div>
+        </footer>
+      </section>
+      <aside>
+        <div>
+          <div class="spread">
+            <h2>01　样品选择</h2>
+            <button id="defaults" class="thin">恢复预设</button>
+          </div>
+          <div id="materials" class="grid"></div>
+        </div>
+        <div>
+          <div class="fields">
+            <label
+              ><span id="rhoLabel">密度</span> · g/mL<input
+                id="rho"
+                type="number"
+                min=".2"
+                max="2.5"
+                step="any" /></label
+            ><label><span id="propLabel">动力黏度</span><input id="prop" type="number" step="any" /></label>
+          </div>
+          <p class="note" id="assume"></p>
+        </div>
+        <div>
+          <h2>02　目标设定</h2>
+          <label
+            >接收容器<select id="vessel">
+              <option value="ep">EP 管　1.5 mL</option>
+              <option value="cup">低型烧杯　50 mL</option>
+            </select></label
+          >
+        </div>
+        <div>
+          <label>目标质量 · mg<input id="target" type="number" min="100" max="2000" step="any" /></label>
+          <div class="spread note"><span id="volume"></span><span id="tol"></span></div>
+          <p id="error" role="alert"></p>
+        </div>
+        <button class="primary" id="run">从头运行</button>
+        <div id="report">
+          <div class="spread">
+            <h2>03　质量核对</h2>
+            <button id="record" class="thin">动作记录 ↗</button>
+          </div>
+          <div id="audit"></div>
+          <p class="note">虚拟天平 · 0.1 mg 分度。账本用于事后核对。未连接实物设备。</p>
+        </div>
+      </aside>
+    </main>
+    <dialog id="dialog">
+      <div class="spread">
+        <h2 id="heading"></h2>
+        <button id="close">关闭</button>
+      </div>
+      <div id="info"></div>
+    </dialog>
+    <script>
+      /*APP*/
+    </script>
+  </body>
+</html>

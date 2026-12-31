@@ -16,12 +16,13 @@
 
 [T03-P1 自适应精度报告](t03_precision/README.md)单独检验水样和惰性颗粒的分配与复核。[PDF](t03_precision/output/pdf/T03-P1.pdf) · [逐帧读表](t03_precision/index.html) · [冻结清单](t03_precision/freeze.json) · [配对结果](t03_precision/archive/test.csv.gz)
 
-### 纯水工作站
+### 固液称量工作站
 
 [工作站版本目录](t03_water/README.md)提供各版离线回放。研究假设和实施顺序见[T03 方案](../docs/t03/README.md)。
 
 | 版本 | 目的 | 记录 |
 |---|---|---|
+| [v4 固液仿真](t03_water/v4/README.md) | 六种预设，EP 管或烧杯接收 | [交互工作站](t03_water/v4/index.html) · [视频](t03_water/v4/transfer.mp4) · [关节检查](t03_water/v4/kinematics.json) |
 | [v3 双路复核](t03_water/v3/README.md) | 比较单路与双路判定 | [预案](t03_water/v3/PROTOCOL.md) · [开发](t03_water/v3/development.csv) · [冻结](t03_water/v3/freeze.json) · [验证](t03_water/v3/validation.csv) · [演示](t03_water/v3/examples.json) |
 | [v2 超量回吸](t03_water/v2/README.md) | 检验取样延迟、称量偏置和余水处理 | [配对方案](t03_water/v2/PROTOCOL.md) · [回吸方案](t03_water/v2/WASTE.md) · [开发记录](t03_water/v2/runs.csv) |
 | [v1 首轮演示](t03_water/README.md#v1) | 贯通取样、分配、补加和检测 | [演示记录](t03_water/record.json) · [轨迹](t03_water/traces.json) |
