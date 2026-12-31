@@ -1,5 +1,7 @@
 # LabBench-HL 文档目录
 
+**[全自动化实验室总图](architecture/mobile/index.html) · [移动工作台和整室规划](architecture/mobile/README.md) · [耗材与移液](t03/MOBILE.md) · [外部结果接口](integration/mobile/README.md)**
+
 [阶段总报告与下一轮计划](status/README.md)统一列出 P0–P2 的能力边界、工单和未完成项。运行 `.venv/bin/python -m experiments.status` 可复核归档。
 
 查验收结论看[任务进度表](ROADMAP.md#scores)，查原始证据看[实验索引](../experiments/README.md)，查下一步和责任人看[待办清单](../TODO.md)。[图解总规划](plan/index.html)说明系统如何分阶段扩展。
@@ -12,6 +14,7 @@
 
 | 任务 | 设计与操作 | 实验记录 |
 |---|---|---|
+| 移动工作台与整室 | [分区、视觉与路线](architecture/mobile/README.md) · [交互图](architecture/mobile/index.html) | [验证范围](architecture/mobile/README.md#evidence) · [下一轮优先级](architecture/mobile/README.md#next) |
 | 首台样机与启发式学习 | [选择理由与三组对照](transfer/README.md) · [同部件装配表](../library/assemblies/dry-v0.csv) · [仿真装配](../library/assemblies/dry-v1.md) | [DH1 往返预案](../experiments/dry_handoff/v1/PROTOCOL.md) · [复验报告](../experiments/dry_handoff/v1/README.md#results) · [验收待办](../TODO.md#first) |
 | 部件、耗材、试剂瓶 | [STD-01 比选与验收](../library/standards/README.md) | [复核队列](../library/standards/review.csv)，尚无采购定型 |
 | 设备与库存 | [接入和回执](integration/README.md) · [存储分区与布局](architecture/STORAGE.md) · [布局选型与案例](architecture/LAYOUT.md) | [三种摆法、拣选与工时估算](architecture/layout.html)，待用空件验证 |
@@ -40,7 +43,7 @@
 | 内容 | 固定入口 | 版本与维护规则 |
 |---|---|---|
 | 全局范围与优先级 | [PROJECT_SPEC.md](PROJECT_SPEC.md)、[ROADMAP.md](ROADMAP.md)、[图解](plan/index.html)、[TODO.md](../TODO.md) | 改变优先级时同步首页和图解。版本沿用 Git 历史，原始委托放在 [sources/](sources/PROJECT_BRIEF.md) |
-| 任务设计与系统接口 | [transfer/](transfer/README.md)、[integration/](integration/README.md)、[architecture/](architecture/STORAGE.md) | 独立任务沿用 t01、t03 的命名。立项后才建对应的 t02、t04–t08 目录。设备能力表按型号和固件版本分开 |
+| 任务设计与系统接口 | [transfer/](transfer/README.md)、[integration/](integration/README.md)、[整室规划](architecture/mobile/README.md)、[仓储](architecture/STORAGE.md) | 独立任务沿用 t01、t03 的命名。立项后才建对应的 t02、t04–t08 目录。设备能力表按型号和固件版本分开 |
 | 部件与具体装配 | [器材库](../library/README.md)、[standards/](../library/standards/README.md)、[assemblies/](../library/assemblies/dry-v0.csv) | 规格按版本保留。装配表按用途和修订号另存，引用器材版本、实测依据和适用范围。调度不从产品网页取实时参数 |
 | 实验与复核 | [experiments/](../experiments/README.md#new)、[results/](../results/README.md) | 已有课题不改名。新课题使用 dry_handoff、device_handoff、dry_transfer 等可区分的组名和版本号。复核后才将公开证据归档 |
 | 以后新增实现 | [公共接口](../labbench/api.py)、[研究分工](PROJECT_SPEC.md#architecture) | 模拟设备、真实后端和调度如需拆包，先独立评审接口与测试。策略、独立判分、验证和安全保护继续隔离 |

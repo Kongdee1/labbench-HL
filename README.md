@@ -1,6 +1,39 @@
-# LabBench-HL · 从单盒搬运到自动化实验室
+# LabBench-HL · 面向全自动化实验室的机器人与启发式学习
 
-LabBench-HL 研究如何让机器人逐步接手实验室工作，从接收任务、备料和搬运，到设备操作、质量复核、结果归档和清场。核心方法是启发式学习（HL）。编程代理根据仿真失败改进可读的控制程序，运行时只用获准的传感器信号。独立评估者在程序冻结后检查新场景。
+我们的目标是让一套机器人系统接收工单，到不同柜子取件，完成转移、称量与设备交接，把结果归到正确的容器和孔位，再清退耗材、归还原件。**先规划整间实验室，再用一台能带着工作台行走的机械臂验证最短的完整流程。** 当前处于仿真与设计阶段，部件均暂用。
+
+**[交互式整室总图](docs/architecture/mobile/index.html)** · [四种布局与取舍](docs/architecture/mobile/README.md#choose) · [一张完整实验工单](#mission) · [已验证的能力](#evidence) · [近期优先级](#now) · [初始化](#start) · [仓库目录](#docs)
+
+![左侧分柜储物与领用耗材，中央移动台带一台机械臂、腕部相机、随行架和移液头，后方固定大台负责称量，右侧是仪器与回收区](docs/architecture/mobile/room-v1.png)
+
+图 1　[移动工作台与整室分区](docs/architecture/mobile/index.html#room)。图为本项目的概念渲染，未按比例绘制。原来的[单臂工作岛 v2](experiments/multilevel/island_v2/index.html)保留作固定工位对照。[原图与来源](docs/architecture/mobile/README.md#sources)
+
+<a id="mission"></a>
+
+## 整间实验室怎样完成一张工单？
+
+以**合成核酸参考品的盲样浓度复核**为设计例。科学上，要分清读数变动来自样品差异、转移偏差还是仪器漂移。工程上，要能证明哪只管、哪个孔、哪次交付对应哪份原始结果。首轮用空件、模拟液和数字读数验证这些关系，尚未开展该实验。
+
+| 环节 | 由谁完成 | 必须留下的证据 |
+|---|---|---|
+| 到柜取件 | 移动台到站锁定。车载相机认工位，腕部相机读条码或标签，夹具拿单件底座 | 站口、原格、单件号、标签图像。无法唯一确认就暂停。腕部读码通过验证后可省去专用扫码站的往返 |
+| 随行操作 | 单臂换夹具、空气置换头或正位移头。停车后可在小台上操作，移动前封闭载具并收臂 | 工具锁定、枪头盒与孔位、余量、接收器及废弃去向 |
+| 大台作业 | 固定台布置试管、EP 管架和盒，独立称量并复核混匀 | 质量账、动作时间和独立的均匀性证据。夹具到位不等于交付合格 |
+| 送检与归档 | 按工单交到指定读数设备。其他工单可接离心机。外部系统接收原始文件与版本 | 接收、完成、允许取回、物理归还与外部入账分别确认，断网不能触发重复动作 |
+
+[完整实验与科学问题](docs/architecture/mobile/README.md#experiment) · [移动定位与腕上扫码](docs/architecture/mobile/README.md#vision) · [移液和耗材循环](docs/t03/MOBILE.md) · [结果接口与掉线示例](docs/integration/mobile/README.md)
+
+## 启发式学习要解决什么？
+
+编程代理依据开发场景的失败改写可读的控制程序。冻结后，独立评估者用新场景复核。运行时只允许读取规定的传感器信号。当前 [T01](docs/HARDWARE_SPEC.md#inputs) 看固定斜俯视相机，识别的是颜色、形状与位置。腕部看标签、曲面条码和移动后重定位需要新的观测与评估。
+
+移液比搬运刚体多了一个难点。工具停下时，液体仍可能挂壁、滴落或留在尖端。我们要研究控制程序能否从压力、液面和称量的变化，决定等待、补偿或拒绝。已有[双头甘油开发仿真](experiments/t03_water/v5/README.md#results)按预设物性选头。**能否用反馈降低硬件成本，同时守住精度和误放行要求，仍待配对验证。** 见[学习对照方案](docs/t03/MOBILE.md#study)。
+
+<a id="evidence"></a>
+
+## 已经验证了哪些能力？
+
+**主线正在解决认对物件、放稳、交付量可信和异常后不重复执行。** [固定视角分拣](experiments/t01_validation/r5/README.md#results)常规 18/18，40% 遮挡下 17/18。[固定杯纯水称量](experiments/t03_water/v3/README.md#result)48/48。[已装料分配](experiments/t03_precision/p4/README.md#results)正常组 24,998/25,000，共同偏差压力组仍有 63/200 误放行。上述能力各自验收，尚未串成移动整室工单。
 
 **[阶段总报告](docs/status/README.md) · [四页 PDF](docs/status/report.pdf) · [离线工单查询](docs/status/index.html)**
 
@@ -16,7 +49,9 @@ LabBench-HL 研究如何让机器人逐步接手实验室工作，从接收任�
 
 **[首台共用零部件与 STEP 图](library/assemblies/bench-v1.md)**　[换件复测和下一批任务](experiments/standard_parts/v1/README.md)单列开发结果，原装配冻结成绩保持不变。
 
-[任务表](docs/ROADMAP.md#tasks) · [本地与云端](docs/ROADMAP.md#repos) · [实验索引](experiments/README.md) · [待办](TODO.md) · [归档规则](docs/README.md#filing) · [图解总规划](docs/plan/index.html)
+## 如何查找任务、实验与器材？
+
+[任务表](docs/ROADMAP.md#tasks) · [本地与云端](docs/ROADMAP.md#repos) · [实验索引](experiments/README.md) · [待办](TODO.md) · [归档规则](docs/README.md#filing) · [从单桌到整室的阶段图解](docs/plan/index.html)
 
 - **项目进度**　[当前工作](#now) · [HL 选题与对照方案](docs/HL_COMPARISON.md) · [六阶段路线](docs/ROADMAP.md#system) · [首台样机](docs/transfer/README.md) · [设备接入](docs/integration/README.md)
 - **任务演示**　[称量场景](#watch) · [任务拆分](#tasks) · [称量之后](#operations) · [基础操作清单](docs/OPERATIONS.md)
@@ -77,9 +112,11 @@ LabBench-HL 研究如何让机器人逐步接手实验室工作，从接收任�
 
 ## 多张实验台如何组成一座实验室？
 
+当前优先比较[移动单臂小台、固定岛加短驳、移动台配固定臂和双臂移动台](docs/architecture/mobile/README.md#choose)。建议把高频来源放在固定大台旁，低频单件从立体柜统一高度的窗口领用。先比较[整盒补给与逐单往返](docs/architecture/mobile/index.html#budget)，再用实际工单判断是否加臂或加车。以下保留固定工位与多层原型。
+
 **[比较固定线、单臂岛和双岛](docs/architecture/layout.html)** · [现有案例、按格拣选与固定供液](docs/architecture/LAYOUT.md)
 
-先让单件拣选窗、固定工作位与仪器入口围绕一台短臂。高频来源留在工作位旁，低频件按格取还。先量每小时有多少时间花在搬运、操作和仪器占用上，再决定是否加臂或上多层。图中数值用于试算，暂未选型。
+此前的固定布局把单件拣选窗、工作位和仪器入口放在同一台短臂周围。它适合用来估计短距离操作的时间。移动方案还要计算站间行驶、重新定位和锁定的时间。
 
 **[打开单臂工作岛 v2 接触回放](experiments/multilevel/island_v2/index.html)** · [三方案同单报告](experiments/multilevel/island_v2/README.md) · [暂用规格与冲突](library/review-island-b-v2.json) · [v1 夹颈原型](experiments/multilevel/island_v1/index.html)
 
@@ -109,11 +146,12 @@ LabBench-HL 研究如何让机器人逐步接手实验室工作，从接收任�
 
 ## 目前在做什么？
 
-当前优先复查[对接失败、停机重定位与装配计量](docs/status/README.md#plan)。T01 已完成第五轮独立验证，T03 仍需整站判分。[单盒往返](experiments/dry_handoff/v1/PROTOCOL.md#validation)已通过仿真初筛。[多层运输 v3](experiments/multilevel/v3/README.md#limits)下一步复查偏载、公差和接触载荷。
+**第一步是确认房间和接驳口，第二步是用同一只空件验证 S 库柜、W 大台和 D 设备之间的移动。** 路上测试定位与停靠，靠站后核对身份和控制权。确认不会错交或重复执行，再加工具换装、模拟液和盲样读数。[整室验收顺序](docs/architecture/mobile/README.md#next) · [已有对接、重启与计量问题](docs/status/README.md#plan)
 
 | 工作方向 | 已有证据 | 接下来 |
 |---|---|---|
-| T03 工作站 | [v3](experiments/t03_water/v3/README.md) 在固定烧杯上串起取样、分配、称量、调整和排废 | 在 [V5.2 双端称量原型](experiments/t03_water/v5/README.md) 中补测偏位、接触假重和微量残留 |
+| 整室与移动工作台 | [固定岛 v2](experiments/multilevel/island_v2/README.md#contact)完成 15 单 × 4 条件，整室仅有[布局试算](docs/architecture/mobile/README.md#size) | 拟定站口与传感器接口，先验证重新定位、读单件码和原件交回 |
+| T03 工作站 | [固定杯](experiments/t03_water/v3/README.md)已验证称量与调整。[V5.2](experiments/t03_water/v5/README.md)比较空气置换和正位移 | 用独立复称和真实可用行程检验低成本驱动，先验证领盒、取头和退头 |
 | T03 分配精度 | [P4.1](experiments/t03_precision/p4/README.md) 从工具已装料开始，正常条件下 25,000 次中有 24,998 次合格 | 检查两台参考仪表共同漂移时的误放行 |
 | T01 视觉分拣 | [第五轮补充 v1 独立验证](experiments/t01_validation/r5/README.md)原图及四种干扰各 18/18，40% 遮挡 17/18 | 用开发样本检查漏检后的再次观测，保留[超时回放](experiments/t01_validation/r5/occlude40-failure.gif) |
 | 抓取、对接和末端工具 | [机械专项](docs/ROADMAP.md#contact)的偏心抓取和方销对接已通过 v2 公开仿真验收，开合盖仍在开发 | 复查贴壁、退让与回扣，按原判据记录失败 |

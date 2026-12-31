@@ -1,12 +1,19 @@
 # LabBench-HL 待办清单与验收条件
 
-2027-01-01 · [三轮总报告](docs/status/README.md)已列明九个分项的适用范围。下一轮先处理方销对接、停机后的现场确认，机械与计量复核并行。当前只安排仿真与资料评审。
+2027-01-01 · 先完成[整室布局与站口规划](docs/architecture/mobile/README.md)，用一台移动工作台跨柜取回同一件物品。现有[三轮总报告](docs/status/README.md)中的对接、停机与计量问题并入首轮回归。仅安排设计、仿真和资料评审。
 
 [任务成绩与适用范围](docs/ROADMAP.md#scores) · [归档规则](docs/README.md#filing) · [首批交付](#first) · [STD-01](#standards) · [当前工作](#now) · [基础动作之后](#operations) · [多层实验室](#architecture) · [联调顺序](#next) · [已完成](#done) · [依据](#sources) · [返回场景](README.md#watch)
 
 <a id="first"></a>
 
 ## 下一轮先交付什么？
+
+1. [ ] **整室与接驳口。** 系统和场地负责人先交付柜位、站口高度、检修面、通道、真实高峰工单及工具占位表。比较[移动、固定与混合方案](docs/architecture/mobile/README.md#choose)，核算转弯、视野、交接包络和故障车撤出条件。
+2. [ ] **定位与原件身份。** 视觉、控制和评估负责人先登记传感器与判据。用同一空件跑 S→W→D→S，注入错柜、重码、文字不清、失锁和停机移位。独立核验无错交、无未授权取回、无重复动作，并报告正常完成率。
+3. [ ] **接收与归档。** 设备与数据负责人用[离线回执示例](docs/integration/mobile/README.md)串起真实仿真事件，核对外部写入确认与实物归还各自独立。断联后不得重复执行。
+4. [ ] **耗材与计量。** 单件交接通过后，机械与计量负责人验证整盒领用、取尖、退尖与分类清退，再预登记[不同物性与硬件对照](docs/t03/MOBILE.md#study)。最后验证[模拟盲样工单](docs/architecture/mobile/README.md#experiment)。
+
+### 哪些既有问题要带入回归？
 
 - [ ] **对接失败回归** · 下一次冻结前，机械与策略负责人复查[工单原表第 14 行](experiments/p0/diy/orders.csv)及三次主组失败。用相同开局对比有无定位标记。基准和严格挑战组分别验收，见[通过条件](docs/status/README.md#plan)。
 - [ ] **恢复后确认现场** · 控制负责人在整单仿真中注入移位、占用变化和迟到回执。交付位置、动作号、控制权和停机原因，要求零重复执行、零错误结单。
@@ -62,7 +69,7 @@
 
 <a id="architecture"></a>
 
-## 怎样从单层定点取放扩展到多层实验室？
+## 如何把固定工位与立体库接到移动工作台？
 
 - [x] [五层、三站、三车原型](experiments/multilevel/v1/README.md)已完成正常、卡住和倾倒的运动学开发检查。已建立[暂用器材库](library/README.md)。
 - [x] [三车接触开发检查](experiments/multilevel/v2/README.md)已复现收叉干涉、挡块卡滞及侧推失稳。原尺寸 15 条均失败，转盘下移仅用于诊断。
@@ -74,7 +81,7 @@
 - [x] [方案 B 单臂工作岛 v1](experiments/multilevel/island_v1/README.md)已完成 15 对正常工单排程、90 次联锁停机与 12 次独立夹持诊断。三车 v3 接触档案保留原判据。
 - [x] [单臂工作岛 v2](experiments/multilevel/island_v2/README.md)用单件底座承托，改动塔身与出口。整机接触复验 60/60，台架 12/12。旧塔、空钩和挡块反例单列。
 - [ ] **单臂装配公差与故障。** 机械维护者按[复核表 B2-01 至 B2-08](library/review-island-b-v2.json)提交立杆、支撑边和塔身公差，确认夹具接口与量程。仿真维护者先复核 1.218 mm 最窄侧隙，再用原 15 单加入底座偏位、滑座误差、邻瓶自由运动、变载与升降中断。按[原交接条件](experiments/multilevel/island_v2/PROTOCOL.md#gates)保留失托与碰撞记录，另测制动和取回许可丢失。
-- [ ] **先比较单层布局。** 场地与调度维护者按[三案验证清单](docs/architecture/LAYOUT.md#verify)提交真实高峰工单、库存调用频次、入口净空和[容量表](docs/architecture/STORAGE.md#capacity)。用[工时估算](docs/architecture/layout.html#budget)初筛，再用同批空件比较固定线、单臂岛和双岛。先比较缓存和设备并行，再决定是否扩到多层。
+- [ ] **保留固定布局对照。** 场地与调度维护者按[三案验证清单](docs/architecture/LAYOUT.md#verify)提交真实高峰工单、库存调用频次、入口净空和[容量表](docs/architecture/STORAGE.md#capacity)。用[工时估算](docs/architecture/layout.html#budget)初筛，再用同批空件比较固定线、单臂岛和双岛。先比较缓存和设备并行，再决定是否扩到多层。
 - [ ] **最后比较并行收益。** 调度与评估维护者用同一批任务比较串行、双头并行和增加暂存位的方案。按[对照计划](docs/architecture/README.md#study)分别报告错误交付、重复动作、等待、人工介入和每小时合格交付数。
 
 <a id="next"></a>

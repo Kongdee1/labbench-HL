@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#F5F6F9" />
+    <link rel="icon" href="data:," />
+    <title>移动工作台如何服务整间实验室 · LabBench-HL</title>
+    <style>
+      :root {
+        --paper: #f5f6f9;
+        --ink: #242633;
+        --soft: #565e72;
+        --line: #bdc1cd;
+        --red: #a6473b;
+        --serif: 'Songti SC', 'Source Han Serif SC', 'Noto Serif CJK SC', serif;
+        --rail: 223px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--paper);
+        font:
+          17px/1.75 'PingFang SC',
+          'Source Han Sans SC',
+          'Noto Sans CJK SC',
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      a {
+        color: var(--red);
+        text-underline-offset: 4px;
+        text-decoration-thickness: 1px;
+      }
+      a:hover {
+        color: var(--ink);
+      }
+      button,
+      input {
+        accent-color: var(--red);
+        font: inherit;
+        color: inherit;
+      }
+      button,
+      summary {
+        cursor: pointer;
+      }
+      button {
+        padding: 0;
+        border: none;
+        background: none;
+      }
+      :focus-visible {
+        outline: 3px solid var(--red);
+        outline-offset: 3px;
+      }
+      aside {
+        position: fixed;
+        inset: 0 auto 0 0;
+        z-index: 5;
+        width: var(--rail);
+        padding: 37px 22px 24px 27px;
+        border-right: 1px solid var(--line);
+        background: var(--paper);
+        display: flex;
+        flex-direction: column;
+        overflow: auto;
+      }
+      .logo {
+        color: var(--ink);
+        font: 600 21px/1.4 var(--serif);
+        text-decoration: none;
+      }
+      aside small,
+      .legend,
+      figcaption,
+      footer,
+      .meta,
+      .kicker,
+      .fine,
+      aside {
+        color: var(--soft);
+        font-size: 14px;
+      }
+      aside nav {
+        margin: 48px 0 40px;
+      }
+      aside nav a {
+        color: inherit;
+        display: block;
+        text-decoration: none;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      nav a[aria-current] {
+        color: var(--red);
+        font-weight: 600;
+      }
+      aside nav a:first-child {
+        border-top: 1px solid var(--line);
+      }
+      aside footer {
+        margin-top: auto;
+      }
+      aside footer a {
+        display: block;
+        margin: 8px 0;
+      }
+      #menu {
+        position: fixed;
+        top: 36px;
+        left: calc(var(--rail) - 47px);
+        background: var(--paper);
+        height: 32px;
+        width: 32px;
+        z-index: 6;
+        border-radius: 4px;
+      }
+      #menu svg {
+        width: 22px;
+        height: 22px;
+        vertical-align: middle;
+        stroke: var(--ink);
+        stroke-width: 1.6;
+      }
+      .compact aside {
+        display: none;
+      }
+      .compact #menu {
+        left: 14px;
+        top: 12px;
+        border: 1px solid var(--line);
+      }
+      main {
+        margin-left: var(--rail);
+        padding: 32px clamp(22px, 4vw, 80px) 90px;
+      }
+      .compact main {
+        margin-left: 0;
+      }
+      article {
+        max-width: 1110px;
+        margin: auto;
+      }
+      h1,
+      h2,
+      h3,
+      summary {
+        font-family: var(--serif);
+        line-height: 1.35;
+        font-weight: 600;
+      }
+      h1 {
+        font-size: 48px;
+        letter-spacing: 0.01em;
+        margin: 15px 0 12px;
+      }
+      h1 span,
+      figcaption a {
+        white-space: nowrap;
+      }
+      h2,
+      summary {
+        font-size: 26px;
+      }
+      h3 {
+        font-size: 21px;
+        margin: 14px 0 6px;
+      }
+      p {
+        max-width: 42em;
+        margin: 8px 0 17px;
+      }
+      .meta,
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .meta {
+        letter-spacing: 0.06em;
+      }
+      .meta span:first-child {
+        color: var(--red);
+        font-weight: 600;
+      }
+      details {
+        border-top: 1px solid var(--line);
+        margin-top: 30px;
+        scroll-margin-top: 10px;
+      }
+      details[open] {
+        padding-bottom: 1px;
+      }
+      details:not([open]) + details {
+        margin-top: 0;
+      }
+      summary {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding: 18px 0;
+        list-style: none;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      summary span,
+      .kicker {
+        color: var(--red);
+        font:
+          600 14px/1.5 'PingFang SC',
+          sans-serif;
+        letter-spacing: 0.05em;
+      }
+      summary:after {
+        content: '＋';
+        margin-left: auto;
+        color: var(--soft);
+        font: 20px sans-serif;
+      }
+      details[open] > summary:after {
+        content: '−';
+      }
+      #room {
+        margin-top: 21px;
+      }
+      #room summary {
+        font-size: 22px;
+        padding: 13px 0;
+      }
+      figure {
+        margin: 0;
+      }
+      figcaption {
+        margin: 8px 0 14px;
+      }
+      .map {
+        position: relative;
+      }
+      .map img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .pin {
+        position: absolute;
+        transform: translate(-50%, -50%);
+        font:
+          600 14px/1.35 'PingFang SC',
+          sans-serif;
+        white-space: nowrap;
+        color: var(--ink);
+        padding: 5px 10px 5px 7px;
+        background: rgba(245, 246, 249, 0.96);
+        box-shadow: 0 1px 6px #24263336;
+        border: 1px solid var(--paper);
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .pin b {
+        display: inline-grid;
+        place-items: center;
+        width: 22px;
+        height: 22px;
+        line-height: 1;
+        background: var(--ink);
+        font-size: 12px;
+        color: var(--paper);
+        border-radius: 50%;
+      }
+      .pin:hover,
+      .pin[aria-pressed='true'] {
+        background: var(--red);
+        color: var(--paper);
+      }
+      .pin[aria-pressed='true'] b,
+      .pin:hover b {
+        background: var(--paper);
+        color: var(--red);
+      }
+      .note {
+        display: grid;
+        grid-template-columns: 1fr 3.6fr;
+        gap: 22px;
+        align-items: start;
+        padding: 15px 0 12px;
+      }
+      .note h3,
+      .note p {
+        margin: 0;
+      }
+      .note span {
+        display: block;
+      }
+      .tabs {
+        display: flex;
+        gap: 0;
+        flex-wrap: wrap;
+        margin: 12px 0 18px;
+        border-bottom: 1px solid var(--line);
+      }
+      .tabs button {
+        font-size: 16px;
+        border-bottom: 3px solid transparent;
+        padding: 9px 15px;
+        text-align: left;
+      }
+      .tabs button[aria-pressed='true'] {
+        color: var(--red);
+        border-bottom-color: var(--red);
+        font-weight: 600;
+      }
+      .tabs button:hover {
+        background: #bdc1cd33;
+      }
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 0;
+        margin: 10px 0 18px;
+      }
+      .steps button {
+        border-top: 2px solid var(--line);
+        text-align: left;
+        padding: 10px 2px 8px;
+        font-size: 16px;
+      }
+      .steps b {
+        display: block;
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        font-weight: 400;
+        color: var(--soft);
+      }
+      .steps button[aria-pressed='true'] {
+        border-color: var(--red);
+        color: var(--red);
+        font-weight: 600;
+      }
+      .steps button[aria-pressed='true'] b {
+        color: var(--red);
+      }
+      .caption {
+        padding-left: 16px;
+        border-left: 3px solid var(--red);
+        margin: 12px 0 20px;
+      }
+      .caption p {
+        margin: 4px 0;
+      }
+      #tripTitle {
+        margin: 1px 0 7px;
+      }
+      .tools {
+        display: flex;
+        gap: 10px;
+      }
+      .tools button,
+      .reset {
+        font-size: 14px;
+        border: 1px solid var(--line);
+        border-radius: 5px;
+        padding: 5px 12px;
+      }
+      button:disabled {
+        opacity: 0.42;
+        cursor: default;
+      }
+      .tools button:hover:not(:disabled),
+      .reset:hover {
+        border-color: var(--red);
+      }
+      .tools button:last-child {
+        background: var(--ink);
+        color: var(--paper);
+      }
+      #tripTitle,
+      .tools {
+        max-width: 100%;
+      }
+      .split {
+        display: grid;
+        grid-template-columns: minmax(0, 1.23fr) minmax(252px, 1fr);
+        gap: 3.3%;
+        align-items: start;
+      }
+      #plan {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      #plan text {
+        font:
+          600 23px 'PingFang SC',
+          sans-serif;
+        fill: var(--ink);
+      }
+      #plan .label {
+        font-size: 18px;
+        font-weight: 400;
+        fill: var(--soft);
+      }
+      #plan rect {
+        fill: none;
+        stroke: var(--line);
+        stroke-width: 1.5;
+      }
+      #plan .furniture rect {
+        fill: #bdc1cd33;
+        rx: 6;
+      }
+      #plan path {
+        fill: none;
+        stroke: var(--red);
+        stroke-width: 4;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      #plan path.spare {
+        stroke: var(--soft);
+        stroke-dasharray: 10 9;
+      }
+      #plan circle {
+        fill: var(--paper);
+        stroke: var(--ink);
+        stroke-width: 3;
+      }
+      .sliders {
+        margin-top: 3px;
+      }
+      label {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+      }
+      output {
+        font-weight: 600;
+        color: var(--red);
+      }
+      input[type='range'] {
+        width: 100%;
+        margin: 8px 0 15px;
+        padding: 0;
+      }
+      .result {
+        font-size: 16px;
+        margin-top: 12px;
+        border-top: 1px solid var(--line);
+        padding-top: 10px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 16px;
+        line-height: 1.7;
+        margin: 12px 0 20px;
+      }
+      td,
+      th {
+        text-align: left;
+        vertical-align: top;
+        border-bottom: 1px solid var(--line);
+        padding: 11px 12px 11px 0;
+      }
+      th {
+        font-weight: 600;
+        color: var(--soft);
+      }
+      td:first-child {
+        min-width: 6em;
+        font-weight: 500;
+      }
+      #math td:not(:first-child),
+      #math th:not(:first-child) {
+        text-align: right;
+      }
+      ol {
+        padding-left: 1.3em;
+      }
+      li {
+        margin: 9px 0;
+        max-width: 42em;
+      }
+      #refs a {
+        display: inline-block;
+        margin: 4px 12px 4px 0;
+      }
+      main footer {
+        border-top: 1px solid var(--line);
+        padding: 16px 0;
+        margin-top: 30px;
+      }
+      @media (max-width: 1160px) {
+        :root {
+          --rail: 192px;
+        }
+        aside {
+          padding: 36px 16px 22px 20px;
+        }
+        .logo {
+          font-size: 19px;
+        }
+        .pin {
+          font-size: 13px;
+          padding: 3px 8px 3px 4px;
+        }
+        .split {
+          grid-template-columns: 1.25fr 1fr;
+        }
+      }
+      @media (max-width: 950px) {
+        aside {
+          box-shadow: 0 0 0 100vw #24263344;
+          width: 235px;
+          padding-top: 52px;
+        }
+        #menu,
+        .compact #menu {
+          left: 10px;
+          top: 10px;
+          border: 1px solid var(--line);
+        }
+        main {
+          margin: 0;
+          padding: 45px 4.5% 60px;
+        }
+        .pin {
+          font-size: 12px;
+        }
+        details {
+          scroll-margin-top: 40px;
+        }
+        .note {
+          grid-template-columns: 1fr 3fr;
+        }
+      }
+      @media (max-width: 730px) {
+        h1 {
+          font-size: 32px;
+        }
+        h2,
+        summary,
+        #room summary {
+          font-size: 22px;
+          gap: 10px;
+        }
+        body {
+          font-size: 16px;
+        }
+        .meta {
+          font-size: 12px;
+        }
+        .pin span {
+          display: none;
+        }
+        .pin,
+        .pin b {
+          width: 28px;
+          height: 28px;
+          padding: 0;
+          border-radius: 50%;
+        }
+        .pin[aria-pressed='true'] b {
+          color: var(--paper);
+          background: var(--red);
+        }
+        .pin b {
+          font-size: 13px;
+        }
+        .note,
+        .split {
+          display: block;
+        }
+        .note p {
+          margin-top: 7px;
+        }
+        .steps {
+          grid-template-columns: repeat(4, 1fr);
+        }
+        .steps button,
+        .tabs button {
+          font-size: 15px;
+        }
+        .tabs button {
+          padding: 8px;
+        }
+        .tabs {
+          margin-top: 8px;
+        }
+        td,
+        th,
+        #math td {
+          font-size: 14px;
+          padding: 6px 5px 6px 0;
+        }
+        td:first-child {
+          min-width: 4.5em;
+        }
+        .wide {
+          overflow: auto;
+        }
+        .sliders {
+          margin: 18px 0;
+        }
+        #plan text {
+          font-size: 25px;
+        }
+        .note {
+          padding-top: 9px;
+        }
+        #math table {
+          line-height: 1.4;
+        }
+        .meta {
+          letter-spacing: 0;
+        }
+      }
+      @media print {
+        aside,
+        #menu,
+        .tools,
+        .reset {
+          display: none;
+        }
+        main {
+          margin: 0;
+          padding: 0;
+        }
+        figure,
+        table,
+        .caption,
+        .split {
+          break-inside: avoid;
+        }
+        details {
+          break-before: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <button id="menu" aria-label="切换目录" aria-expanded="true" aria-controls="toc">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M3 5h18M3 12h18M3 19h18" /></svg>
+    </button>
+    <aside id="toc">
+      <a class="logo" href="../../../README.md">LabBench-HL</a><small>全自动化实验室</small>
+      <nav aria-label="章节">
+        <a href="#room">01　整室与分区</a><a href="#job">02　一张工单</a><a href="#choices">03　方案取舍</a
+        ><a href="#budget">04　空间与往返</a><a href="#now">05　研究顺序</a><a href="#refs">06　依据与原件</a>
+      </nav>
+      <button class="reset" id="expand">收起全部</button>
+      <footer>
+        研究规划　/　01<br />2027.01.01<a href="README.md">设计依据与验收</a
+        ><a href="../../../experiments/multilevel/island_v2/index.html">固定单臂岛 v2 ↗</a
+        ><a href="../../status/index.html">183 张仿真工单 ↗</a>
+      </footer>
+    </aside>
+    <main>
+      <article>
+        <header>
+          <div class="meta"><span>LABBENCH–HL　 /　 空间规划</span><span>概念方案　·　规格暂用</span></div>
+          <h1>让机械臂<span>带着工作台走</span></h1>
+          <p>
+            一台移动工作台连接多座柜子和仪器。到站锁定后，腕部相机核对位置和物件。单件操作随车完成，批量布架、精密复称和混匀留给固定大台。
+          </p>
+        </header>
+        <details open id="room">
+          <summary><span>01</span>整间实验室怎样分工？</summary>
+          <figure>
+            <div class="map" id="photo">
+              <img
+                src="room-v1.png"
+                width="1672"
+                height="941"
+                alt="左侧是立体柜和洁净耗材，中央为带相机、单臂和工具槽的移动工作台，后方是大台，右侧分别布置仪器和回收区。"
+              />
+            </div>
+            <div id="zoneInfo" class="note" aria-live="polite">
+              <h3 id="zoneName">随行小台</h3>
+              <p id="zoneBody">点图中编号，查看各区职责和需要停止的条件。</p>
+            </div>
+            <figcaption>
+              图 1　点选图中编号查看分区。<a href="room-v1.png">查看无标注原图</a
+              >。本项目生成的概念渲染，未按比例绘制。相机、台面与设备外形只示意功能。
+            </figcaption>
+          </figure>
+        </details>
+        <details open id="job">
+          <summary><span>02</span>一张工单怎样把物件与结果配对？</summary>
+          <p>
+            J17
+            是核酸参考品盲样读数复核的设计例。当前只用空件、模拟液与虚构读数，考察能否区分交付偏差、读数偏差和身份错误。下方演示决策逻辑，并未驱动设备。
+          </p>
+          <div class="tabs" id="cases" role="group" aria-label="工单情形"></div>
+          <div id="steps" class="steps" role="group" aria-label="工单步骤"></div>
+          <div class="caption" aria-live="polite">
+            <h3 id="tripTitle"></h3>
+            <p id="tripBody"></p>
+            <p class="fine" id="tripProof"></p>
+          </div>
+          <div class="row">
+            <span id="progress" class="fine"></span>
+            <div class="tools"><button id="prev">上一步</button><button id="next">下一步</button></div>
+          </div>
+          <p class="fine">
+            <a href="README.md#experiment">科学问题与判据</a>　·　<a
+              href="../../integration/mobile/example.json"
+              >示例回执 JSON</a
+            >　·　<a href="../../integration/mobile/README.md">结果系统接口</a>
+          </p>
+        </details>
+        <details open id="choices">
+          <summary><span>03</span>何时要增加一只机械臂？</summary>
+          <div class="tabs" id="designs" role="group" aria-label="整室方案"></div>
+          <div id="choice" aria-live="polite"></div>
+          <p class="fine">
+            若等待来自仪器占用，应先看缓存和仪器容量。若每单大多时间都花在往返和停靠，再比较第二台车或固定短驳。<a
+              href="README.md#choose"
+              >查看比较条件</a
+            >
+          </p>
+        </details>
+        <details open id="budget">
+          <summary><span>04</span>减少往返能节省多少路程？</summary>
+          <p>
+            用一间假设的 8 × 6 m 房间试算。每单从 P 出发到 S 领件，经 W 和 D，再回 S 归还原件，最后回
+            P。整盒补给和封闭清退各走独立往返。可调订单量和补给间隔。
+          </p>
+          <div class="split">
+            <figure>
+              <svg
+                id="plan"
+                viewBox="0 0 650 500"
+                role="img"
+                aria-label="仓储在左侧，大台在上方，仪器在右侧。中央通道连接各停靠点。"
+              >
+                <rect x="5" y="5" width="640" height="480" />
+                <g class="furniture">
+                  <rect x="15" y="56" width="90" height="232" />
+                  <rect x="155" y="16" width="302" height="81" />
+                  <rect x="544" y="60" width="90" height="228" />
+                  <rect x="15" y="321" width="90" height="142" />
+                  <rect x="544" y="321" width="90" height="142" />
+                  <rect x="218" y="424" width="214" height="48" />
+                </g>
+                <g text-anchor="middle">
+                  <text x="60" y="161">S</text>
+                  <text x="60" y="192">库存</text>
+                  <text x="306" y="62">W　固定大台</text>
+                  <text x="589" y="161">D</text>
+                  <text x="589" y="192">仪器</text>
+                  <text x="60" y="374">K</text>
+                  <text x="60" y="405">洁净</text>
+                  <text x="589" y="374">R</text>
+                  <text x="589" y="405">回收</text>
+                  <text x="325" y="457">P　待机与检修</text>
+                </g>
+                <g id="lines"></g>
+                <text class="label" x="325" y="313" text-anchor="middle">中央通道　·　示意净空待核</text>
+              </svg>
+              <figcaption>
+                图
+                2　实线为主工单，虚线为补给与清退。按停靠点的直角距离累计，重合路段按实际往返计次。矩形为功能区符号，未校核转弯或人行净距。
+              </figcaption>
+            </figure>
+            <div class="sliders">
+              <label for="n">计划工单数 <output id="on"></output></label
+              ><input id="n" type="range" min="1" max="48" value="12" />
+              <label for="b">每次补给可服务 <output id="ob"></output></label
+              ><input id="b" type="range" min="1" max="12" value="4" />
+              <label for="d">每次停靠 <output id="od"></output></label
+              ><input id="d" type="range" min="0" max="30" value="8" />
+              <label for="h">每柜层数 <output id="oh"></output></label
+              ><input id="h" type="range" min="2" max="10" value="5" />
+              <div class="row">
+                <span class="fine">假设输入，非测量值</span><button id="reset" class="reset">恢复示例</button>
+              </div>
+              <div id="storage" class="result"></div>
+            </div>
+          </div>
+          <div class="wide" id="math" aria-live="polite"></div>
+          <p class="fine">
+            计算假设每批一次补给、一次清退。平移速度 0.5
+            m/s，每次到达均计停靠。仅含路程和停靠，不含取放、转向、清理、充电、重试和仪器占用。不得据此推算实际产能。<a
+              href="README.md#size"
+              >坐标、单位与取舍</a
+            >
+          </p>
+        </details>
+        <details open id="now">
+          <summary><span>05</span>先验证哪几件事？</summary>
+          <p>现有证据来自分开的仿真任务。移动台要把一次观察、拿到的一件物品和最后一条结果连起来。</p>
+          <table>
+            <thead>
+              <tr>
+                <th>先后</th>
+                <th>已有证据</th>
+                <th>下一项验证</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>辨认</td>
+                <td>
+                  <a href="../../../experiments/t01_validation/r5/README.md#results">固定视角分拣</a>常规
+                  18/18，40% 遮挡 17/18
+                </td>
+                <td>停靠后核工位，腕相机读单件码。重码和文字冲突须拒绝</td>
+              </tr>
+              <tr>
+                <td>交接</td>
+                <td>
+                  <a href="../../../experiments/multilevel/island_v2/README.md#contact">固定岛 v2</a> 15 单 ×
+                  4 条件，60 条接触轨迹通过
+                </td>
+                <td>在货柜、大台和仪器间交接并取回同一空件，加入移位、重启和失锁</td>
+              </tr>
+              <tr>
+                <td>交付</td>
+                <td>
+                  <a href="../../../experiments/t03_water/v5/README.md#results">双头开发对照</a
+                  >可按已知物性选头
+                </td>
+                <td>整盒领用、退尖、独立复称，再用留出物性比较控制程序</td>
+              </tr>
+              <tr>
+                <td>归档</td>
+                <td><a href="../../status/README.md#orders">自组龙门</a>归还 85/86，指定停机 97/97</td>
+                <td>混匀与检测另判，外部结果只入账一次。整单仍待验证</td>
+              </tr>
+            </tbody>
+          </table>
+        </details>
+        <details open id="refs">
+          <summary><span>06</span>设计依据与原件</summary>
+          <p>
+            <a href="README.md">整室设计与来源</a><a href="../../t03/MOBILE.md">移液与耗材</a
+            ><a href="../../integration/mobile/README.md">数据接口</a><a href="sizing.js">路线试算源码</a
+            ><a href="room-v1.prompt.txt">渲染提示词</a><a href="../layout.html">固定布局初选</a
+            ><a href="../../ROADMAP.md">研究路线</a>
+          </p>
+        </details>
+        <footer>LabBench-HL　/　整室规划 v1　·　移动系统尚未完成整机仿真与实物验收</footer>
+      </article>
+    </main>
+    <script src="sizing.js"></script>
+    <script src="guide.js"></script>
+  </body>
+</html>

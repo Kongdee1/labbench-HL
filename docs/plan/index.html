@@ -108,14 +108,16 @@ summary span{width:30px}
 <a href="#next"><span>05</span>近期交付</a>
 <a href="#sources">文档与依据</a>
 </nav>
-<div class="small">规划版本　2026.12.31<br>当前范围　仿真研究</div>
+<div class="small">规划版本　2027.01.01<br>当前范围　仿真研究</div>
 </aside>
 <main id="overview"><article>
 <header>
-<div class="meta"><span>LabBench-HL　/　系统规划</span><span>2026.12.31</span></div>
-<h1>从单盒搬运<span>到自动化实验室</span></h1>
+<div class="meta"><span>LabBench-HL　/　系统规划</span><span>2027.01.01</span></div>
+<h1>从整室规划<span>到单件验证</span></h1>
+<p><a href="../architecture/mobile/index.html">打开移动工作台与整室交互总图</a>　·　<a href="../architecture/mobile/README.md#next">近期验收顺序</a></p>
+<figure><a href="../architecture/mobile/index.html"><img src="../architecture/mobile/room-v1.png" style="display:block;width:100%;height:auto" alt="一台移动工作台连接储存柜、大台、仪器与回收区"></a><figcaption>整室概念图，未按比例绘制。点击查看分区、工单和往返试算。下文保留单件到多层的验证顺序。</figcaption></figure>
 <p>长期目标是让机器人接手从收货、备料到结果归档与清场的日常工作。第一台样机建议从一只空盒开始。先检验程序能否送对、放稳、取回，再用同一套部件比较仿真与实物。</p>
-<p class="small">含单盒往返在内，6 个分项已有冻结验证，5 个通过仿真验收。尚无整项通过最终评估的记录。　<a href="../ROADMAP.md#scores">查看各分项门槛与证据</a></p>
+<p class="small">含单盒往返在内，<a href="../ROADMAP.md#scores">原装配 6 个冻结分项</a>中有 5 个通过仿真验收。<a href="../status/README.md#orders">自组龙门的 9 个分项</a>另列，重叠能力不累加。尚无整项通过最终评估的记录。</p>
 </header>
 <details open id="layout">
 <summary><span>01</span>先把哪段交接做可靠？</summary>
@@ -232,9 +234,9 @@ summary span{width:30px}
 <details open id="next">
 <summary><span>05</span>下一轮先交付哪三份记录？</summary>
 <ol>
-<li><b>独立评估者</b>核对方销贴壁记录，登记<a href="../HL_COMPARISON.md#study">T02 三组仿真对照</a>，单列最差组和违规。</li>
-<li><b>机械与控制负责人</b>填写首台装配表，提交三座布局和实物能提供的信号清单，审查单盒测试。</li>
-<li><b>设备与计量负责人</b>交付模拟收件站的失联回放及 T03 整站判分草案，核对重复动作和误放行。</li>
+<li><b>系统与机械负责人</b>提交柜口、大台和仪器入口图，标出通道与检修空间，按同一批高峰工单比较移动台和固定短驳。</li>
+<li><b>视觉与评估负责人</b>交付同一空件跨站核验与取回记录。另行复查方销贴壁，登记<a href="../HL_COMPARISON.md#study">T02 三组仿真对照</a>。</li>
+<li><b>设备与计量负责人</b>交付失联回放和<a href="../integration/mobile/README.md">归还与入账回执</a>，再提交<a href="../t03/MOBILE.md#study">移液整站判分草案</a>，核对重复动作和误放行。</li>
 </ol>
 <p>单盒任务的<a href="../../experiments/dry_handoff/v1/CONTROLS.md">原始对照</a>因协议错误淘汰，兼容性补测只供诊断。仿真达标后另行评审实物安全与授权。<a href="../../TODO.md#first">打开待办清单</a></p>
 </details>
