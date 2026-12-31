@@ -1,0 +1,91 @@
+[
+  {
+    "group": "water",
+    "seed": 621468965,
+    "mode": "normal",
+    "dt": 0.002,
+    "seconds": 416.6281,
+    "stop": "",
+    "closed": true,
+    "history": [
+      "B621468965-0",
+      "B621468965-1",
+      "B621468965-2"
+    ],
+    "audit": [],
+    "ok": true,
+    "challenge_mg": 0
+  },
+  {
+    "group": "water",
+    "seed": 1206367798,
+    "mode": "trace",
+    "dt": 0.002,
+    "seconds": 432.21345,
+    "stop": "",
+    "closed": true,
+    "history": [
+      "B1206367798-0",
+      "B1206367798-1",
+      "B1206367798-2"
+    ],
+    "audit": [],
+    "ok": true,
+    "challenge_mg": 0.003
+  },
+  {
+    "group": "water",
+    "seed": 1722814461,
+    "mode": "trace",
+    "dt": 0.002,
+    "seconds": 435.50423,
+    "stop": "",
+    "closed": true,
+    "history": [
+      "B1722814461-0",
+      "B1722814461-1",
+      "B1722814461-2"
+    ],
+    "audit": [],
+    "ok": true,
+    "challenge_mg": 0.04
+  },
+  {
+    "group": "water",
+    "seed": 2236984,
+    "mode": "persistent",
+    "dt": 0.002,
+    "seconds": 208.85593,
+    "stop": "screen",
+    "closed": false,
+    "history": [
+      "B2236984-0"
+    ],
+    "ok": true,
+    "challenge_mg": 0.003
+  },
+  {
+    "group": "water",
+    "seed": 693661207,
+    "mode": "certificate",
+    "dt": 0.002,
+    "seconds": 59.378,
+    "stop": "screen",
+    "closed": false,
+    "history": [],
+    "ok": true,
+    "challenge_mg": 0
+  },
+  {
+    "group": "water",
+    "seed": 1705521200,
+    "mode": "sensor",
+    "dt": 0.002,
+    "seconds": 59.378,
+    "stop": "screen",
+    "closed": false,
+    "history": [],
+    "ok": true,
+    "challenge_mg": 0
+  }
+]
