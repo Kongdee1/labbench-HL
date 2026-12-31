@@ -29,9 +29,13 @@ def mean(seq, axis):
 
 
 def run(cue):
-    rest = yield from readings(Action(z=0.039), 48)
-    zero = [mean(rest[-18:], i) for i in (0, 1)]
-    noisy = any(abs(s.forces_n[0]) + abs(s.forces_n[1]) > 0.001 for s in rest[-18:])
+    rest = (yield from readings(Action(z=0.039), 72))[-42:]
+    zero = [mean(rest, i) for i in (0, 1)]
+    # Compare the difference of two means against its estimated uncertainty.
+    variance = sum((s.forces_n[i] - zero[i]) ** 2 for s in rest for i in (0, 1)) / (
+        2 * (len(rest) - 1)
+    )
+    threshold = max(0.001, 2.45 * math.sqrt(variance * (1 / len(rest) + 1 / 30)))
     planned = iter(plan())
     fix = None
     for _ in range(25):
@@ -47,16 +51,12 @@ def run(cue):
                 if s.joints_m[2] - z > 0.0008 or abs(s.forces_n[2]) > 1.5:
                     break
             else:
-                samples = yield from readings(Action(x, y, z), 18)
+                samples = yield from readings(Action(x, y, z), 33)
 
         s = samples[-1]
         side = [mean(samples[3:], i) - zero[i] for i in (0, 1)]
         lateral = max(map(abs, side))
-        if (
-            z == 0.011
-            and s.joints_m[2] < 0.012
-            and lateral < (0.055 if noisy else 0.001)
-        ):
+        if z == 0.011 and s.joints_m[2] < 0.012 and lateral < threshold:
             yield from moves(Action(x, y, 0.052), 23)
             return
 
@@ -67,7 +67,7 @@ def run(cue):
         ):
 
             def relief(f, k):
-                if abs(f) < max(0.24 * lateral, 0.04 if noisy else 0.0005):
+                if abs(f) < max(0.24 * lateral, 0.75 * threshold):
                     return 0.0
                 return math.copysign(min(0.00135, abs(f) / k + 0.00043), f)
 
