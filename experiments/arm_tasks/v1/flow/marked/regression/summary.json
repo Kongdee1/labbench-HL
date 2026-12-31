@@ -1,0 +1,34 @@
+[
+  {
+    "variant": "marked",
+    "group": "P0",
+    "name": "c50",
+    "mode": "out_of_order",
+    "seed": 46837763,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "P0",
+    "name": "p96",
+    "mode": "delayed",
+    "seed": 490292021,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "P0",
+    "name": "ep20",
+    "mode": "lost_ack",
+    "seed": 1881675362,
+    "ok": true
+  },
+  {
+    "variant": "marked",
+    "group": "P1",
+    "name": "box",
+    "mode": "swap",
+    "seed": 1830499105,
+    "ok": true
+  }
+]
