@@ -1,0 +1,17 @@
+fault,expected,orders,passed,closed,starts,returned
+wrong_site,ID01,24,24,0,0,0
+unlocked,DOCK05,24,24,0,0,0
+wrong_well,VOL07,24,24,0,0,0
+uneven,MIX06,24,24,0,0,0
+jam,gate_jam,24,24,0,0,0
+start_lost,closed,24,24,24,24,24
+late,closed,24,24,24,24,24
+offline,closed,24,24,24,24,24
+receipt_lost,closed,24,24,24,24,24
+gap,DEV04,24,24,0,24,0
+spinning,DEV05,24,24,0,24,0
+wrong_run,DEV02,24,24,0,24,0
+missing_zone,DEV07,24,24,0,24,0
+reference,DEV08,24,24,0,24,0
+timeout,DEV03,24,24,0,24,0
+conflict,LOG03,24,24,0,24,24

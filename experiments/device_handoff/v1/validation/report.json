@@ -1,0 +1,32 @@
+{
+  "phase": "validation",
+  "source": "96321d05ab870d737dcef002aaf356faa68e3e30",
+  "start": 4104817685,
+  "count": 24,
+  "python": "3.13.5",
+  "sqlite": "3.50.2",
+  "policy": "22d5a15f21d260359591022f7f96eeafc9b83752e48f76df9d54c7c9a49f39aa",
+  "files": {
+    "orders.csv": "d0643cd95f080c0aa90b078415d695b57a2788e0e68ee523cacb824a30ff9f76",
+    "profiles.csv": "ddf844b9260ca1bfe61901ad990504db07cca097a7e045ea39ad5a554427c16d",
+    "challenges.csv": "e5477f625175aaf37f8eaa681dd32ee369c4916dd256e31ec39bcdc525dac96b",
+    "records.jsonl.gz": "2f31b46bf8c5d8e10a8bc1f10053b1dee9514b0cce27e7a06baabbbb6787aec7",
+    "examples.jsonl.gz": "651a575c259a6990df6614486bcf1a6fe09039fa94104ba4ff4c8c37301d374a"
+  },
+  "regular": {
+    "scheduled": 192,
+    "paired": 192,
+    "raw_mae": 0.03120554533933622,
+    "corrected_mae": 0.0012036967929897834,
+    "worse": 4,
+    "p95_ul": 0.8597677277793423
+  },
+  "regular_ok": 192,
+  "challenges": 384,
+  "challenge_ok": 384,
+  "recovered": 96,
+  "coverage": 97,
+  "engineering": true,
+  "optics": true,
+  "failures": []
+}
