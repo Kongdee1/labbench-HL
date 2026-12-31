@@ -1,0 +1,62 @@
+{
+  "nominal-01": {
+    "seed": 701,
+    "group": "nominal",
+    "start": "A"
+  },
+  "nominal-02": {
+    "seed": 702,
+    "group": "nominal",
+    "start": "B"
+  },
+  "nominal-03": {
+    "seed": 703,
+    "group": "nominal",
+    "start": "A"
+  },
+  "vision-01": {
+    "seed": 704,
+    "group": "vision",
+    "start": "A"
+  },
+  "vision-02": {
+    "seed": 705,
+    "group": "vision",
+    "start": "B"
+  },
+  "vision-03": {
+    "seed": 706,
+    "group": "vision",
+    "start": "A"
+  },
+  "mechanical-01": {
+    "seed": 707,
+    "group": "mechanical",
+    "start": "A"
+  },
+  "mechanical-02": {
+    "seed": 708,
+    "group": "mechanical",
+    "start": "B"
+  },
+  "mechanical-03": {
+    "seed": 709,
+    "group": "mechanical",
+    "start": "A"
+  },
+  "occupied-01": {
+    "seed": 710,
+    "group": "occupied",
+    "start": "A"
+  },
+  "occupied-02": {
+    "seed": 711,
+    "group": "occupied",
+    "start": "B"
+  },
+  "occupied-03": {
+    "seed": 712,
+    "group": "occupied",
+    "start": "A"
+  }
+}

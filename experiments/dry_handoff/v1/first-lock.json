@@ -1,0 +1,32 @@
+{
+  "policies": [
+    "fixed",
+    "p1",
+    "p2",
+    "h0"
+  ],
+  "versions": {
+    "python": "3.13.5",
+    "numpy": "2.6.0",
+    "mujoco": "3.17.0",
+    "pillow": "13.0.0",
+    "system": "macOS-26.5.2-arm64-arm-64bit-Mach-O"
+  },
+  "hashes": {
+    "experiments/dry_handoff/v1/run.py": "5f9e4ed315913f3d463bd5a86bb6f5d4ff717deb96633a41e7c3a13491161da6",
+    "experiments/dry_handoff/v1/trial.py": "40ee2bafe20c26299bc3c0e37a0ff1521c202c4728035fd95cbeec029b0183c1",
+    "experiments/dry_handoff/v1/judge.py": "efaa93fe5a36642d92848a1c6b8e9a6e9d0f8171e3346d34b645da1db4e4951e",
+    "experiments/dry_handoff/v1/physics.py": "90823f423b09d16c661585e07a30e6bfd51b864fdbf458a051d96867f43fdd14",
+    "experiments/dry_handoff/v1/worker.py": "f1d40d2e75a2e859822827e819baf10e9bc1c5a97e7e2aa90fa630ea3db04b55",
+    "experiments/dry_handoff/v1/isolation.py": "c1e9c44b6ae56cd3c07844dba9aa98a368cd8794cd89b4f7235cb059761f6dcf",
+    "benchmark/worker.py": "48adf313085592c3f9f35d70c485e5937873f405ed5eaff40f5d6181b9533969",
+    "benchmark/isolation.py": "900491dca6c8949c046e9c118ecfc7fb86d45648782bd88d5fe977c26558027e",
+    "labbench/api.py": "da9a321eecb9169cb317d49058f9705a6648a8c609ca64f024a49129e2d46cb4",
+    "experiments/dry_handoff/v1/PROTOCOL.md": "340a3126c80d46ce4ea7cb65fe54e607af849d150815694b305c301f030f53a8",
+    "experiments/dry_handoff/v1/TASK.md": "fb5e1b8d6946a0d72f3d242e0694323a4ef727087363245ea07c11346e3529e4",
+    "policies/dry_handoff/fixed.py": "35622549c1f75f14e6c10c3c2720f20d7cca8897850aba1263b5eccce703b123",
+    "policies/dry_handoff/p1.py": "a638e2ac1cced5a0a37ec223536b2afa72d1f3c3876e70301de4daa720e41b29",
+    "policies/dry_handoff/p2.py": "79af210be6c99617612f5884c02c6652949611e7ce9fd757aeb5cc4dcc0fd6aa",
+    "policies/dry_handoff/h0.py": "0acd3abf4a73a70b036dddcb58f4a8b7612b2b86b3e16a5a4df9c8adc56bc8c1"
+  }
+}
