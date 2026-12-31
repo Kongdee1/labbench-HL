@@ -136,7 +136,9 @@ def execute(group, seed, mode, dt=0.002):
             stage = "place"
             leg = arm.leg(index, False)
             event("place", leg["to_s"] - leg["from_s"], leg=leg)
-            tare = meter.packets(cup, seed + index, h.TARE, 0, fault)
+            tare = meter.packets(
+                cup, seed + index, h.TARE, 0, fault if fault == "contact" else "normal"
+            )
             event("tare", 1.2, policy.empty(cup, tare, h.TARE), packets=tare)
             opened = instruments.lid(seed + index, True, 0, fault == "jam")
             event(

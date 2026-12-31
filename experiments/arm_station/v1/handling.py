@@ -22,7 +22,7 @@ RADIUS = 19
 AREA = np.pi * RADIUS**2
 DEPTH = 56  # usable cylindrical height from bottom to underside of closed cover
 OPEN = 62
-CLOSE = 40
+CLOSE = 41
 
 
 def cell(seed, dt):
@@ -71,6 +71,8 @@ def trajectory(i, loaded, dt):
         move("above", src, 373),
         move("approach", src, src[2] + 14),
         move("grip", src, src[2] + 14, True),
+        # Clear the seat with a dedicated low-travel lift, then accelerate for transit.
+        move("lift", src, src[2] + 30, True),
         move("lift", src, 373, True),
         move("carry", dst, 373, True),
         move("lower", dst, dst[2] + 14.25, True),
