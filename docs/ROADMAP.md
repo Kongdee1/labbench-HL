@@ -1,10 +1,10 @@
 # LabBench-HL 路线图与阶段验收
 
-当前优先推进 [T03 自适应固液称量与交付](t03/README.md)。[六周研究预案](t03/README.md#s10) 从固定接收端天平、烧杯和水的模拟交付开始。
+截至 2026-12-31，当前优先推进 [T03 自适应固液称量与交付](t03/README.md)。[六周研究预案](t03/README.md#s10) 从固定接收端天平、烧杯和水的模拟交付开始。
 
-M0 和 M1 交付可验证的工作台。在[偏心抓取诊断](../experiments/grip_check/README.md)之后，T01-dev-1 已提供[独立评分及回放](../benchmark/README.md)，并启动[公开开发搜索](../discovery/README.md)。正式评估前仍需独立评审和匹配预算的基线。后续阶段按验收结果推进，尚未承诺日历日期。
+M0 和 M1 交付可验证的工作台。在[偏心抓取诊断](../experiments/grip_check/README.md)之后，T01-dev-1 已提供[独立评分及回放](../benchmark/README.md)，并完成[第五轮开发搜索](../experiments/t01_dev/2026-12-31-r5.md)。正式评估前仍需独立评审和匹配预算的基线。后续阶段按验收结果推进，尚未承诺日历日期。
 
-[阶段验收](#milestones) · [任务范围](#tasks) · [来源](#sources)
+[当前待办](../TODO.md) · [阶段验收](#milestones) · [任务范围](#tasks) · [接触分支](#contact) · [来源](#sources)
 
 <a id="milestones"></a>
 
@@ -24,14 +24,35 @@ M0 和 M1 交付可验证的工作台。在[偏心抓取诊断](../experiments/g
 
 | 编号 | 任务 | 当前范围 |
 |---|---|---|
-| T01 | 抓取、分拣与放置 | 已完成开发搜索与[独立视觉验证](../experiments/t01_validation/README.md)，尚未做最终评估 |
-| T02 | 精密插入与对接 | 规划 |
-| T03 | 自适应固液称量与交付 | [双路称量仿真](../experiments/t03_water/v3/README.md)可拦截已测单路偏置。两路同向偏高仍会误判，下一步验证独立液位参照 |
-| T04 | 混合与搅拌 | 规划 |
-| T05 | 铰接物体操作 | 规划 |
-| T06 | 实验室重配置 | 规划 |
-| T07 | 浓度构建 | 规划 |
-| T08 | 自主实验 | 规划 |
+| T01 | 抓取、分拣与放置 | [第三轮](../experiments/t01_validation/README.md)有独立视觉验证。[第五轮补充 v1](../experiments/t01_dev/r5/clean/selection.json)已冻结，仍需新样本验证 |
+| T02 | 精密插入与对接 | [接触分支](#contact)已测试方销对接。主线尚未合入 |
+| T03 | 自适应固液称量与交付 | [固定天平工作站](../experiments/t03_water/README.md)与[分配精度实验](../experiments/t03_precision/p4/README.md)分别验证。下一步统一交付判分，检验共同漂移 |
+| T04 | 混合与搅拌 | 规划。先定义混合程度如何观测、何时停止 |
+| T05 | 铰接物体操作 | [接触分支](#contact)已进行首轮翻盖机构几何检查。旋盖单独设计，尚未完成控制验收 |
+| T06 | 实验室重配置 | 规划。先定义工具换装、工位定位与重新标定 |
+| T07 | 浓度构建 | 规划。先约定净交付量、混合与浓度复核的接口 |
+| T08 | 自主实验 | 规划。先定义任务组合、资源调度和异常停止 |
+
+<a id="contact"></a>
+
+## 哪些机械研究保存在独立分支？
+
+本地分支 `labbench/grip-dock-v1` 在提交 `2bfa7fa` 时有以下记录。专项按各自的工装和判据测试，不能与 T01 双件分拣或 T03 整站合并计分。此处仅索引研究进度，主线没有合并分支代码。
+
+| 分支记录 | 当前证据 | 仍需核验 |
+|---|---|---|
+| v2 偏心抓取与方销对接 | 公开仿真分别完成 320/320 和 318/320 | 贴壁失败和连续缺图时的动作 |
+| v3 空管与孔板 | 6 种空件各 13 个仿真场景完成取放 | 夹持力实测、接触模型与步长敏感性 |
+| v4 开合盖方案 | 共用定位板，两种工具换装，首轮几何检查已归档 | 工具避让、保护面和安装误差。尚无实机结论 |
+
+在包含该分支的本地仓库中可用以下命令读取对应版本，无需切换工作区。只持有主线的副本可能没有这些 Git 对象。
+
+```sh
+git show 2bfa7fa:experiments/contact/v2/README.md
+git show 2bfa7fa:experiments/contact/v3/README.md
+git show 2bfa7fa:experiments/contact/v4/DESIGN.md
+git show 2bfa7fa:experiments/contact/v4/history/rev1.json
+```
 
 <a id="sources"></a>
 

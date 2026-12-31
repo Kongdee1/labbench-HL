@@ -1,8 +1,8 @@
 # LabBench-HL 文档目录
 
-当前研究从 T03 纯水称量仿真开始。这里收录研究设计、接口约定和原始资料。各轮运行数据与验收结论见[实验索引](../experiments/README.md)。
+从[一次完整交付](../README.md#watch)可以看到取放、对接和称量的关系。这里收录各项研究设计、接口约定和原始资料。各轮运行数据与验收结论见[实验索引](../experiments/README.md)。
 
-[任务指南](#tasks) · [规范与来源](#sources) · [返回项目首页](../README.md)
+[正在做的事](../TODO.md) · [任务指南](#tasks) · [规范与来源](#sources) · [返回项目首页](../README.md)
 
 <a id="tasks"></a>
 
@@ -10,8 +10,9 @@
 
 | 任务 | 设计与操作 | 实验记录 |
 |---|---|---|
-| T03 自适应固液称量 | [调研与方案](t03/README.md) · [离线交互报告](t03/index.html) · [研究假设](t03/README.md#s07) | [工作站版本](../experiments/t03_water/README.md) · [双路复核验收](../experiments/t03_water/v3/README.md) |
-| T01 抓取与分拣 | [工作台操作](t01/README.md) · [开发判据](BENCHMARK.md) · [验证协议](../validation/t01/README.md) | [开发搜索](../experiments/t01_dev/README.md) · [视觉验证](../experiments/t01_validation/README.md) |
+| T03 自适应固液称量 | [调研与方案](t03/README.md) · [离线交互报告](t03/index.html) · [研究假设](t03/README.md#s07) | [工作站版本](../experiments/t03_water/README.md) · [精度与故障复核](../experiments/t03_precision/p4/README.md) |
+| T01 抓取与分拣 | [工作台操作](t01/README.md) · [开发判据](BENCHMARK.md) · [验证协议](../validation/t01/README.md) | [第五轮开发](../experiments/t01_dev/2026-12-31-r5.md) · [第三轮视觉验证](../experiments/t01_validation/README.md) |
+| 抓取、T02 对接与 T05 翻盖 | [机械专项](ROADMAP.md#contact) | 独立分支记录，尚未合并 |
 
 <a id="sources"></a>
 

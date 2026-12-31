@@ -1,79 +1,95 @@
-# LabBench-HL · 自适应固液称量与交付
+# LabBench-HL · 实验室机器人的抓取、对接与称量
 
-LabBench-HL 研究怎样用实验反馈改进机器人控制程序。当前主项目 **T03 纯水称量工作站** 已在仿真中跑通取样、转移、分配、称量、补加、超量回吸和排废。接收烧杯预先放在固定天平上，粉末称量、实物操作和完整的 T03 自主程序搜索尚未完成。
+假设机器人要从指定来源取水，向指定烧杯交付 1,000 mg。它要找对容器、把杯子放稳、取水并分配，还要判断什么时候该补加、回吸或停机。换一台秤、换一个容器，原来的程序还能做对吗？
 
-[观看回放](#watch) · [安装与测试](#start) · [仓库目录](#docs) · [T01 工作台](#t01)
+LabBench-HL 用随机仿真研究这个问题。这里的启发式学习（HL）以可读的控制程序为模型。编程代理根据失败记录改进控制程序，运行时机器人只读取允许的传感器信号。程序冻结后，由独立评估者检查结果。各环节目前分开验证，尚未完成整站联调或实物实验。
+
+[场景](#watch) · [任务拆分](#tasks) · [当前进度](#now) · [待办清单](TODO.md) · [初始化](#start) · [目录说明](#docs)
 
 <a id="watch"></a>
+<a id="先看一次称量决策"></a>
 
-## 自适应称量与分配测试
+## 一次交付中，机器人为什么要停下来？
 
-**[最新五页报告](experiments/t03_precision/p4/output/pdf/T03-P4.pdf)** · [42 个逐帧回放](experiments/t03_precision/p4/index.html) · [T03-P4.1 程序、记录与复现](experiments/t03_precision/p4/README.md)
+![仿真工作站中，主秤与独立参照的读数冲突，机器人暂停调整](experiments/t03_water/v3/preview.png)
 
-T03-P4.1 在分配仿真中合格 24,998/25,000 次，五组单侧 99% 置信下界最低为 99.8320%。单个参考仪表偏高 0.3% 叠加工作仪表偏高 5 mg 时，两种时序分别拒绝 5,000/5,000 次。相关颗粒组视觉误拒 1/5,000 次。两台参考仪表一起偏高时仍有漏检。
+主秤显示 1,045 mg，独立参照显示 926 mg。按主秤回吸会让原本不足的水量更少。双路复核发现冲突，停止调整。图为[纯水工作站 v3 的完整画面](experiments/t03_water/v3/README.md#watch)。这一版已把烧杯预先放在天平上。
 
-### T03-P3
+[下载离线回放](experiments/t03_water/v3/water-station.html)，用支持 WebGL 2 的浏览器打开，点击“首轮判定”，切换“仅主秤”和“双路复核”观察差异。也可直接看[超量回吸视频](experiments/t03_water/v2/water-over.mp4)。
 
-**[五页报告](experiments/t03_precision/p3/output/pdf/T03-P3.pdf)** · [18 个计量回放](experiments/t03_precision/p3/index.html) · [T03-P3 源码、数据与复现](experiments/t03_precision/p3/README.md)
+<a id="tasks"></a>
 
-T03-P3 在分配仿真中合格 24,994/25,000 次，五组单侧 99% 置信下界最低为 99.7088%。加入高分辨率料面图和同批密度标定后，三路仪表出料后同时偏高 +5、+10 mg 时各拒绝 5,000/5,000 次。标定本身失准时仍可能误放行。
+## 从空容器到完成交付，任务怎样拆分？
 
-### T03-P2.1
+| 操作环节 | 机器人要做什么 | 怎样判断做对了 |
+|---|---|---|
+| T01 抓取与分拣 | 识别目标、夹取、搬运和释放 | 抓起正确物体，在指定槽内释放并持续放稳 |
+| T02 精密对接 | 对准工装，修正偏心和角度误差 | 到达规定位置，能识别贴壁和卡住 |
+| T05 开合盖 | 区分翻盖和旋盖，选择相应工具 | 先核对行程、避让和接触边界，再验证动作 |
+| T03 取样与分配 | 核对来源与接收器，取样、转移、分配、排余 | 交付记录能区分入杯、在途、残留和损失 |
+| T03 称量与复核 | 等待读数稳定，按证据调整或停止 | 除了检查净质量，还要识别错杯、假重和仪表漂移 |
 
-**[五页报告](experiments/t03_precision/p2/output/pdf/T03-P2.pdf)** · [双画面回放与故障对照](experiments/t03_precision/p2/index.html) · [T03-P2.1 源码、数据与复现](experiments/t03_precision/p2/README.md)
+这是目标流程。开合盖只适用于相应容器。混合、工位重配置、浓度构建和自主实验的规划见 [T01–T08 路线图](docs/ROADMAP.md#tasks)。
 
-T03-P2.1 在分配仿真中通过 24,998/25,000 次，间歇颗粒组的单侧 99% 下界为 99.8320%。三路仪表出料后同偏 +120 mg 时，杯侧视觉拒绝了全部 5,000 次。迟发的 +5 和 +10 mg 偏差仍会漏检。
+<a id="now"></a>
 
-### T03-P1
+## 目前在做什么？
 
-**[五页研究报告](experiments/t03_precision/output/pdf/T03-P1.pdf)** · [交互报告与 14 个读表回放](experiments/t03_precision/index.html) · [源码、数据和复现说明](experiments/t03_precision/README.md)
+截至 2026-12-31，主线是 T03 称量与交付。工作站在扩展接收容器和模拟材料，计量实验在检查多台仪表同时失准的情况。机械专项和视觉分拣分别验证机器人能否摆好容器、选对目标。
 
-独立的 T03-P1 分配仿真覆盖水样和惰性颗粒。2,830 B 的程序按合成 RGB 仪表读数调整给料，在 ±0.2% 容差下合格 24,966/25,000 次。间歇颗粒组的单侧 99% 下界为 98.9974%。该测试从已装料和去皮后开始，完整的纯水工作站见下方。
+| 工作方向 | 已有证据 | 接下来 |
+|---|---|---|
+| T03 工作站 | [v3](experiments/t03_water/v3/README.md) 在固定烧杯上串起取样、分配、称量、调整和排废 | 核验固液工作站原型在微量离心管（EP 管）和烧杯间切换的行为，补齐交付判分 |
+| T03 分配精度 | [P4.1](experiments/t03_precision/p4/README.md) 从工具已装料开始，正常条件下 25,000 次中有 24,998 次合格 | 检查两台参考仪表共同漂移时的误放行 |
+| T01 视觉分拣 | [第五轮补充实验](experiments/t01_dev/2026-12-31-r5.md) 无干扰开发场景完成 12/12，恢复第四轮全部 6 个历史失败条件 | 用新样本独立验证冻结的 v1 |
+| 抓取、对接和末端工具 | [独立分支记录](docs/ROADMAP.md#contact)包含方销对接、空管与孔板取放仿真和开合盖几何检查 | 复查贴壁失败和工具间隙。相关实现尚未并入主线 |
 
-## 先看一次称量决策
+**[按优先级查看待办与验收条件](TODO.md)** · [全部实验和版本](experiments/README.md) · [P4.1 五页报告](experiments/t03_precision/p4/output/pdf/T03-P4.pdf) · [42 个计量回放](experiments/t03_precision/p4/index.html) · [第五轮白带对比](experiments/t01_dev/r5/index.html)
 
-**[下载第三版离线回放](experiments/t03_water/v3/water-station.html)** · [查看第三轮验收](experiments/t03_water/v3/README.md) · [观看超量回吸视频](experiments/t03_water/v2/water-over.mp4) · [全部版本](experiments/t03_water/README.md)
+<a id="自适应称量与分配测试"></a>
+<a id="t03-p3"></a>
+<a id="t03-p21"></a>
+<a id="t03-p1"></a>
 
-在 GitHub 文件页下载 HTML，用支持 WebGL 2 的浏览器打开，无需安装 Python。选择“偏置造成假超量”，点击“首轮判定”，切换“仅主秤”和“双路复核”观察是否触发回吸。克隆仓库后也可直接打开 `experiments/t03_water/v3/water-station.html`。
-
-![主秤显示 1,045 mg，参照显示 926 mg，控制器停止调整](experiments/t03_water/v3/preview.png)
-
-图为[第三版回放](experiments/t03_water/v3/water-station.html)首轮判定的完整截图。两路相差 119 mg。双路复核能拦截本轮测试中的单路偏置，两路同时偏高仍会误判。详见[验证记录](experiments/t03_water/v3/validation.json)。
+早期计量实验包括[P1 给料精度](experiments/t03_precision/README.md) · [P2.1 间歇给料](experiments/t03_precision/p2/README.md) · [P3 毫克级偏差](experiments/t03_precision/p3/README.md)。
 
 <a id="start"></a>
 
-## 安装与测试
+## 如何初始化开发环境？
 
-在仓库根目录运行。以下组合已在 macOS arm64、Python 3.13.5 上验证。其他平台可省去 `-c configs/requirements-macos-arm64.txt`，依赖及图形环境需另行验证。
+在仓库根目录执行。已验证的环境为 macOS arm64 和 Python 3.13.5。使用 Git 克隆并保留历史，部分冻结策略需按提交取回源码。
 
 ```sh
 python3 -m venv .venv
 .venv/bin/python -m pip install -c configs/requirements-macos-arm64.txt -e '.[test]'
 .venv/bin/python -m pip check
+.venv/bin/python scripts/init_workspace.py
 .venv/bin/python -m pytest -q
 ```
 
+[初始化脚本](scripts/init_workspace.py)只补齐本地输出目录，可以重复执行。新建实验的命令和文件模板见[实验索引](experiments/README.md#new)。其他平台可省去 macOS 依赖约束，需自行验证图形环境。T01 的[策略进程隔离](benchmark/README.md)目前依赖 macOS。
+
 <a id="check"></a>
-
-只检查纯水模型可运行 `.venv/bin/python -m pytest -q tests/test_gravimetry.py tests/test_water_*.py`。[T03 数据与回放复现](experiments/t03_water/v3/README.md#sources)和 [T01 窗口与物理诊断](docs/t01/README.md#check)分别说明所需依赖。
-
-<a id="docs"></a>
-
-## 仓库目录
-
-| 想做什么 | 从这里开始 |
-|---|---|
-| 了解研究背景和进度 | [文档目录](docs/README.md) · [T03 研究方案](docs/t03/README.md) · [路线图](docs/ROADMAP.md) |
-| 查看仿真与控制 | [labbench](labbench/) · [质量账本](labbench/gravimetry.py) · [双路决策](labbench/water_gate.py) |
-| 查找版本、数据和实验报告 | [实验索引](experiments/README.md) · [本地输出约定](results/README.md) |
-| 复核 T01 搜索与验证 | [策略](policies/README.md) · [搜索](discovery/README.md) · [判分](benchmark/README.md) · [验证](validation/t01/README.md) |
-| 维护代码与环境 | [协作规则](AGENTS.md) · [安装配置](pyproject.toml) · [依赖约束](configs/requirements-macos-arm64.txt) · [测试](tests/) · [诊断脚本](scripts/) |
-
 <a id="t01"></a>
 <a id="keys"></a>
 
-## T01 抓取与分拣工作台
+### 如何单独运行一个任务？
 
-前期 T01 使用 XYZ 龙门和平行夹指验证接触、抓取与视觉分拣。安装后运行 `.venv/bin/labbench --seed 42` 可启动 T01 窗口。称量工作站请使用上方的 [T03 离线回放](#watch)。
+- **T01** 运行 `.venv/bin/labbench --seed 42` 启动窗口。参阅[键盘操作](docs/t01/README.md#keys)、[物理诊断](docs/t01/README.md#check)和[抓取记录](experiments/grip_check/README.md)。
+- **T03** 运行 `.venv/bin/python -m pytest -q tests/test_gravimetry.py tests/test_water_*.py` 检查纯水模型。查看[工作站回放](#watch)无需 Python。[工作站复现](experiments/t03_water/v3/README.md#sources)与[精度实验复现](experiments/t03_precision/p4/README.md#reproduce)分别说明所需依赖。
 
-[工作台操作指南](docs/t01/README.md) · [键盘操作](docs/t01/README.md#keys) · [抓取诊断](experiments/grip_check/README.md) · [视觉验证](experiments/t01_validation/README.md)
+<a id="docs"></a>
+
+## 文件放在哪里？
+
+| 目录 | 内容 |
+|---|---|
+| [docs/](docs/README.md) · [assets/](assets/) | 研究方案、接口规范、原始需求和公共图片 |
+| [labbench/](labbench/) · [configs/](configs/) | 仿真环境、传感器与动作接口、依赖约束 |
+| [policies/](policies/README.md) · [discovery/](discovery/README.md) | 授权策略、搜索程序和每轮开发计划 |
+| [benchmark/](benchmark/README.md) · [validation/](validation/) | 独立判分、隔离、回放与冻结策略验证 |
+| [tests/](tests/) · [scripts/](scripts/) | 自动测试、工作区初始化和诊断工具 |
+| [experiments/](experiments/README.md) | 按课题和版本归档的方案、结果、报告及回放 |
+| [results/](results/README.md) | 本机生成的运行数据，按基线、开发、验证和导出分开存放 |
+
+研究目标见[项目规范](docs/PROJECT_SPEC.md)。开始修改前先读[协作规则](AGENTS.md)及[评估边界](docs/BENCHMARK.md)。硬件操作须另行授权，详见[实物接入条件](docs/HARDWARE_SPEC.md#hardware)。
