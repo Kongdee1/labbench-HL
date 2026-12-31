@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>LabBench-HL · 水样称量工作站</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142f3f;--dim:#587181;--sea:#006f69;--paper:#f0f4f6;--line:#d7e1e6;--warn:#b64f16}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 "PingFang SC",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1720px;margin:auto;padding:0 2.8vw 12px}
+header,.row,.controls,.brand,.switch,.stage,.readout,.status{display:flex;align-items:center;gap:12px}
+header,.row{justify-content:space-between}
+header{min-height:80px;padding:12px 0}
+.logo{display:grid;place-items:center;width:36px;height:36px;background:var(--sea);color:white;border-radius:10px}
+.brand{font-size:20px;font-weight:650;letter-spacing:-.45px}
+h1{font-size:18px;font-weight:550;margin:0;padding-left:17px;border-left:1px solid #b9c7ce;letter-spacing:0}
+button,select{appearance:none;font:inherit;cursor:pointer;color:inherit;border:0;background:transparent;padding:7px 12px;border-radius:7px}
+button:hover,select:hover{background:#e7f1f1}button:focus-visible,select:focus-visible{outline:2px solid var(--sea)}
+.switch{border-radius:10px;padding:4px;background:#dfe8ec;gap:1px;font-size:14px}
+.switch button[aria-pressed=true]{background:white;color:var(--sea);box-shadow:0 1px 3px #1232;font-weight:600}
+.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(317px,29%);gap:16px}
+.panel>div,aside,.transport{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:white}
+#view{position:relative;background:radial-gradient(ellipse at 45% 25%,#f8fbfc,#d6e4ea 90%);min-height:clamp(530px,calc(100svh - 275px),850px)}
+#lab{width:100%;height:100%;display:block;position:absolute;inset:0;outline:none}
+.cameraBar{position:absolute;top:16px;right:16px;font-size:13px;background:#fffC;box-shadow:0 2px 12px #2341}
+.cameraBar button{padding:5px 10px}.cameraBar button[aria-pressed=true]{background:var(--ink);color:#fff}
+.tag{font:600 12px/1.2 Menlo,monospace;color:var(--dim);letter-spacing:1px}
+#simtag{position:absolute;top:20px;left:17px;padding:6px 8px;background:#f7fbfde8;border-radius:6px}
+.stage{position:absolute;left:18px;right:18px;bottom:17px;padding:13px 16px;gap:16px;border:1px solid white;background:#fffffff2;box-shadow:0 3px 14px #2744550c;border-radius:12px;pointer-events:none}
+.stage .index{font:500 28px/1.2 Menlo,monospace;color:var(--sea);border-right:1px solid var(--line);padding-right:16px}
+#step{font-weight:650;font-size:17px}
+#message{font-size:14px;color:var(--dim);margin-top:1px}
+aside{padding:22px 23px 14px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.status{font-size:13px;color:var(--sea);gap:6px;white-space:nowrap}
+.status::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.label{font-weight:600;font-size:16px}
+.readout{gap:9px;line-height:1.22;font-size:clamp(40px,3.8vw,64px);font-weight:570;letter-spacing:-1.8px;margin:5px 0 8px}
+.readout small{font-size:18px;align-self:flex-end;margin-bottom:7px;color:var(--dim);letter-spacing:0;font-weight:450}
+.sub{font-size:13px;color:var(--dim)}
+.sep{border-top:1px solid var(--line);padding-top:12px}
+#graph{width:100%;height:clamp(120px,17vh,220px);display:block;margin-top:6px}
+dl{padding:0;margin:6px 0 0}
+dl div{display:flex;justify-content:space-between;align-items:center;padding:4px 0}
+dt{font-size:14px;color:var(--dim)}dd{margin:0;font-weight:550;font-family:Menlo,monospace;font-size:15px}
+.outcome{background:#edf6f5;border-radius:10px;padding:12px 14px;color:#066861;font-weight:600}
+.outcome div+div{font-weight:400;font-size:13px;margin-top:2px}
+.warn{color:#a64012!important}.outcome.warn{background:#fff0e5}
+.transport{margin-top:16px;padding:16px 23px 13px}
+.phases{display:flex;gap:6px}
+.phases button{border-radius:0;text-align:left;border-top:3px solid var(--line);font-size:14px;flex:1;color:var(--dim);padding:8px 0 4px;white-space:nowrap}
+.phases button.done{border-color:#75bcb9}
+.phases button[aria-current=true]{color:var(--sea);font-weight:650;border-color:var(--sea)}
+.controls{margin-top:13px;gap:14px}
+input{accent-color:var(--sea);width:100%;min-width:0;cursor:pointer}
+#play,#restart{display:grid;place-items:center;padding:0;flex-shrink:0}
+#play{background:var(--sea);border-radius:50%;color:white;width:40px;height:40px}
+#restart{width:30px;height:34px}
+#clock{font:14px Menlo,monospace;white-space:nowrap}
+select{min-width:70px;border:1px solid var(--line);text-align:center;font-size:14px;padding:5px}
+footer{padding:11px 2px 0;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--dim);font-size:12px}
+@media(max-width:940px){main{padding:0 12px 16px}.panel{grid-template-columns:1fr;gap:10px}#view{min-height:0;height:clamp(380px,65vw,560px)}
+aside{display:grid;grid-template-columns:1fr 1fr;padding:15px;gap:14px}.sep{padding-top:0;border:0}#graph{height:110px}
+header{flex-wrap:wrap;gap:10px}.transport{margin-top:10px}.brand{font-size:17px}h1{font-size:15px}.stage{bottom:8px;left:8px;right:8px;padding:9px 11px}.stage .index{font-size:23px}#message{font-size:13px}#simtag{left:12px;top:19px}.cameraBar{right:8px;top:7px}.phases button{font-size:12px;text-align:center}}
+@media(max-width:590px){header{justify-content:center}.brand{gap:9px}.logo{width:29px;height:29px}h1{padding-left:10px;font-size:14px}#simtag{font-size:10px}.cameraBar button{padding:5px;font-size:12px}
+.stage{gap:9px}.stage .index{font-size:19px;padding-right:9px}#step{font-size:15px}
+aside{padding:13px;gap:9px;grid-template-columns:1fr 1fr}.label,dt,dd,.sub,.status{font-size:11px}.readout{font-size:30px}.readout small{font-size:12px;margin-bottom:4px}.row{gap:4px}#graph{height:82px}.outcome{font-size:13px;padding:8px}.outcome div+div{font-size:12px}.controls{gap:6px;flex-wrap:wrap}#play{width:34px;height:34px}#clock{font-size:12px}input{order:-1;flex-basis:100%}select{margin-left:auto}.transport{padding:11px}footer{gap:5px}.phases{gap:3px}.phases button{font-size:11px}.panel{display:contents}main{display:flex;flex-direction:column}#view{order:1}aside{order:3;margin-top:10px}.transport{order:2}footer{order:4}}
+</style>
+</head>
+<body><main>
+<header><div class="brand"><div class="logo"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8m-6 0v7L4 19q-.5 2 2 2h12q2.5 0 2-2l-6-9V3M7.5 14h9"/></svg></div>LabBench-HL<h1>水样称量工作站</h1></div>
+<div class="switch" id="cases"><button>正常补加</button><button>外壁挂液</button><button>给料超量</button></div></header>
+<div class="panel">
+<div id="view"><canvas id="lab" aria-label="三维水样移取装置、来源杯与固定电子天平"></canvas>
+<span class="tag" id="simtag">T03 · 仿真回放</span>
+<div class="switch cameraBar" id="views"><button>跟随</button><button>全景</button><button>取样</button><button>称量</button></div>
+<div class="stage"><span class="index" id="index"></span><div><div id="step"></div><div id="message"></div></div></div>
+</div>
+<aside>
+<div><div class="row"><span id="weightLabel" class="label"></span><span class="status" id="stable"></span></div>
+<div class="readout"><span id="weight"></span><small>mg</small></div>
+<div class="row sub"><span>目标净增量</span><strong>1,000 ± 10 mg</strong></div></div>
+<div class="sep"><div class="row"><span class="label">称量曲线</span><span class="sub">净增量 / mg</span></div><canvas id="graph"></canvas></div>
+<div class="sep"><div class="row"><span class="label">水量核对</span><span class="sub">仿真真值</span></div>
+<dl><div><dt>来源杯减少</dt><dd id="taken"></dd></div><div><dt>工具内剩余</dt><dd id="left"></dd></div><div><dt>在途水量</dt><dd id="air"></dd></div><div><dt>烧杯内收到</dt><dd id="inside"></dd></div><div><dt>杯外附着</dt><dd id="rim"></dd></div></dl></div>
+<div class="outcome" id="outcome"><div id="decision"></div><div id="detail"></div></div>
+</aside></div>
+<div class="transport">
+<div class="phases" id="phases"></div>
+<div class="controls"><button id="play" aria-label="播放"></button><button id="restart" aria-label="从头播放" title="从头播放"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button>
+<span id="clock"></span><input id="seek" aria-label="仿真时间" type="range" min="0" value="0" step="1">
+<select id="rate" aria-label="倍速"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
+</div>
+<footer><span>MuJoCo 运动仿真　/　简化水量模型　/　固定接收端天平</span><span id="meta"></span></footer>
+</main><script>/*APP*/</script></body></html>

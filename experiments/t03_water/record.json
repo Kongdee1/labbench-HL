@@ -1,0 +1,136 @@
+{
+  "seed": 42,
+  "track": "T03 water engineering demo",
+  "python": "3.13.5",
+  "mujoco": "3.17.0",
+  "policy": "fixed feedback v1, no learning",
+  "hashes": {
+    "water_station.py": "2e34199e56baad0fc9d18294ff141ad65dcc46b9a272c334330421f77f8b92c9",
+    "gravimetry.py": "4741914c4d4f091d1e0dd3cdd59e497be05f970c1ffc339d7d8d79f23f17acc0",
+    "traces.json": "ab2e64eb60b7f2d936310f0d7e9830920b4878a52c94d5e023225afddfad583e"
+  },
+  "summary": [
+    {
+      "scenario": "normal",
+      "seed": 42,
+      "hz": 50,
+      "task": {
+        "material": "liquid",
+        "receiver": "beaker",
+        "target_id": "B1",
+        "target_ug": 1000000,
+        "tolerance_ug": 10000,
+        "capacity_ug": 10000000
+      },
+      "simulation_s": 21.32,
+      "first": 925000,
+      "corrections": [
+        75000
+      ],
+      "decision": "candidate",
+      "failures": [],
+      "end": {
+        "stage": "pass",
+        "tip": [
+          43.0,
+          0.0,
+          78.0
+        ],
+        "water": 24850000,
+        "tool": 149464,
+        "flight": 0,
+        "inside": 1000536,
+        "rim": 0,
+        "lost": 0,
+        "reading": 1000000,
+        "stable": true,
+        "tared": true,
+        "clean": true,
+        "drops": []
+      }
+    },
+    {
+      "scenario": "rim",
+      "seed": 42,
+      "hz": 50,
+      "task": {
+        "material": "liquid",
+        "receiver": "beaker",
+        "target_id": "B1",
+        "target_ug": 1000000,
+        "tolerance_ug": 10000,
+        "capacity_ug": 10000000
+      },
+      "simulation_s": 21.28,
+      "first": 925000,
+      "corrections": [
+        75000
+      ],
+      "decision": "inspect",
+      "failures": [
+        "misdelivery",
+        "mass_error",
+        "unconfirmed"
+      ],
+      "end": {
+        "stage": "fail",
+        "tip": [
+          43.0,
+          0.0,
+          78.0
+        ],
+        "water": 24850000,
+        "tool": 149464,
+        "flight": 0,
+        "inside": 981682,
+        "rim": 18854,
+        "lost": 0,
+        "reading": 1001000,
+        "stable": true,
+        "tared": true,
+        "clean": false,
+        "drops": []
+      }
+    },
+    {
+      "scenario": "over",
+      "seed": 42,
+      "hz": 50,
+      "task": {
+        "material": "liquid",
+        "receiver": "beaker",
+        "target_id": "B1",
+        "target_ug": 1000000,
+        "tolerance_ug": 10000,
+        "capacity_ug": 10000000
+      },
+      "simulation_s": 17.74,
+      "first": 1049000,
+      "corrections": [],
+      "decision": "over",
+      "failures": [
+        "mass_error",
+        "unconfirmed"
+      ],
+      "end": {
+        "stage": "fail",
+        "tip": [
+          43.0,
+          0.0,
+          78.0
+        ],
+        "water": 24850000,
+        "tool": 101200,
+        "flight": 0,
+        "inside": 1048800,
+        "rim": 0,
+        "lost": 0,
+        "reading": 1048000,
+        "stable": true,
+        "tared": true,
+        "clean": true,
+        "drops": []
+      }
+    }
+  ]
+}

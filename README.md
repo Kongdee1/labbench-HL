@@ -1,10 +1,16 @@
 # LabBench-HL · 自适应固液称量与交付
 
-首个正式研究项目为 T03。机器人从指定来源取样，转移到正确容器，依据接收端天平反馈决定是否补加，再核验交付。当前已完成设备与论文调研、离线质量守恒模型和合成测试。完整仿真、HL 对照和实物验证仍待开展。
+首个正式研究项目为 T03。机器人从指定来源取样，转移到正确容器，依据接收端天平反馈决定是否补加，再核验交付。水样工作站已跑通取样、转移、分配、称量补加和检测。烧杯预先就位，尚未验证实物或运行 HL 搜索。
+
+**[打开水样工作站三维回放](experiments/t03_water/water-station.html)** · [看 23 秒视频](experiments/t03_water/water-normal.mp4) · [三种场景与复现说明](experiments/t03_water/README.md)
+
+![移液头从来源杯向固定天平上的接收杯移动](experiments/t03_water/preview.png)
+
+图为[本次模拟录像](experiments/t03_water/water-normal.mp4)第 9.08 秒原帧，未裁切。
 
 [交互研究方案](docs/t03/index.html) · [调研原文](docs/t03/README.md) · [研究假设](docs/t03/README.md#s07) · [实施计划](docs/t03/README.md#s10) · [质量模型](labbench/gravimetry.py) · [T01 工作台](#t01)
 
-已安装环境中可运行 `.venv/bin/python -m pytest -q tests/test_gravimetry.py` 核对 T03 模型。交互报告在本地浏览器中打开，GitHub 在线阅读请使用 Markdown 原文。
+已安装环境中可运行 `.venv/bin/python -m pytest -q tests/test_gravimetry.py tests/test_water_station.py` 核对 T03 模型。交互报告在本地浏览器中打开，GitHub 在线阅读请使用 Markdown 原文。
 
 <a id="t01"></a>
 

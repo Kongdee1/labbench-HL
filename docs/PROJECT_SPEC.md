@@ -29,7 +29,7 @@
 
 [api.py](../labbench/api.py) 定义公共观测、动作与环境契约。[sim.py](../labbench/sim.py) 在 CPU 上推进刚体接触和关节动力学。[task.py](../labbench/task.py) 独立声明任务与评估接口。刚体仿真不依赖 CUDA，图像及窗口需要可用的 OpenGL 上下文。
 
-[当前质量守恒模型](../labbench/gravimetry.py) 只处理离线事件。后续液体模型拟使用体积守恒、容器几何、压差与流量关系以及实验标定的误差。仪器和调度拟采用离散事件模型。两者均未实现。
+[水样工作站](../experiments/t03_water/README.md) 已将[质量守恒模型](../labbench/gravimetry.py)与三轴运动、液滴下落和模拟称量结合。后续液体模型拟使用体积守恒、容器几何、压差与流量关系以及实验标定的误差。仪器和调度拟采用离散事件模型。压差流量模型与调度尚未实现。
 
 <a id="loop"></a>
 
