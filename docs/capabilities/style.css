@@ -546,3 +546,70 @@ pre {
     text-align: left;
   }
 }
+.state2 {
+  min-height: 235px;
+  grid-template-columns: 1fr 1.4fr;
+}
+.state2 .link,
+dd button.link {
+  background: none;
+  text-align: left;
+}
+#changes2 div {
+  display: grid;
+  grid-template-columns: minmax(68px, 0.7fr) minmax(0, 1.5fr);
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  padding: 5px 0;
+  font-size: 15px;
+}
+#changes2 small {
+  font-size: 14px;
+}
+#pos2 {
+  font-size: 15px;
+  white-space: nowrap;
+}
+#execution select {
+  max-width: 100%;
+}
+#action2 {
+  flex: 1;
+}
+.raw2 summary {
+  font: inherit;
+  font-size: 15px;
+  color: var(--soft);
+  padding: 9px 0;
+}
+#raw2 {
+  max-height: 320px;
+}
+#comment2 {
+  margin-top: 10px;
+}
+#boundary2 {
+  gap: 7px;
+  margin: 12px 0;
+}
+#boundary2 button {
+  font-size: 14px;
+}
+#execution summary + .scoreline {
+  margin-top: 0;
+}
+@media (max-width: 700px) {
+  .state2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #action2 {
+    order: 3;
+    flex-basis: 100%;
+  }
+  #execution .row {
+    gap: 7px;
+  }
+  #changes2 div {
+    font-size: 14px;
+  }
+}

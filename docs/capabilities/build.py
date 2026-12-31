@@ -70,6 +70,50 @@ def trials(ids):
     )
 
 
+def active(ids):
+    sys.path.insert(0, str(HERE.parents[1]))
+    from experiments.capabilities.v2.run import (
+        export,
+        logs,
+        frozen,
+        load,
+        HERE as archive,
+    )
+    from experiments.capabilities.v2.jobs import LABELS
+    from experiments.capabilities.v2.measure import table
+
+    chosen = frozen()
+    report = load(archive / "validation/report.json")
+    assert (archive / "coverage.csv").read_text() == export(chosen)
+    with (archive / "coverage.csv").open() as f:
+        coverage = {x["id"]: x for x in csv.DictReader(f)}
+    assert (archive / "measurements.csv").read_text() == table()
+    with (archive / "measurements.csv").open() as f:
+        measures = {x["id"]: x for x in csv.DictReader(f)}
+    assert set(measures) == ids
+    samples = {}
+    controls = {"fault": {}, "missing": {}}
+    for row in logs(chosen, True):
+        mode = row["mode"]
+        if mode in controls:
+            controls[mode][row["expected"]] = row["event"]
+        elif mode == "normal":
+            samples.setdefault(row["job"], row)
+        elif mode in ("late", "timeout", "double"):
+            samples.setdefault(mode, row)
+    assert {e["id"] for job in LABELS for e in samples[job]["trace"]} == ids
+    assert all(set(x) == ids for x in controls.values()) and set(coverage) == ids
+    return dict(
+        jobs=LABELS,
+        records=samples,
+        controls=controls,
+        coverage=coverage,
+        measures=measures,
+        seed=report["start"],
+        scores=report["versions"][chosen]["metrics"],
+    )
+
+
 def bundle():
     with (HERE / "actions.csv").open(encoding="utf-8-sig") as data:
         actions = list(csv.DictReader(data))
@@ -97,6 +141,7 @@ def bundle():
         assert set(cases) == set(info["groups"])
         results[name] = {"cases": cases, "metrics": info["metrics"]}
     return {
+        "active": active(ids),
         "trials": trials(ids),
         "actions": actions,
         "versions": frozen["selected"],

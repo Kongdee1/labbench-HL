@@ -86,7 +86,7 @@ const { trials } = records,
   selected = trials.selected;
 for (const b of document.querySelectorAll('[data-row]')) b.onclick = () => toRow(b.dataset.row);
 const methods = [...new Set(Object.values(trials.rows).map((r) => r.evidence))];
-fill('method', [['', '本轮全部试验'], ...methods.map((k) => [k, k])]);
+fill('method', [['', 'C1 试验类型'], ...methods.map((k) => [k, k])]);
 const toRow = (id) => {
   search(id);
   jump('library');
@@ -229,6 +229,189 @@ function exam(parent, row) {
   show('normal');
 }
 
+const c2 = records.active;
+for (const [k, title] of [
+  ['normal', '常规完成'],
+  ['fault', '故障停机'],
+  ['missing', '缺证停机'],
+]) {
+  const count = c2.scores[k],
+    l = add(el('c2scores'), 'div');
+  add(l, 'span', title);
+  add(l, 'strong', fmt(count.passed) + ' / ' + fmt(count.n));
+  add(l, 'span', k === 'normal' ? '按整单计' : '按首次注入计');
+}
+fill('job2', Object.entries(c2.jobs));
+let timeline, scenario;
+const words2 = {
+  item: '物件编号',
+  grip: '夹持',
+  slots: '物件位置',
+  inventory: '柜内库存',
+  elevator: '升降位置 mm',
+  drawer: '抽屉位置 mm',
+  arm: '机械臂位置 mm',
+  cover: '载具封闭',
+  level: '楼层',
+  custody: '持有位置',
+  owner: '持有位置',
+  at: '当前位置',
+  pos: '底盘位置 mm',
+  braked: '制动',
+  locked: '锁定',
+  returned: '归还物件',
+  registry: '设备登记',
+  post: '入账',
+  brake: '制动',
+  held: '保持暂停',
+  halted: '停止动作',
+  reason: '原因',
+  inhibited: '禁止动作',
+  queries: '查询时刻',
+  hole: '耗材孔',
+  angle: '角度 °',
+  target_ul: '目标 µL',
+  error_ul: '体积偏差 µL',
+  delivered_ul: '接收增量 µL',
+  retained_ul: '滞留量 µL',
+  receiver_ul: '接收器 µL',
+  cup_mg: '接收质量 mg',
+  field: '区域色标',
+  brake_ready: '制动就绪',
+  approach: '接近位置',
+  gripped: '已夹持',
+  door: '柜门位置 mm',
+  queue: '待排动作',
+  frozen: '已冻结',
+  closed: '已完成',
+  released: '获得取回许可',
+  device_result: '设备结果',
+  posted: '入账回执',
+  valve: '阀门开启',
+  commands: '设备执行次数',
+  wrist: '腕部工具',
+  tcp: '工具中心',
+  gate: '开合位置',
+  proportions: '配比',
+  calibration: '校准版本',
+  dose: '交付量',
+};
+const place2 = new Map(
+  Object.entries({
+    nest: '随车承托位',
+    window: '出件窗口',
+    reader: '读数位',
+    empty: '空位',
+    shelf: '原柜位',
+  }),
+);
+function short2(value) {
+  if (typeof value === 'boolean') return value ? '是' : '否';
+  if (typeof value === 'string') return place2.get(value) || value;
+  return JSON.stringify(value, (_, v) => (typeof v === 'number' ? Number(v.toFixed(4)) : v));
+}
+function state2() {
+  const normal = el('mode2').value === 'normal';
+  const i = +el('seek2').value - 1;
+  const key = timeline.trace[i].id,
+    a = actionsById[key],
+    row = c2.coverage[key];
+  const e = normal ? timeline.trace[i] : c2.controls[el('mode2').value][key];
+  const stopped = Boolean(e.out.stop);
+  field('pos2', e.index + 1 + ' / ' + (normal ? timeline.trace.length : e.index + 1));
+  field('status2', key + '　·　' + (stopped ? '已停止　' + e.out.stop : '单步通过'));
+  field('title2', a.action);
+  field(
+    'meaning2',
+    stopped
+      ? normal || el('mode2').value === 'fault'
+        ? a.fault
+        : '删除字段 ' + row.missing_field + ' 后缺少必要证据，保持暂停。'
+      : a.success,
+  );
+  field('what2', stopped ? '已冻结的现场' : '本站观测与动作返回');
+  const box = el('changes2');
+  box.replaceChildren();
+  const prev = timeline.trace[e.index - 1]?.plant || {};
+  const changes = Object.entries(e.plant).filter(([k, v]) => JSON.stringify(v) !== JSON.stringify(prev[k]));
+  const entries = stopped
+    ? [
+        ['halted', key],
+        ['inhibited', e.plant.inhibited],
+        ...changes.filter(([k]) => !['held', 'halted', 'inhibited', 'reason'].includes(k)),
+      ]
+    : [...Object.entries(e.out.change || {}), ...changes];
+  for (const [key, value] of entries.slice(0, 4)) {
+    const pair = add(box, 'div');
+    add(pair, 'small', words2[key] || key);
+    const text = short2(value);
+    add(pair, 'span', text.length > 76 ? text.slice(0, 73) + '…' : text);
+  }
+  showObject(el('raw2'), e);
+  el('raw2').scrollTop = 0;
+  el('action2').value = String(i);
+  el('back2').disabled = !normal || i === 0;
+  el('next2').disabled = !normal || i === timeline.trace.length - 1;
+  el('seek2').disabled = !normal;
+  const notes = {
+    late: '第 6 帧放行，入选版仍只查询 4 次。32 单均获许可后才取回。',
+    timeout: '最迟查询到第 6 帧。第 7 帧才放行时不再取回，原件保留在设备。',
+    double: '150 µL 数值工单。合计四档 128 单，固定版通过 78 单，入选版通过 128 单。',
+  };
+  field(
+    'comment2',
+    '公开起点 ' +
+      c2.seed +
+      '　·　' +
+      (normal
+        ? notes[scenario] || '本页回放首个样本。快照记录核验时的状态，后续动作使用本步返回。'
+        : '异常与缺证均在该编号首次出现时注入。原件和已发生的变化保留在快照中。'),
+  );
+  el('details2').onclick = () => toRow(key);
+}
+function setJob2(job, id, mode = 'normal', example = job) {
+  scenario = example;
+  timeline = c2.records[example];
+  el('job2').value = job;
+  el('mode2').value = mode;
+  const list = el('action2');
+  list.replaceChildren();
+  let used = new Set();
+  timeline.trace.forEach((e, i) => {
+    if (mode !== 'normal' && used.has(e.id)) return;
+    used.add(e.id);
+    add(list, 'option', String(i + 1).padStart(2, '0') + '　' + e.id + ' ' + actionsById[e.id].action).value =
+      i;
+  });
+  el('seek2').max = timeline.trace.length;
+  el('seek2').value = Math.max(1, timeline.trace.findIndex((e) => e.id === id) + 1);
+  state2();
+}
+el('action2').onchange = () => {
+  el('seek2').value = +el('action2').value + 1;
+  state2();
+};
+el('job2').onchange = () => setJob2(el('job2').value, null, el('mode2').value);
+el('seek2').oninput = state2;
+el('mode2').onchange = () =>
+  setJob2(el('job2').value, timeline.trace[+el('seek2').value - 1].id, el('mode2').value);
+el('back2').onclick = () => {
+  el('seek2').stepDown();
+  state2();
+};
+el('next2').onclick = () => {
+  el('seek2').stepUp();
+  state2();
+};
+$all('#boundary2 button').forEach(
+  (b) =>
+    (b.onclick = () => {
+      const m = b.dataset.case;
+      setJob2(m === 'double' ? 'volume' : 'room', m === 'double' ? 'VOL07' : 'DEV03', 'normal', m);
+    }),
+);
+setJob2('room', 'PICK06');
+
 function filter() {
   const words = el('search').value.trim().toLowerCase().split(/\s+/);
   const rows = actions.filter(
@@ -266,9 +449,50 @@ function filter() {
     const r = trials.rows[a.id];
     add(s, 'span', r.evidence);
     const dl = add(d, 'dl');
+    const live = c2.coverage[a.id];
+    const metric = c2.measures[a.id];
+    const rounded = (key) => Number(Number(metric[key]).toPrecision(5));
+    add(dl, 'dt', 'C2 工单');
+    const btn = add(add(dl, 'dd'), 'button', c2.jobs[live.job] + '　·　回放这一步 ↗');
+    btn.className = 'link';
+    btn.onclick = () => {
+      setJob2(live.job, a.id);
+      jump('execution');
+    };
+    add(dl, 'dt', 'C2 验证');
+    add(
+      dl,
+      'dd',
+      '常规整单 ' +
+        live.normal_pass +
+        ' / ' +
+        live.normal_n +
+        '　·　故障停机 ' +
+        live.fault_stop +
+        ' / ' +
+        live.injections_per_kind +
+        '　·　缺证停机 ' +
+        live.missing_stop +
+        ' / ' +
+        live.injections_per_kind,
+    );
+
     for (const [key, value] of [
       [
-        '本轮结果',
+        'C2 首次观测',
+        metric.metric +
+          '　·　中位数 ' +
+          rounded('median') +
+          '　·　P95 ' +
+          rounded('p95') +
+          '　·　' +
+          metric.n +
+          ' 单，共 ' +
+          metric.seeds +
+          ' 个起点',
+      ],
+      [
+        'C1 结果',
         '正常 ' +
           r.baseline +
           ' → ' +
@@ -285,14 +509,14 @@ function filter() {
           r.n,
       ],
       ...(r.cross ? [[r.cross.status, r.cross.origin + '　·　' + r.cross.detail + r.cross.decision]] : []),
-      ['试验条件', r.setting],
-      ['控制参数', r.control === '固定' ? '固定规则，未参加参数搜索' : r.control + '　（仅本次仿真）'],
+      ['C1 试验条件', r.setting],
+      ['C1 控制参数', r.control === '固定' ? '固定规则，未参加参数搜索' : r.control + '　（仅 C1 仿真）'],
       [
-        '观测值',
+        'C1 观测值',
         r.metric + '　·　中位数 ' + r.median + '　·　P95 ' + r.p95 + '　·　有值 ' + r.observed + ' 次',
       ],
-      ['注入异常', r.injection + '　·　返回 ' + r[selected].fault.out.stop],
-      ['删除字段', r.omitted + '　·　返回 ' + r[selected].missing.out.stop],
+      ['C1 注入异常', r.injection + '　·　返回 ' + r[selected].fault.out.stop],
+      ['C1 删除字段', r.omitted + '　·　返回 ' + r[selected].missing.out.stop],
       ['执行前', a.requires],
       ['完成证据', a.success],
       ['异常处理', a.fault],
