@@ -1,10 +1,6 @@
-# LabBench-HL 任务进度与路线图 · 6 个分项完成冻结验证，5 个通过仿真验收
+# LabBench-HL 任务进度与路线图 · 九个工作站分项通过公开仿真
 
-2027-01-01 更新　[P2 装配、停机与跨站](../experiments/p2/v1/README.md)通过 1,002 例公开仿真，连续五单按批统计。此处 P2 指工作站优先级，与 T03 给料精度版本分开。
-
-2027-01-01 更新　[P1 三项与整单](../experiments/p1/v1/README.md#results)均通过公开仿真，24 张正常工单全部归还，32 张故障工单按预期停机。P1 是工作站优先级，和早期 T03 给料精度 P1 分开统计。
-
-2027-01-01 补充　[新增 P0 三站基准](../experiments/p0/v1/README.md)包括领用归还、精密对接和空件装卸。[自组速度配置](../experiments/p0/diy/README.md#results)三项及整单均过公开仿真门槛，整单 29/30。下列 6 项为原装配历史口径，跨任务工单及其重复分项单列，未进行隐藏评估。
+2027-01-01 · [阶段总报告](status/README.md)汇总三轮工单与下一步计划。[P0](../experiments/p0/diy/README.md)完成 29/30，[P1](../experiments/p1/v1/README.md)完成 24/24，[P2](../experiments/p2/v1/README.md)完成 32/32。原装配结果按冻结版本保留。工作站优先级 P1、P2 与 T03 给料精度的同名版本分开统计。
 
 截至 2026-12-31，**T01、T02、T03 有 5 个分项完成了一轮启发式学习，另有 1 个跨任务项目 DH1 完成了单盒往返验证。** 其中偏心抓取、方销对接、固定杯称量、已装料分配和单盒往返通过各自的仿真验收。双件视觉分拣仅设逐回合判据。按 [T01–T08 原任务范围](sources/PROJECT_BRIEF.md)核对，**尚无整项通过最终评估的记录（0/8）**。实机尚未验收。
 
@@ -14,7 +10,7 @@
 
 <a id="scores"></a>
 
-## 哪些分项已经完成一轮学习，哪些达到仿真门槛？
+## 原装配的六个冻结分项中，哪些达到仿真门槛？
 
 按[原研究流程](PROJECT_SPEC.md#loop)，把有开发反馈、规则改写或参数选择、冻结记录和另批样本验证的分项计入学习进度。按任务目标去重，版本迭代、对照组和复跑不另计。是否达标只看各版事先登记的判据。DH1 对应 T01 和 T06，只算一个组合场景。严格的[同预算对照](transfer/README.md#study)尚未完成。
 
@@ -41,10 +37,10 @@
 | T02 精密对接 | [机械专项](#contact)方销通过公开仿真验收 | 先复查贴壁和步长敏感性，再按[三组对照](HL_COMPARISON.md#study)比较策略 |
 | T03 自适应取液与分配 | [两项分开验收](#scores)。[V5.2](../experiments/t03_water/v5/README.md#results) 的 500 对甘油开发仿真均用到低于标称范围的补加 | [整站判分](t03/README.md#s09)须独立核对来源、杯号、净量和误放行 |
 | T04 混合与搅拌 | [方案](OPERATIONS.md#mix)，未见冻结验证 | 先查空件滑移、掉落，另验混匀度和损失 |
-| T05 铰接操作 | [空管翻盖开发仿真](#contact)，未见冻结验证 | 复核退出、回弹、锁止及载荷停止 |
-| T06 实验室重配置 | [DH1](#scores)已验三座换位下的往返，尚未验证完整重配置策略 | 先验单桌换位重定位与占位拒绝 |
+| T05 铰接操作 | [P1 门屉与翻盖](../experiments/p1/v1/README.md#results)已做冻结验证 | 复核退出、回弹、锁止及载荷停止 |
+| T06 实验室重配置 | [P1](../experiments/p1/v1/README.md#flow)验证空座外部换位，[P2](../experiments/p2/v1/README.md#routes)验证静态绕障 | 复查中断后重新定位与动态障碍 |
 | T07 浓度构建 | [方案](OPERATIONS.md#transfer)，未见冻结验证 | 分开核对对象、配比、均匀度和独立读数 |
-| T08 自主实验 | [方案](OPERATIONS.md#instruments)，未见整单验收 | 先核对结果归属和断点恢复，再验预算与停止条件 |
+| T08 自主实验 | [方案](OPERATIONS.md#instruments)，未见整单验收 | 沿用 [P2 交接记录](../experiments/p2/v1/README.md#resume)，补验预算与停止条件 |
 
 <a id="support"></a>
 
@@ -57,14 +53,14 @@
 | 单盒交接 DH1（T01、T06） | [首轮选优](../experiments/dry_handoff/v1/SELECTION.md)、[第二轮视觉复验](../experiments/dry_handoff/v1/vision/PROTOCOL.md)与[成绩](#scores)。样机标定与实机迁移待评审 |
 | 多层运输 | [v1 运动学](../experiments/multilevel/v1/README.md#checks)、[v2 接触检查](../experiments/multilevel/v2/README.md#results)。[v3 配对检查](../experiments/multilevel/v3/README.md#results)在 1 ms 步长下原位整程由 0/15 提高到 15/15，下移后侧推虽落座但有碰撞，按原规则 0/3。未做策略搜索 |
 | STD-01 部件统一 | [19 项复核队列](../library/standards/review.csv)，先核对首台装配的开度、速度和反馈 |
-| 设备接入与仓储 | [模拟收件站](integration/README.md)与[库存事件](architecture/STORAGE.md#ledger)还在设计，待验重复回执和断联恢复 |
+| 设备接入与仓储 | [模拟收件站](integration/README.md)与[库存事件](architecture/STORAGE.md#ledger)已有[P2 协议测试](../experiments/p2/v1/README.md#resume)，真实驱动和库存联调待验 |
 | 工作台与评估 | [M1 物理检查](../experiments/2026-12-31-m1-physics.md)、[T01-dev-1 判分与隔离](../benchmark/README.md)可复用，正式评估前须独立评审 |
 
 <a id="repos"></a>
 
 ## 本地和 GitHub 如何按版本复核？
 
-2027-01-01 整理归档。最新入口为 [main](https://github.com/Kongdee1/labbench-HL/tree/main)。原提交保留在 Git 历史中。实验日期和各版判据沿用原报告。
+2027-01-01 整理归档。原机械专项归档在 [main](https://github.com/Kongdee1/labbench-HL/tree/main)。原提交保留在 Git 历史中。实验日期和各版判据沿用原报告。
 
 | 来源 | 归档依据 | 主线入口 |
 |---|---|---|
@@ -109,7 +105,7 @@ git show 5876f38:experiments/contact/v7/README.md
 
 ## 第一轮可以同时做哪些工作？
 
-建议先用 [T02 方销对接](HL_COMPARISON.md#choice)检验同预算下自主改写能否优于固定规则或调参。T01 分拣作视觉参照，T03 检验计量误放行。单盒交接用于设备接入仿真，实物迁移另行评审。
+当前按[阶段总报告](status/README.md#plan)执行。以下为前期研究安排。建议先用 [T02 方销对接](HL_COMPARISON.md#choice)检验同预算下自主改写能否优于固定规则或调参。T01 分拣作视觉参照，T03 检验计量误放行。单盒交接用于设备接入仿真，实物迁移另行评审。
 
 | 顺序 | 交付人和产物 | 看到什么才继续 |
 |---|---|---|

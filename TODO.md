@@ -1,28 +1,29 @@
 # LabBench-HL 待办清单与验收条件
 
-2027-01-01 更新　[P2 三项公开仿真](experiments/p2/v1/README.md#results)已完成。实物询价前复核安装孔系、指尖与台面间距、横梁与拖链余量。下一轮补测动态障碍和停机后重新定位。
-
-2027-01-01 更新　[P1 公开仿真三项和整单已通过](experiments/p1/v1/README.md#results)。下一轮由机械、计量和控制负责人分别复核过紧盖、临界质量与停机恢复，见[待验证问题](experiments/p1/v1/README.md#limits)。
-
-T01 第五轮独立验证已完成。近期重点是核对连续取回、异常拒绝和实物接口，部件统一与 T03 整站判分并行推进。2026-12-31 更新。按阶段条件安排时间，负责人用项目角色表示。完成后勾选并附可复核的提交或报告。
+2027-01-01 · [三轮总报告](docs/status/README.md)已列明九个分项的适用范围。下一轮先处理方销对接、停机后的现场确认，机械与计量复核并行。当前只安排仿真与资料评审。
 
 [任务成绩与适用范围](docs/ROADMAP.md#scores) · [归档规则](docs/README.md#filing) · [首批交付](#first) · [STD-01](#standards) · [当前工作](#now) · [基础动作之后](#operations) · [多层实验室](#architecture) · [联调顺序](#next) · [已完成](#done) · [依据](#sources) · [返回场景](README.md#watch)
 
 <a id="first"></a>
 
-## 第一轮先交付什么？
+## 下一轮先交付什么？
+
+- [ ] **对接失败回归** · 下一次冻结前，机械与策略负责人复查[工单原表第 14 行](experiments/p0/diy/orders.csv)及三次主组失败。用相同开局对比有无定位标记。基准和严格挑战组分别验收，见[通过条件](docs/status/README.md#plan)。
+- [ ] **恢复后确认现场** · 控制负责人在整单仿真中注入移位、占用变化和迟到回执。交付位置、动作号、控制权和停机原因，要求零重复执行、零错误结单。
+- [ ] **装配和计量复核** · 询价前核对[33 行清单](experiments/p2/v1/parts.csv)，对两处最小间距出具图纸差异记录，计量负责人另报临界质量和共用参考偏差。
+- [x] **P1 与 P2 公开仿真** · [P1](experiments/p1/v1/README.md)归还 24/24，[P2](experiments/p2/v1/README.md)归还 32/32。保留异常及停机记录。
 
 - [x] **P0 公开基准** · [初轮联调](experiments/p0/v1/README.md)与[自组方案独立验证](experiments/p0/diy/README.md)已归档。
 - [ ] **自组龙门评审** · 询价前按[布置 B 和部件清单](library/assemblies/diy-v1.md)确认净空间、移动总重和 Z 轴安装方式，评审双 Y 同步异常及断电防坠。对接贴壁和释放再接触单列回归。
 
 - [ ] **T02 对接复核** · 仿真维护者先在开发场景核对接触步长和刚度对连续到位时间的影响，提交贴壁反例。保留[原验收结果](docs/ROADMAP.md#contact)。
-- [ ] **T02 学习对照** · 独立评估者在策略开发前登记[三组仿真对照](docs/HL_COMPARISON.md#study)。固定工装、输入、预算与判据，按开局配对，分别报告最差组、违规、耗时与程序改写记录。
+- [ ] **T02 学习对照** · [本地首轮七组对照](docs/status/other-studies.json)已有记录，独立评估者复核后再登记下一轮[三组仿真对照](docs/HL_COMPARISON.md#study)。固定工装、输入、预算与判据，按开局配对，分别报告最差组、违规、耗时与程序改写记录。
 
 - [x] **T01 第五轮独立验证** · [补充 v1 复核](experiments/t01_validation/r5/README.md)覆盖 18 个新开局。原图及四种干扰各 18/18，遮挡宽度 40% 时 17/18。[一次漏发抓取指令](experiments/t01_validation/r5/occlude40-failure.gif)导致超时。后续重观测策略另开开发批次。
 - [x] **DH1 仿真初筛** · [首轮](experiments/dry_handoff/v1/summary.csv) h1 视觉组 26/30，未过线。[第二轮](experiments/dry_handoff/v1/vision/summary.csv) h2 通过往返和拒绝要求。低对比压力组单列，实机未验。
 - [ ] **单盒场景评审** · 机械和评估维护者按[DH1 预案](experiments/dry_handoff/v1/PROTOCOL.md#test)核查三座布局、允许观测和[独立判据](experiments/dry_handoff/v1/TASK.md#goal)。复核首程后不复位的取回、占位和错件反例，标明 S01、S13 的候选配置限制。保留 T01-dev-1 独立回归。
 - [ ] **同预算学习对照** · 评估维护者按[已登记的三组预算与选择规则](experiments/dry_handoff/v1/PROTOCOL.md#dev)复核开发记录，[兼容性补测](experiments/dry_handoff/v1/CONTROLS.md)不能代替严格对照。固定规则、调参和自主编程分别冻结，未见样本按开局配对，单列错误动作和拒绝。只在结论有依据时安排[搭机评审](docs/transfer/README.md#gates)。
-- [ ] **首个设备接入** · 设备维护者先交付[模拟收件站](docs/integration/README.md#tests)的正常与故障回放。独立复核员应能从断联、重复回执、未解锁、错件和缺结果的日志还原最后位置、移动权与动作次数。
+- [ ] **设备恢复复核** · [离线重启补记已验](experiments/p2/v1/README.md#resume)，设备维护者补交现场状态变化后的[模拟收件站](docs/integration/README.md#tests)的正常与故障回放。独立复核员应能从断联、重复回执、未解锁、错件和缺结果的日志还原最后位置、移动权与动作次数。
 
 <a id="standards"></a>
 

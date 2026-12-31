@@ -2,15 +2,17 @@
 
 LabBench-HL 研究如何让机器人逐步接手实验室工作，从接收任务、备料和搬运，到设备操作、质量复核、结果归档和清场。核心方法是启发式学习（HL）。编程代理根据仿真失败改进可读的控制程序，运行时只用获准的传感器信号。独立评估者在程序冻结后检查新场景。
 
-**[P2 自组龙门三项验收](experiments/p2/v1/README.md)**　2027-01-01，部件与装配复核、停机恢复与连续运行、跨工位运动与防碰撞均通过公开仿真。正常整单 32/32，故障停机 42/42。查看[候选清单](experiments/p2/v1/parts.csv)和[路径图](experiments/p2/v1/routes.svg)。
+**[阶段总报告](docs/status/README.md) · [四页 PDF](docs/status/report.pdf) · [离线工单查询](docs/status/index.html)**
 
-**[P1 三项与整单验收](experiments/p1/v1/README.md)**　2027-01-01，称量复核、开关盖与门屉联锁、工作台换位均通过公开仿真。正常整单归还 24/24，异常整单拦截 32/32。[逐单记录](experiments/p1/v1/orders.csv)保留停机环节和最后位置。
+2027-01-01，自组龙门九个分项达到公开仿真门槛。183 张验证工单中，85 张完成归还，97 张按预期停止，1 张因方销对接未完成而留在设备端。八项研究任务尚无整项最终评估通过记录，实机未验收。
 
-**[P0 整单验收](experiments/p0/diy/README.md)**　2027-01-01，空盒领用、方销对接和六种空件装卸已串联。[原装配](experiments/p0/v1/README.md)完成 28/30，未通过。[自组龙门速度方案](library/assemblies/diy-v1.md)完成 29/30，达到公开仿真门槛。两批开局不同，尚未搭机。
+| 流程 | 归还完成 | 异常拦截 | 查阅 |
+|---|---:|---:|---|
+| P0 领用、对接、装卸与退库 | 29/30 | 23/23 | [自组龙门](experiments/p0/diy/README.md) · [原装配](experiments/p0/v1/README.md) |
+| P1 双秤复核、设备操作与换位 | 24/24 | 32/32 | [验收](experiments/p1/v1/README.md) · [工单](experiments/p1/v1/orders.csv) |
+| P2 装配检查、停机恢复与跨站 | 32/32 | 42/42 | [验收](experiments/p2/v1/README.md) · [部件](experiments/p2/v1/parts.csv) · [路线](experiments/p2/v1/routes.svg) |
 
-**[任务进度和仿真验收表](docs/ROADMAP.md#scores)**　T01、T02、T03 的 5 个分项和跨任务的单盒往返已完成冻结验证。其中 5 个通过各自的仿真验收，双件分拣仅有逐回合判据。8 项任务均未见整项最终评估达标记录。
-
-[单盒往返 h2](experiments/dry_handoff/v1/README.md#results)在三组仿真中完成 90/90 次往返，占位时 30/30 次正确拒绝。原有[对照补测](experiments/dry_handoff/v1/CONTROLS.md)只供诊断。整站联调与实机试验尚未完成。
+在冻结环境运行 `.venv/bin/python -m experiments.status`，一次核对三版判分、[任务表](docs/status/tasks.csv)与[工单台账](docs/status/orders.csv)。[原装配六个冻结分项](docs/ROADMAP.md#scores)另列，重叠能力不累加。
 
 **[首台共用零部件与 STEP 图](library/assemblies/bench-v1.md)**　[换件复测和下一批任务](experiments/standard_parts/v1/README.md)单列开发结果，原装配冻结成绩保持不变。
 
@@ -99,7 +101,7 @@ LabBench-HL 研究如何让机器人逐步接手实验室工作，从接收任�
 
 ## 目前在做什么？
 
-截至 2026-12-31，T01 已完成第五轮独立验证，T03 仍需整站判分。[单盒往返](experiments/dry_handoff/v1/PROTOCOL.md#validation)已通过仿真初筛。[多层运输 v3](experiments/multilevel/v3/README.md#limits)下一步复查偏载、公差和接触载荷。
+当前优先复查[对接失败、停机重定位与装配计量](docs/status/README.md#plan)。T01 已完成第五轮独立验证，T03 仍需整站判分。[单盒往返](experiments/dry_handoff/v1/PROTOCOL.md#validation)已通过仿真初筛。[多层运输 v3](experiments/multilevel/v3/README.md#limits)下一步复查偏载、公差和接触载荷。
 
 | 工作方向 | 已有证据 | 接下来 |
 |---|---|---|

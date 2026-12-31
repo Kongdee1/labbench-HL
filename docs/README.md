@@ -1,5 +1,7 @@
 # LabBench-HL 文档目录
 
+[阶段总报告与下一轮计划](status/README.md)统一列出 P0–P2 的能力边界、工单和未完成项。运行 `.venv/bin/python -m experiments.status` 可复核归档。
+
 查验收结论看[任务进度表](ROADMAP.md#scores)，查原始证据看[实验索引](../experiments/README.md)，查下一步和责任人看[待办清单](../TODO.md)。[图解总规划](plan/index.html)说明系统如何分阶段扩展。
 
 [HL 选题与对照方案](HL_COMPARISON.md) · [目录约定](#filing) · [正在做的事](../TODO.md) · [基础操作清单](OPERATIONS.md) · [任务指南](#tasks) · [规范与来源](#sources) · [返回项目首页](../README.md)
