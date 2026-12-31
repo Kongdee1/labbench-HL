@@ -2,7 +2,7 @@
 
 2026-12-31 在 Apple Silicon 本机验证提交 `078eb05f7302bf54fb882e0baef1472ca5b525f8`。开发环境和独立安装的 wheel 均通过 16 项测试。样品瓶能通过夹指接触离开桌面，释放后由重力落回。本次没有运行分拣策略或实物实验。
 
-[验证结果](#observed) · [复跑方式](#replay) · [限制与来源](#limits)
+[T01 首轮策略搜索](t01_dev/README.md) · [抓稳判断实验](grip_check/README.md) · [验证结果](#observed) · [复跑方式](#replay) · [限制与来源](#limits)
 
 <a id="observed"></a>
 

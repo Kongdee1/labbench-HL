@@ -23,3 +23,16 @@ def test_optimizer_works_in_sandbox():
 
     history = [(20, [0]), (26, [1])]
     assert restricted(history) == propose(history)
+
+
+def test_archived_report_rejects_incomplete_trials(tmp_path):
+    import json
+
+    from discovery.verify import verify
+    from benchmark.t01 import VERSION
+
+    report = tmp_path / "report.json"
+    partial = {"version": VERSION, "track": "development/sensors", "iterations": []}
+    report.write_text(json.dumps(partial))
+    with pytest.raises(ValueError, match="incomplete"):
+        verify(tmp_path, report)
