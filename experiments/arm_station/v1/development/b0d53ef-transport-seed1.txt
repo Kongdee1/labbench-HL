@@ -1,0 +1,6 @@
+{'dest': 'seat6', 'from_s': 0.0, 'to_s': 26.07, 'error_mm': 0.36959, 'tilt_deg': 0.03845, 'stable_s': 0.502, 'peak_N': 5.39476742841854, 'high_mm': 388.947}
+{'dest': 'seat3', 'from_s': 26.07, 'to_s': 50.112, 'error_mm': 0.65058, 'tilt_deg': 0.01454, 'stable_s': 5.036, 'peak_N': 5.147082682680569, 'high_mm': 388.947, 'volume_uL': 500.0, 'rise_mm': 0.35595, 'clearance_mm': 55.20317, 'peak_m_s2': 0.19545}
+{'dest': 'seat6', 'from_s': 50.112, 'to_s': 75.91, 'error_mm': 0.33746, 'tilt_deg': 0.03977, 'stable_s': 0.502, 'peak_N': 5.398754506280433, 'high_mm': 388.949}
+{'dest': 'seat4', 'from_s': 75.91, 'to_s': 99.616, 'error_mm': 0.60976, 'tilt_deg': 0.05965, 'stable_s': 4.868, 'peak_N': 5.145664132412932, 'high_mm': 388.951, 'volume_uL': 500.0, 'rise_mm': 0.3764, 'clearance_mm': 55.18273, 'peak_m_s2': 0.81447}
+{'dest': 'seat6', 'from_s': 99.616, 'to_s': 125.666, 'error_mm': 0.31858, 'tilt_deg': 0.04214, 'stable_s': 0.502, 'peak_N': 5.161536981805227, 'high_mm': 388.958}
+{'dest': 'seat5', 'from_s': 125.666, 'to_s': 149.68, 'error_mm': 0.55605, 'tilt_deg': 0.04593, 'stable_s': 5.022, 'peak_N': 5.145132652648726, 'high_mm': 388.98, 'volume_uL': 500.0, 'rise_mm': 0.3587, 'clearance_mm': 55.20042, 'peak_m_s2': 1.91478}

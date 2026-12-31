@@ -7,7 +7,7 @@ from xml.etree import ElementTree as ET
 import mujoco as mj
 import numpy as np
 
-from experiments.arm_tasks.v1 import rig, policy, path
+from experiments.arm_tasks.v1 import rig, policy
 from experiments.arm_tasks.v1.flow.arm import sweep, SPEED, LIMIT
 from experiments.arm_tasks.v1.judge import Stop, require, angle
 from experiments.arm_metering.v1 import motion
