@@ -1,0 +1,35 @@
+{
+  "ep15": {
+    "url": "https://www.eppendorf.com/product-media/doc/en/140027_Technical-Data/Eppendorf_Consumables_Technical-data_Safe-Lock-Tube-15-mL_Safe-Lock-15-mL-technical-drawing.pdf",
+    "sha256": "f62ad456464047ea8108fb5117638e03036be7c08880748bf9060ebdecb7fa58"
+  },
+  "ep20": {
+    "url": "https://www.eppendorf.com/product-media/doc/en/140034_Technical-Data/Eppendorf_Consumables_Technical-data_Safe-Lock-Tube-20-mL_Safe-Lock-20-mL-technical-drawing.pdf",
+    "sha256": "03a3adcfe777f85662550b0d85c1a64b715ba812afc087848c33588dc09ff5c3"
+  },
+  "c15": {
+    "url": "https://www.eppendorf.com/product-media/doc/en/2076715/Consumables_Technical-data_Conical-Tube-SafeCode-15-mL-screw-cap_Conical-Tube-SafeCode-15-mL-screw-cap-Technical-Drawing.pdf",
+    "sha256": "9dbc0d2debd6278ab7800d3e95052e2648099670b865d12bc141f6d46e77603e"
+  },
+  "c50": {
+    "url": "https://www.eppendorf.com/product-media/doc/en/2076730/Consumables_Technical-data_Conical-Tube-SafeCode-50-mL-screw-cap_Conical-Tube-SafeCode-50-mL-screw-cap-Technical-Drawing.pdf",
+    "sha256": "9a32bce255af1802806a7d4fe55eeedf2528273f5c2237be2b33e297ae092155"
+  },
+  "p96": {
+    "url": "https://www.eppendorf.com/product-media/doc/en/127681_Technical-Data/Eppendorf_Consumables_Technical-data_Microplate-96-V-Microplate-96-V-Technical-Drawing.pdf",
+    "sha256": "df570e964eb5550b3e519e5898e597fe776f993c77c98cfc622010c94d893d8e"
+  },
+  "p384": {
+    "url": "https://www.eppendorf.com/product-media/doc/en/127693_Technical-Data/Eppendorf_Consumables_Technical-data_Microplate-384-V-Microplate-384-V-Technical-Drawing.pdf",
+    "sha256": "235009e2d1d5b6848819b9c95c03010769f9d8da461e0307203d87f59366b1f7"
+  },
+  "gantry": {
+    "url": "https://www.igus.com/product/dle-rg-0014?artnr=DLE-RG-0014-01"
+  },
+  "gripper": {
+    "url": "https://weiss-robotics.com/en/servo-electric/wsg-series/"
+  },
+  "wrist": {
+    "url": "https://www.ati-ia.com/products/ft/ft_models.aspx?id=Mini45"
+  }
+}
