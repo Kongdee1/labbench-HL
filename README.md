@@ -11,7 +11,7 @@ LabBench-HL 研究如何让机器人逐步接手实验室工作，从接收任�
 - **项目进度**　[当前工作](#now) · [HL 选题与对照方案](docs/HL_COMPARISON.md) · [六阶段路线](docs/ROADMAP.md#system) · [首台样机](docs/transfer/README.md) · [设备接入](docs/integration/README.md)
 - **任务演示**　[称量场景](#watch) · [任务拆分](#tasks) · [称量之后](#operations) · [基础操作清单](docs/OPERATIONS.md)
 - **机械专项**　[偏心抓取](experiments/contact/v2/grip/README.md) · [方销对接](experiments/contact/v2/dock/README.md) · [空件取放](experiments/contact/v3/README.md) · [翻盖与回扣](experiments/contact/v7/README.md) · [三维回放](experiments/contact/v7/index.html)
-- **实验室空间**　[三套布局与工时估算](docs/architecture/layout.html) · [多层原型](#architecture) · [三车 v3 结构对照](experiments/multilevel/v3/index.html) · [五层三维仿真](experiments/multilevel/v1/index.html) · [仓储](docs/architecture/STORAGE.md)
+- **实验室空间**　[单臂岛与三车同单回放](experiments/multilevel/island_v1/index.html) · [三套布局与工时估算](docs/architecture/layout.html) · [多层原型](#architecture) · [三车 v3 结构对照](experiments/multilevel/v3/index.html) · [五层三维仿真](experiments/multilevel/v1/index.html) · [仓储](docs/architecture/STORAGE.md)
 - **开发与选型**　[初始化](#start) · [目录说明](#docs) · [器材库](library/README.md) · [部件统一 STD-01](library/standards/README.md)
 
 <a id="watch"></a>
@@ -70,6 +70,10 @@ LabBench-HL 研究如何让机器人逐步接手实验室工作，从接收任�
 **[比较固定线、单臂岛和双岛](docs/architecture/layout.html)** · [现有案例、按格拣选与固定供液](docs/architecture/LAYOUT.md)
 
 先让单件拣选窗、固定工作位与仪器入口围绕一台短臂。高频来源留在工作位旁，低频件按格取还。先量每小时有多少时间花在搬运、操作和仪器占用上，再决定是否加臂或上多层。图中数值用于试算，暂未选型。
+
+**[打开方案 B 单臂工作岛与三车同单回放](experiments/multilevel/island_v1/index.html)** · [15 对工单与夹持报告](experiments/multilevel/island_v1/README.md) · [暂用规格与冲突](library/review-island-b-v1.json)
+
+两只五格匣各用一根抽拉轴。短臂只取目标瓶，经核验、固定供液、仪器接管再送回指定格。15 单含服务排程平均为单臂 57.52 s、三车 72.21 s。三车服务按相同等待估算。单臂整机仍是运动学模型，500 mL 瓶在低摩擦台架上未提起。
 
 **[打开三车结构改版与同工况对照](experiments/multilevel/v3/index.html)** · [v3 配对报告](experiments/multilevel/v3/README.md) · [五项暂用结构](library/review-v3.json)
 

@@ -13,6 +13,7 @@
 | 首台样机与启发式学习 | [选择理由与三组对照](transfer/README.md) · [同部件装配表](../library/assemblies/dry-v0.csv) · [仿真装配](../library/assemblies/dry-v1.md) | [DH1 往返预案](../experiments/dry_handoff/v1/PROTOCOL.md) · [复验报告](../experiments/dry_handoff/v1/README.md#results) · [验收待办](../TODO.md#first) |
 | 部件、耗材、试剂瓶 | [STD-01 比选与验收](../library/standards/README.md) | [复核队列](../library/standards/review.csv)，尚无采购定型 |
 | 设备与库存 | [接入和回执](integration/README.md) · [存储分区与布局](architecture/STORAGE.md) · [布局选型与案例](architecture/LAYOUT.md) | [三种摆法、拣选与工时估算](architecture/layout.html)，待用空件验证 |
+| 单臂工作岛 | [方案 B 三维回放与三车对比](../experiments/multilevel/island_v1/index.html) · [暂用装配](../library/assemblies/island-b-v1.json) | [15 单对照报告](../experiments/multilevel/island_v1/README.md) · [冲突与待核项](../library/review-island-b-v1.json) |
 | 多层实验室 | [设计草案](architecture/README.md) · [原剖面图](architecture/index.html) · [暂用器材库](../library/README.md) | [v3 三车对照](../experiments/multilevel/v3/index.html) · [复测报告](../experiments/multilevel/v3/README.md) · [v2 接触回放](../experiments/multilevel/v2/index.html) · [干涉分析](../experiments/multilevel/v2/README.md) · [五层运动学原型](../experiments/multilevel/v1/index.html) · [原检查与局限](../experiments/multilevel/v1/README.md#checks) |
 | 跨工位搬运、开合、混匀和检测 | [操作分类与调研依据](OPERATIONS.md) · [建议研究顺序](OPERATIONS.md#plan) | [后续仿真计划](../TODO.md#operations) |
 | T03 自适应固液称量 | [调研与方案](t03/README.md) · [离线交互报告](t03/index.html) · [研究假设](t03/README.md#s07) | [工作站版本](../experiments/t03_water/README.md) · [精度与故障复核](../experiments/t03_precision/p4/README.md) |

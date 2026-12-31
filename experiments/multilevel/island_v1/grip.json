@@ -1,0 +1,324 @@
+{
+  "meta": {
+    "status": "provisional",
+    "scope": "linear grip bench only; not SCARA path dynamics",
+    "mujoco": "3.17.0",
+    "numpy": "2.6.0",
+    "python": "3.13.5",
+    "sha256": {
+      "grip.py": "0451ecd76bf0909aed0508afc5aacd35253ba0aee3d4a62625d5a590e3de56c8",
+      "v1.json": "07b31ef2f74bfa57a28d02976a54bde882df602b95fb519fbe38eb4dc06c8190",
+      "contact-v2.json": "7b643dc164f1be1eeb7b2e4e630344eaabd4f0886830f15a0604c653eb1d44c0"
+    },
+    "randomSeed": null,
+    "assumptions": [
+      "Free bottle with fixed mass, closed-loop actuators, open-loop timed commands, Y up.",
+      "Smooth neck cylinder. No cap, threads, real shoulder profile, slosh, or actual supply.",
+      "Pad friction varies, table friction remains fixed. Limits apply to drive forces, not peak reactions.",
+      "Support requires positive normal force at both pads in each travel sample."
+    ],
+    "carriageDriveLimitsN": [
+      100,
+      100
+    ],
+    "peakCommandPerFingerMMs": 58.125,
+    "peakCommandLiftMMs": 234.375,
+    "peakCommandTravelMMs": 312.5,
+    "tableFriction": 0.58,
+    "padSizeMM": [
+      8,
+      12,
+      24
+    ],
+    "padLimitN": 18,
+    "neckDiameterMM": 44,
+    "contactBelowTopMM": 14,
+    "commandColumns": [
+      "endS",
+      "liftMM",
+      "feedMM",
+      "gapMM"
+    ],
+    "commands": [
+      [
+        0.2,
+        0,
+        0,
+        74
+      ],
+      [
+        0.7,
+        0,
+        0,
+        43
+      ],
+      [
+        0.9,
+        0,
+        0,
+        43
+      ],
+      [
+        2.5,
+        200,
+        0,
+        43
+      ],
+      [
+        4.0,
+        200,
+        250,
+        43
+      ],
+      [
+        5.6,
+        0,
+        250,
+        43
+      ],
+      [
+        5.8,
+        0,
+        250,
+        43
+      ],
+      [
+        6.3,
+        0,
+        250,
+        74
+      ],
+      [
+        6.8,
+        0,
+        250,
+        74
+      ]
+    ],
+    "transferSeconds": [
+      2.5,
+      4.0
+    ],
+    "minTravelHeightMM": 195,
+    "maxTiltDeg": 10,
+    "settleSeconds": [
+      6.6,
+      6.8
+    ],
+    "maxSettledErrorMM": 5
+  },
+  "cases": [
+    {
+      "id": "gl100",
+      "mu": 0.58,
+      "dt": 0.001,
+      "massKg": 0.19,
+      "passed": true,
+      "failures": [],
+      "minTravelHeightMM": 199.48,
+      "maxLiftMM": 199.7252,
+      "firstLostInTravelS": null,
+      "minPadNormalInTravelN": 17.9997,
+      "peakTravelTiltDeg": 0.3323,
+      "peakTiltDeg": 0.3323,
+      "peakSettledErrorMM": 0.0505,
+      "supportedAndReleased": true,
+      "peakFingerDriveN": 18.0
+    },
+    {
+      "id": "gl100",
+      "mu": 0.58,
+      "dt": 0.0005,
+      "massKg": 0.19,
+      "passed": true,
+      "failures": [],
+      "minTravelHeightMM": 199.48,
+      "maxLiftMM": 199.7251,
+      "firstLostInTravelS": null,
+      "minPadNormalInTravelN": 17.9998,
+      "peakTravelTiltDeg": 0.3318,
+      "peakTiltDeg": 0.3318,
+      "peakSettledErrorMM": 0.0512,
+      "supportedAndReleased": true,
+      "peakFingerDriveN": 18.0
+    },
+    {
+      "id": "gl100",
+      "mu": 0.15,
+      "dt": 0.001,
+      "massKg": 0.19,
+      "passed": true,
+      "failures": [],
+      "minTravelHeightMM": 199.48,
+      "maxLiftMM": 199.7252,
+      "firstLostInTravelS": null,
+      "minPadNormalInTravelN": 17.9997,
+      "peakTravelTiltDeg": 0.3323,
+      "peakTiltDeg": 0.3323,
+      "peakSettledErrorMM": 0.0581,
+      "supportedAndReleased": true,
+      "peakFingerDriveN": 18.0
+    },
+    {
+      "id": "gl100",
+      "mu": 0.15,
+      "dt": 0.0005,
+      "massKg": 0.19,
+      "passed": true,
+      "failures": [],
+      "minTravelHeightMM": 199.48,
+      "maxLiftMM": 199.7251,
+      "firstLostInTravelS": null,
+      "minPadNormalInTravelN": 17.9997,
+      "peakTravelTiltDeg": 0.3318,
+      "peakTiltDeg": 0.3318,
+      "peakSettledErrorMM": 0.0588,
+      "supportedAndReleased": true,
+      "peakFingerDriveN": 18.0
+    },
+    {
+      "id": "gl250",
+      "mu": 0.58,
+      "dt": 0.001,
+      "massKg": 0.4,
+      "passed": true,
+      "failures": [],
+      "minTravelHeightMM": 199.0996,
+      "maxLiftMM": 199.5235,
+      "firstLostInTravelS": null,
+      "minPadNormalInTravelN": 18.0,
+      "peakTravelTiltDeg": 0.7766,
+      "peakTiltDeg": 0.7766,
+      "peakSettledErrorMM": 0.2557,
+      "supportedAndReleased": true,
+      "peakFingerDriveN": 18.0
+    },
+    {
+      "id": "gl250",
+      "mu": 0.58,
+      "dt": 0.0005,
+      "massKg": 0.4,
+      "passed": true,
+      "failures": [],
+      "minTravelHeightMM": 199.0995,
+      "maxLiftMM": 199.5233,
+      "firstLostInTravelS": null,
+      "minPadNormalInTravelN": 18.0,
+      "peakTravelTiltDeg": 0.7759,
+      "peakTiltDeg": 0.7759,
+      "peakSettledErrorMM": 0.2628,
+      "supportedAndReleased": true,
+      "peakFingerDriveN": 18.0
+    },
+    {
+      "id": "gl250",
+      "mu": 0.15,
+      "dt": 0.001,
+      "massKg": 0.4,
+      "passed": true,
+      "failures": [],
+      "minTravelHeightMM": 199.0996,
+      "maxLiftMM": 199.5235,
+      "firstLostInTravelS": null,
+      "minPadNormalInTravelN": 18.0,
+      "peakTravelTiltDeg": 0.7766,
+      "peakTiltDeg": 0.7766,
+      "peakSettledErrorMM": 0.2667,
+      "supportedAndReleased": true,
+      "peakFingerDriveN": 18.0
+    },
+    {
+      "id": "gl250",
+      "mu": 0.15,
+      "dt": 0.0005,
+      "massKg": 0.4,
+      "passed": true,
+      "failures": [],
+      "minTravelHeightMM": 199.0995,
+      "maxLiftMM": 199.5233,
+      "firstLostInTravelS": null,
+      "minPadNormalInTravelN": 18.0,
+      "peakTravelTiltDeg": 0.7757,
+      "peakTiltDeg": 0.7757,
+      "peakSettledErrorMM": 0.2748,
+      "supportedAndReleased": true,
+      "peakFingerDriveN": 18.0
+    },
+    {
+      "id": "gl500",
+      "mu": 0.58,
+      "dt": 0.001,
+      "massKg": 0.67,
+      "passed": true,
+      "failures": [],
+      "minTravelHeightMM": 198.6327,
+      "maxLiftMM": 199.2699,
+      "firstLostInTravelS": null,
+      "minPadNormalInTravelN": 17.9999,
+      "peakTravelTiltDeg": 1.3597,
+      "peakTiltDeg": 1.3597,
+      "peakSettledErrorMM": 0.466,
+      "supportedAndReleased": true,
+      "peakFingerDriveN": 18.0
+    },
+    {
+      "id": "gl500",
+      "mu": 0.58,
+      "dt": 0.0005,
+      "massKg": 0.67,
+      "passed": true,
+      "failures": [],
+      "minTravelHeightMM": 198.6322,
+      "maxLiftMM": 199.2696,
+      "firstLostInTravelS": null,
+      "minPadNormalInTravelN": 17.9999,
+      "peakTravelTiltDeg": 1.3596,
+      "peakTiltDeg": 1.3596,
+      "peakSettledErrorMM": 0.4706,
+      "supportedAndReleased": true,
+      "peakFingerDriveN": 18.0
+    },
+    {
+      "id": "gl500",
+      "mu": 0.15,
+      "dt": 0.001,
+      "massKg": 0.67,
+      "passed": false,
+      "failures": [
+        "lostNeckContact",
+        "lowClearance",
+        "offTarget"
+      ],
+      "minTravelHeightMM": -0.0031,
+      "maxLiftMM": 0.0,
+      "firstLostInTravelS": 2.5,
+      "minPadNormalInTravelN": 0.0,
+      "peakTravelTiltDeg": 0.0007,
+      "peakTiltDeg": 0.0008,
+      "peakSettledErrorMM": 250.0,
+      "supportedAndReleased": true,
+      "peakFingerDriveN": 18.0
+    },
+    {
+      "id": "gl500",
+      "mu": 0.15,
+      "dt": 0.0005,
+      "massKg": 0.67,
+      "passed": false,
+      "failures": [
+        "lostNeckContact",
+        "lowClearance",
+        "offTarget"
+      ],
+      "minTravelHeightMM": -0.0031,
+      "maxLiftMM": 0.0,
+      "firstLostInTravelS": 2.5,
+      "minPadNormalInTravelN": 0.0,
+      "peakTravelTiltDeg": 0.0007,
+      "peakTiltDeg": 0.0007,
+      "peakSettledErrorMM": 250.0,
+      "supportedAndReleased": true,
+      "peakFingerDriveN": 18.0
+    }
+  ]
+}

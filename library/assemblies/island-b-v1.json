@@ -1,0 +1,70 @@
+{
+  "id": "island-b-v1",
+  "status": "provisional",
+  "basis": "concept",
+  "units": "mm, s, rad, mL",
+  "arm": {
+    "L1": 330,
+    "L2": 300,
+    "baseRadius": 90,
+    "jointRanges": [
+      [-4.65, 0.6],
+      [0.25, 2.45],
+      [-2.5, 3.4]
+    ],
+    "angularSpeed": [1.45, 1.65, 1.9],
+    "tipSpeed": 620,
+    "minY": 85,
+    "maxY": 405,
+    "verticalSpeed": 360,
+    "contactOffset": 14,
+    "open": 74,
+    "neckDiameter": 44,
+    "fingerThickness": 8,
+    "fingerDepth": 24,
+    "padHeight": 12,
+    "palmWidth": 104,
+    "palmDepth": 50,
+    "gripSeconds": 0.65,
+    "forceLimitPerFingerN": 18,
+    "carryBottom": 218
+  },
+  "layout": {
+    "deckY": 14,
+    "windowX": 435,
+    "drawerTravel": 190,
+    "slotZ": [-260, -130, 0, 130, 260],
+    "A": [-242, -362],
+    "B": [0, -380],
+    "C": [242, -362],
+    "park": [0, -293],
+    "nestSize": [140, 9, 137],
+    "trackSize": [154, 6.5, 154],
+    "nestTravel": 177,
+    "drawerSeconds": 1.4,
+    "obstacles": [
+      { "name": "A.reader", "center": [-242, 110, -478], "size": [160, 220, 44] },
+      { "name": "B.tower", "center": [0, 178, -632], "size": [172, 276, 58] },
+      { "name": "B.plinth", "center": [0, 20, -655], "size": [172, 40, 12] },
+      { "name": "B.head", "center": [0, 264, -551], "size": [84, 100, 76] },
+      { "name": "C.roof", "center": [242, 260, -572], "size": [226, 50, 190] },
+      { "name": "C.west", "center": [142, 118, -572], "size": [26, 236, 190] },
+      { "name": "C.east", "center": [342, 118, -572], "size": [26, 236, 190] },
+      { "name": "C.back", "center": [242, 118, -658], "size": [174, 236, 18] },
+      { "name": "water", "center": [-500, 105, -554], "size": [300, 210, 228] }
+    ]
+  },
+  "service": {
+    "fillRate": 2,
+    "waterStart": 1000,
+    "fillSlide": 1.15,
+    "check": 0.45,
+    "verify": 0.65,
+    "instrumentSlide": 1.1,
+    "ack": 0.45,
+    "busy": 4,
+    "release": 0.4
+  },
+  "bottleIds": ["gl100", "gl250", "gl500"],
+  "baseline": "experiments/multilevel/v3/checks.json"
+}

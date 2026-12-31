@@ -35,6 +35,7 @@
 
 | 分项与版本 | 阶段 | 预案或依据 | 报告与记录 | 失败或限制 |
 |---|---|---|---|---|
+| [方案 B 单臂工作岛 v1](multilevel/island_v1/index.html) | 开发 | [同单预案](multilevel/island_v1/PROTOCOL.md) | [与三车 v3 对照](multilevel/island_v1/README.md) · [逐单数据](multilevel/island_v1/comparison.csv) | 低摩擦大瓶失抓，整机接触待验 |
 | [三车结构改版 v3](multilevel/v3/index.html) | 开发 | [配对预案](multilevel/v3/PROTOCOL.md) | [配对报告](multilevel/v3/README.md) · [逐组数据](multilevel/v3/comparison.csv) | 侧推后落座仍有接触 |
 | [三车接触回放 v2](multilevel/v2/index.html) | 开发 | [预案](multilevel/v2/PROTOCOL.md) | [检查报告](multilevel/v2/README.md) · [63 条记录](multilevel/v2/checks.json) | [五项装配及稳定性问题](../library/review-v2.json) |
 | [五层三维仿真 v1](multilevel/v1/index.html) | 演示 | [暂用器材库](../library/README.md) | [运动学验证](multilevel/v1/README.md#checks) | 未验接触动力学 |
