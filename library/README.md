@@ -8,7 +8,7 @@
 
 ## 新任务如何复用已有部件？
 
-1. 建模者先查[零件表](parts/v1.json)和[器械表](instruments/v1.json)，选定版本和编号，再检查[初版冲突](review-v1.json)、[接触复核](review-v2.json)与[处置队列](standards/review.csv)。五层原型内的“器材与冲突”可离线展开全部记录。
+1. 建模者先查[零件表](parts/v1.json)和[器械表](instruments/v1.json)，选定版本和编号，再检查[初版冲突](review-v1.json)、[接触复核](review-v2.json)、[v3 改版待核项](review-v3.json)与[处置队列](standards/review.csv)。五层原型内的“器材与冲突”可离线展开全部记录。
 2. 规格来自条目的 `spec`。机械尺寸和行程默认 mm，速度 mm/s，质量 g，力 N，扭矩 N·m。体积、毫克分度等例外以字段后缀为准。旧图纸的轴序保留在来源中，安装时单独记录坐标变换。
 3. 新模型优先复用[三维构件](models/v1.js)。目前可生成无盖瓶、接收杯和托盘。其余条目只保留规格、来源或原理说明。五层架和专用工位的装配关系见[模型](../experiments/multilevel/v1/model.js)。
 4. 如果同名对象存在不同取值，保留原记录，按配置或版本另设编号，在冲突表中记录差异、影响和待核依据。历史实验仍读取原版本。
@@ -34,6 +34,8 @@
 <a id="review"></a>
 
 ## 哪些差异会改变设计？
+
+[三车 v3 参数](contact-v3.json)和[改版记录](review-v3.json)对应 S15–S19。三维回放与求解器共享[装配几何](../experiments/multilevel/v3/assembly.json)。原位取放通过 15/15，侧推时仍有内衬和侧板接触。详见[v3 报告](../experiments/multilevel/v3/README.md#fit)。原库未改，五项继续待核。
 
 三车接触验证增加了[五项冲突和待核条件](review-v2.json)。原尺寸支脚会撞转盘。下移 8 mm 仅用于定位原因，转盘与横梁外廓的重叠反而从 2.50 mm 增至 10.50 mm。原表未变。[接触参数](contact-v2.json)中的尺寸单位为 mm，时间单位为 s，质量和摩擦均为假设。见[接触检查报告](../experiments/multilevel/v2/README.md#fit)。
 

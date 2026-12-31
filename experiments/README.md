@@ -6,6 +6,8 @@
 
 ## 多层实验室原型
 
+[三车结构改版 v3](multilevel/v3/index.html)可以拆看五项结构，按同工况切换 v2 与 v3。[配对报告](multilevel/v3/README.md)与[逐组数据](multilevel/v3/comparison.csv)分开记录原判分和实际落座。
+
 [三车接触回放](multilevel/v2/index.html)可定位首次碰撞、伸叉换向和交接异常。[v2 检查报告](multilevel/v2/README.md)记录 63 条动力学轨迹和[五项装配及稳定性问题](../library/review-v2.json)。
 
 [五层三维仿真](multilevel/v1/index.html)展示三台升降车、三个工作站、不同瓶高与两种异常。[验证记录](multilevel/v1/README.md#checks)与[暂用器材库](../library/README.md)分别说明运动学边界和选型差异。

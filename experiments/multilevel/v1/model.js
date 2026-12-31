@@ -92,6 +92,7 @@ export function createView(canvas, contactPlugin) {
     map.anisotropy = 4;
     return mesh(p, new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ map }), x, y, z);
   }
+  const railGroups = [];
   const tags = [],
     cars = [],
     gates = [],
@@ -109,10 +110,12 @@ export function createView(canvas, contactPlugin) {
         box(bay, silver, 300 * sx, top / 2, z + 15, 6, top, 2);
       }
       // Vertical guides sit behind the front transport corridor.
-      box(bay, navy, sx * 223, top / 2, 36, 29, top, 40);
-      box(bay, silver, sx * 223, top / 2, 58, 10, top, 6);
-      box(bay, color, sx * 223 + 9, top / 2, 58, 4, top, 3);
-      box(bay, ink, 223 * sx, top - 13, 42, 46, 81, 60);
+      const rail = contactPlugin?.moveRails ? group(scene, xs[i], 0, 0) : bay;
+      if (rail !== bay) railGroups.push(rail);
+      box(rail, navy, sx * 223, top / 2, 36, 29, top, 40);
+      box(rail, silver, sx * 223, top / 2, 58, 10, top, 6);
+      box(rail, color, sx * 223 + 9, top / 2, 58, 4, top, 3);
+      box(rail, ink, 223 * sx, top - 13, 42, 46, 81, 60);
     }
     if (i !== 1) box(bay, navy, 0, top - 12, 0, 623, 42, 132);
     else overhead.push(box(scene, navy, 0, top - 12, 0, 623, 42, 132));
@@ -290,7 +293,7 @@ export function createView(canvas, contactPlugin) {
   }
   scene.remove(frame);
   // Optional contact replay supplies solved rigid poses. v1 still uses its nominal trajectory.
-  const inspect = contactPlugin?.({ scene, cars, moving, variants, clip, obstacle });
+  const inspect = contactPlugin?.({ scene, cars, railGroups, moving, variants, clip, obstacle });
   let mode = 'overview',
     focus = new T.Vector3(),
     offset = new T.Vector3();

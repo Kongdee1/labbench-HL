@@ -1,0 +1,44 @@
+[
+  {
+    "id": "gl100",
+    "drop": 0,
+    "poses": 28644,
+    "turnPoses": 1950,
+    "conflicts": {}
+  },
+  {
+    "id": "gl100",
+    "drop": 8,
+    "poses": 28644,
+    "turnPoses": 1950,
+    "conflicts": {}
+  },
+  {
+    "id": "gl250",
+    "drop": 0,
+    "poses": 28644,
+    "turnPoses": 1950,
+    "conflicts": {}
+  },
+  {
+    "id": "gl250",
+    "drop": 8,
+    "poses": 28644,
+    "turnPoses": 1950,
+    "conflicts": {}
+  },
+  {
+    "id": "gl500",
+    "drop": 0,
+    "poses": 28644,
+    "turnPoses": 1950,
+    "conflicts": {}
+  },
+  {
+    "id": "gl500",
+    "drop": 8,
+    "poses": 28644,
+    "turnPoses": 1950,
+    "conflicts": {}
+  }
+]

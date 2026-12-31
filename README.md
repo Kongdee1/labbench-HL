@@ -6,7 +6,7 @@ LabBench-HL 研究如何让机器人逐步接手实验室工作，从接收任�
 
 [图解总规划](docs/plan/index.html) · [六阶段路线与任务证据](docs/ROADMAP.md) · [首台样机](docs/transfer/README.md) · [部件统一 STD-01](library/standards/README.md) · [设备接入](docs/integration/README.md) · [仓储与布局](docs/architecture/STORAGE.md)
 
-[三车接触回放](experiments/multilevel/v2/index.html) · [五层三维仿真](experiments/multilevel/v1/index.html) · [器材库](library/README.md) · [场景](#watch) · [任务拆分](#tasks) · [称量之后](#operations) · [基础操作清单](docs/OPERATIONS.md) · [多层实验室](#architecture) · [当前进度](#now) · [待办清单](TODO.md) · [初始化](#start) · [目录说明](#docs)
+[三车 v3 结构对照](experiments/multilevel/v3/index.html) · [五层三维仿真](experiments/multilevel/v1/index.html) · [器材库](library/README.md) · [场景](#watch) · [任务拆分](#tasks) · [称量之后](#operations) · [基础操作清单](docs/OPERATIONS.md) · [多层实验室](#architecture) · [当前进度](#now) · [待办清单](TODO.md) · [初始化](#start) · [目录说明](#docs)
 
 <a id="watch"></a>
 <a id="先看一次称量决策"></a>
@@ -61,7 +61,11 @@ LabBench-HL 研究如何让机器人逐步接手实验室工作，从接收任�
 
 ## 多张实验台如何组成一座实验室？
 
-**[查看三车取放、换向与交接的接触回放](experiments/multilevel/v2/index.html)** · [63 条动力学记录与干涉分析](experiments/multilevel/v2/README.md)
+**[打开三车结构改版与同工况对照](experiments/multilevel/v3/index.html)** · [v3 配对报告](experiments/multilevel/v3/README.md) · [五项暂用结构](library/review-v3.json)
+
+改版后，三种瓶、五对层位的原位取放从 0/15 提升到 15/15。侧推后均能落座，但内衬和侧板接触仍按原判据计为碰撞。加工公差与实际承载能力待核。
+
+**[查看 v2 三车取放、换向与交接的接触回放](experiments/multilevel/v2/index.html)** · [63 条动力学记录与干涉分析](experiments/multilevel/v2/README.md)
 
 原尺寸下，15 条取放任务都在收叉时发生托盘支脚与转盘碰撞。转盘下移 8 mm 的对照组能完成两次交接，但加重了与横梁的重叠。尺寸仍待核对。
 
@@ -81,7 +85,7 @@ LabBench-HL 研究如何让机器人逐步接手实验室工作，从接收任�
 
 ## 目前在做什么？
 
-截至 2026-12-31，T01 已具备在原平台继续独立验证的条件，T03 是称量研究主线。首台样机仍处于选型和验收规划阶段。多层运输须先解决[原尺寸整程 0/15 的干涉问题](experiments/multilevel/v2/README.md#results)。
+截至 2026-12-31，T01 已具备在原平台继续独立验证的条件，T03 是称量研究主线。首台样机仍处于选型和验收规划阶段。[多层运输 v3](experiments/multilevel/v3/README.md#limits)下一步复查偏载、公差和接触载荷。
 
 | 工作方向 | 已有证据 | 接下来 |
 |---|---|---|

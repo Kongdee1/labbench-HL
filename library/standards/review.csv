@@ -13,8 +13,8 @@ S11,rocker4 blade5,设备,末端机构负责人,接触分支的侧轴摇臂和�
 S12,p96 p384 gripper,整板,末端机构负责人,主线最大指间距 72 mm 小于两板的标称短边 85.48 mm,排除主线夹爪跨整板外缘直夹并另评夹具或托具,板件实测夹持面、有效开度及空板取放与退出记录,未核,docs/HARDWARE_SPEC.md library/parts/v1.json library/instruments/v1.json
 S13,gantry gripper wrist,首台,控制负责人,候选龙门暂列 Z 轴最高速度 20 mm/s 而主线目标变化上限为 150 mm/s 且仿真执行器力与实物反馈未对齐,分别核查目标变化率与实际速度并逐通道核对反馈来源,型号规格书、同时间轴指令与实测轨迹及力反馈单位与标定记录,未核,docs/HARDWARE_SPEC.md library/instruments/v1.json labbench/sim.py
 S14,tray gl100 gl250 gl500 p96 p384,多层,仓储接口负责人,150 × 150 mm 方托与板式底面不同且 GL 45 螺纹不能确定含盖外形,按瓶托与板式载具分族并引用 S06 的含盖尺寸,两族定位图及含盖总高、侧向伸出和全程净空复核表,未核,library/parts/v1.json library/review-v1.json docs/architecture/README.md
-S15,tray fork car,多层,机械负责人,托盘支脚收叉撞转盘且原尺寸整程0/15,联合修改支脚和安装结构并重验回中与换向,装配图及全程扫掠净空和同路线接触复核,未核,library/review-v2.json experiments/multilevel/v2/sweep.json
-S16,car fork,多层,结构负责人,下移对照加重转盘和横梁外廓重叠,核对轴承座及横梁开孔并保留原尺寸对照,实际截面图及安装净空报告,未核,library/review-v2.json experiments/multilevel/v2/test_contact.py
-S17,fork,多层,结构负责人,伸缩节简化截面重叠,核对嵌套和导向结构,可装配截面图及全行程检查,未核,library/review-v2.json experiments/multilevel/v2/test_contact.py
-S18,car rack,多层,机械负责人,导轨与滑块外廓重叠,区分导向配合与实物干涉,安装槽与滑块剖面及运动检查,未核,library/review-v2.json experiments/multilevel/v1/model.js
-S19,tray bridge gl100 gl250 gl500,多层,仓储接口负责人,侧向扰动下瓶体失稳,分瓶型验证内衬支撑与侧向约束,总质量与重心及摩擦依据和侧向扰动对照,未核,library/review-v2.json experiments/multilevel/v2/checks.json
+S15,tray fork car,多层,机械负责人,托盘支脚收叉撞转盘且原尺寸整程0/15,联合修改支脚和安装结构并重验回中与换向,装配图及全程扫掠净空和同路线接触复核,未核,library/review-v2.json experiments/multilevel/v2/sweep.json library/review-v3.json experiments/multilevel/v3/README.md
+S16,car fork,多层,结构负责人,下移对照加重转盘和横梁外廓重叠,核对轴承座及横梁开孔并保留原尺寸对照,实际截面图及安装净空报告,未核,library/review-v2.json experiments/multilevel/v2/test_contact.py library/review-v3.json experiments/multilevel/v3/README.md
+S17,fork,多层,结构负责人,伸缩节简化截面重叠,核对嵌套和导向结构,可装配截面图及全行程检查,未核,library/review-v2.json experiments/multilevel/v2/test_contact.py library/review-v3.json experiments/multilevel/v3/README.md
+S18,car rack,多层,机械负责人,导轨与滑块外廓重叠,区分导向配合与实物干涉,安装槽与滑块剖面及运动检查,未核,library/review-v2.json experiments/multilevel/v1/model.js library/review-v3.json experiments/multilevel/v3/README.md
+S19,tray bridge gl100 gl250 gl500,多层,仓储接口负责人,侧向扰动下瓶体失稳,分瓶型验证内衬支撑与侧向约束,总质量与重心及摩擦依据和侧向扰动对照,未核,library/review-v2.json experiments/multilevel/v2/checks.json library/review-v3.json experiments/multilevel/v3/README.md

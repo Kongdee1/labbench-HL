@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node v1/build.js",
+    "build:v3": "node v3/build.js",
     "build:contact": "node v2/build.js",
     "test": "node --test v1/test.js"
   },
