@@ -9,7 +9,7 @@ import subprocess
 import mujoco as mj
 import numpy as np
 
-from model import HERE, L, PARTS, SITES, build, slot
+from model import ARM, HERE, L, PARTS, SITES, build, slot
 
 
 def plans():
@@ -27,6 +27,28 @@ def commands(q, dt):
     initial = np.array([s["start"] for s in pieces])[index]
     target = np.array([s["end"] for s in pieces])[index]
     ctrl = initial + (target - initial) * u**3 * (10 + u * (-15 + 6 * u))
+    # Piecewise vertical command only. Leave the other axes and every
+    # evaluation mask unchanged. There is no control of a free body's pose.
+    for i, part in enumerate(pieces):
+        close = part.get("takeUp", 0)
+        if not close:
+            continue
+        idx = index == i
+        low, high = sorted([part["start"][3], part["end"][3]])
+        elapsed = ts[idx] - start[i]
+        if part["end"][3] == low:
+            elapsed = part["dt"] - elapsed
+
+        def smooth(time):
+            v = np.clip(time, 0, 1)
+            return v**3 * (10 + v * (-15 + 6 * v))
+
+        gap = ARM["takeup"]
+        ctrl[idx, 3] = (
+            low
+            + gap * smooth(elapsed / close)
+            + (high - low - gap) * smooth((elapsed - close) / (part["dt"] - close))
+        )
     ctrl[:, 3:] *= 0.001
     return ts, index, ctrl
 
