@@ -11,7 +11,10 @@
 - [x] [15 类、97 项工作能力](docs/capabilities/README.md)已拆分。[MO1 冻结对照](experiments/mobile_order/v1/README.md)验证了单空件、23 类模拟命令和故障停机。真实抓取、识别与外部写入未联调。
 - [x] [C1 单元试验](experiments/capabilities/v1/README.md)逐项覆盖 97 个编号，已归档[参数表](experiments/capabilities/v1/parameters.csv)、配对原始记录和[机构复核表](experiments/capabilities/v1/compatibility.csv)。单项成绩与整机接触分开。
 - [x] [体积校准接口](docs/t03/VOLUME.md#example)将秤读数留在校准侧。[C1 虚拟工单](experiments/capabilities/v1/README.md#volume)在 ±2 µL 条件下常规 64/64，模拟滞留量翻倍为 41/64。真实精度待验。
-- [ ] [C1 机构与工单边界](experiments/capabilities/v1/README.md#next)由定位、机构与设备负责人分别核对。P0 保留原定位，复查 12 次拒绝对应的两个双轴偏移。查清开合盖受力点和传感通道，保留 6 N 与 P1 峰值冲突。重试前核对设备第 6 帧才放行时的授权状态。
+- [x] [C2 连续工单](experiments/capabilities/v2/README.md#results)覆盖 97 个编号。正常组 256/256 完成，第 6 帧明确放行后 32/32 取回，超出查询期限 64/64 停机。每个编号的故障和缺证结果见[执行表](experiments/capabilities/v2/coverage.csv)。
+- [x] [C2 虚拟体积](experiments/capabilities/v2/README.md#volume)按四档体积分组，滞留量翻倍从 78/128 提升至 128/128。常规组虽全部合格，四档绝对误差的第 95 百分位均有回退。
+- [ ] 下一轮由计量负责人改变模拟信号噪声与漂移，分别报告常规和高滞留条件的误差。集成负责人在连续接触模型复核四次交接、重复动作故障和断联重启。
+- [ ] [机构复核](experiments/capabilities/v2/README.md#contact)保留 P0 原定位及 12 次换用配准程序后的拒绝。机构负责人需核对轻载盖与 P1 力通道，保留 6 N 冲突，在真实载荷范围内复测三车侧推。
 - [ ] 社区材料负责人按[参与核对表](docs/participation/README.md)核对根许可、模型披露和可见提交，优先准备跨领域案例。桌面原题与真机挑战分开。
 
 1. [ ] **整室与接驳口。** 系统和场地负责人先交付柜位、站口高度、检修面、通道、真实高峰工单及工具占位表。比较[移动、固定与混合方案](docs/architecture/mobile/README.md#choose)，核算转弯、视野、交接包络和故障车撤出条件。

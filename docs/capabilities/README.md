@@ -1,12 +1,22 @@
 # 实验室机器人工作能力表 · 从工单目标拆到 97 项可核对的动作
 
-人或上层程序决定要完成什么、先后约束和验收条件。机器人根据工位与工具的实际状态选择动作、核对证据、处理例外。**全部 97 个编号已实现可运行的仿真单元或判定器。** 其中 36 项依靠模拟信号回放，机械结构与真实计量须分开验证。 这里把原有研究拆成 15 类工作，便于查出一次任务缺少的动作和观测。动作编号也用于[首轮移动工单 MO1](../../experiments/mobile_order/v1/PROTOCOL.md)。
+人或上层程序确定目标、先后约束和验收条件。机器人在工单允许的范围内选择动作、核对证据、处理例外。**15 类、97 个编号都已接入可运行的仿真工单。** 每个编号都可查常规执行、故障、缺证和关键观测值。这里区分原始资料、C1 单项试验、C2 连续工单和[首轮移动工单 MO1](../../experiments/mobile_order/v1/PROTOCOL.md)。硬件未验收。
 
-[交互工作表与工单回放](index.html) · [逐项参数](../../experiments/capabilities/v1/parameters.csv) · [C1 结果](#c1) · [逐项工作表 CSV](actions.csv) · [能力总览](#groups) · [编排示例](#order) · [移液与校准](#volume) · [异常与优化](#tests) · [资料与依据](#sources)
+[交互工作表与工单回放](index.html) · [C2 连续工单](#c2) · [逐项执行](../../experiments/capabilities/v2/coverage.csv) · [观测分布](../../experiments/capabilities/v2/measurements.csv) · [C1 参数](../../experiments/capabilities/v1/parameters.csv) · [C1 结果](#c1) · [逐项工作表 CSV](actions.csv) · [能力总览](#groups) · [编排示例](#order) · [移液与校准](#volume) · [异常与优化](#tests) · [资料与依据](#sources)
+
+<a id="c2"></a>
+
+## 怎样运行任意编号并检查是否影响下一步？
+
+在仓库根目录运行 `python3 -m experiments.capabilities.v2` 执行五张示例单。追加编号如 `PICK06` 可核对四次交接。用 `--fault OPEN02` 模拟抽屉受阻，用 `--missing TIP04` 查看回收证据缺失时保留的现场。详见[运行说明](../../experiments/capabilities/v2/README.md#use)。
+
+2027-01-01，[C2 复测](../../experiments/capabilities/v2/README.md#results)在 32 个新公开起点完成 256/256 张常规单。指定故障与缺证各正确拦截 3,104/3,104 张。设备第 6 帧放行时完成 32/32 张，虚拟滞留量翻倍时完成 128/128 张。常规组体积绝对误差第 95 百分位由 0.486 升到 0.579 µL。每个编号只覆盖预定场景与一组反例，不能推断所有失效模式都已解决。
+
+[五类工单](../../experiments/capabilities/v2/README.md#jobs)包含空件跨站 45 项、工具与载具 12 项、虚拟体积和耗材 23 项、称量与色标 11 项、隔离和重启 6 项。工作站在每步保留动作结果，部分环节使用模拟传感器、数值账本或合成图案。独立接触模型的[盖件、三车和定位限制](../../experiments/capabilities/v2/README.md#contact)继续保留。
 
 <a id="c1"></a>
 
-## 本轮新增了哪些可运行的能力？
+## C1 单项试验提供哪些基线？
 
 2027-01-01 的 [C1 报告](../../experiments/capabilities/v1/README.md)逐项给出了输入、返回值、固定条件、异常和缺证记录。入选版在 64 个新起点中通过全部预设单元用例。按[串联记录](../../experiments/capabilities/v1/README.md#jobs)，模拟滞留量翻倍后有 23/64 单超差，放行迟至第 6 帧时有 64/64 单在第 4 帧停下。
 
@@ -25,7 +35,7 @@
 | 定位与身份 ID01–07 | 认站、认件、空位、定位、补拍、孔位、移位 | [固定图像分拣](../../experiments/t01_validation/r5/README.md#results)遮挡组 17/18。腕部读瓶码待验 |
 | 抓放 PICK01–08 | 夹持、抬离、转移、落座、退出、复核、承托、拆垛 | [DH1 空盒](../../experiments/dry_handoff/v1/README.md#results)往返 90/90。[固定岛底座](../../experiments/multilevel/island_v2/README.md#contact)仅为结构开发 |
 | 对接与换装 DOCK01–06 | 找基准、探入、退出、归槽、换头、重核工具中心 | [自组 P0](../../experiments/p0/diy/README.md#results)方销完成 317/320。快换机构尚需独立测试 |
-| 库存 STORE01–05 | 登记、选格、出匣、跨层、盘点 | [三车 v3](../../experiments/multilevel/v3/README.md#results)原位通过 15/15，侧推组落座仍未过原判据 |
+| 库存 STORE01–05 | 登记、选格、出匣、跨层、盘点 | [三车 v3](../../experiments/multilevel/v3/README.md#results)原位通过 15/15，侧推组已落座，新增接触仍未过原判据 |
 | 开合 OPEN01–09 | 门、屉、连体盖、独立盖、旋盖与膜 | [P1](../../experiments/p1/v1/README.md#flow)覆盖模拟门屉和空管翻盖，未验旋盖与密封 |
 | 耗材 TIP01–07 | 领盒、预留孔、装卸接触件、回收、残留 | [V5.2](../../experiments/t03_water/v5/README.md#safety)能拦截部分错头和错批，低于检测限的异物 6/6 误放行 |
 | 体积校准 CAL01–04 | 绑定工具、采集参考质量、换算、发布版本 | [校准预案](../t03/VOLUME.md#calibration)要求适用范围和不确定度记录 |
@@ -90,6 +100,8 @@
 <a id="sources"></a>
 
 ## 原始清单、实验和开源设计参考
+
+[C2 预登记](../../experiments/capabilities/v2/PROTOCOL.md) · [C2 报告](../../experiments/capabilities/v2/README.md) · [逐单汇总](../../experiments/capabilities/v2/validation/report.json) · [体积分档](../../experiments/capabilities/v2/volumes.csv)
 
 [C1 预登记](../../experiments/capabilities/v1/PROTOCOL.md) · [C1 报告](../../experiments/capabilities/v1/README.md) · [参数明细](../../experiments/capabilities/v1/parameters.csv) · [机构复核](../../experiments/capabilities/v1/compatibility.csv)
 

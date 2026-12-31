@@ -2,7 +2,7 @@
 
 我们的目标是让一套机器人系统接收工单，到不同柜子取件，完成转移、称量与设备交接，把结果归到正确的容器和孔位，再清退耗材、归还原件。**人或上层程序确定实验目标、先决条件和验收要求，机器人负责把目标排成可执行的动作。** 当前处于仿真与设计阶段，部件均暂用。
 
-**[97 项工作能力与工单回放](docs/capabilities/index.html)** · [97 项参数 CSV](experiments/capabilities/v1/parameters.csv) · [机构冲突](experiments/capabilities/v1/compatibility.csv) · [原表](docs/capabilities/actions.csv) · [启发式学习结果](experiments/mobile_order/v1/README.md) · [体积移液与校准](docs/t03/VOLUME.md) · [社区参与评估](docs/participation/README.md) · [English reproduction](experiments/mobile_order/v1/REPRODUCE.md)
+**[97 项工作能力与工单回放](docs/capabilities/index.html)** · [C2 连续工单报告](experiments/capabilities/v2/README.md) · [逐项执行表](experiments/capabilities/v2/coverage.csv) · [97 项观测值](experiments/capabilities/v2/measurements.csv) · [C1 参数](experiments/capabilities/v1/parameters.csv) · [机构冲突](experiments/capabilities/v1/compatibility.csv) · [原表](docs/capabilities/actions.csv) · [启发式学习结果](experiments/mobile_order/v1/README.md) · [体积移液与校准](docs/t03/VOLUME.md) · [社区参与评估](docs/participation/README.md) · [English reproduction](experiments/mobile_order/v1/REPRODUCE.md)
 
 **[交互式整室总图](docs/architecture/mobile/index.html)** · [四种布局与取舍](docs/architecture/mobile/README.md#choose) · [一张完整实验工单](#mission) · [已验证的能力](#evidence) · [近期优先级](#now) · [初始化](#start) · [仓库目录](#docs)
 
@@ -34,6 +34,10 @@
 <a id="evidence"></a>
 
 ## 已经验证了哪些能力？
+
+[C2 连续工单](experiments/capabilities/v2/README.md#jobs)已把 15 类、97 项能力接入空件跨站、工具与载具、虚拟体积与耗材、称量与色标、故障恢复五类仿真。2027-01-01，冻结后在 32 个新公开起点[复测](experiments/capabilities/v2/README.md#results)，常规完成 256/256 单，逐项指定故障和缺证各正确停止 3,104/3,104 单。设备第 6 帧才放行时由 0/32 提高到 32/32，模拟滞留量翻倍时由 78/128 提高到 128/128。常规移液绝对误差第 95 百分位由 0.486 升至 0.579 µL。[定位、盖件和三车接触](experiments/capabilities/v2/README.md#contact)仍有适用范围限制。
+
+运行 `python3 -m experiments.capabilities.v2` 执行全部五张示例单。运行 `python3 -m experiments.capabilities.v2 PICK06` 查看四次交接，或在[工作能力表](docs/capabilities/index.html#execution)查单步输入与停机原因。工单依赖预先给定，尚未验证任意目标的自动编排或整室连续接触。
 
 [C1 逐项复测](experiments/capabilities/v1/README.md)覆盖 95 个仿真动作或检查程序、2 个独立判定器。2027-01-01，入选版在 64 个新公开起点的正常调用中通过 6,208/6,208。指定异常与缺证分别拒绝 6,208/6,208。单项测试只覆盖指定输入。接到 [P0 机械模型](experiments/capabilities/v1/README.md#contact)后，C1 定位完成 36/48，保留完成 48/48 的 P0 原配准。常规虚拟移液 64/64 合格，模拟滞留量翻倍后为 41/64。
 
@@ -157,12 +161,12 @@
 
 ## 目前在做什么？
 
-**接下来把 MO1 的模拟码串换成腕部图像，把六条抓放指令接入连续接触仿真。** 先确认房间与接驳口，再让同一空件跨 S 库柜、W 大台和 D 设备往返。 路上测试定位与停靠，靠站后核对身份和控制权。确认不会错交或重复执行，再加工具换装、模拟液和盲样读数。[整室验收顺序](docs/architecture/mobile/README.md#next) · [已有对接、重启与计量问题](docs/status/README.md#plan)
+**接下来将 C2 的合成标签换成腕部图像，将空件四次交接接入同一个连续接触场景。** 先确认房间与接驳口，再让同一空件跨 S 库柜、W 大台和 D 设备往返。路上测试定位与停靠，靠站后核对身份和控制权。确认不会错交或重复执行，再加工具换装、模拟液和盲样读数。[整室验收顺序](docs/architecture/mobile/README.md#next) · [已有对接、重启与计量问题](docs/status/README.md#plan)
 
 | 工作方向 | 已有证据 | 接下来 |
 |---|---|---|
 | 整室与移动工作台 | [固定岛 v2](experiments/multilevel/island_v2/README.md#contact)完成 15 单 × 4 条件，整室已有[布局试算](docs/architecture/mobile/README.md#size)和[工单编排](experiments/mobile_order/v1/README.md) | 拟定站口与传感器接口，先验证重新定位、读单件码和原件交回 |
-| T03 工作站 | [固定杯](experiments/t03_water/v3/README.md)已验证称量与调整。[V5.2](experiments/t03_water/v5/README.md)比较空气置换和正位移 | 用独立校准、有效行程和盲测体积检验低成本驱动，先验证领盒、取头和退头 |
+| T03 工作站 | [固定杯](experiments/t03_water/v3/README.md)已验证称量与调整。[V5.2](experiments/t03_water/v5/README.md)比较空气置换和正位移 | 用独立校准、有效行程和盲测体积检验低成本驱动，复测常规误差回退及耗材装卸接触 |
 | T03 分配精度 | [P4.1](experiments/t03_precision/p4/README.md) 从工具已装料开始，正常条件下 25,000 次中有 24,998 次合格 | 检查两台参考仪表共同漂移时的误放行 |
 | T01 视觉分拣 | [第五轮补充 v1 独立验证](experiments/t01_validation/r5/README.md)原图及四种干扰各 18/18，40% 遮挡 17/18 | 用开发样本检查漏检后的再次观测，保留[超时回放](experiments/t01_validation/r5/occlude40-failure.gif) |
 | 抓取、对接和末端工具 | [机械专项](docs/ROADMAP.md#contact)的偏心抓取和方销对接已通过 v2 公开仿真验收，开合盖仍在开发 | 复查贴壁、退让与回扣，按原判据记录失败 |

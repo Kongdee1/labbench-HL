@@ -1,8 +1,8 @@
 # T03 移液按体积验收，天平只用于独立校准
 
-移液工单指定接收器和交付体积，单位为 µL 或 mL。计量人员在独立校准任务中使用天平，移液程序只读取经批准的校准版本及作业传感器。仿真评估者在交付结束后独立核对器内体积。**现有毫克级试验仍按原质量判据保留。** [C1 数值模型](../../experiments/capabilities/v1/README.md#volume)已跑常规和滞留翻倍两组，分别为 64/64 和 41/64 合格。体积任务尚未通过整机或实物验收。 本文是非生物代理液仿真预案，未接入实物。
+移液工单指定接收器和交付体积，单位为 µL 或 mL。计量人员在独立校准任务中使用天平，移液程序只读取经批准的校准版本及作业传感器。仿真评估者在交付结束后独立核对器内体积。**现有毫克级试验仍按原质量判据保留。** [C2 四档体积对照](../../experiments/capabilities/v2/README.md#volume)在常规和虚拟滞留量翻倍两组各通过 128/128 张仿真单。常规误差有回退。尚未通过整机或实物验收。
 
-[工单与编排](#order) · [天平如何校准](#calibration) · [离线检查](#example) · [学习怎样比较](#study) · [如何验收](#accept) · [来源](#sources) · [交互示例](index.html#volume)
+[工单与编排](#order) · [天平如何校准](#calibration) · [离线检查](#example) · [C2 体积结果](#c2) · [学习怎样比较](#study) · [如何验收](#accept) · [来源](#sources) · [交互示例](index.html#volume)
 
 <a id="order"></a>
 
@@ -47,6 +47,16 @@ python3 -B docs/t03/calibration/check.py -v
 
 八项测试检查工单、校准、边界和反例能否正确区分。**通过这些检查只代表示例符合接口预期。** 这里没有测量真实精度、运行流体仿真或做策略学习。两点线性关系、容差和有效期不可用于实物。
 
+<a id="c2"></a>
+
+## 新增虚拟信号对体积误差有什么影响？
+
+2027-01-01，[C2 连续工单](../../experiments/capabilities/v2/README.md#volume)用模拟参考量进行三个刻度的拟合与两个内点的复核，执行端不读取天平。最大校准残差为 0.0192 µL。作业端使用同一校准版本与同一对模拟信号，比较固定和自适应补偿。四个目标档分别为 150、200、350 和 420 µL，每档使用相同的 32 个起点。每单按接收器新增体积 ±2 µL 判断。
+
+- 常规条件两版均合格 128/128，绝对误差第 95 百分位由 0.486 升至 0.579 µL。四档均出现回退。
+- 模拟滞留翻倍时，合格数从 78/128 增至 128/128，绝对误差第 95 百分位从 3.516 降至 1.042 µL。见[分档结果](../../experiments/capabilities/v2/volumes.csv)。
+- 两组都假设松弛信号能跟踪滞留，尚未验证这种关系在实际测量中是否成立。[C1 数值模型](../../experiments/capabilities/v1/README.md#volume)的常规 64/64 与滞留翻倍 41/64 属于不同试验，保留原记录。
+
 <a id="study"></a>
 
 ## 如何检验启发式学习带来的改进？
@@ -74,12 +84,13 @@ python3 -B docs/t03/calibration/check.py -v
 
 全量报告分配单数、合格率、拒绝、超时、误放行及其分母。按工具、目标和条件分别列出有符号偏差、绝对误差的中位数与第 95 百分位、重复性标准差（µL）、周期（s）和损耗（µL）。另报缺测率，不能把缺测当零误差。体积性能的整理与报告可参考 [ISO 23783-3][iso3]。
 
-**下一项交付**由计量与评估负责人在 [C1 虚拟模型](../../experiments/capabilities/v1/README.md#next)之外给出多点校准残差、量程与不确定度预算、独立仿真回放和预登记判据。独立审查通过后再冻结协议。实际量程、容差、样本量和驱动型号均待定。
+**下一项交付**由计量与评估负责人在 [C2 公开复测](../../experiments/capabilities/v2/README.md#next)基础上另行登记常规精度回退限制，改变传感器漂移与滞留的相关性，给出量程和不确定度预算。独立审查通过后再冻结协议。实际量程、容差、样本量和驱动型号均待定。
 
 <a id="sources"></a>
 
 ## 哪些旧证据仍然适用？
 
+- [C2 仿真 quantity.py](../../experiments/capabilities/v2/quantity.py) · [观测表 measurements.csv](../../experiments/capabilities/v2/measurements.csv) · [公开验证 report.json](../../experiments/capabilities/v2/validation/report.json)
 - [example.json](calibration/example.json) · [check.py](calibration/check.py) · [runtime.py](calibration/runtime.py) · [五种交互情形](index.html#volume)
 - [固定杯 v3 README.md](../../experiments/t03_water/v3/README.md#result)和[已装料分配 P4.1 README.md](../../experiments/t03_precision/p4/README.md#results)保留原称量成绩，可用来设计偏差与异常反例。
 - [双头 V5.2 README.md](../../experiments/t03_water/v5/README.md#grid)曾改变目标体积，但使用增重反馈和质量误差，且存在[未标定的小行程](../../experiments/t03_water/v5/README.md#limits)。旧结果无法证明移液程序脱离天平后的体积性能。
