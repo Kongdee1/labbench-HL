@@ -1,0 +1,9 @@
+{
+  "rows": 75000,
+  "ordered_sha256": "16fc6ebd8955eb0b5b0b9e43920d35faefb42a2b67825df7c9f6b1fd0bbb8c5e",
+  "manifest": "83c1ab6c8646404b32847e8cf24bf62bf17ac672a5290e21efe6ef65361cdf8d",
+  "jobs": 6,
+  "python": "3.13.5",
+  "numpy": "2.6.0",
+  "wall_s": 10.115
+}
