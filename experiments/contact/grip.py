@@ -23,7 +23,7 @@ def move(x, y, z, gap, steps):
 
 def run(cue):
     target = cue
-    tries = 2 if MODE == "retry" else 1
+    tries = 2 if MODE in ("gap", "retry") else 1
     for attempt in range(tries):
         if MODE != "once":
             estimate = locate((yield "rgb"))
@@ -32,13 +32,17 @@ def run(cue):
         x, y = target
         yield from move(x, y, 0.100, 0.070, 57)
         yield from move(x, y, 0.006, 0.070, 44)
-        s = yield from move(x, y, 0.006, 0.020, 34)
-        if sum(s.joints_m[3:]) > 0.023 or MODE == "once":
+        peak_y = 0.0
+        for _ in range(34):
+            s = yield Action(x, y, 0.006, 0.020)
+            peak_y = max(peak_y, abs(s.forces_n[1]))
+        risky = MODE == "retry" and peak_y > 0.045
+        if (sum(s.joints_m[3:]) > 0.023 and not risky) or MODE == "once":
             yield from move(x, y, 0.065, 0.020, 43)
             return
         if attempt + 1 == tries:
             return
-        # Empty closure. Open before withdrawing to reobserve from home.
+        # Empty or off-centre closure. Open before withdrawing to reobserve from home.
         yield from move(x, y, 0.006, 0.070, 33)
         yield from move(x, y, 0.100, 0.070, 44)
         yield from move(0.0, 0.0, 0.100, 0.070, 57)
