@@ -5,10 +5,69 @@ import gzip
 import hashlib
 import json
 import re
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 RUN = HERE.parents[1] / "experiments/mobile_order/v1"
+
+
+C1 = HERE.parents[1] / "experiments/capabilities/v1"
+
+
+def verified(path, digest):
+    raw = gzip.decompress(path.read_bytes())
+    if hashlib.sha256(raw).hexdigest() != digest:
+        raise ValueError(path)
+    return [json.loads(line) for line in raw.splitlines()]
+
+
+def trials(ids):
+    sys.path.insert(0, str(HERE.parents[1]))
+    from experiments.capabilities.v1.study import matrix
+    from experiments.capabilities.v1.evidence import export, evidence
+    from experiments.capabilities.v1.cases import samples
+
+    results = C1 / "validation"
+    frozen = json.loads((C1 / "freeze.json").read_text())["snapshot"]
+    for path, digest in frozen["files"].items():
+        assert (
+            hashlib.sha256((HERE.parents[1] / path).read_bytes()).hexdigest() == digest
+        )
+    chosen = frozen["selected"]
+    manifest = json.loads((results / "report.json").read_text())
+    seed = manifest["start"]
+    cases = samples(seed)
+    with (C1 / "parameters.csv").open() as f:
+        rows = {r["id"]: r for r in csv.DictReader(f)}
+    assert set(rows) == ids
+    for row in matrix("c0", chosen):
+        assert rows[row["id"]] == {k: str(v) for k, v in row.items()}
+    assert export() == (C1 / "compatibility.csv").read_text()
+    for e in evidence():
+        rows[e["id"]]["cross"] = e
+    for key, c in cases.items():
+        rows[key]["inputs"] = {
+            mode: c.input(mode) for mode in ("normal", "fault", "missing")
+        }
+    jobs = {}
+    for name in ("c0", chosen):
+        info = manifest["versions"][name]
+        for event in verified(results / (name + ".jsonl.gz"), info["sha256"]):
+            if event["seed"] != seed:
+                continue
+            rows[event["id"]].setdefault(name, {})[event["mode"]] = event
+        flows = json.loads((results / ("flows-" + name + ".json")).read_text())
+        replay = verified(results / ("flows-" + name + ".jsonl.gz"), flows["sha256"])
+        jobs[name] = flows["results"]
+        for r in replay:
+            if r["seed"] in (seed, seed + 1):
+                jobs[name][r["job"] + "/" + r["mode"]].setdefault(
+                    "examples", []
+                ).append(r)
+    return dict(
+        seed=seed, selected=chosen, rows=rows, jobs=jobs, versions=manifest["versions"]
+    )
 
 
 def bundle():
@@ -37,7 +96,12 @@ def bundle():
                 cases[row["group"]] = row
         assert set(cases) == set(info["groups"])
         results[name] = {"cases": cases, "metrics": info["metrics"]}
-    return {"actions": actions, "versions": frozen["selected"], "results": results}
+    return {
+        "trials": trials(ids),
+        "actions": actions,
+        "versions": frozen["selected"],
+        "results": results,
+    }
 
 
 if __name__ == "__main__":

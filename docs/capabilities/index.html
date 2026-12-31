@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <link rel="icon" href="data:," />
-    <title>从一张工单到 97 项机器人动作 · LabBench-HL</title>
+    <title>97 项机器人能力的参数与仿真结果 · LabBench-HL</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -12,14 +12,16 @@
     <aside id="rail">
       <a class="logo" href="../../README.md">LabBench-HL</a><small>全自动化实验室</small>
       <nav>
-        <a href="#order">01　空件工单回放</a>
+        <a href="#trials">01　单项试验与工单</a>
         <a href="#library">02　工作能力表</a>
-        <a href="#results">03　学习对照</a>
-        <a href="#sources">04　依据与范围</a>
+        <a href="#order">03　跨站工单回放</a>
+        <a href="#results">04　编排策略对照</a>
+        <a href="#sources">05　依据与范围</a>
       </nav>
       <button id="expand">收起全部</button>
       <footer>
-        <a href="actions.csv" download>下载完整表格 CSV ↓</a
+        <a href="../../experiments/capabilities/v1/parameters.csv" download>下载参数表 CSV ↓</a
+        ><a href="actions.csv" download>下载原能力表 CSV ↓</a
         ><a href="../architecture/mobile/index.html">交互式整室总图 ↗</a
         ><a href="../t03/index.html#volume">移液与独立校准 ↗</a
         ><a href="../participation/README.md">社区参与评估 ↗</a>
@@ -29,13 +31,83 @@
       <article>
         <header>
           <div class="kicker"><span>LABBENCH–HL　 /　 动作与证据</span> <span>2027.01.01</span></div>
-          <h1>从一张工单到 <span>97 项动作</span></h1>
+          <h1><span>97 项动作</span>如何验收？</h1>
           <p>
-            人指定目标和先后约束，程序选择可用站口，编排每次交接。先看一只空件怎样离柜、送检和归还，再查每个动作需要的证据。
+            每项动作都试了正常输入、指定异常和缺少证据三种情况。查参数、对照结果与失败记录，或回放一张模拟工单。数据来自仿真，设备规格暂用。
           </p>
         </header>
+        <details id="trials" open>
+          <summary>01　哪些动作有改进？</summary>
+          <div class="scoreline" id="summary"></div>
+          <p class="note">
+            C1 冻结后用相同的 64 个新起点逐项复测。入选版每项指标共 97 × 64
+            次调用。故障停机单列，数字不能换算成整机成功率。点下方动作，查看两版的正常通过数和参数。
+          </p>
+          <div class="row" id="gains"></div>
+          <p>
+            接到原机械模型后，<button class="link" data-row="DOCK01">定位 DOCK01</button> 完成 36/48，原 P0
+            完成 48/48。另有<button class="link" data-row="OPEN05">开盖</button>、<button
+              class="link"
+              data-row="OPEN06"
+            >
+              合盖</button
+            >力限冲突和<button class="link" data-row="STORE04">三车侧推失败</button>待处理。
+          </p>
+          <h3>三类串联工单</h3>
+          <p>
+            选择一个条件，比较两版在同一批模拟工单上走到了哪一步。常规移液按接收器内新增体积核算，容差 ±2
+            µL。滞留量翻倍时，入选版仍有 23 单超差。
+          </p>
+          <div class="row">
+            <select id="kind" aria-label="工单类型"></select>
+            <select id="condition" aria-label="串联条件"></select>
+            <select id="example" aria-label="选择配对样本">
+              <option value="0">样本 01</option>
+              <option value="1">样本 02</option></select
+            ><select id="controller" aria-label="回放版本">
+              <option value="c7">入选版 c7</option>
+              <option value="c0">基线 c0</option>
+            </select>
+          </div>
+          <div class="pair" id="pair" aria-live="polite"></div>
+          <div class="kicker"><span id="jobSeed"></span><span id="jobEnd"></span></div>
+          <div id="sequence" aria-label="点选动作查看原始观测"></div>
+          <div class="readout trace">
+            <div>
+              <div class="kicker" id="serial"></div>
+              <h3 id="action"></h3>
+              <div id="why"></div>
+              <button class="link" id="findAction">查单项条件和参数</button>
+            </div>
+            <div>
+              <div class="kicker" id="side"></div>
+              <pre id="event"></pre>
+            </div>
+          </div>
+          <p class="links">
+            <a href="../../experiments/capabilities/v1/README.md">C1 完整结果和限制</a
+            ><a href="../../experiments/capabilities/v1/compatibility.csv" download>下载机构复核表 ↓</a
+            ><a href="../../experiments/capabilities/v1/parameters.csv" download>下载参数 CSV ↓</a>
+          </p>
+        </details>
+        <details id="library" open>
+          <summary>02　工作能力表</summary>
+          <p>
+            展开动作可看 C1
+            的参数、观测分布、指定故障和缺证记录。原表的历史证据单独保留。天平只用于独立校准与称量任务。
+          </p>
+          <div class="row filters">
+            <input type="search" id="search" placeholder="查动作、故障或编号" aria-label="搜索动作" />
+            <select id="category" aria-label="动作分类"></select>
+            <select id="method" aria-label="本轮试验类型"></select
+            ><select id="status" aria-label="原表证据"></select
+            ><button id="clear">清空筛选</button>
+          </div>
+          <div id="count" aria-live="polite"></div>
+          <div id="rows"></div>
+        </details>
         <details id="order" open>
-          <summary>01　空件能否回到原位？</summary>
+          <summary>03　空件能否回到原位？</summary>
           <div class="row">
             <label
               >工况
@@ -71,23 +143,8 @@
           </div>
           <div class="note" id="caption"></div>
         </details>
-        <details id="library" open>
-          <summary>02　工作能力表</summary>
-          <p>
-            按单项证据梳理，每项可展开。工单回放只验证指令顺序和模拟信号，机构与视觉需各自验证。移液以 µL
-            交付，天平仅用于校准。按质量称量单独考核。
-          </p>
-          <div class="row filters">
-            <input type="search" id="search" placeholder="查动作、故障或编号" aria-label="搜索动作" />
-            <select id="category" aria-label="动作分类"></select>
-            <select id="status" aria-label="证据类型"></select
-            ><button id="clear">清空筛选</button>
-          </div>
-          <div id="count" aria-live="polite"></div>
-          <div id="rows"></div>
-        </details>
         <details id="results" open>
-          <summary>03　改程序与增加重试有何差别？</summary>
+          <summary>04　改程序与增加重试有何差别？</summary>
           <p>
             每个条件按相同起点逐单配对。正常与外推列出完成数，故障列出正确停止数。每行可以回看一张对应工单。
           </p>
@@ -105,16 +162,21 @@
           </p>
         </details>
         <details id="sources" open>
-          <summary>04　原件与使用范围</summary>
+          <summary>05　原件与使用范围</summary>
           <p>
-            本页是离线记录查询。动作条目的证据来自不同装配与任务，不能合计为整机通过率。回放按登记协议取每组第一张验证单，支持同单切换策略。站点间采用直角距离，停靠只模拟单轴偏差，扫码和回执由仿真生成。
+            本页是离线记录查询。动作条目的证据来自不同装配与任务，不能合计为整机通过率。C1
+            串联回放展示每组前两张验证单，MO1
+            跨站回放展示首张，均支持同单切换策略。站点间采用直角距离，停靠只模拟单轴偏差，扫码和回执由仿真生成。
           </p>
           <p class="links">
-            <a href="README.md">分项与开源依据</a><a href="actions.csv">原表</a
+            <a href="../../experiments/capabilities/v1/PROTOCOL.md">C1 试验方案</a
+            ><a href="../../experiments/capabilities/v1/freeze.json">C1 冻结清单</a
+            ><a href="../../experiments/capabilities/v1/validation/report.json">C1 原始汇总</a
+            ><a href="README.md">分项与开源依据</a><a href="actions.csv">原表</a
             ><a href="build.py">数据生成</a
-            ><a href="../../experiments/mobile_order/v1/PROTOCOL.md">预登记方案</a
+            ><a href="../../experiments/mobile_order/v1/PROTOCOL.md">MO1 预登记方案</a
             ><a href="../../experiments/mobile_order/v1/API.md">动作接口</a
-            ><a href="../../experiments/mobile_order/v1/freeze.json">冻结清单</a
+            ><a href="../../experiments/mobile_order/v1/freeze.json">MO1 冻结清单</a
             ><a href="../t03/VOLUME.md">体积验收</a>
           </p>
         </details>

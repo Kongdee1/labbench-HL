@@ -1,5 +1,7 @@
 # LabBench-HL 实验与回放索引
 
+[C1 工作能力逐项试验](capabilities/v1/README.md)覆盖原表 97 个编号。可查[参数与分布](capabilities/v1/parameters.csv)、[20 项机构复核](capabilities/v1/compatibility.csv)和[三类串联工单](capabilities/v1/README.md#jobs)。在仓库根目录运行 `python3 -m experiments.capabilities` 列出可回放的动作。
+
 [MO1 空件编排](mobile_order/v1/README.md)比较单纯增加重试与改写决策逻辑。可查[逐步回放与能力表](../docs/capabilities/index.html)、[体积校准接口示例](../docs/t03/VOLUME.md#example)及[英文复现说明](mobile_order/v1/REPRODUCE.md)。
 
 [阶段总报告与下一轮计划](../docs/status/README.md)统一列出 P0–P2 的能力边界、工单和未完成项。运行 `.venv/bin/python -m experiments.status` 可复核归档。

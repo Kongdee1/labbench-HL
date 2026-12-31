@@ -2,7 +2,7 @@
 
 我们的目标是让一套机器人系统接收工单，到不同柜子取件，完成转移、称量与设备交接，把结果归到正确的容器和孔位，再清退耗材、归还原件。**人或上层程序确定实验目标、先决条件和验收要求，机器人负责把目标排成可执行的动作。** 当前处于仿真与设计阶段，部件均暂用。
 
-**[97 项工作能力与工单回放](docs/capabilities/index.html)** · [工作表 CSV](docs/capabilities/actions.csv) · [启发式学习结果](experiments/mobile_order/v1/README.md) · [体积移液与校准](docs/t03/VOLUME.md) · [社区参与评估](docs/participation/README.md) · [English reproduction](experiments/mobile_order/v1/REPRODUCE.md)
+**[97 项工作能力与工单回放](docs/capabilities/index.html)** · [97 项参数 CSV](experiments/capabilities/v1/parameters.csv) · [机构冲突](experiments/capabilities/v1/compatibility.csv) · [原表](docs/capabilities/actions.csv) · [启发式学习结果](experiments/mobile_order/v1/README.md) · [体积移液与校准](docs/t03/VOLUME.md) · [社区参与评估](docs/participation/README.md) · [English reproduction](experiments/mobile_order/v1/REPRODUCE.md)
 
 **[交互式整室总图](docs/architecture/mobile/index.html)** · [四种布局与取舍](docs/architecture/mobile/README.md#choose) · [一张完整实验工单](#mission) · [已验证的能力](#evidence) · [近期优先级](#now) · [初始化](#start) · [仓库目录](#docs)
 
@@ -34,6 +34,10 @@
 <a id="evidence"></a>
 
 ## 已经验证了哪些能力？
+
+[C1 逐项复测](experiments/capabilities/v1/README.md)覆盖 95 个仿真动作或检查程序、2 个独立判定器。2027-01-01，入选版在 64 个新公开起点的正常调用中通过 6,208/6,208。指定异常与缺证分别拒绝 6,208/6,208。单项测试只覆盖指定输入。接到 [P0 机械模型](experiments/capabilities/v1/README.md#contact)后，C1 定位完成 36/48，保留完成 48/48 的 P0 原配准。常规虚拟移液 64/64 合格，模拟滞留量翻倍后为 41/64。
+
+从仓库根目录运行 `python3 -m experiments.capabilities` 列出全部编号，用 `python3 -m experiments.capabilities VOL01` 看体积单位转换。可[导出观测模板或回放整单](experiments/capabilities/v1/README.md#use)。C1 复现环境为 Python 3.13.5。
 
 [MO1 空件跨站编排](experiments/mobile_order/v1/README.md#result)使用[能力表](docs/capabilities/README.md)中 23 个命令。2027-01-01 冻结后，五组共 640 张正常模拟单，固定程序完成 161 张，增加重试完成 289 张，代理根据失败改写后完成 640 张。另有 1,024 张指定停机单全部正确拦截。靠站仅模拟单轴偏差，读码、抓放和回执是仿真信号。额外的[延迟诊断](experiments/mobile_order/release_probe.json)发现，连续六次未获许可会提前停止。
 

@@ -1,12 +1,20 @@
 # 实验室机器人工作能力表 · 从工单目标拆到 97 项可核对的动作
 
-人或上层程序决定要完成什么、先后约束和验收条件。机器人根据工位与工具的实际状态选择动作、核对证据、处理例外。**先用空件检验跨站编排，再分别验证换头和按体积移液。** 这里把原有研究拆成 15 类工作，便于查出一次任务缺少的动作和观测。动作编号也用于[首轮移动工单 MO1](../../experiments/mobile_order/v1/PROTOCOL.md)。
+人或上层程序决定要完成什么、先后约束和验收条件。机器人根据工位与工具的实际状态选择动作、核对证据、处理例外。**全部 97 个编号已实现可运行的仿真单元或判定器。** 其中 36 项依靠模拟信号回放，机械结构与真实计量须分开验证。 这里把原有研究拆成 15 类工作，便于查出一次任务缺少的动作和观测。动作编号也用于[首轮移动工单 MO1](../../experiments/mobile_order/v1/PROTOCOL.md)。
 
-[交互工作表与工单回放](index.html) · [逐项工作表 CSV](actions.csv) · [能力总览](#groups) · [编排示例](#order) · [移液与校准](#volume) · [异常与优化](#tests) · [资料与依据](#sources)
+[交互工作表与工单回放](index.html) · [逐项参数](../../experiments/capabilities/v1/parameters.csv) · [C1 结果](#c1) · [逐项工作表 CSV](actions.csv) · [能力总览](#groups) · [编排示例](#order) · [移液与校准](#volume) · [异常与优化](#tests) · [资料与依据](#sources)
+
+<a id="c1"></a>
+
+## 本轮新增了哪些可运行的能力？
+
+2027-01-01 的 [C1 报告](../../experiments/capabilities/v1/README.md)逐项给出了输入、返回值、固定条件、异常和缺证记录。入选版在 64 个新起点中通过全部预设单元用例。按[串联记录](../../experiments/capabilities/v1/README.md#jobs)，模拟滞留量翻倍后有 23/64 单超差，放行迟至第 6 帧时有 64/64 单在第 4 帧停下。
+
+[机构复核](../../experiments/capabilities/v1/compatibility.csv)保留 P0 原定位、开合盖力限冲突和三车侧推失败。可在仓库根目录用 `python3 -m experiments.capabilities` 列出编号，按[本地示例](../../experiments/capabilities/v1/README.md#use)修改观测并重跑。下方的证据分级保留 C1 之前的基线，便于区分既有任务与本轮新增的测试。
 
 <a id="groups"></a>
 
-## 哪些动作已有证据，哪些还要单独试？
+## C1 之前，原表里的各项证据覆盖到哪一步？
 
 [actions.csv](actions.csv) 以 2027-01-01 的整室初版 `9eee1b3` 及[体积任务预案](../t03/VOLUME.md)为依据。每行对应一个可单独检查的动作或判断。**29 项有局部仿真分项记录，13 项有开发试验，11 项只有接口示例，44 项待验证。** 这些数字统计动作条目。同一次试验可能覆盖多行，不能相加计算实验次数或整机完成率。
 
@@ -82,6 +90,8 @@
 <a id="sources"></a>
 
 ## 原始清单、实验和开源设计参考
+
+[C1 预登记](../../experiments/capabilities/v1/PROTOCOL.md) · [C1 报告](../../experiments/capabilities/v1/README.md) · [参数明细](../../experiments/capabilities/v1/parameters.csv) · [机构复核](../../experiments/capabilities/v1/compatibility.csv)
 
 - [原始操作分类 OPERATIONS.md](../OPERATIONS.md#sources)保留各厂商器具与自动化设备的原链接。[REFERENCES.md](../REFERENCES.md#automation)记录开源项目核查时的提交、许可和依赖，以下只借鉴接口划分。
 - [LabOP](https://github.com/Bioprotocols/labop#protocol-execution)将计划和每次执行的记录分开，可用于区分能力编号与调用实例。[OR-Tools 作业排程](https://developers.google.com/optimization/scheduling/job_shop)说明先后约束和设备互斥，适合 PLAN 类的排程检查。
