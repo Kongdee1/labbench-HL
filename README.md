@@ -24,7 +24,7 @@
 
 [C2 连续工单报告](experiments/capabilities/v2/README.md) · [逐项执行表](experiments/capabilities/v2/coverage.csv) · [97 项观测值](experiments/capabilities/v2/measurements.csv) · [C1 参数](experiments/capabilities/v1/parameters.csv) · [机构冲突](experiments/capabilities/v1/compatibility.csv) · [原表](docs/capabilities/actions.csv) · [启发式学习结果](experiments/mobile_order/v1/README.md) · [体积移液与校准](docs/t03/VOLUME.md) · [社区参与评估](docs/participation/README.md) · [English reproduction](experiments/mobile_order/v1/REPRODUCE.md)
 
-**[交互式整室总图](docs/architecture/mobile/index.html)** · [四种布局与取舍](docs/architecture/mobile/README.md#choose) · [一张完整实验工单](#mission) · [已验证的能力](#evidence) · [近期优先级](#now) · [初始化](#start) · [仓库目录](#docs)
+**[交互式整室总图](docs/architecture/mobile/index.html)** · [四种布局与取舍](docs/architecture/mobile/README.md#choose) · [一张完整实验工单](#mission) · [大小脑与技能层](#hl-plan) · [已验证的能力](#evidence) · [近期优先级](#now) · [初始化](#start) · [仓库目录](#docs)
 
 ![左侧分柜储物与领用耗材，中央移动台带一台机械臂、腕部相机、随行架和移液头，后方固定大台负责称量，右侧是仪器与回收区](docs/architecture/mobile/room-v1.png)
 
@@ -115,11 +115,31 @@
 
 [任务表](docs/ROADMAP.md#tasks) · [本地与云端](docs/ROADMAP.md#repos) · [实验索引](experiments/README.md) · [待办](TODO.md) · [归档规则](docs/README.md#filing) · [从单桌到整室的阶段图解](docs/plan/index.html)
 
-- **项目进度**　[当前工作](#now) · [HL 选题与对照方案](docs/HL_COMPARISON.md) · [六阶段路线](docs/ROADMAP.md#system) · [首台样机](docs/transfer/README.md) · [设备接入](docs/integration/README.md)
+- **项目进度**　[大小脑规划](#hl-plan) · [当前工作](#now) · [HL 选题与对照方案](docs/HL_COMPARISON.md) · [六阶段路线](docs/ROADMAP.md#system) · [首台样机](docs/transfer/README.md) · [设备接入](docs/integration/README.md)
 - **任务演示**　[称量场景](#watch) · [任务拆分](#tasks) · [称量之后](#operations) · [基础操作清单](docs/OPERATIONS.md)
 - **机械专项**　[偏心抓取](experiments/contact/v2/grip/README.md) · [方销对接](experiments/contact/v2/dock/README.md) · [空件取放](experiments/contact/v3/README.md) · [翻盖与回扣](experiments/contact/v7/README.md) · [三维回放](experiments/contact/v7/index.html)
 - **实验室空间**　[单臂岛 v2 接触与三方案对照](experiments/multilevel/island_v2/index.html) · [三套布局与工时估算](docs/architecture/layout.html) · [多层原型](#architecture) · [三车 v3 结构对照](experiments/multilevel/v3/index.html) · [五层三维仿真](experiments/multilevel/v1/index.html) · [仓储](docs/architecture/STORAGE.md)
 - **开发与选型**　[初始化](#start) · [目录说明](#docs) · [器材库](library/README.md) · [部件统一 STD-01](library/standards/README.md)
+
+<a id="hl-plan"></a>
+
+## 大脑和小脑怎样分工，分几步做？
+
+现阶段只做小脑：工单由确定性程序下发，暂不接大模型。小脑是 HL 技能，负责感知、运动、接触判断和局部恢复，运行时不联网、不调用大模型。中间由一个确定性的编排器把关：校验参数与前置条件，核对证据与孔位归属，记台账。安全层独立，任何一层都不能把它关掉。将来补上大脑时，它只负责选技能和填参数，技能契约不用改。
+
+技能只有四种结果。`done` 做完且证据齐全；`refused` 参数或前置条件不通过，一个动作都没有开始；`failed` 动作开始了，被能力程序自己的规则停下；`uncertain` 证据缺失或矛盾，结果不可信，不得入账。少给了液不算动作失败，算结果不可信，这条分界由独立判分程序守住。
+
+首个场景是分子生物学实验室，首个参考工单是闭管 qPCR：配成后管子不再打开，扩增与读数在同一台设备内完成，不含电泳与读胶。容器默认穿刺密封，开盖降级为边界能力，只用于人送进来的原厂耗材。
+
+| 阶段 | 交付 | 过关条件 |
+|---|---|---|
+| 1. 统一接口 | 技能契约、编排器、技能目录，按 QP1 包装七个技能 | 契约字段齐全，四种结果各有判据，故障注入时停在正确的一步 |
+| 2. 只做小脑，跑通 QP1 | 固定工单下发器、物件台账、模拟热循环与光学设备 | 固定工单三次独立运行都给出全部孔位的结果或明确拒绝，无一例绑错孔号 |
+| 3. 证明共享有用 | 同一虚拟装置上的配对实验 | 预算相同、开局未见过、至少 3 批独立开发，结论能重复 |
+| 4. 跨场景试点 | 嵌入式、质检、机械臂、无人机各一个最小任务 | 每个场景按各自预先登记的标准判断 |
+| 5. 实机 | 首台样机，同一技能哈希的仿真与实机对照 | 完成标定与安全审查，并获得项目所有者的明确授权 |
+
+**[总体规划](docs/PLAN_HL.md)** · [技能层实现与故障对照](docs/SKILLS.md) · [七个技能与 24 个能力编号](docs/SKILLS.md#skills) · `python3 -m skills --catalog`
 
 <a id="watch"></a>
 <a id="先看一次称量决策"></a>

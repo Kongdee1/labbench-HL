@@ -1,0 +1,100 @@
+"""The parts library checks itself: marking rules, provenance, no id collisions."""
+
+import csv
+import json
+from pathlib import Path
+
+import pytest
+
+from scripts import library_check as check
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = check.load()
+ITEMS = check.items(DATA)
+
+
+def test_the_library_has_no_open_problems():
+    assert check.problems(DATA) == []
+
+
+def test_every_modified_part_says_what_it_came_from_and_what_it_breaks():
+    modified = {k: v for k, v in ITEMS.items() if v["class"] == "改造件"}
+    assert len(modified) >= 6
+    for key, item in modified.items():
+        mod = item["modification"]
+        assert mod["base"] in check.known(DATA), key
+        assert mod["changed"] and mod["reason"], key
+        assert mod["invalidates"] and mod["keeps"], key
+        assert item["basis"] == "modified", key
+
+
+def test_a_modified_part_without_a_record_is_caught():
+    broken = json.loads(json.dumps(DATA, ensure_ascii=False))
+    broken["parts"]["items"]["titration-cup"].pop("modification")
+    assert any("without a modification record" in p for p in check.problems(broken))
+
+
+def test_a_base_that_is_not_in_the_library_is_caught():
+    broken = json.loads(json.dumps(DATA, ensure_ascii=False))
+    broken["parts"]["items"]["titration-cup"]["modification"]["base"] = "no-such-part"
+    assert any("not in the library" in p for p in check.problems(broken))
+
+
+def test_an_id_that_collides_with_the_v1_catalog_is_caught():
+    broken = json.loads(json.dumps(DATA, ensure_ascii=False))
+    broken["parts"]["items"]["ep15"] = dict(broken["parts"]["items"]["carrier-a"])
+    assert any("already used in the v1 catalogs" in p for p in check.problems(broken))
+
+
+def test_simulation_values_name_their_provenance():
+    rows = DATA["sim"]["parameters"]
+    assert len(rows) >= 40
+    assert {r["source"] for r in rows.values()} <= check.SOURCES
+    for name, row in rows.items():
+        assert row["part"] in check.known(DATA), name
+        assert ("value" in row) != ("range" in row), name
+    assumed = [n for n, r in rows.items() if r["source"] == "assumed"]
+    assert len(assumed) > len(rows) / 2, "most values are still assumed; say so plainly"
+
+
+def test_an_unordered_range_is_caught():
+    broken = json.loads(json.dumps(DATA, ensure_ascii=False))
+    broken["sim"]["parameters"]["septum.thickness_mm"]["range"] = [0.4, 0.2]
+    assert any("not ordered" in p for p in check.problems(broken))
+
+
+def test_every_item_says_whether_it_can_be_simulated_today():
+    for key, item in ITEMS.items():
+        assert item["simulation"] in check.SIMULATION, key
+    ready = [k for k, v in ITEMS.items() if v["simulation"] == "ready"]
+    assert ready, "at least one part must be usable in simulation now"
+
+
+def test_the_csv_view_matches_the_catalog():
+    rows = list(csv.DictReader(check.VIEW.open()))
+    assert [r["编号"] for r in rows] == list(ITEMS)
+    assert list(rows[0]) == check.COLUMNS
+    for row in rows:
+        item = ITEMS[row["编号"]]
+        assert row["类别"] == item["class"] and row["仿真"] == item["simulation"]
+        assert row["改自"] == (item.get("modification") or {}).get("base", "")
+
+
+def test_the_old_catalogs_are_not_touched():
+    """New lines get new files. The v1 catalogs and their reviews stay as they are."""
+    assert len(DATA["old_parts"]) == 18 and len(DATA["old_instruments"]) == 18
+    assert "carrier-a" not in DATA["old_parts"]
+    queue = list(csv.DictReader((ROOT / "library/standards/review.csv").open()))
+    assert len(queue) == 19
+
+
+def test_nothing_in_the_library_needs_a_wider_gripper_than_the_main_line_has():
+    """The main line opens to 72 mm, so a 96-well plate's 85.48 mm short side is out of reach.
+    Plates ride on the carrier instead, and the carrier's grip face must fit."""
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    values = json.loads((root / "library/parts/lab-v1-sim.json").read_text())["parameters"]
+    grip = values["carrier.grip_width_mm"]["value"]
+    assert grip <= 72 - 12  # 12 mm of clearance, per the gripper's per-finger tolerance

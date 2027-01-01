@@ -1,0 +1,217 @@
+{
+  "version": "lab-v1",
+  "drawn_utc": "2027-01-01",
+  "note": "两条线缺的器械。全部待选，未询价未下单。",
+  "items": {
+    "syringe20": {
+      "name": "注射泵 20 mL",
+      "class": "外购件",
+      "line": "ch1",
+      "status": "provisional",
+      "basis": "principle",
+      "spec": {
+        "stroke_volume_ml": [
+          0.01,
+          20.0
+        ],
+        "resolution_ul": 1.0,
+        "accuracy": "相对误差不大于 2%",
+        "ports": "三通阀，配 fine-needle"
+      },
+      "interface": "装在移动头或固定配液位；细加用现有 zeus",
+      "verification": "换向空程、压力反馈、与针的配合、清洗",
+      "simulation": "none",
+      "origin": "thread:化学线 CH1 清单 E1",
+      "rationale": "首次加液约 17 mL，zeus 单次 1 mL 要分十几次。粗加用注射泵、终点前用 zeus，既省时间又保住终点精度。"
+    },
+    "thermal-block": {
+      "name": "热循环与荧光读数设备",
+      "class": "外购件",
+      "line": "bio",
+      "status": "provisional",
+      "basis": "principle",
+      "spec": {
+        "wells": 96,
+        "ramp_rate_c_per_s": [
+          2.0,
+          4.0
+        ],
+        "optics": "至少一个荧光通道",
+        "interface_note": "数字读数直接入账，不经人转述"
+      },
+      "interface": "接收 carrier-a 上的 plate-96-sealed；回执对应能力编号 DEV01 到 DEV04",
+      "verification": "孔型配合、封膜后的热传导、读数与孔位的绑定方式、断联恢复",
+      "simulation": "none",
+      "origin": "thread:标准件库 2027-01-01"
+    },
+    "ph-probe": {
+      "name": "pH 电极与变送器",
+      "class": "外购件",
+      "line": "ch1",
+      "status": "provisional",
+      "basis": "principle",
+      "spec": {
+        "response_s": {
+          "time_constant": [
+            2.0,
+            6.0
+          ],
+          "to_95pct": [
+            6.0,
+            18.0
+          ]
+        },
+        "noise_ph": 0.005,
+        "bias_ph": 0.05,
+        "reject_s": {
+          "time_constant_over": 30.0
+        }
+      },
+      "interface": "经 titration-cup 定位环的导向孔插入；配 rinse-station",
+      "verification": "响应时间、漂移、清洗后带液、浸没深度",
+      "simulation": "none",
+      "origin": "thread:化学线 CH1 清单 E5"
+    },
+    "stirrer": {
+      "name": "搅拌器",
+      "class": "外购件",
+      "line": "ch1",
+      "status": "provisional",
+      "basis": "principle",
+      "spec": {
+        "mix_time_constant_s": [
+          1.0,
+          3.0
+        ],
+        "placement": "与滴定杯秤同位",
+        "weighing_rule": "称量时必须停搅，停搅后等读数稳定"
+      },
+      "interface": "装在 wxs 秤位下方或旁侧，不得与秤盘接触",
+      "verification": "磁场对秤的影响、停搅等待时间、搅拌子跳动",
+      "simulation": "none",
+      "origin": "thread:化学线 CH1 清单 E6",
+      "rationale": "边搅边称会把搅拌扰动算进质量证据。停搅再称多花一两秒，但质量读数仍然是独立证据。"
+    },
+    "clarity-check": {
+      "name": "澄清判定",
+      "class": "外购件",
+      "line": "ch1",
+      "status": "provisional",
+      "basis": "principle",
+      "spec": {
+        "resolution_fraction": 0.002,
+        "method": "浊度或图像，二选一待定"
+      },
+      "interface": "看 titration-cup；固定光照",
+      "verification": "与目视判读的一致性、气泡与划痕的误判",
+      "simulation": "none",
+      "origin": "thread:化学线 CH1 清单 E7"
+    },
+    "rinse-station": {
+      "name": "电极清洗与缓冲液工位",
+      "class": "自定义件",
+      "line": "ch1",
+      "status": "provisional",
+      "basis": "concept",
+      "spec": {
+        "buffers": [
+          "pH 4",
+          "pH 7"
+        ],
+        "cycles": "洗到冲洗水干净为止，最多 8 次，不再固定 3 次",
+        "volume_ml": 2.0,
+        "carryover_fraction": 0.0001,
+        "judge": "每次浸洗后读回水电导，低于阈值即停"
+      },
+      "interface": "配 ph-probe 与 fine-needle；废液进 waste-chute 一侧",
+      "verification": "带液量、缓冲液有效期、清洗后读数回零",
+      "simulation": "none",
+      "origin": "thread:化学线 CH1 清单 E8",
+      "rationale": "挂液 0.05–0.15 mL、每次留 5%–30% 时，最坏情况要 7 次才能把缓冲液稀释到 0.04% 以下（0.3 的 7 次方约 1/4,600），固定 3 次只能到 2.7%，所以化学线在 0.01 mol/L 样品上出现误放行是必然的。最好情况 3 次就够，因此次数必须由读数决定，不能写死。"
+    },
+    "ep-rack": {
+      "name": "EP 管架",
+      "class": "自定义件",
+      "line": "bio",
+      "status": "provisional",
+      "basis": "concept",
+      "spec": {
+        "positions": 24,
+        "bore": 11.0,
+        "keying": "配 carrier-a 的定位销"
+      },
+      "interface": "坐进 carrier-a；配 ep15-septum",
+      "verification": "取放净空、管身定位肩配合、清洁",
+      "simulation": "geometry-only",
+      "origin": "experiments/contact/v7 的管架改为隔膜版本"
+    },
+    "micro-dose": {
+      "name": "微量计量泵",
+      "class": "外购件",
+      "line": "bio",
+      "status": "provisional",
+      "basis": "catalog-envelope",
+      "spec": {
+        "syringe_ul": 25,
+        "range_ul": [
+          0.2,
+          20.0
+        ],
+        "resolution_ul": 0.02,
+        "target_error_ul": 0.08,
+        "drive": "细牙丝杠步进，配 pierce-needle 与 needle-guide"
+      },
+      "interface": "装在移液头；与 syringe20 分工：粗加走 syringe20，模板与预混液走本件",
+      "verification": "2 µL 点的重复性与正确度、空程、针腔残留、与封膜穿刺同步",
+      "simulation": "none",
+      "origin": "thread:标准件库 2027-01-01",
+      "rationale": "QP1 的模板步是 2 µL、容差 ±0.15 µL，syringe20 的 1 µL 分辨率根本做不了这一步。改大模板体积会改掉反应体系，买分辨率比改化学便宜。"
+    },
+    "powder-feeder": {
+      "name": "振动粉末给料器",
+      "class": "外购件",
+      "line": "ch1",
+      "status": "provisional",
+      "basis": "catalog-envelope",
+      "spec": {
+        "mode": "两段给料：粗振到 90%，细振收尾",
+        "flow_mg_s": [
+          2.0,
+          15.0
+        ],
+        "stop_delay_s": [
+          0.2,
+          0.5
+        ],
+        "sieve": "出料口加筛网或破拱，结块限 10 mg 以内"
+      },
+      "interface": "装在 titration-cup 上方、wxs 秤盘正上方；给料时停搅",
+      "verification": "落料延迟、结块频次与粒径、停振后残留、湿度影响",
+      "simulation": "none",
+      "origin": "thread:化学线 CH1 固体给料",
+      "rationale": "基准物按差减法称量：实际质量记多少就按多少算浓度，所以 250 mg 只是让滴定体积落在量程内的目标，不是必须命中的值。真正的约束是超量不可逆——粉末加多了拿不回来，所以细振收尾把停振后的在途量压到 1 mg 级。"
+    },
+    "conductivity-probe": {
+      "name": "冲洗水电导探头",
+      "class": "外购件",
+      "line": "ch1",
+      "status": "provisional",
+      "basis": "catalog-envelope",
+      "spec": {
+        "cell_constant_per_cm": 0.1,
+        "range_us_cm": [
+          0.05,
+          200.0
+        ],
+        "resolution_us_cm": 0.01,
+        "accuracy": "读数的 ±1% 加 0.05 µS/cm",
+        "temperature": "须温补，约 2%/°C"
+      },
+      "interface": "装在 rinse-station 的回水侧，测离开电极的冲洗水",
+      "verification": "分辨率实测、温补、气泡干扰、探头自身挂液",
+      "simulation": "none",
+      "origin": "thread:化学线 CH1 电极清洗",
+      "rationale": "判据必须相对进水自身的电导，不能用绝对值：理论纯水 25 °C 是 0.055 µS/cm，实际进水常在 1–20 µS/cm。洁净阈值定为进水电导加 1.5 µS/cm，对应 0.05 mol/L 缓冲液稀释约 2,500 倍。"
+    }
+  }
+}

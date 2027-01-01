@@ -1,0 +1,454 @@
+{
+  "version": "lab-v1",
+  "drawn_utc": "2027-01-01",
+  "note": "分子生物学机器实验室（QP1）与稀酸碱滴定（CH1）所需的件。全部暂用，未确认采购型号。改造件必须写明 modification。",
+  "units": {
+    "length": "mm",
+    "mass": "g",
+    "volume": "mL",
+    "force": "N",
+    "time": "s"
+  },
+  "items": {
+    "carrier-a": {
+      "name": "载体底板 A",
+      "class": "自定义件",
+      "line": "shared",
+      "status": "provisional",
+      "basis": "concept",
+      "spec": {
+        "footprint": [
+          127.76,
+          85.48
+        ],
+        "thickness": 8.0,
+        "mount": "开尔文夹三点座：锥窝、V 槽、平面，锥窝与 V 槽间距 96",
+        "keying": "非对称定位销 φ6 偏置 12，装反进不去",
+        "estimate": {
+          "mass": 240.0
+        }
+      },
+      "interface": "底面三点配 carrier-seat；上表面按工位换装具；侧面留 tag-slot",
+      "verification": "重复落座偏差、夹爪抓取面、满载下的挠度",
+      "simulation": "none",
+      "origin": "thread:标准件库 2027-01-01",
+      "rationale": "物质的单位是载体不是容器。三点座给重复定位，机械键位保证装反时根本放不进去，省掉一次视觉核对。"
+    },
+    "carrier-seat": {
+      "name": "载体运动学座",
+      "class": "自定义件",
+      "line": "shared",
+      "status": "provisional",
+      "basis": "concept",
+      "spec": {
+        "pattern": "锥窝-V 槽-平面（开尔文夹），锥窝与 V 槽间距 96",
+        "height": 12.0,
+        "features": {
+          "socket": "三球构成的三面锥窝，3 点接触",
+          "vee": "两根平行圆棒构成的 V 槽，2 点接触",
+          "flat": "平面，1 点接触"
+        },
+        "estimate": {
+          "repeatability": 0.02
+        }
+      },
+      "interface": "装在冷区、配液位、设备接收位和秤盘旁的固定面",
+      "verification": "重复性实测、清洁可达性、与夹爪退让空间",
+      "simulation": "none",
+      "origin": "thread:标准件库 2027-01-01",
+      "rationale": "两 V 槽加一平面只有 5 个接触点，留下一个自由度，原规格记错了。锥窝 3 点加 V 槽 2 点加平面 1 点共 6 点，落座后没有剩余自由度。",
+      "revision": {
+        "date": "2027-01-01",
+        "from": "两 V 槽一平面",
+        "to": "锥窝-V 槽-平面",
+        "reason": "约束点数不足，按第一性原理改正",
+        "found_by": "experiments/parts/v1/seat.py 建模时数接触点"
+      }
+    },
+    "tag-slot": {
+      "name": "载体机读标记位",
+      "class": "自定义件",
+      "line": "shared",
+      "status": "provisional",
+      "basis": "concept",
+      "spec": {
+        "size": [
+          24,
+          12
+        ],
+        "type": "平面机读标记，非人读标签",
+        "placement": "载体两侧各一，便于两个角度读"
+      },
+      "interface": "配腕部相机；MO2 已验证平面标记读取",
+      "verification": "两侧读数一致性、反光、脏污",
+      "simulation": "geometry-only",
+      "origin": "thread:标准件库 2027-01-01",
+      "rationale": "机器之间不需要人读标签。两侧各一个，让入口与设备回执两次读取互为独立证据。"
+    },
+    "plate-96-sealed": {
+      "name": "封闭 96 孔反应板",
+      "class": "外购件",
+      "line": "bio",
+      "status": "provisional",
+      "basis": "catalog-envelope",
+      "spec": {
+        "footprint": [
+          127.76,
+          85.48
+        ],
+        "wells": 96,
+        "pitch": 9.0,
+        "estimate": {
+          "well_volume": 0.2,
+          "height": 15.0
+        }
+      },
+      "interface": "坐进 carrier-a；封膜见 septum-film；孔位映射沿用 p96",
+      "verification": "与热循环仪孔型配合、封膜后的热传导、穿刺后形变",
+      "simulation": "ready",
+      "origin": "library/parts/v1.json:p96",
+      "rationale": "板式外形已有 SLAS 依据，沿用 p96 几何，先不自制。"
+    },
+    "septum-film": {
+      "name": "可穿刺封膜",
+      "class": "外购件",
+      "line": "shared",
+      "status": "provisional",
+      "basis": "principle",
+      "spec": {
+        "type": "弹性体隔膜，热封或压敏",
+        "estimate": {
+          "thickness": 0.3,
+          "pierce_limit": 3
+        },
+        "puncture_force_target_n": 6.0
+      },
+      "interface": "封 plate-96-sealed 与 ep15-septum；针见 pierce-needle",
+      "verification": "重复穿刺后的密封与残留、耐温循环、穿刺力",
+      "simulation": "none",
+      "origin": "thread:标准件库 2027-01-01",
+      "rationale": "穿刺密封是整条路径不开盖的前提。穿刺次数上限先按 3 记，等验证后改。采购时把穿刺力 ≤6 N 列为要求：这样即使针的上限退回 8 N 也还有余量。"
+    },
+    "pierce-needle": {
+      "name": "穿刺分液针",
+      "class": "外购件",
+      "line": "bio",
+      "status": "provisional",
+      "basis": "principle",
+      "spec": {
+        "gauge": "22G 钝头候选",
+        "estimate": {
+          "od": 0.72,
+          "id": 0.41,
+          "length": 38.0
+        },
+        "axial_limit_n": 12.0
+      },
+      "interface": "装在移液头；配 septum-film；退出后需擦拭位",
+      "verification": "穿刺力、挂滴、交叉污染、针道堵塞",
+      "simulation": "none",
+      "origin": "thread:标准件库 2027-01-01",
+      "rationale": "轴向工作上限 12 N：必须高过穿刺力上限 8 N 才有余量，8 对 8 时约 12% 的隔膜穿不透。配 needle-guide 把自由长度限到 12 mm 后，临界载荷约 39 N，12 N 留约 3.3 倍。"
+    },
+    "ep15-septum": {
+      "name": "Safe-Lock 1.5 mL 改隔膜盖",
+      "class": "改造件",
+      "line": "bio",
+      "status": "provisional",
+      "basis": "modified",
+      "spec": {
+        "diameter": 10.8,
+        "body": 38.9,
+        "height": 41.0,
+        "estimate": {
+          "mass": 1.05
+        }
+      },
+      "modification": {
+        "base": "ep15",
+        "base_file": "library/parts/v1.json",
+        "changed": [
+          "翻盖换成压入式隔膜盖",
+          "盖高由 4.1 改为隔膜盖待定",
+          "管身与裙部不变"
+        ],
+        "reason": "常规路径不再开盖。翻盖动作降级为只处理人送进来的原厂耗材。",
+        "invalidates": [
+          "contact/v6 与 v7 的翻盖几何",
+          "pcr-v2 的盖外形与卡盖故障复现"
+        ],
+        "keeps": [
+          "管身定位肩、夹指开度、管架孔位"
+        ]
+      },
+      "interface": "配 ep-rack 与 pierce-needle",
+      "verification": "隔膜盖压入力、密封、穿刺后残留、离心耐受",
+      "simulation": "geometry-only",
+      "origin": "library/parts/v1.json:ep15"
+    },
+    "cold-holder": {
+      "name": "冷区管座",
+      "class": "自定义件",
+      "line": "bio",
+      "status": "provisional",
+      "basis": "concept",
+      "spec": {
+        "positions": 24,
+        "bore": 11.0,
+        "estimate": {
+          "depth": 30.0
+        },
+        "retention": "压管特征（弹性卡爪或压板），须承受 3 N 向上力"
+      },
+      "interface": "坐进 carrier-a；配 ep15-septum 与 ep20",
+      "verification": "取放净空、温度均匀性、结露、退针时的压管力与管是否跟起",
+      "simulation": "none",
+      "origin": "thread:标准件库 2027-01-01",
+      "rationale": "退针时隔膜夹持针的阻力约 0.5–2 N，而空管重量只有 0.0103 N，差两个数量级，管会跟着针一起被提起来。所以孔座必须压住管，或者在站位上加脱针板。"
+    },
+    "supply-port": {
+      "name": "固定供液口",
+      "class": "自定义件",
+      "line": "shared",
+      "status": "provisional",
+      "basis": "concept",
+      "spec": {
+        "bore": 2.0,
+        "alignment": "±0.5 对位窗口",
+        "valve": "常闭"
+      },
+      "interface": "对应能力编号 VOL11；接收件坐在 carrier-seat 上",
+      "verification": "对位重复性、死体积、阀关断时的残留",
+      "simulation": "none",
+      "origin": "docs/capabilities/actions.csv:VOL11"
+    },
+    "waste-chute": {
+      "name": "单向废弃滑槽",
+      "class": "自定义件",
+      "line": "shared",
+      "status": "provisional",
+      "basis": "concept",
+      "spec": {
+        "slope": 35,
+        "throat": [
+          95.0,
+          20.0
+        ],
+        "scope": "只走耗材：封好的板、管、封膜、针头"
+      },
+      "interface": "扩增后区专用，物件只出不进",
+      "verification": "卡料、气流方向、满料检测、封板实际总高、满载载体确实过不去",
+      "simulation": "none",
+      "origin": "thread:标准件库 2027-01-01",
+      "rationale": "把污染控制做成物理单向，而不是靠流程纪律。喉口 95 × 20 mm：封好的 96 孔板平着能下去，装了管座的载体约 50 mm 高，过不去。载体是复用件，走清洗后经气闸出，不进滑槽。"
+    },
+    "reagent-bottle-septum": {
+      "name": "100 mL 储瓶改隔膜盖",
+      "class": "改造件",
+      "line": "bio",
+      "status": "provisional",
+      "basis": "modified",
+      "spec": {
+        "nominal_volume": 100,
+        "estimate": {
+          "mass": 90.0
+        }
+      },
+      "modification": {
+        "base": "gl100",
+        "base_file": "library/parts/v1.json",
+        "changed": [
+          "螺盖换成可穿刺隔膜盖",
+          "加一路通气，保持取液时内压平衡"
+        ],
+        "reason": "预混液取用全程不开盖。",
+        "invalidates": [
+          "陈列瓶盖的外形假设"
+        ],
+        "keeps": [
+          "瓶身外形与瓶托配合"
+        ]
+      },
+      "interface": "配 pierce-needle 与瓶托",
+      "verification": "隔膜耐溶剂、通气过滤、取液后残留",
+      "simulation": "geometry-only",
+      "origin": "library/parts/v1.json:gl100"
+    },
+    "titration-cup": {
+      "name": "100 mL 高型烧杯改定位环",
+      "class": "改造件",
+      "line": "ch1",
+      "status": "provisional",
+      "basis": "modified",
+      "spec": {
+        "nominal_volume": 100,
+        "working_volume": 75,
+        "estimate": {
+          "od": 48.0,
+          "height": 80.0,
+          "fill_height_at_75ml": 41.0,
+          "mass": 70.0
+        }
+      },
+      "modification": {
+        "base": "beaker50",
+        "base_file": "library/parts/v1.json",
+        "changed": [
+          "容量 50 mL 换成 100 mL 高型（beaker50 装不下 75 mL）",
+          "加夹在杯口的定位环，带电极与针的导向孔",
+          "定位环只夹杯口，不接触秤盘"
+        ],
+        "reason": "滴定杯要同时放得下电极、加液针和搅拌子，还要坐上 50 mm 秤盘，并且称量路径必须只有杯到秤盘。",
+        "invalidates": [
+          "beaker50 的容量与外形用于滴定的假设"
+        ],
+        "keeps": [
+          "平底、可坐秤盘"
+        ]
+      },
+      "interface": "坐 wxs 秤盘（盘径 50，杯底 48，单边余 1）；导向孔配 ph-probe 与 fine-needle",
+      "verification": "坐盘稳定性、定位环夹持不传力、75 mL 时电极浸没深度、搅拌子扰动",
+      "simulation": "none",
+      "origin": "thread:化学线 CH1 清单 C1",
+      "rationale": "高型而非低型：低型 100 mL 杯底约 50 mm，正好等于秤盘直径，坐不稳。"
+    },
+    "base-bottle-septum": {
+      "name": "250 mL 碱液瓶改隔膜盖与吸收管",
+      "class": "改造件",
+      "line": "ch1",
+      "status": "provisional",
+      "basis": "modified",
+      "spec": {
+        "nominal_volume": 250,
+        "max_fill": 130,
+        "estimate": {
+          "empty_mass": 150.0,
+          "filled_mass": 285.0
+        }
+      },
+      "modification": {
+        "base": "gl250",
+        "base_file": "library/parts/v1.json",
+        "changed": [
+          "螺盖换成可穿刺隔膜盖",
+          "加一路二氧化碳吸收通气管"
+        ],
+        "reason": "碱液吸二氧化碳会改变浓度，取液又不能开盖。",
+        "invalidates": [
+          "原瓶盖外形"
+        ],
+        "keeps": [
+          "瓶身外形与瓶托配合"
+        ]
+      },
+      "interface": "称量用 tal221（500 g），不用 wxs：满瓶约 285 g 超 220 g 量程",
+      "verification": "吸收管寿命、隔膜耐碱、tal221 实测噪声",
+      "simulation": "geometry-only",
+      "origin": "thread:化学线 CH1 清单 C2",
+      "limits": {
+        "batch": "单瓶 130 mL 只够两个样品（各三次平行，含空白、标定、质控），第三个样品须在开工前拒绝。解除办法：500 mL 瓶配相应秤，或自动换瓶。两者都要重新核量程与换瓶后的标定。"
+      }
+    },
+    "fine-needle": {
+      "name": "细口加液针",
+      "class": "改造件",
+      "line": "ch1",
+      "status": "provisional",
+      "basis": "modified",
+      "spec": {
+        "estimate": {
+          "od": 0.72,
+          "id": 0.33,
+          "hang_drop": 2.0
+        }
+      },
+      "modification": {
+        "base": "pierce-needle",
+        "base_file": "library/parts/lab-v1.json",
+        "changed": [
+          "内径收细，末端做防挂滴处理",
+          "工作时末端浸入液面下"
+        ],
+        "reason": "挂滴直接变成体积误差；浸入液面可把挂滴降到可忽略。",
+        "invalidates": [
+          "穿刺用的钝头几何"
+        ],
+        "keeps": [
+          "与移液头的安装接口"
+        ]
+      },
+      "interface": "装在 syringe20 或 zeus 上",
+      "verification": "挂滴实测 0–4 µL、浸入深度对读数的影响、清洗",
+      "simulation": "none",
+      "origin": "thread:化学线 CH1 清单 C3"
+    },
+    "stir-bar": {
+      "name": "搅拌子",
+      "class": "标准件",
+      "line": "ch1",
+      "status": "provisional",
+      "basis": "catalog-envelope",
+      "spec": {
+        "estimate": {
+          "length": 25.0,
+          "diameter": 8.0,
+          "mass": 5.0
+        }
+      },
+      "interface": "配 titration-cup 与 stirrer",
+      "verification": "与杯底配合、取放方式、清洗",
+      "simulation": "none",
+      "origin": "thread:化学线 CH1 清单 C4"
+    },
+    "sample-bottle-septum": {
+      "name": "样品瓶改隔膜盖",
+      "class": "改造件",
+      "line": "ch1",
+      "status": "provisional",
+      "basis": "modified",
+      "spec": {
+        "nominal_volume": 50,
+        "estimate": {
+          "mass": 60.0
+        }
+      },
+      "modification": {
+        "base": "c50",
+        "base_file": "library/parts/v1.json",
+        "changed": [
+          "旋盖换成可穿刺隔膜盖"
+        ],
+        "reason": "取样不开盖，和两条线共用一种穿刺方式。",
+        "invalidates": [
+          "旋盖外形"
+        ],
+        "keeps": [
+          "管身与架位"
+        ]
+      },
+      "interface": "配 pierce-needle",
+      "verification": "隔膜耐酸、穿刺后残留",
+      "simulation": "geometry-only",
+      "origin": "thread:化学线 CH1 清单 C5"
+    },
+    "needle-guide": {
+      "name": "穿刺针导向套",
+      "class": "自定义件",
+      "line": "shared",
+      "status": "provisional",
+      "basis": "principle",
+      "spec": {
+        "bore": 0.8,
+        "free_length": 12.0,
+        "estimate": {
+          "length": 26.0
+        }
+      },
+      "interface": "套在 pierce-needle 外，装在移液头下端；退出后让位给擦拭位",
+      "verification": "导向间隙对穿刺偏摆的影响、套内残留与清洗、与封膜的贴靠",
+      "simulation": "none",
+      "origin": "thread:标准件库 2027-01-01",
+      "rationale": "裸针自由长度 38 mm 时欧拉临界载荷约 3.9 N，低于穿刺力上限 8 N，会先弯针再穿透。把自由长度限到 12 mm，临界载荷约 39 N，留五倍余量。"
+    }
+  }
+}
