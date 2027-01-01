@@ -313,6 +313,10 @@ def _dose(bench, channel, p):
         call = lambda: titrate(cup, 0.1, Seek(0.85, 2.0, after=0.06, cautious=True, near=0.03), endpoint, settle=settle, start=1.0,
                                max_g=UNKNOWN_MAX_G)
     grams, doses, _ = _attempt(call)
+    if not known:
+        before = len(curve)
+        _attempt(lambda: extend(cup, settle, curve))
+        doses += len(curve) - before
     channel.step("CHEM03", {"points": [list(c) for c in curve], "endpoint_g": grams})
     ratio = excess_ratio(curve, grams)
     channel.step("CHEM17", {"ratio": ratio, "limit": EXCESS_LIMIT}, judge=True)

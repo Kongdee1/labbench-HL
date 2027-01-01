@@ -42,9 +42,9 @@ def blank_curve(cup, settle, step_ml=0.01, limit=80):
 
 
 def extend(cup, settle, curve, step_ml=0.06, limit=40):
-    """Keep adding small amounts until pH 10.3, appending to the curve."""
+    """Keep adding small amounts until pH 10.3 with two tail points, appending to the curve."""
     for _ in range(limit):
-        if curve[-1][1] >= TAIL_END:
+        if curve[-1][1] >= TAIL_END and sum(p >= TAIL_FROM for _, p in curve) >= 2:
             return curve
         cup.dose(step_ml)
         seen = settle(cup)

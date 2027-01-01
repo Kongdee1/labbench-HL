@@ -135,3 +135,13 @@ def test_hidden_acid_bound_never_drops_below_the_noise_floor():
     from experiments.chemistry.ch1.tail import hidden_bound
     share, bound = hidden_bound([1e-4] * 3, [1e-4] * 3, 0.1, 1.5e-4, 1.65)
     assert share == 0 and bound > 0.0015
+
+
+def test_a_short_tail_is_extended_and_never_crashes_the_order(monkeypatch):
+    import skills.titration_order as module
+    from experiments.chemistry.ch1.baseline import Stop
+    def short(*a):
+        raise Stop("tail_too_short")
+    monkeypatch.setattr(module, "late_uptake", short)
+    run, _ = go()
+    assert run.status == UNCERTAIN and run.reason == "tail-too-short" and run.values == {}

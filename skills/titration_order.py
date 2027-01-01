@@ -4,6 +4,7 @@ import random
 from dataclasses import dataclass
 
 from experiments.chemistry.ch1.plant import BASE_DENSITY, KHP_MOLAR_MASS, Cup
+from experiments.chemistry.ch1.baseline import Stop
 from experiments.chemistry.ch1.handling import BUFFER_KA, Feeder, Rinse
 from experiments.chemistry.ch1.tail import hidden_bound, late_uptake
 
@@ -218,7 +219,12 @@ def run_titration(order, bench):
                   if r.skill == "dose_to_endpoint" and r.params["vessel"] in groups[name]]
         value = judge("CHEM14", {"values": found, "limit": RANGE_LIMIT})
         judge("CHEM17", {"ratio": sum(ratios) / len(ratios), "limit": MEAN_EXCESS_LIMIT})
-        share, bound = tail_bound(name, value)
+        try:
+            share, bound = tail_bound(name, value)
+        except Stop as stop:  # 证据不够算上限，与超限一样不可信
+            reason = str(stop).replace("_", "-")
+            run.results.append(Result("order-check", UNCERTAIN, None, reason, steps=channel.taken()))
+            raise _Halt(UNCERTAIN, reason) from None
         judge("CHEM20", {"bound": bound, "limit": HIDDEN_LIMIT})
         return value
 
