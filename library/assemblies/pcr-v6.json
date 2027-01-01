@@ -1,0 +1,9 @@
+{
+  "id": "PCR01-v6", "inherits": "pcr-v5.json", "status": "provisional",
+  "units": "mm, N, Hz, deg, ms unless marked", "variants": ["back", "round"],
+  "driven_axes": ["x", "y", "z", "jawL"], "drive_measurements": null,
+  "reference": {"spacing": 32, "resolution": 0.005, "xy": 0.06, "z": 0.02, "yaw": 0.08, "age_ms": 2, "max_ms": 3},
+  "drive": {"pole_hz": 120, "sweep_hz": [20, 40, 80, 120, 200], "sine_hz": [2, 4, 6, 8, 10, 20, 40, 60, 80, 100, 120, 160, 200], "amplitude_mm": 0.1},
+  "aging": {"depths_mm": [0.005, 0.015, 0.03, 0.06], "reject_mm": 0.04, "cycles": 48, "interval": 8, "mm_per_Nmm": 0.0001, "channel_ratio": 0.25, "roof_ratio": 0.4, "friction_loss_per_mm": 4},
+  "stroke_mm": 1.5, "encoder_resolution_mm": 0.02, "encoder_lag_ms": 2, "selected_channel_mm": [0.01, 0.015]
+}
