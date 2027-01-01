@@ -39,8 +39,9 @@ class TitrationOrder:
     samples: tuple
     replicates: int = 3
     control_molar: float = 0.05
-    solid_mg: float = 250.0  # 两个样品共用一瓶碱液
+    solid_mg: float = 250.0
     blanks: int = 3
+    controls: int = 5  # 质控样是隐藏酸判据的参照。五份时一瓶碱液只够一个样品，两个样品要减到三份，停机会多一些
     aliquot_ml: float = ALIQUOT_ML  # 样品取样量；质控样固定 10 mL
     approved: bool = True
     weaker_acid_excluded_by: str = ""  # 凭什么说样品里没有 pKa 大于 11 的酸：配方、来源或另一种测量的编号
@@ -48,14 +49,14 @@ class TitrationOrder:
     def vessels(self):
         """杯号到（种类，样品号）。空白、基准、质控和样品都占固定杯位。"""
         groups = [("water", "BLANK", self.blanks), ("solid", "KHP", self.replicates),
-                  ("acid", "CONTROL", self.replicates)]
+                  ("acid", "CONTROL", self.controls)]
         groups += [("acid", s, self.replicates) for s in self.samples]
         return {f"cup-{name}-{i + 1}": (kind, name) for kind, name, n in groups for i in range(n)}
 
     def base_needed_ml(self):
         """最坏情况的碱液用量：每个空白 1.0，基准和质控按 1.1 倍，样品按单杯上限。"""
         per_sample = self.replicates * UNKNOWN_MAX_G / BASE_DENSITY
-        known = self.replicates * (self.solid_mg / KHP_MOLAR_MASS + self.control_molar * ALIQUOT_ML) * 10
+        known = (self.replicates * self.solid_mg / KHP_MOLAR_MASS + self.controls * self.control_molar * ALIQUOT_ML) * 10
         return 1.0 * self.blanks + 1.1 * known + per_sample * len(self.samples)
 
     def check(self):
@@ -67,7 +68,7 @@ class TitrationOrder:
             raise Refused("scope:acid-weaker-than-pka11-not-excluded")
         if self.blanks < 2:
             raise Refused("controls:no-blank")
-        if self.replicates < 2:
+        if min(self.replicates, self.controls) < 2:
             raise Refused("controls:no-replicates")
         if not 0.01 <= self.control_molar <= 0.1:
             raise Refused("controls:control-out-of-range")
@@ -309,6 +310,6 @@ def run_titration(order, bench):
 
 if __name__ == "__main__":
     import json
-    demo = TitrationOrder("CH1-0001", ("s1", "s2"), weaker_acid_excluded_by="demo-recipe")
+    demo = TitrationOrder("CH1-0001", ("s1", "s2"), controls=3, weaker_acid_excluded_by="demo-recipe")
     result = run_titration(demo, TitrationBench(demo, seed=5))
     print(json.dumps({**result.summary(), "values_molar": result.values}, ensure_ascii=False, indent=2))

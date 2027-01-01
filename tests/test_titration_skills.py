@@ -1,7 +1,7 @@
 """滴定技能与固定工单程序的契约测试，只用仿真。"""
 import pytest
 
-from skills.contract import DONE, FAILED, REFUSED, RESULTS, UNCERTAIN
+from skills.contract import DONE, FAILED, REFUSED, RESULTS, UNCERTAIN, Refused
 from skills.titration import TITRATION_SKILLS, titration_catalog, titration_digests
 from skills.titration_order import TitrationBench, TitrationOrder, run_titration
 
@@ -28,7 +28,7 @@ def test_catalog_declares_a_full_contract():
 
 
 def test_two_unknown_samples_are_reported_correctly():
-    order = make(("s1", "s2"))
+    order = make(("s1", "s2"), controls=3)
     run, bench = go(order)
     assert run.status == DONE and set(run.values) == {"s1", "s2"}
     for name, value in run.values.items():
@@ -36,7 +36,7 @@ def test_two_unknown_samples_are_reported_correctly():
 
 
 def test_a_bad_sample_does_not_withhold_the_good_one():
-    run, bench = go(make(("s1", "s2")), faults=("leak",), target="s1")
+    run, bench = go(make(("s1", "s2"), controls=3), faults=("leak",), target="s1")
     assert run.status == UNCERTAIN and set(run.values) == {"s2"}
     assert run.values["s2"] == pytest.approx(bench.truth["s2"], rel=0.01)
 
@@ -82,7 +82,7 @@ def test_strong_acid_is_handled_by_the_same_skill():
 
 
 @pytest.mark.parametrize("options", [
-    {"blanks": 1}, {"replicates": 1}, {"approved": False}, {"samples": ()},
+    {"blanks": 1}, {"replicates": 1}, {"controls": 1}, {"approved": False}, {"samples": ()},
     {"samples": ("s1", "s1")}, {"samples": ("KHP",)}, {"control_molar": 0.5},
     {"weaker_acid_excluded_by": " "}, {"aliquot_ml": 15.0}])
 def test_incomplete_orders_are_refused_before_moving(options):
@@ -92,9 +92,11 @@ def test_incomplete_orders_are_refused_before_moving(options):
 
 
 def test_one_bottle_serves_two_samples_but_not_three():
-    make(("s1", "s2")).check()
-    run, _ = go(make(("s1", "s2", "s3")))
+    make(("s1", "s2"), controls=3).check()
+    run, _ = go(make(("s1", "s2", "s3"), controls=3))
     assert run.status == REFUSED and run.reason == "supply:base-insufficient"
+    with pytest.raises(Refused):
+        make(("s1", "s2")).check()
 
 
 def test_evaporation_is_told_apart_from_a_leak():
@@ -107,7 +109,7 @@ def test_evaporation_is_told_apart_from_a_leak():
 
 
 def test_cup_and_bottle_stay_within_the_library_limits():
-    order = make(("s1", "s2"))
+    order = make(("s1", "s2"), controls=3)
     run, bench = go(order, truth={"s1": 0.1, "s2": 0.1})
     assert run.status == DONE
     assert sum(c._lost for c in bench._cups.values()) <= 130
@@ -138,7 +140,7 @@ def test_dosing_is_refused_until_the_probe_is_rinsed():
 
 
 def test_an_overfilled_cup_is_replaced_once_and_stays_in_the_log():
-    run, bench = go(seed=69)  # a seed whose first feed drops a clump
+    run, bench = go(seed=2, faults=("feeder_runaway",))  # this seed overfills exactly one cup
     bad = [r for r in run.results if r.reason == "solid-overshoot"]
     assert len(bad) == 1 and bad[0].status == FAILED and run.status == DONE
     assert run.values["s1"] == pytest.approx(bench.truth["s1"], rel=0.01)

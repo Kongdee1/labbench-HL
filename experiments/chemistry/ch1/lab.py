@@ -29,7 +29,8 @@ def probe_check(cup):
 class Bench:
     """Wraps one cup: settle, stop the stirrer, weigh, correct and check."""
 
-    def __init__(self, cup, window_s, slope, offset, *, coarse=0.03, fine=0.01, windows=15):
+    def __init__(self, cup, window_s, slope, offset, *, coarse=0.03, fine=0.01, windows=15, fine_from=8.0):
+        self.fine_from = fine_from
         self.cup, self.window_s, self.slope, self.offset = cup, window_s, slope, offset
         self.coarse, self.fine, self.windows = coarse, fine, windows
         self.log = []
@@ -51,7 +52,7 @@ class Bench:
         for _ in range(self.windows):
             self.cup.wait(self.window_s)
             now = self._ph()
-            limit = self.fine if 6.5 <= now <= 11.0 else self.coarse
+            limit = self.fine if self.fine_from <= now <= 11.0 else self.coarse
             if abs(now - last) <= limit:
                 break
             last = now

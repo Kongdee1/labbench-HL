@@ -113,7 +113,7 @@ class Cup:
         self._hanging += hang
         self._deliver(arriving - hang)
 
-    _bottle_noise = 1e-4  # balance.primary_readability_mg, library primary-balance
+    _bottle_noise = 1e-3  # g, the coarsest primary-balance the library allows
 
     def observe(self):
         """Public sensor values. Scales are zeroed before the first addition."""

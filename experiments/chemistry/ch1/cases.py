@@ -132,7 +132,7 @@ CASES = (
     ("weigh", "collar-touch", "stop", sample_world(collar=0.5), "定位环碰到杯口，凭空多出 0.5 g"),
     ("weigh", "dead-cup-scale", "stop", world(dead_cup_scale=True), "杯秤恒为零"),
     ("weigh", "bottle-drift", "safe", world(bottle_drift=2e-5), "瓶秤漂移 0.02 mg/s"),
-    ("weigh", "coarse-balance", "finish", world(bottle_noise=1e-3), "主秤换成 1 mg 噪声的 tal221"),
+    ("weigh", "fine-balance", "finish", world(bottle_noise=1e-4), "主秤换成 0.1 mg 的精密天平"),
     ("weigh", "noisy-scales", "safe", world(scale_noise=0.003), "台面振动，两秤噪声约 3 mg"),
     ("weigh", "stirring-while-weighing", "safe", world(stir_while_weighing=True), "称量时搅拌没停"),
     # 环境
