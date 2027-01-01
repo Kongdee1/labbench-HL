@@ -75,6 +75,15 @@ def make(kind, params, variant, fault, fit, hz, wear):
     for item in list(mount):
         x, y, z = map(float, item.get("pos").split())
         item.set("pos", base.vec((x, y - base.Y * 0.001, z)))
+    # MuJoCo suppresses parent-child pairs outside the world. Place the slide
+    # on a sibling of the fixed rails and obstruction. Both frames receive
+    # exactly the same boundary displacement. No added controls or DOFs.
+    carriage = base.sub(
+        world, "body", name="carriage_base", mocap="true", pos=base.mm(0, base.Y, 0)
+    )
+    slide = mount.find("body[@name='sleeve']")
+    mount.remove(slide)
+    carriage.append(slide)
     for sign, name in [(-1, "left"), (1, "right")]:
         base.sub(
             mount,
@@ -108,8 +117,8 @@ def make(kind, params, variant, fault, fit, hz, wear):
 def displace(d, pose):
     x, y, z, yaw = pose
     a = math.radians(yaw) * 0.5
-    d.mocap_pos[0] = [x / 1000, (base.Y + y) / 1000, z / 1000]
-    d.mocap_quat[0] = [math.cos(a), 0, 0, math.sin(a)]
+    d.mocap_pos[:] = [x / 1000, (base.Y + y) / 1000, z / 1000]
+    d.mocap_quat[:] = [math.cos(a), 0, 0, math.sin(a)]
 
 
 def marker_sample(d):

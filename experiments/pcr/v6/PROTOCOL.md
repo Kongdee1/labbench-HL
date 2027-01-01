@@ -28,3 +28,8 @@
 
 - [v5 冻结基线与局限](../v5/README.md)、[组合试验](../../../scripts/pcr05_joint.py)、[轴核验](../../../scripts/pcr05_encoder.py)。
 - [MuJoCo 位置执行器](https://mujoco.readthedocs.io/en/stable/XMLreference.html#actuator-position)和[激活动力学](https://mujoco.readthedocs.io/en/stable/computation/index.html#stateful-actuators)说明一阶指令滤波与积分方法。
+
+<a id="revision"></a>
+## 2027-01-02 修订 · 卡轨反例漏报后如何重验？
+
+[首次冻结](initial/freeze.json)后，[原始两批结果](initial/validation/report.json)的每个截面每批均漏报 6 个卡轨反例。原因是 [MuJoCo 的父子刚体过滤](https://mujoco.readthedocs.io/en/stable/computation/index.html#selection)让移动基座与其子件没有碰撞。该批次作废，原始行、校验和与卡轨轨迹隔离存档。只改接触层级，让移动副与固定件分属同步的两个同级坐标系，不增加自由度。原判据、控制、载荷、批量及两种截面保持不变。新开发起点 97100，补两个卡轨回归测试。重新冻结后完整重算原输入，再从与首轮不重叠的区间一次抽取新种子，全批独立验证。两次开发合计仍受 200 次局部试跑限制。

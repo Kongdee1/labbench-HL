@@ -44,7 +44,7 @@ def test_actual_solids_and_private_drive(v):
     b = Cell("pcr200", params, v, wear=0.015, hz=40, pose=(0.25, 0, 0, 0))
     assert b.preflight() == "datum"
     assert a.preflight() == "ok"
-    assert a.m.nu == b.m.nu == 5 and a.m.na == 4 and a.m.nmocap == 1
+    assert a.m.nu == b.m.nu == 5 and a.m.na == 4 and a.m.nmocap == 2
     assert a.m.actuator("pin").dyntype[0] == mj.mjtDyn.mjDYN_NONE
     for name in model.AXES:
         assert b.m.actuator(name).dynprm[0] == pytest.approx(1 / (2 * pi * 40))
@@ -104,3 +104,16 @@ def test_propagate_loaded_slip_without_reset():
     assert c.wear == expected > 0 and c.meter.integral == 0
     for a, b in zip(saved, (c.d.qpos, c.d.qvel, c.d.act, c.d.time), strict=True):
         assert np.array_equal(a, b)
+
+
+@pytest.mark.parametrize("kind", ["ep15", "pcr200"])
+def test_stop_and_slide_are_in_different_weld_groups(kind):
+    a = matrix("development", "back", DEV)[0]
+    p = next(x for x in a["probes"] if x["fault"] == "jam" and x["kind"] == kind)
+    r, tracks, _ = fixture("back", p)
+    assert len(tracks) == 1 and not r["checks"]
+    assert set(r["operations"][0]["unexpected"].split("/")) == {"railStop", "spine"}
+    c = Cell(kind, geometry(DEV, kind), "back", pose=(0.03, -0.01, 0.01, 0.03))
+    assert np.array_equal(c.d.mocap_pos[0], c.d.mocap_pos[1])
+    assert np.array_equal(c.d.mocap_quat[0], c.d.mocap_quat[1])
+    assert c.m.body("sleeve").parentid[0] != c.m.body("datum").id

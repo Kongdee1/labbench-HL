@@ -374,7 +374,7 @@ def main(mode, workers=10):
         stamp = dict(
             build_stamp(files),
             freeze=digest,
-            seed=9600000000 + secrets.randbelow(100000000),
+            seed=9700000000 + secrets.randbelow(100000000),
         )
         c3.artifact(START, c3.document(stamp), False)
     stamp = c3.load(START)

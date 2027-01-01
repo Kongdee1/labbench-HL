@@ -6,7 +6,7 @@ from ..v5 import study as s
 from ..v5.model import Fit, SPEC
 from .model import DRIVE, AGE
 
-DEV = 96100
+DEV = 97100
 KINDS = list(s.SPEC["rack"])
 LOADS = s.SPEC["loads"]["pairs"]
 CLASSES = ("trials", "probes", "corners", "repeat", "shift", "drive", "wear", "aging")
@@ -110,7 +110,7 @@ def matrix(phase, v, seed):
             for r in out["probes"]
             if r["seed"] == swap[probes[0]["seed"]]
             and r["zone"] == "middle"
-            and r["fault"] in ("normal", "load", "miss")
+            and r["fault"] in ("normal", "load", "miss", "jam")
         ]
         out["corners"] = []
         out["repeat"] = [dict(r, count=3) for r in out["repeat"]]
