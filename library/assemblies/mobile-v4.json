@@ -1,0 +1,10 @@
+{
+  "id":"MO4", "status":"provisional", "units":"mm, g",
+  "source":["../../experiments/mobile_order/v2/scene.py","../../experiments/mobile_order/v3/traffic.py","../parts/v1.json","../instruments/v1.json"],
+  "stations_mm":[0,1700,3400,5100], "station_names":["S101","W202","D303-A","D304-B"],
+  "side_slot_mm":180, "pad_height_mm":850, "pad_depth_mm":635, "pitch_mm":1700,
+  "case":{"reference":"p96","base_height_mm":40,"grip_width_mm":52,"grip_depth_mm":60,"grip_height_mm":40,"mass_g":110,"grip_g":12},
+  "sample":{"width_mm":52,"depth_mm":60,"height_mm":40,"mass_g":52},
+  "rail_center_z_mm":1416, "service_drive_mm_s":300, "jaw_gap_mm":104,
+  "reader":"D01/R01", "gripper_reference":"gripper"
+}
