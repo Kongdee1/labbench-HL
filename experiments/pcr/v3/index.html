@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>PCR01 v3 · 一副夹爪，八种操作 | LabBench-HL</title>
+    <link rel="stylesheet" href="../../../docs/capabilities/style.css" />
+    <link rel="stylesheet" href="../../mobile_order/v4/lab.css" />
+    <link rel="stylesheet" href="lab.css" />
+  </head>
+  <body>
+    <button id="menu" aria-controls="rail" aria-label="切换目录">☰</button>
+    <aside id="rail">
+      <a class="logo" href="../../../README.md">LabBench-HL</a><small>接触仿真　/　PCR01 v3</small>
+      <nav>
+        <a href="#room">01　接触回放</a>
+        <a href="#recording">02　动作记录</a>
+        <a href="#pairs">03　同单对比</a>
+        <a href="#test">04　间距与载荷</a>
+        <a href="#design">05　凸起如何受力</a><a href="#limits">06　暂用件与来源</a>
+      </nav>
+      <button id="expand">收起全部</button>
+      <footer><a href="README.md">机构测试报告 ↗</a><a href="../v2/README.md">v2 单管方案 ↗</a></footer>
+    </aside>
+    <main>
+      <article>
+        <header>
+          <div class="kicker"><span>LABBENCH　/　PCR01　·　V3</span><span>空管仿真　 /　 暂用件</span></div>
+          <h1>一副夹爪，八种操作</h1>
+          <p>夹爪从满架取出单管，送到侧面工位。看橙色凸起怎样托住盖耳、撬开再压回。</p>
+          <div role="alert" id="failure"></div>
+        </header>
+        <details id="room" open>
+          <summary>接触回放<span id="record"></span></summary>
+          <div class="bar">
+            <select id="scene" aria-label="工单或机构试验"></select>
+            <select id="variant" aria-label="凸起结构">
+              <option value="round">v3 · 固定圆头</option>
+              <option value="back">候选 · 背面加筋</option>
+            </select>
+            <div id="views" class="group">
+              <button data-eye="auto">跟随</button><button data-eye="rack">整架</button
+              ><button data-eye="bench">工位</button><button data-eye="head">夹爪</button
+              ><button data-eye="tip">局部</button><button data-eye="top">俯视</button
+              ><button data-eye="all">整室</button>
+            </div>
+          </div>
+          <div id="assembly">
+            <div id="world">
+              <div id="fixture" role="img" aria-label="满架、管套、夹指和固定凸起的三维接触回放"></div>
+              <div id="stage" role="img" aria-label="同一工单时钟下三台车在四个工位之间交接"></div>
+              <div class="hud"><span id="area"></span><span id="clock"></span></div>
+              <div id="event"></div>
+            </div>
+            <div id="measure">
+              <div class="overline" id="part"></div>
+              <h3 id="verb"></h3>
+              <div id="instant"></div>
+              <div id="graph">
+                <div class="overline" id="curveName"></div>
+                <svg viewBox="0 0 200 54" aria-hidden="true">
+                  <path d="M0 3H200 M0 28H200 M0 52H200" stroke="#bdc1cd" stroke-width=".55" />
+                  <path id="curve" stroke="#176d74" stroke-width="1.6" fill="none" />
+                  <path id="cursor" stroke="#a6473b" stroke-width="1.6" />
+                </svg>
+              </div>
+              <label id="plainLabel"><input type="checkbox" id="plain" />仅碰撞体</label>
+            </div>
+          </div>
+          <div class="group scrub">
+            <button id="play">播放</button>
+            <button id="prev" aria-label="上一动作">‹</button
+            ><button id="next" aria-label="下一动作">›</button>
+            <input id="seek" aria-label="整段时间" type="range" min="0" value="0" step="1" />
+            <select id="speed" aria-label="播放速度">
+              <option value=".1">0.1×</option>
+              <option value=".25">0.25×</option>
+              <option value="1" selected>1×</option>
+              <option value="4">4×</option>
+              <option value="16">16×</option>
+              <option value="48">48×</option>
+            </select>
+            <button id="end">结尾</button>
+          </div>
+          <div id="micro" class="group">
+            <select id="action" aria-label="定位动作"></select>
+            <button id="back" aria-label="向前两毫秒">−2 ms</button>
+            <input id="fine" type="range" min="0" step="1" value="0" aria-label="当前动作时间" />
+            <button id="forth" aria-label="向后两毫秒">+2 ms</button><button id="watch">单步回放</button
+            ><button id="peak">受力峰值</button>
+          </div>
+          <div id="jumpbar" class="group">
+            <button data-go="sleeve">装管套</button><button data-go="rack">看整架</button
+            ><button data-go="grasp">取管</button><button data-go="release">落座</button>
+            <button data-go="open">EP 撬盖</button><button data-go="pcr">PCR 撬盖</button
+            ><button data-go="seal">回扣</button><button data-go="return">退出管套</button>
+            <button data-go="drive">三车</button>
+          </div>
+          <div class="group quick" id="kit"></div>
+          <div class="group quick issues">
+            <span>故障</span><button data-go="narrow">邻管碰爪</button><button data-go="jam">管套卡滞</button
+            ><button data-go="miss">撬空</button><button data-go="lid">P3 卡盖</button
+            ><button data-go="hard">扣不实</button><button data-go="retention">反力超限</button>
+          </div>
+          <p id="note" class="caption"></p>
+          <form id="lab" class="group" hidden>
+            <label
+              >新工单起点
+              <input id="seed" type="number" min="0" max="999999999" value="91703" required /></label
+            ><button id="run">本机重新仿真</button><span id="running" role="status"></span>
+          </form>
+          <p class="caption">
+            拖动旋转，滚轮缩放。点动作看关键帧，点“单步回放”重放所选动作。橙色为固定撬片，红色标出意外接触对。“仅碰撞体”隐藏外壳、支架和装饰。曲线和峰值跳转使用
+            2 ms 采样。动作记录取 0.25 ms 子步的接触峰值，可能高于曲线。
+          </p>
+        </details>
+        <details open id="recording">
+          <summary>动作记录</summary>
+          <p id="counts"></p>
+          <div id="list">
+            <table>
+              <thead>
+                <tr>
+                  <th>起点 / s</th>
+                  <th>管号</th>
+                  <th>工位</th>
+                  <th>动作</th>
+                  <th>耗时 / s</th>
+                  <th>峰值或终值</th>
+                  <th>判定</th>
+                </tr>
+              </thead>
+              <tbody id="events"></tbody>
+            </table>
+          </div>
+          <p class="caption">
+            点击起点回看。抓放列出夹爪峰值，开合列出凸起峰值。通用操作显示各自位移或角度。<a
+              href="validation/actions.csv"
+              >完整动作记录</a
+            >
+          </p>
+        </details>
+        <details id="pairs" open>
+          <summary>与 v2 同单对比</summary>
+          <p id="result"></p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>公开工单</th>
+                  <th>两版结局</th>
+                  <th>v2 / s</th>
+                  <th>v3 / s</th>
+                  <th>变化 / s</th>
+                  <th>动作 / 退套</th>
+                </tr>
+              </thead>
+              <tbody id="paired"></tbody>
+            </table>
+          </div>
+          <p class="caption">
+            每行是三个相同起点的均值。v3 把取管装套和还管退套分别计为一个动作。<a
+              href="validation/comparison.csv"
+              >逐单对比</a
+            >
+          </p>
+        </details>
+        <details id="test" open>
+          <summary>间距和载荷的边界</summary>
+          <p>
+            24 孔与 96
+            孔架的暂用间距均通过竖直进给检查。仅压缩列距，夹指会碰到邻管。行列同时压缩，部分管体或盖耳在初始状态已经重叠。点击表中数字，检查负载较大时停在哪里。
+          </p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>盖耳开 / 盖心关 · N</th>
+                  <th>EP 管</th>
+                  <th>PCR 管</th>
+                  <th>完成 / 测试</th>
+                  <th>停止原因</th>
+                </tr>
+              </thead>
+              <tbody id="sweep"></tbody>
+            </table>
+          </div>
+          <p class="caption">
+            载荷来自<a href="https://link.springer.com/article/10.1186/s40648-025-00306-5"
+              >空管测力研究图 3、4</a
+            >的估读。薄壁管沿用相同数值做敏感性检查。曲线显示撬片实际接触位置的模拟力，和盖心等效力的力臂不同。<a
+              href="validation/probes.csv"
+              >90 次工位测试</a
+            >
+            · <a href="validation/slots.csv">360 个位置</a>
+          </p>
+        </details>
+        <details id="design" open>
+          <summary>固定凸起靠什么开盖？</summary>
+          <p>
+            v2 的黄色球头只标记接触位置，材料未选定。v3
+            把撬头固定在掌侧。开盖时从盖耳下方承力，退到外侧后从上方压回。没有盖耳、下方空间不足或底座固定不住时，这条路径会失效。
+          </p>
+          <p>
+            同样的力下，凸起伸得越远，根部弯矩越大。用配对工单的合盖峰值估算，细圆头根部约 400
+            MPa。背面加筋的候选件约 280
+            MPa。两者都未计入圆角、疲劳和局部接触应力。切换上方“凸起结构”可以在相同帧比较外形。
+          </p>
+          <div class="group quick">
+            <button data-go="rib">看背面加筋</button><button data-go="round">看原始圆头</button>
+            <a href="../../contact/v5/output/playwright/blade.png">早期固定撬片 ↗</a>
+          </div>
+          <p class="caption">
+            加筋方案来自验证后的结构复查。只比较形状，质量与惯量保持不变。<a href="rib-review.json"
+              >截面与间隙筛查</a
+            >
+            · <a href="back-replay.json">另行复跑</a> · <a href="README.md#rib">计算假设与限制</a>
+          </p>
+        </details>
+        <details id="limits" open>
+          <summary>暂用件与来源</summary>
+          <p>
+            夹指负责夹和托，侧凸起靠几何接触撬、压或拨。外部转座提供旋转，自带夹具承受反力。下方抓取采用倒装姿态。提环、翻盖和按键均为有明确结构和位置的模拟件。
+          </p>
+          <p>
+            管套沿导轨进退，入座后用理想约束防拔。邻管固定，车上运输暂停单管求解。模型未验证材料、疲劳、密封、触屏识别和真实设备操作。<a
+              href="validation/utility.csv"
+              >八项机构测试</a
+            >
+            · <a href="PROTOCOL.md">预登记</a> · <a href="validation/report.json">验证统计</a> ·
+            <a href="../../../library/assemblies/pcr-v3.json">暂用件</a> ·
+            <a href="../../../library/review-pcr-v3.json">规格冲突</a>
+          </p>
+        </details>
+      </article>
+    </main>
+    <script src="records.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

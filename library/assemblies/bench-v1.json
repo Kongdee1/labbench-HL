@@ -1,0 +1,30 @@
+{
+  "version": "bench-v1",
+  "simulation_only": true,
+  "gantry": {
+    "model": "igus DLE-RG-0014-AC-500-500-200", "kit": "RBTX-IGUS-0097",
+    "travel_mm": [500, 500, 200], "payload_g": 10000, "max_z_mm_s": 20,
+    "repeatability_mm": 0.5, "speed_mm_s": [120, 120, 18], "min_z_mm": 2
+  },
+  "gripper": {
+    "model": "WEISS WPG 100-090", "sku": "5120022", "stroke_mm": 90,
+    "size_mm": [110, 46, 70], "mass_g": 750, "rated_force_N": [12, 100],
+    "friction_payload_g": 800, "max_finger_mm_s": 250, "max_length_mm": 100,
+    "max_finger_g": 300, "offset_per_side_mm": 2, "gap_margin_mm": 2,
+    "finger_mm_s": 25, "finger_g": 45, "length_mm": 60
+  },
+  "tools": {
+    "flat": {"section_mm": [7, 20]},
+    "step": {"pad_mm": [5, 16, 7], "stem_mm": [6, 16]},
+    "pin": {"section_mm": [10, 10], "length_mm": 60, "socket_mm": 12, "chamfer_mm": 0.8},
+    "blade5": {"thickness_mm": 4, "width_mm": 14.5, "radius_mm": 2, "hinge_z_mm": 55},
+    "meter": {"origin_mm": [-150, -150, 2], "balance": "WXS204S/15", "gross_g": 220},
+    "tray": {"footprint_mm": [150, 150], "checks": 3}
+  },
+  "routes": {
+    "T01": "flat", "T01-G": "flat", "DH1": "flat", "T02-D": "pin",
+    "T01-tubes": "step", "T01-plates": "step",
+    "T03-water": "meter", "T03-precision": "meter", "T05": "blade5", "T06-store": "tray"
+  },
+  "planned": ["T04", "T06-relocate", "T07", "T08"]
+}

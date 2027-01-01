@@ -1,0 +1,18 @@
+编号,部件,数量,单位,方式,型号或尺寸mm,分项,状态,定型前核对,来源或仓库路径
+A01,XYZ龙门含三台D1,1,套,询价,RBTX-IGUS-0097,T01 T02 T03移动头 T05 DH1,候选,安装高度与偏载及三轴反馈,https://rbtx.igus.cn/zh-CN/components/robots/room-linear-robot-workspace-500-x-500-x-200mm/with-three-d-one-motor-controller
+A02,平行夹爪,1,台,询价,WEISS WPG 100-090 5120022,T01 T02 DH1,候选,夹力下限和低力保护及净开度,https://weiss-robotics.com/en/servo-electric/wpg-series/
+A03,顶视相机,1,台,询价,Logitech C920s,DH1,候选,标定视野遮挡曝光与延时,https://www.logitech.com/en-us/shop/p/c920s-pro-hd-webcam
+A04,空盒及对照件,2,只,询价,Hammond 1551GBK,DH1,候选,倒角壁厚变形与标签,https://www.hammfg.com/part/1551gbk
+A05,腕部测力,1,套,选配,ATI Mini45 SI-145-5,T01空管与空板,待核,接口与偏置标定,https://www.ati-ia.com/products/ft/ft_models.aspx?id=Mini45
+A06,固定接收秤,1,套,选配,WXS204S/15 11121023,T03,待核,总重与独立参照,library/instruments/v1.json
+A07,六种空耗材,6,件,询价,ep15 ep20 c15 c50 p96 p384 各1,T01空管与空板,待核,货号及外裙和盖外形,experiments/contact/v3/sources.json
+B01,背板,1,块,自制,116×54×8,A02,概念,龙门侧孔系未定,experiments/standard_parts/v1/cad/back.step
+B02,平指,2,件,自制,7×20 接触段 长60,T01 T02 DH1,概念,安装耳紧固件与夹持变形,experiments/standard_parts/v1/cad/flat.step
+B03,阶梯指,2,件,自制,6×16 杆 长60 台阶5×16×7,T01空管与空板,概念,外裙与孔板偏角,experiments/standard_parts/v1/cad/step.step
+B04,方销,1,件,自制,10×10×60 倒角0.8,T02-D,概念,固定座及防松,experiments/standard_parts/v1/cad/pin.step
+B05,方孔座,1,件,自制,方孔12×12,T02-D,概念,入口与配合公差,experiments/contact/v2/fixtures.py
+B06,空盒座,3,块,自制,70×80×4,DH1,概念,标签位置与退出空间,experiments/dry_handoff/v1/TASK.md
+B07,翻盖撬头,1,件,自制,厚4 头部R2,T05,概念,安装及退出间隙,experiments/standard_parts/v1/cad/blade.step
+B08,弹片与管架,1,套,自制,配B07,T05,概念,回弹及耐久,experiments/contact/v7/README.md
+C01,独立到位检测,1,套,待选,待核,DH1 T06,待核,身份位置与时钟,library/assemblies/dry-v0.csv
+C02,独立安全保护,1,套,待选,待核,全台,待评审,急停限位限流互锁防撞及断联,library/assemblies/dry-v0.csv

@@ -1,0 +1,557 @@
+{
+  "steps": 5795,
+  "seconds": 11.59,
+  "min_mm": 466.0,
+  "service_mm_s": 0.0,
+  "peak": 0,
+  "triple_s": 0.0,
+  "overlap_s": 0.0,
+  "offset_mm": 0.00014,
+  "grip_N": null,
+  "max_mm": 0,
+  "moves": [],
+  "issues": [],
+  "events": [
+    {
+      "t": 0,
+      "event": "check_stock",
+      "cart": null,
+      "station": "F101",
+      "duration": 180,
+      "order": "PCR01-5293960379",
+      "verified": true
+    },
+    {
+      "t": 180,
+      "event": "drawer_open",
+      "cart": null,
+      "station": "F101",
+      "duration": 220
+    },
+    {
+      "t": 400,
+      "event": "vial_scan",
+      "cart": null,
+      "station": "F101",
+      "duration": 95,
+      "expected": "MM",
+      "observed": "MM"
+    },
+    {
+      "t": 495,
+      "event": "contact_start",
+      "cart": null,
+      "station": "F101",
+      "vessel": "EP1",
+      "op": "place",
+      "index": 0
+    },
+    {
+      "t": 2112,
+      "event": "contact_end",
+      "cart": null,
+      "station": "F101",
+      "vessel": "EP1",
+      "op": "place",
+      "index": 0,
+      "reason": "ok"
+    },
+    {
+      "t": 2112,
+      "event": "contact_start",
+      "cart": null,
+      "station": "F101",
+      "vessel": "EP1",
+      "op": "open",
+      "index": 1
+    },
+    {
+      "t": 2870,
+      "event": "contact_end",
+      "cart": null,
+      "station": "F101",
+      "vessel": "EP1",
+      "op": "open",
+      "index": 1,
+      "reason": "ok"
+    },
+    {
+      "t": 2870,
+      "event": "tube",
+      "cart": null,
+      "station": "F101",
+      "duration": 180,
+      "kind": "ep15",
+      "vessel": "EP1",
+      "role": "MM"
+    },
+    {
+      "t": 3050,
+      "event": "vial_scan",
+      "cart": null,
+      "station": "F101",
+      "duration": 95,
+      "expected": "H",
+      "observed": "H"
+    },
+    {
+      "t": 3145,
+      "event": "contact_start",
+      "cart": null,
+      "station": "F101",
+      "vessel": "EP2",
+      "op": "place",
+      "index": 2
+    },
+    {
+      "t": 4762,
+      "event": "contact_end",
+      "cart": null,
+      "station": "F101",
+      "vessel": "EP2",
+      "op": "place",
+      "index": 2,
+      "reason": "ok"
+    },
+    {
+      "t": 4762,
+      "event": "contact_start",
+      "cart": null,
+      "station": "F101",
+      "vessel": "EP2",
+      "op": "open",
+      "index": 3
+    },
+    {
+      "t": 5520,
+      "event": "contact_end",
+      "cart": null,
+      "station": "F101",
+      "vessel": "EP2",
+      "op": "open",
+      "index": 3,
+      "reason": "ok"
+    },
+    {
+      "t": 5520,
+      "event": "tube",
+      "cart": null,
+      "station": "F101",
+      "duration": 180,
+      "kind": "ep15",
+      "vessel": "EP2",
+      "role": "H"
+    },
+    {
+      "t": 5700,
+      "event": "vial_scan",
+      "cart": null,
+      "station": "F101",
+      "duration": 95,
+      "expected": "A",
+      "observed": "B"
+    },
+    {
+      "t": 5795,
+      "event": "hold",
+      "cart": null,
+      "reason": "vial_identity"
+    }
+  ],
+  "seats": [
+    "pad0",
+    "pad1",
+    "pad3"
+  ],
+  "layout": [
+    [
+      "pad0",
+      true
+    ],
+    [
+      "pad1",
+      true
+    ],
+    [
+      "pad3",
+      true
+    ]
+  ],
+  "seed": 5293960379,
+  "order": "PCR01-5293960379",
+  "scene": "wrong_stock",
+  "status": "vial_identity",
+  "device": "idle",
+  "run": null,
+  "receipt": null,
+  "delay": [
+    36,
+    26,
+    40
+  ],
+  "tally": {
+    "remaining": {
+      "stock-MM": {
+        "MM": 700
+      },
+      "stock-PM": {
+        "PM": 500
+      },
+      "stock-A": {
+        "A": 100
+      },
+      "stock-B": {
+        "B": 100
+      },
+      "stock-H": {
+        "H": 100
+      },
+      "stock-D": {
+        "D": 100
+      },
+      "stock-L": {
+        "L": 150
+      },
+      "EP1": {},
+      "EP2": {}
+    },
+    "sealed": [
+      "stock-A",
+      "stock-B",
+      "stock-D",
+      "stock-H",
+      "stock-L",
+      "stock-MM",
+      "stock-PM"
+    ],
+    "supplies": {
+      "ep15": 5,
+      "pcr200": 4,
+      "small_tips": 22,
+      "large_tips": 2,
+      "gel_pack": 1
+    },
+    "tips": [],
+    "entries": [],
+    "ep": {
+      "MM": "EP1",
+      "H": "EP2",
+      "A": "EP3",
+      "D": "EP4",
+      "B": "EP5",
+      "PM": "EP6",
+      "L": "EP7"
+    },
+    "tubes": {
+      "A": "P1",
+      "B": "P2",
+      "H": "P3",
+      "D": "P4"
+    }
+  },
+  "gel": null,
+  "image_sha": null,
+  "operations": [
+    {
+      "index": 0,
+      "t": 495,
+      "station": "F101",
+      "vessel": "EP1",
+      "op": "place",
+      "kind": "ep15",
+      "steps": 1617,
+      "phases": [
+        [
+          0,
+          "approach"
+        ],
+        [
+          246,
+          "grasp"
+        ],
+        [
+          329,
+          "lift"
+        ],
+        [
+          521,
+          "carry"
+        ],
+        [
+          714,
+          "lower"
+        ],
+        [
+          904,
+          "seat"
+        ],
+        [
+          945,
+          "release"
+        ],
+        [
+          1028,
+          "retract"
+        ],
+        [
+          1274,
+          "home"
+        ],
+        [
+          1467,
+          "free"
+        ],
+        [
+          1500,
+          "secure"
+        ],
+        [
+          1584,
+          "located"
+        ]
+      ],
+      "peak_jaw": 0.6800761,
+      "peak_clamp": 0.9176158,
+      "peak_tool": 0.0,
+      "peak_stop": 0.0,
+      "peak_tilt": 0.0057697,
+      "contact_ticks": 0,
+      "stable": 33,
+      "free": 33,
+      "min_grip": 0.6652663,
+      "carry_z": 36.0015219,
+      "free_xy": 0.0524145,
+      "held_min": null,
+      "sealed_max": null,
+      "rim_min": null,
+      "unexpected": null,
+      "reason": "ok",
+      "angle": -0.0282538,
+      "xy": 0.046354,
+      "z": -2.86e-05,
+      "track": "5074c02a54cc2757cf7248d79fa5e2510a738d81eb91a900ff6f9224f0a895aa"
+    },
+    {
+      "index": 1,
+      "t": 2112,
+      "station": "F101",
+      "vessel": "EP1",
+      "op": "open",
+      "kind": "ep15",
+      "steps": 758,
+      "phases": [
+        [
+          0,
+          "align"
+        ],
+        [
+          187,
+          "insert"
+        ],
+        [
+          280,
+          "pry"
+        ],
+        [
+          446,
+          "unload"
+        ],
+        [
+          461,
+          "withdraw"
+        ],
+        [
+          554,
+          "park"
+        ],
+        [
+          658,
+          "held"
+        ]
+      ],
+      "peak_jaw": 0.0,
+      "peak_clamp": 0.9134343,
+      "peak_tool": 0.0836797,
+      "peak_stop": 0.0,
+      "peak_tilt": 0.0494313,
+      "contact_ticks": 77,
+      "stable": 100,
+      "free": 0,
+      "min_grip": null,
+      "carry_z": null,
+      "free_xy": null,
+      "held_min": 112.0481157,
+      "sealed_max": null,
+      "rim_min": null,
+      "unexpected": null,
+      "reason": "ok",
+      "angle": 112.0481157,
+      "xy": 0.0518561,
+      "z": 0.0043679,
+      "track": "3605c137a02442dab9b66c4b2b25b4d7a386c972df9b9b40c9df39dd18080447"
+    },
+    {
+      "index": 2,
+      "t": 3145,
+      "station": "F101",
+      "vessel": "EP2",
+      "op": "place",
+      "kind": "ep15",
+      "steps": 1617,
+      "phases": [
+        [
+          0,
+          "approach"
+        ],
+        [
+          246,
+          "grasp"
+        ],
+        [
+          329,
+          "lift"
+        ],
+        [
+          521,
+          "carry"
+        ],
+        [
+          714,
+          "lower"
+        ],
+        [
+          904,
+          "seat"
+        ],
+        [
+          945,
+          "release"
+        ],
+        [
+          1028,
+          "retract"
+        ],
+        [
+          1274,
+          "home"
+        ],
+        [
+          1467,
+          "free"
+        ],
+        [
+          1500,
+          "secure"
+        ],
+        [
+          1584,
+          "located"
+        ]
+      ],
+      "peak_jaw": 0.680097,
+      "peak_clamp": 0.9122927,
+      "peak_tool": 0.0,
+      "peak_stop": 0.0,
+      "peak_tilt": 0.0025486,
+      "contact_ticks": 0,
+      "stable": 33,
+      "free": 33,
+      "min_grip": 0.66482,
+      "carry_z": 36.0018277,
+      "free_xy": 0.0090147,
+      "held_min": null,
+      "sealed_max": null,
+      "rim_min": null,
+      "unexpected": null,
+      "reason": "ok",
+      "angle": -0.0282539,
+      "xy": 0.0085696,
+      "z": 0.0016243,
+      "track": "51a97b7d6d70a1d7bb6d4c749ba08070d660869762c43cc5f1d62b8ea10f989d"
+    },
+    {
+      "index": 3,
+      "t": 4762,
+      "station": "F101",
+      "vessel": "EP2",
+      "op": "open",
+      "kind": "ep15",
+      "steps": 758,
+      "phases": [
+        [
+          0,
+          "align"
+        ],
+        [
+          187,
+          "insert"
+        ],
+        [
+          280,
+          "pry"
+        ],
+        [
+          446,
+          "unload"
+        ],
+        [
+          461,
+          "withdraw"
+        ],
+        [
+          554,
+          "park"
+        ],
+        [
+          658,
+          "held"
+        ]
+      ],
+      "peak_jaw": 0.0,
+      "peak_clamp": 0.9122967,
+      "peak_tool": 0.0840172,
+      "peak_stop": 0.0,
+      "peak_tilt": 0.0527321,
+      "contact_ticks": 77,
+      "stable": 100,
+      "free": 0,
+      "min_grip": null,
+      "carry_z": null,
+      "free_xy": null,
+      "held_min": 112.0481157,
+      "sealed_max": null,
+      "rim_min": null,
+      "unexpected": null,
+      "reason": "ok",
+      "angle": 112.0481157,
+      "xy": 0.0025914,
+      "z": 0.0047414,
+      "track": "f7a46f331ddb69216f00f476d3c629691f350eb1f5fdfecc5a5ba23805e50304"
+    }
+  ],
+  "fixtures": {
+    "EP1": {
+      "bias": [
+        0.03169,
+        -0.04962
+      ],
+      "pickup": [
+        -0.00894,
+        0.02038
+      ],
+      "friction": 0.78
+    },
+    "EP2": {
+      "bias": [
+        -0.00173,
+        0.01608
+      ],
+      "pickup": [
+        -0.01592,
+        -0.01733
+      ],
+      "friction": 0.78
+    }
+  },
+  "checks": []
+}

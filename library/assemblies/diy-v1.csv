@@ -1,0 +1,17 @@
+编号,部件,数量,单位,建议询价型号或参考尺寸mm,用途,订货前要确认,依据
+D01,X轴,1,套,HIWIN KK8620P940A1F0 10.00035,横梁,丝杆导程20与安装端形式,https://www.hiwin.de/en/Products/Precision-axes-%26-precision-systems/Precision-axes-KK-KF/KK/KK8620P940A1F0/p/10.00035
+D02,Y轴,2,套,HIWIN KK8620P740A1F0 10.00034,双侧同向同步,配对精度和两侧独立回零,https://www.hiwin.de/en/Products/Precision-axes-%26-precision-systems/Precision-axes-KK-KF/KK/KK8620P740A1F0/p/10.00034
+D03,Z轴,1,套,HIWIN KK6010P400A1F0 10.00018,竖直升降,移动本体及垂直安装许可和力矩,https://www.hiwin.de/en/Products/Precision-axes-%26-precision-systems/Precision-axes-KK-KF/KK/KK6010P400A1F0/p/10.00018
+D04,水平伺服,3,台,Panasonic MSMF042L1U2M 400 W,X和双Y,60法兰接口与允许惯量和载荷谱,https://industry.panasonic.com/ap/en/products/motor/fa-motor/ac-servo/number/msmf042l1u2m
+D05,带保持制动伺服,1,台,Panasonic MSMF042L1V2M 400 W,Z,保持制动与独立防坠分别评审,https://industry.panasonic.com/ap/en/products/motor/fa-motor/ac-servo/number/msmf042l1v2m
+D06,伺服驱动器,4,台,Panasonic MBDLT25SF 脉冲型,四通道,核对电机组合及电源等级编码器和地区版本,https://industry.panasonic.com/ap/en/products/motor/fa-motor/ac-servo/number/msmf042l1v2m
+D07,运动控制及主站,1,套,FP7配AFP7PP04L四轴定位单元,同步和插补,含兼容CPU电源IO与调试软件并核实同步纠偏和上位接口,https://industry.panasonic.com/global/en/products/fasys/plc/option/number/afp7pp04l
+D08,电机座及联轴器,4,套,KK86三套 KK60一套,安装,机座图纸与两端轴径键槽额定扭矩和同轴度,https://www.hiwin.tw/products/single_axis_robot/kk.aspx
+D09,参考与端部检测,4,套,每轴原点及双端检测,四套独立反馈,左右Y原点及独立反馈失配保护,library/assemblies/diy-v1.md
+D10,台板,1,块,1200×1000×24占位,框架B,材料平整度支撑与锚固,experiments/p0/diy/layout.step
+D11,侧梁及立柱,1,套,40×80侧梁920两根 立柱320四根,框架B,加强件与直线模组安装基准面待设计,experiments/p0/diy/layout.step
+D12,横梁和桥脚,1,套,80×120横梁1120一根 86×110×20桥脚两块,框架B,挠度扭转载荷路径和整体刚度,experiments/p0/diy/layout.step
+D13,Z滑台转接,1,套,96×29×145占位,框架B,安装孔和背板连接及垂直轴力矩待核,experiments/p0/diy/layout.step
+D14,拖链及线束,1,套,XYZ三路及四套伺服配线,运动余量,线径弯曲半径屏蔽连接器和末端供电,experiments/p0/diy/layout.step
+D15,安全与电气系统,1,套,独立安全控制和防护门急停防坠及限位,独立评审,专业人员核算制动距离及断电受控停止与复位,library/assemblies/diy-v1.md
+D16,复用末端及工装,1,组,沿用bench-v1中A02至A04及B01至B06,三项P0,先核低力夹持和工具检测 选配A05独立测量C01另计,library/assemblies/bench-v1.csv

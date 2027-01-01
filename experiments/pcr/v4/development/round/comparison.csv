@@ -1,0 +1,12 @@
+seed,scene,delta_s,actions,returns,differences,checks,v4,v3,v4_s,v3_s,keeper_N,deflection_mm,reaction_N
+91700,normal,9.08,66,11,,,closed,closed,382.622,373.542,10.8005184,0.0636094,11.3067107
+91700,restart,9.08,66,11,,,closed,closed,383.842,374.762,10.8005184,0.0636094,11.3067107
+91700,cold,0.0,0,0,,,cold_unverified,cold_unverified,0.36,0.36,0,0,0
+91700,wrong_stock,1.224,8,0,,,vial_identity,vial_identity,23.454,22.23,10.7895833,0.045719,8.8783911
+91700,missing_tip,3.98,30,0,,,tip_absent,tip_absent,156.9,152.92,10.8005184,0.057535,11.2540848
+91700,wrong_tube,4.876,36,2,,,tube_identity,tube_identity,178.084,173.208,10.8005184,0.0576085,11.2540848
+91700,lid,6.948,50,6,,,seal,seal,213.206,206.258,10.8005184,0.0635083,11.3018769
+91700,no_permit,7.22,51,6,,,no_release,no_release,280.656,273.436,10.8005184,0.0635083,11.3025951
+91700,swap_lane,7.668,54,7,,,lane_identity,lane_identity,325.416,317.748,10.8005184,0.0635083,11.3025951
+91700,weak_control,9.068,66,11,,,gel_control,gel_control,362.184,353.116,10.8005184,0.0636094,11.3067107
+91700,wrong_ack,9.08,66,11,,,receipt,receipt,382.622,373.542,10.8005184,0.0636094,11.3067107

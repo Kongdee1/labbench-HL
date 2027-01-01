@@ -1,0 +1,13 @@
+{
+  "assembly": "assemblies/pcr-v1.json",
+  "status": "provisional",
+  "review": [
+    {"id":"PCR01-01","type":"冲突","name":"单管直夹超出夹指范围","detail":"MO4 单指内限 19 mm，双指名义最小开口 38 mm。暂用 EP 管外径 10.8 mm，含盖耳宽约 20 mm。本轮仅夹 52 mm 宽凸台，单管取放用发管记录。","source":"../experiments/mobile_order/v2/scene.py","part":"parts/v1.json#ep15"},
+    {"id":"PCR01-02","type":"待核","name":"薄壁管、孔距与盖扣","detail":"0.2 mL 仅为容积类别。孔径、锥度、管高、盖耳扫掠区、热盖受力与管架转接均待核。三维图为放大示意。","source":"assemblies/pcr-v1.json"},
+    {"id":"PCR01-03","type":"冲突","name":"体积范围无对应校准","detail":"本单数字转移为 5–75 µL。原 C3 对照只有 150、200、350、420 µL 四档。两档头型按账选择，不能用旧精度作本单交付证据。","source":"../experiments/capabilities/v3/validation/volumes.csv"},
+    {"id":"PCR01-04","type":"待核","name":"冷冻柜和独立标记仓","detail":"F101 复用库存架，G304 分设 L 标记仓。冷链只核查模拟记录，门、抽屉、温度、结露、夹点、制冷和断电保持未参与接触检查。","source":"../experiments/pcr/v1/fixtures.mjs"},
+    {"id":"PCR01-05","type":"冲突","name":"两个仪器位不能兼任热备","detail":"T303 和 G304 分别复用 MO4 主、备站外廓与交接口。两者功能不同，故障时不能直接改派。设备尺寸、互锁驱动、内部接驳与光路未定。","source":"assemblies/mobile-v4.json"},
+    {"id":"PCR01-06","type":"待核","name":"载荷和扩增后隔离","detail":"三盒均按 110 g 盒体与 12 g 凸台仿真，未加入管架偏载或液体晃动。M03 专管后区，当前只确认回到停车位时物件仍在车上。需验证专用收纳位、清退、分区边界与污染监控。","source":"review-mobile-v4.json"},
+    {"id":"PCR01-07","type":"待核","name":"耗材和操作证据","detail":"本轮按每笔一支枪头计数。未测装尖力、残液、独立废弃箱、真实开闭盖、集液或混匀。腕部图像仅识别载盒，原管和反应管标签仍是模拟信号。","source":"../experiments/pcr/v1/actions.csv"}
+  ]
+}

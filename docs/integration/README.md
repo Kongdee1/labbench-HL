@@ -1,5 +1,19 @@
 # 设备接入先用模拟收件站验证交接与断线恢复
 
+2027-01-01，[H3 备用读数位](../../experiments/device_handoff/v3/README.md)在原工单上核对隔离、备用位失联、重复凭证和结果错接。[逐单回放](../../experiments/mobile_order/v3/index.html#queue)可查看分配位置与归还、入账证据。
+
+2027-01-01，[H2 报告](../../experiments/device_handoff/v2/README.md)补充多工单并发和单设备交权。可查看[按批次排队记录](../../experiments/mobile_order/v2/index.html#queue)和[三维单车重启复核](../../experiments/mobile_order/v2/README.md#checks)。
+
+2027-01-01，[H1 整单实验](../../experiments/device_handoff/v1/README.md)已接入模拟工作台、D01 读数台、R01 参考表和本地持久记录。见[模拟设备能力表](mobile/H1.md)与[16 类故障回放](../../experiments/device_handoff/v1/index.html#faults)。以下保留原接口设计。
+
+移动工作台的结果回传见[设备归还与外部入账](mobile/README.md)。示例可离线检查，尚未接入真实设备或外部结果系统。
+
+2027-01-01 更新　[P2 停机恢复与连续五单](../../experiments/p2/v1/README.md#resume)验证了模拟设备的原动作查询、丢回执与进程退出后核账。设备断电和实物重新定位仍待验证。
+
+2027-01-01 已补充 [P1 设备联锁与换位验证](../../experiments/p1/v1/README.md#flow)及[离线凭证复核](../../experiments/p1/v1/README.md#run)。真实驱动、断电后的设备状态恢复仍待验证。
+
+2027-01-01 已在 [P0 三站仿真](../../experiments/p0/v1/README.md)接入模拟回执，见[新配置故障与工单](../../experiments/p0/diy/orders.csv)。下文保留原设计要求，尚无真实驱动和持久化恢复验收。
+
 首个设备接口只接收一个空盒、返回可核对的测试结果并允许取回。先把到位、接收、完成、取件许可分开，就能在没有真机时验证丢回执和重复命令的处理。本文是拟议接口，尚无驱动或联机验收。
 
 [接入分工](#boundary) · [选协议](#protocol) · [交接记录](#events) · [故障验收](#tests) · [来源](#sources)

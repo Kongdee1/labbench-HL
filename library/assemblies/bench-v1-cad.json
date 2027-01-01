@@ -1,0 +1,6 @@
+{
+  "drawing": "wpg100-090_customer_drawing.pdf",
+  "sha256": "863b130831a719d7ffd2b463465e40191e0fb8918208e6190329178837d7a0cf",
+  "drawing_mm": {"back_pitch": 98, "back_offset": 16, "jaw_lane_pitch": 23, "jaw_pitch": 10.5, "jaw_width": 17, "closed_span": 45},
+  "assumptions_mm": {"blank": [116, 54, 8], "back_clearance": 5.5, "shoulder_relief": 1, "ear_thickness": 6, "ear_clearance": 3.4, "recess_diameter": 6.5, "recess_depth": 3.2}
+}

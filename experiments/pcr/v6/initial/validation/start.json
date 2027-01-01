@@ -1,0 +1,15 @@
+{
+  "source": "527e4fd9a8e8594bf8d36c3978b0f5d349edf135",
+  "policy": "5101f6834f74e8b4ca2201e14e556f2cb3e104c2e812a911a1858b5a32cc5a4b",
+  "timestamp": "2027-01-01T15:01:08.249802+00:00",
+  "python": "3.13.5",
+  "numpy": "2.6.0",
+  "mujoco": "3.17.0",
+  "pillow": "13.0.0",
+  "dt": 0.002,
+  "substeps": 8,
+  "near_detent_step": 6.25e-05,
+  "budget": 200000,
+  "freeze": "d5a16dffdd3bb42bb513dd860e1a05d179dff86ac75f8e79cd9313c1acbf407e",
+  "seed": 9680998021
+}

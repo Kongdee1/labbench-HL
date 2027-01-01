@@ -1,0 +1,1047 @@
+{
+ "source": "7e1924388ad137398e97a612c535e695f96fbebb15e4191bc2df02a290e312ab",
+ "runs": [
+  {
+   "profile": {
+    "com_mm": 22.56730769230769,
+    "kg": 1.04,
+    "r_mm": 25.76,
+    "height_mm": 36.0
+   },
+   "added_kg": 0.85,
+   "mu": 0.58,
+   "mode": "gust",
+   "id": "gl100",
+   "f": 4,
+   "drop": 8,
+   "block": 0,
+   "gust": true,
+   "dt": 0.001,
+   "restart": "",
+   "stop": "end",
+   "duration": 61.105,
+   "passed": false,
+   "samples": 12290,
+   "maxForce": 62.112,
+   "forcePair": "H23.guide1 / tray.plate",
+   "turnSamples": 786,
+   "peak": [
+    0.031,
+    0.692,
+    1.875,
+    0.513
+   ],
+   "events": [
+    {
+     "time": 42.171,
+     "kind": "collision",
+     "pair": "bottle.body / tray.liner0.-1",
+     "point": [
+      320.01,
+      1078.01,
+      183.65
+     ],
+     "value": 0.0038,
+     "step": 45
+    },
+    {
+     "time": 42.201,
+     "kind": "collision",
+     "pair": "H23.guide1 / tray.plate",
+     "point": [
+      394.98,
+      1077.99,
+      231.51
+     ],
+     "value": 0.0195,
+     "step": 45
+    },
+    {
+     "time": 42.201,
+     "kind": "collision",
+     "pair": "H23.guide1 / tray.ear-1.-1",
+     "point": [
+      256.98,
+      1117.99,
+      231.52
+     ],
+     "value": 0.0388,
+     "step": 45
+    },
+    {
+     "time": 42.201,
+     "kind": "collision",
+     "pair": "H23.guide1 / tray.ear-1.1",
+     "point": [
+      394.98,
+      1117.99,
+      231.51
+     ],
+     "value": 0.0225,
+     "step": 45
+    }
+   ],
+   "checks": [
+    [
+     "H12",
+     0.0,
+     0.0,
+     true
+    ],
+    [
+     "H23",
+     1.5,
+     0.65,
+     true
+    ],
+    [
+     "L3",
+     1.414,
+     0.647,
+     true
+    ]
+   ]
+  },
+  {
+   "profile": {
+    "com_mm": 22.56730769230769,
+    "kg": 1.04,
+    "r_mm": 25.76,
+    "height_mm": 36.0
+   },
+   "added_kg": 0.85,
+   "mu": 0.58,
+   "mode": "gust",
+   "id": "gl100",
+   "f": 4,
+   "drop": 8,
+   "block": 0,
+   "gust": true,
+   "dt": 0.0005,
+   "restart": "",
+   "stop": "end",
+   "duration": 61.101,
+   "passed": false,
+   "samples": 12290,
+   "maxForce": 13.808,
+   "forcePair": "bottle.body / tray.liner0.-1",
+   "turnSamples": 786,
+   "peak": [
+    0.017,
+    0.706,
+    1.602,
+    0.276
+   ],
+   "events": [
+    {
+     "time": 42.1725,
+     "kind": "collision",
+     "pair": "bottle.body / tray.liner0.-1",
+     "point": [
+      320.01,
+      1130.0,
+      183.83
+     ],
+     "value": 0.0495,
+     "step": 45
+    },
+    {
+     "time": 42.1975,
+     "kind": "collision",
+     "pair": "H23.guide1 / tray.plate",
+     "point": [
+      395.02,
+      1078.01,
+      231.51
+     ],
+     "value": 0.0209,
+     "step": 45
+    },
+    {
+     "time": 42.1975,
+     "kind": "collision",
+     "pair": "H23.guide1 / tray.ear-1.-1",
+     "point": [
+      257.02,
+      1118.0,
+      231.51
+     ],
+     "value": 0.0205,
+     "step": 45
+    },
+    {
+     "time": 42.1975,
+     "kind": "collision",
+     "pair": "H23.guide1 / tray.ear-1.1",
+     "point": [
+      395.02,
+      1118.0,
+      231.51
+     ],
+     "value": 0.0169,
+     "step": 45
+    }
+   ],
+   "checks": [
+    [
+     "H12",
+     0.0,
+     0.0,
+     true
+    ],
+    [
+     "H23",
+     1.493,
+     0.649,
+     true
+    ],
+    [
+     "L3",
+     1.507,
+     0.648,
+     true
+    ]
+   ]
+  },
+  {
+   "profile": {
+    "com_mm": 31.2288,
+    "kg": 1.25,
+    "r_mm": 32.2,
+    "height_mm": 36.0
+   },
+   "added_kg": 0.85,
+   "mu": 0.58,
+   "mode": "gust",
+   "id": "gl250",
+   "f": 4,
+   "drop": 8,
+   "block": 0,
+   "gust": true,
+   "dt": 0.001,
+   "restart": "",
+   "stop": "end",
+   "duration": 61.105,
+   "passed": false,
+   "samples": 12290,
+   "maxForce": 6.918,
+   "forcePair": "bottle.body / tray.liner0.-1",
+   "turnSamples": 786,
+   "peak": [
+    0.062,
+    0.684,
+    1.442,
+    0.517
+   ],
+   "events": [
+    {
+     "time": 42.191,
+     "kind": "collision",
+     "pair": "bottle.body / tray.liner0.-1",
+     "point": [
+      320.0,
+      1143.99,
+      190.75
+     ],
+     "value": 0.0373,
+     "step": 45
+    }
+   ],
+   "checks": [
+    [
+     "H12",
+     0.001,
+     0.0,
+     true
+    ],
+    [
+     "H23",
+     0.97,
+     0.649,
+     true
+    ],
+    [
+     "L3",
+     0.978,
+     0.647,
+     true
+    ]
+   ]
+  },
+  {
+   "profile": {
+    "com_mm": 31.2288,
+    "kg": 1.25,
+    "r_mm": 32.2,
+    "height_mm": 36.0
+   },
+   "added_kg": 0.85,
+   "mu": 0.58,
+   "mode": "gust",
+   "id": "gl250",
+   "f": 4,
+   "drop": 8,
+   "block": 0,
+   "gust": true,
+   "dt": 0.0005,
+   "restart": "",
+   "stop": "end",
+   "duration": 61.101,
+   "passed": false,
+   "samples": 12290,
+   "maxForce": 6.378,
+   "forcePair": "bottle.body / tray.liner0.-1",
+   "turnSamples": 786,
+   "peak": [
+    0.055,
+    0.69,
+    1.21,
+    0.284
+   ],
+   "events": [
+    {
+     "time": 42.1875,
+     "kind": "collision",
+     "pair": "bottle.body / tray.liner0.-1",
+     "point": [
+      320.01,
+      1144.0,
+      190.73
+     ],
+     "value": 0.0456,
+     "step": 45
+    }
+   ],
+   "checks": [
+    [
+     "H12",
+     0.001,
+     0.0,
+     true
+    ],
+    [
+     "H23",
+     1.07,
+     0.649,
+     true
+    ],
+    [
+     "L3",
+     1.081,
+     0.647,
+     true
+    ]
+   ]
+  },
+  {
+   "profile": {
+    "com_mm": 43.42473684210526,
+    "kg": 1.52,
+    "r_mm": 39.56,
+    "height_mm": 36.0
+   },
+   "added_kg": 0.85,
+   "mu": 0.58,
+   "mode": "gust",
+   "id": "gl500",
+   "f": 4,
+   "drop": 8,
+   "block": 0,
+   "gust": true,
+   "dt": 0.001,
+   "restart": "",
+   "stop": "end",
+   "duration": 61.105,
+   "passed": true,
+   "samples": 12290,
+   "maxForce": 0,
+   "forcePair": "",
+   "turnSamples": 786,
+   "peak": [
+    0.105,
+    0.337,
+    1.054,
+    0.524
+   ],
+   "events": [],
+   "checks": [
+    [
+     "H12",
+     0.001,
+     0.0,
+     true
+    ],
+    [
+     "H23",
+     0.005,
+     0.33,
+     true
+    ],
+    [
+     "L3",
+     0.006,
+     0.333,
+     true
+    ]
+   ]
+  },
+  {
+   "profile": {
+    "com_mm": 43.42473684210526,
+    "kg": 1.52,
+    "r_mm": 39.56,
+    "height_mm": 36.0
+   },
+   "added_kg": 0.85,
+   "mu": 0.58,
+   "mode": "gust",
+   "id": "gl500",
+   "f": 4,
+   "drop": 8,
+   "block": 0,
+   "gust": true,
+   "dt": 0.0005,
+   "restart": "",
+   "stop": "end",
+   "duration": 61.101,
+   "passed": true,
+   "samples": 12290,
+   "maxForce": 0,
+   "forcePair": "",
+   "turnSamples": 786,
+   "peak": [
+    0.109,
+    0.33,
+    0.539,
+    0.295
+   ],
+   "events": [],
+   "checks": [
+    [
+     "H12",
+     0.0,
+     0.0,
+     true
+    ],
+    [
+     "H23",
+     0.008,
+     0.322,
+     true
+    ],
+    [
+     "L3",
+     0.008,
+     0.325,
+     true
+    ]
+   ]
+  },
+  {
+   "profile": {
+    "com_mm": 43.0,
+    "kg": 0.19,
+    "r_mm": 25.76,
+    "height_mm": 36.0
+   },
+   "added_kg": 0,
+   "mu": 1.15,
+   "mode": "gust",
+   "id": "gl100",
+   "f": 4,
+   "drop": 8,
+   "block": 0,
+   "gust": true,
+   "dt": 0.001,
+   "restart": "",
+   "stop": "end",
+   "duration": 61.105,
+   "passed": false,
+   "samples": 12290,
+   "maxForce": 9.096,
+   "forcePair": "H23.guide1 / tray.ear-1.1",
+   "turnSamples": 786,
+   "peak": [
+    2.152,
+    0.465,
+    1.846,
+    0.501
+   ],
+   "events": [
+    {
+     "time": 42.156,
+     "kind": "collision",
+     "pair": "bottle.body / tray.liner0.-1",
+     "point": [
+      320.03,
+      1130.07,
+      183.9
+     ],
+     "value": 0.2842,
+     "step": 45
+    },
+    {
+     "time": 42.171,
+     "kind": "collision",
+     "pair": "H23.guide1 / tray.ear-1.-1",
+     "point": [
+      257.0,
+      1117.93,
+      231.55
+     ],
+     "value": 0.1066,
+     "step": 45
+    },
+    {
+     "time": 42.171,
+     "kind": "collision",
+     "pair": "H23.guide1 / tray.ear-1.1",
+     "point": [
+      395.0,
+      1117.94,
+      231.55
+     ],
+     "value": 0.109,
+     "step": 45
+    },
+    {
+     "time": 42.206,
+     "kind": "collision",
+     "pair": "H23.guide1 / tray.plate",
+     "point": [
+      394.98,
+      1078.0,
+      231.54
+     ],
+     "value": 0.0778,
+     "step": 45
+    }
+   ],
+   "checks": [
+    [
+     "H12",
+     0.004,
+     0.0,
+     true
+    ],
+    [
+     "H23",
+     1.492,
+     0.127,
+     true
+    ],
+    [
+     "L3",
+     1.502,
+     0.128,
+     true
+    ]
+   ]
+  },
+  {
+   "profile": {
+    "com_mm": 43.0,
+    "kg": 0.19,
+    "r_mm": 25.76,
+    "height_mm": 36.0
+   },
+   "added_kg": 0,
+   "mu": 1.15,
+   "mode": "gust",
+   "id": "gl100",
+   "f": 4,
+   "drop": 8,
+   "block": 0,
+   "gust": true,
+   "dt": 0.0005,
+   "restart": "",
+   "stop": "end",
+   "duration": 61.101,
+   "passed": false,
+   "samples": 12290,
+   "maxForce": 10.478,
+   "forcePair": "H23.guide1 / tray.ear-1.1",
+   "turnSamples": 786,
+   "peak": [
+    2.62,
+    0.627,
+    1.653,
+    0.255
+   ],
+   "events": [
+    {
+     "time": 42.1525,
+     "kind": "collision",
+     "pair": "bottle.body / tray.liner0.-1",
+     "point": [
+      320.02,
+      1130.06,
+      183.87
+     ],
+     "value": 0.2179,
+     "step": 45
+    },
+    {
+     "time": 42.1675,
+     "kind": "collision",
+     "pair": "H23.guide1 / tray.ear-1.-1",
+     "point": [
+      257.0,
+      1117.96,
+      231.54
+     ],
+     "value": 0.0884,
+     "step": 45
+    },
+    {
+     "time": 42.1675,
+     "kind": "collision",
+     "pair": "H23.guide1 / tray.ear-1.1",
+     "point": [
+      395.0,
+      1117.96,
+      231.54
+     ],
+     "value": 0.0897,
+     "step": 45
+    },
+    {
+     "time": 42.2175,
+     "kind": "collision",
+     "pair": "H23.guide1 / tray.plate",
+     "point": [
+      395.0,
+      1078.01,
+      231.56
+     ],
+     "value": 0.1167,
+     "step": 45
+    }
+   ],
+   "checks": [
+    [
+     "H12",
+     0.0,
+     0.0,
+     true
+    ],
+    [
+     "H23",
+     1.487,
+     0.06,
+     true
+    ],
+    [
+     "L3",
+     1.501,
+     0.061,
+     true
+    ]
+   ]
+  },
+  {
+   "profile": {
+    "com_mm": 59.339999999999996,
+    "kg": 0.4,
+    "r_mm": 32.2,
+    "height_mm": 36.0
+   },
+   "added_kg": 0,
+   "mu": 1.15,
+   "mode": "gust",
+   "id": "gl250",
+   "f": 4,
+   "drop": 8,
+   "block": 0,
+   "gust": true,
+   "dt": 0.001,
+   "restart": "",
+   "stop": "end",
+   "duration": 61.105,
+   "passed": false,
+   "samples": 12290,
+   "maxForce": 4.42,
+   "forcePair": "bottle.body / tray.liner0.-1",
+   "turnSamples": 786,
+   "peak": [
+    2.584,
+    0.667,
+    1.088,
+    0.504
+   ],
+   "events": [
+    {
+     "time": 42.161,
+     "kind": "collision",
+     "pair": "bottle.body / tray.liner0.-1",
+     "point": [
+      320.03,
+      1144.07,
+      190.88
+     ],
+     "value": 0.1269,
+     "step": 45
+    },
+    {
+     "time": 42.186,
+     "kind": "collision",
+     "pair": "H23.guide1 / tray.ear-1.-1",
+     "point": [
+      257.0,
+      1117.95,
+      231.55
+     ],
+     "value": 0.0942,
+     "step": 45
+    },
+    {
+     "time": 42.186,
+     "kind": "collision",
+     "pair": "H23.guide1 / tray.ear-1.1",
+     "point": [
+      395.0,
+      1117.95,
+      231.55
+     ],
+     "value": 0.0949,
+     "step": 45
+    },
+    {
+     "time": 42.266,
+     "kind": "collision",
+     "pair": "bottle.body / tray.liner0.1",
+     "point": [
+      319.82,
+      1143.96,
+      119.53
+     ],
+     "value": 0.0874,
+     "step": 45
+    }
+   ],
+   "checks": [
+    [
+     "H12",
+     0.001,
+     0.0,
+     true
+    ],
+    [
+     "H23",
+     0.285,
+     0.114,
+     true
+    ],
+    [
+     "L3",
+     0.288,
+     0.115,
+     true
+    ]
+   ]
+  },
+  {
+   "profile": {
+    "com_mm": 59.339999999999996,
+    "kg": 0.4,
+    "r_mm": 32.2,
+    "height_mm": 36.0
+   },
+   "added_kg": 0,
+   "mu": 1.15,
+   "mode": "gust",
+   "id": "gl250",
+   "f": 4,
+   "drop": 8,
+   "block": 0,
+   "gust": true,
+   "dt": 0.0005,
+   "restart": "",
+   "stop": "end",
+   "duration": 61.101,
+   "passed": false,
+   "samples": 12290,
+   "maxForce": 4.756,
+   "forcePair": "bottle.body / tray.liner0.-1",
+   "turnSamples": 786,
+   "peak": [
+    2.495,
+    0.637,
+    0.787,
+    0.259
+   ],
+   "events": [
+    {
+     "time": 42.1575,
+     "kind": "collision",
+     "pair": "bottle.body / tray.liner0.-1",
+     "point": [
+      320.03,
+      1144.06,
+      190.86
+     ],
+     "value": 0.1434,
+     "step": 45
+    },
+    {
+     "time": 42.1825,
+     "kind": "collision",
+     "pair": "H23.guide1 / tray.ear-1.-1",
+     "point": [
+      257.0,
+      1117.95,
+      231.55
+     ],
+     "value": 0.1092,
+     "step": 45
+    },
+    {
+     "time": 42.1825,
+     "kind": "collision",
+     "pair": "H23.guide1 / tray.ear-1.1",
+     "point": [
+      395.0,
+      1117.95,
+      231.55
+     ],
+     "value": 0.1088,
+     "step": 45
+    },
+    {
+     "time": 42.2625,
+     "kind": "collision",
+     "pair": "bottle.body / tray.liner0.1",
+     "point": [
+      319.82,
+      1144.03,
+      119.76
+     ],
+     "value": 0.0604,
+     "step": 45
+    }
+   ],
+   "checks": [
+    [
+     "H12",
+     0.0,
+     0.0,
+     true
+    ],
+    [
+     "H23",
+     0.58,
+     0.142,
+     true
+    ],
+    [
+     "L3",
+     0.586,
+     0.143,
+     true
+    ]
+   ]
+  },
+  {
+   "profile": {
+    "com_mm": 75.67999999999999,
+    "kg": 0.67,
+    "r_mm": 39.56,
+    "height_mm": 36.0
+   },
+   "added_kg": 0,
+   "mu": 1.15,
+   "mode": "gust",
+   "id": "gl500",
+   "f": 4,
+   "drop": 8,
+   "block": 0,
+   "gust": true,
+   "dt": 0.001,
+   "restart": "",
+   "stop": "end",
+   "duration": 61.105,
+   "passed": false,
+   "samples": 12290,
+   "maxForce": 14.166,
+   "forcePair": "bottle.body / tray.liner0.-1",
+   "turnSamples": 786,
+   "peak": [
+    2.036,
+    0.53,
+    1.051,
+    0.507
+   ],
+   "events": [
+    {
+     "time": 42.166,
+     "kind": "collision",
+     "pair": "bottle.body / tray.liner0.-1",
+     "point": [
+      320.05,
+      1160.03,
+      198.81
+     ],
+     "value": 0.0616,
+     "step": 45
+    },
+    {
+     "time": 42.201,
+     "kind": "collision",
+     "pair": "H23.guide1 / tray.ear-1.-1",
+     "point": [
+      257.0,
+      1117.93,
+      231.54
+     ],
+     "value": 0.0723,
+     "step": 45
+    },
+    {
+     "time": 42.201,
+     "kind": "collision",
+     "pair": "H23.guide1 / tray.ear-1.1",
+     "point": [
+      395.0,
+      1117.93,
+      231.53
+     ],
+     "value": 0.0697,
+     "step": 45
+    },
+    {
+     "time": 42.281,
+     "kind": "collision",
+     "pair": "bottle.body / tray.liner0.1",
+     "point": [
+      319.82,
+      1159.96,
+      111.09
+     ],
+     "value": 0.1337,
+     "step": 45
+    }
+   ],
+   "checks": [
+    [
+     "H12",
+     0.001,
+     0.004,
+     true
+    ],
+    [
+     "H23",
+     0.014,
+     0.066,
+     true
+    ],
+    [
+     "L3",
+     0.013,
+     0.066,
+     true
+    ]
+   ]
+  },
+  {
+   "profile": {
+    "com_mm": 75.67999999999999,
+    "kg": 0.67,
+    "r_mm": 39.56,
+    "height_mm": 36.0
+   },
+   "added_kg": 0,
+   "mu": 1.15,
+   "mode": "gust",
+   "id": "gl500",
+   "f": 4,
+   "drop": 8,
+   "block": 0,
+   "gust": true,
+   "dt": 0.0005,
+   "restart": "",
+   "stop": "end",
+   "duration": 61.101,
+   "passed": false,
+   "samples": 12290,
+   "maxForce": 12.955,
+   "forcePair": "bottle.body / tray.liner0.-1",
+   "turnSamples": 786,
+   "peak": [
+    2.04,
+    0.532,
+    0.529,
+    0.265
+   ],
+   "events": [
+    {
+     "time": 42.1625,
+     "kind": "collision",
+     "pair": "bottle.body / tray.liner0.-1",
+     "point": [
+      320.05,
+      1160.02,
+      198.79
+     ],
+     "value": 0.0928,
+     "step": 45
+    },
+    {
+     "time": 42.1975,
+     "kind": "collision",
+     "pair": "H23.guide1 / tray.ear-1.-1",
+     "point": [
+      257.0,
+      1117.93,
+      231.54
+     ],
+     "value": 0.0716,
+     "step": 45
+    },
+    {
+     "time": 42.1975,
+     "kind": "collision",
+     "pair": "H23.guide1 / tray.ear-1.1",
+     "point": [
+      395.0,
+      1117.93,
+      231.54
+     ],
+     "value": 0.0713,
+     "step": 45
+    },
+    {
+     "time": 42.2775,
+     "kind": "collision",
+     "pair": "bottle.body / tray.liner0.1",
+     "point": [
+      319.88,
+      1159.95,
+      111.05
+     ],
+     "value": 0.1306,
+     "step": 45
+    }
+   ],
+   "checks": [
+    [
+     "H12",
+     0.0,
+     0.0,
+     true
+    ],
+    [
+     "H23",
+     0.01,
+     0.054,
+     true
+    ],
+    [
+     "L3",
+     0.01,
+     0.054,
+     true
+    ]
+   ]
+  }
+ ]
+}

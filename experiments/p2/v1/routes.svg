@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="900" viewBox="0 0 1480 900">
+<title>自组龙门仿真路径与静态障碍</title>
+<rect width="1480" height="900" fill="#F5F6F9"/>
+<g font-family="PingFang SC, Noto Sans CJK SC, sans-serif" fill="#242633">
+<text x="48" y="60" font-size="34" font-weight="600">空盒跨站路径   /   各组模拟用时最长的去程</text>
+<text x="48" y="100" font-size="22" fill="#565E72">虚线为直线参考，实线为工具中心路径，阴影为障碍。净距按移动实体计算，单位 mm。</text>
+<g transform="translate(44 135)"><rect width="674" height="345" fill="white"/>
+<text x="25" y="42" font-size="25">直达   ·   侧视 XZ</text><text x="648" y="42" font-size="22" text-anchor="end">无障碍   /   3.80 s</text>
+<path d="M 102.64000000000001 226.4 L 582.52 226.4" fill="none" stroke="#565E72" stroke-width="2" stroke-dasharray="7 7"/>
+<polyline points="102.64000000000001,226.4 582.52,226.4" fill="none" stroke="#A6473B" stroke-width="5"/>
+<circle cx="102.64000000000001" cy="226.4" r="6" fill="#A6473B"/>
+<circle cx="582.52" cy="226.4" r="6" fill="#A6473B"/>
+<text x="25" y="324" font-size="19" fill="#565E72">开局 88120613950844    ·    从左向右    ·    路径示意</text></g>
+<g transform="translate(762 135)"><rect width="674" height="345" fill="white"/>
+<text x="25" y="42" font-size="25">上跨   ·   侧视 XZ</text><text x="648" y="42" font-size="22" text-anchor="end">净距 8 mm   /   8.73 s</text>
+<rect x="323.66" y="136.96" width="94.59999999999997" height="141.04" fill="#BDC1CD"/>
+<path d="M 97.47999999999999 226.4 L 555.0 226.4" fill="none" stroke="#565E72" stroke-width="2" stroke-dasharray="7 7"/>
+<polyline points="97.47999999999999,226.4 97.47999999999999,123.19999999999999 555.0,123.19999999999999 555.0,226.4" fill="none" stroke="#A6473B" stroke-width="5"/>
+<circle cx="97.47999999999999" cy="226.4" r="6" fill="#A6473B"/>
+<circle cx="97.47999999999999" cy="123.19999999999999" r="6" fill="#A6473B"/>
+<circle cx="555.0" cy="123.19999999999999" r="6" fill="#A6473B"/>
+<circle cx="555.0" cy="226.4" r="6" fill="#A6473B"/>
+<text x="25" y="324" font-size="19" fill="#565E72">开局 136207996868552    ·    从左向右    ·    路径示意</text></g>
+<g transform="translate(44 510)"><rect width="674" height="345" fill="white"/>
+<text x="25" y="42" font-size="25">前绕   ·   俯视 XY</text><text x="648" y="42" font-size="22" text-anchor="end">净距 9 mm   /   5.58 s</text>
+<rect x="306.46" y="61" width="89.44" height="179.0" fill="#BDC1CD"/>
+<path d="M 101.78 189.6 L 582.52 189.6" fill="none" stroke="#565E72" stroke-width="2" stroke-dasharray="7 7"/>
+<polyline points="101.78,189.6 101.78,261.6 582.52,261.6 582.52,189.6" fill="none" stroke="#A6473B" stroke-width="5"/>
+<circle cx="101.78" cy="189.6" r="6" fill="#A6473B"/>
+<circle cx="101.78" cy="261.6" r="6" fill="#A6473B"/>
+<circle cx="582.52" cy="261.6" r="6" fill="#A6473B"/>
+<circle cx="582.52" cy="189.6" r="6" fill="#A6473B"/>
+<text x="25" y="324" font-size="19" fill="#565E72">开局 73185007541137    ·    从左向右    ·    路径示意</text></g>
+<g transform="translate(762 510)"><rect width="674" height="345" fill="white"/>
+<text x="25" y="42" font-size="25">后绕   ·   俯视 XY</text><text x="648" y="42" font-size="22" text-anchor="end">净距 9 mm   /   5.45 s</text>
+<rect x="303.02" y="139.2" width="86.0" height="149.8" fill="#BDC1CD"/>
+<path d="M 105.22 189.6 L 569.62 189.6" fill="none" stroke="#565E72" stroke-width="2" stroke-dasharray="7 7"/>
+<polyline points="105.22,189.6 105.22,117.60000000000001 569.62,117.60000000000001 569.62,189.6" fill="none" stroke="#A6473B" stroke-width="5"/>
+<circle cx="105.22" cy="189.6" r="6" fill="#A6473B"/>
+<circle cx="105.22" cy="117.60000000000001" r="6" fill="#A6473B"/>
+<circle cx="569.62" cy="117.60000000000001" r="6" fill="#A6473B"/>
+<circle cx="569.62" cy="189.6" r="6" fill="#A6473B"/>
+<text x="25" y="324" font-size="19" fill="#565E72">开局 101239253644339    ·    从左向右    ·    路径示意</text></g>
+</g></svg>

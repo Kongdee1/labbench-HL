@@ -1,0 +1,32 @@
+{
+  "source": "3b70bb9917229c1ae5371dad7d369ab3486c1319",
+  "phase": "validation",
+  "start": 4790804157,
+  "count": 12,
+  "python": "3.13.5",
+  "sqlite": "3.50.2",
+  "files": {
+    "batches.jsonl.gz": "0e9f8cf8eae70a508ddb3e8d3b96a33b703b53c7069ff92cdcbf2798a65e6321",
+    "controls.jsonl.gz": "6da48f411fc8a7b18d2291085faaac2d949b07edd75b7ca19ccdf67d7b61d9a8",
+    "orders.csv": "8e1d24dbfc6eb75b9cb963867f1ed7e94689429d314fca9b43d2bce618a98baa",
+    "scores.csv": "a32292fc17f9cd02d7bdeaba4f90f58110b3401a412c35981744a34c1ee7d2ab"
+  },
+  "policy": "22d5a15f21d260359591022f7f96eeafc9b83752e48f76df9d54c7c9a49f39aa",
+  "overall": {
+    "batches": 1028,
+    "orders": 3600,
+    "failed": 0,
+    "h1_closed": 3024,
+    "h2_closed": 2288,
+    "closed": 2675,
+    "stopped": 785,
+    "blocked": 140,
+    "previously_blocked": 686,
+    "recovered": 387,
+    "at_b": 498,
+    "at_c": 48,
+    "starts": 3196,
+    "ticks": 3963244,
+    "h2_ticks": 3541250
+  }
+}

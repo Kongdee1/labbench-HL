@@ -1,0 +1,107 @@
+{
+  "source": "33ab58bd8122658aa251d9b4319ea84a62627580",
+  "files": {
+    "experiments/pcr/v2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/pcr/v2/audit.py": "9bf7c197ac37a5d35f54271babcaf5ddce162abef20962af00b4c13ac26edb95",
+    "experiments/pcr/v2/cell.py": "69fa02458a05c34cbd7e4791f2a1d70867913e43dc476b6b1f87fb263c106f9b",
+    "experiments/pcr/v2/model.py": "c6caaa9fc23d496e10de51a51be28b8bae63626535cf0dd3165aa71d8aa473e2",
+    "experiments/pcr/v2/motion.py": "ac719b77651cbbf1b47f63da8e73f82354d7f21b500a5b598b44e1aed36df780",
+    "experiments/pcr/v2/study.py": "44a096a3c788829f83f3d0c6b174a596c1bc8baf530b530be8bf89efcd1a0ba5",
+    "experiments/pcr/v2/trial.py": "1062c99cd3079360bfe53b22a8153ed486bea32e3a6b54b41f621c4e0108e07b",
+    "library/assemblies/pcr-v2.json": "4f74208ed3e26d0f7c5dadaf06f11b11f570751bdd80b518a513b3e15b3bdf01",
+    "experiments/pcr/v2/PROTOCOL.md": "57de1d85591913ba48a6637f79b00a4e7e4b8ecf12c213d3b1f7103b9048f8ec",
+    "tests/test_pcr02.py": "9d581f0afc052479036046b477973d8c0194943b441f5cef1250e1ea3942e9e3",
+    "experiments/pcr/v1/freeze.json": "4451ecc635eafad74dd27ab9d53747bf653f6b1d1ba01bd12f807d1386e945ef",
+    "experiments/pcr/v1/validation/start.json": "050bdff46a6a77f0b7c8a1ea77ceab06b0747b5b17ed93259bf72a396612f7e2",
+    "experiments/pcr/v1/development/report.json": "410021143a6a01d4a8ef04df9efe7bf5d3336891f8461ad685721e18230ba838",
+    "experiments/pcr/v1/validation/report.json": "c86d8b142937b21dbc395c214df3a69bf87fa5c4673a963c0fce3aba930ef2ec"
+  },
+  "policy": "ce20c0393c8b4782a0ac1c91d47d983e90137212eb7e647897b74aeed3b199d9",
+  "development": {
+    "phase": "development",
+    "source": "d338dc08c4f22bcfc2ae7466f95ab69509fab41b",
+    "policy": "ce20c0393c8b4782a0ac1c91d47d983e90137212eb7e647897b74aeed3b199d9",
+    "reference": "410021143a6a01d4a8ef04df9efe7bf5d3336891f8461ad685721e18230ba838",
+    "paired_seeds": [
+      91700
+    ],
+    "probe_seed": 91700,
+    "dt_s": 0.002,
+    "substeps": 4,
+    "max_steps": 200000,
+    "python": "3.13.5",
+    "numpy": "2.6.0",
+    "mujoco": "3.17.0",
+    "pillow": "13.0.0",
+    "files": {
+      "gel-91700-normal.png": "5a08e318b430b969a8e965173850831ed1ca525a6b87dd8bed01c8768ecd1948",
+      "gel-91700-restart.png": "5a08e318b430b969a8e965173850831ed1ca525a6b87dd8bed01c8768ecd1948",
+      "gel-91700-weak_control.png": "d6845163f3bc64acd8cef0182a1ad861fd7f3c85463cbf6666d013342100be7d",
+      "gel-91700-wrong_ack.png": "5a08e318b430b969a8e965173850831ed1ca525a6b87dd8bed01c8768ecd1948",
+      "contacts.npz": "233225dd01135e630ca42c657c9267d86c912704251c346807dbcd139252cfc4",
+      "trials.jsonl.gz": "1abf1564358263534caff476f514d5d4a9af332f33c62e8ac531c442870a46d5",
+      "probes.json": "6760e5b414597c7dc2c4ffd3f073fe8b7a1cea8895798792e248a9212837cbc9",
+      "comparison.csv": "1ac3105ab60a3543b5c52612134933a81c69020b8aa6dc7f222a3a9841339df5",
+      "probes.csv": "ceaeb2cec42e5ad3f3ded701477b05022868968c3ef55e5a7133453ecace52f2"
+    },
+    "summary": {
+      "trials": 11,
+      "closed": 2,
+      "held": 9,
+      "failed": 0,
+      "v1_only_sealed": 1,
+      "mean_completed_s": {
+        "v1_s": 240.052,
+        "v2_s": 336.912,
+        "delta_s": 96.86,
+        "contact_s": 96.854
+      },
+      "operations": 428,
+      "reasons": {
+        "ok": 427,
+        "obstruction": 1
+      },
+      "contacts": {
+        "ep15": {
+          "successes": {
+            "place": 67,
+            "open": 118,
+            "close": 112
+          },
+          "min_grip_N": 0.6647848,
+          "min_clearance_mm": 35.9965732,
+          "max_free_xy_mm": 0.0757405,
+          "max_tilt_deg": 0.1134725,
+          "min_held_deg": 112.0481156,
+          "max_sealed_deg": 0.0282539,
+          "min_rim_N": 0.0607865,
+          "max_tool_N": 0.0843126
+        },
+        "pcr200": {
+          "successes": {
+            "place": 36,
+            "open": 52,
+            "close": 42
+          },
+          "min_grip_N": 0.383614,
+          "min_clearance_mm": 35.9954464,
+          "max_free_xy_mm": 0.0462693,
+          "max_tilt_deg": 0.2011533,
+          "min_held_deg": 112.0486878,
+          "max_sealed_deg": 0.0461258,
+          "min_rim_N": 0.0219236,
+          "max_tool_N": 0.0311404
+        }
+      },
+      "probes": 10,
+      "probe_reasons": {
+        "ok": 2,
+        "grip": 2,
+        "interference": 2,
+        "rebound": 2,
+        "obstruction": 2
+      },
+      "probe_failed": 0
+    }
+  }
+}

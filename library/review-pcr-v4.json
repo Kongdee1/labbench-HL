@@ -1,0 +1,72 @@
+{
+  "assembly": "assemblies/pcr-v4.json",
+  "parts": "parts/pcr-v4.csv",
+  "status": "provisional",
+  "date": "2027-01-01",
+  "inherits": "review-pcr-v3.json",
+  "review": [
+    {
+      "id": "PCR01-20",
+      "type": "冲突",
+      "name": "旧管肩不能配新扣槽",
+      "parts": ["T01", "T02", "D03", "D04"],
+      "detail": "旧肩半宽 5.2s mm，小于扣边内缘 5.88s mm。新肩半宽 6.2s mm，每侧只搭接 0.32s mm。s 为 1 或 0.6。无肩管与 v3 管均不能直接沿用。模型用一体肩，实物连接方式和轴向强度待核。",
+      "source": "../experiments/pcr/v3/model.py",
+      "evidence": "../experiments/pcr/v4/model.py"
+    },
+    {
+      "id": "PCR01-21",
+      "type": "冲突",
+      "name": "侧滑余量与装配偏差",
+      "parts": ["D01", "D02", "D03", "D04", "D05", "T02"],
+      "detail": "竖向游隙 0.056 mm，名义托起 0.024 mm。横向单侧余量分别为 0.12 和 0.072 mm。正向 1.5 mm 偏位触及止挡，撤掉扣边会拒绝入座。密排列距仍与夹指冲突。保留增大间距和退离后升起的约束，磨损、颗粒与实际尺寸分布待核。",
+      "source": "assemblies/pcr-v4.json",
+      "evidence": "../experiments/pcr/v4/validation/back/probes.csv"
+    },
+    {
+      "id": "PCR01-22",
+      "type": "冲突",
+      "name": "输入等效载荷与实物强度",
+      "parts": ["H04", "H05", "T03"],
+      "detail": "H04、H05 两种侧柱互斥。背筋缩短圆截面有效长度，模型未包含根部圆角、屈服、局部接触压强、疲劳和盖耳本身的变形。30 N 仿真停机值不能作为许用载荷。薄壁件和扣边无实测强度。",
+      "source": "../experiments/contact/v6/parameters.json",
+      "evidence": "../experiments/pcr/v4/mechanical-review.json"
+    },
+    {
+      "id": "PCR01-23",
+      "type": "冲突",
+      "name": "标准紧固件与窄安装面",
+      "parts": ["STD01", "STD02", "STD03", "STD04", "STD05", "H01", "D01", "D07"],
+      "detail": "窄导向面不足以直接安装 M3。M2×5 在 4 mm 支柱处的可用孔深未定。拟在外侧底板布置安装位，侧柱可选一体加工。暂未开孔，未验证法兰、螺纹啮合、垫圈支承及工具空间。不得凭清单直接下单。",
+      "source": "parts/pcr-v4.csv",
+      "evidence": "models/pcr-v4/solids.json"
+    },
+    {
+      "id": "PCR01-24",
+      "type": "待核",
+      "name": "传感器与控制器的实机带宽",
+      "parts": ["BUY01", "BUY02", "BUY03", "BUY06"],
+      "detail": "开合临近脱扣时将接触积分收细至 0.0625 ms，力触发卸载读取理想接触信号。真实测力带宽、延迟、噪声、饱和、壳体走线和腕部视野尚未验证。两种截面共用等效质量，不能据此确定驱动器选型。",
+      "source": "../experiments/pcr/v4/cell.py",
+      "evidence": "../experiments/pcr/v4/validation/report.json"
+    },
+    {
+      "id": "PCR01-25",
+      "type": "待核",
+      "name": "导轨、补足支脚与运输",
+      "parts": ["BUY04", "D05", "D06", "D07", "R01", "R02"],
+      "detail": "抗拔力由管肩和扣边接触传递，导轨本身仍为理想移动副。止挡支脚在 STEP 中补足，另按 2 ms 记录做包围盒筛查。完全脱轨、支脚连续接触、外壳、倾翻、载盒振动和邻件自由碰撞均未验收。",
+      "source": "../scripts/pcr04_cad.py",
+      "evidence": "../experiments/pcr/v4/mechanical-review.json"
+    },
+    {
+      "id": "PCR01-26",
+      "type": "待核",
+      "name": "换向、旋盖和仪器面板",
+      "parts": ["BUY05", "J01", "J02", "J03", "J04", "J05", "J06", "J07", "J08"],
+      "detail": "继承 PCR01-19。倒装、工位旋转、铰接环、翻盖和按键是独立工装。没有在线翻腕、真实螺纹脱离、撕裂、锁扣、触屏电气识别或设备联锁证明。阻挡销仅供故障注入。",
+      "source": "../experiments/pcr/v4/utility.py",
+      "evidence": "../experiments/pcr/v4/validation/back/utility.csv"
+    }
+  ]
+}

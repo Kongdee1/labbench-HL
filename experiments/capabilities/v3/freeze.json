@@ -1,0 +1,49 @@
+{
+  "source": "4b7ef527ed41ebfd9e1fcfb829bba86234fbe9b8",
+  "snapshot": {
+    "files": {
+      "docs/capabilities/actions.csv": "f7d1ad74b039aff647fd32f154b57c12f847461aea4a7ca85843c5280e1d6146",
+      "experiments/capabilities/v1/PROTOCOL.md": "f19b5aa12165ff2c53c7b81c5f9883b2a124e49b52a49a7c650855383cd387a0",
+      "experiments/capabilities/v1/cases.py": "c0718a8b0124e92c33c2cf85d93947278b7c754a69ae0bf97bad4982beac4165",
+      "experiments/capabilities/v1/judges.py": "78205f6b2908c06f24b495d261b776a44e4e7f7cabd171942947ebb661e4d97b",
+      "experiments/capabilities/v1/study.py": "050d6e05a0820a68091e268bf10fe27cce3315c3588bdb7c75523cf920715c3e",
+      "experiments/capabilities/v1/run.py": "58986c569d8ce2966f917b69929a72e6e47f5d7e1772960773cbcdc122147bbf",
+      "experiments/capabilities/v1/flows.py": "c7195e878ed22fc6cabed508976408de069a45fccbfda45d21b8e71c21f243d1",
+      "policies/capabilities_v1/core.py": "e51aeaec5a7d92db0de8bb6f6a8b0aadb7fd2eeb02d083bdf8b7e8235e6814f5",
+      "policies/capabilities_v1/logistics.py": "c34f4e17b3e851c82f31ad733da3ef8c4632a143ced0c1be9bc2407f408e2a3d",
+      "policies/capabilities_v1/motion.py": "31cdf76493112f7d51eb9a25912dcecf7a7be59b9be0acb7162cf4e9589ba206",
+      "policies/capabilities_v1/quantities.py": "33ddd54964c8d8e2d590f3dbcd924b6043d2a29363f72433c8e267ac21059426",
+      "policies/capabilities_v1/records.py": "191eb2eb134fe864ea4ccb8f098204701e8bb40e7b238870238741cd561aa291",
+      "policies/capabilities_v1/worker.py": "65149ab50f957f6f25935b5e7c94a451f3d7df00857a15c448731bcc4a733a59",
+      "policies/capabilities_v2/controller.py": "dce8d80e7330f3cd547b4fb9d46a52277ca46cb09ccb9911e1fbeb1ff3b0af65",
+      "experiments/capabilities/v2/PROTOCOL.md": "1a2c583aa1d855b186c47dbb922d56b879c9a50f542e79edb2b92758cb926fcc",
+      "experiments/capabilities/v2/jobs.py": "4839f421f33b381863c84a2df6c24ef2b4796960a9edc7a2ebd88676c32da93d",
+      "experiments/capabilities/v2/station.py": "7a7a74de771d8f329f412134a49743c4e07f5b4e32bad2930233a07b78d89112",
+      "experiments/capabilities/v2/mechanisms.py": "d6eeb5d65d973aa213317a2d2729e7c6af916e640d32b66e1e589ad7686357c1",
+      "experiments/capabilities/v2/quantity.py": "601eb22e38c9a7f3edf5bc7df8511207e0c7afc72d82aae60f4ecf0957a96ee2",
+      "experiments/capabilities/v2/room.py": "d90bffc7e19277ea3f46156dbb0012cce9b488cd6c2d3670c0488f0e4b45ae38",
+      "experiments/capabilities/v2/run.py": "8023531550ad6ba569a85e255e6518ded86d204fe3cc0855fe4772b242613eb2",
+      "experiments/capabilities/v2/journal.py": "8271254186c6b39de2bd9a353f287a298094ae3e6338d508217a115c491d19b9",
+      "experiments/capabilities/v3/PROTOCOL.md": "915f7ba20f3566da9184a5ffc516331e5b66a00f0c164e9a1265adfd47bbe7cc",
+      "experiments/capabilities/v3/__main__.py": "5c5526c17ef1a4ebefc0c07bb4f9358df4e22ae52de96997d4608aba1ffe9037",
+      "experiments/capabilities/v3/challenges.py": "0dcfa9765de70f4c6011e23738c28d0bb630123243c71e4a2f524de326e33abf",
+      "experiments/capabilities/v3/channel.py": "4ce902e5accfa489c7a98d10dbc13908f574568e0199325388ee9361bf7cca8f",
+      "experiments/capabilities/v3/planning.py": "3bff40491ac8133c5d6b5437af2efc9eb75ac90a5b2f337e7284c06ac5cfaf37",
+      "experiments/capabilities/v3/run.py": "40a65390fc64a4304e22778db4d397cfce5eaae7114b7f186f056880d5b491b6",
+      "experiments/capabilities/v3/search.py": "0b8532938fd0d4fb87a2314504ed52c69109371b360503327e3eff80c76242c6",
+      "experiments/capabilities/v3/trials.py": "1655639278c258f90cc7e71e27a2547e3537b066196730d282963a31cdedc2e1",
+      "policies/capabilities_v3/controller.py": "8fb72e2c9bcc712588de5c99e2836b54051b56c3d3030fbdc54bf3755085fd39",
+      "policies/capabilities_v3/logistics.py": "3ad05e7c6d619cee56336e3e15f6f82c9c3596f14fc4c61fe9e1cac98a90310f",
+      "policies/capabilities_v3/motion.py": "b1f360cd60f624dd96ae7e29db7e91f8a94793e3f0ca486ab7757ccfc17b8d44",
+      "policies/capabilities_v3/quantities.py": "ec0c14993e407c193802c8735ed1cdd2baea43b9fb4ec37ba258d1bde052703a",
+      "policies/capabilities_v3/records.py": "cddca7f8301b0d3e3003b2a2239223a17dafde2f99d657b6cee76a50529346b0"
+    },
+    "development": "dd8736255cd5f134dae0a0fa86c21c16843024c5b9142bd7a4a1c28710812376",
+    "tuning": [
+      0.08,
+      0.9,
+      0.04
+    ],
+    "policy": "22d5a15f21d260359591022f7f96eeafc9b83752e48f76df9d54c7c9a49f39aa"
+  }
+}

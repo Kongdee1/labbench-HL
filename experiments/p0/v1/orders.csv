@@ -1,0 +1,54 @@
+suite,seed,order,model,case,motion_sequence,queries,stop,box_at,part_at,owner,closed,check_ok,motion_s
+chain,1760072744903,order-bace2e65b84e,ep15,normal,issue dock handle return,0,,home,rack,store,1,1,82.325
+chain,1278596141094,order-14f07d86bacc,ep20,lost_ack,issue dock handle return,1,,home,rack,store,1,1,87.929
+chain,1992356135142,order-d0b76d2153de,c15,duplicate,issue dock handle return,1,,home,rack,store,1,1,82.093
+chain,1909809650816,order-c6d4df523bba,c50,out_of_order,issue dock handle return,1,,home,rack,store,1,1,80.344
+chain,2130229048750,order-715348b29812,p96,delayed,issue dock,1,dock,device,rack,hold,0,0,38.975
+chain,1129219436142,order-8baba56febfd,p384,normal,issue dock handle return,0,,home,rack,store,1,1,91.802
+chain,1966291635023,order-48c2eb133cff,ep15,lost_ack,issue dock handle return,1,,home,rack,store,1,1,79.177
+chain,1959153766702,order-9ca57e04454e,ep20,duplicate,issue dock handle return,1,,home,rack,store,1,1,81.04
+chain,1162377971441,order-f7632c8f1759,c15,out_of_order,issue dock handle return,1,,home,rack,store,1,1,87.875
+chain,1242287730158,order-81e8e91ec82a,c50,delayed,issue dock handle return,1,,home,rack,store,1,1,79.292
+chain,1607105238900,order-1796cd565fc1,p96,normal,issue dock handle return,0,,home,rack,store,1,1,80.403
+chain,1362825396624,order-c9585f4ab8e8,p384,lost_ack,issue dock handle return,1,,home,rack,store,1,1,89.791
+chain,1189282272834,order-a8fbf14356c6,ep15,duplicate,issue dock handle return,1,,home,rack,store,1,1,89.372
+chain,1533316403331,order-70aafc52960b,ep20,out_of_order,issue dock handle return,1,,home,rack,store,1,1,82.531
+chain,1926031968119,order-f61691bb5b8c,c15,delayed,issue dock handle return,1,,home,rack,store,1,1,82.676
+chain,1322270993577,order-640bf96bc834,c50,normal,issue dock handle return,0,,home,rack,store,1,1,80.286
+chain,1465734501714,order-92627952251b,p96,lost_ack,issue dock handle return,1,,home,rack,store,1,1,76.395
+chain,1984591407067,order-6dd46dc678c7,p384,duplicate,issue dock handle return,1,,home,rack,store,1,1,76.84
+chain,1227597677706,order-82114e4a6051,ep15,out_of_order,issue dock handle return,1,,home,rack,store,1,1,77.451
+chain,2050661911479,order-8646bb65d69d,ep20,delayed,issue dock handle return,1,,home,rack,store,1,1,86.024
+chain,2076979963909,order-1b2bdcbd2491,c15,normal,issue dock handle return,0,,home,rack,store,1,1,83.904
+chain,1750281441066,order-849b09701204,c50,lost_ack,issue dock handle return,1,,home,rack,store,1,1,79.289
+chain,1540597566982,order-4f798af2420b,p96,duplicate,issue dock handle return,1,,home,rack,store,1,1,85.034
+chain,1837616515391,order-8db5e62913e6,p384,out_of_order,issue dock handle return,1,,home,rack,store,1,1,90.152
+chain,2080805286727,order-d383f0855ef2,ep15,delayed,issue dock handle return,1,,home,rack,store,1,1,87.813
+chain,1530417008346,order-6794d4145e82,ep20,normal,issue dock handle return,0,,home,rack,store,1,1,79.124
+chain,1515030088078,order-1129642c2244,c15,lost_ack,issue dock handle return,1,,home,rack,store,1,1,94.327
+chain,1519045409550,order-8262aa3e2c63,c50,duplicate,issue dock handle return,1,,home,rack,store,1,1,89.847
+chain,1180541386775,order-3b02e91ed4de,p96,out_of_order,issue,0,issue,unconfirmed,rack,hold,0,0,20.37
+chain,1982341794223,order-6c85193d10a2,p384,delayed,issue dock handle return,1,,home,rack,store,1,1,82.24
+blocked,1417909239361,order-889fb8ac5f5c,ep15,busy,,0,reserve,home,rack,hold,0,1,0
+blocked,2189424949928,order-c9a11fda9dae,ep20,wrong_id,,0,reserve,home,rack,hold,0,1,0
+blocked,1652505377850,order-0715bc0bae43,c15,occupied,,0,reserve,home,rack,hold,0,1,0
+blocked,1114609186592,order-6153d39f51bb,c50,estop,,0,reserve,home,rack,hold,0,1,0
+blocked,1674607531694,order-da8eca61ed7c,p96,stale,issue,2,accept,device,rack,hold,0,1,20.303
+blocked,2047643259959,order-254e88d6cf11,p384,offline,issue,2,accept,device,rack,hold,0,1,20.188
+blocked,1972167030274,order-6b25ee40869f,ep15,restart,issue,0,accept,device,rack,hold,0,1,19.028
+blocked,1883614968577,order-a01b43e37342,ep20,wrong_job,issue,0,accept,device,rack,hold,0,1,19.351
+blocked,1644982337155,order-dadbfa9e3598,c15,wrong_tool,issue,0,pin,device,rack,hold,0,1,19.945
+blocked,1798209214047,order-574bec6f593b,c50,unlocked,issue,0,pin,device,rack,hold,0,1,18.988
+blocked,1568752409049,order-047184518bf0,p96,not_clear,issue dock,0,rack,device,rack,hold,0,1,43.955
+blocked,2168316694712,order-9339307ee06a,p384,reversed,issue dock,0,rack,device,rack,hold,0,1,39.118
+blocked,1288674417304,order-91e0d81c2a98,ep15,slot_full,issue dock,0,dock,device,rack,hold,0,0,38.815
+blocked,1178269316601,order-e2adf5e4e04f,ep20,missing_mark,issue dock,0,dock,device,rack,hold,0,0,38.682
+blocked,2018729712850,order-ffa72cc95573,c15,overload,issue dock,0,rack,device,rack,hold,0,1,30.416
+blocked,1789586681951,order-e034f758cb71,c50,wrong_part,issue dock,0,rack,device,rack,hold,0,1,33.628
+blocked,1474772506948,order-d72f9265f920,p96,step_mismatch,issue dock,0,rack,device,rack,hold,0,1,36.222
+blocked,1353774422930,order-f0460f676cc8,p384,missing_result,issue dock,0,dock,device,rack,hold,0,0,39.706
+blocked,1565784183819,order-cb90b422a8e8,ep15,wrong_result,issue dock,0,dock,device,rack,hold,0,0,44.426
+blocked,1133934977417,order-d72abee35082,ep20,still_locked,issue dock handle,0,release,device,rack,hold,0,1,62.525
+blocked,1864579151097,order-1ac8ac74f4a6,c15,home_full,issue dock handle,0,release,device,rack,hold,0,1,74.307
+blocked,1415166562273,order-df4ae5766e8a,c50,flat_mismatch,issue dock handle,0,release,device,rack,hold,0,1,58.781
+blocked,2010634001352,order-eec86eca97ab,p96,missing_return,issue dock handle return,0,close,home,rack,hold,0,1,84.776

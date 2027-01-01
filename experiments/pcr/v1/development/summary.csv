@@ -1,0 +1,12 @@
+seed,scene,status,seconds,motions,tips,min_mm,max_mm,run,receipt,issues
+91700,normal,closed,239.442,10,24,460.0,0.00019,fe158fd16e70b10302,4193b914d17a651c6205478e7cb2b054dcc2aec8688d2324c5760e2d87eca510,
+91700,restart,closed,240.662,10,24,460.0,0.00019,fe158fd16e70b10302,4193b914d17a651c6205478e7cb2b054dcc2aec8688d2324c5760e2d87eca510,
+91700,cold,cold_unverified,0.36,0,0,466.0,0,,,
+91700,wrong_stock,vial_identity,3.19,0,0,466.0,0,,,
+91700,missing_tip,tip_absent,89.856,4,9,460.0,0.00018,,,
+91700,wrong_tube,tube_identity,97.996,4,15,460.0,0.00018,,,
+91700,lid,seal,104.936,4,19,460.0,0.00018,,,
+91700,no_permit,no_release,169.656,7,19,460.0,0.00019,fe158fd16e70b10302,,
+91700,swap_lane,lane_identity,207.894,9,20,460.0,0.00019,fe158fd16e70b10302,,
+91700,weak_control,gel_control,219.014,9,24,460.0,0.00019,fe158fd16e70b10302,,
+91700,wrong_ack,receipt,239.442,10,24,460.0,0.00019,fe158fd16e70b10302,,

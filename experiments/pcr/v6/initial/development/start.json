@@ -1,0 +1,14 @@
+{
+  "source": "41c93a364248b0fa146b216478bab17baecf741b",
+  "policy": "5101f6834f74e8b4ca2201e14e556f2cb3e104c2e812a911a1858b5a32cc5a4b",
+  "timestamp": "2027-01-01T14:59:41.863961+00:00",
+  "python": "3.13.5",
+  "numpy": "2.6.0",
+  "mujoco": "3.17.0",
+  "pillow": "13.0.0",
+  "dt": 0.002,
+  "substeps": 8,
+  "near_detent_step": 6.25e-05,
+  "budget": 200000,
+  "seed": 96100
+}

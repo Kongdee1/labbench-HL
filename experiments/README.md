@@ -1,6 +1,44 @@
 # LabBench-HL 实验与回放索引
 
+[PCR01 v6 工装定位与连续开合](pcr/v6/index.html)可逐帧检查基准移位、磨损、驱动及卡轨接触。[配对与独立验证](pcr/v6/README.md) · [冻结结果](pcr/v6/validation/report.json)
+
+[PCR01 v5 夹爪强度与反馈延迟](pcr/v5/index.html)可切换两种截面和两版模型，逐轮查看接触、横向位移和停机位置。[结论与复测](pcr/v5/README.md) · [冻结结果](pcr/v5/validation/report.json)
+
+[PCR01 v4 锁止与夹爪变形](pcr/v4/index.html)可切换 v3、原圆头、背筋，查看扣边承力、缺件拦截及卸载复位。[同单报告](pcr/v4/README.md) · [测试记录](pcr/v4/validation/report.json)
+
+[PCR01 v3 满架与多用途夹爪](pcr/v3/index.html)可逐帧检查管套进退、固定凸起撬盖、按键和提环。[测试报告](pcr/v3/README.md) · [与 v2 同单对比](pcr/v3/validation/comparison.csv) · [载荷与故障](pcr/v3/validation/probes.csv)
+
+[PCR01 v2 单管接触回放](pcr/v2/index.html)将 EP 和 PCR 空管的抓放、定位和开合接入整室时钟。[仿真报告](pcr/v2/README.md) · [与 v1 配对](pcr/v2/validation/comparison.csv) · [子步监测复测](pcr/v2/substeps/validation/probes.csv) · [逐次动作](pcr/v2/validation/actions.csv)
+
+[PCR01 四管教学实验](pcr/v1/index.html)将冷冻领料、分装、配液、设备交接与读胶接入三车整室时钟。[动作清单](pcr/v1/actions.csv) · [试验报告](pcr/v1/README.md) · [工单明细](pcr/v1/validation/summary.csv) · [体积账](pcr/v1/validation/transfers.csv)
+
+[MO4 整室联调](mobile_order/v4/index.html)在一个 2 ms 时钟内驱动三车、三臂和主备读数位。[试验报告](mobile_order/v4/README.md)分开列出 60 组 MO3 路线、544 批 H3 工单和 24 组整盒交接。[预登记](mobile_order/v4/PROTOCOL.md) · [逐组记录](mobile_order/v4/validation/comparisons.csv)
+
+[MO3 三车三维回放](mobile_order/v3/index.html)对比逐车放行与按扫掠空间放行。[接触与耗材](mobile_order/v3/README.md)列出临时停车、持续阻塞和跨单换盒结果。[H3 备用位](device_handoff/v3/README.md)核对 115 张原受阻单。[MO3.1 体积复核](mobile_order/v3_1/README.md)保留 C3。
+
+[MO2 三维移动工作台](mobile_order/v2/index.html)接入腕部 RGB 图像、连续接触、设备重启、取退枪头和数字体积学习。[整室报告](mobile_order/v2/README.md)保留体积回退结果。[H2 共享仪器](device_handoff/v2/README.md)与 H1 逐单比较，可[按批次回放争用与阻塞](mobile_order/v2/index.html#queue)。
+
+[H1 数字色标整单](device_handoff/v1/README.md)复用 C3 动作，接入本地模拟参考表和八区读数台。可[逐步回放](device_handoff/v1/index.html)、[下载 576 张验证单](device_handoff/v1/validation/orders.csv)或[重跑实验](device_handoff/v1/README.md#run)。
+
+[C3 逐项优化](capabilities/v3/README.md)补充 95 项输入检查和 2 项评估记录核查，复测工具切换、排程、停靠和数字体积误差。用 `python3 -m experiments.capabilities.v3` 执行示例。可查[逐项拦截](capabilities/v3/validation/actions.csv)、[配对变化](capabilities/v3/paired.csv)和[分档误差](capabilities/v3/validation/volumes.csv)。
+
+[C2 五类连续工单](capabilities/v2/README.md)覆盖 97 个编号。运行 `python3 -m experiments.capabilities.v2` 执行五张示例单。可查[逐项执行与拦截](capabilities/v2/coverage.csv)、[观测统计](capabilities/v2/measurements.csv)、[四档体积误差](capabilities/v2/volumes.csv)和[额外接触复核](capabilities/v2/README.md#contact)。
+
+[C1 工作能力逐项试验](capabilities/v1/README.md)覆盖原表 97 个编号。可查[参数与分布](capabilities/v1/parameters.csv)、[20 项机构复核](capabilities/v1/compatibility.csv)和[三类串联工单](capabilities/v1/README.md#jobs)。在仓库根目录运行 `python3 -m experiments.capabilities` 列出可回放的动作。
+
+[MO1 空件编排](mobile_order/v1/README.md)比较单纯增加重试与改写决策逻辑。可查[逐步回放与能力表](../docs/capabilities/index.html)、[体积校准接口示例](../docs/t03/VOLUME.md#example)及[英文复现说明](mobile_order/v1/REPRODUCE.md)。
+
+[阶段总报告与下一轮计划](../docs/status/README.md)统一列出 P0–P2 的能力边界、工单和未完成项。运行 `.venv/bin/python -m experiments.status` 可复核归档。
+
 本目录归档可复核的实验方案、数据和报告。[任务进度表](../docs/ROADMAP.md#scores)汇总各项学习与仿真验收结果。开发、验证和演示记录分开阅读，日常运行输出留在 [results](../results/README.md)。
+
+[P2 三项联调](p2/v1/README.md)归档部件装配、停机恢复、跨站防碰撞的三版开发程序与独立验证。可查看[整单台账](p2/v1/orders.csv)和[路径图](p2/v1/routes.svg)。
+
+[P1 三项联调](p1/v1/README.md)包含称量复核、门屉与翻盖、工作台重排的开发对照和 796 例验证。[工单台账](p1/v1/orders.csv)按结单和停机分别归档。
+
+[P0 三站联调](p0/v1/README.md)归档启发式改写、初次验证与未通过项。[自组龙门对比](p0/diy/README.md)包含第二批独立验证、工单台账与复核命令。
+
+[共用零部件 bench-v1](standard_parts/v1/README.md)提供统一开发入口、逐项换件复测、失败案例和下一批实验室任务。
 
 [单盒往返](#handling) · [机械专项](#contact) · [多层实验室](#multi) · [当前待办](../TODO.md) · [新建实验](#new) · [T03 称量](#water) · [T01 分拣](#sorting) · [M1 物理验证](#observed) · [项目首页](../README.md)
 
@@ -35,6 +73,8 @@
 
 | 分项与版本 | 阶段 | 预案或依据 | 报告与记录 | 失败或限制 |
 |---|---|---|---|---|
+| [方案 B 单臂工作岛 v2](multilevel/island_v2/index.html) | 开发 | [接触预案](multilevel/island_v2/PROTOCOL.md) | [同单对比](multilevel/island_v2/README.md) · [逐单数据](multilevel/island_v2/comparison.csv) | 60 条接触仿真通过，侧隙、邻瓶与制动待核 |
+| [方案 B 单臂工作岛 v1](multilevel/island_v1/index.html) | 开发 | [同单预案](multilevel/island_v1/PROTOCOL.md) | [与三车 v3 对照](multilevel/island_v1/README.md) · [逐单数据](multilevel/island_v1/comparison.csv) | 低摩擦大瓶失抓，整机接触待验 |
 | [三车结构改版 v3](multilevel/v3/index.html) | 开发 | [配对预案](multilevel/v3/PROTOCOL.md) | [配对报告](multilevel/v3/README.md) · [逐组数据](multilevel/v3/comparison.csv) | 侧推后落座仍有接触 |
 | [三车接触回放 v2](multilevel/v2/index.html) | 开发 | [预案](multilevel/v2/PROTOCOL.md) | [检查报告](multilevel/v2/README.md) · [63 条记录](multilevel/v2/checks.json) | [五项装配及稳定性问题](../library/review-v2.json) |
 | [五层三维仿真 v1](multilevel/v1/index.html) | 演示 | [暂用器材库](../library/README.md) | [运动学验证](multilevel/v1/README.md#checks) | 未验接触动力学 |

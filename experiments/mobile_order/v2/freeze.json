@@ -1,0 +1,53 @@
+{
+  "source": "02faaecfc39b37979e90aeca252eff35a6041012",
+  "files": {
+    "experiments/mobile_order/v2/__main__.py": "e7446a015433f3d99ed94e41de7ec0e0f933f3d67e4da3d689b55c58e9f1475f",
+    "experiments/mobile_order/v2/judge.py": "684091c59b12b2c4fab34af9877cddaa2aecf3d0927bb3fae87c84534dede116",
+    "experiments/mobile_order/v2/mission.py": "824dce4c1ca70cd6399d2ec8309535b7e34f46f905dce6586c38da9ad9fc0547",
+    "experiments/mobile_order/v2/plant.py": "1ac6ea826fd3f7a01c2ff6c8089e8fa63015dec1bf2aaad984faf2dd2427de69",
+    "experiments/mobile_order/v2/scene.py": "243dc870eadc1dc038b4a419f1fd359aa46ed9235bc13aa027c7245d097f8a06",
+    "experiments/mobile_order/v2/study.py": "84b277df722e01af705c86ff7dcd6efe5dd74aef7152e6c6d523e82f5797ad59",
+    "experiments/mobile_order/v2/volume.py": "1e2821ec181268e6cb30dd8e76a8e029a0ca6ab02a1d3e665482c14b6f796a9f",
+    "experiments/mobile_order/v2/PROTOCOL.md": "a424a6cd77f0123caa66a16b887c2e9f015f2227f1ec09962aebb39395593e21",
+    "policies/mobile_order/h1.py": "9acdf00464f8dba40c4d4e9811a74044197957a8c0b0611c700143bc32421fea",
+    "experiments/mobile_order/v1/worker.py": "8d74f89b8e7d14407088441f2698f7d75b02b109dd8d61331a221281cb595982",
+    "experiments/mobile_order/v1/freeze.json": "eb98abcefee7da2ed8e5ece91040c21b3a44e7637d3e811711b105b0a5c55f58",
+    "tests/test_mobile_room.py": "c6ea247462a0dc9ef65ff521de69a5f2d4774d0770757a9be995750c4c5ef669",
+    "experiments/capabilities/v3/freeze.json": "fa4fe8449263ceb4c5ac9f07cfa6f1fbf97c6b50a16df3cbfbf5c4036e84e03e"
+  },
+  "development": {
+    "source": "b9c245437de23fca0a21b33662ac4b59b8837b54",
+    "phase": "development",
+    "python": "3.13.5",
+    "numpy": "2.6.0",
+    "mujoco": "3.17.0",
+    "files": {
+      "search.csv": "d678c56edb63287ed81e5c81edb82f2227f31d42184954c42e0a3febc2030fad",
+      "candidates.json": "7870b8131e332a258997a83f51201a2f0fa7f0708815f0990608d11953a56527",
+      "normal.npz": "bb84b84003dc98a4e01a6ebf437d316dadeaa980542f5908ed12c49e4681bf5f",
+      "wait.npz": "0f29c31b657b059be537d79efd30dd82b336537bb775537975be8fffe5329bef",
+      "restart.npz": "408a3a76128afab61e9decf4c52377c6d2bb6d47da22f376490b921460192c11",
+      "shift.npz": "dd04215e1c13d0b594e712ee7c7dffd03a3906e3797dd37383b8411da092f2ba",
+      "displaced.npz": "ebf8b0335178116767e9a515fc88669eed26f2185ff6fed95aba8e4e046c85de",
+      "identity.npz": "1206eb573f02d5dce8cf3505cf2d2c76b775c43c61aa9bd785bdf96e192494f2",
+      "occluded.npz": "1dd997c19178b0f644acf004986047e5a1c3fd3c31fd066a4e2c0749f1e4be25",
+      "timeout.npz": "3b0ce1cef0d4485fa9e97f9f6cf6954148ff634350ac352adde6f8227911c4a4",
+      "missing_tip.npz": "e201d398beb7b374fc51c8f96952b56cb3c77e861ac338a90d84eccdf24af66c",
+      "full.npz": "d526d0f7ee8dad96167150bc45ee96e04f343a62c5d225c8c5ddbfefa3cb6d7f",
+      "records.jsonl.gz": "d166076d728275ba3bfa0e74b8d692693b8eae124603f67a19b910696350cccd",
+      "orders.csv": "4023f707a215c84257d32d341fbc48cce7b6a89e2033fe3d495df1258e8f1c0e"
+    },
+    "start": 68100,
+    "count": 1,
+    "params": [
+      0.05,
+      0.86,
+      0.04
+    ],
+    "volume": {},
+    "closed": 4,
+    "passed": 10,
+    "total": 10
+  },
+  "policy": "6fcf2399bfaeb795fd7fd02a3d72f1d29efbc066329c6f9387c78374a138dba9"
+}

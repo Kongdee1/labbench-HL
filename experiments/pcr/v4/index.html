@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>PCR01 v4 · 侧滑锁止与夹爪变形 | LabBench-HL</title>
+    <link rel="stylesheet" href="../../../docs/capabilities/style.css" />
+    <link rel="stylesheet" href="../../mobile_order/v4/lab.css" />
+    <link rel="stylesheet" href="lab.css" />
+  </head>
+  <body>
+    <button id="menu" aria-controls="rail" aria-label="切换目录">☰</button>
+    <aside id="rail">
+      <a class="logo" href="../../../README.md">LabBench-HL</a><small>接触仿真　/　PCR01 v4</small>
+      <nav>
+        <a href="#room">01　接触回放</a>
+        <a href="#recording">02　动作记录</a>
+        <a href="#pairs">03　同单对比</a>
+        <a href="#test">04　五组载荷</a>
+        <a href="#design">05　抗拔与变形</a><a href="#limits">06　暂用件与来源</a>
+      </nav>
+      <button id="expand">收起全部</button>
+      <footer><a href="README.md">机构测试报告 ↗</a><a href="../v3/README.md">v3 基线报告 ↗</a></footer>
+    </aside>
+    <main>
+      <article>
+        <header>
+          <div class="kicker"><span>LABBENCH　/　PCR01　·　V4</span><span>空管仿真　 /　 暂用件</span></div>
+          <h1>侧滑锁止与夹爪变形</h1>
+          <p>金色台肩从侧面滑到青色扣边下方。切换三种结构，比较同一动作的受力、变形和停止位置。</p>
+          <div role="alert" id="failure"></div>
+        </header>
+        <details id="room" open>
+          <summary>接触回放<span id="record"></span></summary>
+          <div class="bar">
+            <select id="scene" aria-label="工单或机构试验"></select>
+            <select id="variant" aria-label="凸起结构">
+              <option value="v3">v3 · 刚性基线</option>
+              <option value="round">v4 · 原圆头</option>
+              <option value="back" selected>v4 · 背面加筋</option>
+            </select>
+            <div id="views" class="group">
+              <button data-eye="auto">跟随</button><button data-eye="rack">整架</button
+              ><button data-eye="bench">工位</button><button data-eye="rail">扣边</button
+              ><button data-eye="head">夹爪</button><button data-eye="tip">局部</button
+              ><button data-eye="top">俯视</button><button data-eye="all">整室</button>
+            </div>
+          </div>
+          <div id="assembly">
+            <div id="world">
+              <div id="fixture" role="img" aria-label="满架、管套、夹指和固定凸起的三维接触回放"></div>
+              <div id="stage" role="img" aria-label="同一工单时钟下三台车在四个工位之间交接"></div>
+              <div class="hud"><span id="area"></span><span id="clock"></span></div>
+              <div id="event"></div>
+            </div>
+            <div id="measure">
+              <div class="overline" id="part"></div>
+              <h3 id="verb"></h3>
+              <div id="instant"></div>
+              <div id="graph">
+                <select id="field" aria-label="选择曲线" hidden>
+                  <option value="force">凸起受力</option>
+                  <option value="bend">凸起挠度</option>
+                  <option value="lock">扣边受力</option>
+                </select>
+                <div class="overline" id="curveName"></div>
+                <svg viewBox="0 0 200 54" aria-hidden="true">
+                  <path d="M0 3H200 M0 28H200 M0 52H200" stroke="#bdc1cd" stroke-width=".55" />
+                  <path id="curve" stroke="#176d74" stroke-width="1.6" fill="none" />
+                  <path id="cursor" stroke="#a6473b" stroke-width="1.6" />
+                </svg>
+              </div>
+              <label id="plainLabel"><input type="checkbox" id="plain" />仅碰撞体</label>
+              <label id="gainLabel"><input type="checkbox" id="gain" />变形 ×20 示意</label>
+            </div>
+          </div>
+          <div class="group scrub">
+            <button id="play">播放</button>
+            <button id="prev" aria-label="上一动作">‹</button
+            ><button id="next" aria-label="下一动作">›</button>
+            <input id="seek" aria-label="整段时间" type="range" min="0" value="0" step="1" />
+            <select id="speed" aria-label="播放速度">
+              <option value=".1">0.1×</option>
+              <option value=".25">0.25×</option>
+              <option value="1" selected>1×</option>
+              <option value="4">4×</option>
+              <option value="16">16×</option>
+              <option value="48">48×</option>
+            </select>
+            <button id="end">结尾</button>
+          </div>
+          <div id="micro" class="group">
+            <select id="action" aria-label="定位动作"></select>
+            <button id="back" aria-label="向前两毫秒">−2 ms</button>
+            <input id="fine" type="range" min="0" step="1" value="0" aria-label="当前动作时间" />
+            <button id="forth" aria-label="向后两毫秒">+2 ms</button><button id="watch">单步回放</button
+            ><button id="peak">受力峰值</button>
+          </div>
+          <div id="jumpbar" class="group">
+            <button data-go="sleeve">装管套</button><button data-go="rack">看整架</button
+            ><button data-go="grasp">取管</button><button data-go="capture">侧滑入扣</button
+            ><button data-go="lock">扣边承力</button><button data-go="unlock">反向退出</button>
+            <button data-go="open">EP 撬盖</button><button data-go="pcr">PCR 撬盖</button
+            ><button data-go="seal">回扣</button><button data-go="return">退出管套</button>
+            <button data-go="drive">三车</button>
+          </div>
+          <div class="group quick" id="kit"></div>
+          <div class="group quick issues">
+            <span>故障</span><button data-go="narrow">邻管碰爪</button><button data-go="jam">管套卡滞</button
+            ><button data-go="miss">撬空</button><button data-go="lid">P3 卡盖</button
+            ><button data-go="unlocked">缺扣边</button>
+          </div>
+          <div class="group quick">
+            <span>载荷</span><button data-go="hard">13 / 67 N 压盖</button
+            ><button data-go="retention">20 / 60 N 撬盖</button><button data-go="flex">高载挠度</button>
+          </div>
+          <p id="note" class="caption"></p>
+          <form id="lab" class="group" hidden>
+            <label
+              >新工单起点
+              <input id="seed" type="number" min="0" max="999999999" value="91704" required /></label
+            ><button id="run">本机重新仿真</button
+            ><button type="button" id="revert" hidden>返回配对记录</button
+            ><span id="running" role="status"></span>
+          </form>
+          <p class="caption">
+            拖动旋转，滚轮缩放。“仅碰撞体”隐藏装饰与补足支脚。红色为干涉对。橙色凸起按实际角度显示，勾选放大只改变画面。动作曲线每
+            2 ms 采样，跳转定位采样峰值。记录另存接触子步峰值，可能更高。
+          </p>
+        </details>
+        <details open id="recording">
+          <summary>动作记录</summary>
+          <p id="counts"></p>
+          <div id="list">
+            <table>
+              <thead>
+                <tr>
+                  <th>起点 / s</th>
+                  <th>管号</th>
+                  <th>工位</th>
+                  <th>动作</th>
+                  <th>耗时 / s</th>
+                  <th>峰值或终值</th>
+                  <th>挠度 / μm</th>
+                  <th>判定</th>
+                </tr>
+              </thead>
+              <tbody id="events"></tbody>
+            </table>
+          </div>
+          <p class="caption">
+            点击起点回看。抓放列出夹爪峰值，开合列出凸起峰值。挠度为该动作所有子步中的最大值。<a
+              href="validation/round/actions.csv"
+              >原圆头记录</a
+            >
+            · <a href="validation/back/actions.csv">背筋动作记录</a>
+          </p>
+        </details>
+        <details id="pairs" open>
+          <summary>同一工单，用时和结局有何变化？</summary>
+          <p id="result"></p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>公开工单</th>
+                  <th>结局</th>
+                  <th>v3 / s</th>
+                  <th>原圆头 / s</th>
+                  <th>背筋 / s</th>
+                  <th>动作 / 退套</th>
+                </tr>
+              </thead>
+              <tbody id="paired"></tbody>
+            </table>
+          </div>
+          <p class="caption">
+            各行取三个配对起点均值。上方可回放首个起点。逐单记录见
+            <a href="validation/round/comparison.csv">原圆头</a> ·
+            <a href="validation/back/comparison.csv">背筋</a>。
+          </p>
+        </details>
+        <details id="test" open>
+          <summary>五组载荷下能否连续开合两轮？</summary>
+          <p>
+            每组覆盖两种空件，各用三个相同起点。点击管型查看首个样本，再用上方菜单切换结构。通过数包含取放和管套进退。故障注入和新增偏差另计。
+          </p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>开 / 关 · N</th>
+                  <th>v3</th>
+                  <th>原圆头</th>
+                  <th>背筋</th>
+                  <th>v3 停止原因</th>
+                  <th>定位回放</th>
+                </tr>
+              </thead>
+              <tbody id="sweep"></tbody>
+            </table>
+          </div>
+          <p class="caption">
+            输入沿用 <a href="../../contact/v6/parameters.json">v6 的估读</a>，源于<a
+              href="https://link.springer.com/article/10.1186/s40648-025-00306-5"
+              >空管测力研究图 3、4</a
+            >。薄壁管只做同载荷挑战。盖心等效力与凸起接触力的力臂不同。<a href="validation/round/probes.csv"
+              >原圆头工位</a
+            >
+            · <a href="validation/back/probes.csv">背筋工位</a>
+          </p>
+        </details>
+        <details id="design" open>
+          <summary>扣边能否抵住上拉？</summary>
+          <p>
+            单独对已松爪的试件施加上拉力，超过 0.15 mm
+            即停止。切换试件和扣边，拖动滑块检查失效前的接触。以各自试验的时间为横轴。
+          </p>
+          <div class="group" id="pullControls">
+            <select id="pullVariant" aria-label="抗拔试验结构">
+              <option value="back">背筋</option>
+              <option value="round">原圆头</option>
+            </select>
+            <select id="pullKind" aria-label="抗拔试件">
+              <option value="ep15">EP 管</option>
+              <option value="pcr200">PCR 管</option>
+            </select>
+            <select id="pullState" aria-label="抗拔条件">
+              <option value="present">扣边完整</option>
+              <option value="missing">撤掉扣边</option>
+            </select>
+          </div>
+          <div class="pullfigure">
+            <svg viewBox="0 0 640 176" role="img" aria-label="上拉力与轴向位移随时间变化，虚线为位移限值">
+              <path d="M58 14V144H580V14" stroke="#bdc1cd" fill="none" />
+              <path d="M58 66H580" stroke="#a6473b" stroke-dasharray="4 5" />
+              <g font-size="13" fill="currentColor">
+                <text x="3" y="19" fill="#176d74">0.25 mm</text>
+                <text x="3" y="70" fill="#a6473b">0.15</text>
+                <text x="589" y="19" fill="#34558b">10 N</text>
+                <text x="44" y="148">0</text>
+                <text x="588" y="148">0</text>
+                <text x="58" y="168">0</text>
+                <text x="318" y="168" text-anchor="middle">时间 / ms</text>
+                <text x="580" y="168" text-anchor="end" id="duration"></text>
+              </g>
+              <path id="travel" stroke="#176d74" stroke-width="2" fill="none" />
+              <path id="traction" stroke="#34558b" stroke-width="2" fill="none" />
+              <path id="tick" stroke="#242633" stroke-width="1.2" />
+            </svg>
+            <input type="range" id="sample" aria-label="抗拔试验时间" min="0" step="1" />
+          </div>
+          <p class="caption" id="pullPeak"></p>
+          <p id="forces" aria-live="polite"></p>
+          <p class="caption">
+            绿色为轴向位移，蓝色为外加拉力。每 0.25 ms 采样，第一点在 0.25 ms。<a
+              href="validation/round/pull.csv"
+              >原圆头</a
+            >
+            · <a href="validation/back/pull.csv">背筋</a>
+          </p>
+          <h3>同一横向力下，背筋减少了多少变形？</h3>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>静载 / N</th>
+                  <th>原圆头 / μm</th>
+                  <th>背筋 / μm</th>
+                  <th>降幅</th>
+                  <th>卸载残余 / μm</th>
+                </tr>
+              </thead>
+              <tbody id="stiff"></tbody>
+            </table>
+          </div>
+          <p class="caption">
+            两方向取较大值。模型使用两项被动弹性自由度，材料、质量和阻尼均为暂用值。表内为静载，接触回放为动态响应。<a
+              href="validation/round/compliance.csv"
+              >原圆头</a
+            >
+            · <a href="validation/back/compliance.csv">背筋</a>
+          </p>
+        </details>
+        <details id="limits" open>
+          <summary>暂用件与来源</summary>
+          <p>
+            管套沿被动导轨滑动。固定扣边承担向上载荷，取还管靠夹爪反向退出。v3
+            用理想约束锁止，凸起为刚体。转座由既有工位驱动。八项操作只验证工装接触。
+          </p>
+          <p>
+            零件仍在选型。邻管固定，运输阶段暂停单管求解。未验证材料疲劳、密封、硬件响应、真实仪器或生物实验。
+          </p>
+          <p class="caption">
+            <a href="validation/round/utility.csv">原圆头通用操作</a> ·
+            <a href="validation/back/utility.csv">背筋通用操作</a> · <a href="PROTOCOL.md">预登记</a> ·
+            <a href="validation/report.json">验证统计</a> ·
+            <a href="../../../library/assemblies/pcr-v4.json">装配参数</a> ·
+            <a href="../../../library/parts/pcr-v4.csv">零件清单</a> ·
+            <a href="../../../library/models/pcr-v4/mapping.csv">碰撞体编号</a> ·
+            <a href="../../../library/review-pcr-v4.json">规格冲突</a>
+          </p>
+        </details>
+      </article>
+    </main>
+    <script src="../v3/records.js"></script>
+    <script src="records.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

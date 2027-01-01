@@ -1,0 +1,55 @@
+{
+  "scope": "fictional-interface-only",
+  "upstream": {"target": 0.2, "tolerance": 0.002, "unit": "mL"},
+  "calibration": {
+    "calibration_id": "C1",
+    "tool_id": "SIM-L1",
+    "tip_batch": "A",
+    "medium": "sim-water",
+    "valid_from_s": 10,
+    "expires_s": 90,
+    "reference_id": "SIM-REF-1",
+    "reference_ok": true,
+    "density_mg_per_ul": 0.998,
+    "points": [
+      {"position": 20, "corrected_gain_mg": 99.8, "inside_verified": true},
+      {"position": 100, "corrected_gain_mg": 499.0, "inside_verified": true}
+    ]
+  },
+  "order": {
+    "job_id": "SIM-J1",
+    "source_id": "SIM-S",
+    "container_id": "SIM-T1",
+    "rack_id": "SIM-R1",
+    "well": "B03",
+    "medium": "sim-water",
+    "calibration_id": "C1",
+    "target_volume_ul": 200,
+    "tolerance_ul": 2,
+    "unit": "µL"
+  },
+  "observation": {
+    "now_s": 30,
+    "source_id": "SIM-S",
+    "container_id": "SIM-T1",
+    "rack_id": "SIM-R1",
+    "well": "B03",
+    "tool_id": "SIM-L1",
+    "tip_batch": "A",
+    "max_position": 100,
+    "support_locked": true,
+    "tip_confirmed": true,
+    "pressure_ok": true
+  },
+  "audit": {
+    "job_id": "SIM-J1",
+    "source_id": "SIM-S",
+    "container_id": "SIM-T1",
+    "rack_id": "SIM-R1",
+    "well": "B03",
+    "delivered_volume_ul": 199,
+    "tip_disposal_confirmed": true,
+    "transfer_settled": true,
+    "loss_accounted": true
+  }
+}

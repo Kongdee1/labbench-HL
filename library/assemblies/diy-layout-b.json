@@ -1,0 +1,10 @@
+{
+  "motion_profile":"diy-v1.json",
+  "rail_spacing_mm":980,
+  "beam_length_mm":1120,
+  "deck_mm":[1200,1000,24],
+  "tool_y_offset_mm":165,
+  "z_block_mid_mm":495,
+  "initial_tool_stack_mm":138,
+  "planning_height_mm":1200
+}

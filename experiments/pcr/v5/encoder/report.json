@@ -1,0 +1,20 @@
+{
+  "source": "1010dc66bb681aeaf085d6d65b3f9a7c58f475d4ee0c5e00101d82452047570a",
+  "combined": "5142557977262b23af1994a99e0c24032fa6786aaeb3f707766c826b2f2a397c",
+  "reference_mm": -31.5,
+  "window_mm": 0.35,
+  "quantum_mm": 0.02,
+  "lag_ms": 2.0,
+  "approaches": {
+    "jobs": 971,
+    "probes": 880
+  },
+  "stops": 6,
+  "rerun": 8,
+  "files": {
+    "approaches.csv": "9b8f8c6f5d19c266741521f925a762343c2f381e43abfacc27d8fffa5d3dc08d",
+    "stops.csv": "eef49a3c28b8edece18ccf3c702ceaad4b8a1dcff97f7ac026e87de0854138c5",
+    "tracks.npz": "1f3c6d69532b20dee88660bc3b0909b4dece7dc81b3397b6c17182d448a5b1a4",
+    "trials.jsonl.gz": "04746fead52ba10bbe71553c006b8642a153f9a5af39c15b7a0c1cc5332cb439"
+  }
+}

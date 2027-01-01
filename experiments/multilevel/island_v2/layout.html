@@ -1,0 +1,945 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>单臂工作岛 v2 · 承托接触回放 | LabBench-HL</title>
+    <style>
+      :root {
+        --ink: #242633;
+        --quiet: #565e72;
+        --line: #d8dfe5;
+        --base: #f5f6f9;
+        --teal: #106d70;
+        --pale: #e1f2f1;
+        --warn: #a6473b;
+        --navy: #20374b;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        margin: 0;
+        background: var(--base);
+        color: var(--ink);
+        font:
+          15px/1.5 -apple-system,
+          BlinkMacSystemFont,
+          'PingFang SC',
+          'Noto Sans CJK SC',
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      button,
+      select {
+        cursor: pointer;
+        font: inherit;
+        font-size: 14px;
+        color: inherit;
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        min-height: 33px;
+        padding: 5px 10px;
+      }
+      button:hover,
+      select:hover {
+        background: #edf7f6;
+        color: var(--teal);
+      }
+      :focus-visible {
+        outline: 2px solid #1d9694;
+        outline-offset: 2px;
+      }
+      button[aria-pressed='true'],
+      .primary {
+        color: white;
+        background: var(--teal);
+        border-color: var(--teal);
+      }
+      button.primary:hover {
+        background: #07565c;
+        color: white;
+      }
+      input,
+      select {
+        accent-color: var(--teal);
+      }
+      svg {
+        width: 18px;
+        height: 18px;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        fill: none;
+        vertical-align: middle;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1,
+      h2 {
+        font-family: 'Songti SC', STSong, 'Noto Serif CJK SC', serif;
+        font-weight: 600;
+      }
+      h1 {
+        font-size: 24px;
+        letter-spacing: 0.05em;
+      }
+      h2 {
+        font-size: 21px;
+      }
+      a {
+        color: var(--teal);
+        text-underline-offset: 3px;
+      }
+      small,
+      .sub {
+        font-size: 13px;
+        color: var(--quiet);
+      }
+      header,
+      .row,
+      .flex,
+      .segment,
+      .logo,
+      .controls,
+      summary,
+      .caption,
+      .alert {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .row,
+      summary {
+        justify-content: space-between;
+      }
+      header {
+        height: 66px;
+        padding: 0 22px;
+        gap: 16px;
+        background: white;
+        border-bottom: 1px solid var(--line);
+      }
+      .logo {
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: -0.45px;
+        color: var(--navy);
+      }
+      .logo svg {
+        color: white;
+        background: var(--teal);
+        width: 35px;
+        height: 35px;
+        border-radius: 10px;
+        padding: 5px;
+      }
+      .rule {
+        width: 1px;
+        height: 26px;
+        background: var(--line);
+      }
+      .badge {
+        font-size: 13px;
+        color: var(--teal);
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .segment {
+        gap: 5px;
+      }
+      .segment button {
+        flex: 1;
+        white-space: nowrap;
+        padding: 4px 7px;
+      }
+      #display {
+        margin-left: auto;
+        background: var(--base);
+        padding: 4px;
+        border-radius: 9px;
+      }
+      #display button {
+        border: 0;
+        min-width: 86px;
+      }
+      #display button[aria-pressed='false'] {
+        background: transparent;
+      }
+      .alert {
+        color: var(--warn);
+        background: #fffaf7;
+        border-color: #ebcec8;
+        gap: 6px;
+      }
+      .alarm,
+      .alarm b {
+        color: var(--warn) !important;
+      }
+
+      main {
+        display: grid;
+        height: calc(100dvh - 66px);
+        min-height: 642px;
+        grid-template-columns: minmax(0, 1fr) 366px;
+      }
+      #viewport {
+        min-width: 0;
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr) auto auto auto;
+        background: radial-gradient(ellipse at 50% 34%, #fcfdff, #e5ebf1);
+      }
+      .tools {
+        padding: 14px 21px 0;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      #order {
+        font-size: 14px;
+        font-weight: 600;
+        color: #263d51;
+        letter-spacing: 0.35px;
+      }
+      #order:before {
+        content: '';
+        display: inline-block;
+        width: 9px;
+        height: 9px;
+        margin-right: 8px;
+        background: #e29521;
+        border-radius: 50%;
+      }
+      #camera {
+        padding: 3px;
+        gap: 2px;
+        background: #ffffffcf;
+        border: 1px solid #d5dce4;
+        box-shadow: 0 1px 5px #10263b10;
+        border-radius: 9px;
+      }
+      #camera button {
+        flex: auto;
+        padding: 4px 10px;
+        border: 0;
+        font-size: 13px;
+        min-height: 29px;
+        background: transparent;
+      }
+      #camera button[aria-pressed='true'] {
+        color: var(--teal);
+        background: var(--pale);
+        font-weight: 600;
+      }
+      #panes {
+        position: relative;
+        display: flex;
+        min-height: 0;
+        min-width: 0;
+      }
+      .pane {
+        position: relative;
+        flex: 1;
+        min-width: 0;
+        min-height: 0;
+      }
+      #old {
+        border-left: 1px solid #bdc1cd99;
+      }
+      canvas {
+        display: block;
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+        cursor: grab;
+      }
+      canvas:active {
+        cursor: grabbing;
+      }
+      .caption {
+        position: absolute;
+        pointer-events: none;
+        left: 20px;
+        top: 12px;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 3px;
+        font-size: 14px;
+        color: #41556a;
+      }
+      .caption b {
+        color: var(--ink);
+        font-size: 16px;
+      }
+      .caption span,
+      .caption b {
+        background: #f8fafce6;
+        padding: 2px 7px;
+        border-radius: 4px;
+      }
+      #otherJump {
+        pointer-events: auto;
+        display: flex;
+        gap: 4px;
+      }
+      #otherJump button {
+        font-size: 12px;
+        padding: 1px 7px;
+        min-height: 25px;
+      }
+      #loading {
+        position: absolute;
+        inset: 0;
+        background: #f5f6f9ce;
+        color: var(--quiet);
+        display: grid;
+        place-items: center;
+        padding: 14px;
+        text-align: center;
+      }
+      .hints {
+        padding: 5px 21px 12px;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .watch {
+        padding: 6px 11px;
+        background: #ffffffdf;
+        border-radius: 7px;
+        font-size: 14px;
+        flex-wrap: wrap;
+        gap: 7px;
+      }
+      .watch b {
+        color: var(--teal);
+      }
+
+      #signals {
+        background: #192f41;
+        color: white;
+        padding: 10px 20px 12px;
+      }
+      #signals .row {
+        color: #bcd0da;
+        font-size: 12px;
+        margin-bottom: 5px;
+      }
+      #signals strong {
+        font-weight: 500;
+        color: #e3edf3;
+        letter-spacing: 0.5px;
+      }
+      #signals strong:before {
+        content: '';
+        display: inline-block;
+        margin: 0 7px 1px 1px;
+        background: #63d3bd;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+      }
+      #channels {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .channel {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        text-align: left;
+        border: 0;
+        background: none;
+        border-radius: 0;
+        padding: 0 14px;
+        color: white;
+      }
+      .channel:first-child {
+        padding-left: 0;
+      }
+      .channel:last-child {
+        padding-right: 0;
+      }
+      .channel + .channel {
+        border-left: 1px solid #3a5163;
+      }
+      .channel:hover {
+        color: white;
+        background: #244357;
+      }
+      .channel span {
+        font-size: 12px;
+        color: #c6d6e0;
+        white-space: nowrap;
+      }
+      .channel b {
+        display: block;
+        font:
+          600 19px/1.25 ui-monospace,
+          SFMono-Regular,
+          Consolas,
+          monospace;
+        color: var(--curve);
+      }
+      .channel svg {
+        flex: 1;
+        min-width: 0;
+        height: 37px;
+        stroke: var(--curve);
+        stroke-width: 1.4;
+      }
+      .channel line {
+        stroke: white;
+        stroke-opacity: 0.72;
+      }
+      .channel .axis {
+        stroke: #577285;
+        stroke-width: 0.8;
+      }
+
+      #transport {
+        background: white;
+        padding: 13px 20px;
+        border-top: 1px solid var(--line);
+      }
+      #play {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        padding: 7px 11px;
+        min-width: 95px;
+      }
+      #rewind {
+        padding: 5px 7px;
+      }
+      #seek {
+        flex: 1;
+        min-width: 34px;
+        height: 5px;
+        cursor: pointer;
+        margin: 12px 0;
+      }
+      #clock {
+        font-size: 14px;
+        min-width: 113px;
+        text-align: right;
+      }
+      #stages {
+        display: flex;
+        margin-top: 12px;
+        gap: 4px;
+      }
+      #stages button {
+        background: var(--base);
+        color: #3b4b5d;
+        border: 0;
+        font-size: 13px;
+        min-height: 30px;
+        padding: 4px 2px;
+        border-radius: 4px;
+      }
+      #stages button[aria-pressed='true'] {
+        background: var(--pale);
+        color: var(--teal);
+        font-weight: 600;
+      }
+      #stages button:hover {
+        box-shadow: inset 0 -2px var(--teal);
+      }
+
+      aside {
+        overflow: auto;
+        background: white;
+        border-left: 1px solid var(--line);
+      }
+      details {
+        padding: 15px 19px;
+        border-bottom: 1px solid var(--line);
+      }
+      summary {
+        list-style: none;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      summary:after {
+        content: '＋';
+        color: var(--quiet);
+        font-size: 16px;
+        margin-left: auto;
+      }
+      details[open] summary:after {
+        content: '−';
+      }
+      summary small {
+        font-weight: 400;
+        font-size: 12px;
+      }
+      .label {
+        display: block;
+        margin: 9px 0 5px;
+        font-size: 13px;
+        color: var(--quiet);
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 13px;
+      }
+      .pair button {
+        font-size: 13px;
+      }
+      .monitor {
+        margin-top: 8px;
+      }
+      .monitor .row {
+        font-size: 14px;
+        padding: 2px 0;
+        gap: 4px;
+        color: var(--quiet);
+      }
+      .monitor b {
+        text-align: right;
+        color: var(--ink);
+        font-weight: 550;
+      }
+      #readout {
+        background: var(--base);
+        margin-top: 8px;
+        font-size: 13px;
+        border-radius: 6px;
+        padding: 8px 10px;
+        line-height: 1.6;
+      }
+      #clearance {
+        margin-top: 7px;
+      }
+      #clearance button {
+        font-size: 12px;
+        padding: 3px 2px;
+      }
+      #scope {
+        margin: 10px 0 6px;
+      }
+      #scope button {
+        font-size: 13px;
+        min-height: 30px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+      td,
+      th {
+        font-weight: 400;
+        text-align: right;
+        padding: 5px 0;
+      }
+      tbody tr {
+        border-top: 1px solid #e9eef1;
+      }
+      td:first-child,
+      th:first-child {
+        color: var(--quiet);
+        text-align: left;
+      }
+      th {
+        color: var(--quiet);
+        font-size: 13px;
+      }
+      td:nth-child(2) {
+        color: var(--teal);
+        font-weight: 600;
+      }
+      #difference {
+        color: var(--teal);
+        font-size: 14px;
+        font-weight: 600;
+        margin: 8px 0;
+      }
+      .links {
+        padding: 14px 19px;
+        font-size: 14px;
+        flex-wrap: wrap;
+      }
+      dialog {
+        color: inherit;
+        padding: 0;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        width: min(680px, 94vw);
+        max-height: 84dvh;
+      }
+      dialog::backdrop {
+        background: #1e314580;
+        backdrop-filter: blur(3px);
+      }
+      dialog .heading {
+        position: sticky;
+        top: 0;
+        background: white;
+        padding: 15px 22px;
+        border-bottom: 1px solid var(--line);
+      }
+      #review {
+        padding: 16px 22px 24px;
+      }
+      #review h3 {
+        font-size: 16px;
+        margin: 17px 0 4px;
+      }
+      #review p {
+        color: var(--quiet);
+        font-size: 15px;
+        line-height: 1.75;
+        margin-bottom: 9px;
+      }
+
+      @media (max-height: 825px) {
+        details {
+          padding: 11px 16px;
+        }
+        .tools {
+          padding-top: 10px;
+        }
+        #signals {
+          padding-top: 7px;
+          padding-bottom: 8px;
+        }
+        #transport {
+          padding: 10px 17px;
+        }
+        #stages {
+          margin-top: 9px;
+        }
+      }
+      @media (max-width: 1180px) {
+        main {
+          grid-template-columns: minmax(0, 1fr) 320px;
+        }
+        header {
+          padding: 0 14px;
+          gap: 12px;
+        }
+        .logo span,
+        .rule,
+        .hints small {
+          display: none;
+        }
+        .channel {
+          padding: 0 8px;
+        }
+        #camera button {
+          padding: 4px 7px;
+        }
+        .caption {
+          left: 10px;
+          top: 7px;
+          font-size: 12px;
+        }
+        .caption b {
+          font-size: 13px;
+        }
+        .dual #panes {
+          flex-direction: column;
+        }
+        .dual #old {
+          border-left: 0;
+          border-top: 1px solid #bdc1cd99;
+        }
+        .dual .caption span,
+        .dual .caption b {
+          padding: 1px 4px;
+        }
+        #stages button {
+          font-size: 12px;
+        }
+        td,
+        th {
+          font-size: 13px;
+        }
+      }
+      @media (max-width: 900px) {
+        header {
+          flex-wrap: wrap;
+          padding: 10px 12px;
+          height: auto;
+          gap: 8px;
+        }
+        .logo svg {
+          width: 30px;
+          height: 30px;
+        }
+        h1 {
+          font-size: 20px;
+        }
+        .alert {
+          margin-left: auto;
+          font-size: 13px;
+        }
+        #display {
+          order: 5;
+          margin: 0 auto 0 0;
+        }
+        main {
+          display: block;
+          height: auto;
+          min-height: 0;
+        }
+        #viewport {
+          height: clamp(660px, 85dvh, 860px);
+        }
+        #viewport.dual {
+          height: clamp(925px, 110dvh, 1190px);
+        }
+        aside {
+          border: 0;
+          overflow: visible;
+        }
+        .tools {
+          justify-content: center;
+          padding: 11px 10px 0;
+        }
+        #order {
+          width: 100%;
+          text-align: center;
+        }
+        #signals {
+          padding: 9px 12px;
+        }
+        .hints {
+          padding: 6px 11px;
+        }
+        .watch {
+          font-size: 13px;
+        }
+        #transport {
+          padding: 10px;
+        }
+        .controls {
+          gap: 7px;
+          flex-wrap: wrap;
+        }
+        #stages {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          margin-top: 8px;
+        }
+      }
+      @media (max-width: 600px) {
+        .badge {
+          display: none;
+        }
+        #display {
+          width: 100%;
+        }
+        #display button {
+          min-width: 0;
+        }
+        #camera {
+          width: 100%;
+        }
+        #camera button {
+          padding: 4px 2px;
+          font-size: 12px;
+        }
+        #channels {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          row-gap: 6px;
+        }
+        #channels .channel:nth-child(odd) {
+          padding-left: 0;
+          border-left: none;
+        }
+        #channels .channel:nth-child(even) {
+          padding-right: 0;
+        }
+        .channel b {
+          font-size: 16px;
+        }
+        #signals .row {
+          font-size: 11px;
+          gap: 3px;
+        }
+        .controls #seek {
+          order: 5;
+          flex-basis: 100%;
+          margin: 9px 0;
+        }
+        #clock {
+          margin-left: auto;
+          font-size: 13px;
+          min-width: 0;
+        }
+        #play {
+          min-width: 76px;
+          padding: 6px 8px;
+        }
+        #speed {
+          padding: 5px;
+        }
+        #stages button {
+          white-space: normal;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2 21h11M5 21v-5l4-6M11 13l-3 4v4M10 7l6-4 3 4-6 4M19 7v5m-3 4v-4h6v4" />
+          <circle cx="10" cy="10" r="3" />
+        </svg>
+        <span>LabBench</span>
+      </div>
+      <span class="rule"></span>
+      <h1>单臂工作岛 v2</h1>
+      <span class="badge">方案 B　/　承托接触回放</span>
+      <nav id="display" class="segment" aria-label="同步对照">
+        <button data-key="solo">单臂 v2</button>
+        <button data-key="v1">对照 v1</button>
+        <button data-key="fleet">对照三车</button>
+      </nav>
+      <button class="alert" id="risks">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 21h22L12 3Zm0 6v5m0 3v.5" /></svg
+        >暂用规格与冲突
+      </button>
+    </header>
+    <main>
+      <section id="viewport" aria-label="承托接触三维回放">
+        <div class="row tools">
+          <div id="order">正在读取工单…</div>
+          <div class="segment" id="camera" aria-label="视角">
+            <button data-key="overview">全景</button>
+            <button data-key="top">俯视</button>
+            <button data-key="follow">跟随</button>
+            <button data-key="work">工作口</button>
+            <button data-key="hook" title="定位至首段承托提离">承托特写</button>
+            <button data-key="gap" title="定位至 B 供液中段">B 间隙</button>
+          </div>
+        </div>
+        <div id="panes">
+          <div class="pane">
+            <canvas id="island" aria-label="单臂 v2 接触回放，可旋转、缩放，点选左匣瓶子切换工单"></canvas>
+            <div class="caption"><b id="armTitle">单臂 v2 · MuJoCo</b><span id="armStep"></span></div>
+          </div>
+          <div class="pane" id="old" hidden>
+            <canvas id="legacy" aria-label="单臂 v1 运动学回放" hidden></canvas>
+            <canvas id="fleet" aria-label="三车 v3 接触回放" hidden></canvas>
+            <div class="caption">
+              <b id="otherTitle"></b><span id="otherStep"></span>
+              <div id="otherJump">
+                <button data-key="B">跳到 B</button><button data-key="C">跳到 C</button>
+              </div>
+            </div>
+          </div>
+          <div id="loading" role="status">正在解压接触记录…</div>
+        </div>
+        <div class="row hints">
+          <div class="flex watch" id="watch"><b id="status">读取中</b><span id="event"></span></div>
+          <small id="hint"></small>
+        </div>
+        <section id="signals" aria-label="单臂 v2 接触数据">
+          <div class="row"><strong>v2　/　MuJoCo 接触记录</strong><span>点曲线定位回放帧峰值</span></div>
+          <div id="channels"></div>
+        </section>
+        <div id="transport">
+          <div class="controls">
+            <button id="play" class="primary">播放</button>
+            <button id="rewind" title="回到起点" aria-label="回到起点">
+              <svg viewBox="0 0 24 24"><path d="M6 5v14m13-14L9 12l10 7Z" /></svg>
+            </button>
+            <input type="range" id="seek" min="0" step=".0005" value="0" aria-label="回放时间" />
+            <span id="clock"></span>
+            <select id="speed" aria-label="播放速度">
+              <option value=".1">0.1×</option>
+              <option value=".25">0.25×</option>
+              <option value=".5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="2">2×</option>
+              <option value="4">4×</option>
+              <option value="8">8×</option>
+            </select>
+          </div>
+          <nav id="stages" class="segment" aria-label="单臂 v2 阶段跳转"></nav>
+        </div>
+      </section>
+      <aside>
+        <details open>
+          <summary>工单设置<small>GL 45 · 模拟水 8 mL</small></summary>
+          <div class="row">
+            <div class="label">瓶容量</div>
+            <button class="alert" id="block">B 挡块测试</button>
+          </div>
+          <div class="segment" id="sizes"></div>
+          <div class="row"><span class="label">入库格</span><small id="return"></small></div>
+          <div class="segment" id="slots"></div>
+          <div class="pair">
+            <div>
+              <span class="label">托钩摩擦 μ</span>
+              <div id="friction" class="segment"></div>
+            </div>
+            <div>
+              <span class="label">求解步长 / ms</span>
+              <div id="steps" class="segment"></div>
+            </div>
+          </div>
+        </details>
+        <details open>
+          <summary>接触与交接<small id="verdict"></small></summary>
+          <div class="monitor">
+            <div class="row"><span>实际支撑</span><b id="support"></b></div>
+            <div class="row"><span>夹指开度 / 瓶底高度</span><b id="grip"></b></div>
+            <div class="row"><span>已供 / 余水</span><b id="doseState"></b></div>
+            <div class="row"><span>仪器回执</span><b id="receipt"></b></div>
+          </div>
+          <div id="readout"></div>
+          <div id="clearance" class="segment" aria-label="回放帧最小间隙">
+            <button id="guide" title="跳到立杆与支撑边最靠近的回放帧"></button>
+            <button id="overlay" title="在 v2 轨迹上叠加旧塔包络，查看最小间隙"></button>
+          </div>
+          <button id="issue" class="alert" hidden></button>
+        </details>
+        <details open id="comparison">
+          <summary>三方案对照<small>同一工单 · 串行计时</small></summary>
+          <div class="segment" id="scope">
+            <button data-key="one">本单</button><button data-key="all">15 单均值</button>
+          </div>
+          <div id="metrics"></div>
+          <p id="difference"></p>
+          <p class="sub" id="note"></p>
+        </details>
+        <div class="links row">
+          <a href="../island_v1/index.html">v1 调量与异常注入</a>
+          <a href="README.md">验证报告</a>
+          <a href="comparison.csv" download>逐单 CSV</a>
+        </div>
+      </aside>
+    </main>
+    <dialog id="risksheet" aria-labelledby="riskTitle">
+      <div class="row heading">
+        <h2 id="riskTitle">暂用规格与冲突</h2>
+        <button id="close">关闭</button>
+      </div>
+      <div id="review"></div>
+    </dialog>
+    <script>
+      /*APP*/
+    </script>
+  </body>
+</html>

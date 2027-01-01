@@ -1,0 +1,85 @@
+{
+  "phase": "validation",
+  "source": "c779114de5432ce5f90223ac340dfa87acbfb973",
+  "policy": "b87b72a98d67f5ca96cd80b80eac5492abddb3aebc9daccd158cb1bb99325ad7",
+  "paired_seeds": [
+    5293960379,
+    5293960380,
+    5293960381
+  ],
+  "probe_seed": 7000542377,
+  "python": "3.13.5",
+  "mujoco": "3.17.0",
+  "numpy": "2.6.0",
+  "pillow": "13.0.0",
+  "dt": 0.002,
+  "substeps": 8,
+  "step": 0.00025,
+  "budget": 200000,
+  "files": {
+    "normal.npz": "9d77048814b6949dbdb5c6e86ea592ebcfa2f67aa3ecf3fa2470d6251de289df",
+    "image-5293960379-normal.png": "e354eef3fb10b7e45c59830245e4421da97ee5318dd611f35db7638eb62a8428",
+    "restart.npz": "e7a30c90ea81530023a34e6f6f4dfc09ad2a1e60ad3fac338297dfa41a59b757",
+    "image-5293960379-restart.png": "e354eef3fb10b7e45c59830245e4421da97ee5318dd611f35db7638eb62a8428",
+    "cold.npz": "0f41081858cc9cd0cf9f2e6432ab4418d9a42f7563e44f1f6c21def14337423f",
+    "wrong_stock.npz": "83303498cd7c5bf49efbecb821d18f14cd08ea93fb5f9159a67bb26c6e1ec83d",
+    "missing_tip.npz": "39bbab06e44a75525925bac8b6f55a660815fcd104d1eb7f1a1508414cda3f75",
+    "wrong_tube.npz": "7067d23c2474e0014ed2e3f9fc48d5076363d3fd54c0ce69919899f7104aec16",
+    "lid.npz": "bf3a1e3b636e4cb289583b70bc3e889427f05428f1c0eacb512a838fae5f2952",
+    "no_permit.npz": "9fcec7744d6ffa2c4a0b8aa35eefa6d8f3f6205794b029e579104a0ac2f28394",
+    "swap_lane.npz": "dac7594cb4c97c1a0a1f2327a2e9cf0ed30ced457a391d6512bacbffd56e5aa0",
+    "weak_control.npz": "3e3617c03c34e41878d90777d346a8dd21b45eacb3ae9a4d6ef1e78e9498218a",
+    "image-5293960379-weak_control.png": "b48ca0c087a5f3dd5c30624f81c9e176458e0ad6dcb7f6f7375d394768b2a037",
+    "wrong_ack.npz": "9d77048814b6949dbdb5c6e86ea592ebcfa2f67aa3ecf3fa2470d6251de289df",
+    "image-5293960379-wrong_ack.png": "e354eef3fb10b7e45c59830245e4421da97ee5318dd611f35db7638eb62a8428",
+    "image-5293960380-normal.png": "bdbde73a1e9c24c515775f2123741e48a6d91b455d07d6035ad0216797ce1a05",
+    "image-5293960380-restart.png": "bdbde73a1e9c24c515775f2123741e48a6d91b455d07d6035ad0216797ce1a05",
+    "image-5293960380-weak_control.png": "6f97edac2ace4b48222662285a3d88b55bcce9af6456bf1a33d7433c63798a8c",
+    "image-5293960380-wrong_ack.png": "bdbde73a1e9c24c515775f2123741e48a6d91b455d07d6035ad0216797ce1a05",
+    "image-5293960381-normal.png": "a2723fa5e5328151b6d26fd0bf768f5e6cc6a7bd1b48b2e6618f349fdabdbb25",
+    "image-5293960381-restart.png": "a2723fa5e5328151b6d26fd0bf768f5e6cc6a7bd1b48b2e6618f349fdabdbb25",
+    "image-5293960381-weak_control.png": "54539f5595a9853461c4ce9921a8d09721aa5ac8a71489fb48b52e5ece854d0f",
+    "image-5293960381-wrong_ack.png": "a2723fa5e5328151b6d26fd0bf768f5e6cc6a7bd1b48b2e6618f349fdabdbb25",
+    "tracks.npz": "ab747ae987d8f398ad1ab75f539bac42996b82fc0c14f99b9394067b2c7536d3",
+    "trials.jsonl.gz": "793dc038095ab412cfd7f1e34f0645393d739d895976406190e3e0755731a170",
+    "probes.jsonl.gz": "43140ed8d920a61409946c95c6b3c35b4f674caa6d11691fdc3dd53c256e3daf",
+    "utility.json": "657bfb1db8ec7df6e09448ce0f13f16d45deff82cec7d69682862d077ca56c08",
+    "comparison.csv": "5af779bfe1c4fdae1701327f2924dcd46faff87a7a320eaf2aae9b13430ef571",
+    "actions.csv": "6a647f79030d780f93e777f66c62ef9a085fb8a589fe7f9f41163c65e8a6c308",
+    "probes.csv": "a6bd9be12a20543b5ef79d41755dc5d2ec651ef7c8b0e33762e9ed2e4f552441",
+    "slots.csv": "0e0529852c1a4abe7301e117c6fd5309c8673c8a4b6c7142a03da0df35470778",
+    "utility.csv": "d84b68befc99c72982e831cef0b1c1b45523ff34809aaa5af1d351a65e323ed0"
+  },
+  "summary": {
+    "jobs": 33,
+    "paired_closed": 6,
+    "held": 27,
+    "failed": 0,
+    "mean_seconds": {
+      "v2_s": 336.918667,
+      "v3_s": 374.138667,
+      "delta_s": 37.22
+    },
+    "reasons": {
+      "ok": 1468,
+      "obstruction": 3
+    },
+    "operations": 1471,
+    "normal_probes": 18,
+    "fault_probes": 48,
+    "load_sweep": {
+      "ok": 12,
+      "unseated": 6,
+      "retention": 12
+    },
+    "control_errors": 0,
+    "utility": {
+      "ok": 24
+    },
+    "clear_slots": {
+      "pitch": 120,
+      "tight": 0,
+      "narrow": 0
+    }
+  }
+}

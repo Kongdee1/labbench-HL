@@ -1,0 +1,265 @@
+{
+  "scope": "64.8 mm half gap, reduced axis damping. Summary only. Not used in final means.",
+  "metadata": {
+    "model": "island-b-v2",
+    "status": "provisional",
+    "baseline": "db351fb",
+    "protocol": "c7bb99c",
+    "python": "3.13.5",
+    "mujoco": "3.17.0",
+    "numpy": "2.6.0",
+    "node": "v22.16.0",
+    "randomSeed": null,
+    "units": "s, rad (tilt in degrees), mm, mL, N, N m",
+    "tracePeriod": 0.04,
+    "sha256": {
+      "PROTOCOL.md": "2d2adc58dd7453ab81eb409bdc0280a27aaddc6db60e83053f239b482cff3e7c",
+      "plan.js": "0135796589cb4ef23d707735a3c64f54771ce1fab0cfd52ee9cd65feb0074754",
+      "commands.js": "bf03c2f50477b1ccc1b0199ad499201c3ec599d8f3277c18ae346c26cea5bda0",
+      "model.py": "af729209e871e318b527e9044fd2c918860841ccfc2daf16126161838a559b13",
+      "run.py": "89e5cfa17cef37d5a91a6eabd36c3bfdc85dac8ad72dcad5e1ab57d9ccc2493c",
+      "batch.py": "123388a11c8559def62f6070b7aded64859d23536014f9b54c2dec414e6a00c0",
+      "../../../library/assemblies/island-b-v2.json": "8d30ce24f30ad53d117b9b1ebb708febc03799611be02bb40b1dbfd65179d24b",
+      "../../../library/assemblies/island-b-v1.json": "fc873dcc64f57592df3283a2274e9a732e3514950ace7d0531ff8341e54e9417",
+      "../../../library/parts/v1.json": "07b31ef2f74bfa57a28d02976a54bde882df602b95fb519fbe38eb4dc06c8190",
+      "../../../library/contact-v2.json": "7b643dc164f1be1eeb7b2e4e630344eaabd4f0886830f15a0604c653eb1d44c0",
+      "../island_v1/engine.js": "ed6782b045c00d1fcbeaa47645ac8834a50b4fa9fb4ad13d859baa02716255f9",
+      "../island_v1/service.js": "8dba07464251fad5062d3a0972805fdf8d79967913c8730d134ace5846b3be4b",
+      "../island_v1/checks.json": "469695035712c8548ce03fdf2753f456a6a8e38e74e5f9a2c260f9a369b6f64c",
+      "../island_v1/grip.json": "225d71199055929c360430cb3e5081fe0a4a0fb62069fbc512e0fef59a5dc95b",
+      "../v3/checks.json": "5330d36b7d4e23aeac5644baaf8c393d199e22f9d4517411dc14629902de9f96",
+      "../v3/traces.json": "4bd090f51083c149bd1d5c0846b3bb0b46e42c426cd0991d1f27db29e2d7faee"
+    },
+    "traceLayout": "delta int32 little-endian, gzip+base64. See run.py encode and replay.js",
+    "tracesSHA256": "e3da3c874627e355bf60ee60f27248d50b0b8be9b21f21fad040cb5f11af0f60"
+  },
+  "summary": {
+    "groups": [
+      {
+        "mu": 0.58,
+        "dt": 0.001,
+        "count": 15,
+        "passed": 15,
+        "samples": 970113,
+        "duration": 64.67286387156376,
+        "rawDuration": 49.772863871563764,
+        "distance": 1391.9159849806279,
+        "bottleDistance": 2480.5588950829597,
+        "legs": 4.0,
+        "handoffs": 0.0,
+        "maxTilt": 0.011128465375002254,
+        "maxCarrierTilt": 0.002642073281566118,
+        "maxOffset": 0.015494585252744537,
+        "peakHook": 4.7379441621673575,
+        "finalError": 1.404348192391297,
+        "headError": 0.7770145796502491,
+        "unsupportedSteps": 0,
+        "minHook": 1.815093119975042,
+        "towerGap": 38.51102753226269,
+        "nozzleGap": 26.027182776365454
+      },
+      {
+        "mu": 0.15,
+        "dt": 0.001,
+        "count": 15,
+        "passed": 15,
+        "samples": 970113,
+        "duration": 64.67286387156376,
+        "rawDuration": 49.772863871563764,
+        "distance": 1391.9096889195682,
+        "bottleDistance": 2480.5516095432436,
+        "legs": 4.0,
+        "handoffs": 0.0,
+        "maxTilt": 0.01103292823925765,
+        "maxCarrierTilt": 0.0026081229611440546,
+        "maxOffset": 0.015486296828921943,
+        "peakHook": 4.738841537257582,
+        "finalError": 1.404053261979422,
+        "headError": 0.7769741183996386,
+        "unsupportedSteps": 0,
+        "minHook": 1.8141673026576686,
+        "towerGap": 38.51070586111109,
+        "nozzleGap": 26.027227415591
+      },
+      {
+        "mu": 0.58,
+        "dt": 0.0005,
+        "count": 15,
+        "passed": 15,
+        "samples": 1940208,
+        "duration": 64.67286387156376,
+        "rawDuration": 49.772863871563764,
+        "distance": 1391.7110761430445,
+        "bottleDistance": 2480.071330758687,
+        "legs": 4.0,
+        "handoffs": 0.0,
+        "maxTilt": 0.010392199120803561,
+        "maxCarrierTilt": 0.00252864376510446,
+        "maxOffset": 0.015500750805263393,
+        "peakHook": 4.733487910165685,
+        "finalError": 1.3942241738108578,
+        "headError": 0.9090430842896203,
+        "unsupportedSteps": 0,
+        "minHook": 1.8141219874284804,
+        "towerGap": 38.43425112518105,
+        "nozzleGap": 26.02729663773592
+      },
+      {
+        "mu": 0.15,
+        "dt": 0.0005,
+        "count": 15,
+        "passed": 15,
+        "samples": 1940208,
+        "duration": 64.67286387156376,
+        "rawDuration": 49.772863871563764,
+        "distance": 1391.7113201932355,
+        "bottleDistance": 2480.0718847344297,
+        "legs": 4.0,
+        "handoffs": 0.0,
+        "maxTilt": 0.01026561471399804,
+        "maxCarrierTilt": 0.0025619334483222393,
+        "maxOffset": 0.015487847812154404,
+        "peakHook": 4.734155548315222,
+        "finalError": 1.3941852146506633,
+        "headError": 0.9093233579139289,
+        "unsupportedSteps": 0,
+        "minHook": 1.814377226553341,
+        "towerGap": 38.43425391000835,
+        "nozzleGap": 26.027296579500224
+      }
+    ],
+    "stepPairs": 30,
+    "disagreements": 0,
+    "worstChange": {
+      "finalError": 0.1322068826397167,
+      "maxTilt": 0.001187136830597178,
+      "peakHook": 0.01359845856758124,
+      "bottleDistance": 0.8534100905935702,
+      "towerGap": 0.08159921405615478
+    },
+    "comparison": {
+      "v1": {
+        "passed": 15,
+        "rawDuration": 42.621011307983366,
+        "duration": 57.52101130798336,
+        "distance": 1391.2172363303775,
+        "bottleDistance": 2479.217236330384,
+        "legs": 4,
+        "handoffs": 0
+      },
+      "fleet": {
+        "passed": 15,
+        "rawDuration": 57.314,
+        "duration": 72.214,
+        "distance": 3656,
+        "bottleDistance": 3656,
+        "legs": 5.6,
+        "handoffs": 2
+      },
+      "delta_s_vs_v1": 7.151852563580407,
+      "delta_s_vs_fleet": -7.541136128436236
+    }
+  },
+  "samples": 100020,
+  "worst": {
+    "carrierC": {
+      "run": 39,
+      "mm": 22.2699,
+      "t": 44.8,
+      "frame": 1154,
+      "pair": "lipL / C.west"
+    },
+    "carrierTower": {
+      "run": 44,
+      "mm": 33.43,
+      "t": 28.48,
+      "frame": 733,
+      "pair": "insertN / B.tower"
+    },
+    "guideLink": {
+      "run": 0,
+      "mm": 138.2923,
+      "t": 0.0,
+      "frame": 0,
+      "pair": "guide / upper"
+    },
+    "jawInventory": {
+      "run": 1,
+      "mm": 74.0,
+      "t": 4.24,
+      "frame": 109,
+      "pair": "stemL / I01"
+    },
+    "loadedDepth": {
+      "run": 44,
+      "mm": 11.4178,
+      "t": 22.4,
+      "frame": 575,
+      "pair": "toeR / lipR"
+    },
+    "oldTower": {
+      "run": 44,
+      "mm": -2.57,
+      "t": 28.48,
+      "frame": 733,
+      "pair": "insertN / B.tower"
+    },
+    "quillLink": {
+      "run": 0,
+      "mm": 160.2923,
+      "t": 0.0,
+      "frame": 0,
+      "pair": "quill / upper"
+    },
+    "seatEdge": {
+      "run": 34,
+      "mm": 11.9399,
+      "t": 60.28,
+      "frame": 1554,
+      "pair": "plate / O Z"
+    },
+    "stemLip": {
+      "run": 44,
+      "mm": 0.0178,
+      "t": 22.4,
+      "frame": 575,
+      "pair": "stemL / lipL"
+    },
+    "stemStop": {
+      "run": 10,
+      "mm": 3.7364,
+      "t": 55.48,
+      "frame": 1432,
+      "pair": "stemR / stopRS"
+    },
+    "toePlate": {
+      "run": 44,
+      "mm": 8.2706,
+      "t": 15.463,
+      "frame": 396,
+      "pair": "toeL / plate"
+    },
+    "toeStop": {
+      "run": 10,
+      "mm": 3.7313,
+      "t": 55.48,
+      "frame": 1432,
+      "pair": "toeL / stopLS"
+    },
+    "toeTopPlane": {
+      "run": 0,
+      "mm": 16.0,
+      "t": 6.099,
+      "frame": 157,
+      "pair": "toeL / seat plane"
+    },
+    "toeWeb": {
+      "run": 44,
+      "mm": 2.0178,
+      "t": 22.4,
+      "frame": 575,
+      "pair": "toeL / webL"
+    }
+  },
+  "sweepSHA256": "96c906c679f2bb5dbe1a32584178f5581d5f27dbe1df3b4afc067fe64732ec69"
+}

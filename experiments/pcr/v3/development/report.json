@@ -1,0 +1,64 @@
+{
+  "phase": "development",
+  "source": "606aceeafae85ac4f01c2752614b08c09161c9aa",
+  "policy": "b87b72a98d67f5ca96cd80b80eac5492abddb3aebc9daccd158cb1bb99325ad7",
+  "paired_seeds": [
+    91700
+  ],
+  "probe_seed": 91700,
+  "python": "3.13.5",
+  "mujoco": "3.17.0",
+  "numpy": "2.6.0",
+  "pillow": "13.0.0",
+  "dt": 0.002,
+  "substeps": 8,
+  "step": 0.00025,
+  "budget": 200000,
+  "files": {
+    "image-91700-normal.png": "5a08e318b430b969a8e965173850831ed1ca525a6b87dd8bed01c8768ecd1948",
+    "image-91700-restart.png": "5a08e318b430b969a8e965173850831ed1ca525a6b87dd8bed01c8768ecd1948",
+    "image-91700-weak_control.png": "d6845163f3bc64acd8cef0182a1ad861fd7f3c85463cbf6666d013342100be7d",
+    "image-91700-wrong_ack.png": "5a08e318b430b969a8e965173850831ed1ca525a6b87dd8bed01c8768ecd1948",
+    "tracks.npz": "dd585db1fee2907426e852c2f7d08a565370ef6a9839a8cb0dac889901915ffc",
+    "trials.jsonl.gz": "fb23e0e647aeafab98afae8ee73d6ab0c1adca98cbcd0b0afe59c362f0d738e6",
+    "probes.jsonl.gz": "432e59b7e1d7689ff438fa504f99950d6b6bd85d8d55139cef641d65eb8994ed",
+    "utility.json": "b2e43abc65297718808daf560f6c65f66e54c247427bc41e885d4b45a05e368c",
+    "comparison.csv": "6ba3f8aafd3d81821964fbb47d0c1e56f3532a4d9cff40502dd47c95b18d6f98",
+    "actions.csv": "c809b869755ba8ef792ff598b6397010c2e4b962102aa83dd1a3eb06ef975822",
+    "probes.csv": "916e37d2ed5794e9058a8165e86b9381f72b6db22b5bbf6b4c40bc3bf8f891c8",
+    "slots.csv": "0e0529852c1a4abe7301e117c6fd5309c8673c8a4b6c7142a03da0df35470778",
+    "utility.csv": "7cc06d237c3a1a7c9fd4351f1e3fe1a92977721981ccd0dad470fe4b45ff512a"
+  },
+  "summary": {
+    "jobs": 11,
+    "paired_closed": 2,
+    "held": 9,
+    "failed": 0,
+    "mean_seconds": {
+      "v2_s": 336.912,
+      "v3_s": 374.152,
+      "delta_s": 37.24
+    },
+    "reasons": {
+      "ok": 492,
+      "obstruction": 1
+    },
+    "operations": 493,
+    "normal_probes": 6,
+    "fault_probes": 16,
+    "load_sweep": {
+      "ok": 4,
+      "unseated": 2,
+      "retention": 4
+    },
+    "control_errors": 0,
+    "utility": {
+      "ok": 8
+    },
+    "clear_slots": {
+      "pitch": 120,
+      "tight": 0,
+      "narrow": 0
+    }
+  }
+}

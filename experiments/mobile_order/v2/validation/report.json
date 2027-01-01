@@ -1,0 +1,49 @@
+{
+  "source": "b158c5c0894214995a1f1c6acabc241a408b6f6c",
+  "phase": "validation",
+  "python": "3.13.5",
+  "numpy": "2.6.0",
+  "mujoco": "3.17.0",
+  "files": {
+    "volumes.csv": "cf047d7967d408a76a655f754a578a32421b4cba30568f17607f1153f11ea307",
+    "normal.npz": "b1fc9c10ed73a46eac8dd56ef38843a9e5cff02a33bb1fe626448b9f864ca2ff",
+    "wait.npz": "e020ce3f7d735fbe808e6cd164ed2d10fe63393bdadc8c6d1bf7b98478c325ea",
+    "restart.npz": "7a1da01061b7823b5a57125fe5fe713aa4072144a246ea700b82c1176f1bee0f",
+    "shift.npz": "5008b4da2d61ab38f72a68736d937e18cc9e31fbde6814759b79ad23d967a42a",
+    "displaced.npz": "5ed940319fc748cb8c0c1bbf1a980381e7228321dfbe99608331c242523db73e",
+    "identity.npz": "786c13edb2262271098d80c2ac27b5654bc991a8417d936634e4a205356e759d",
+    "occluded.npz": "b04360330e572b7556fb7620be4917b957033335d1bdadd8409f8b0dfd5180dc",
+    "timeout.npz": "5a9ab06117ae83a4ad9712f549976f715c13d32ebea152ef2463bea368a26190",
+    "missing_tip.npz": "16c48f4e0ff841074d0cbec7aee87ba9f34c2cc8d204350969686457727b6c23",
+    "full.npz": "9eca3ee4657e7a51a134022cff3a190095ca1f22c762ccc65163d9daf7c986a1",
+    "records.jsonl.gz": "a59db09c95c110e669c285386a9ebf0ef1a4b3692fee8db771c32c549de788be",
+    "orders.csv": "8e226bf93b3edfda62e20ac366f645a35d3a1e21da43f4f51d8097929363884f"
+  },
+  "start": 4557995565,
+  "count": 3,
+  "params": [
+    0.05,
+    0.86,
+    0.04
+  ],
+  "volume": {
+    "c3": {
+      "total": 256,
+      "failed": 0,
+      "p95": 0.8115182204436451,
+      "mae": 0.3038779441929881,
+      "maximum": 1.4508132636735809
+    },
+    "selected": {
+      "total": 256,
+      "failed": 0,
+      "p95": 0.9421001040526562,
+      "mae": 0.32314917869542537,
+      "maximum": 1.7135872687612164
+    },
+    "worse": 139
+  },
+  "closed": 12,
+  "passed": 30,
+  "total": 30
+}

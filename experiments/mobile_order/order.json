@@ -1,0 +1,7 @@
+{
+  "item": "EMPTY-17",
+  "source": "S07",
+  "needs": {"read": ["inspect", "image"], "inspect": [], "image": []},
+  "ports": {"read": ["D01", "D02"], "inspect": ["W01"], "image": ["W02"]},
+  "xy": {"S07": [1.65, 3.6], "W01": [4, 4.5], "W02": [4.25, 3], "D01": [6.35, 3.6], "D02": [6.35, 2.6]}
+}

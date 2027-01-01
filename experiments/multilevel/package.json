@@ -6,7 +6,12 @@
     "build": "node v1/build.js",
     "build:v3": "node v3/build.js",
     "build:contact": "node v2/build.js",
-    "test": "node --test v1/test.js"
+    "test": "node --test v1/test.js",
+    "build:island": "node island_v1/build.js",
+    "test:island": "node --test island_v1/test.js",
+    "check:island": "node island_v1/batch.js",
+    "build:island-v2": "node island_v2/build.js",
+    "test:island-v2": "node --test island_v2/test.js"
   },
   "devDependencies": {
     "esbuild": "0.25.10",

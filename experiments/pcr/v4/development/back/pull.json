@@ -1,0 +1,42 @@
+[
+  {
+    "kind": "ep15",
+    "variant": "back",
+    "missing": false,
+    "peak_N": 10.0,
+    "travel_mm": 0.08590788585682621,
+    "keeper_N": 5.0038013163790005,
+    "ok": true,
+    "track": "cb55bfa3ed1893ff890b8f737708e764b8ebe497e32a17f111a717553233e123"
+  },
+  {
+    "kind": "ep15",
+    "variant": "back",
+    "missing": true,
+    "peak_N": 0.35,
+    "travel_mm": 0.2110913397645198,
+    "keeper_N": 0.0,
+    "ok": true,
+    "track": "f3a450fc9633315d4db46c7e8336f028233f10ffd411d07ca8573b441ddee761"
+  },
+  {
+    "kind": "pcr200",
+    "variant": "back",
+    "missing": false,
+    "peak_N": 10.0,
+    "travel_mm": 0.07748844243361748,
+    "keeper_N": 5.001816042237151,
+    "ok": true,
+    "track": "1ba64749de695986d93373508ac7d6f1711cb9d352b11dfca90165532a3097f5"
+  },
+  {
+    "kind": "pcr200",
+    "variant": "back",
+    "missing": true,
+    "peak_N": 0.2,
+    "travel_mm": 0.1562078071392054,
+    "keeper_N": 0.0,
+    "ok": true,
+    "track": "9c31f72eb394a5d0ce12b55d66e810b660b99be5cc6810b0e11ad96a542757b5"
+  }
+]

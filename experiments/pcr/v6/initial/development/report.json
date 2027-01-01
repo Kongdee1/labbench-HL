@@ -1,0 +1,154 @@
+{
+  "start": {
+    "source": "41c93a364248b0fa146b216478bab17baecf741b",
+    "policy": "5101f6834f74e8b4ca2201e14e556f2cb3e104c2e812a911a1858b5a32cc5a4b",
+    "timestamp": "2027-01-01T14:59:41.863961+00:00",
+    "python": "3.13.5",
+    "numpy": "2.6.0",
+    "mujoco": "3.17.0",
+    "pillow": "13.0.0",
+    "dt": 0.002,
+    "substeps": 8,
+    "near_detent_step": 6.25e-05,
+    "budget": 200000,
+    "seed": 96100
+  },
+  "manifests": {
+    "development/back/trials": "cb063d1d742ee23726031b33f0273ac8b957f983400f74118475c0dfe567550b",
+    "development/round/trials": "616a9958374f99824a240f09a51ca80f683774da7248d2d9496f49444482d50e",
+    "development/back/repeat": "5980f4251f9d490f9cf48953bbf203c224d97a375b22d78b2f0fa424a34d111c",
+    "development/round/repeat": "68fc69019674b5a891f7d7e389d2d66f2902a7817c6625b2a4062ee246a11ab5",
+    "development/back/probes": "d1a6ed1e45a15501de863525052bf005467fee49402a4ac15f77810917c0ce22",
+    "development/round/probes": "b3914065fdbebbd6f1c0e63af2f1f10bff3f31c69721dcffc86f7c8315e2876e",
+    "development/back/shift": "a60c46f5a5da09db814ceac83a5c66601e20becffed0aa762ca1179d630ea0b1",
+    "development/round/shift": "f838953525998b44823f05c9de20008130eaf6aeeb1ab68977b65fd01d952c82",
+    "development/back/witness": "8e056862754982b3ce15ff075fcfcb25c6abe68324d0c2cf56b3e91dd957ce81",
+    "development/round/witness": "0da9095162bafe7b1905ee68b076da9ddcade7ae7e131d68809a7069f71ec055"
+  },
+  "summary": {
+    "development": {
+      "back": {
+        "trials": {
+          "n": 1,
+          "errors": 0,
+          "actions": 66,
+          "max_MPa": 102.72524147236649,
+          "closed": 1,
+          "held": 0,
+          "mean_s": 383.162
+        },
+        "repeat": {
+          "n": 2,
+          "errors": 0,
+          "actions": 16,
+          "max_MPa": 247.22033686124345,
+          "joint": 2,
+          "outcomes": {
+            "ok": 2
+          },
+          "cycles": {
+            "ep15": 3,
+            "pcr200": 3
+          }
+        },
+        "probes": {
+          "n": 12,
+          "errors": 0,
+          "actions": 64,
+          "max_MPa": 248.4857526789131,
+          "joint": 10,
+          "outcomes": {
+            "ok": 10,
+            "no_contact": 2
+          },
+          "design": {
+            "n": 10,
+            "joint": 10,
+            "peak": 248.4857526789131
+          }
+        },
+        "shift": {
+          "n": 10,
+          "errors": 0,
+          "actions": 34,
+          "max_MPa": 250.0533647203835,
+          "joint": 4,
+          "outcomes": {
+            "ok": 4,
+            "no_contact": 5,
+            "datum": 1
+          }
+        },
+        "witness": {
+          "utility": {
+            "ok": 8
+          },
+          "pull": 4,
+          "static": 8,
+          "frequency": 65
+        }
+      },
+      "round": {
+        "trials": {
+          "n": 1,
+          "errors": 0,
+          "actions": 66,
+          "max_MPa": 339.4899980771155,
+          "closed": 1,
+          "held": 0,
+          "mean_s": 383.202
+        },
+        "repeat": {
+          "n": 2,
+          "errors": 0,
+          "actions": 16,
+          "max_MPa": 809.3846525714654,
+          "joint": 0,
+          "outcomes": {
+            "ok": 2
+          },
+          "cycles": {
+            "ep15": 3,
+            "pcr200": 3
+          }
+        },
+        "probes": {
+          "n": 12,
+          "errors": 0,
+          "actions": 64,
+          "max_MPa": 811.697219258475,
+          "joint": 4,
+          "outcomes": {
+            "ok": 10,
+            "no_contact": 2
+          },
+          "design": {
+            "n": 10,
+            "joint": 4,
+            "peak": 811.697219258475
+          }
+        },
+        "shift": {
+          "n": 10,
+          "errors": 0,
+          "actions": 34,
+          "max_MPa": 814.9882635067573,
+          "joint": 0,
+          "outcomes": {
+            "ok": 4,
+            "no_contact": 5,
+            "datum": 1
+          }
+        },
+        "witness": {
+          "utility": {
+            "ok": 8
+          },
+          "pull": 4,
+          "static": 8,
+          "frequency": 65
+        }
+      }
+    }
+  }
+}
