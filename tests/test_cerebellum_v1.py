@@ -103,15 +103,15 @@ def test_end_to_end_record_is_complete():
     # 该停的一张都不许报完成。
     assert data["faults_reported_done"] == 0
     # 真正走到注入故障那一步的单，必须全部停在预期的那一侧。
-    assert data["faults_unmasked_pass"] == data["faults_unmasked"]
+    assert data["faults_must_stop_pass"] == data["faults_must_stop"]
     for case, cell in data["cells"].items():
-        if case != "{}":
-            assert cell["unmasked_pass"] == cell["unmasked"], (case, cell)
+        # 预期「该停」的组要停得一个不差；预期「做完」的组允许拒判，那是产出率。
+        assert cell["must_stop_pass"] == cell["must_stop"], (case, cell)
         # 预期之外只允许落在安全的一侧：拒绝（failed）或结果不可信（uncertain）。
         assert set(cell["status"]) <= set(cell["want"].split("/")) | {"failed", "uncertain"}, (case, cell)
     # 常规单里「某个孔没有答案」现在主要来自无模板对照：光学噪声高过可报的最小扩增量时，
     # 判阴性不在这条曲线的能力范围内。这是器件指标问题，见 README；这里只盯住它没有变本加厉。
     normal = data["cells"]["{}"]
-    assert normal["status"].get("uncertain", 0) <= 0.30 * normal["n"], normal
+    assert normal["status"].get("uncertain", 0) <= 0.15 * normal["n"], normal
     # 常规单的完成率受器件配对限制，见 blocked_by；这里只盯住它没有变得更差。
-    assert data["cells"]["{}"]["status"].get("done", 0) >= 15
+    assert data["cells"]["{}"]["status"].get("done", 0) >= 80

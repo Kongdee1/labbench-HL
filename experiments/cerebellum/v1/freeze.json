@@ -1,13 +1,13 @@
 {
   "files": {
-    "policies/cerebellum_v1/learned.py": "c48eff63c89c480baf9238cd0e02390f167565b1cdb71955d6ce8f96326c9caa",
+    "policies/cerebellum_v1/learned.py": "de493cb3dbd752ccb8c19d2e28d4a4b6e7c42cc5489f262502ec9d6913b4617e",
     "policies/cerebellum_v1/fixed.py": "2df94446c0a2f7ca0e85eb8c8d5e0e3634791e38912c9f891bd10058868ce40e",
     "experiments/cerebellum/v1/plants.py": "eb70c072775aa4419ae97706eaee4cfcdfafd8fff78747a52452b01f1959c375",
     "experiments/cerebellum/v1/params.json": "75791d43ede322bbe1a6ed269dcd0371e40bbd321da457dff2301e4dbd833abb",
     "experiments/cerebellum/v1/run.py": "c6c22c6dc75a1b625194ad0c86b9acefc4065d90de6423e4ad0426c24f8f42ac",
     "experiments/cerebellum/v1/order.py": "8ce35ebfcc119222d4915cf46d996dfe3ba76f7bccee903c01d3d363b6f98b67",
-    "experiments/cerebellum/v1/library_params.py": "140accfec628595cdf5321c12c96c69841f5a886a263487f9a75583673939dbb",
-    "library/parts/lab-v1-sim.json": "e8fa41158e07b981eb1a3b362a7817ec5647c1b941e0b90080e097c19505c0f0"
+    "experiments/cerebellum/v1/library_params.py": "b763768604ee9aacbae200ae6f52f9f09d5363ba39f29cde2385679f21b55121",
+    "library/parts/lab-v1-sim.json": "095ea47b49268345adf48f3b573497d4a01c50598d03c944589ecc5a2447b383"
   },
   "rests_on": {
     "pierce": {
@@ -44,7 +44,8 @@
       "septum.leak_gross_limit_kpa_per_s": "derived"
     },
     "curve": {
-      "optics.cycle_noise_frac": "assumed"
+      "optics.cycle_noise_frac": "assumed",
+      "optics.cycle_noise_rfu_max": "derived"
     },
     "seat": {
       "seat.friction_steel": "assumed",
@@ -55,7 +56,7 @@
     }
   },
   "library_gaps": {
-    "needle vs septum": "针的轴向上限 8 N 与隔膜穿刺力上限 8 N 之间没有余量：需要 7.2 N 以上才穿得透的隔膜，技能只能拒绝而不是弯针。要么针的上限提到约 12 N，要么把穿刺力降到 6 N 以下。",
+    "needle vs septum": "已解决：针的轴向上限由 8 提到 12 N，隔膜另加了穿刺力 ≤6 N 的采购要求。边界条件：若实测穿刺力超过 9 N，就不能再提上限，只能换粗针或换软膜。",
     "septum.leak_limit_ul_per_h": "蒸发量级的渗漏用压力衰减验不了，须另做 1 小时失重法，本轮未做。"
   },
   "python": "3.13.18",

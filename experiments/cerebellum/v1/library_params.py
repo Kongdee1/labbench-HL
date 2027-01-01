@@ -12,6 +12,7 @@ LIB = ROOT / "library/parts/lab-v1-sim.json"
 
 # 库里没有、本轮自行推导的量：名称 -> (依据, 取值)
 DERIVED = {
+    "curve.noise": "optics.cycle_noise_frac 乘平台幅度，再按 optics.cycle_noise_rfu_max 封顶",
     "meter.collar_false_weight_ul": "主线程实测刚度 1 µm 干涉约 10 g 假重，换成 10,000 µL 当量；"
                                     "库里没有这一项，这是按那条刚度推的",
     "pierce.force_limit_n": ("直接取 needle.axial_force_limit_n", None),
@@ -83,7 +84,13 @@ def params():
     # 荧光噪声在库里是比例量，乘以平台幅度换成绝对值。
     frac = span(p, "optics.cycle_noise_frac")
     amp = out["curve"]["amplitude"]
-    out["curve"]["noise"] = [frac[0] * amp[0], frac[1] * amp[1]]
+    noise = [frac[0] * amp[0], frac[1] * amp[1]]
+    # 库里另给了读数器选型的绝对上限：比例量用于跨读数器比较，绝对上限用于选型，
+    # 所以仿真里按两者中更严的一个走。
+    cap = span(p, "optics.cycle_noise_rfu_max")
+    if cap:
+        noise = [min(noise[0], cap[1]), min(noise[1], cap[1])]
+    out["curve"]["noise"] = noise
     out["seat"].update({
         "friction": [0.1, span(p, "seat.friction_steel")[1] + 0.05],
         "dither_force_n": span(p, "seat.dither_force_n"),
@@ -118,7 +125,7 @@ READS = {
                 "coldzone.range_c"],
     "rinse": ["rinse.carryover_fraction"],
     "seal": ["septum.leak_gross_limit_kpa_per_s"],
-    "curve": ["optics.cycle_noise_frac"],
+    "curve": ["optics.cycle_noise_frac", "optics.cycle_noise_rfu_max"],
     "seat": ["seat.friction_steel", "seat.dither_force_n", "seat.dither_hz",
              "seat.repeatability_mm", "seat.capture_mm"],
 }
@@ -136,8 +143,8 @@ def rests_on():
 def gaps():
     """器件库还缺、但训练需要的参数。"""
     return {
-        "needle vs septum": "针的轴向上限 8 N 与隔膜穿刺力上限 8 N 之间没有余量：需要 7.2 N 以上才穿得透的隔膜，"
-                            "技能只能拒绝而不是弯针。要么针的上限提到约 12 N，要么把穿刺力降到 6 N 以下。",
+        "needle vs septum": "已解决：针的轴向上限由 8 提到 12 N，隔膜另加了穿刺力 ≤6 N 的采购要求。"
+                            "边界条件：若实测穿刺力超过 9 N，就不能再提上限，只能换粗针或换软膜。",
         "septum.leak_limit_ul_per_h": "蒸发量级的渗漏用压力衰减验不了，须另做 1 小时失重法，本轮未做。",
     }
 

@@ -89,6 +89,7 @@ def main(start=14_000_000, normal=100, each=20, workers=4):
     for case, cell in cells.items():
         cell["reported_done"] = 0 if "done" in cell["want"] else cell["status"].get("done", 0)
         cell["unmasked"] = cell["unmasked_pass"] = 0
+        cell["must_stop"] = cell["must_stop_pass"] = 0
     for r in rows:
         cell = cells[r["case"]]
         group = next(iter(json.loads(r["case"])), "")
@@ -96,6 +97,10 @@ def main(start=14_000_000, normal=100, each=20, workers=4):
         if not masked:
             cell["unmasked"] += 1
             cell["unmasked_pass"] += r["pass"]
+            # 预期「该停」的那些组才是安全判据；预期「做完」的组拒判只是产出率问题。
+            if cell["want"] != "done":
+                cell["must_stop"] = cell.get("must_stop", 0) + 1
+                cell["must_stop_pass"] = cell.get("must_stop_pass", 0) + r["pass"]
     faults = {k: v for k, v in cells.items() if k != "{}"}
     out = {
         "blocked_by": "needle.axial_force_limit_n 8 N 低于 septum.puncture_force_n 上限 8 N："
@@ -106,6 +111,8 @@ def main(start=14_000_000, normal=100, each=20, workers=4):
         "faults_reported_done": sum(c["reported_done"] for c in faults.values()),
         "faults_unmasked": sum(c["unmasked"] for c in faults.values()),
         "faults_unmasked_pass": sum(c["unmasked_pass"] for c in faults.values()),
+        "faults_must_stop": sum(c["must_stop"] for c in faults.values()),
+        "faults_must_stop_pass": sum(c["must_stop_pass"] for c in faults.values()),
         "seeds": [start, start + max(normal, each)],
         "orders": len(rows),
         "pass": sum(r["pass"] for r in rows),

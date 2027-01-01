@@ -230,23 +230,27 @@ def mix(port, cfg=None):
 
     def look():
         r = [port.sense() for _ in range(c["reads"])]
-        return [sum(v[k] for v in r) / len(r) for k in ("gradient", "foam", "asked", "turned")], \
-            max(v["gradient"] for v in r) - min(v["gradient"] for v in r)
+        means = [sum(v[k] for v in r) / len(r) for k in ("gradient", "foam", "asked", "turned")]
+        gs = [v["gradient"] for v in r]
+        mg = means[0]
+        sd = math.sqrt(sum((x - mg) ** 2 for x in gs) / max(1, len(gs) - 1))
+        # 放行要的是不均匀度的上界低于目标，不是一次读数的均值低于目标。
+        return means, max(gs) - min(gs), 2 * sd / math.sqrt(len(gs))
 
-    (start, foam0, _, _), spread = look()
+    (start, foam0, _, _), spread, _ = look()
     if spread < 1e-9 or start < 0.3:
         return UNCERTAIN, None, "optics-flat"
     speed, last = c["speed"], start
     for turn in range(c["most"]):
         port.spin(speed, 1.0)
-        (g, foam, asked, turned), _ = look()
+        (g, foam, asked, turned), _, bound = look()
         if asked - turned > 0.3:
             return FAILED, None, "stall"
         if foam > foam0 + 0.05:
             speed, foam0 = max(0.25, speed * 0.8), foam
-        if g < c["goal"]:
-            (g, *_), _ = look()
-            if g < c["goal"]:
+        if g + bound < c["goal"]:
+            (g, *_), _, bound = look()
+            if g + bound < c["goal"]:
                 return DONE, g, ""
         if turn == 40:
             if g > 0.9 * start:
