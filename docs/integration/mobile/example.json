@@ -1,0 +1,70 @@
+{
+  "scope": "fictional-offline-example",
+  "schema": "mobile-result-draft-1",
+  "versions": {"plan": "sim-plan-1", "policy": "sim-policy-1", "driver": "sim-driver-1", "map": "room-1/v1", "method": "digital-only-v1"},
+  "order": {"job_id": "J17", "action_id": "A01", "device_id": "D01", "mobile_id": "M01", "carrier_id": "TR02", "rack_id": "BX07", "well": "B03", "container_id": "T17"},
+  "events": [
+    {"seq": 1, "at": "2027-01-01T00:00:01.000Z", "received_at": "2027-01-01T00:00:01.010Z", "source": "scheduler", "action_id": "A01", "state": "reserved", "receipt_ref": "p0"},
+    {"seq": 2, "at": "2027-01-01T00:00:02.000Z", "received_at": "2027-01-01T00:00:02.010Z", "source": "M01", "action_id": "A01", "state": "docked", "receipt_ref": "p1"},
+    {"seq": 3, "at": "2027-01-01T00:00:03.000Z", "received_at": "2027-01-01T00:00:03.010Z", "source": "M01", "action_id": "A01", "state": "identified", "receipt_ref": "p2"},
+    {"seq": 4, "at": "2027-01-01T00:00:04.000Z", "received_at": "2027-01-01T00:00:04.010Z", "source": "M01", "action_id": "A01", "state": "seated", "receipt_ref": "p3"},
+    {"seq": 5, "at": "2027-01-01T00:00:05.000Z", "received_at": "2027-01-01T00:00:05.010Z", "source": "D01", "action_id": "A01", "state": "accepted", "receipt_ref": "p4"},
+    {"seq": 6, "at": "2027-01-01T00:00:06.000Z", "received_at": "2027-01-01T00:00:06.010Z", "source": "D01", "action_id": "A01", "state": "completed", "receipt_ref": "p5"},
+    {"seq": 7, "at": "2027-01-01T00:00:07.000Z", "received_at": "2027-01-01T00:00:07.010Z", "source": "outbox", "action_id": "A01", "state": "queued", "receipt_ref": "p6"},
+    {"seq": 8, "at": "2027-01-01T00:00:08.000Z", "received_at": "2027-01-01T00:00:08.010Z", "source": "D01", "action_id": "A01", "state": "released", "receipt_ref": "p7"},
+    {"seq": 9, "at": "2027-01-01T00:00:09.000Z", "received_at": "2027-01-01T00:00:09.010Z", "source": "M01", "action_id": "A02", "state": "returned", "receipt_ref": "p8"},
+    {"seq": 10, "at": "2027-01-01T00:00:10.000Z", "received_at": "2027-01-01T00:00:10.010Z", "source": "outbox", "action_id": "A01", "state": "sent", "receipt_ref": "p9"},
+    {"seq": 11, "at": "2027-01-01T00:00:11.000Z", "received_at": "2027-01-01T00:00:11.010Z", "source": "RESULTS-SIM", "action_id": "A01", "state": "committed", "receipt_ref": "p10"}
+  ],
+  "receipts": {
+    "p0": {"free": "D01/in", "return_reserved": "M01/P1", "channel_locked": true, "device_ready": true},
+    "p1": {"site": "room-1/D01/dock", "brake_locked": true, "marker": "D01-front", "frame": "rgb/0001", "calibration": "sim-cal-1"},
+    "p2": {"camera": "wrist", "frame": "rgb/0002", "method": "barcode", "rack_id": "BX07", "well": "B03", "container_id": "T17", "location": "M01/P1"},
+    "p3": {"location": "D01/in", "carrier_id": "TR02", "rack_id": "BX07", "supported": true, "gripper_clear": true},
+    "p4": {"job_id": "J17", "action_id": "A01", "rack_id": "BX07", "run_id": "R28"},
+    "p5": {"run_id": "R28", "raw_ref": "D01-R28.json", "result_status": "simulated", "release": false},
+    "p6": {"destination": "RESULTS-SIM", "key": "SIM/J17/A01/D01/R28/T17/1", "sha256": "b89f56835b9715c04f7764569f1560340703814a3765b3787aabfdf64175cd39", "reason": "offline"},
+    "p7": {"run_id": "R28", "release": true, "entry_clear": true},
+    "p8": {"parent": "A01", "location": "M01/P1", "device_seat_empty": true, "carrier_id": "TR02", "rack_id": "BX07", "well": "B03", "container_id": "T17", "supported": true, "gripper_clear": true, "frame": "rgb/0003"},
+    "p9": {"key": "SIM/J17/A01/D01/R28/T17/1", "sha256": "b89f56835b9715c04f7764569f1560340703814a3765b3787aabfdf64175cd39", "attempt": 1, "outcome": "ack_missing"},
+    "p10": {"key": "SIM/J17/A01/D01/R28/T17/1", "sha256": "b89f56835b9715c04f7764569f1560340703814a3765b3787aabfdf64175cd39", "via": "lookup", "record_id": "SIM-REC-42", "persisted": true}
+  },
+  "files": {
+    "D01-R28.json": {"mime": "application/json", "utf8": "{\"job_id\":\"J17\",\"action_id\":\"A01\",\"device_id\":\"D01\",\"run_id\":\"R28\",\"rack_id\":\"BX07\",\"well\":\"B03\",\"container_id\":\"T17\",\"quantity\":\"simulated_absorbance\",\"value\":0.417,\"unit\":\"1\"}"}
+  },
+  "payload": {
+    "job_id": "J17",
+    "action_id": "A01",
+    "device_id": "D01",
+    "run_id": "R28",
+    "rack_id": "BX07",
+    "well": "B03",
+    "container_id": "T17",
+    "quantity": "simulated_absorbance",
+    "value": 0.417,
+    "unit": "1",
+    "mobile_id": "M01",
+    "carrier_id": "TR02",
+    "raw_ref": "D01-R28.json",
+    "raw_sha256": "4b0a7e585cb9c12b03d8e452b4a3b71d6b2a4ae916faab8fa8e70c9af42a08d4",
+    "version": 1,
+    "evidence_refs": [
+      "p1",
+      "p2",
+      "p3",
+      "p4",
+      "p5"
+    ],
+    "consumable_refs": [
+      "TIPBOX-12/C04",
+      "LOT-SIM-3"
+    ],
+    "versions": {
+      "plan": "sim-plan-1",
+      "policy": "sim-policy-1",
+      "driver": "sim-driver-1",
+      "map": "room-1/v1",
+      "method": "digital-only-v1"
+    }
+  }
+}

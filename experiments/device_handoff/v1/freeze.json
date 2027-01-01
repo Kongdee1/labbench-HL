@@ -1,0 +1,24 @@
+{
+  "source": "1f3b40a4a885ba427c6c70ca78bb8d1896ebe799",
+  "snapshot": {
+    "policy": "22d5a15f21d260359591022f7f96eeafc9b83752e48f76df9d54c7c9a49f39aa",
+    "tuning": [
+      0.08,
+      0.9,
+      0.04
+    ],
+    "files": {
+      "experiments/device_handoff/v1/PROTOCOL.md": "4d01e0b7bfac1932d920ab95383d80f47abbefe4d844090dfc44072fa801ae44",
+      "experiments/device_handoff/v1/__main__.py": "d099560ce48575341cd5fe247a229842ab4f51911ed1393e897b5fa6060c4109",
+      "experiments/device_handoff/v1/audit.py": "81fb97d7c8c9d4b59d8908edbb7ed0c95577a98e553b7e102e69dc7e9b5324ce",
+      "experiments/device_handoff/v1/instruments.py": "e62ffdbad31c1cf9a9940441b1972aef9aef9b5edcee5ce96e0802eb3f40a845",
+      "experiments/device_handoff/v1/measurement.py": "4b52755ede5c1236fcc304e08e73b9632eb7ec6ad24282c3df5d2dce531f7e7c",
+      "experiments/device_handoff/v1/ports.py": "8261d6e1955963f81fcd062b4116c6866c6d0db848934726735db13d35cc80f3",
+      "experiments/device_handoff/v1/study.py": "95f391999d92f66b67dca4456e0ba46f9e673a39d0963f6bb47699defb205a3d",
+      "experiments/device_handoff/v1/workflow.py": "d875d28eeece35bac333d21cd28d99fa80b557f42ed1c06e553dadf9fa755bea",
+      "tests/test_device_handoff.py": "26458e977dad26f687ad4739bc0b6037bb9d1cd6dd3ac6e80a360641224f2bc6",
+      "experiments/capabilities/v3/freeze.json": "fa4fe8449263ceb4c5ac9f07cfa6f1fbf97c6b50a16df3cbfbf5c4036e84e03e"
+    }
+  },
+  "development": "2bcfc892f5a1621d24ac5c71e4f2ac457db695e0778ddea94b8f162c7979790f"
+}

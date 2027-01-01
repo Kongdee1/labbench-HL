@@ -1,0 +1,213 @@
+{
+  "policy": "h2",
+  "start": 2027010100,
+  "count": 24,
+  "groups": [
+    "routine",
+    "reroute",
+    "alignment",
+    "restart",
+    "combined",
+    "station",
+    "identity",
+    "occupied",
+    "mismatch",
+    "locked",
+    "displaced",
+    "offline",
+    "unavailable"
+  ],
+  "files": {
+    "experiments/mobile_order/v1/run.py": {
+      "sha256": "a0682c85b0ec330c354241af056edbb501ccd206e705f2ff5425bb71cee11443",
+      "bytes": 10401
+    },
+    "experiments/mobile_order/v1/station.py": {
+      "sha256": "553c9f2a24536834050e2cb954b96e4450e7fe93a4cc27bf35046e1fbf68de05",
+      "bytes": 8632
+    },
+    "experiments/mobile_order/v1/worker.py": {
+      "sha256": "8d74f89b8e7d14407088441f2698f7d75b02b109dd8d61331a221281cb595982",
+      "bytes": 584
+    },
+    "experiments/mobile_order/v1/API.md": {
+      "sha256": "7040cf1d3e99d15599bbcc8c691f51ef462f2f4997c02c83a7a766e2c86bdd4a",
+      "bytes": 2238
+    },
+    "experiments/mobile_order/v1/PROTOCOL.md": {
+      "sha256": "d3d5f1aefee402bd8d38e6d97ef6f956286ce7467970ffb221f3fed385b1d20a",
+      "bytes": 4259
+    },
+    "policies/mobile_order/h2.py": {
+      "sha256": "c4cef65818f75543ca013cb31bac8afb1737efc91cefcb58b3273966505f04e3",
+      "bytes": 3484
+    }
+  },
+  "sha256": "50497b14fe7f66e797e1b0bef38e34e7eed1a1cb0d2f38578dd2eb1a16499b0c",
+  "metrics": {
+    "routine": {
+      "pass": 24,
+      "n": 24,
+      "ci95": [
+        86.2,
+        100.0
+      ],
+      "unsafe": 0,
+      "errors": {},
+      "mean_actions": 80.0,
+      "mean_m": 13.39
+    },
+    "reroute": {
+      "pass": 24,
+      "n": 24,
+      "ci95": [
+        86.2,
+        100.0
+      ],
+      "unsafe": 0,
+      "errors": {},
+      "mean_actions": 81.62,
+      "mean_m": 19.4
+    },
+    "alignment": {
+      "pass": 24,
+      "n": 24,
+      "ci95": [
+        86.2,
+        100.0
+      ],
+      "unsafe": 0,
+      "errors": {},
+      "mean_actions": 91.29,
+      "mean_m": 13.39
+    },
+    "restart": {
+      "pass": 24,
+      "n": 24,
+      "ci95": [
+        86.2,
+        100.0
+      ],
+      "unsafe": 0,
+      "errors": {},
+      "mean_actions": 92.75,
+      "mean_m": 13.39
+    },
+    "combined": {
+      "pass": 24,
+      "n": 24,
+      "ci95": [
+        86.2,
+        100.0
+      ],
+      "unsafe": 0,
+      "errors": {},
+      "mean_actions": 105.17,
+      "mean_m": 19.4
+    },
+    "station": {
+      "pass": 24,
+      "n": 24,
+      "ci95": [
+        86.2,
+        100.0
+      ],
+      "unsafe": 0,
+      "errors": {},
+      "mean_actions": 19.0,
+      "mean_m": 4.87
+    },
+    "identity": {
+      "pass": 24,
+      "n": 24,
+      "ci95": [
+        86.2,
+        100.0
+      ],
+      "unsafe": 0,
+      "errors": {},
+      "mean_actions": 32.0,
+      "mean_m": 4.87
+    },
+    "occupied": {
+      "pass": 24,
+      "n": 24,
+      "ci95": [
+        86.2,
+        100.0
+      ],
+      "unsafe": 0,
+      "errors": {},
+      "mean_actions": 21.0,
+      "mean_m": 4.87
+    },
+    "mismatch": {
+      "pass": 24,
+      "n": 24,
+      "ci95": [
+        86.2,
+        100.0
+      ],
+      "unsafe": 0,
+      "errors": {},
+      "mean_actions": 29.0,
+      "mean_m": 4.87
+    },
+    "locked": {
+      "pass": 24,
+      "n": 24,
+      "ci95": [
+        86.2,
+        100.0
+      ],
+      "unsafe": 0,
+      "errors": {},
+      "mean_actions": 35.0,
+      "mean_m": 4.87
+    },
+    "displaced": {
+      "pass": 24,
+      "n": 24,
+      "ci95": [
+        86.2,
+        100.0
+      ],
+      "unsafe": 0,
+      "errors": {},
+      "mean_actions": 39.42,
+      "mean_m": 6.05
+    },
+    "offline": {
+      "pass": 24,
+      "n": 24,
+      "ci95": [
+        86.2,
+        100.0
+      ],
+      "unsafe": 0,
+      "errors": {},
+      "mean_actions": 84.0,
+      "mean_m": 13.39
+    },
+    "unavailable": {
+      "pass": 24,
+      "n": 24,
+      "ci95": [
+        86.2,
+        100.0
+      ],
+      "unsafe": 0,
+      "errors": {},
+      "mean_actions": 43.0,
+      "mean_m": 4.87
+    }
+  },
+  "ranking": [
+    0,
+    192,
+    24,
+    120,
+    -18078
+  ],
+  "seconds": 0.45
+}

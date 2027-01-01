@@ -1,0 +1,12 @@
+seed,scene,v2,v3,v2_s,v3_s,delta_s,actions,returns,differences,checks
+91700,normal,closed,closed,336.302,373.542,37.24,66,11,,
+91700,restart,closed,closed,337.522,374.762,37.24,66,11,,
+91700,cold,cold_unverified,cold_unverified,0.36,0.36,0.0,0,0,,
+91700,wrong_stock,vial_identity,vial_identity,22.182,22.23,0.048,8,0,,
+91700,missing_tip,tip_absent,tip_absent,153.056,152.92,-0.136,30,0,,
+91700,wrong_tube,tube_identity,tube_identity,167.256,173.208,5.952,36,2,,
+91700,lid,seal,seal,187.402,206.258,18.856,50,6,,
+91700,no_permit,no_release,no_release,254.176,273.436,19.26,51,6,,
+91700,swap_lane,lane_identity,lane_identity,295.444,317.748,22.304,54,7,,
+91700,weak_control,gel_control,gel_control,315.876,353.116,37.24,66,11,,
+91700,wrong_ack,receipt,receipt,336.302,373.542,37.24,66,11,,

@@ -1,0 +1,14 @@
+{
+  "source": "be414936a15f1a5bcd1c1bcb4a2cc2c7ecf0608a",
+  "files": {
+    "experiments/pcr/v2/substeps/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/pcr/v2/substeps/monitor.py": "5388b4e517ff2cff77045bc9ad9d3000b705d2aa6f5a7c5290e5837138241e0b",
+    "experiments/pcr/v2/substeps/study.py": "0df1ed4dd258b175fe72981ec26524e15db192d1f0e2bca55c3e7a45897692f1",
+    "experiments/pcr/v2/substeps/PROTOCOL.md": "be8b3864681442c210723e39fd99e7a37afd6744d183553fc8e320e6a8dd7005",
+    "tests/test_pcr02_monitor.py": "650a30cfed18274f1a30a7a4f98138661cabf3b2a0db7c1869cf46e67273ccb5",
+    "experiments/pcr/v2/freeze.json": "128d5ff47bcc0f5e12b9f823cd5f4845a596ad6c8ad3012adaa7a18698a1c12b",
+    "experiments/pcr/v2/validation/start.json": "2b770913e9bb15e6ce1308177c8c6607c761707309086ba0ffd61ff583d9868c",
+    "experiments/pcr/v2/validation/report.json": "ca2148e35695840556c551a5b4729b5ac18f670d37dc40ef63b0898db6ac2ac4"
+  },
+  "policy": "4f417dec83bdbe0e9c5809f88071b19b6e2089f715d6c39f9b5ea2163bc20a33"
+}

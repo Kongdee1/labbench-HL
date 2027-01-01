@@ -1,0 +1,73 @@
+{
+  "commit": "a6447b09f505b30ff7aaa3d26997812e62cc603a",
+  "utc": "2026-12-31T16:40:54Z",
+  "freeze": "a8424a937cebda152c99eea7e0516e261854f844029dae6f18ea128557829b9e",
+  "cases": [
+    [
+      "chain",
+      861,
+      "normal",
+      "ep15/nominal/A",
+      [
+        "receipt",
+        "fast",
+        "markers"
+      ]
+    ],
+    [
+      "chain",
+      862,
+      "lost_ack",
+      "ep20/nominal/A",
+      [
+        "receipt",
+        "fast",
+        "markers"
+      ]
+    ],
+    [
+      "chain",
+      863,
+      "duplicate",
+      "c15/nominal/A",
+      [
+        "receipt",
+        "fast",
+        "markers"
+      ]
+    ],
+    [
+      "chain",
+      864,
+      "out_of_order",
+      "c50/nominal/A",
+      [
+        "receipt",
+        "fast",
+        "markers"
+      ]
+    ],
+    [
+      "chain",
+      865,
+      "delayed",
+      "p96/nominal/A",
+      [
+        "receipt",
+        "fast",
+        "markers"
+      ]
+    ],
+    [
+      "chain",
+      866,
+      "normal",
+      "p384/nominal/A",
+      [
+        "receipt",
+        "fast",
+        "markers"
+      ]
+    ]
+  ]
+}

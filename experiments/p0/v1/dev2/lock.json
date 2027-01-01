@@ -1,0 +1,618 @@
+{
+  "commit": "571dfe8fd8355dfa85544689ae7a66261b46d0de",
+  "utc": "2026-12-31T16:32:45Z",
+  "inputs": {
+    "files": {
+      "benchmark/__init__.py": "75dce046d4197913ba7bc13e83796dac81619639f8ee12d407a7558d50f88b7f",
+      "benchmark/isolation.py": "900491dca6c8949c046e9c118ecfc7fb86d45648782bd88d5fe977c26558027e",
+      "benchmark/record.py": "11198b08498cd4fef15b0548ce34de2987e6dc1f22a9c1cd694bde0a6a899ad6",
+      "benchmark/runner.py": "896ab6349f1f016c48a0072e21481a27d8f0331e82f5d4429d2f1f748272c81d",
+      "benchmark/t01.py": "a1272b8998661a4e15897497fc5cf896f729c2b659e630b7edc3366584126710",
+      "benchmark/worker.py": "48adf313085592c3f9f35d70c485e5937873f405ed5eaff40f5d6181b9533969",
+      "experiments/contact/audit.py": "999df20898090e3d7d91a8eaab3483ea96dcd53008980bf00412c21b76ff285c",
+      "experiments/contact/cells.py": "6ecc7fb6fba487f614566b26415123fb182154d49c898c196747fc8f86f2b238",
+      "experiments/contact/dock.py": "808b8064d376dd60f2f0d3b30b13b44b1b5fbea2fbc27e289cc9b7f019e7b96d",
+      "experiments/contact/engine.py": "173a0c771a5e5fe5a22037483ee8c474142c844206e2b59f4701230500c4ab39",
+      "experiments/contact/grip.py": "0720e3350049387568da9243ca3b01d77c8bf9388c08394666f47fbaad9980af",
+      "experiments/contact/movie.py": "cca0f890743568bf3298e0d1fa21178c3d935482041e4c6ad1bc0dd327b1ea44",
+      "experiments/contact/v2/audit.py": "6f1a51dd9c67e01af0eca48c8d01f0d1ebc435fe41727e5ad4824e6d44ef0388",
+      "experiments/contact/v2/diagnose.py": "20852a1bf7ab5104b2446dea287add00cda1b0443d286095df62ea125fe843d9",
+      "experiments/contact/v2/dock.py": "e06afeb2cad86f566dec1a25b7b30912d49f63546371b83f07ee5fb26b3a0ff9",
+      "experiments/contact/v2/fixtures.py": "7c1f1c5e0f0721fd9ef7759dc68f2d4578c4b95554f374aebc3a868812c74156",
+      "experiments/contact/v2/grip.py": "4386fd7390edb8ce90bf57e158cd734a4e84aa6e197bc2bbc8f4d94790653a81",
+      "experiments/contact/v2/movie.py": "ac5492a8d3abff7bb6c2f0a9ab47e17501afc02d2227c7bf9d7a0e52e00c03d9",
+      "experiments/contact/v2/refine.py": "d1f39c39b305678fcddabcb5936924d821ee31755f73bdf3f82cc2189c5d30df",
+      "experiments/contact/v2/run.py": "fbb05da7c80326f1f8694c0d5ef9b471cb57e50358812f41e8bb5ebb2108b38c",
+      "experiments/contact/v3/bench.py": "78d7efe4c1c5db1ff1ba7f00799896219113a0ee8c5deab50cdcc65a099bb1da",
+      "experiments/contact/v3/check.py": "4fd67b26759fe8d712c194104482bf01d234d94a226aee2880199ab7f6ec2b04",
+      "experiments/contact/v3/compare.py": "98beab5c18f3446fb5c9b87bc1897c028859dc8263861c272905502a82963d07",
+      "experiments/contact/v3/contact_check.py": "da507856369894ecf5eec9bda99649bb25344ae942eb22695725f181903fb093",
+      "experiments/contact/v3/model.py": "bf08213ad7aaf6175439ea4dc610a66892e080310655797dc1396ced6efd710d",
+      "experiments/contact/v3/motion.py": "31fada50b8919611a12edec9c5d882c88ea663aad5e175a41219972dbc665c06",
+      "experiments/contact/v3/movie.py": "b1922f90b5467b205294480e253ac766a7309caa126b407a99af9d15c783cde9",
+      "experiments/contact/v3/parts.toml": "5727e640a6dd6dacae81e2628574e69117aabdacc9f0297cf8e9e35e40475b7a",
+      "experiments/contact/v3/refine.py": "0b350248e14c7f0ff556468eb349b0d7d8e7d1d9a67f8b3b5069ca70dc1485b3",
+      "experiments/contact/v3/run.py": "f7426b4f654cbc39d0218e7689798837d0ff088ad44d7aba279b41da1190f61c",
+      "experiments/contact/worker.py": "93bbaf759b446da5513703124aa6c00e8d66ed3e524e63842e4bef310d2244d4",
+      "experiments/dry_handoff/v1/isolation.py": "c1e9c44b6ae56cd3c07844dba9aa98a368cd8794cd89b4f7235cb059761f6dcf",
+      "experiments/dry_handoff/v1/judge.py": "efaa93fe5a36642d92848a1c6b8e9a6e9d0f8171e3346d34b645da1db4e4951e",
+      "experiments/dry_handoff/v1/physics.py": "90823f423b09d16c661585e07a30e6bfd51b864fdbf458a051d96867f43fdd14",
+      "experiments/dry_handoff/v1/replay.py": "408f2dd037498809e1cc8079f2706ed18cd258d2f1088318aa6450027cbd4cd7",
+      "experiments/dry_handoff/v1/run.py": "5f9e4ed315913f3d463bd5a86bb6f5d4ff717deb96633a41e7c3a13491161da6",
+      "experiments/dry_handoff/v1/summarize.py": "b4bb8f315b0f9673a450ffde041beee1080f77854d2a52727085feb9b49f991e",
+      "experiments/dry_handoff/v1/trial.py": "40ee2bafe20c26299bc3c0e37a0ff1521c202c4728035fd95cbeec029b0183c1",
+      "experiments/dry_handoff/v1/worker.py": "f1d40d2e75a2e859822827e819baf10e9bc1c5a97e7e2aa90fa630ea3db04b55",
+      "experiments/p0/v1/PROTOCOL.md": "82592affd2762f04cb9de4f46b5cd8bc223e68538215d93128de8157f2366bbf",
+      "experiments/p0/v1/bench.py": "e5962831afd44e286883f199df43160c4ec9108dd5ef5184e65ea3c803d7cb33",
+      "experiments/p0/v1/orders.py": "0314525447ae2320ba9372b7064fa09d3a50d3be3d414f6ce44aea1aeddfc54e",
+      "experiments/p0/v1/policies/markers.py": "c01dbdc407b411699c2d3ea784f95444ff8920bb3cfce797178fab70fdf6441b",
+      "experiments/p0/v1/policies/receipt.py": "fa0a7340b0501b4bdb38de77bcac12f3bd7e832ff75e5568a43e127fbbe03b38",
+      "experiments/p0/v1/policies/settle.py": "6aa19ad0299b1a527ba33aca46305c691bfca9745d101ce234d0af9637232cd9",
+      "experiments/p0/v1/rack.py": "9e0283b8f59de9aa877660dd5b69ed0a1563c449cbde41b8d8ec42c09be29989",
+      "experiments/p0/v1/score.py": "e6a8c58a6ddaf437ddf3320ed6c7641c07b1eae25fcd26423c0c37a2d48ad74c",
+      "experiments/standard_parts/v1/__main__.py": "2e88fb105f18b996bc9c40cc8023c1f84f0f308ac074ddaeec5ed68e71ded26a",
+      "experiments/standard_parts/v1/cad.py": "73263a083c49742f909c26c592a9e04019f7eb2831b4b3be95f9a05670e6ce54",
+      "experiments/standard_parts/v1/cell.py": "bf7133c2d5ddd0d2ec1939ddc6adb6588bf5df98835ccd679f2465aae7770dcd",
+      "experiments/standard_parts/v1/dock.py": "f86f623ef0918beeb205de6ce67139facd9e0d2d839d28b56755541e9453600f",
+      "experiments/standard_parts/v1/dock_short.py": "2e721b2181f4a077f83355f0a95aaec28289c8c019b89a51fa0848b9781a8115",
+      "experiments/standard_parts/v1/grip.py": "643b97aad9b62913839e49527352d9969be641fd3cda353e88ff7d851a5c19bc",
+      "experiments/standard_parts/v1/run.py": "9208d575bccccc2878bfaa0b455c691cf0e0abd8140a5086c26c003e67cd1164",
+      "experiments/standard_parts/v1/stations.py": "a2a5e46f3dd4ce35a276a827200ffff49923f059b87d007d6c6a926b51a9c764",
+      "labbench/__init__.py": "fcc9069e5a5a8efe92d9cc6dc904f0c14f969393e7a9ed7d13832c96354ba565",
+      "labbench/api.py": "da9a321eecb9169cb317d49058f9705a6648a8c609ca64f024a49129e2d46cb4",
+      "labbench/cli.py": "608b38b7f575eef0c258001dfbd951efda73583b691353b57adb875dc0a0c4bd",
+      "labbench/development.toml": "83b9ba966f5d56355dc598b10f64725a894d162b5c3e0b0e6c828c7a72e55720",
+      "labbench/gravimetry.py": "4741914c4d4f091d1e0dd3cdd59e497be05f970c1ffc339d7d8d79f23f17acc0",
+      "labbench/scene.py": "d86fed366b2038fc045c5c232fa6294fb9cc4e3f688f9b4ddc6471a3fdea10f9",
+      "labbench/sim.py": "14db89fcd3d3573424a4d1b71783a5ce4a4bb233f7724ccdcfb7d836cf315e4d",
+      "labbench/task.py": "c59a80fc19d52d156be6f1fb5140edf8dd1b6f481d29fd58061b140b39e609ff",
+      "labbench/viewer.py": "d7231df12c5110ee2a34c31c82741466f6ba4061e2bb55e2147e986f80b95f8e",
+      "labbench/water_crosscheck.py": "d6269e86d0077bf829cad6a461ea8bb1d131e3b342fddc14ce9b4ff3c3b5a1f1",
+      "labbench/water_gate.py": "cb5d024b6c1f3198868970b4c55a511d081fb591e3c1fce6e7922b94862d8fe5",
+      "labbench/water_response.py": "b6fb01ca5f94fc4712019de0f9a9d5402790d5a68f8075341595b981763a0832",
+      "labbench/water_station.py": "2b7e203c4bf5aaf05f93af36e418b54c77310d7ac99579b9651674decd6e38c7",
+      "labbench/workcell.xml": "728675b0ab379163ceaf36949b55383232262914f7ce2145df6233e14c194220",
+      "library/assemblies/bench-v1.json": "0ed794c5b36915c8eb3488c9a6255535d9192cde2db5cd0a9aeaa3a31002e505",
+      "policies/dry_handoff/h2.py": "bf4654169bd720b1014a5f4c9e60586bec239d179dd9cb55cef6f67df1b15308"
+    },
+    "versions": [
+      "receipt",
+      "settle",
+      "markers"
+    ],
+    "python": "3.13.5",
+    "numpy": "2.6.0",
+    "mujoco": "3.17.0",
+    "pillow": "13.0.0"
+  },
+  "cases": [
+    [
+      "dock",
+      821,
+      "reference",
+      "pin",
+      [
+        "receipt",
+        "settle",
+        "markers"
+      ]
+    ],
+    [
+      "dock",
+      821,
+      "combined",
+      "pin",
+      [
+        "receipt",
+        "settle",
+        "markers"
+      ]
+    ],
+    [
+      "dock",
+      822,
+      "reference",
+      "pin",
+      [
+        "receipt",
+        "settle",
+        "markers"
+      ]
+    ],
+    [
+      "dock",
+      822,
+      "combined",
+      "pin",
+      [
+        "receipt",
+        "settle",
+        "markers"
+      ]
+    ],
+    [
+      "dock",
+      823,
+      "reference",
+      "pin",
+      [
+        "receipt",
+        "settle",
+        "markers"
+      ]
+    ],
+    [
+      "dock",
+      823,
+      "combined",
+      "pin",
+      [
+        "receipt",
+        "settle",
+        "markers"
+      ]
+    ],
+    [
+      "dock",
+      824,
+      "reference",
+      "pin",
+      [
+        "receipt",
+        "settle",
+        "markers"
+      ]
+    ],
+    [
+      "dock",
+      824,
+      "combined",
+      "pin",
+      [
+        "receipt",
+        "settle",
+        "markers"
+      ]
+    ],
+    [
+      "dock",
+      825,
+      "reference",
+      "pin",
+      [
+        "receipt",
+        "settle",
+        "markers"
+      ]
+    ],
+    [
+      "dock",
+      825,
+      "combined",
+      "pin",
+      [
+        "receipt",
+        "settle",
+        "markers"
+      ]
+    ],
+    [
+      "dock",
+      826,
+      "reference",
+      "pin",
+      [
+        "receipt",
+        "settle",
+        "markers"
+      ]
+    ],
+    [
+      "dock",
+      826,
+      "combined",
+      "pin",
+      [
+        "receipt",
+        "settle",
+        "markers"
+      ]
+    ],
+    [
+      "dock",
+      827,
+      "reference",
+      "pin",
+      [
+        "receipt",
+        "settle",
+        "markers"
+      ]
+    ],
+    [
+      "dock",
+      827,
+      "combined",
+      "pin",
+      [
+        "receipt",
+        "settle",
+        "markers"
+      ]
+    ],
+    [
+      "dock",
+      828,
+      "reference",
+      "pin",
+      [
+        "receipt",
+        "settle",
+        "markers"
+      ]
+    ],
+    [
+      "dock",
+      828,
+      "combined",
+      "pin",
+      [
+        "receipt",
+        "settle",
+        "markers"
+      ]
+    ],
+    [
+      "dock",
+      829,
+      "reference",
+      "pin",
+      [
+        "receipt",
+        "settle",
+        "markers"
+      ]
+    ],
+    [
+      "dock",
+      829,
+      "combined",
+      "pin",
+      [
+        "receipt",
+        "settle",
+        "markers"
+      ]
+    ],
+    [
+      "dock",
+      830,
+      "reference",
+      "pin",
+      [
+        "receipt",
+        "settle",
+        "markers"
+      ]
+    ],
+    [
+      "dock",
+      830,
+      "combined",
+      "pin",
+      [
+        "receipt",
+        "settle",
+        "markers"
+      ]
+    ],
+    [
+      "dock",
+      831,
+      "reference",
+      "pin",
+      [
+        "receipt",
+        "settle",
+        "markers"
+      ]
+    ],
+    [
+      "dock",
+      831,
+      "combined",
+      "pin",
+      [
+        "receipt",
+        "settle",
+        "markers"
+      ]
+    ],
+    [
+      "dock",
+      832,
+      "reference",
+      "pin",
+      [
+        "receipt",
+        "settle",
+        "markers"
+      ]
+    ],
+    [
+      "dock",
+      832,
+      "combined",
+      "pin",
+      [
+        "receipt",
+        "settle",
+        "markers"
+      ]
+    ],
+    [
+      "dock",
+      833,
+      "reference",
+      "pin",
+      [
+        "receipt",
+        "settle",
+        "markers"
+      ]
+    ],
+    [
+      "dock",
+      833,
+      "combined",
+      "pin",
+      [
+        "receipt",
+        "settle",
+        "markers"
+      ]
+    ],
+    [
+      "dock",
+      834,
+      "reference",
+      "pin",
+      [
+        "receipt",
+        "settle",
+        "markers"
+      ]
+    ],
+    [
+      "dock",
+      834,
+      "combined",
+      "pin",
+      [
+        "receipt",
+        "settle",
+        "markers"
+      ]
+    ],
+    [
+      "dock",
+      835,
+      "reference",
+      "pin",
+      [
+        "receipt",
+        "settle",
+        "markers"
+      ]
+    ],
+    [
+      "dock",
+      835,
+      "combined",
+      "pin",
+      [
+        "receipt",
+        "settle",
+        "markers"
+      ]
+    ],
+    [
+      "dock",
+      836,
+      "reference",
+      "pin",
+      [
+        "receipt",
+        "settle",
+        "markers"
+      ]
+    ],
+    [
+      "dock",
+      836,
+      "combined",
+      "pin",
+      [
+        "receipt",
+        "settle",
+        "markers"
+      ]
+    ],
+    [
+      "dock",
+      837,
+      "reference",
+      "pin",
+      [
+        "receipt",
+        "settle",
+        "markers"
+      ]
+    ],
+    [
+      "dock",
+      837,
+      "combined",
+      "pin",
+      [
+        "receipt",
+        "settle",
+        "markers"
+      ]
+    ],
+    [
+      "dock",
+      838,
+      "reference",
+      "pin",
+      [
+        "receipt",
+        "settle",
+        "markers"
+      ]
+    ],
+    [
+      "dock",
+      838,
+      "combined",
+      "pin",
+      [
+        "receipt",
+        "settle",
+        "markers"
+      ]
+    ],
+    [
+      "dock",
+      839,
+      "reference",
+      "pin",
+      [
+        "receipt",
+        "settle",
+        "markers"
+      ]
+    ],
+    [
+      "dock",
+      839,
+      "combined",
+      "pin",
+      [
+        "receipt",
+        "settle",
+        "markers"
+      ]
+    ],
+    [
+      "dock",
+      840,
+      "reference",
+      "pin",
+      [
+        "receipt",
+        "settle",
+        "markers"
+      ]
+    ],
+    [
+      "dock",
+      840,
+      "combined",
+      "pin",
+      [
+        "receipt",
+        "settle",
+        "markers"
+      ]
+    ],
+    [
+      "dock",
+      841,
+      "reference",
+      "pin",
+      [
+        "receipt",
+        "settle",
+        "markers"
+      ]
+    ],
+    [
+      "dock",
+      841,
+      "combined",
+      "pin",
+      [
+        "receipt",
+        "settle",
+        "markers"
+      ]
+    ],
+    [
+      "dock",
+      842,
+      "reference",
+      "pin",
+      [
+        "receipt",
+        "settle",
+        "markers"
+      ]
+    ],
+    [
+      "dock",
+      842,
+      "combined",
+      "pin",
+      [
+        "receipt",
+        "settle",
+        "markers"
+      ]
+    ],
+    [
+      "dock",
+      843,
+      "reference",
+      "pin",
+      [
+        "receipt",
+        "settle",
+        "markers"
+      ]
+    ],
+    [
+      "dock",
+      843,
+      "combined",
+      "pin",
+      [
+        "receipt",
+        "settle",
+        "markers"
+      ]
+    ],
+    [
+      "dock",
+      844,
+      "reference",
+      "pin",
+      [
+        "receipt",
+        "settle",
+        "markers"
+      ]
+    ],
+    [
+      "dock",
+      844,
+      "combined",
+      "pin",
+      [
+        "receipt",
+        "settle",
+        "markers"
+      ]
+    ]
+  ]
+}

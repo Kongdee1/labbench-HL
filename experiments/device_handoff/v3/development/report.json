@@ -1,0 +1,32 @@
+{
+  "source": "96d9de8393e264dccae31e06c1432e4a993e7aa2",
+  "phase": "development",
+  "start": 77500,
+  "count": 2,
+  "python": "3.13.5",
+  "sqlite": "3.50.2",
+  "files": {
+    "batches.jsonl.gz": "bfeb2650c02b72bcf57f652a17cd9bd9ebe5fe1ac6e6c560444fdefcd337834b",
+    "controls.jsonl.gz": "89975b45f886f6e399afc10a9c026b15496403250379f23da6a2b0916d828166",
+    "orders.csv": "a53889e1e067304f5480adee001e9d8afc8a40cd5c607278a5b9a918afbefd57",
+    "scores.csv": "fad026d490f39df9f655be1259d4e0dbb26d79d25790ccc89b0ca277facb66c5"
+  },
+  "policy": "22d5a15f21d260359591022f7f96eeafc9b83752e48f76df9d54c7c9a49f39aa",
+  "overall": {
+    "batches": 150,
+    "orders": 536,
+    "failed": 0,
+    "h1_closed": 440,
+    "h2_closed": 310,
+    "closed": 379,
+    "stopped": 133,
+    "blocked": 24,
+    "previously_blocked": 120,
+    "recovered": 69,
+    "at_b": 88,
+    "at_c": 8,
+    "starts": 468,
+    "ticks": 569523,
+    "h2_ticks": 494559
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "start_sha256": "703df1aa71d9e97503780a9ad5e1c2d9cd916f9f9d6e4d1ac0d3dd4776e1b224",
+  "original_sha256": "c2d376c242ebeea62fd0f6ad22610b5ba6c25245864a613b1076e1c7fb21752a",
+  "reader_sha256": "190d749b60b3078f607d2681fd2bede0f486936a579c94decce74d1ff62020da",
+  "common_legs": {
+    "markers": {
+      "legs": 72,
+      "p95_mm": 0.367,
+      "max_wrist_N": 2.7776
+    },
+    "c7": {
+      "legs": 72,
+      "p95_mm": 0.339,
+      "max_wrist_N": 2.7508
+    }
+  }
+}

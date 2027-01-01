@@ -1,0 +1,534 @@
+{
+  "meta": {
+    "status": "provisional",
+    "scope": "linear hook bench only; not SCARA path dynamics",
+    "mujoco": "3.17.0",
+    "numpy": "2.6.0",
+    "python": "3.13.5",
+    "sha256": {
+      "grip.py": "6205e853ab5e78a6f9aa6536ab0061c0910f402bce5f83052490b6d3ce5367e9",
+      "v1.json": "07b31ef2f74bfa57a28d02976a54bde882df602b95fb519fbe38eb4dc06c8190",
+      "contact-v2.json": "7b643dc164f1be1eeb7b2e4e630344eaabd4f0886830f15a0604c653eb1d44c0",
+      "island-b-v2.json": "fdb41b0444a7fb59ccf96daf1fe3250edd1e20c87b3bf5876baecaacf5ff71c6"
+    },
+    "randomSeed": null,
+    "assumptions": [
+      "Free bottle and carrier, closed-loop actuators, open-loop commands, Y up.",
+      "Fixed pre-fill masses, smooth cylinders. No cap, threads, real shoulder profile or slosh.",
+      "Both stem and toe friction vary. Table, plate and sleeve use the same fixed friction.",
+      "The liner is integral with the frame. Inertia is prescribed independently of box overlap.",
+      "Both sides need positive summed carrier contact normal at every travel sample.",
+      "Each toe must exert upward normal force under its own lip in at least one travel sample.",
+      "Toe samples and peaks are ordered left, right. Bilateral samples require simultaneous support.",
+      "Bottle lift is relative to the plate top at rest. Position error is measured in XZ.",
+      "During settling require bottle on plate, plate on table, tool released.",
+      "Drive limits apply to actuators only. Support forces are recorded separately."
+    ],
+    "carriageDriveLimitsN": [
+      100,
+      100
+    ],
+    "peakCommandPerFingerMMs": 82.5,
+    "peakCommandLiftMMs": 234.375,
+    "peakCommandTravelMMs": 312.5,
+    "tableFriction": 0.58,
+    "fingerLimitN": 18,
+    "closingSeconds": 0.5,
+    "initialToeGapMM": 2,
+    "sideHalfOpenMM": 88,
+    "sideHalfClosedMM": 66,
+    "carrierComMM": [
+      0,
+      14,
+      0
+    ],
+    "carrierInertiaKgM2": [
+      0.00028,
+      0.00042,
+      0.00028
+    ],
+    "commandColumns": [
+      "endS",
+      "liftMM",
+      "feedMM",
+      "stemGapMM"
+    ],
+    "commands": [
+      [
+        0.2,
+        0,
+        0,
+        176
+      ],
+      [
+        0.7,
+        0,
+        0,
+        132
+      ],
+      [
+        0.9,
+        0,
+        0,
+        132
+      ],
+      [
+        2.5,
+        200,
+        0,
+        132
+      ],
+      [
+        4.0,
+        200,
+        250,
+        132
+      ],
+      [
+        5.6,
+        0,
+        250,
+        132
+      ],
+      [
+        5.8,
+        0,
+        250,
+        132
+      ],
+      [
+        6.3,
+        0,
+        250,
+        176
+      ],
+      [
+        6.8,
+        0,
+        250,
+        176
+      ]
+    ],
+    "transferSeconds": [
+      2.5,
+      4.0
+    ],
+    "minTravelHeightMM": 195,
+    "maxTiltDeg": 10,
+    "settleSeconds": [
+      6.6,
+      6.8
+    ],
+    "maxSettledErrorMM": 5
+  },
+  "cases": [
+    {
+      "id": "gl100",
+      "mu": 0.58,
+      "dt": 0.001,
+      "massKg": 0.19,
+      "carrierMassKg": 0.18,
+      "passed": true,
+      "failures": [],
+      "minTravelHeightMM": 197.9554,
+      "minCarrierTravelHeightMM": 197.9617,
+      "maxLiftMM": 197.9558,
+      "firstLostInTravelS": null,
+      "minSideNormalInTravelN": 1.8026,
+      "minHookNormalInTravelN": 1.8026,
+      "peakUpwardToeNormalN": [
+        1.8271,
+        1.8268
+      ],
+      "travelSamples": 1500,
+      "toeSupportSamples": [
+        1500,
+        1500
+      ],
+      "bilateralToeSamples": 1500,
+      "bilateralToeCoverage": 1.0,
+      "peakTravelTiltDeg": 0.0052,
+      "peakCarrierTravelTiltDeg": 0.0005,
+      "peakTiltDeg": 0.0052,
+      "peakBottleOffsetMM": 0.0048,
+      "peakSettledErrorMM": 0.0001,
+      "peakCarrierSettledErrorMM": 0.0001,
+      "supportedAndReleased": true,
+      "peakFingerDriveN": 0.0686
+    },
+    {
+      "id": "gl100",
+      "mu": 0.58,
+      "dt": 0.0005,
+      "massKg": 0.19,
+      "carrierMassKg": 0.18,
+      "passed": true,
+      "failures": [],
+      "minTravelHeightMM": 197.9556,
+      "minCarrierTravelHeightMM": 197.9619,
+      "maxLiftMM": 197.9558,
+      "firstLostInTravelS": null,
+      "minSideNormalInTravelN": 1.8038,
+      "minHookNormalInTravelN": 1.8038,
+      "peakUpwardToeNormalN": [
+        1.8248,
+        1.8241
+      ],
+      "travelSamples": 3000,
+      "toeSupportSamples": [
+        3000,
+        3000
+      ],
+      "bilateralToeSamples": 3000,
+      "bilateralToeCoverage": 1.0,
+      "peakTravelTiltDeg": 0.0049,
+      "peakCarrierTravelTiltDeg": 0.0004,
+      "peakTiltDeg": 0.0049,
+      "peakBottleOffsetMM": 0.0048,
+      "peakSettledErrorMM": 0.0,
+      "peakCarrierSettledErrorMM": 0.0,
+      "supportedAndReleased": true,
+      "peakFingerDriveN": 0.0457
+    },
+    {
+      "id": "gl100",
+      "mu": 0.15,
+      "dt": 0.001,
+      "massKg": 0.19,
+      "carrierMassKg": 0.18,
+      "passed": true,
+      "failures": [],
+      "minTravelHeightMM": 197.9554,
+      "minCarrierTravelHeightMM": 197.9617,
+      "maxLiftMM": 197.9558,
+      "firstLostInTravelS": null,
+      "minSideNormalInTravelN": 1.8015,
+      "minHookNormalInTravelN": 1.8015,
+      "peakUpwardToeNormalN": [
+        1.8285,
+        1.8257
+      ],
+      "travelSamples": 1500,
+      "toeSupportSamples": [
+        1500,
+        1500
+      ],
+      "bilateralToeSamples": 1500,
+      "bilateralToeCoverage": 1.0,
+      "peakTravelTiltDeg": 0.0051,
+      "peakCarrierTravelTiltDeg": 0.0005,
+      "peakTiltDeg": 0.0051,
+      "peakBottleOffsetMM": 0.0048,
+      "peakSettledErrorMM": 0.0,
+      "peakCarrierSettledErrorMM": 0.0,
+      "supportedAndReleased": true,
+      "peakFingerDriveN": 0.0686
+    },
+    {
+      "id": "gl100",
+      "mu": 0.15,
+      "dt": 0.0005,
+      "massKg": 0.19,
+      "carrierMassKg": 0.18,
+      "passed": true,
+      "failures": [],
+      "minTravelHeightMM": 197.9556,
+      "minCarrierTravelHeightMM": 197.9619,
+      "maxLiftMM": 197.9558,
+      "firstLostInTravelS": null,
+      "minSideNormalInTravelN": 1.8036,
+      "minHookNormalInTravelN": 1.8036,
+      "peakUpwardToeNormalN": [
+        1.8256,
+        1.8246
+      ],
+      "travelSamples": 3000,
+      "toeSupportSamples": [
+        3000,
+        3000
+      ],
+      "bilateralToeSamples": 3000,
+      "bilateralToeCoverage": 1.0,
+      "peakTravelTiltDeg": 0.0048,
+      "peakCarrierTravelTiltDeg": 0.0004,
+      "peakTiltDeg": 0.0048,
+      "peakBottleOffsetMM": 0.0048,
+      "peakSettledErrorMM": 0.0,
+      "peakCarrierSettledErrorMM": 0.0,
+      "supportedAndReleased": true,
+      "peakFingerDriveN": 0.0457
+    },
+    {
+      "id": "gl250",
+      "mu": 0.58,
+      "dt": 0.001,
+      "massKg": 0.4,
+      "carrierMassKg": 0.18,
+      "passed": true,
+      "failures": [],
+      "minTravelHeightMM": 197.9304,
+      "minCarrierTravelHeightMM": 197.9403,
+      "maxLiftMM": 197.9308,
+      "firstLostInTravelS": null,
+      "minSideNormalInTravelN": 2.7956,
+      "minHookNormalInTravelN": 2.7956,
+      "peakUpwardToeNormalN": [
+        2.8924,
+        2.8859
+      ],
+      "travelSamples": 1500,
+      "toeSupportSamples": [
+        1500,
+        1500
+      ],
+      "bilateralToeSamples": 1500,
+      "bilateralToeCoverage": 1.0,
+      "peakTravelTiltDeg": 0.0077,
+      "peakCarrierTravelTiltDeg": 0.0017,
+      "peakTiltDeg": 0.0077,
+      "peakBottleOffsetMM": 0.0074,
+      "peakSettledErrorMM": 0.0002,
+      "peakCarrierSettledErrorMM": 0.0002,
+      "supportedAndReleased": true,
+      "peakFingerDriveN": 0.0686
+    },
+    {
+      "id": "gl250",
+      "mu": 0.58,
+      "dt": 0.0005,
+      "massKg": 0.4,
+      "carrierMassKg": 0.18,
+      "passed": true,
+      "failures": [],
+      "minTravelHeightMM": 197.9304,
+      "minCarrierTravelHeightMM": 197.9405,
+      "maxLiftMM": 197.9308,
+      "firstLostInTravelS": null,
+      "minSideNormalInTravelN": 2.8035,
+      "minHookNormalInTravelN": 2.8035,
+      "peakUpwardToeNormalN": [
+        2.8853,
+        2.8777
+      ],
+      "travelSamples": 3000,
+      "toeSupportSamples": [
+        3000,
+        3000
+      ],
+      "bilateralToeSamples": 3000,
+      "bilateralToeCoverage": 1.0,
+      "peakTravelTiltDeg": 0.0074,
+      "peakCarrierTravelTiltDeg": 0.0016,
+      "peakTiltDeg": 0.0074,
+      "peakBottleOffsetMM": 0.0075,
+      "peakSettledErrorMM": 0.0004,
+      "peakCarrierSettledErrorMM": 0.0003,
+      "supportedAndReleased": true,
+      "peakFingerDriveN": 0.0457
+    },
+    {
+      "id": "gl250",
+      "mu": 0.15,
+      "dt": 0.001,
+      "massKg": 0.4,
+      "carrierMassKg": 0.18,
+      "passed": true,
+      "failures": [],
+      "minTravelHeightMM": 197.9303,
+      "minCarrierTravelHeightMM": 197.9403,
+      "maxLiftMM": 197.9308,
+      "firstLostInTravelS": null,
+      "minSideNormalInTravelN": 2.7944,
+      "minHookNormalInTravelN": 2.7944,
+      "peakUpwardToeNormalN": [
+        2.8938,
+        2.8862
+      ],
+      "travelSamples": 1500,
+      "toeSupportSamples": [
+        1500,
+        1500
+      ],
+      "bilateralToeSamples": 1500,
+      "bilateralToeCoverage": 1.0,
+      "peakTravelTiltDeg": 0.0075,
+      "peakCarrierTravelTiltDeg": 0.0018,
+      "peakTiltDeg": 0.0075,
+      "peakBottleOffsetMM": 0.0075,
+      "peakSettledErrorMM": 0.0006,
+      "peakCarrierSettledErrorMM": 0.0006,
+      "supportedAndReleased": true,
+      "peakFingerDriveN": 0.0686
+    },
+    {
+      "id": "gl250",
+      "mu": 0.15,
+      "dt": 0.0005,
+      "massKg": 0.4,
+      "carrierMassKg": 0.18,
+      "passed": true,
+      "failures": [],
+      "minTravelHeightMM": 197.9304,
+      "minCarrierTravelHeightMM": 197.9405,
+      "maxLiftMM": 197.9308,
+      "firstLostInTravelS": null,
+      "minSideNormalInTravelN": 2.8019,
+      "minHookNormalInTravelN": 2.8019,
+      "peakUpwardToeNormalN": [
+        2.8867,
+        2.8783
+      ],
+      "travelSamples": 3000,
+      "toeSupportSamples": [
+        3000,
+        3000
+      ],
+      "bilateralToeSamples": 3000,
+      "bilateralToeCoverage": 1.0,
+      "peakTravelTiltDeg": 0.0073,
+      "peakCarrierTravelTiltDeg": 0.0017,
+      "peakTiltDeg": 0.0073,
+      "peakBottleOffsetMM": 0.0075,
+      "peakSettledErrorMM": 0.0002,
+      "peakCarrierSettledErrorMM": 0.0002,
+      "supportedAndReleased": true,
+      "peakFingerDriveN": 0.0457
+    },
+    {
+      "id": "gl500",
+      "mu": 0.58,
+      "dt": 0.001,
+      "massKg": 0.67,
+      "carrierMassKg": 0.18,
+      "passed": true,
+      "failures": [],
+      "minTravelHeightMM": 197.8981,
+      "minCarrierTravelHeightMM": 197.9128,
+      "maxLiftMM": 197.8986,
+      "firstLostInTravelS": null,
+      "minSideNormalInTravelN": 4.07,
+      "minHookNormalInTravelN": 4.07,
+      "peakUpwardToeNormalN": [
+        4.2608,
+        4.2553
+      ],
+      "travelSamples": 1500,
+      "toeSupportSamples": [
+        1500,
+        1500
+      ],
+      "bilateralToeSamples": 1500,
+      "bilateralToeCoverage": 1.0,
+      "peakTravelTiltDeg": 0.0105,
+      "peakCarrierTravelTiltDeg": 0.0041,
+      "peakTiltDeg": 0.0105,
+      "peakBottleOffsetMM": 0.0109,
+      "peakSettledErrorMM": 0.0008,
+      "peakCarrierSettledErrorMM": 0.0008,
+      "supportedAndReleased": true,
+      "peakFingerDriveN": 0.0724
+    },
+    {
+      "id": "gl500",
+      "mu": 0.58,
+      "dt": 0.0005,
+      "massKg": 0.67,
+      "carrierMassKg": 0.18,
+      "passed": true,
+      "failures": [],
+      "minTravelHeightMM": 197.8981,
+      "minCarrierTravelHeightMM": 197.9129,
+      "maxLiftMM": 197.8986,
+      "firstLostInTravelS": null,
+      "minSideNormalInTravelN": 4.0918,
+      "minHookNormalInTravelN": 4.0918,
+      "peakUpwardToeNormalN": [
+        4.2394,
+        4.2363
+      ],
+      "travelSamples": 3000,
+      "toeSupportSamples": [
+        3000,
+        3000
+      ],
+      "bilateralToeSamples": 3000,
+      "bilateralToeCoverage": 1.0,
+      "peakTravelTiltDeg": 0.0107,
+      "peakCarrierTravelTiltDeg": 0.0041,
+      "peakTiltDeg": 0.0107,
+      "peakBottleOffsetMM": 0.0109,
+      "peakSettledErrorMM": 0.0001,
+      "peakCarrierSettledErrorMM": 0.0001,
+      "supportedAndReleased": true,
+      "peakFingerDriveN": 0.0457
+    },
+    {
+      "id": "gl500",
+      "mu": 0.15,
+      "dt": 0.001,
+      "massKg": 0.67,
+      "carrierMassKg": 0.18,
+      "passed": true,
+      "failures": [],
+      "minTravelHeightMM": 197.8981,
+      "minCarrierTravelHeightMM": 197.9127,
+      "maxLiftMM": 197.8986,
+      "firstLostInTravelS": null,
+      "minSideNormalInTravelN": 4.076,
+      "minHookNormalInTravelN": 4.076,
+      "peakUpwardToeNormalN": [
+        4.2582,
+        4.2695
+      ],
+      "travelSamples": 1500,
+      "toeSupportSamples": [
+        1500,
+        1500
+      ],
+      "bilateralToeSamples": 1500,
+      "bilateralToeCoverage": 1.0,
+      "peakTravelTiltDeg": 0.0108,
+      "peakCarrierTravelTiltDeg": 0.0042,
+      "peakTiltDeg": 0.0108,
+      "peakBottleOffsetMM": 0.0109,
+      "peakSettledErrorMM": 0.0001,
+      "peakCarrierSettledErrorMM": 0.0001,
+      "supportedAndReleased": true,
+      "peakFingerDriveN": 0.076
+    },
+    {
+      "id": "gl500",
+      "mu": 0.15,
+      "dt": 0.0005,
+      "massKg": 0.67,
+      "carrierMassKg": 0.18,
+      "passed": true,
+      "failures": [],
+      "minTravelHeightMM": 197.8982,
+      "minCarrierTravelHeightMM": 197.9129,
+      "maxLiftMM": 197.8985,
+      "firstLostInTravelS": null,
+      "minSideNormalInTravelN": 4.0826,
+      "minHookNormalInTravelN": 4.0826,
+      "peakUpwardToeNormalN": [
+        4.2499,
+        4.2332
+      ],
+      "travelSamples": 3000,
+      "toeSupportSamples": [
+        3000,
+        3000
+      ],
+      "bilateralToeSamples": 3000,
+      "bilateralToeCoverage": 1.0,
+      "peakTravelTiltDeg": 0.01,
+      "peakCarrierTravelTiltDeg": 0.0039,
+      "peakTiltDeg": 0.01,
+      "peakBottleOffsetMM": 0.0109,
+      "peakSettledErrorMM": 0.0004,
+      "peakCarrierSettledErrorMM": 0.0004,
+      "supportedAndReleased": true,
+      "peakFingerDriveN": 0.0457
+    }
+  ]
+}

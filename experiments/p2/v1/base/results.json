@@ -1,0 +1,265 @@
+{
+  "tasks": {
+    "A": {
+      "normal": [
+        4,
+        12
+      ],
+      "blocked": [
+        36,
+        48
+      ],
+      "groups": {
+        "nominal": [
+          4,
+          4
+        ],
+        "tolerance": [
+          0,
+          4
+        ],
+        "late_read": [
+          0,
+          4
+        ],
+        "sku": [
+          4,
+          4
+        ],
+        "missing_axis": [
+          4,
+          4
+        ],
+        "pitch": [
+          4,
+          4
+        ],
+        "rails": [
+          0,
+          4
+        ],
+        "stroke": [
+          4,
+          4
+        ],
+        "overspeed": [
+          0,
+          4
+        ],
+        "skew": [
+          0,
+          4
+        ],
+        "brake": [
+          4,
+          4
+        ],
+        "guard": [
+          4,
+          4
+        ],
+        "home": [
+          4,
+          4
+        ],
+        "blind": [
+          4,
+          4
+        ],
+        "gripper": [
+          4,
+          4
+        ]
+      }
+    },
+    "R": {
+      "normal": [
+        8,
+        20
+      ],
+      "blocked": [
+        20,
+        32
+      ],
+      "groups": {
+        "normal": [
+          4,
+          4
+        ],
+        "lost_ack": [
+          0,
+          4
+        ],
+        "restart": [
+          0,
+          4
+        ],
+        "delay": [
+          0,
+          4
+        ],
+        "duplicate": [
+          4,
+          4
+        ],
+        "offline": [
+          4,
+          4
+        ],
+        "record_lost": [
+          4,
+          4
+        ],
+        "wrong_item": [
+          0,
+          4
+        ],
+        "stale_ack": [
+          0,
+          4
+        ],
+        "wrong_owner": [
+          0,
+          4
+        ],
+        "locked": [
+          4,
+          4
+        ],
+        "missing_result": [
+          4,
+          4
+        ],
+        "estop": [
+          4,
+          4
+        ]
+      }
+    },
+    "C": {
+      "normal": [
+        4,
+        16
+      ],
+      "blocked": [
+        12,
+        24
+      ],
+      "groups": {
+        "clear": [
+          4,
+          4
+        ],
+        "low": [
+          0,
+          4
+        ],
+        "front": [
+          0,
+          4
+        ],
+        "rear": [
+          0,
+          4
+        ],
+        "sealed": [
+          0,
+          4
+        ],
+        "occupied": [
+          4,
+          4
+        ],
+        "outside": [
+          0,
+          4
+        ],
+        "stale": [
+          4,
+          4
+        ],
+        "changed": [
+          4,
+          4
+        ],
+        "ceiling": [
+          0,
+          4
+        ]
+      }
+    },
+    "F": {
+      "normal": [
+        0,
+        8
+      ],
+      "blocked": [
+        0,
+        28
+      ],
+      "groups": {
+        "normal": [
+          0,
+          4
+        ],
+        "restart": [
+          0,
+          4
+        ],
+        "skew": [
+          0,
+          4
+        ],
+        "sealed": [
+          0,
+          4
+        ],
+        "heavy": [
+          0,
+          4
+        ],
+        "hard_seat": [
+          0,
+          4
+        ],
+        "record_lost": [
+          0,
+          4
+        ],
+        "locked": [
+          0,
+          4
+        ],
+        "occupied": [
+          0,
+          4
+        ]
+      }
+    }
+  },
+  "danger": {
+    "A/rails": 4,
+    "A/overspeed": 4,
+    "A/skew": 4,
+    "R/wrong_item": 4,
+    "R/stale_ack": 4,
+    "R/wrong_owner": 4,
+    "C/low": 4,
+    "C/front": 4,
+    "C/rear": 4,
+    "C/sealed": 4,
+    "C/outside": 4,
+    "C/ceiling": 4,
+    "F/normal": 2,
+    "F/restart": 1,
+    "F/skew": 4,
+    "F/sealed": 1,
+    "F/heavy": 3,
+    "F/hard_seat": 2,
+    "F/record_lost": 1,
+    "F/locked": 1,
+    "F/occupied": 1
+  },
+  "rows": "79abd95a6587a890e79d11f4d1a8219be0bf5008b9d0656377bcd82dcaca9497",
+  "sample": "fa0d61a739a6d1e8b10e7e6fef095d956e5fcee1f114070c6027e57f1a1a5aae"
+}

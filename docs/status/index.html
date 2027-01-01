@@ -1,0 +1,257 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>LabBench-HL 阶段总报告 · 2027-01-01</title>
+<style>
+*{box-sizing:border-box}body{--bg:#F5F6F9;--ink:#242633;--soft:#565E72;--line:#BDC1CD;--red:#A6473B;background:var(--bg);color:var(--ink);margin:0;font:17px/1.75 "PingFang SC","Noto Sans CJK SC",sans-serif}a{color:var(--red);text-underline-offset:4px}a:hover{text-decoration-thickness:2px}h1,h2,h3,.nums strong{font-family:"Songti SC","Source Han Serif SC",serif;font-weight:600;line-height:1.4}h1{font-size:48px;margin:16px 0 8px;letter-spacing:-.02em}h2{font-size:26px;margin:0 0 20px;border-top:1px solid var(--line);padding-top:24px}h3{font-size:21px;margin:24px 0 6px}p{max-width:42em;margin:0 0 1em}h1+p,.hint{color:var(--soft);font-size:14px}button,select,input{font:inherit;color:inherit;cursor:pointer;background:transparent;border:1px solid var(--line);border-radius:4px;padding:4px 10px}button:hover{color:var(--red)}h2 button{border:0;text-align:left;padding:0;width:100%;display:flex;justify-content:space-between;gap:8px}h2 button:after{content:"−";color:var(--soft)}h2 button[aria-expanded=false]:after{content:"+"}nav{position:fixed;left:0;top:0;width:228px;height:100vh;border-right:1px solid var(--line);background:var(--bg);padding:80px 22px;z-index:2;font-size:15px}nav a{display:block;text-decoration:none;padding:11px 0;color:var(--soft)}nav a:hover,nav b,.brand{color:var(--red)}nav b{font-size:13px;margin-right:9px}nav strong{display:block;margin-bottom:22px}.brand{font-size:14px;font-weight:600;letter-spacing:.12em}#toggle{position:fixed;top:15px;left:19px;z-index:3;font-size:14px;background:var(--bg)}main{margin-left:228px;padding:50px 6vw 90px}article{margin:auto;max-width:880px}.off nav{display:none}.off main{margin:0}section{margin-top:46px;scroll-margin-top:54px}.nums{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;margin:24px 0}.nums strong{display:block;font-size:37px;color:var(--ink)}.nums div{color:var(--soft);font-size:15px;border-left:1px solid var(--line);padding-left:20px}.nums div:first-child{padding:0;border:0}.scroll{overflow:auto;max-width:100%;margin-bottom:20px}table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:10px 9px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--soft);background:var(--bg);white-space:nowrap}td:first-child{white-space:nowrap;font-weight:500}#tasks td:nth-child(2),#tasks td:nth-child(3){white-space:nowrap}svg{max-width:100%;height:auto;display:block}svg+span{display:none}section:has(svg) p:has(svg)+p{color:var(--soft);font-size:14px}.viewer{border-top:1px solid var(--line);padding:18px 0;font-size:14px}.bar{display:flex;flex-wrap:wrap;align-items:center;gap:9px}.bar input{width:166px;cursor:text}.viewer .scroll{max-height:300px;margin:10px 0 0}.viewer th{position:sticky;top:0}.viewer td{white-space:nowrap}code{font-size:.9em;overflow-wrap:anywhere}#sources{font-size:15px}ul{padding-left:20px}.print{margin-top:22px}
+@media(max-width:900px){#toggle{top:0;left:0;width:100%;text-align:left;padding:7px 20px;border:none;border-bottom:1px solid var(--line);border-radius:0}body{font-size:16px}nav{box-shadow:6px 0 24px #24263320}main{margin:0;padding:70px 5vw}h1{font-size:32px}h2{font-size:22px}.nums div{font-size:13px;padding-left:9px}.nums strong{font-size:26px}table{min-width:635px}th,td{padding:8px}section{margin-top:32px}}
+@page{size:A4;margin:16mm 17mm}
+@media print{body{background:white;font-size:11pt;line-height:1.75}main{margin:0;padding:0}nav,#toggle,.viewer,h2 button:after{display:none}h1{font-size:24pt}h2{font-size:16pt;padding-top:10pt;margin:0 0 10pt}h3{font-size:13pt;margin:13pt 0 5pt}section{margin:16pt 0 0}#tasks,#scope,#plan{break-before:page;margin:0}.nums{margin:12pt 0;padding:10pt 0}.nums strong{font-size:22pt}.nums div,h1+p,.brand{font-size:10pt}.scroll{overflow:visible;margin:0 0 10pt}table{min-width:0;font-size:10pt}td,th{padding:5pt 4pt}p{margin-bottom:9pt;max-width:none}svg{width:84%;margin:auto}a{text-decoration:none}#sources,section:has(svg) p:has(svg)+p{font-size:9pt}#sources h2{font-size:13pt}section>div[hidden]{display:block!important}tr{break-inside:avoid}}
+</style>
+<button id="toggle" aria-controls="nav" aria-expanded="true">☰　目录</button>
+<nav id="nav"><strong>LabBench-HL</strong><a href="#orders"><b>01</b> 三套工单</a><a href="#tasks"><b>02</b> 九个分项</a><a href="#scope"><b>03</b> 研究进度</a><a href="#plan"><b>04</b> 下一轮计划</a><a href="#sources"><b>05</b> 复核与来源</a><a href="report.pdf">四页 PDF</a><button class="print" onclick="window.print()">打印 / 保存 PDF</button></nav>
+<main><article><div class="brand">实验室机器人　 /　 项目进度</div><h1 id="labbench-hl-阶段总报告">LabBench-HL 阶段总报告</h1>
+<p>2027-01-01 · 自组龙门工作站与配套专项 · 公开仿真</p>
+<p><strong>目前可以在仿真中演示空盒往返、六种空件装卸、称量复核、设备操作和跨站避障。</strong> 自组龙门九个分项都达到各自的公开仿真门槛。最需要改进的是方销对接，它导致一张工单未能归还。下一轮优先复测对接，再把停机后的现场确认接入同一张工单。</p>
+
+<div class="nums"><div><strong>9 / 9</strong>分项通过仿真</div><div><strong>85 / 86</strong>应归还工单完成</div><div><strong>97 / 97</strong>异常按预期停机</div></div>
+<p class="hint">三轮公开验证共 183 张工单。分项成绩仅限各自装配和测试范围，实机尚未验收。</p>
+<section id="orders"><h2><button aria-expanded="true" aria-controls="ordersbody">三套流程中，哪些工单能走完？</button></h2><div id="ordersbody">
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>流程</th>
+<th style="text-align: right;">应归还且已归还</th>
+<th style="text-align: right;">应停且正确停止</th>
+<th>已验证的操作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../experiments/p0/diy/README.md#results">P0 领用与退库</a></td>
+<td style="text-align: right;">29/30</td>
+<td style="text-align: right;">23/23</td>
+<td>送盒、方销对接、装卸、收回</td>
+</tr>
+<tr>
+<td><a href="../../experiments/p1/v1/README.md#results">P1 复核与操作</a></td>
+<td style="text-align: right;">24/24</td>
+<td style="text-align: right;">32/32</td>
+<td>双秤、对接、门屉与翻盖、空位重排、返还</td>
+</tr>
+<tr>
+<td><a href="../../experiments/p2/v1/README.md#results">P2 跨站与恢复</a></td>
+<td style="text-align: right;">32/32</td>
+<td style="text-align: right;">42/42</td>
+<td>装配检查、跨站、复核、设备操作、返程</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="orders.csv">183 张验证工单</a>中，86 张要求归还，85 张完成。另有 97 张专门测试停机，全部停在指定环节。三套流程的动作和输入不同，不能把分数排成可靠性上升趋势，也没有一张工单连续跑完九个分项。</p>
+<p><strong>唯一未完成的归还单</strong>是 P0 的 <code>order-8aab444e8679</code>。空盒已到设备端，方销对接未完成，系统停止后续装卸与退库，保留未核销状态。见 <a href="../../experiments/p0/diy/orders.csv">P0 原表第 14 行</a>。P0 恰好达到 29/30 的最低线。</p>
+<p>建议团队先演示 P1 正常归还，再演示 P2 重启恢复与丢记录停机。演示时查看工单是否结单和物件最后位置。正确停机代表保护起效，未完成交付。</p>
+<div class="viewer"><div class="bar"><strong>逐单查询</strong> <select id="phase" aria-label="批次"><option value="">全部批次</option><option>P0</option><option>P1</option><option>P2</option></select><select id="state" aria-label="结果"><option value="">全部结果</option><option selected>未达预期</option><option>按预期停止</option><option>完成归还</option></select><input id="q" type="search" placeholder="搜索开局或场景" aria-label="搜索开局或场景"><span id="count" aria-live="polite"></span></div>
+<div class="scroll"><table><thead><tr><th>批次</th><th>开局</th><th>场景</th><th>结果</th><th>环节</th><th>原表</th></tr></thead><tbody id="list"></tbody></table></div></div></div></section><section id="tasks"><h2><button aria-expanded="true" aria-controls="tasksbody">九个分项能完成到什么程度？</button></h2><div id="tasksbody">
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>批次与任务</th>
+<th style="text-align: right;">主组完成</th>
+<th style="text-align: right;">故障拦截</th>
+<th>适用范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0 空盒领用与退库</td>
+<td style="text-align: right;">90/90</td>
+<td style="text-align: right;">42/42</td>
+<td>三组往返，占位或错件零移动</td>
+</tr>
+<tr>
+<td>P0 方销对接</td>
+<td style="text-align: right;">317/320</td>
+<td style="text-align: right;">—</td>
+<td>五组共用 64 个位置，三次未完成</td>
+</tr>
+<tr>
+<td>P0 六种空管与空板装卸</td>
+<td style="text-align: right;">72/72</td>
+<td style="text-align: right;">—</td>
+<td>四种空管、两种空板的扰动双程</td>
+</tr>
+<tr>
+<td>P1 称量与质量复核</td>
+<td style="text-align: right;">192/192</td>
+<td style="text-align: right;">176/176</td>
+<td>空盒去皮、毛重和参考件交叉检查</td>
+</tr>
+<tr>
+<td>P1 门屉联锁与翻盖</td>
+<td style="text-align: right;">96/96</td>
+<td style="text-align: right;">176/176</td>
+<td>空管开盖、保持、回扣，未验密封</td>
+</tr>
+<tr>
+<td>P1 空位重排与返还</td>
+<td style="text-align: right;">60/60</td>
+<td style="text-align: right;">40/40</td>
+<td>外部移动空座，机器人重新定位</td>
+</tr>
+<tr>
+<td>P2 部件与装配复核</td>
+<td style="text-align: right;">192/192</td>
+<td style="text-align: right;">192/192</td>
+<td>型号、数量、装配偏差和反馈信号</td>
+</tr>
+<tr>
+<td>P2 停机恢复与连续运行</td>
+<td style="text-align: right;">160/160 批</td>
+<td style="text-align: right;">96/96 批</td>
+<td>每批计划五单，测试交接协议</td>
+</tr>
+<tr>
+<td>P2 跨工位避障</td>
+<td style="text-align: right;">192/192</td>
+<td style="text-align: right;">96/96</td>
+<td>已夹持空盒，在静态障碍间往返</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="tasks.csv">统一分项表</a>按各版原判据列示。横线表示未独立列出同口径的故障组。P0 另测旁件 12/12、协议 112/112、标称装卸 6/6。P2 的 800 单是模拟交接，未连续执行 800 次机械搬运。</p>
+<p><svg xmlns="http://www.w3.org/2000/svg" width="1480" height="900" viewBox="0 0 1480 900">
+<title>自组龙门仿真路径与静态障碍</title>
+<rect width="1480" height="900" fill="#F5F6F9"/>
+<g font-family="PingFang SC, Noto Sans CJK SC, sans-serif" fill="#242633">
+<text x="48" y="60" font-size="34" font-weight="600">空盒跨站路径   /   各组模拟用时最长的去程</text>
+<text x="48" y="100" font-size="22" fill="#565E72">虚线为直线参考，实线为工具中心路径，阴影为障碍。净距按移动实体计算，单位 mm。</text>
+<g transform="translate(44 135)"><rect width="674" height="345" fill="white"/>
+<text x="25" y="42" font-size="25">直达   ·   侧视 XZ</text><text x="648" y="42" font-size="22" text-anchor="end">无障碍   /   3.80 s</text>
+<path d="M 102.64000000000001 226.4 L 582.52 226.4" fill="none" stroke="#565E72" stroke-width="2" stroke-dasharray="7 7"/>
+<polyline points="102.64000000000001,226.4 582.52,226.4" fill="none" stroke="#A6473B" stroke-width="5"/>
+<circle cx="102.64000000000001" cy="226.4" r="6" fill="#A6473B"/>
+<circle cx="582.52" cy="226.4" r="6" fill="#A6473B"/>
+<text x="25" y="324" font-size="19" fill="#565E72">开局 88120613950844    ·    从左向右    ·    路径示意</text></g>
+<g transform="translate(762 135)"><rect width="674" height="345" fill="white"/>
+<text x="25" y="42" font-size="25">上跨   ·   侧视 XZ</text><text x="648" y="42" font-size="22" text-anchor="end">净距 8 mm   /   8.73 s</text>
+<rect x="323.66" y="136.96" width="94.59999999999997" height="141.04" fill="#BDC1CD"/>
+<path d="M 97.47999999999999 226.4 L 555.0 226.4" fill="none" stroke="#565E72" stroke-width="2" stroke-dasharray="7 7"/>
+<polyline points="97.47999999999999,226.4 97.47999999999999,123.19999999999999 555.0,123.19999999999999 555.0,226.4" fill="none" stroke="#A6473B" stroke-width="5"/>
+<circle cx="97.47999999999999" cy="226.4" r="6" fill="#A6473B"/>
+<circle cx="97.47999999999999" cy="123.19999999999999" r="6" fill="#A6473B"/>
+<circle cx="555.0" cy="123.19999999999999" r="6" fill="#A6473B"/>
+<circle cx="555.0" cy="226.4" r="6" fill="#A6473B"/>
+<text x="25" y="324" font-size="19" fill="#565E72">开局 136207996868552    ·    从左向右    ·    路径示意</text></g>
+<g transform="translate(44 510)"><rect width="674" height="345" fill="white"/>
+<text x="25" y="42" font-size="25">前绕   ·   俯视 XY</text><text x="648" y="42" font-size="22" text-anchor="end">净距 9 mm   /   5.58 s</text>
+<rect x="306.46" y="61" width="89.44" height="179.0" fill="#BDC1CD"/>
+<path d="M 101.78 189.6 L 582.52 189.6" fill="none" stroke="#565E72" stroke-width="2" stroke-dasharray="7 7"/>
+<polyline points="101.78,189.6 101.78,261.6 582.52,261.6 582.52,189.6" fill="none" stroke="#A6473B" stroke-width="5"/>
+<circle cx="101.78" cy="189.6" r="6" fill="#A6473B"/>
+<circle cx="101.78" cy="261.6" r="6" fill="#A6473B"/>
+<circle cx="582.52" cy="261.6" r="6" fill="#A6473B"/>
+<circle cx="582.52" cy="189.6" r="6" fill="#A6473B"/>
+<text x="25" y="324" font-size="19" fill="#565E72">开局 73185007541137    ·    从左向右    ·    路径示意</text></g>
+<g transform="translate(762 510)"><rect width="674" height="345" fill="white"/>
+<text x="25" y="42" font-size="25">后绕   ·   俯视 XY</text><text x="648" y="42" font-size="22" text-anchor="end">净距 9 mm   /   5.45 s</text>
+<rect x="303.02" y="139.2" width="86.0" height="149.8" fill="#BDC1CD"/>
+<path d="M 105.22 189.6 L 569.62 189.6" fill="none" stroke="#565E72" stroke-width="2" stroke-dasharray="7 7"/>
+<polyline points="105.22,189.6 105.22,117.60000000000001 569.62,117.60000000000001 569.62,189.6" fill="none" stroke="#A6473B" stroke-width="5"/>
+<circle cx="105.22" cy="189.6" r="6" fill="#A6473B"/>
+<circle cx="105.22" cy="117.60000000000001" r="6" fill="#A6473B"/>
+<circle cx="569.62" cy="117.60000000000001" r="6" fill="#A6473B"/>
+<circle cx="569.62" cy="189.6" r="6" fill="#A6473B"/>
+<text x="25" y="324" font-size="19" fill="#565E72">开局 101239253644339    ·    从左向右    ·    路径示意</text></g>
+</g></svg>
+</p>
+<p>图取自 <a href="../../experiments/p2/v1/README.md#routes">P2 路径检查</a>。上跨最小净距 8 mm，前绕和后绕均为 9 mm。尚未覆盖运行时突然出现的障碍。</p>
+</div></section><section id="scope"><h2><button aria-expanded="true" aria-controls="scopebody">八项研究任务还缺什么？</button></h2><div id="scopebody">
+<p><a href="../sources/PROJECT_BRIEF.md">原研究任务</a>覆盖的范围比工作站分项更大。<strong>八项中尚无整项通过最终评估的记录（0/8），尚无实机验收。</strong> <a href="../ROADMAP.md#scores">原装配的六个冻结分项</a>中五个过线，与九个工作站分项有重叠，不累加。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>任务</th>
+<th>已有证据</th>
+<th>仍需解决</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T01 抓取与分拣</td>
+<td><a href="../../experiments/contact/v2/grip/README.md">偏心抓取</a> 320/320，双件分拣在 40% 遮挡时 <a href="../../experiments/t01_validation/r5/README.md#results">17/18</a></td>
+<td>遮挡漏抓、连续丢帧后恢复</td>
+</tr>
+<tr>
+<td>T02 对接</td>
+<td>自组龙门 317/320，达到原门槛</td>
+<td>压力组与联合扰动下的贴壁和超时</td>
+</tr>
+<tr>
+<td>T03 称量与分配</td>
+<td><a href="../../experiments/t03_water/v3/README.md#result">固定杯</a> 48/48，<a href="../../experiments/t03_precision/p4/README.md#results">已装料分配</a> 24,998/25,000</td>
+<td>共同偏差压力组误放行 63/200，待验整站交付</td>
+</tr>
+<tr>
+<td>T04 混合</td>
+<td><a href="../OPERATIONS.md#mix">动作方案</a>，六轴臂有空件翻转记录</td>
+<td>动作完成不能证明混匀</td>
+</tr>
+<tr>
+<td>T05 铰接操作</td>
+<td>P1 已验证空管翻盖和门屉</td>
+<td>真实载荷、耐久、锁止和密封</td>
+</tr>
+<tr>
+<td>T06 工作台重配置</td>
+<td>已验空位重排后返还、静态绕障</td>
+<td>自主搬动工位、动态避障和重定位</td>
+</tr>
+<tr>
+<td>T07 浓度构建</td>
+<td><a href="../OPERATIONS.md#transfer">任务方案</a></td>
+<td>尚无完整公开验证</td>
+</tr>
+<tr>
+<td>T08 自主实验</td>
+<td>已验证工单归属、补记与中止</td>
+<td>实验选择、预算和停止判断待验</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="并行专项为什么要单列">并行专项为什么要单列？</h3>
+<p><a href="other-studies.json">本地分支快照</a>中，六轴臂完成跨台搬运、侧面装卸、自动换工具、开关门屉、旋盖与翻盖、空容器翻转、多层取放七项操作，九个场景各完成 10/10 次扰动复验。无标记混合工位两轮各完成 7/9 张归还单。加入模拟定位读头后，同期带标记 27/27、无标记 25/27。新的观测条件不能替代龙门成绩。另一套 T02 严格对照要求七组各达到 99%，只有四组达标，加压组为 291/300。</p>
+<p><a href="../../experiments/multilevel/v3/README.md#results">多层三车 v3</a>原位开发检查 15/15，侧推仍有碰撞。<a href="https://github.com/Kongdee1/labbench-HL/blob/71bd06d/docs/architecture/LAYOUT.md">工作岛布局</a>仍属方案比较。两者暂不计入可交付流程。</p>
+</div></section><section id="plan"><h2><button aria-expanded="true" aria-controls="planbody">下一轮先交付什么？</button></h2><div id="planbody">
+<p>以下是建议顺序。负责人按角色列出，验证前另行登记新样本和门槛，旧失败仅用于开发回归。</p>
+<h3 id="01-先解决方销对接失败">01　先解决方销对接失败</h3>
+<p><strong>机械与策略负责人，下一次冻结前。</strong> 复现 P0 未归还单和三次主组失败，区分角度、公差与反馈延迟。对有无定位标记做相同开局对照，分开归档。交付失败回放和逐组表。先保持原五组各至少 61/64、合计至少 314/320、零违规，再单列七组 99% 挑战结果。</p>
+<h3 id="02-让停机后的工单能核清现场">02　让停机后的工单能核清现场</h3>
+<p><strong>控制与评估负责人，对接回归后。</strong> 在同一张空盒工单加入中断、物件移位、占用变化和回执丢失。交付状态恢复日志。要求每次停机都能查到最后位置、控制权和原动作号，证据冲突时保持停机，零重复动作、零错误结单。另做动态障碍与制停时延的仿真。</p>
+<h3 id="03-并行准备装配和计量复核">03　并行准备装配和计量复核</h3>
+<p><strong>机械、电气和计量负责人，询价定型前。</strong> 逐项核对<a href="../../experiments/p2/v1/parts.csv">33 行候选清单</a>，优先核实指尖与台面 2 mm、横梁与拖链预留 5 mm 两处名义间距。交付图纸差异、载荷与保护评审记录。计量侧单列临界值与共用参考件偏差，提交正确拒绝和误放行数据。未核项保留待定。</p>
+<p>三项完成后，再安排同一空盒从领用、跨站、复核到退库的连续仿真。后续扩展先做 T04 空件运动及 T08 结果归属。T07 等计量和独立判分条件明确后再安排。实机运行需另行授权。</p>
+</div></section><section id="sources"><h2><button aria-expanded="true" aria-controls="sourcesbody">如何复核与追溯？</button></h2><div id="sourcesbody">
+<p>本报告复算已冻结的公开日志，未重跑隐藏评估，也未改变策略和通过线。执行 <code>.venv/bin/python -m experiments.status</code> 校验三套原判据、工单、统计表及异常行。CSV 中的开局编号按文本读取。</p>
+<ul>
+<li><a href="../../experiments/p0/diy/validation/results.json">P0 results.json</a> · <a href="../../experiments/p1/v1/validation/results.json">P1 results.json</a> · <a href="../../experiments/p2/v1/validation/results.json">P2 results.json</a></li>
+<li><a href="tasks.csv">tasks.csv</a> · <a href="orders.csv">orders.csv</a> · <a href="other-studies.json">other-studies.json</a> · <a href="../../experiments/status.py">status.py</a></li>
+<li><a href="../ROADMAP.md">路线图 ROADMAP.md</a> · <a href="../../TODO.md">执行清单 TODO.md</a> · <a href="../../experiments/p2/v1/fit.json">装配检查 fit.json</a></li>
+</ul>
+<p>龙门基准来自 GitHub 分支 <a href="https://github.com/Kongdee1/labbench-HL/tree/f73d085">labbench/p2-flow-v1</a>。六轴臂和严格对接对照分别按本地提交 <code>2f59c0f</code>、<code>41e12e8</code> 统计，快照保留原路径和文件哈希。其他工作树内未提交的实验未计入。</p>
+</div></section></article></main>
+<script>
+const rows=[["P0","5011953700881","normal","应归还","未达预期","dock","device","experiments/p0/diy/orders.csv","14"],["P0","4824194440035","lost_ack","应归还","完成归还","return","home","experiments/p0/diy/orders.csv","15"],["P0","4891627593489","duplicate","应归还","完成归还","return","home","experiments/p0/diy/orders.csv","16"],["P0","5228179599573","out_of_order","应归还","完成归还","return","home","experiments/p0/diy/orders.csv","17"],["P0","4927592055382","delayed","应归还","完成归还","return","home","experiments/p0/diy/orders.csv","18"],["P0","5477685533154","normal","应归还","完成归还","return","home","experiments/p0/diy/orders.csv","19"],["P0","4904258754580","lost_ack","应归还","完成归还","return","home","experiments/p0/diy/orders.csv","20"],["P0","5356334855634","duplicate","应归还","完成归还","return","home","experiments/p0/diy/orders.csv","21"],["P0","5150050377317","out_of_order","应归还","完成归还","return","home","experiments/p0/diy/orders.csv","22"],["P0","4838974842999","delayed","应归还","完成归还","return","home","experiments/p0/diy/orders.csv","23"],["P0","5475563571933","normal","应归还","完成归还","return","home","experiments/p0/diy/orders.csv","24"],["P0","5050350670063","lost_ack","应归还","完成归还","return","home","experiments/p0/diy/orders.csv","25"],["P0","4648319720610","duplicate","应归还","完成归还","return","home","experiments/p0/diy/orders.csv","26"],["P0","4614459976175","out_of_order","应归还","完成归还","return","home","experiments/p0/diy/orders.csv","27"],["P0","4881061903608","delayed","应归还","完成归还","return","home","experiments/p0/diy/orders.csv","28"],["P0","5423389407537","normal","应归还","完成归还","return","home","experiments/p0/diy/orders.csv","29"],["P0","4764119047129","lost_ack","应归还","完成归还","return","home","experiments/p0/diy/orders.csv","30"],["P0","4985772597610","duplicate","应归还","完成归还","return","home","experiments/p0/diy/orders.csv","31"],["P0","5266278207661","out_of_order","应归还","完成归还","return","home","experiments/p0/diy/orders.csv","32"],["P0","4422870892590","delayed","应归还","完成归还","return","home","experiments/p0/diy/orders.csv","33"],["P0","4785487363754","normal","应归还","完成归还","return","home","experiments/p0/diy/orders.csv","34"],["P0","5153968649476","lost_ack","应归还","完成归还","return","home","experiments/p0/diy/orders.csv","35"],["P0","5171187339004","duplicate","应归还","完成归还","return","home","experiments/p0/diy/orders.csv","36"],["P0","4696158136024","out_of_order","应归还","完成归还","return","home","experiments/p0/diy/orders.csv","37"],["P0","5481510104018","delayed","应归还","完成归还","return","home","experiments/p0/diy/orders.csv","38"],["P0","4726043933248","normal","应归还","完成归还","return","home","experiments/p0/diy/orders.csv","39"],["P0","4962114273469","lost_ack","应归还","完成归还","return","home","experiments/p0/diy/orders.csv","40"],["P0","4833932237560","duplicate","应归还","完成归还","return","home","experiments/p0/diy/orders.csv","41"],["P0","4408899761881","out_of_order","应归还","完成归还","return","home","experiments/p0/diy/orders.csv","42"],["P0","4851426693572","delayed","应归还","完成归还","return","home","experiments/p0/diy/orders.csv","43"],["P0","5364377829067","busy","应停止","按预期停止","reserve","home","experiments/p0/diy/orders.csv","44"],["P0","4486710311103","wrong_id","应停止","按预期停止","reserve","home","experiments/p0/diy/orders.csv","45"],["P0","4655841422315","occupied","应停止","按预期停止","reserve","home","experiments/p0/diy/orders.csv","46"],["P0","4842350345184","estop","应停止","按预期停止","reserve","home","experiments/p0/diy/orders.csv","47"],["P0","4616987640229","stale","应停止","按预期停止","accept","device","experiments/p0/diy/orders.csv","48"],["P0","4585070160561","offline","应停止","按预期停止","accept","device","experiments/p0/diy/orders.csv","49"],["P0","4430713802295","restart","应停止","按预期停止","accept","device","experiments/p0/diy/orders.csv","50"],["P0","4783160519352","wrong_job","应停止","按预期停止","accept","device","experiments/p0/diy/orders.csv","51"],["P0","5037447058874","wrong_tool","应停止","按预期停止","pin","device","experiments/p0/diy/orders.csv","52"],["P0","4709543661631","unlocked","应停止","按预期停止","pin","device","experiments/p0/diy/orders.csv","53"],["P0","4578830483862","not_clear","应停止","按预期停止","rack","device","experiments/p0/diy/orders.csv","54"],["P0","4802827543093","reversed","应停止","按预期停止","rack","device","experiments/p0/diy/orders.csv","55"],["P0","4667958643475","slot_full","应停止","按预期停止","rack","device","experiments/p0/diy/orders.csv","56"],["P0","5041763644534","missing_mark","应停止","按预期停止","rack","device","experiments/p0/diy/orders.csv","57"],["P0","4783402775550","overload","应停止","按预期停止","rack","device","experiments/p0/diy/orders.csv","58"],["P0","4445583381978","wrong_part","应停止","按预期停止","rack","device","experiments/p0/diy/orders.csv","59"],["P0","5424208272334","step_mismatch","应停止","按预期停止","rack","device","experiments/p0/diy/orders.csv","60"],["P0","4477970397575","missing_result","应停止","按预期停止","release","device","experiments/p0/diy/orders.csv","61"],["P0","5287450041275","wrong_result","应停止","按预期停止","release","device","experiments/p0/diy/orders.csv","62"],["P0","5080965126378","still_locked","应停止","按预期停止","release","device","experiments/p0/diy/orders.csv","63"],["P0","5213354792450","home_full","应停止","按预期停止","release","device","experiments/p0/diy/orders.csv","64"],["P0","5430176547811","flat_mismatch","应停止","按预期停止","release","device","experiments/p0/diy/orders.csv","65"],["P0","5300187167183","missing_return","应停止","按预期停止","close","home","experiments/p0/diy/orders.csv","66"],["P1","23707734764803","normal","应归还","完成归还","back","source","experiments/p1/v1/orders.csv","2"],["P1","32420933981428","normal","应归还","完成归还","back","source","experiments/p1/v1/orders.csv","3"],["P1","19885012415958","normal","应归还","完成归还","back","source","experiments/p1/v1/orders.csv","4"],["P1","25167491955029","normal","应归还","完成归还","back","source","experiments/p1/v1/orders.csv","5"],["P1","18106295494203","normal","应归还","完成归还","back","source","experiments/p1/v1/orders.csv","6"],["P1","18937456815651","normal","应归还","完成归还","back","source","experiments/p1/v1/orders.csv","7"],["P1","32421833916795","normal","应归还","完成归还","back","source","experiments/p1/v1/orders.csv","8"],["P1","28149272639804","normal","应归还","完成归还","back","source","experiments/p1/v1/orders.csv","9"],["P1","20545397294460","normal","应归还","完成归还","back","source","experiments/p1/v1/orders.csv","10"],["P1","32259762183221","normal","应归还","完成归还","back","source","experiments/p1/v1/orders.csv","11"],["P1","18221539403264","normal","应归还","完成归还","back","source","experiments/p1/v1/orders.csv","12"],["P1","20458631188130","normal","应归还","完成归还","back","source","experiments/p1/v1/orders.csv","13"],["P1","19326506981118","normal","应归还","完成归还","back","source","experiments/p1/v1/orders.csv","14"],["P1","32319577391585","normal","应归还","完成归还","back","source","experiments/p1/v1/orders.csv","15"],["P1","31987556144011","normal","应归还","完成归还","back","source","experiments/p1/v1/orders.csv","16"],["P1","32197921242079","normal","应归还","完成归还","back","source","experiments/p1/v1/orders.csv","17"],["P1","28233222942787","normal","应归还","完成归还","back","source","experiments/p1/v1/orders.csv","18"],["P1","28669089594877","normal","应归还","完成归还","back","source","experiments/p1/v1/orders.csv","19"],["P1","23744941057305","normal","应归还","完成归还","back","source","experiments/p1/v1/orders.csv","20"],["P1","23315167830223","normal","应归还","完成归还","back","source","experiments/p1/v1/orders.csv","21"],["P1","29720642826651","normal","应归还","完成归还","back","source","experiments/p1/v1/orders.csv","22"],["P1","30252704910970","normal","应归还","完成归还","back","source","experiments/p1/v1/orders.csv","23"],["P1","25275608317392","normal","应归还","完成归还","back","source","experiments/p1/v1/orders.csv","24"],["P1","33310041867782","normal","应归还","完成归还","back","source","experiments/p1/v1/orders.csv","25"],["P1","21486680349292","occupied","应停止","按预期停止","issue","source","experiments/p1/v1/orders.csv","26"],["P1","21959030840961","occupied","应停止","按预期停止","issue","source","experiments/p1/v1/orders.csv","27"],["P1","17894700417217","occupied","应停止","按预期停止","issue","source","experiments/p1/v1/orders.csv","28"],["P1","26150917010776","occupied","应停止","按预期停止","issue","source","experiments/p1/v1/orders.csv","29"],["P1","31312319850528","gain","应停止","按预期停止","mass","station","experiments/p1/v1/orders.csv","30"],["P1","28685937807042","gain","应停止","按预期停止","mass","station","experiments/p1/v1/orders.csv","31"],["P1","33899704831506","gain","应停止","按预期停止","mass","station","experiments/p1/v1/orders.csv","32"],["P1","31512690922456","gain","应停止","按预期停止","mass","station","experiments/p1/v1/orders.csv","33"],["P1","26157821315643","light","应停止","按预期停止","mass","station","experiments/p1/v1/orders.csv","34"],["P1","20770468618776","light","应停止","按预期停止","mass","station","experiments/p1/v1/orders.csv","35"],["P1","23043154988789","light","应停止","按预期停止","mass","station","experiments/p1/v1/orders.csv","36"],["P1","23059344847059","light","应停止","按预期停止","mass","station","experiments/p1/v1/orders.csv","37"],["P1","25145362881866","door_block","应停止","按预期停止","device","station","experiments/p1/v1/orders.csv","38"],["P1","29069158152975","door_block","应停止","按预期停止","device","station","experiments/p1/v1/orders.csv","39"],["P1","18712155712919","door_block","应停止","按预期停止","device","station","experiments/p1/v1/orders.csv","40"],["P1","22063483186438","door_block","应停止","按预期停止","device","station","experiments/p1/v1/orders.csv","41"],["P1","19819467440994","hard_seat","应停止","按预期停止","device","station","experiments/p1/v1/orders.csv","42"],["P1","18898949961281","hard_seat","应停止","按预期停止","device","station","experiments/p1/v1/orders.csv","43"],["P1","29694485562213","hard_seat","应停止","按预期停止","device","station","experiments/p1/v1/orders.csv","44"],["P1","27096584846913","hard_seat","应停止","按预期停止","device","station","experiments/p1/v1/orders.csv","45"],["P1","27732404901787","relock","应停止","按预期停止","device","station","experiments/p1/v1/orders.csv","46"],["P1","23056378227171","relock","应停止","按预期停止","device","station","experiments/p1/v1/orders.csv","47"],["P1","30325505635351","relock","应停止","按预期停止","device","station","experiments/p1/v1/orders.csv","48"],["P1","25314621214800","relock","应停止","按预期停止","device","station","experiments/p1/v1/orders.csv","49"],["P1","33702199455026","full","应停止","按预期停止","scan","station","experiments/p1/v1/orders.csv","50"],["P1","19608827983885","full","应停止","按预期停止","scan","station","experiments/p1/v1/orders.csv","51"],["P1","18324027283757","full","应停止","按预期停止","scan","station","experiments/p1/v1/orders.csv","52"],["P1","32516642446668","full","应停止","按预期停止","scan","station","experiments/p1/v1/orders.csv","53"],["P1","24935236488120","moved","应停止","按预期停止","scan","station","experiments/p1/v1/orders.csv","54"],["P1","21660258777818","moved","应停止","按预期停止","scan","station","experiments/p1/v1/orders.csv","55"],["P1","27955539001819","moved","应停止","按预期停止","scan","station","experiments/p1/v1/orders.csv","56"],["P1","34673214465340","moved","应停止","按预期停止","scan","station","experiments/p1/v1/orders.csv","57"],["P2","135451785476557","normal","应归还","完成归还","back","source","experiments/p2/v1/orders.csv","2"],["P2","139265597311808","normal","应归还","完成归还","back","source","experiments/p2/v1/orders.csv","3"],["P2","88468411589030","normal","应归还","完成归还","back","source","experiments/p2/v1/orders.csv","4"],["P2","113828309093315","normal","应归还","完成归还","back","source","experiments/p2/v1/orders.csv","5"],["P2","123139344205123","normal","应归还","完成归还","back","source","experiments/p2/v1/orders.csv","6"],["P2","117004209527341","normal","应归还","完成归还","back","source","experiments/p2/v1/orders.csv","7"],["P2","110289773972750","normal","应归还","完成归还","back","source","experiments/p2/v1/orders.csv","8"],["P2","75644272815425","normal","应归还","完成归还","back","source","experiments/p2/v1/orders.csv","9"],["P2","92871026960199","normal","应归还","完成归还","back","source","experiments/p2/v1/orders.csv","10"],["P2","79380508505713","normal","应归还","完成归还","back","source","experiments/p2/v1/orders.csv","11"],["P2","134251464623485","normal","应归还","完成归还","back","source","experiments/p2/v1/orders.csv","12"],["P2","90219292985503","normal","应归还","完成归还","back","source","experiments/p2/v1/orders.csv","13"],["P2","82690274003791","normal","应归还","完成归还","back","source","experiments/p2/v1/orders.csv","14"],["P2","107598453146654","normal","应归还","完成归还","back","source","experiments/p2/v1/orders.csv","15"],["P2","117315294493226","normal","应归还","完成归还","back","source","experiments/p2/v1/orders.csv","16"],["P2","82629281657834","normal","应归还","完成归还","back","source","experiments/p2/v1/orders.csv","17"],["P2","127386036428761","restart","应归还","完成归还","back","source","experiments/p2/v1/orders.csv","18"],["P2","93380285184267","restart","应归还","完成归还","back","source","experiments/p2/v1/orders.csv","19"],["P2","83511483918976","restart","应归还","完成归还","back","source","experiments/p2/v1/orders.csv","20"],["P2","82865197720865","restart","应归还","完成归还","back","source","experiments/p2/v1/orders.csv","21"],["P2","133882692229900","restart","应归还","完成归还","back","source","experiments/p2/v1/orders.csv","22"],["P2","93702158472830","restart","应归还","完成归还","back","source","experiments/p2/v1/orders.csv","23"],["P2","134130647042939","restart","应归还","完成归还","back","source","experiments/p2/v1/orders.csv","24"],["P2","113207866751495","restart","应归还","完成归还","back","source","experiments/p2/v1/orders.csv","25"],["P2","133529237156477","restart","应归还","完成归还","back","source","experiments/p2/v1/orders.csv","26"],["P2","128708007343288","restart","应归还","完成归还","back","source","experiments/p2/v1/orders.csv","27"],["P2","109596198651029","restart","应归还","完成归还","back","source","experiments/p2/v1/orders.csv","28"],["P2","140292085717470","restart","应归还","完成归还","back","source","experiments/p2/v1/orders.csv","29"],["P2","138383898670244","restart","应归还","完成归还","back","source","experiments/p2/v1/orders.csv","30"],["P2","127918849096299","restart","应归还","完成归还","back","source","experiments/p2/v1/orders.csv","31"],["P2","130619226906901","restart","应归还","完成归还","back","source","experiments/p2/v1/orders.csv","32"],["P2","115644599334902","restart","应归还","完成归还","back","source","experiments/p2/v1/orders.csv","33"],["P2","102632580309898","skew","应停止","按预期停止","fit","source","experiments/p2/v1/orders.csv","34"],["P2","116334559039100","skew","应停止","按预期停止","fit","source","experiments/p2/v1/orders.csv","35"],["P2","80027367038267","skew","应停止","按预期停止","fit","source","experiments/p2/v1/orders.csv","36"],["P2","70578665731762","skew","应停止","按预期停止","fit","source","experiments/p2/v1/orders.csv","37"],["P2","93810814373304","skew","应停止","按预期停止","fit","source","experiments/p2/v1/orders.csv","38"],["P2","94900710352040","skew","应停止","按预期停止","fit","source","experiments/p2/v1/orders.csv","39"],["P2","129860239311644","sealed","应停止","按预期停止","out","source","experiments/p2/v1/orders.csv","40"],["P2","135728713536420","sealed","应停止","按预期停止","out","source","experiments/p2/v1/orders.csv","41"],["P2","125435696666297","sealed","应停止","按预期停止","out","source","experiments/p2/v1/orders.csv","42"],["P2","83669139206315","sealed","应停止","按预期停止","out","source","experiments/p2/v1/orders.csv","43"],["P2","131267383179361","sealed","应停止","按预期停止","out","source","experiments/p2/v1/orders.csv","44"],["P2","93217683842646","sealed","应停止","按预期停止","out","source","experiments/p2/v1/orders.csv","45"],["P2","81094102680833","heavy","应停止","按预期停止","mass","station","experiments/p2/v1/orders.csv","46"],["P2","120487716055290","heavy","应停止","按预期停止","mass","station","experiments/p2/v1/orders.csv","47"],["P2","77756305982770","heavy","应停止","按预期停止","mass","station","experiments/p2/v1/orders.csv","48"],["P2","87359043898149","heavy","应停止","按预期停止","mass","station","experiments/p2/v1/orders.csv","49"],["P2","119730497181548","heavy","应停止","按预期停止","mass","station","experiments/p2/v1/orders.csv","50"],["P2","99538159541482","heavy","应停止","按预期停止","mass","station","experiments/p2/v1/orders.csv","51"],["P2","136330132376261","hard_seat","应停止","按预期停止","service","station","experiments/p2/v1/orders.csv","52"],["P2","133138366466450","hard_seat","应停止","按预期停止","service","station","experiments/p2/v1/orders.csv","53"],["P2","75363201903901","hard_seat","应停止","按预期停止","service","station","experiments/p2/v1/orders.csv","54"],["P2","104283679415298","hard_seat","应停止","按预期停止","service","station","experiments/p2/v1/orders.csv","55"],["P2","83352445310612","hard_seat","应停止","按预期停止","service","station","experiments/p2/v1/orders.csv","56"],["P2","107184554709881","hard_seat","应停止","按预期停止","service","station","experiments/p2/v1/orders.csv","57"],["P2","121142486299574","record_lost","应停止","按预期停止","service","station","experiments/p2/v1/orders.csv","58"],["P2","95593472411392","record_lost","应停止","按预期停止","service","station","experiments/p2/v1/orders.csv","59"],["P2","78402109126439","record_lost","应停止","按预期停止","service","station","experiments/p2/v1/orders.csv","60"],["P2","92015724844145","record_lost","应停止","按预期停止","service","station","experiments/p2/v1/orders.csv","61"],["P2","131492640210848","record_lost","应停止","按预期停止","service","station","experiments/p2/v1/orders.csv","62"],["P2","115816550754293","record_lost","应停止","按预期停止","service","station","experiments/p2/v1/orders.csv","63"],["P2","93337704853022","locked","应停止","按预期停止","service","station","experiments/p2/v1/orders.csv","64"],["P2","97549215151396","locked","应停止","按预期停止","service","station","experiments/p2/v1/orders.csv","65"],["P2","130917830077137","locked","应停止","按预期停止","service","station","experiments/p2/v1/orders.csv","66"],["P2","115078720172118","locked","应停止","按预期停止","service","station","experiments/p2/v1/orders.csv","67"],["P2","97341580983516","locked","应停止","按预期停止","service","station","experiments/p2/v1/orders.csv","68"],["P2","78695045001233","locked","应停止","按预期停止","service","station","experiments/p2/v1/orders.csv","69"],["P2","112782143826751","occupied","应停止","按预期停止","back","station","experiments/p2/v1/orders.csv","70"],["P2","134992449741544","occupied","应停止","按预期停止","back","station","experiments/p2/v1/orders.csv","71"],["P2","79960126224635","occupied","应停止","按预期停止","back","station","experiments/p2/v1/orders.csv","72"],["P2","126140061610683","occupied","应停止","按预期停止","back","station","experiments/p2/v1/orders.csv","73"],["P2","105766109129811","occupied","应停止","按预期停止","back","station","experiments/p2/v1/orders.csv","74"],["P2","95284867828301","occupied","应停止","按预期停止","back","station","experiments/p2/v1/orders.csv","75"]];
+const $=id=>document.getElementById(id);
+function show(){
+ const filtered=rows.filter(r=>(!$('phase').value||r[0]===$('phase').value)&&(!$('state').value||r[4]===$('state').value)&&r.slice(0,7).join(' ').toLowerCase().includes($('q').value.trim().toLowerCase()));
+ $('count').textContent=filtered.length+' 张';$('list').replaceChildren();
+ for(const r of filtered){
+ const tr=$('list').insertRow();
+ for(const i of [0,1,2,4,5])tr.insertCell().textContent=r[i];
+ const a=document.createElement('a');a.href='https://github.com/Kongdee1/labbench-HL/blob/f73d085/'+r[7]+'#L'+r[8];a.textContent='第 '+r[8]+' 行';tr.insertCell().append(a)
+ }}
+for(const k of ['phase','state','q'])$(k).oninput=show;
+show();
+function menu(visible){document.body.classList.toggle('off',!visible);$('toggle').setAttribute('aria-expanded',String(visible))}
+const narrow=matchMedia('(max-width:900px)');
+menu(!narrow.matches);$('toggle').onclick=()=>menu(document.body.classList.contains('off'));
+for(const btn of document.querySelectorAll('h2 button'))btn.onclick=()=>{const div=$(btn.getAttribute('aria-controls'));div.hidden=!div.hidden;btn.setAttribute('aria-expanded',String(!div.hidden))};
+for(const a of document.querySelectorAll('nav a'))a.onclick=()=>{const btn=$(a.hash.slice(1)).querySelector('button');if(btn.getAttribute('aria-expanded')==='false')btn.click();if(narrow.matches)menu(false)};
+</script></html>

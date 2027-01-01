@@ -1,0 +1,12 @@
+seed,scene,v1,v2,v1_s,v2_s,delta_s,contact_s,placed,opened,closed,v1_only_sealed,v2_only_sealed,differences,checks
+91700,normal,closed,closed,239.442,336.302,96.86,96.854,11,22,22,,,,
+91700,restart,closed,closed,240.662,337.522,96.86,96.854,11,22,22,,,,
+91700,cold,cold_unverified,cold_unverified,0.36,0.36,0.0,0.0,0,0,0,,,,
+91700,wrong_stock,vial_identity,vial_identity,3.19,22.182,18.992,18.992,4,4,0,,,,
+91700,missing_tip,tip_absent,tip_absent,89.856,153.056,63.2,63.2,11,12,7,,,,
+91700,wrong_tube,tube_identity,tube_identity,97.996,167.256,69.26,69.26,11,14,9,,,,
+91700,lid,seal,seal,104.936,187.402,82.466,82.906,11,17,15,P4,,,
+91700,no_permit,no_release,no_release,169.656,254.176,84.52,84.512,11,17,17,,,,
+91700,swap_lane,lane_identity,lane_identity,207.894,295.444,87.55,87.542,11,18,18,,,,
+91700,weak_control,gel_control,gel_control,219.014,315.876,96.862,96.854,11,22,22,,,,
+91700,wrong_ack,receipt,receipt,239.442,336.302,96.86,96.854,11,22,22,,,,

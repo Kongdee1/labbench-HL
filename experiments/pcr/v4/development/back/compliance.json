@@ -1,0 +1,74 @@
+[
+  {
+    "axis": "bend",
+    "variant": "back",
+    "force_N": 5,
+    "tip_mm": 0.011203337136759181,
+    "estimate_mm": 0.011203339482167451,
+    "residual_mm": 1.0587911840678754e-21,
+    "ok": true
+  },
+  {
+    "axis": "side",
+    "variant": "back",
+    "force_N": 5,
+    "tip_mm": 0.0112033371385249,
+    "estimate_mm": 0.011203339482167451,
+    "residual_mm": 2.414043899674756e-19,
+    "ok": true
+  },
+  {
+    "axis": "bend",
+    "variant": "back",
+    "force_N": 10,
+    "tip_mm": 0.02240666020814047,
+    "estimate_mm": 0.022406678964334903,
+    "residual_mm": 4.7645603283054394e-21,
+    "ok": true
+  },
+  {
+    "axis": "side",
+    "variant": "back",
+    "force_N": 10,
+    "tip_mm": 0.022406660215203322,
+    "estimate_mm": 0.022406678964334903,
+    "residual_mm": 1.5881867761018131e-21,
+    "ok": true
+  },
+  {
+    "axis": "bend",
+    "variant": "back",
+    "force_N": 20,
+    "tip_mm": 0.04481320790748958,
+    "estimate_mm": 0.044813357928669806,
+    "residual_mm": 2.4087499437544166e-19,
+    "ok": true
+  },
+  {
+    "axis": "side",
+    "variant": "back",
+    "force_N": 20,
+    "tip_mm": 0.04481320793574074,
+    "estimate_mm": 0.044813357928669806,
+    "residual_mm": 2.2816950016662715e-19,
+    "ok": true
+  },
+  {
+    "axis": "bend",
+    "variant": "back",
+    "force_N": 28,
+    "tip_mm": 0.06273828946457025,
+    "estimate_mm": 0.06273870110013773,
+    "residual_mm": 1.0482032722271967e-19,
+    "ok": true
+  },
+  {
+    "axis": "side",
+    "variant": "back",
+    "force_N": 28,
+    "tip_mm": 0.0627382895199419,
+    "estimate_mm": 0.06273870110013773,
+    "residual_mm": 2.414043899674756e-19,
+    "ok": true
+  }
+]

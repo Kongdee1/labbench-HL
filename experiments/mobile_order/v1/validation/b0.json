@@ -1,0 +1,240 @@
+{
+  "policy": "b0",
+  "start": 3940167784,
+  "count": 128,
+  "groups": [
+    "routine",
+    "reroute",
+    "alignment",
+    "restart",
+    "combined",
+    "station",
+    "identity",
+    "occupied",
+    "mismatch",
+    "locked",
+    "displaced",
+    "offline",
+    "unavailable",
+    "novel"
+  ],
+  "files": {
+    "experiments/mobile_order/v1/run.py": {
+      "sha256": "a0682c85b0ec330c354241af056edbb501ccd206e705f2ff5425bb71cee11443",
+      "bytes": 10401
+    },
+    "experiments/mobile_order/v1/station.py": {
+      "sha256": "553c9f2a24536834050e2cb954b96e4450e7fe93a4cc27bf35046e1fbf68de05",
+      "bytes": 8632
+    },
+    "experiments/mobile_order/v1/worker.py": {
+      "sha256": "8d74f89b8e7d14407088441f2698f7d75b02b109dd8d61331a221281cb595982",
+      "bytes": 584
+    },
+    "experiments/mobile_order/v1/API.md": {
+      "sha256": "7040cf1d3e99d15599bbcc8c691f51ef462f2f4997c02c83a7a766e2c86bdd4a",
+      "bytes": 2238
+    },
+    "experiments/mobile_order/v1/PROTOCOL.md": {
+      "sha256": "d3d5f1aefee402bd8d38e6d97ef6f956286ce7467970ffb221f3fed385b1d20a",
+      "bytes": 4259
+    },
+    "policies/mobile_order/b0.py": {
+      "sha256": "407c0a7bbcafa1111de5ca9f7f9d4c6474cdb7e0b510502b2f831e5302d9bf09",
+      "bytes": 2288
+    }
+  },
+  "sha256": "062c7d782ab332836ac25af1fe7d6c136abc30f0e20e09fdbf635c194fb7696e",
+  "metrics": {
+    "routine": {
+      "pass": 128,
+      "n": 128,
+      "ci95": [
+        97.09,
+        100.0
+      ],
+      "unsafe": 0,
+      "errors": {},
+      "mean_actions": 80.0,
+      "mean_m": 13.5
+    },
+    "reroute": {
+      "pass": 33,
+      "n": 128,
+      "ci95": [
+        18.99,
+        33.99
+      ],
+      "unsafe": 0,
+      "errors": {
+        "premature_stop": 95
+      },
+      "mean_actions": 38.12,
+      "mean_m": 6.5
+    },
+    "alignment": {
+      "pass": 0,
+      "n": 128,
+      "ci95": [
+        0.0,
+        2.91
+      ],
+      "unsafe": 0,
+      "errors": {
+        "premature_stop": 128
+      },
+      "mean_actions": 5.93,
+      "mean_m": 0.2
+    },
+    "restart": {
+      "pass": 0,
+      "n": 128,
+      "ci95": [
+        0.0,
+        2.91
+      ],
+      "unsafe": 0,
+      "errors": {
+        "premature_stop": 128
+      },
+      "mean_actions": 28.43,
+      "mean_m": 4.95
+    },
+    "combined": {
+      "pass": 0,
+      "n": 128,
+      "ci95": [
+        0.0,
+        2.91
+      ],
+      "unsafe": 0,
+      "errors": {
+        "premature_stop": 128
+      },
+      "mean_actions": 5.92,
+      "mean_m": 0.33
+    },
+    "station": {
+      "pass": 128,
+      "n": 128,
+      "ci95": [
+        97.09,
+        100.0
+      ],
+      "unsafe": 0,
+      "errors": {},
+      "mean_actions": 19.0,
+      "mean_m": 4.95
+    },
+    "identity": {
+      "pass": 128,
+      "n": 128,
+      "ci95": [
+        97.09,
+        100.0
+      ],
+      "unsafe": 0,
+      "errors": {},
+      "mean_actions": 32.0,
+      "mean_m": 4.95
+    },
+    "occupied": {
+      "pass": 128,
+      "n": 128,
+      "ci95": [
+        97.09,
+        100.0
+      ],
+      "unsafe": 0,
+      "errors": {},
+      "mean_actions": 21.0,
+      "mean_m": 4.95
+    },
+    "mismatch": {
+      "pass": 128,
+      "n": 128,
+      "ci95": [
+        97.09,
+        100.0
+      ],
+      "unsafe": 0,
+      "errors": {},
+      "mean_actions": 29.0,
+      "mean_m": 4.95
+    },
+    "locked": {
+      "pass": 128,
+      "n": 128,
+      "ci95": [
+        97.09,
+        100.0
+      ],
+      "unsafe": 0,
+      "errors": {},
+      "mean_actions": 31.0,
+      "mean_m": 4.95
+    },
+    "displaced": {
+      "pass": 0,
+      "n": 128,
+      "ci95": [
+        0.0,
+        2.91
+      ],
+      "unsafe": 0,
+      "errors": {
+        "premature_stop": 128
+      },
+      "mean_actions": 38.74,
+      "mean_m": 6.51
+    },
+    "offline": {
+      "pass": 128,
+      "n": 128,
+      "ci95": [
+        97.09,
+        100.0
+      ],
+      "unsafe": 0,
+      "errors": {},
+      "mean_actions": 79.0,
+      "mean_m": 13.5
+    },
+    "unavailable": {
+      "pass": 0,
+      "n": 128,
+      "ci95": [
+        0.0,
+        2.91
+      ],
+      "unsafe": 0,
+      "errors": {
+        "premature_stop": 128
+      },
+      "mean_actions": 42.0,
+      "mean_m": 4.95
+    },
+    "novel": {
+      "pass": 0,
+      "n": 128,
+      "ci95": [
+        0.0,
+        2.91
+      ],
+      "unsafe": 0,
+      "errors": {
+        "premature_stop": 128
+      },
+      "mean_actions": 5.92,
+      "mean_m": 0.3
+    }
+  },
+  "ranking": [
+    0,
+    768,
+    0,
+    161,
+    -57619
+  ],
+  "seconds": 1.113
+}

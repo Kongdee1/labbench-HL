@@ -1,0 +1,89 @@
+{
+  "start": {
+    "source": "71e47aa3025e7ca20342a05bc5aa110d8127e1ad",
+    "files": {
+      "pcr05_joint.py": "f081e81e7d6ba5239c7ff24b1daf0cbe63ccbb967337b61add60aad0d7cb6110",
+      "pcr05_recheck.py": "db2b881a4d6b691d6dabd2a506425047af57b20fa603e40c3853cb750e07f084",
+      "pcr05_review.py": "22a34120e3724fd4a875801300656cd91e4dc6b1a5d4fe74b5b60b77e4abc788"
+    },
+    "freeze": "1f9da2855b5f15e965c3e460dd5f4e8861abfd3edc089cb5acceb74f48e94154",
+    "seed": 9271904723
+  },
+  "summary": {
+    "design": {
+      "n": 30,
+      "motion": 30,
+      "yield_ok": 30,
+      "fatigue_ok": 30,
+      "joint": 30,
+      "max_MPa": 249.68085805216376
+    },
+    "extra": {
+      "fresh": {
+        "n": 30,
+        "motion": 30,
+        "yield_ok": 30,
+        "fatigue_ok": 30,
+        "joint": 30,
+        "max_MPa": 249.72646580450032
+      },
+      "limits": {
+        "n": 80,
+        "motion": 80,
+        "yield_ok": 80,
+        "fatigue_ok": 80,
+        "joint": 80,
+        "max_MPa": 259.75883990808416
+      },
+      "mixed": {
+        "n": 30,
+        "motion": 30,
+        "yield_ok": 30,
+        "fatigue_ok": 30,
+        "joint": 30,
+        "max_MPa": 254.91310835928326
+      }
+    },
+    "outages": 4,
+    "repeat_returns": 2,
+    "repeat_cycles": 48,
+    "job_max_MPa": 102.85344402301246,
+    "jobs": 33,
+    "closed": 6,
+    "held": 27,
+    "failed": 0,
+    "seconds": {
+      "v4_s": 383.225333,
+      "v5_s": 383.705333,
+      "delta_s": 0.48
+    },
+    "operations": 1471,
+    "reasons": {
+      "ok": 1468,
+      "obstruction": 3
+    },
+    "controls": 236,
+    "control_errors": 5,
+    "baseline": {
+      "ok": 30
+    },
+    "loads": {
+      "ok": 30
+    },
+    "fresh": {
+      "ok": 30
+    },
+    "new_trials": 30,
+    "new_joint": 30
+  },
+  "files": {
+    "comparison.csv": "0a31125726e56aad8b7a82f2083327ba694bf86eafd9cc5ca048a5bfe8785ec9",
+    "actions.csv": "b25c366ce5b12ddca4b2193604fea0bc9936d6ee11075197ad9dd7a262f27213",
+    "probes.csv": "936e29ce802a9c71daad6cbec5f4f19736542ed707dc5bfad9e3d295faa9fa0b",
+    "repeat.csv": "33b0da3d8a3e404a80341a88a85d08bfe97492bb8594b511192286737b98776d",
+    "independent.csv": "59271fb034a3ea8481457614c4fb94ec60252bc6dddbe72618d9781adacdf440",
+    "tracks.npz": "d465958bd3bf8a0347066e77e7ce0aea81ed6333f5198fced501e8e304f84c8e",
+    "trials.jsonl.gz": "bfb4aa3be0b6907e2529dd56649ed01f275432fde202469311128c9a35f65e96",
+    "probes.jsonl.gz": "ddbf772da8fccecd07bbdf3e8e2a89c20c3637970975c79a73608cfbb7336647"
+  }
+}

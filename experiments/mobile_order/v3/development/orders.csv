@@ -1,0 +1,11 @@
+seed,mode,item,holder,closed,stop,issues,seconds,images,moves,max_mm,tips,box
+79520,normal,B0430ee2f,S101,True,,,149.99,24,6,0.28363171773933066,2,T0000
+79520,wait,B0430ee2f,S101,True,,,150.29,24,6,0.28363171773933066,2,T0001
+79520,restart,B0430ee2f,S101,True,,,151.24,26,6,0.28363171773933066,2,T0002
+79520,shift,B0430ee2f,S101,True,,,150.07,24,6,0.28311075381539214,2,T0003
+79520,displaced,B0430ee2f,D303,False,localization,,112.5,18,4,0.28363171773933066,2,T0004
+79520,identity,B0430ee2f,S101,False,identity,,4.72,4,0,,0,
+79520,occluded,B0430ee2f,S101,False,unreadable,,5.92,9,0,,0,
+79520,timeout,B0430ee2f,D303,False,timeout,,112.04,17,4,0.28363171773933066,2,T0005
+79520,missing_tip,B0430ee2f,W202,False,out_of_stock,,57.13,10,2,0.2836317023085263,1,
+79520,full,B0430ee2f,W202,False,waste_full,,39.34,10,2,0.28363171773933066,0,

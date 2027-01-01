@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>三车共用通道与备用读数位 · LabBench-HL</title>
+    <link rel="stylesheet" href="../../../docs/capabilities/style.css" />
+    <link rel="stylesheet" href="lab.css" />
+  </head>
+  <body>
+    <button id="menu" aria-controls="rail" aria-label="切换目录">☰</button>
+    <aside id="rail">
+      <a class="logo" href="../../../README.md">LabBench-HL</a><small>整室仿真　/　调度与接触</small>
+      <nav>
+        <a href="#fleet">01　共用通道</a><a href="#queue">02　备用读数位</a
+        ><a href="#stock">03　腕部图像与耗材</a><a href="#meter">04　体积误差</a
+        ><a href="#sources">05　证据与复现</a>
+      </nav>
+      <button id="expand">收起全部</button>
+      <footer>
+        <a href="../v2/index.html">单车抓放与换头 ↗</a
+        ><a href="../../device_handoff/v2/README.md">H2 原对照 ↗</a
+        ><a href="../../../docs/architecture/mobile/index.html">整室规划 ↗</a>
+      </footer>
+    </aside>
+    <main>
+      <article>
+        <header>
+          <div class="kicker"><span>MO3　 /　 H3　　 数字空件实验</span><span>2027.01.01</span></div>
+          <h1>三台移动工作台如何让行？</h1>
+          <p id="lead">
+            三台车带着空件进出同一条通道。移动时收臂，按编码器反馈逐段放开车后空间。下方可查看同批工单遇到仪器故障时的去向。
+          </p>
+          <div id="failure" role="alert"></div>
+        </header>
+        <details open id="fleet">
+          <summary>共用通道里的交会与停车</summary>
+          <div class="bar">
+            <div class="group">
+              <select id="scene" aria-label="交通情形">
+                <option value="rounds">交错往返</option>
+                <option value="opposing">对向交会</option>
+                <option value="shared">同站排队</option>
+                <option value="pause">临时停车</option>
+                <option value="blocked">持续阻塞</option>
+              </select>
+              <select id="method" aria-label="放行方式">
+                <option value="1">按空间放行</option>
+                <option value="0">逐车放行</option>
+              </select>
+            </div>
+            <div id="views" class="group" aria-label="三维视角">
+              <button data-eye="all" aria-pressed="true">全室</button><button data-eye="top">俯视</button
+              ><button data-eye="follow">跟车</button><button data-eye="front">车载</button>
+            </div>
+          </div>
+          <div id="world">
+            <div id="stage" aria-label="三车收臂运输的三维记录，可拖动旋转和缩放"></div>
+            <div class="hud"><span id="clock">读取轨迹…</span><span id="clear"></span></div>
+            <div id="event"></div>
+          </div>
+          <div class="bar scrub">
+            <button id="play">播放</button
+            ><input type="range" id="seek" aria-label="回放时间" min="0" max="1" step="1" value="0" /><select
+              id="speed"
+              aria-label="倍速"
+            >
+              <option>1 ×</option>
+              <option selected>3 ×</option>
+              <option>6 ×</option>
+              <option>12 ×</option></select
+            ><button id="reset">复位</button>
+          </div>
+          <div id="units">
+            <button data-cart="0" aria-pressed="true">M01　<span></span></button
+            ><button data-cart="1">M02　<span></span></button
+            ><button data-cart="2">M03　<span></span></button>
+          </div>
+          <div class="bar sub">
+            <div class="group">
+              <button id="near">最小间距</button><button id="next">下一事件</button
+              ><label><input type="checkbox" id="boxes" checked />显示车体边界</label>
+            </div>
+            <span id="comparison"></span>
+          </div>
+          <p class="note">
+            点击车号选择跟随对象，拖动画面旋转。间距按收臂后的水平外接矩形计算。画面在留存帧间插值，判定使用每个
+            2 ms 物理步。停车发生在检查点，持续阻塞时保留占用。
+          </p>
+        </details>
+        <details open id="queue">
+          <summary>仪器失联后，哪些工单可以改派？</summary>
+          <p>
+            只有还没获得读数位的工单可以改派。已入场的原件留在隔离位，不能换机重发。选择同一批次，比较增加备用位前后的去向。
+          </p>
+          <div class="bar">
+            <div class="group">
+              <select id="group" aria-label="干预类型"></select
+              ><select id="batch" aria-label="工单批次"></select>
+            </div>
+            <select id="capacity" aria-label="备用位数量"></select>
+          </div>
+          <div id="timeline"></div>
+          <div class="bar sub">
+            <span class="note">浅灰表示准备，绿色表示归还后交权，斜纹表示隔离。时间单位为仿真拍。</span
+            ><button id="example">查看第二备用位接手</button>
+          </div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>物件</th>
+                  <th>模拟干预</th>
+                  <th>H2</th>
+                  <th>H3</th>
+                  <th>获得位置</th>
+                  <th>等待（拍）</th>
+                  <th>启动次数</th>
+                  <th>归还</th>
+                </tr>
+              </thead>
+              <tbody id="outcomes"></tbody>
+            </table>
+          </div>
+          <p id="out" aria-live="polite"></p>
+          <label>核对工单　<select id="identity" aria-label="工单号"></select></label>
+          <div id="receipt" class="note"></div>
+          <p class="note">
+            H3 以独立准备线共用逻辑 D01 读数服务。A、B、C
+            是各有占用记录的模拟进程。调度时钟与上方三车物理时间分开。未入场的工单保留原定挑战名，未计入恢复数。
+          </p>
+        </details>
+        <details open id="stock">
+          <summary>腕部读到了什么，枪头去了哪里？</summary>
+          <div class="bar">
+            <select id="mission" aria-label="单车工单"></select
+            ><select id="frame" aria-label="腕部原帧"></select>
+          </div>
+          <div class="vision">
+            <div>
+              <img
+                width="320"
+                height="240"
+                id="rgb"
+                alt="单车验证任务中腕部相机实际解码用的 MuJoCo 渲染原帧"
+              />
+              <div class="note" id="stamp"></div>
+            </div>
+            <div>
+              <h3 id="item"></h3>
+              <p id="status"></p>
+              <div id="tips"></div>
+              <p class="note" id="exchanges"></p>
+            </div>
+          </div>
+          <p class="note">
+            本节重放 MO3
+            单车接触验证，腕部图案为自定义标签。盒号和废弃位来自跨单台账，换整盒用模拟回执。缺货和满载使用独立故障工位。<a
+              href="../v2/index.html#room"
+              >查看 MO2 原抓放与换头三维轨迹 ↗</a
+            >
+          </p>
+        </details>
+        <details open id="meter">
+          <summary>校准后的体积误差有没有降低？</summary>
+          <div class="bar">
+            <select id="trial" aria-label="对照试验">
+              <option value="0">MO3 · 1,024 对</option>
+              <option value="1">MO3.1 · 4,096 对</option></select
+            ><select id="target" aria-label="目标体积"></select
+            ><select id="level" aria-label="滞留档">
+              <option value="">两档合计</option>
+              <option value="/1">常规滞留</option>
+              <option value="/2">滞留翻倍</option>
+            </select>
+          </div>
+          <div id="bars"></div>
+          <p class="note">
+            横条表示绝对误差的第 95 百分位（P95）。右端为 2 µL 容差线。所有控制器使用同一组独立校准曲线。
+          </p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>控制器</th>
+                  <th>通过</th>
+                  <th>均值（µL）</th>
+                  <th>P95（µL）</th>
+                  <th>最大值（µL）</th>
+                </tr>
+              </thead>
+              <tbody id="metrics"></tbody>
+            </table>
+          </div>
+          <p id="decision"></p>
+        </details>
+        <details open id="sources">
+          <summary>数据与复现范围</summary>
+          <p>
+            三维与原帧取自各自首个公开验证起点，调度部分含 H3
+            全部批次。仅在本地播放记录，不向设备发送指令。车轮与面板用于显示，底盘按两个平移轴仿真。空件、传动模型和部件规格均为暂用。
+          </p>
+          <p>
+            <a href="README.md">MO3 报告与复现</a>　<a href="../../device_handoff/v3/README.md">H3 调度报告</a
+            >　<a href="validation/lanes.csv">逐次间距</a>　<a href="validation/stock.csv">跨单耗材</a>　<a
+              href="validation/volumes.csv"
+              >体积配对</a
+            >　<a href="../v3_1/README.md">MO3.1 补充报告</a>　<a
+              href="../../device_handoff/v3/validation/orders.csv"
+              >逐单去向</a
+            >　<a href="THREE-LICENSE.txt">Three.js 许可</a>
+          </p>
+        </details>
+      </article>
+    </main>
+    <script src="records.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

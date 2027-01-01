@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>H1 八区色标实验 · 576 张仿真工单回放</title>
+    <link rel="stylesheet" href="../../../docs/capabilities/style.css" />
+    <link rel="stylesheet" href="replay.css" />
+  </head>
+  <body>
+    <button id="menu" aria-controls="rail" aria-label="切换目录">☰</button>
+    <aside id="rail">
+      <a class="logo" href="../../../README.md">LabBench-HL</a>
+      <small>设备交接实验　/　H1</small>
+      <nav>
+        <a href="#journey">01　整单回放</a>
+        <a href="#signal">02　八区读数</a>
+        <a href="#proof">03　交接凭证</a>
+        <a href="#compare">04　误差与回退</a>
+        <a href="#faults">05　异常与恢复</a>
+        <a href="#sources">06　范围与依据</a>
+      </nav>
+      <button id="expand">收起全部</button>
+      <footer>
+        <a href="validation/orders.csv" download>下载 576 张工单 ↓</a>
+        <a href="README.md">打开实验报告 ↗</a>
+        <a href="../../../docs/capabilities/index.html">查看 97 项能力 ↗</a>
+        <a href="../../../docs/architecture/mobile/index.html">交互式整室总图 ↗</a>
+      </footer>
+    </aside>
+    <main>
+      <article>
+        <header>
+          <div class="kicker">
+            <span>H1　 /　 C3 冻结验证　 ·　 纯数字仿真</span><span>2027.01.01</span>
+          </div>
+          <h1>从取件到八区色标复核</h1>
+          <p>
+            移动台从五层柜取出空件。工作台用虚拟交付量和色块分布生成数字图案，参考表与读数台同时测量。物件回到原格、原始读数入账后，工单才能关闭。
+          </p>
+          <div class="scoreline">
+            <div><strong>192 / 192</strong><span>常规单完成</span></div>
+            <div><strong>96 / 384</strong><span>挑战单恢复后完成</span></div>
+            <div><strong>288 / 384</strong><span>挑战单按预期停机</span></div>
+          </div>
+        </header>
+        <details id="journey" open>
+          <summary>这张工单走到哪一步？</summary>
+          <div class="pickers">
+            <label>工单场景<select id="profile"></select></label>
+            <label>公开起点<select id="seed"></select></label>
+            <div id="status" aria-live="polite"></div>
+          </div>
+          <div class="map" aria-label="点击工位跳至相应阶段">
+            <button data-goto="collect">
+              <svg viewBox="0 0 112 68" aria-hidden="true">
+                <path d="M24 62V5h64v57M20 62h72M24 15h64M24 26h64M24 37h64M24 48h64M45 5v57M66 5v57" />
+                <rect id="homeMark" x="48" y="7" width="15" height="6" fill="currentColor" stroke="none" />
+              </svg>
+              <span id="cabinet">原格</span>
+            </button>
+            <button data-goto="tooling">
+              <svg viewBox="0 0 112 68" aria-hidden="true">
+                <path
+                  d="M9 48h94v5H9zM15 53v9m82-9v9M22 48v-6h20v6M30 42l6-21 24-12 19 15M38 42l5-16 16-9 15 12M74 25v12m7-13v13M65 48V38h26v10M69 44h3m4 0h3m4 0h3"
+                />
+                <circle cx="40" cy="23" r="5" />
+                <circle cx="60" cy="13" r="4" />
+              </svg>
+              <span>工作台</span>
+            </button>
+            <button data-goto="measure">
+              <svg viewBox="0 0 112 68" aria-hidden="true">
+                <path
+                  d="M7 58h99M10 55V22h28v33zM15 27h18v12H15zM16 46h4m6 0h4M44 55V17l9-7h39l9 7v38zM44 17h57M49 44h47v7H49zM66 25h22v11H66zM53 25h5"
+                />
+                <circle cx="55" cy="34" r="2" />
+              </svg>
+              <span>R01 与 D01</span>
+            </button>
+            <button data-goto="return">
+              <svg viewBox="0 0 112 68" aria-hidden="true">
+                <path
+                  d="M15 49h76v7H15zM20 49V32h33v17M26 32v-6h21v6M32 37h9m-5 0v6M77 47V20M55 13h37M62 6l-8 7 8 7M62 49v-8h25v8"
+                />
+                <circle cx="27" cy="60" r="4" />
+                <circle cx="78" cy="60" r="4" />
+              </svg>
+              <span>归还原格</span>
+            </button>
+            <button data-goto="archive">
+              <svg viewBox="0 0 112 68" aria-hidden="true">
+                <path d="M33 60V7h32l14 14v39zM65 7v15h14M43 23h13m-13 8h24M43 43l8 8 17-15" />
+              </svg>
+              <span>结果入账</span>
+            </button>
+          </div>
+          <div class="frame" aria-live="polite">
+            <div class="note" id="position"></div>
+            <h3 id="action"></h3>
+            <div id="meaning"></div>
+          </div>
+          <div class="scrub">
+            <button id="back" aria-label="上一步">←</button>
+            <input type="range" min="0" step="1" id="step" aria-label="工单事件序号" />
+            <button id="forward" aria-label="下一步">→</button>
+            <button id="end">看结局</button>
+          </div>
+          <div class="row" id="phases"></div>
+          <p class="note" id="identity"></p>
+          <p class="note">
+            拖动滑块逐条查看检查与回执，点击工位或阶段可跳转。图为工单顺序示意。下方读数和凭证展示本单最终记录。
+          </p>
+        </details>
+        <details id="signal" open>
+          <summary>八个区域的误差怎样变化？</summary>
+          <p id="reading"></p>
+          <div id="chart">
+            <div id="legend" class="note">灰度绝对误差　　■ 直接读取　　<span>◆ 黑白参考修正后</span></div>
+            <div id="bars"></div>
+            <div class="scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>区域</th>
+                    <th>仿真真值</th>
+                    <th>D01 原读数</th>
+                    <th>修正后</th>
+                  </tr>
+                </thead>
+                <tbody id="tiles"></tbody>
+              </table>
+            </div>
+            <p class="note">
+              R01
+              同时测黑白参考。用各区原读数减去黑参考，再除以白、黑参考之差。仅评估程序能看到此处的图案真值。每张图的条长按本单最大误差缩放。
+            </p>
+          </div>
+        </details>
+        <details id="proof" open>
+          <summary>原件与结果是否分别确认？</summary>
+          <dl id="ledger"></dl>
+          <div id="files"></div>
+          <p class="note">每次启动、查询与放行都有单独记录。若遇同键异文，两份内容会一起保留，等待复核。</p>
+        </details>
+        <details id="compare" open>
+          <summary>哪些情况下修正反而增大了误差？</summary>
+          <p>
+            192 张常规单的平均绝对误差从 0.03121 降至 0.00120。8 个组合的平均值均下降，仍有 4
+            张单的原读数更接近真值。点击下列工单查看逐区数据。
+          </p>
+          <div id="losses" class="row"></div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>目标与滞留档</th>
+                  <th>直接读取</th>
+                  <th>参考修正</th>
+                  <th>回退数 / 24</th>
+                  <th>体积 P95 (µL)</th>
+                </tr>
+              </thead>
+              <tbody id="profiles"></tbody>
+            </table>
+          </div>
+          <p class="note">
+            每单先平均八区绝对误差，随后按工单等权平均。体积 P95 是虚拟体积绝对误差的第 95
+            百分位。挑战单单列。
+          </p>
+        </details>
+        <details id="faults" open>
+          <summary>哪些异常能恢复，哪些需要停机？</summary>
+          <p>
+            每种异常使用同一组 24
+            个公开起点。点击场景名称，查看当前起点的对应工单。停机单通过验收表示停在指定位置且没有越权动作。
+          </p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>场景</th>
+                  <th>预期终点</th>
+                  <th>已启动</th>
+                  <th>已归还</th>
+                  <th>已结单</th>
+                  <th>符合预期</th>
+                </tr>
+              </thead>
+              <tbody id="incidents"></tbody>
+            </table>
+          </div>
+        </details>
+        <details id="sources" open>
+          <summary>怎样复查结果？</summary>
+          <p>
+            本页只读取公开验证记录。模型使用共享漂移与独立噪声，没有真实样品、实体仪器或外部上传。结果只适用于这套数字模型。
+          </p>
+          <p>
+            <a href="PROTOCOL.md">实验约定 PROTOCOL.md</a>　<a href="validation/report.json"
+              >验证汇总 report.json</a
+            >　<a href="validation/orders.csv">逐单记录 orders.csv</a>　<a
+              href="validation/records.jsonl.gz"
+              >所有事件 records.jsonl.gz</a
+            >　<a href="validation/examples.jsonl.gz">首组完整轨迹 examples.jsonl.gz</a>　<a
+              href="../../../docs/capabilities/actions.csv"
+              >能力表 actions.csv</a
+            >　<a href="README.md">复现命令 README.md</a>
+          </p>
+        </details>
+      </article>
+    </main>
+    <script src="replay-data.js"></script>
+    <script src="replay.js"></script>
+  </body>
+</html>

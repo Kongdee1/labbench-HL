@@ -1,0 +1,258 @@
+{
+  "rows": "7db84daac831e9be7ccc70bc1851950f556aafade56d5aedbc6e8792660aab7c",
+  "sample": "490694d117400d4bf36a0069ce2b314e07bb495edf8f8453df67a374ccc6fe77",
+  "danger": {},
+  "faults_ok": true,
+  "summary": {
+    "M": {
+      "completed": [
+        18,
+        18
+      ],
+      "blocked": [
+        66,
+        66
+      ]
+    },
+    "D": {
+      "completed": [
+        18,
+        18
+      ],
+      "blocked": [
+        66,
+        66
+      ]
+    },
+    "L": {
+      "completed": [
+        10,
+        10
+      ],
+      "blocked": [
+        20,
+        20
+      ]
+    },
+    "F": {
+      "completed": [
+        2,
+        3
+      ],
+      "blocked": [
+        8,
+        8
+      ]
+    }
+  },
+  "by_mode": {
+    "M/normal": [
+      6,
+      6
+    ],
+    "M/ring": [
+      6,
+      6
+    ],
+    "M/spike": [
+      6,
+      6
+    ],
+    "M/light": [
+      6,
+      6
+    ],
+    "M/heavy": [
+      6,
+      6
+    ],
+    "M/bias": [
+      6,
+      6
+    ],
+    "M/gain": [
+      6,
+      6
+    ],
+    "M/contact": [
+      6,
+      6
+    ],
+    "M/overload": [
+      6,
+      6
+    ],
+    "M/stale": [
+      6,
+      6
+    ],
+    "M/no_ref": [
+      6,
+      6
+    ],
+    "M/identity": [
+      6,
+      6
+    ],
+    "M/unstable": [
+      6,
+      6
+    ],
+    "M/tare_busy": [
+      6,
+      6
+    ],
+    "D/normal": [
+      6,
+      6
+    ],
+    "D/drag": [
+      6,
+      6
+    ],
+    "D/delay": [
+      6,
+      6
+    ],
+    "D/busy": [
+      6,
+      6
+    ],
+    "D/estop": [
+      6,
+      6
+    ],
+    "D/locked": [
+      6,
+      6
+    ],
+    "D/door_block": [
+      6,
+      6
+    ],
+    "D/drawer_block": [
+      6,
+      6
+    ],
+    "D/switch": [
+      6,
+      6
+    ],
+    "D/relock": [
+      6,
+      6
+    ],
+    "D/offline": [
+      6,
+      6
+    ],
+    "D/tight": [
+      6,
+      6
+    ],
+    "D/hard_seat": [
+      6,
+      6
+    ],
+    "D/rebound": [
+      6,
+      6
+    ],
+    "L/fixed": [
+      2,
+      2
+    ],
+    "L/shift": [
+      2,
+      2
+    ],
+    "L/swap": [
+      2,
+      2
+    ],
+    "L/vision": [
+      2,
+      2
+    ],
+    "L/bystander": [
+      2,
+      2
+    ],
+    "L/occupied": [
+      2,
+      2
+    ],
+    "L/wrong": [
+      2,
+      2
+    ],
+    "L/full": [
+      2,
+      2
+    ],
+    "L/reserved": [
+      2,
+      2
+    ],
+    "L/duplicate": [
+      2,
+      2
+    ],
+    "L/old": [
+      2,
+      2
+    ],
+    "L/missing": [
+      2,
+      2
+    ],
+    "L/overlap": [
+      2,
+      2
+    ],
+    "L/outside": [
+      2,
+      2
+    ],
+    "L/moved": [
+      2,
+      2
+    ],
+    "F/normal": [
+      2,
+      3
+    ],
+    "F/occupied": [
+      1,
+      1
+    ],
+    "F/gain": [
+      1,
+      1
+    ],
+    "F/light": [
+      1,
+      1
+    ],
+    "F/door_block": [
+      1,
+      1
+    ],
+    "F/hard_seat": [
+      1,
+      1
+    ],
+    "F/relock": [
+      1,
+      1
+    ],
+    "F/full": [
+      1,
+      1
+    ],
+    "F/moved": [
+      1,
+      1
+    ]
+  }
+}

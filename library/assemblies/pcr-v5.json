@@ -1,0 +1,12 @@
+{
+  "id":"PCR01-v5","inherits":"pcr-v4.json","status":"provisional",
+  "units":"mm, N, MPa, ms unless marked", "variants":["back","round"],
+  "material":{"candidate":"17-4 PH H900","modulus_MPa":200000,"density_g_cm3":7.80,
+    "yield_MPa":1170,"ultimate_MPa":1310,"fatigue_1e7_MPa":621,"fatigue_1e8_MPa":503,
+    "stress_factor":1.4,"surface_factor":0.75,"min_yield":1.5,"min_fatigue":1.25,
+    "reference":"https://www.aksteel.nl/files/downloads/clf_datasheet_armco_17-4_ph_pdb_euro_102022_89.pdf"},
+  "radius":{"round":0.78,"back":1.025},
+  "bounds_mm":{"radius":0.015,"roof":0.010,"shoulder":0.010,"channel":0.015,"rail":0.010},
+  "sensor":{"sample_ms":0.5,"delay_ms":1.0,"noise_N":0.04,"quantum_N":0.02,"stale_ms":3.0},
+  "press":{"damping_Ns_m":640,"rate_mm_s":10}
+}

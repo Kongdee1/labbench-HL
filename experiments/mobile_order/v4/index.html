@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>MO4 · 三车与双读数位整室联调 | LabBench-HL</title>
+    <link rel="stylesheet" href="../../../docs/capabilities/style.css" />
+    <link rel="stylesheet" href="lab.css" />
+  </head>
+  <body>
+    <button id="menu" aria-controls="rail" aria-label="切换目录">☰</button>
+    <aside id="rail">
+      <a class="logo" href="../../../README.md">LabBench-HL</a><small>整室仿真　/　MO4</small>
+      <nav>
+        <a href="#room">01　整室时钟</a>
+        <a href="#handoff">02　腕部图像与交接</a>
+        <a href="#orders">03　工单与占用</a>
+        <a href="#survey">04　干涉与暂用件</a>
+        <a href="#compare">05　同工单对照</a>
+        <a href="#sources">06　试验记录</a>
+      </nav>
+      <button id="expand">收起全部</button>
+      <footer>
+        <a href="README.md">MO4 试验报告 ↗</a><a href="../v3/README.md">MO3 运输对照 ↗</a
+        ><a href="../../device_handoff/v3/README.md">H3 仪器调度 ↗</a>
+      </footer>
+    </aside>
+    <main>
+      <article>
+        <header>
+          <div class="kicker"><span>MO4　 /　 连续接触仿真</span><span>2027.01.01　 ·　 数字空件</span></div>
+          <h1>三车交接与工单恢复</h1>
+          <p>每 2 ms 同步三车、机械臂和读数位。先看三臂展开，再跟踪换盒与故障撤离。规格暂用。</p>
+          <div id="failure" role="alert"></div>
+        </header>
+        <details id="room" open>
+          <summary>整室时钟<span id="record"></span></summary>
+          <div class="bar">
+            <select id="scene" aria-label="仿真场景"></select>
+            <div class="group" id="views">
+              <button data-eye="all" aria-pressed="true">全室</button><button data-eye="top">俯视</button
+              ><button data-eye="follow">跟车</button><button data-eye="tool">夹指</button
+              ><button data-eye="front">车载</button><button data-eye="wrist">腕部</button>
+              <select id="cart" aria-label="跟随车辆">
+                <option value="0">M01</option>
+                <option value="1">M02</option>
+                <option value="2">M03</option>
+              </select>
+            </div>
+          </div>
+          <div id="world">
+            <div id="stage" aria-label="三台移动工作台和四个站口的实测仿真轨迹，可拖动旋转和缩放"></div>
+            <div class="hud"><span id="clock">加载轨迹…</span><span id="clear"></span></div>
+            <div id="event" aria-live="off"></div>
+          </div>
+          <div class="bar scrub">
+            <button id="play">播放</button><button id="prev" aria-label="上一事件">‹</button>
+            <input id="seek" type="range" min="0" max="1" step="1" value="0" aria-label="仿真时间" />
+            <button id="next" aria-label="下一事件">›</button>
+            <select id="speed" aria-label="播放速度">
+              <option value=".25">¼ ×</option>
+              <option value="1">1 ×</option>
+              <option value="3">3 ×</option>
+              <option selected value="6">6 ×</option>
+              <option value="12">12 ×</option>
+            </select>
+            <label><input type="checkbox" id="bounds" checked /> 包络</label>
+          </div>
+          <div id="telemetry">
+            <div><span>M01</span><b id="m0"></b></div>
+            <div><span>M02</span><b id="m1"></b></div>
+            <div><span>M03</span><b id="m2"></b></div>
+            <div><span>主位 A</span><b id="a"></b></div>
+            <div><span>备用 B</span><b id="b"></b></div>
+          </div>
+          <div class="bar" id="jumpbar"></div>
+          <p class="note" id="description"></p>
+          <div class="bar" id="lab">
+            <div class="group">
+              <label for="seed">到达扰动种子</label
+              ><input id="seed" type="number" value="81923" min="0" max="999999999" step="1" /><button
+                id="run"
+              >
+                重新仿真</button
+              ><button id="restore" hidden>回到验证记录</button>
+            </div>
+            <small id="live" role="status"></small>
+          </div>
+        </details>
+        <details open id="handoff">
+          <summary>腕部相机看到了哪只盒子？</summary>
+          <p class="note" id="scandesc"></p>
+          <div id="photos"></div>
+          <div id="kit"></div>
+        </details>
+        <details open id="orders">
+          <summary>工单、仪器与凭证</summary>
+          <p class="note" id="summary"></p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>工单 / 空件</th>
+                  <th>车辆</th>
+                  <th>位</th>
+                  <th>H3</th>
+                  <th>本次终态</th>
+                  <th>启动</th>
+                  <th>运行号</th>
+                  <th>回执</th>
+                </tr>
+              </thead>
+              <tbody id="jobs"></tbody>
+            </table>
+          </div>
+          <div class="bar">
+            <h3>逐步复查</h3>
+            <label for="scope"
+              >筛选事件　<select id="scope">
+                <option value="all">全部</option>
+                <option value="device">仪器与工单</option>
+                <option value="box">整盒交接</option>
+                <option value="0">M01</option>
+                <option value="1">M02</option>
+                <option value="2">M03</option>
+              </select></label
+            >
+          </div>
+          <div id="log" tabindex="0" aria-label="按时间排序的事件，选择可跳转"></div>
+          <p class="note">
+            右上角显示当前帧的车间包络距离，车号旁标注伸臂行程。红色表示故障或拦截。选择记录回到对应时刻，位置按
+            40 ms 采样并加存事件帧。图中的轮胎、滑套与指示灯用于辨认部件。
+          </p>
+        </details>
+        <details open id="survey">
+          <summary>哪些布局会发生机械干涉？</summary>
+          <p>将相邻两臂伸到同一深度，横向推至相向行程端点。选择中心距检查静态间隙。负值表示外形已经相交。</p>
+          <div class="bar">
+            <label>工位中心距　<select id="pitch" aria-label="工位中心距"></select></label
+            ><strong id="verdict"></strong>
+          </div>
+          <svg
+            id="section"
+            viewBox="0 0 720 182"
+            role="img"
+            aria-label="按选定中心距绘制的两车极限对伸俯视图，横梁和腕体按实际宽度显示"
+          ></svg>
+          <p id="gap" class="note"></p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>待核部件</th>
+                  <th>发现的冲突</th>
+                  <th>本轮暂用处理</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>支承横梁</td>
+                  <td>旧梁与臂重叠 7 mm</td>
+                  <td>抬高 31 mm，留 24 mm</td>
+                </tr>
+                <tr>
+                  <td>夹爪与整盒</td>
+                  <td>127.76 mm 长边超过候选行程 110 mm</td>
+                  <td>改夹 52 mm 凸台</td>
+                </tr>
+                <tr>
+                  <td>伸臂与立柱</td>
+                  <td>横移 −280 mm 后收会碰柱</td>
+                  <td>限制横移至 0–180 mm</td>
+                </tr>
+                <tr>
+                  <td>纵向伸臂</td>
+                  <td>750 mm 超出 700 mm 行程</td>
+                  <td>口位深 635 mm</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">
+            这是独立极限姿态检查。整室运行时保持 1,700 mm 间距。装配公差、线缆、满盒偏载和救援拖车尚待验证。<a
+              href="../../../library/review-mobile-v4.json"
+              >查看七项暂用件记录</a
+            >
+          </p>
+        </details>
+        <details id="compare" open>
+          <summary>同工单对照得到什么结果？</summary>
+          <p id="baseline"></p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>任务</th>
+                  <th>原基线</th>
+                  <th>MO4</th>
+                  <th>统计范围</th>
+                </tr>
+              </thead>
+              <tbody id="results"></tbody>
+            </table>
+          </div>
+          <p class="note">
+            H3 保留原调度拍。物理秒从准备线交接开始，不能据此计算相对 H3 的提速。停机与未入场均不计入结单。
+          </p>
+          <h3>整室双单试验</h3>
+          <p class="note" id="roomStats"></p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>情形</th>
+                  <th>结单</th>
+                  <th>三臂重叠</th>
+                  <th>故障至清场</th>
+                  <th>故障至收盒</th>
+                  <th>总时长</th>
+                </tr>
+              </thead>
+              <tbody id="cohorts"></tbody>
+            </table>
+          </div>
+          <p class="note">
+            时长单位为仿真秒，按情形取均值。收盒指后车确认盒子落稳并收臂。短时间停机不代表效率更高。
+          </p>
+        </details>
+        <details id="sources" open>
+          <summary>试验记录与复现</summary>
+          <p class="links">
+            <a href="README.md">试验说明与边界</a><a href="PROTOCOL.md">预登记</a
+            ><a href="freeze.json">冻结清单</a><a href="validation/report.json">统计报告</a
+            ><a href="validation/comparisons.csv">逐组对照</a><a href="validation/orders.csv">逐单凭证</a
+            ><a href="validation/runs.jsonl.gz">事件流</a><a href="validation/clearance.json">间距检查</a
+            ><a href="../../../library/assemblies/mobile-v4.json">暂用规格</a>
+          </p>
+          <p class="note">
+            本页可直接离线打开。需要改动到达时刻并重新计算时，在仓库根目录执行
+            <code>.venv/bin/python -m scripts.mo4_live</code
+            >，再访问终端给出的回环地址。本机试跑不会写入冻结结果。
+          </p>
+          <p id="digest" class="note"></p>
+        </details>
+      </article>
+    </main>
+    <script src="records.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

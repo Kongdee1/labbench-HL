@@ -1,0 +1,56 @@
+{
+  "assembly": "assemblies/pcr-v3.json",
+  "status": "provisional",
+  "date": "2027-01-01",
+  "inherits": "review-pcr-v2.json",
+  "review": [
+    {
+      "id": "PCR01-14",
+      "type": "冲突",
+      "name": "密排与竖直进给空间",
+      "detail": "EP 的 16 mm 列距及薄壁管的 10 mm 列距均使指尖与邻管发生干涉。两轴同时收紧还会出现初始重叠。18.5 × 18 mm 与 12 × 11.5 mm 仅勉强留出模型所需空间，最小名义间隙分别为 1.80 和 1.29 mm。未核实标准孔板与盒盖。",
+      "source": "../experiments/pcr/v3/validation/slots.csv",
+      "evidence": "../experiments/pcr/v3/validation/probes.csv"
+    },
+    {
+      "id": "PCR01-15",
+      "type": "冲突",
+      "name": "旧撬片、v2 黄球和新凸起不能混用",
+      "detail": "早期单片为 4 mm 厚、端部 R2 mm。v2 是独立的缩放球头探针。v3 为夹爪上半径 0.78 mm 的固定圆棱，配合相同掌体。旧 STEP、安装孔和材料不能套用。指关节间距 3.6 至 22 mm，不覆盖车端大开口。",
+      "source": "../experiments/contact/v5/README.md",
+      "evidence": "../experiments/pcr/v3/model.py"
+    },
+    {
+      "id": "PCR01-16",
+      "type": "冲突",
+      "name": "高载荷下扣合与夹座反力",
+      "detail": "五对载荷有三对无法完成循环。13 / 67 N 组扣不实，17 / 45 和 20 / 60 N 组开盖时夹座超过 35 N。3 N 指端、30 N 撬片是不同部件的仿真停机界限。v2 的 3 N 探针不能继承后者。薄壁管缺实测，盖耳与盖心测点不能混用。",
+      "source": "../experiments/contact/v6/parameters.json",
+      "evidence": "../experiments/pcr/v3/validation/probes.csv"
+    },
+    {
+      "id": "PCR01-17",
+      "type": "冲突",
+      "name": "圆棱抗弯和工具复用",
+      "detail": "原圆棱简化弯曲估算约 400 MPa。根部居中加厚的包围盒侵入拉环和面板范围。候选背筋沿 X 从 23 延伸至 26 mm，宽高均为 3 mm，中心上移 1.25 mm。理想截面估算约 280 MPa，过渡圆角、弹性变形、卫生死角和疲劳待核。未指定材料或许用应力。",
+      "source": "../experiments/pcr/v3/rib-review.json",
+      "evidence": "../scripts/pcr03_back.py"
+    },
+    {
+      "id": "PCR01-18",
+      "type": "待核",
+      "name": "管套留轨及抗拔锁止",
+      "detail": "套与管可分离，管身仍带暂用定位肩。套沿 22 mm 导轨进退。落座后用理想约束代替锁止件。完全脱轨装卸、原厂无肩管、抗拔机构和整盒运输需另行验证。",
+      "source": "../experiments/pcr/v3/model.py",
+      "evidence": "../experiments/pcr/v3/cell.py"
+    },
+    {
+      "id": "PCR01-19",
+      "type": "待核",
+      "name": "腕部换向和通用工装",
+      "detail": "上抓与下抓分两次装配。旋盖依赖方盖和外部转座。提拉环未测撕裂，机盖未测锁扣与联锁，模拟按键和面板未测误识、触控电气响应及表面损伤。无实机许可。",
+      "source": "../experiments/pcr/v3/utility.py",
+      "evidence": "../experiments/pcr/v3/validation/utility.csv"
+    }
+  ]
+}

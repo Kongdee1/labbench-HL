@@ -1,0 +1,32 @@
+{
+  "phase": "development",
+  "source": "6e35b009fb6022ddbd501146b20796e35cd53325",
+  "start": 61000,
+  "count": 4,
+  "python": "3.13.5",
+  "sqlite": "3.50.2",
+  "policy": "22d5a15f21d260359591022f7f96eeafc9b83752e48f76df9d54c7c9a49f39aa",
+  "files": {
+    "orders.csv": "078793bd86319a8f4b6f49ba0669e28f3dd4bf111511c557dc85e8bfd145ffab",
+    "profiles.csv": "1b79363854f90fa11c974259575e915c2e61e76e321760d3e80d1ae35c009380",
+    "challenges.csv": "a864f9f364e247223a7f63c5a1bfc73f7f7a6033f4aaa3459d558533ebe29bd0",
+    "records.jsonl.gz": "2e5c2c97f0002aebc8ff2f30414b6823089d10e5b962619475f4b15d35f58a14",
+    "examples.jsonl.gz": "d611a6de7ff6faf73817f0b5d15f7da4b507cde86a00a7d7de6a705ef5611ece"
+  },
+  "regular": {
+    "scheduled": 32,
+    "paired": 32,
+    "raw_mae": 0.040106590913645226,
+    "corrected_mae": 0.0013581898929406883,
+    "worse": 0,
+    "p95_ul": 0.5427873300183137
+  },
+  "regular_ok": 32,
+  "challenges": 64,
+  "challenge_ok": 64,
+  "recovered": 16,
+  "coverage": 97,
+  "engineering": true,
+  "optics": true,
+  "failures": []
+}
