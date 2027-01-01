@@ -5,9 +5,11 @@ import pytest
 from experiments.chemistry.ch1.adaptive import HeuristicV2, fit_endpoint
 from experiments.chemistry.ch1.baseline import Stop, titrate
 from experiments.chemistry.ch1.careful import careful, response_time, run_replicated
+from experiments.chemistry.ch1.check_v4 import METHODS
 from experiments.chemistry.ch1.compare import RULES
 from experiments.chemistry.ch1.order import FAULTS, run
 from experiments.chemistry.ch1.plant import Cup, equilibrium_ph
+from experiments.chemistry.ch1.quick import quick_step_test
 from experiments.chemistry.ch1.stress import V2
 
 
@@ -113,3 +115,17 @@ def test_replicated_order_corrects_acid_water_only_with_a_blank():
     assert run_replicated(1000, method, water_acid_mmol=0.01)["correct"]
     ignored = run_replicated(1000, method, water_acid_mmol=0.01, subtract_blank=False)
     assert ignored["reason"] == "control_failed"
+
+
+def test_v4_fixes_the_recorded_v3_halt():
+    assert run(1525134744, method=METHODS["v3"])["reason"] == "curve_too_short"
+    assert run(1525134744, method=METHODS["v4"])["correct"]
+
+
+def test_quick_step_test_falls_back_for_a_slow_probe():
+    fast = Cup(random.Random(2), "acetic", 0.5, 0.1)
+    slow = Cup(random.Random(2), "acetic", 0.5, 0.1, probe_lag=6.0)
+    assert quick_step_test(fast) == pytest.approx(fast._tau_probe, rel=0.1)
+    assert fast._clock == 40
+    assert quick_step_test(slow) == pytest.approx(slow._tau_probe, rel=0.1)
+    assert slow._clock == 160

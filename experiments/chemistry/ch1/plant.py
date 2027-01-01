@@ -123,6 +123,8 @@ class Cup:
                   + error + self._rng.gauss(0, 0.005)) for t in range(seconds + 1)]
         for _ in range(seconds // 60):
             self.wait(60)
+        if seconds % 60:
+            self.wait(seconds % 60)
         self._probe = trace[-1][1] - error
         return trace
 

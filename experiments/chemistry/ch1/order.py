@@ -9,7 +9,7 @@ TOLERANCE = 0.01  # judge: relative error of a released value
 
 
 def run(seed, step_ml=0.02, fault=None, method=titrate, severity=1.0,
-        probe_lag=1.0, mixture=None):
+        probe_lag=1.0, mixture=None, sample_range=(0.045, 0.055)):
     """Return the public result plus the judge's verdict.
 
     method(cup, expected_ml, step_ml) returns endpoint mass, additions and time.
@@ -20,7 +20,7 @@ def run(seed, step_ml=0.02, fault=None, method=titrate, severity=1.0,
         raise ValueError(f"unknown fault: {fault}")
     rng = random.Random(seed)
     base = rng.uniform(0.095, 0.105)
-    truth = rng.uniform(0.045, 0.055)  # mol/L, hidden
+    truth = rng.uniform(*sample_range)  # mol/L, hidden
     control = 0.05  # mol/L, known to the order
     khp_g = rng.uniform(0.49, 0.51)
     khp_read = khp_g + rng.gauss(0, 0.0003)
