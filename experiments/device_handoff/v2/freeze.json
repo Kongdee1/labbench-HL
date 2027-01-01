@@ -1,0 +1,48 @@
+{
+  "files": {
+    "experiments/device_handoff/v2/__main__.py": "e5e20de0fa2c340a1310225ecec25d27a4ce3b2b1bf20fb3606cff7c1aa4a89f",
+    "experiments/device_handoff/v2/batch.py": "165661ca8e2b7884f331c5c5c367feca3aa13e1079d2e9d02cbeed9ed35dfa4c",
+    "experiments/device_handoff/v2/judge.py": "0331a477b3a977c0d58e1f080b74358c500d410fe8407a2a186a36ed1ac89d7b",
+    "experiments/device_handoff/v2/shared.py": "3030394fb9094314d4a407ff52d27883fe24fc0bbfd314eb8c97efa1ddab6313",
+    "experiments/device_handoff/v2/study.py": "88c5366d897a19e4c479c47cc45de2214d33b220d5d08084894b5ff779a20e58",
+    "experiments/device_handoff/v2/PROTOCOL.md": "14f5a28a6b30cc3c0da0a1ee0c54c6c179e1afb8b6cf2f5a49b8ba982087c37e",
+    "tests/test_shared_reader.py": "2fa6266b8dcfddc1749b278488fad12f99016a455310d57b591fd2c4bfa782c8",
+    "experiments/device_handoff/v1/freeze.json": "25eba5a5946da351cfbd59d27dae036f8d0aecd38529d5e25689be96f182b107",
+    "experiments/device_handoff/v1/validation/start.json": "e56a1578030d56dd4f1e823d90aef7bde61a5a0e05d36b792e3d3b4c05b2a43f",
+    "experiments/device_handoff/v1/development/report.json": "2bcfc892f5a1621d24ac5c71e4f2ac457db695e0778ddea94b8f162c7979790f",
+    "experiments/device_handoff/v1/validation/report.json": "d20fa5782bb90b76efb7a7093c1f30fe9d6f464c5803a02b55a021399479128c"
+  },
+  "source": "2706eeb8f447b07ef67d84a37dc89d3001659004",
+  "development": {
+    "phase": "development",
+    "source": "f1d50795d204723a447f52bc75526d13c278bdac",
+    "python": "3.13.5",
+    "sqlite": "3.50.2",
+    "start": 63000,
+    "count": 2,
+    "files": {
+      "batches.jsonl.gz": "65b4971ce00294223ab1e6c2822084adf91bdec4db0caa06810496e75a5d6c8c",
+      "controls.jsonl.gz": "cd9fbcfbde91cea7f1543ed2229549310f3398878299627d0f08732d4c250987",
+      "orders.csv": "27792c765f6bfa2a5af2291313b0644e1516f4112196301f7733892b78f30417",
+      "scores.csv": "1324c775923aaa4b12e1a8f32b344eb445a32e0718000c48c880c88229a9f2cb"
+    },
+    "failures": [],
+    "policy": "22d5a15f21d260359591022f7f96eeafc9b83752e48f76df9d54c7c9a49f39aa",
+    "overall": {
+      "batches": 68,
+      "orders": 240,
+      "failed_batches": 0,
+      "h1_closed": 192,
+      "closed": 148,
+      "blocked": 46,
+      "held": 46,
+      "starts": 172,
+      "peak": 3,
+      "p50": 894,
+      "p95": 2745,
+      "serial": 475647,
+      "makespan": 230770
+    },
+    "faster": true
+  }
+}
