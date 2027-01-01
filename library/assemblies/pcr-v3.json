@@ -1,0 +1,20 @@
+{
+  "id": "PCR01-v3",
+  "status": "provisional",
+  "units": "mm, N, degrees except named SI fields",
+  "inherits": "pcr-v2.json",
+  "head": {
+    "jaw_half_range": [1.8, 11.0], "finger_thickness": 1.05, "toe_in": 0.65,
+    "toe_thickness": 0.6, "width_y": 2.8, "nose_radius": 0.78,
+    "nose_x": 33.0, "nose_z": 11.0, "stem_x": 21.0, "nose_end": 35.0,
+    "jaw_stop": 3, "nose_stop": 30, "wrist_stop": 34
+  },
+  "rack": {
+    "ep15":{"rows":4, "columns":6, "pitch":[18.5,18.0], "tight":[16,16], "narrow":[16,18]},
+    "pcr200":{"rows":8, "columns":12, "pitch":[12.0,11.5], "tight":[9,9], "narrow":[10,11.5]}
+  },
+  "dock": {"y":105.0, "stroke":22.0, "handle":24.0, "datum":-4.2, "max_reaction":35},
+  "loads": {"basis":"contact/v6 graph estimates; sensitivity only", "nominal":[9,27],
+    "pairs":[[13,67],[7,14],[20,60],[17,45],[9,27]], "release_deg":1.6, "close_deg":3.0},
+  "limits":{"xy":0.35,"tilt":2.0,"lift":25,"grip":0.02,"rest_s":0.05,"hold_s":0.2,"opening":100,"held":90,"closing":1}
+}
