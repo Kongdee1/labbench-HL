@@ -22,7 +22,7 @@
           85.48
         ],
         "thickness": 8.0,
-        "mount": "三点运动学座：两 V 槽一平面，槽距 96",
+        "mount": "开尔文夹三点座：锥窝、V 槽、平面，锥窝与 V 槽间距 96",
         "keying": "非对称定位销 φ6 偏置 12，装反进不去",
         "estimate": {
           "mass": 240.0
@@ -41,8 +41,13 @@
       "status": "provisional",
       "basis": "concept",
       "spec": {
-        "pattern": "两 V 槽一平面，槽距 96",
+        "pattern": "锥窝-V 槽-平面（开尔文夹），锥窝与 V 槽间距 96",
         "height": 12.0,
+        "features": {
+          "socket": "三球构成的三面锥窝，3 点接触",
+          "vee": "两根平行圆棒构成的 V 槽，2 点接触",
+          "flat": "平面，1 点接触"
+        },
         "estimate": {
           "repeatability": 0.02
         }
@@ -50,7 +55,15 @@
       "interface": "装在冷区、配液位、设备接收位和秤盘旁的固定面",
       "verification": "重复性实测、清洁可达性、与夹爪退让空间",
       "simulation": "none",
-      "origin": "thread:标准件库 2027-01-01"
+      "origin": "thread:标准件库 2027-01-01",
+      "rationale": "两 V 槽加一平面只有 5 个接触点，留下一个自由度，原规格记错了。锥窝 3 点加 V 槽 2 点加平面 1 点共 6 点，落座后没有剩余自由度。",
+      "revision": {
+        "date": "2027-01-01",
+        "from": "两 V 槽一平面",
+        "to": "锥窝-V 槽-平面",
+        "reason": "约束点数不足，按第一性原理改正",
+        "found_by": "experiments/parts/v1/seat.py 建模时数接触点"
+      }
     },
     "tag-slot": {
       "name": "载体机读标记位",
@@ -181,12 +194,14 @@
         "bore": 11.0,
         "estimate": {
           "depth": 30.0
-        }
+        },
+        "retention": "压管特征（弹性卡爪或压板），须承受 3 N 向上力"
       },
       "interface": "坐进 carrier-a；配 ep15-septum 与 ep20",
-      "verification": "取放净空、温度均匀性、结露",
+      "verification": "取放净空、温度均匀性、结露、退针时的压管力与管是否跟起",
       "simulation": "none",
-      "origin": "thread:标准件库 2027-01-01"
+      "origin": "thread:标准件库 2027-01-01",
+      "rationale": "退针时隔膜夹持针的阻力约 0.5–2 N，而空管重量只有 0.0103 N，差两个数量级，管会跟着针一起被提起来。所以孔座必须压住管，或者在站位上加脱针板。"
     },
     "supply-port": {
       "name": "固定供液口",
@@ -212,15 +227,17 @@
       "basis": "concept",
       "spec": {
         "slope": 35,
-        "estimate": {
-          "throat": 40.0
-        }
+        "throat": [
+          95.0,
+          20.0
+        ],
+        "scope": "只走耗材：封好的板、管、封膜、针头"
       },
       "interface": "扩增后区专用，物件只出不进",
-      "verification": "卡料、气流方向、满料检测",
+      "verification": "卡料、气流方向、满料检测、封板实际总高、满载载体确实过不去",
       "simulation": "none",
       "origin": "thread:标准件库 2027-01-01",
-      "rationale": "把污染控制做成物理单向，而不是靠流程纪律。"
+      "rationale": "把污染控制做成物理单向，而不是靠流程纪律。喉口 95 × 20 mm：封好的 96 孔板平着能下去，装了管座的载体约 50 mm 高，过不去。载体是复用件，走清洗后经气闸出，不进滑槽。"
     },
     "reagent-bottle-septum": {
       "name": "100 mL 储瓶改隔膜盖",
@@ -324,7 +341,10 @@
       "interface": "称量用 tal221（500 g），不用 wxs：满瓶约 285 g 超 220 g 量程",
       "verification": "吸收管寿命、隔膜耐碱、tal221 实测噪声",
       "simulation": "geometry-only",
-      "origin": "thread:化学线 CH1 清单 C2"
+      "origin": "thread:化学线 CH1 清单 C2",
+      "limits": {
+        "batch": "单瓶 130 mL 只够两个样品（各三次平行，含空白、标定、质控），第三个样品须在开工前拒绝。解除办法：500 mL 瓶配相应秤，或自动换瓶。两者都要重新核量程与换瓶后的标定。"
+      }
     },
     "fine-needle": {
       "name": "细口加液针",
@@ -407,6 +427,25 @@
       "verification": "隔膜耐酸、穿刺后残留",
       "simulation": "geometry-only",
       "origin": "thread:化学线 CH1 清单 C5"
+    },
+    "needle-guide": {
+      "name": "穿刺针导向套",
+      "class": "自定义件",
+      "line": "shared",
+      "status": "provisional",
+      "basis": "principle",
+      "spec": {
+        "bore": 0.8,
+        "free_length": 12.0,
+        "estimate": {
+          "length": 26.0
+        }
+      },
+      "interface": "套在 pierce-needle 外，装在移液头下端；退出后让位给擦拭位",
+      "verification": "导向间隙对穿刺偏摆的影响、套内残留与清洗、与封膜的贴靠",
+      "simulation": "none",
+      "origin": "thread:标准件库 2027-01-01",
+      "rationale": "裸针自由长度 38 mm 时欧拉临界载荷约 3.9 N，低于穿刺力上限 8 N，会先弯针再穿透。把自由长度限到 12 mm，临界载荷约 39 N，留五倍余量。"
     }
   }
 }

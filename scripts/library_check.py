@@ -8,7 +8,7 @@ Rules enforced here, so they cannot quietly rot:
 - simulation is one of ready, geometry-only, none, so a consumer can tell what
   can be modelled today;
 - every simulation parameter points at an item that exists and says whether its
-  value is measured, from a datasheet, or assumed;
+  value is measured, from a datasheet, derived from other values, or assumed;
 - ids do not collide with the older catalogs.
 
     python -m scripts.library_check            # check only
@@ -33,7 +33,9 @@ VIEW = LIB / "parts" / "lab-v1.csv"
 CLASSES = {"标准件", "外购件", "自定义件", "改造件", "替身", "工装"}
 STATUS = {"provisional", "reviewed"}
 SIMULATION = {"ready", "geometry-only", "none"}
-SOURCES = {"measured", "datasheet", "assumed"}
+SOURCES = {"measured", "datasheet", "derived", "assumed"}
+# "derived" means computed here from other library values or from first principles;
+# the note must say how, so the number can be recomputed when its inputs change.
 REQUIRED = ("name", "class", "line", "status", "basis", "interface", "verification", "simulation")
 MODIFICATION = ("base", "base_file", "changed", "reason", "invalidates", "keeps")
 COLUMNS = ["编号", "名称", "类别", "线", "改自", "状态", "仿真", "接口", "定型前核对"]
