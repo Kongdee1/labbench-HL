@@ -1,0 +1,6867 @@
+{
+  "steps": 147692,
+  "seconds": 295.384,
+  "min_mm": 460.0,
+  "service_mm_s": 0.0,
+  "peak": 3,
+  "triple_s": 1.19,
+  "overlap_s": 6.514,
+  "offset_mm": 0.94077,
+  "grip_N": 4.597809944593488,
+  "max_mm": 0.00019,
+  "moves": [
+    {
+      "t": 46539,
+      "cart": 1,
+      "load": 1,
+      "src": "pad1",
+      "to": "nest1",
+      "mm": 0.00018
+    },
+    {
+      "t": 46549,
+      "cart": 0,
+      "load": 0,
+      "src": "pad0",
+      "to": "nest0",
+      "mm": 0.00018
+    },
+    {
+      "t": 48282,
+      "cart": 2,
+      "load": 2,
+      "src": "pad3",
+      "to": "side2",
+      "mm": 0.00018
+    },
+    {
+      "t": 62503,
+      "cart": 0,
+      "load": 0,
+      "src": "nest0",
+      "to": "pad1",
+      "mm": 5e-05
+    },
+    {
+      "t": 104123,
+      "cart": 1,
+      "load": 1,
+      "src": "nest1",
+      "to": "pad2",
+      "mm": 5e-05
+    },
+    {
+      "t": 107892,
+      "cart": 0,
+      "load": 0,
+      "src": "pad1",
+      "to": "nest0",
+      "mm": 0.00019
+    },
+    {
+      "t": 118313,
+      "cart": 0,
+      "load": 0,
+      "src": "nest0",
+      "to": "pad0",
+      "mm": 6e-05
+    },
+    {
+      "t": 135209,
+      "cart": 2,
+      "load": 1,
+      "src": "pad2",
+      "to": "nest2",
+      "mm": 0.00019
+    },
+    {
+      "t": 143953,
+      "cart": 2,
+      "load": 1,
+      "src": "nest2",
+      "to": "pad3",
+      "mm": 6e-05
+    }
+  ],
+  "issues": [],
+  "events": [
+    {
+      "t": 0,
+      "event": "check_stock",
+      "cart": null,
+      "station": "F101",
+      "duration": 180,
+      "order": "PCR01-5293960381",
+      "verified": true
+    },
+    {
+      "t": 180,
+      "event": "drawer_open",
+      "cart": null,
+      "station": "F101",
+      "duration": 220
+    },
+    {
+      "t": 400,
+      "event": "vial_scan",
+      "cart": null,
+      "station": "F101",
+      "duration": 95,
+      "expected": "PM",
+      "observed": "PM"
+    },
+    {
+      "t": 495,
+      "event": "contact_start",
+      "cart": null,
+      "station": "F101",
+      "vessel": "EP1",
+      "op": "place",
+      "index": 0
+    },
+    {
+      "t": 2110,
+      "event": "contact_end",
+      "cart": null,
+      "station": "F101",
+      "vessel": "EP1",
+      "op": "place",
+      "index": 0,
+      "reason": "ok"
+    },
+    {
+      "t": 2110,
+      "event": "contact_start",
+      "cart": null,
+      "station": "F101",
+      "vessel": "EP1",
+      "op": "open",
+      "index": 1
+    },
+    {
+      "t": 2868,
+      "event": "contact_end",
+      "cart": null,
+      "station": "F101",
+      "vessel": "EP1",
+      "op": "open",
+      "index": 1,
+      "reason": "ok"
+    },
+    {
+      "t": 2868,
+      "event": "tube",
+      "cart": null,
+      "station": "F101",
+      "duration": 180,
+      "kind": "ep15",
+      "vessel": "EP1",
+      "role": "PM"
+    },
+    {
+      "t": 3048,
+      "event": "vial_scan",
+      "cart": null,
+      "station": "F101",
+      "duration": 95,
+      "expected": "A",
+      "observed": "A"
+    },
+    {
+      "t": 3143,
+      "event": "contact_start",
+      "cart": null,
+      "station": "F101",
+      "vessel": "EP2",
+      "op": "place",
+      "index": 2
+    },
+    {
+      "t": 4760,
+      "event": "contact_end",
+      "cart": null,
+      "station": "F101",
+      "vessel": "EP2",
+      "op": "place",
+      "index": 2,
+      "reason": "ok"
+    },
+    {
+      "t": 4760,
+      "event": "contact_start",
+      "cart": null,
+      "station": "F101",
+      "vessel": "EP2",
+      "op": "open",
+      "index": 3
+    },
+    {
+      "t": 5518,
+      "event": "contact_end",
+      "cart": null,
+      "station": "F101",
+      "vessel": "EP2",
+      "op": "open",
+      "index": 3,
+      "reason": "ok"
+    },
+    {
+      "t": 5518,
+      "event": "tube",
+      "cart": null,
+      "station": "F101",
+      "duration": 180,
+      "kind": "ep15",
+      "vessel": "EP2",
+      "role": "A"
+    },
+    {
+      "t": 5698,
+      "event": "vial_scan",
+      "cart": null,
+      "station": "F101",
+      "duration": 95,
+      "expected": "D",
+      "observed": "D"
+    },
+    {
+      "t": 5793,
+      "event": "contact_start",
+      "cart": null,
+      "station": "F101",
+      "vessel": "EP3",
+      "op": "place",
+      "index": 4
+    },
+    {
+      "t": 7410,
+      "event": "contact_end",
+      "cart": null,
+      "station": "F101",
+      "vessel": "EP3",
+      "op": "place",
+      "index": 4,
+      "reason": "ok"
+    },
+    {
+      "t": 7410,
+      "event": "contact_start",
+      "cart": null,
+      "station": "F101",
+      "vessel": "EP3",
+      "op": "open",
+      "index": 5
+    },
+    {
+      "t": 8168,
+      "event": "contact_end",
+      "cart": null,
+      "station": "F101",
+      "vessel": "EP3",
+      "op": "open",
+      "index": 5,
+      "reason": "ok"
+    },
+    {
+      "t": 8168,
+      "event": "tube",
+      "cart": null,
+      "station": "F101",
+      "duration": 180,
+      "kind": "ep15",
+      "vessel": "EP3",
+      "role": "D"
+    },
+    {
+      "t": 8348,
+      "event": "vial_scan",
+      "cart": null,
+      "station": "F101",
+      "duration": 95,
+      "expected": "MM",
+      "observed": "MM"
+    },
+    {
+      "t": 8443,
+      "event": "contact_start",
+      "cart": null,
+      "station": "F101",
+      "vessel": "EP4",
+      "op": "place",
+      "index": 6
+    },
+    {
+      "t": 10060,
+      "event": "contact_end",
+      "cart": null,
+      "station": "F101",
+      "vessel": "EP4",
+      "op": "place",
+      "index": 6,
+      "reason": "ok"
+    },
+    {
+      "t": 10060,
+      "event": "contact_start",
+      "cart": null,
+      "station": "F101",
+      "vessel": "EP4",
+      "op": "open",
+      "index": 7
+    },
+    {
+      "t": 10818,
+      "event": "contact_end",
+      "cart": null,
+      "station": "F101",
+      "vessel": "EP4",
+      "op": "open",
+      "index": 7,
+      "reason": "ok"
+    },
+    {
+      "t": 10818,
+      "event": "tube",
+      "cart": null,
+      "station": "F101",
+      "duration": 180,
+      "kind": "ep15",
+      "vessel": "EP4",
+      "role": "MM"
+    },
+    {
+      "t": 10998,
+      "event": "vial_scan",
+      "cart": null,
+      "station": "F101",
+      "duration": 95,
+      "expected": "H",
+      "observed": "H"
+    },
+    {
+      "t": 11093,
+      "event": "contact_start",
+      "cart": null,
+      "station": "F101",
+      "vessel": "EP5",
+      "op": "place",
+      "index": 8
+    },
+    {
+      "t": 12708,
+      "event": "contact_end",
+      "cart": null,
+      "station": "F101",
+      "vessel": "EP5",
+      "op": "place",
+      "index": 8,
+      "reason": "ok"
+    },
+    {
+      "t": 12708,
+      "event": "contact_start",
+      "cart": null,
+      "station": "F101",
+      "vessel": "EP5",
+      "op": "open",
+      "index": 9
+    },
+    {
+      "t": 13466,
+      "event": "contact_end",
+      "cart": null,
+      "station": "F101",
+      "vessel": "EP5",
+      "op": "open",
+      "index": 9,
+      "reason": "ok"
+    },
+    {
+      "t": 13466,
+      "event": "tube",
+      "cart": null,
+      "station": "F101",
+      "duration": 180,
+      "kind": "ep15",
+      "vessel": "EP5",
+      "role": "H"
+    },
+    {
+      "t": 13646,
+      "event": "vial_scan",
+      "cart": null,
+      "station": "F101",
+      "duration": 95,
+      "expected": "B",
+      "observed": "B"
+    },
+    {
+      "t": 13741,
+      "event": "contact_start",
+      "cart": null,
+      "station": "F101",
+      "vessel": "EP6",
+      "op": "place",
+      "index": 10
+    },
+    {
+      "t": 15358,
+      "event": "contact_end",
+      "cart": null,
+      "station": "F101",
+      "vessel": "EP6",
+      "op": "place",
+      "index": 10,
+      "reason": "ok"
+    },
+    {
+      "t": 15358,
+      "event": "contact_start",
+      "cart": null,
+      "station": "F101",
+      "vessel": "EP6",
+      "op": "open",
+      "index": 11
+    },
+    {
+      "t": 16116,
+      "event": "contact_end",
+      "cart": null,
+      "station": "F101",
+      "vessel": "EP6",
+      "op": "open",
+      "index": 11,
+      "reason": "ok"
+    },
+    {
+      "t": 16116,
+      "event": "tube",
+      "cart": null,
+      "station": "F101",
+      "duration": 180,
+      "kind": "ep15",
+      "vessel": "EP6",
+      "role": "B"
+    },
+    {
+      "t": 16296,
+      "event": "drawer_closed",
+      "cart": null,
+      "station": "F101",
+      "duration": 150
+    },
+    {
+      "t": 16446,
+      "event": "condition",
+      "cart": null,
+      "station": "F101",
+      "duration": 240
+    },
+    {
+      "t": 16686,
+      "event": "collect",
+      "cart": null,
+      "station": "F101",
+      "duration": 160
+    },
+    {
+      "t": 16846,
+      "event": "uncap",
+      "cart": null,
+      "station": "F101",
+      "duration": 90,
+      "vessel": "stock-PM"
+    },
+    {
+      "t": 16936,
+      "event": "tip_pick",
+      "cart": null,
+      "station": "F101",
+      "duration": 90,
+      "src": "stock-PM",
+      "dst": "EP1",
+      "ul": 50,
+      "tip": "PCR01-5293960381-T01"
+    },
+    {
+      "t": 17026,
+      "event": "aspirate",
+      "cart": null,
+      "station": "F101",
+      "duration": 175,
+      "src": "stock-PM",
+      "dst": "EP1",
+      "ul": 50,
+      "tip": "PCR01-5293960381-T01"
+    },
+    {
+      "t": 17201,
+      "event": "dispense",
+      "cart": null,
+      "station": "F101",
+      "duration": 175,
+      "src": "stock-PM",
+      "dst": "EP1",
+      "ul": 50,
+      "tip": "PCR01-5293960381-T01"
+    },
+    {
+      "t": 17376,
+      "event": "eject",
+      "cart": null,
+      "station": "F101",
+      "duration": 85,
+      "src": "stock-PM",
+      "dst": "EP1",
+      "ul": 50,
+      "tip": "PCR01-5293960381-T01"
+    },
+    {
+      "t": 17461,
+      "event": "contact_start",
+      "cart": null,
+      "station": "F101",
+      "vessel": "EP1",
+      "op": "close",
+      "index": 12
+    },
+    {
+      "t": 18218,
+      "event": "contact_end",
+      "cart": null,
+      "station": "F101",
+      "vessel": "EP1",
+      "op": "close",
+      "index": 12,
+      "reason": "ok"
+    },
+    {
+      "t": 18218,
+      "event": "recap",
+      "cart": null,
+      "station": "F101",
+      "duration": 115,
+      "vessel": "EP1",
+      "stock": "stock-PM"
+    },
+    {
+      "t": 18333,
+      "event": "uncap",
+      "cart": null,
+      "station": "F101",
+      "duration": 90,
+      "vessel": "stock-A"
+    },
+    {
+      "t": 18423,
+      "event": "tip_pick",
+      "cart": null,
+      "station": "F101",
+      "duration": 90,
+      "src": "stock-A",
+      "dst": "EP2",
+      "ul": 10,
+      "tip": "PCR01-5293960381-T02"
+    },
+    {
+      "t": 18513,
+      "event": "aspirate",
+      "cart": null,
+      "station": "F101",
+      "duration": 175,
+      "src": "stock-A",
+      "dst": "EP2",
+      "ul": 10,
+      "tip": "PCR01-5293960381-T02"
+    },
+    {
+      "t": 18688,
+      "event": "dispense",
+      "cart": null,
+      "station": "F101",
+      "duration": 175,
+      "src": "stock-A",
+      "dst": "EP2",
+      "ul": 10,
+      "tip": "PCR01-5293960381-T02"
+    },
+    {
+      "t": 18863,
+      "event": "eject",
+      "cart": null,
+      "station": "F101",
+      "duration": 85,
+      "src": "stock-A",
+      "dst": "EP2",
+      "ul": 10,
+      "tip": "PCR01-5293960381-T02"
+    },
+    {
+      "t": 18948,
+      "event": "contact_start",
+      "cart": null,
+      "station": "F101",
+      "vessel": "EP2",
+      "op": "close",
+      "index": 13
+    },
+    {
+      "t": 19705,
+      "event": "contact_end",
+      "cart": null,
+      "station": "F101",
+      "vessel": "EP2",
+      "op": "close",
+      "index": 13,
+      "reason": "ok"
+    },
+    {
+      "t": 19705,
+      "event": "recap",
+      "cart": null,
+      "station": "F101",
+      "duration": 115,
+      "vessel": "EP2",
+      "stock": "stock-A"
+    },
+    {
+      "t": 19820,
+      "event": "uncap",
+      "cart": null,
+      "station": "F101",
+      "duration": 90,
+      "vessel": "stock-D"
+    },
+    {
+      "t": 19910,
+      "event": "tip_pick",
+      "cart": null,
+      "station": "F101",
+      "duration": 90,
+      "src": "stock-D",
+      "dst": "EP3",
+      "ul": 10,
+      "tip": "PCR01-5293960381-T03"
+    },
+    {
+      "t": 20000,
+      "event": "aspirate",
+      "cart": null,
+      "station": "F101",
+      "duration": 175,
+      "src": "stock-D",
+      "dst": "EP3",
+      "ul": 10,
+      "tip": "PCR01-5293960381-T03"
+    },
+    {
+      "t": 20175,
+      "event": "dispense",
+      "cart": null,
+      "station": "F101",
+      "duration": 175,
+      "src": "stock-D",
+      "dst": "EP3",
+      "ul": 10,
+      "tip": "PCR01-5293960381-T03"
+    },
+    {
+      "t": 20350,
+      "event": "eject",
+      "cart": null,
+      "station": "F101",
+      "duration": 85,
+      "src": "stock-D",
+      "dst": "EP3",
+      "ul": 10,
+      "tip": "PCR01-5293960381-T03"
+    },
+    {
+      "t": 20435,
+      "event": "contact_start",
+      "cart": null,
+      "station": "F101",
+      "vessel": "EP3",
+      "op": "close",
+      "index": 14
+    },
+    {
+      "t": 21192,
+      "event": "contact_end",
+      "cart": null,
+      "station": "F101",
+      "vessel": "EP3",
+      "op": "close",
+      "index": 14,
+      "reason": "ok"
+    },
+    {
+      "t": 21192,
+      "event": "recap",
+      "cart": null,
+      "station": "F101",
+      "duration": 115,
+      "vessel": "EP3",
+      "stock": "stock-D"
+    },
+    {
+      "t": 21307,
+      "event": "uncap",
+      "cart": null,
+      "station": "F101",
+      "duration": 90,
+      "vessel": "stock-MM"
+    },
+    {
+      "t": 21397,
+      "event": "tip_pick",
+      "cart": null,
+      "station": "F101",
+      "duration": 90,
+      "src": "stock-MM",
+      "dst": "EP4",
+      "ul": 75,
+      "tip": "PCR01-5293960381-T04"
+    },
+    {
+      "t": 21487,
+      "event": "aspirate",
+      "cart": null,
+      "station": "F101",
+      "duration": 175,
+      "src": "stock-MM",
+      "dst": "EP4",
+      "ul": 75,
+      "tip": "PCR01-5293960381-T04"
+    },
+    {
+      "t": 21662,
+      "event": "dispense",
+      "cart": null,
+      "station": "F101",
+      "duration": 175,
+      "src": "stock-MM",
+      "dst": "EP4",
+      "ul": 75,
+      "tip": "PCR01-5293960381-T04"
+    },
+    {
+      "t": 21837,
+      "event": "eject",
+      "cart": null,
+      "station": "F101",
+      "duration": 85,
+      "src": "stock-MM",
+      "dst": "EP4",
+      "ul": 75,
+      "tip": "PCR01-5293960381-T04"
+    },
+    {
+      "t": 21922,
+      "event": "contact_start",
+      "cart": null,
+      "station": "F101",
+      "vessel": "EP4",
+      "op": "close",
+      "index": 15
+    },
+    {
+      "t": 22679,
+      "event": "contact_end",
+      "cart": null,
+      "station": "F101",
+      "vessel": "EP4",
+      "op": "close",
+      "index": 15,
+      "reason": "ok"
+    },
+    {
+      "t": 22679,
+      "event": "recap",
+      "cart": null,
+      "station": "F101",
+      "duration": 115,
+      "vessel": "EP4",
+      "stock": "stock-MM"
+    },
+    {
+      "t": 22794,
+      "event": "uncap",
+      "cart": null,
+      "station": "F101",
+      "duration": 90,
+      "vessel": "stock-H"
+    },
+    {
+      "t": 22884,
+      "event": "tip_pick",
+      "cart": null,
+      "station": "F101",
+      "duration": 90,
+      "src": "stock-H",
+      "dst": "EP5",
+      "ul": 10,
+      "tip": "PCR01-5293960381-T05"
+    },
+    {
+      "t": 22974,
+      "event": "aspirate",
+      "cart": null,
+      "station": "F101",
+      "duration": 175,
+      "src": "stock-H",
+      "dst": "EP5",
+      "ul": 10,
+      "tip": "PCR01-5293960381-T05"
+    },
+    {
+      "t": 23149,
+      "event": "dispense",
+      "cart": null,
+      "station": "F101",
+      "duration": 175,
+      "src": "stock-H",
+      "dst": "EP5",
+      "ul": 10,
+      "tip": "PCR01-5293960381-T05"
+    },
+    {
+      "t": 23324,
+      "event": "eject",
+      "cart": null,
+      "station": "F101",
+      "duration": 85,
+      "src": "stock-H",
+      "dst": "EP5",
+      "ul": 10,
+      "tip": "PCR01-5293960381-T05"
+    },
+    {
+      "t": 23409,
+      "event": "contact_start",
+      "cart": null,
+      "station": "F101",
+      "vessel": "EP5",
+      "op": "close",
+      "index": 16
+    },
+    {
+      "t": 24166,
+      "event": "contact_end",
+      "cart": null,
+      "station": "F101",
+      "vessel": "EP5",
+      "op": "close",
+      "index": 16,
+      "reason": "ok"
+    },
+    {
+      "t": 24166,
+      "event": "recap",
+      "cart": null,
+      "station": "F101",
+      "duration": 115,
+      "vessel": "EP5",
+      "stock": "stock-H"
+    },
+    {
+      "t": 24281,
+      "event": "uncap",
+      "cart": null,
+      "station": "F101",
+      "duration": 90,
+      "vessel": "stock-B"
+    },
+    {
+      "t": 24371,
+      "event": "tip_pick",
+      "cart": null,
+      "station": "F101",
+      "duration": 90,
+      "src": "stock-B",
+      "dst": "EP6",
+      "ul": 10,
+      "tip": "PCR01-5293960381-T06"
+    },
+    {
+      "t": 24461,
+      "event": "aspirate",
+      "cart": null,
+      "station": "F101",
+      "duration": 175,
+      "src": "stock-B",
+      "dst": "EP6",
+      "ul": 10,
+      "tip": "PCR01-5293960381-T06"
+    },
+    {
+      "t": 24636,
+      "event": "dispense",
+      "cart": null,
+      "station": "F101",
+      "duration": 175,
+      "src": "stock-B",
+      "dst": "EP6",
+      "ul": 10,
+      "tip": "PCR01-5293960381-T06"
+    },
+    {
+      "t": 24811,
+      "event": "eject",
+      "cart": null,
+      "station": "F101",
+      "duration": 85,
+      "src": "stock-B",
+      "dst": "EP6",
+      "ul": 10,
+      "tip": "PCR01-5293960381-T06"
+    },
+    {
+      "t": 24896,
+      "event": "contact_start",
+      "cart": null,
+      "station": "F101",
+      "vessel": "EP6",
+      "op": "close",
+      "index": 17
+    },
+    {
+      "t": 25653,
+      "event": "contact_end",
+      "cart": null,
+      "station": "F101",
+      "vessel": "EP6",
+      "op": "close",
+      "index": 17,
+      "reason": "ok"
+    },
+    {
+      "t": 25653,
+      "event": "recap",
+      "cart": null,
+      "station": "F101",
+      "duration": 115,
+      "vessel": "EP6",
+      "stock": "stock-B"
+    },
+    {
+      "t": 25768,
+      "event": "stock_return",
+      "cart": null,
+      "station": "F101",
+      "duration": 200
+    },
+    {
+      "t": 25968,
+      "event": "drawer_open",
+      "cart": null,
+      "station": "G304",
+      "duration": 220
+    },
+    {
+      "t": 26188,
+      "event": "vial_scan",
+      "cart": null,
+      "station": "G304",
+      "duration": 95,
+      "expected": "L",
+      "observed": "L"
+    },
+    {
+      "t": 26283,
+      "event": "contact_start",
+      "cart": null,
+      "station": "G304",
+      "vessel": "EP7",
+      "op": "place",
+      "index": 18
+    },
+    {
+      "t": 27900,
+      "event": "contact_end",
+      "cart": null,
+      "station": "G304",
+      "vessel": "EP7",
+      "op": "place",
+      "index": 18,
+      "reason": "ok"
+    },
+    {
+      "t": 27900,
+      "event": "contact_start",
+      "cart": null,
+      "station": "G304",
+      "vessel": "EP7",
+      "op": "open",
+      "index": 19
+    },
+    {
+      "t": 28658,
+      "event": "contact_end",
+      "cart": null,
+      "station": "G304",
+      "vessel": "EP7",
+      "op": "open",
+      "index": 19,
+      "reason": "ok"
+    },
+    {
+      "t": 28658,
+      "event": "tube",
+      "cart": null,
+      "station": "G304",
+      "duration": 180,
+      "kind": "ep15",
+      "vessel": "EP7",
+      "role": "L"
+    },
+    {
+      "t": 28838,
+      "event": "drawer_closed",
+      "cart": null,
+      "station": "G304",
+      "duration": 150
+    },
+    {
+      "t": 28988,
+      "event": "condition",
+      "cart": null,
+      "station": "G304",
+      "duration": 240
+    },
+    {
+      "t": 29228,
+      "event": "collect",
+      "cart": null,
+      "station": "G304",
+      "duration": 160
+    },
+    {
+      "t": 29388,
+      "event": "uncap",
+      "cart": null,
+      "station": "G304",
+      "duration": 90,
+      "vessel": "stock-L"
+    },
+    {
+      "t": 29478,
+      "event": "tip_pick",
+      "cart": null,
+      "station": "G304",
+      "duration": 90,
+      "src": "stock-L",
+      "dst": "EP7",
+      "ul": 15,
+      "tip": "PCR01-5293960381-T07"
+    },
+    {
+      "t": 29568,
+      "event": "aspirate",
+      "cart": null,
+      "station": "G304",
+      "duration": 175,
+      "src": "stock-L",
+      "dst": "EP7",
+      "ul": 15,
+      "tip": "PCR01-5293960381-T07"
+    },
+    {
+      "t": 29743,
+      "event": "dispense",
+      "cart": null,
+      "station": "G304",
+      "duration": 175,
+      "src": "stock-L",
+      "dst": "EP7",
+      "ul": 15,
+      "tip": "PCR01-5293960381-T07"
+    },
+    {
+      "t": 29918,
+      "event": "eject",
+      "cart": null,
+      "station": "G304",
+      "duration": 85,
+      "src": "stock-L",
+      "dst": "EP7",
+      "ul": 15,
+      "tip": "PCR01-5293960381-T07"
+    },
+    {
+      "t": 30003,
+      "event": "contact_start",
+      "cart": null,
+      "station": "G304",
+      "vessel": "EP7",
+      "op": "close",
+      "index": 20
+    },
+    {
+      "t": 30760,
+      "event": "contact_end",
+      "cart": null,
+      "station": "G304",
+      "vessel": "EP7",
+      "op": "close",
+      "index": 20,
+      "reason": "ok"
+    },
+    {
+      "t": 30760,
+      "event": "recap",
+      "cart": null,
+      "station": "G304",
+      "duration": 115,
+      "vessel": "EP7",
+      "stock": "stock-L"
+    },
+    {
+      "t": 30875,
+      "event": "stock_return",
+      "cart": null,
+      "station": "G304",
+      "duration": 200
+    },
+    {
+      "t": 31075,
+      "event": "contact_start",
+      "cart": null,
+      "station": "W202",
+      "vessel": "P1",
+      "op": "place",
+      "index": 21
+    },
+    {
+      "t": 32722,
+      "event": "contact_end",
+      "cart": null,
+      "station": "W202",
+      "vessel": "P1",
+      "op": "place",
+      "index": 21,
+      "reason": "ok"
+    },
+    {
+      "t": 32722,
+      "event": "tube",
+      "cart": null,
+      "station": "W202",
+      "duration": 180,
+      "kind": "pcr200",
+      "vessel": "P1",
+      "role": "A"
+    },
+    {
+      "t": 32902,
+      "event": "contact_start",
+      "cart": null,
+      "station": "W202",
+      "vessel": "P2",
+      "op": "place",
+      "index": 22
+    },
+    {
+      "t": 34551,
+      "event": "contact_end",
+      "cart": null,
+      "station": "W202",
+      "vessel": "P2",
+      "op": "place",
+      "index": 22,
+      "reason": "ok"
+    },
+    {
+      "t": 34551,
+      "event": "tube",
+      "cart": null,
+      "station": "W202",
+      "duration": 180,
+      "kind": "pcr200",
+      "vessel": "P2",
+      "role": "B"
+    },
+    {
+      "t": 34731,
+      "event": "contact_start",
+      "cart": null,
+      "station": "W202",
+      "vessel": "P3",
+      "op": "place",
+      "index": 23
+    },
+    {
+      "t": 36380,
+      "event": "contact_end",
+      "cart": null,
+      "station": "W202",
+      "vessel": "P3",
+      "op": "place",
+      "index": 23,
+      "reason": "ok"
+    },
+    {
+      "t": 36380,
+      "event": "tube",
+      "cart": null,
+      "station": "W202",
+      "duration": 180,
+      "kind": "pcr200",
+      "vessel": "P3",
+      "role": "H"
+    },
+    {
+      "t": 36560,
+      "event": "contact_start",
+      "cart": null,
+      "station": "W202",
+      "vessel": "P4",
+      "op": "place",
+      "index": 24
+    },
+    {
+      "t": 38209,
+      "event": "contact_end",
+      "cart": null,
+      "station": "W202",
+      "vessel": "P4",
+      "op": "place",
+      "index": 24,
+      "reason": "ok"
+    },
+    {
+      "t": 38209,
+      "event": "tube",
+      "cart": null,
+      "station": "W202",
+      "duration": 180,
+      "kind": "pcr200",
+      "vessel": "P4",
+      "role": "D"
+    },
+    {
+      "t": 38389,
+      "event": "pack",
+      "cart": null,
+      "station": "W202",
+      "duration": 150
+    },
+    {
+      "t": 38540,
+      "event": "depart",
+      "cart": 2,
+      "slot": 3,
+      "wait": 1
+    },
+    {
+      "t": 38580,
+      "event": "depart",
+      "cart": 1,
+      "slot": 1,
+      "wait": 9
+    },
+    {
+      "t": 38590,
+      "event": "depart",
+      "cart": 0,
+      "slot": 0,
+      "wait": 11
+    },
+    {
+      "t": 41848,
+      "event": "dock",
+      "cart": 1,
+      "slot": 1
+    },
+    {
+      "t": 41858,
+      "event": "dock",
+      "cart": 0,
+      "slot": 0
+    },
+    {
+      "t": 42847,
+      "event": "scan",
+      "cart": 1,
+      "load": 1,
+      "code": "B00000002"
+    },
+    {
+      "t": 42847,
+      "event": "reach",
+      "cart": 1,
+      "load": 1,
+      "src": "pad1",
+      "to": "nest1"
+    },
+    {
+      "t": 42857,
+      "event": "scan",
+      "cart": 0,
+      "load": 0,
+      "code": "B00000001"
+    },
+    {
+      "t": 42857,
+      "event": "reach",
+      "cart": 0,
+      "load": 0,
+      "src": "pad0",
+      "to": "nest0"
+    },
+    {
+      "t": 43591,
+      "event": "dock",
+      "cart": 2,
+      "slot": 3
+    },
+    {
+      "t": 43699,
+      "event": "grip",
+      "cart": 1,
+      "load": 1,
+      "force": 4.598
+    },
+    {
+      "t": 43709,
+      "event": "grip",
+      "cart": 0,
+      "load": 0,
+      "force": 4.598
+    },
+    {
+      "t": 44189,
+      "event": "lift",
+      "cart": 1,
+      "load": 1
+    },
+    {
+      "t": 44199,
+      "event": "lift",
+      "cart": 0,
+      "load": 0
+    },
+    {
+      "t": 44590,
+      "event": "scan",
+      "cart": 2,
+      "load": 2,
+      "code": "B00000003"
+    },
+    {
+      "t": 44590,
+      "event": "reach",
+      "cart": 2,
+      "load": 2,
+      "src": "pad3",
+      "to": "side2"
+    },
+    {
+      "t": 45442,
+      "event": "grip",
+      "cart": 2,
+      "load": 2,
+      "force": 4.5982
+    },
+    {
+      "t": 45792,
+      "event": "land",
+      "cart": 1,
+      "load": 1,
+      "to": "nest1"
+    },
+    {
+      "t": 45802,
+      "event": "land",
+      "cart": 0,
+      "load": 0,
+      "to": "nest0"
+    },
+    {
+      "t": 45932,
+      "event": "lift",
+      "cart": 2,
+      "load": 2
+    },
+    {
+      "t": 46539,
+      "event": "settled",
+      "cart": 1,
+      "load": 1,
+      "to": "nest1",
+      "mm": 0.00018
+    },
+    {
+      "t": 46539,
+      "event": "stow",
+      "cart": 1,
+      "load": 1
+    },
+    {
+      "t": 46540,
+      "event": "depart",
+      "cart": 1,
+      "slot": -1,
+      "wait": 1
+    },
+    {
+      "t": 46549,
+      "event": "settled",
+      "cart": 0,
+      "load": 0,
+      "to": "nest0",
+      "mm": 0.00018
+    },
+    {
+      "t": 46549,
+      "event": "stow",
+      "cart": 0,
+      "load": 0
+    },
+    {
+      "t": 47535,
+      "event": "land",
+      "cart": 2,
+      "load": 2,
+      "to": "side2"
+    },
+    {
+      "t": 48282,
+      "event": "settled",
+      "cart": 2,
+      "load": 2,
+      "to": "side2",
+      "mm": 0.00018
+    },
+    {
+      "t": 48695,
+      "event": "stow",
+      "cart": 2,
+      "load": 2
+    },
+    {
+      "t": 48700,
+      "event": "depart",
+      "cart": 2,
+      "slot": -1,
+      "wait": 5
+    },
+    {
+      "t": 49808,
+      "event": "park",
+      "cart": 1,
+      "slot": -1
+    },
+    {
+      "t": 53751,
+      "event": "park",
+      "cart": 2,
+      "slot": -1
+    },
+    {
+      "t": 53760,
+      "event": "depart",
+      "cart": 0,
+      "slot": 1,
+      "wait": 9
+    },
+    {
+      "t": 58811,
+      "event": "dock",
+      "cart": 0,
+      "slot": 1
+    },
+    {
+      "t": 58811,
+      "event": "reach",
+      "cart": 0,
+      "load": 0,
+      "src": "nest0",
+      "to": "pad1"
+    },
+    {
+      "t": 59663,
+      "event": "grip",
+      "cart": 0,
+      "load": 0,
+      "force": 4.5978
+    },
+    {
+      "t": 60153,
+      "event": "lift",
+      "cart": 0,
+      "load": 0
+    },
+    {
+      "t": 61756,
+      "event": "land",
+      "cart": 0,
+      "load": 0,
+      "to": "pad1"
+    },
+    {
+      "t": 62503,
+      "event": "settled",
+      "cart": 0,
+      "load": 0,
+      "to": "pad1",
+      "mm": 5e-05
+    },
+    {
+      "t": 63502,
+      "event": "stow",
+      "cart": 0,
+      "load": 0
+    },
+    {
+      "t": 63510,
+      "event": "depart",
+      "cart": 0,
+      "slot": -1,
+      "wait": 8
+    },
+    {
+      "t": 68561,
+      "event": "park",
+      "cart": 0,
+      "slot": -1
+    },
+    {
+      "t": 68570,
+      "event": "depart",
+      "cart": 1,
+      "slot": 1,
+      "wait": 9
+    },
+    {
+      "t": 71838,
+      "event": "dock",
+      "cart": 1,
+      "slot": 1
+    },
+    {
+      "t": 71838,
+      "event": "contact_start",
+      "cart": null,
+      "station": "W202",
+      "vessel": "P1",
+      "op": "open",
+      "index": 25
+    },
+    {
+      "t": 72421,
+      "event": "contact_end",
+      "cart": null,
+      "station": "W202",
+      "vessel": "P1",
+      "op": "open",
+      "index": 25,
+      "reason": "ok"
+    },
+    {
+      "t": 72421,
+      "event": "contact_start",
+      "cart": null,
+      "station": "W202",
+      "vessel": "P2",
+      "op": "open",
+      "index": 26
+    },
+    {
+      "t": 73004,
+      "event": "contact_end",
+      "cart": null,
+      "station": "W202",
+      "vessel": "P2",
+      "op": "open",
+      "index": 26,
+      "reason": "ok"
+    },
+    {
+      "t": 73004,
+      "event": "contact_start",
+      "cart": null,
+      "station": "W202",
+      "vessel": "P3",
+      "op": "open",
+      "index": 27
+    },
+    {
+      "t": 73587,
+      "event": "contact_end",
+      "cart": null,
+      "station": "W202",
+      "vessel": "P3",
+      "op": "open",
+      "index": 27,
+      "reason": "ok"
+    },
+    {
+      "t": 73587,
+      "event": "contact_start",
+      "cart": null,
+      "station": "W202",
+      "vessel": "P4",
+      "op": "open",
+      "index": 28
+    },
+    {
+      "t": 74170,
+      "event": "contact_end",
+      "cart": null,
+      "station": "W202",
+      "vessel": "P4",
+      "op": "open",
+      "index": 28,
+      "reason": "ok"
+    },
+    {
+      "t": 74170,
+      "event": "setup",
+      "cart": null,
+      "station": "W202",
+      "duration": 150
+    },
+    {
+      "t": 74320,
+      "event": "contact_start",
+      "cart": null,
+      "station": "W202",
+      "vessel": "EP4",
+      "op": "open",
+      "index": 29
+    },
+    {
+      "t": 75078,
+      "event": "contact_end",
+      "cart": null,
+      "station": "W202",
+      "vessel": "EP4",
+      "op": "open",
+      "index": 29,
+      "reason": "ok"
+    },
+    {
+      "t": 75078,
+      "event": "uncap",
+      "cart": null,
+      "station": "W202",
+      "duration": 100,
+      "vessel": "EP4"
+    },
+    {
+      "t": 75178,
+      "event": "well_scan",
+      "cart": null,
+      "station": "W202",
+      "duration": 90,
+      "vessel": "P1",
+      "expected": "A"
+    },
+    {
+      "t": 75268,
+      "event": "tip_pick",
+      "cart": null,
+      "station": "W202",
+      "duration": 90,
+      "src": "EP4",
+      "dst": "P1",
+      "ul": 15,
+      "tip": "PCR01-5293960381-T08"
+    },
+    {
+      "t": 75358,
+      "event": "aspirate",
+      "cart": null,
+      "station": "W202",
+      "duration": 175,
+      "src": "EP4",
+      "dst": "P1",
+      "ul": 15,
+      "tip": "PCR01-5293960381-T08"
+    },
+    {
+      "t": 75533,
+      "event": "dispense",
+      "cart": null,
+      "station": "W202",
+      "duration": 175,
+      "src": "EP4",
+      "dst": "P1",
+      "ul": 15,
+      "tip": "PCR01-5293960381-T08"
+    },
+    {
+      "t": 75708,
+      "event": "eject",
+      "cart": null,
+      "station": "W202",
+      "duration": 85,
+      "src": "EP4",
+      "dst": "P1",
+      "ul": 15,
+      "tip": "PCR01-5293960381-T08"
+    },
+    {
+      "t": 75793,
+      "event": "well_scan",
+      "cart": null,
+      "station": "W202",
+      "duration": 90,
+      "vessel": "P2",
+      "expected": "B"
+    },
+    {
+      "t": 75883,
+      "event": "tip_pick",
+      "cart": null,
+      "station": "W202",
+      "duration": 90,
+      "src": "EP4",
+      "dst": "P2",
+      "ul": 15,
+      "tip": "PCR01-5293960381-T09"
+    },
+    {
+      "t": 75973,
+      "event": "aspirate",
+      "cart": null,
+      "station": "W202",
+      "duration": 175,
+      "src": "EP4",
+      "dst": "P2",
+      "ul": 15,
+      "tip": "PCR01-5293960381-T09"
+    },
+    {
+      "t": 76148,
+      "event": "dispense",
+      "cart": null,
+      "station": "W202",
+      "duration": 175,
+      "src": "EP4",
+      "dst": "P2",
+      "ul": 15,
+      "tip": "PCR01-5293960381-T09"
+    },
+    {
+      "t": 76323,
+      "event": "eject",
+      "cart": null,
+      "station": "W202",
+      "duration": 85,
+      "src": "EP4",
+      "dst": "P2",
+      "ul": 15,
+      "tip": "PCR01-5293960381-T09"
+    },
+    {
+      "t": 76408,
+      "event": "well_scan",
+      "cart": null,
+      "station": "W202",
+      "duration": 90,
+      "vessel": "P3",
+      "expected": "H"
+    },
+    {
+      "t": 76498,
+      "event": "tip_pick",
+      "cart": null,
+      "station": "W202",
+      "duration": 90,
+      "src": "EP4",
+      "dst": "P3",
+      "ul": 15,
+      "tip": "PCR01-5293960381-T10"
+    },
+    {
+      "t": 76588,
+      "event": "aspirate",
+      "cart": null,
+      "station": "W202",
+      "duration": 175,
+      "src": "EP4",
+      "dst": "P3",
+      "ul": 15,
+      "tip": "PCR01-5293960381-T10"
+    },
+    {
+      "t": 76763,
+      "event": "dispense",
+      "cart": null,
+      "station": "W202",
+      "duration": 175,
+      "src": "EP4",
+      "dst": "P3",
+      "ul": 15,
+      "tip": "PCR01-5293960381-T10"
+    },
+    {
+      "t": 76938,
+      "event": "eject",
+      "cart": null,
+      "station": "W202",
+      "duration": 85,
+      "src": "EP4",
+      "dst": "P3",
+      "ul": 15,
+      "tip": "PCR01-5293960381-T10"
+    },
+    {
+      "t": 77023,
+      "event": "well_scan",
+      "cart": null,
+      "station": "W202",
+      "duration": 90,
+      "vessel": "P4",
+      "expected": "D"
+    },
+    {
+      "t": 77113,
+      "event": "tip_pick",
+      "cart": null,
+      "station": "W202",
+      "duration": 90,
+      "src": "EP4",
+      "dst": "P4",
+      "ul": 15,
+      "tip": "PCR01-5293960381-T11"
+    },
+    {
+      "t": 77203,
+      "event": "aspirate",
+      "cart": null,
+      "station": "W202",
+      "duration": 175,
+      "src": "EP4",
+      "dst": "P4",
+      "ul": 15,
+      "tip": "PCR01-5293960381-T11"
+    },
+    {
+      "t": 77378,
+      "event": "dispense",
+      "cart": null,
+      "station": "W202",
+      "duration": 175,
+      "src": "EP4",
+      "dst": "P4",
+      "ul": 15,
+      "tip": "PCR01-5293960381-T11"
+    },
+    {
+      "t": 77553,
+      "event": "eject",
+      "cart": null,
+      "station": "W202",
+      "duration": 85,
+      "src": "EP4",
+      "dst": "P4",
+      "ul": 15,
+      "tip": "PCR01-5293960381-T11"
+    },
+    {
+      "t": 77638,
+      "event": "contact_start",
+      "cart": null,
+      "station": "W202",
+      "vessel": "EP4",
+      "op": "close",
+      "index": 30
+    },
+    {
+      "t": 78395,
+      "event": "contact_end",
+      "cart": null,
+      "station": "W202",
+      "vessel": "EP4",
+      "op": "close",
+      "index": 30,
+      "reason": "ok"
+    },
+    {
+      "t": 78395,
+      "event": "recap",
+      "cart": null,
+      "station": "W202",
+      "duration": 90,
+      "vessel": "EP4"
+    },
+    {
+      "t": 78485,
+      "event": "contact_start",
+      "cart": null,
+      "station": "W202",
+      "vessel": "EP1",
+      "op": "open",
+      "index": 31
+    },
+    {
+      "t": 79243,
+      "event": "contact_end",
+      "cart": null,
+      "station": "W202",
+      "vessel": "EP1",
+      "op": "open",
+      "index": 31,
+      "reason": "ok"
+    },
+    {
+      "t": 79243,
+      "event": "uncap",
+      "cart": null,
+      "station": "W202",
+      "duration": 100,
+      "vessel": "EP1"
+    },
+    {
+      "t": 79343,
+      "event": "well_scan",
+      "cart": null,
+      "station": "W202",
+      "duration": 90,
+      "vessel": "P1",
+      "expected": "A"
+    },
+    {
+      "t": 79433,
+      "event": "tip_pick",
+      "cart": null,
+      "station": "W202",
+      "duration": 90,
+      "src": "EP1",
+      "dst": "P1",
+      "ul": 10,
+      "tip": "PCR01-5293960381-T12"
+    },
+    {
+      "t": 79523,
+      "event": "aspirate",
+      "cart": null,
+      "station": "W202",
+      "duration": 175,
+      "src": "EP1",
+      "dst": "P1",
+      "ul": 10,
+      "tip": "PCR01-5293960381-T12"
+    },
+    {
+      "t": 79698,
+      "event": "dispense",
+      "cart": null,
+      "station": "W202",
+      "duration": 175,
+      "src": "EP1",
+      "dst": "P1",
+      "ul": 10,
+      "tip": "PCR01-5293960381-T12"
+    },
+    {
+      "t": 79873,
+      "event": "eject",
+      "cart": null,
+      "station": "W202",
+      "duration": 85,
+      "src": "EP1",
+      "dst": "P1",
+      "ul": 10,
+      "tip": "PCR01-5293960381-T12"
+    },
+    {
+      "t": 79958,
+      "event": "well_scan",
+      "cart": null,
+      "station": "W202",
+      "duration": 90,
+      "vessel": "P2",
+      "expected": "B"
+    },
+    {
+      "t": 80048,
+      "event": "tip_pick",
+      "cart": null,
+      "station": "W202",
+      "duration": 90,
+      "src": "EP1",
+      "dst": "P2",
+      "ul": 10,
+      "tip": "PCR01-5293960381-T13"
+    },
+    {
+      "t": 80138,
+      "event": "aspirate",
+      "cart": null,
+      "station": "W202",
+      "duration": 175,
+      "src": "EP1",
+      "dst": "P2",
+      "ul": 10,
+      "tip": "PCR01-5293960381-T13"
+    },
+    {
+      "t": 80313,
+      "event": "dispense",
+      "cart": null,
+      "station": "W202",
+      "duration": 175,
+      "src": "EP1",
+      "dst": "P2",
+      "ul": 10,
+      "tip": "PCR01-5293960381-T13"
+    },
+    {
+      "t": 80488,
+      "event": "eject",
+      "cart": null,
+      "station": "W202",
+      "duration": 85,
+      "src": "EP1",
+      "dst": "P2",
+      "ul": 10,
+      "tip": "PCR01-5293960381-T13"
+    },
+    {
+      "t": 80573,
+      "event": "well_scan",
+      "cart": null,
+      "station": "W202",
+      "duration": 90,
+      "vessel": "P3",
+      "expected": "H"
+    },
+    {
+      "t": 80663,
+      "event": "tip_pick",
+      "cart": null,
+      "station": "W202",
+      "duration": 90,
+      "src": "EP1",
+      "dst": "P3",
+      "ul": 10,
+      "tip": "PCR01-5293960381-T14"
+    },
+    {
+      "t": 80753,
+      "event": "aspirate",
+      "cart": null,
+      "station": "W202",
+      "duration": 175,
+      "src": "EP1",
+      "dst": "P3",
+      "ul": 10,
+      "tip": "PCR01-5293960381-T14"
+    },
+    {
+      "t": 80928,
+      "event": "dispense",
+      "cart": null,
+      "station": "W202",
+      "duration": 175,
+      "src": "EP1",
+      "dst": "P3",
+      "ul": 10,
+      "tip": "PCR01-5293960381-T14"
+    },
+    {
+      "t": 81103,
+      "event": "eject",
+      "cart": null,
+      "station": "W202",
+      "duration": 85,
+      "src": "EP1",
+      "dst": "P3",
+      "ul": 10,
+      "tip": "PCR01-5293960381-T14"
+    },
+    {
+      "t": 81188,
+      "event": "well_scan",
+      "cart": null,
+      "station": "W202",
+      "duration": 90,
+      "vessel": "P4",
+      "expected": "D"
+    },
+    {
+      "t": 81278,
+      "event": "tip_pick",
+      "cart": null,
+      "station": "W202",
+      "duration": 90,
+      "src": "EP1",
+      "dst": "P4",
+      "ul": 10,
+      "tip": "PCR01-5293960381-T15"
+    },
+    {
+      "t": 81368,
+      "event": "aspirate",
+      "cart": null,
+      "station": "W202",
+      "duration": 175,
+      "src": "EP1",
+      "dst": "P4",
+      "ul": 10,
+      "tip": "PCR01-5293960381-T15"
+    },
+    {
+      "t": 81543,
+      "event": "dispense",
+      "cart": null,
+      "station": "W202",
+      "duration": 175,
+      "src": "EP1",
+      "dst": "P4",
+      "ul": 10,
+      "tip": "PCR01-5293960381-T15"
+    },
+    {
+      "t": 81718,
+      "event": "eject",
+      "cart": null,
+      "station": "W202",
+      "duration": 85,
+      "src": "EP1",
+      "dst": "P4",
+      "ul": 10,
+      "tip": "PCR01-5293960381-T15"
+    },
+    {
+      "t": 81803,
+      "event": "contact_start",
+      "cart": null,
+      "station": "W202",
+      "vessel": "EP1",
+      "op": "close",
+      "index": 32
+    },
+    {
+      "t": 82560,
+      "event": "contact_end",
+      "cart": null,
+      "station": "W202",
+      "vessel": "EP1",
+      "op": "close",
+      "index": 32,
+      "reason": "ok"
+    },
+    {
+      "t": 82560,
+      "event": "recap",
+      "cart": null,
+      "station": "W202",
+      "duration": 90,
+      "vessel": "EP1"
+    },
+    {
+      "t": 82650,
+      "event": "contact_start",
+      "cart": null,
+      "station": "W202",
+      "vessel": "EP2",
+      "op": "open",
+      "index": 33
+    },
+    {
+      "t": 83408,
+      "event": "contact_end",
+      "cart": null,
+      "station": "W202",
+      "vessel": "EP2",
+      "op": "open",
+      "index": 33,
+      "reason": "ok"
+    },
+    {
+      "t": 83408,
+      "event": "uncap",
+      "cart": null,
+      "station": "W202",
+      "duration": 100,
+      "vessel": "EP2"
+    },
+    {
+      "t": 83508,
+      "event": "well_scan",
+      "cart": null,
+      "station": "W202",
+      "duration": 90,
+      "vessel": "P1",
+      "expected": "A"
+    },
+    {
+      "t": 83598,
+      "event": "tip_pick",
+      "cart": null,
+      "station": "W202",
+      "duration": 90,
+      "src": "EP2",
+      "dst": "P1",
+      "ul": 5,
+      "tip": "PCR01-5293960381-T16"
+    },
+    {
+      "t": 83688,
+      "event": "aspirate",
+      "cart": null,
+      "station": "W202",
+      "duration": 175,
+      "src": "EP2",
+      "dst": "P1",
+      "ul": 5,
+      "tip": "PCR01-5293960381-T16"
+    },
+    {
+      "t": 83863,
+      "event": "dispense",
+      "cart": null,
+      "station": "W202",
+      "duration": 175,
+      "src": "EP2",
+      "dst": "P1",
+      "ul": 5,
+      "tip": "PCR01-5293960381-T16"
+    },
+    {
+      "t": 84038,
+      "event": "eject",
+      "cart": null,
+      "station": "W202",
+      "duration": 85,
+      "src": "EP2",
+      "dst": "P1",
+      "ul": 5,
+      "tip": "PCR01-5293960381-T16"
+    },
+    {
+      "t": 84123,
+      "event": "contact_start",
+      "cart": null,
+      "station": "W202",
+      "vessel": "EP2",
+      "op": "close",
+      "index": 34
+    },
+    {
+      "t": 84880,
+      "event": "contact_end",
+      "cart": null,
+      "station": "W202",
+      "vessel": "EP2",
+      "op": "close",
+      "index": 34,
+      "reason": "ok"
+    },
+    {
+      "t": 84880,
+      "event": "recap",
+      "cart": null,
+      "station": "W202",
+      "duration": 90,
+      "vessel": "EP2"
+    },
+    {
+      "t": 84970,
+      "event": "contact_start",
+      "cart": null,
+      "station": "W202",
+      "vessel": "EP6",
+      "op": "open",
+      "index": 35
+    },
+    {
+      "t": 85728,
+      "event": "contact_end",
+      "cart": null,
+      "station": "W202",
+      "vessel": "EP6",
+      "op": "open",
+      "index": 35,
+      "reason": "ok"
+    },
+    {
+      "t": 85728,
+      "event": "uncap",
+      "cart": null,
+      "station": "W202",
+      "duration": 100,
+      "vessel": "EP6"
+    },
+    {
+      "t": 85828,
+      "event": "well_scan",
+      "cart": null,
+      "station": "W202",
+      "duration": 90,
+      "vessel": "P2",
+      "expected": "B"
+    },
+    {
+      "t": 85918,
+      "event": "tip_pick",
+      "cart": null,
+      "station": "W202",
+      "duration": 90,
+      "src": "EP6",
+      "dst": "P2",
+      "ul": 5,
+      "tip": "PCR01-5293960381-T17"
+    },
+    {
+      "t": 86008,
+      "event": "aspirate",
+      "cart": null,
+      "station": "W202",
+      "duration": 175,
+      "src": "EP6",
+      "dst": "P2",
+      "ul": 5,
+      "tip": "PCR01-5293960381-T17"
+    },
+    {
+      "t": 86183,
+      "event": "dispense",
+      "cart": null,
+      "station": "W202",
+      "duration": 175,
+      "src": "EP6",
+      "dst": "P2",
+      "ul": 5,
+      "tip": "PCR01-5293960381-T17"
+    },
+    {
+      "t": 86358,
+      "event": "eject",
+      "cart": null,
+      "station": "W202",
+      "duration": 85,
+      "src": "EP6",
+      "dst": "P2",
+      "ul": 5,
+      "tip": "PCR01-5293960381-T17"
+    },
+    {
+      "t": 86443,
+      "event": "contact_start",
+      "cart": null,
+      "station": "W202",
+      "vessel": "EP6",
+      "op": "close",
+      "index": 36
+    },
+    {
+      "t": 87200,
+      "event": "contact_end",
+      "cart": null,
+      "station": "W202",
+      "vessel": "EP6",
+      "op": "close",
+      "index": 36,
+      "reason": "ok"
+    },
+    {
+      "t": 87200,
+      "event": "recap",
+      "cart": null,
+      "station": "W202",
+      "duration": 90,
+      "vessel": "EP6"
+    },
+    {
+      "t": 87290,
+      "event": "contact_start",
+      "cart": null,
+      "station": "W202",
+      "vessel": "EP5",
+      "op": "open",
+      "index": 37
+    },
+    {
+      "t": 88048,
+      "event": "contact_end",
+      "cart": null,
+      "station": "W202",
+      "vessel": "EP5",
+      "op": "open",
+      "index": 37,
+      "reason": "ok"
+    },
+    {
+      "t": 88048,
+      "event": "uncap",
+      "cart": null,
+      "station": "W202",
+      "duration": 100,
+      "vessel": "EP5"
+    },
+    {
+      "t": 88148,
+      "event": "well_scan",
+      "cart": null,
+      "station": "W202",
+      "duration": 90,
+      "vessel": "P3",
+      "expected": "H"
+    },
+    {
+      "t": 88238,
+      "event": "tip_pick",
+      "cart": null,
+      "station": "W202",
+      "duration": 90,
+      "src": "EP5",
+      "dst": "P3",
+      "ul": 5,
+      "tip": "PCR01-5293960381-T18"
+    },
+    {
+      "t": 88328,
+      "event": "aspirate",
+      "cart": null,
+      "station": "W202",
+      "duration": 175,
+      "src": "EP5",
+      "dst": "P3",
+      "ul": 5,
+      "tip": "PCR01-5293960381-T18"
+    },
+    {
+      "t": 88503,
+      "event": "dispense",
+      "cart": null,
+      "station": "W202",
+      "duration": 175,
+      "src": "EP5",
+      "dst": "P3",
+      "ul": 5,
+      "tip": "PCR01-5293960381-T18"
+    },
+    {
+      "t": 88678,
+      "event": "eject",
+      "cart": null,
+      "station": "W202",
+      "duration": 85,
+      "src": "EP5",
+      "dst": "P3",
+      "ul": 5,
+      "tip": "PCR01-5293960381-T18"
+    },
+    {
+      "t": 88763,
+      "event": "contact_start",
+      "cart": null,
+      "station": "W202",
+      "vessel": "EP5",
+      "op": "close",
+      "index": 38
+    },
+    {
+      "t": 89520,
+      "event": "contact_end",
+      "cart": null,
+      "station": "W202",
+      "vessel": "EP5",
+      "op": "close",
+      "index": 38,
+      "reason": "ok"
+    },
+    {
+      "t": 89520,
+      "event": "recap",
+      "cart": null,
+      "station": "W202",
+      "duration": 90,
+      "vessel": "EP5"
+    },
+    {
+      "t": 89610,
+      "event": "contact_start",
+      "cart": null,
+      "station": "W202",
+      "vessel": "EP3",
+      "op": "open",
+      "index": 39
+    },
+    {
+      "t": 90368,
+      "event": "contact_end",
+      "cart": null,
+      "station": "W202",
+      "vessel": "EP3",
+      "op": "open",
+      "index": 39,
+      "reason": "ok"
+    },
+    {
+      "t": 90368,
+      "event": "uncap",
+      "cart": null,
+      "station": "W202",
+      "duration": 100,
+      "vessel": "EP3"
+    },
+    {
+      "t": 90468,
+      "event": "well_scan",
+      "cart": null,
+      "station": "W202",
+      "duration": 90,
+      "vessel": "P4",
+      "expected": "D"
+    },
+    {
+      "t": 90558,
+      "event": "tip_pick",
+      "cart": null,
+      "station": "W202",
+      "duration": 90,
+      "src": "EP3",
+      "dst": "P4",
+      "ul": 5,
+      "tip": "PCR01-5293960381-T19"
+    },
+    {
+      "t": 90648,
+      "event": "aspirate",
+      "cart": null,
+      "station": "W202",
+      "duration": 175,
+      "src": "EP3",
+      "dst": "P4",
+      "ul": 5,
+      "tip": "PCR01-5293960381-T19"
+    },
+    {
+      "t": 90823,
+      "event": "dispense",
+      "cart": null,
+      "station": "W202",
+      "duration": 175,
+      "src": "EP3",
+      "dst": "P4",
+      "ul": 5,
+      "tip": "PCR01-5293960381-T19"
+    },
+    {
+      "t": 90998,
+      "event": "eject",
+      "cart": null,
+      "station": "W202",
+      "duration": 85,
+      "src": "EP3",
+      "dst": "P4",
+      "ul": 5,
+      "tip": "PCR01-5293960381-T19"
+    },
+    {
+      "t": 91083,
+      "event": "contact_start",
+      "cart": null,
+      "station": "W202",
+      "vessel": "EP3",
+      "op": "close",
+      "index": 40
+    },
+    {
+      "t": 91840,
+      "event": "contact_end",
+      "cart": null,
+      "station": "W202",
+      "vessel": "EP3",
+      "op": "close",
+      "index": 40,
+      "reason": "ok"
+    },
+    {
+      "t": 91840,
+      "event": "recap",
+      "cart": null,
+      "station": "W202",
+      "duration": 90,
+      "vessel": "EP3"
+    },
+    {
+      "t": 91930,
+      "event": "contact_start",
+      "cart": null,
+      "station": "W202",
+      "vessel": "P1",
+      "op": "close",
+      "index": 41
+    },
+    {
+      "t": 92511,
+      "event": "contact_end",
+      "cart": null,
+      "station": "W202",
+      "vessel": "P1",
+      "op": "close",
+      "index": 41,
+      "reason": "ok"
+    },
+    {
+      "t": 92511,
+      "event": "seal",
+      "cart": null,
+      "station": "W202",
+      "duration": 110,
+      "vessel": "P1",
+      "locked": true
+    },
+    {
+      "t": 92621,
+      "event": "contact_start",
+      "cart": null,
+      "station": "W202",
+      "vessel": "P2",
+      "op": "close",
+      "index": 42
+    },
+    {
+      "t": 93202,
+      "event": "contact_end",
+      "cart": null,
+      "station": "W202",
+      "vessel": "P2",
+      "op": "close",
+      "index": 42,
+      "reason": "ok"
+    },
+    {
+      "t": 93202,
+      "event": "seal",
+      "cart": null,
+      "station": "W202",
+      "duration": 110,
+      "vessel": "P2",
+      "locked": true
+    },
+    {
+      "t": 93312,
+      "event": "contact_start",
+      "cart": null,
+      "station": "W202",
+      "vessel": "P3",
+      "op": "close",
+      "index": 43
+    },
+    {
+      "t": 93893,
+      "event": "contact_end",
+      "cart": null,
+      "station": "W202",
+      "vessel": "P3",
+      "op": "close",
+      "index": 43,
+      "reason": "ok"
+    },
+    {
+      "t": 93893,
+      "event": "seal",
+      "cart": null,
+      "station": "W202",
+      "duration": 110,
+      "vessel": "P3",
+      "locked": true
+    },
+    {
+      "t": 94003,
+      "event": "contact_start",
+      "cart": null,
+      "station": "W202",
+      "vessel": "P4",
+      "op": "close",
+      "index": 44
+    },
+    {
+      "t": 94584,
+      "event": "contact_end",
+      "cart": null,
+      "station": "W202",
+      "vessel": "P4",
+      "op": "close",
+      "index": 44,
+      "reason": "ok"
+    },
+    {
+      "t": 94584,
+      "event": "seal",
+      "cart": null,
+      "station": "W202",
+      "duration": 110,
+      "vessel": "P4",
+      "locked": true
+    },
+    {
+      "t": 94694,
+      "event": "mix",
+      "cart": null,
+      "station": "W202",
+      "duration": 340
+    },
+    {
+      "t": 95034,
+      "event": "collect",
+      "cart": null,
+      "station": "W202",
+      "duration": 230
+    },
+    {
+      "t": 95264,
+      "event": "sealed_rack",
+      "cart": null,
+      "station": "W202",
+      "duration": 110
+    },
+    {
+      "t": 95380,
+      "event": "depart",
+      "cart": 1,
+      "slot": 2,
+      "wait": 6
+    },
+    {
+      "t": 98150,
+      "event": "depart",
+      "cart": 0,
+      "slot": 1,
+      "wait": 2776
+    },
+    {
+      "t": 100431,
+      "event": "dock",
+      "cart": 1,
+      "slot": 2
+    },
+    {
+      "t": 100431,
+      "event": "reach",
+      "cart": 1,
+      "load": 1,
+      "src": "nest1",
+      "to": "pad2"
+    },
+    {
+      "t": 101283,
+      "event": "grip",
+      "cart": 1,
+      "load": 1,
+      "force": 4.5978
+    },
+    {
+      "t": 101773,
+      "event": "lift",
+      "cart": 1,
+      "load": 1
+    },
+    {
+      "t": 103201,
+      "event": "dock",
+      "cart": 0,
+      "slot": 1
+    },
+    {
+      "t": 103376,
+      "event": "land",
+      "cart": 1,
+      "load": 1,
+      "to": "pad2"
+    },
+    {
+      "t": 104123,
+      "event": "settled",
+      "cart": 1,
+      "load": 1,
+      "to": "pad2",
+      "mm": 5e-05
+    },
+    {
+      "t": 104200,
+      "event": "scan",
+      "cart": 0,
+      "load": 0,
+      "code": "B00000001"
+    },
+    {
+      "t": 104200,
+      "event": "reach",
+      "cart": 0,
+      "load": 0,
+      "src": "pad1",
+      "to": "nest0"
+    },
+    {
+      "t": 105052,
+      "event": "grip",
+      "cart": 0,
+      "load": 0,
+      "force": 4.5979
+    },
+    {
+      "t": 105122,
+      "event": "stow",
+      "cart": 1,
+      "load": 1
+    },
+    {
+      "t": 105130,
+      "event": "depart",
+      "cart": 1,
+      "slot": -1,
+      "wait": 8
+    },
+    {
+      "t": 105542,
+      "event": "lift",
+      "cart": 0,
+      "load": 0
+    },
+    {
+      "t": 107145,
+      "event": "land",
+      "cart": 0,
+      "load": 0,
+      "to": "nest0"
+    },
+    {
+      "t": 107892,
+      "event": "settled",
+      "cart": 0,
+      "load": 0,
+      "to": "nest0",
+      "mm": 0.00019
+    },
+    {
+      "t": 107892,
+      "event": "stow",
+      "cart": 0,
+      "load": 0
+    },
+    {
+      "t": 109570,
+      "event": "depart",
+      "cart": 0,
+      "slot": 0,
+      "wait": 1678
+    },
+    {
+      "t": 110181,
+      "event": "park",
+      "cart": 1,
+      "slot": -1
+    },
+    {
+      "t": 114621,
+      "event": "dock",
+      "cart": 0,
+      "slot": 0
+    },
+    {
+      "t": 114621,
+      "event": "reach",
+      "cart": 0,
+      "load": 0,
+      "src": "nest0",
+      "to": "pad0"
+    },
+    {
+      "t": 115473,
+      "event": "grip",
+      "cart": 0,
+      "load": 0,
+      "force": 4.5978
+    },
+    {
+      "t": 115963,
+      "event": "lift",
+      "cart": 0,
+      "load": 0
+    },
+    {
+      "t": 117566,
+      "event": "land",
+      "cart": 0,
+      "load": 0,
+      "to": "pad0"
+    },
+    {
+      "t": 118313,
+      "event": "settled",
+      "cart": 0,
+      "load": 0,
+      "to": "pad0",
+      "mm": 6e-05
+    },
+    {
+      "t": 119312,
+      "event": "stow",
+      "cart": 0,
+      "load": 0
+    },
+    {
+      "t": 119312,
+      "event": "residual_hold",
+      "cart": null,
+      "station": "F101",
+      "duration": 140
+    },
+    {
+      "t": 119460,
+      "event": "depart",
+      "cart": 0,
+      "slot": -1,
+      "wait": 8
+    },
+    {
+      "t": 122728,
+      "event": "park",
+      "cart": 0,
+      "slot": -1
+    },
+    {
+      "t": 122728,
+      "event": "lock",
+      "cart": null,
+      "station": "T303",
+      "duration": 240
+    },
+    {
+      "t": 122968,
+      "event": "start",
+      "cart": null,
+      "station": "T303",
+      "duration": 140,
+      "run": "d09c6c1d58be16e640",
+      "bind": "a805bf4853068f63ec02e8a47909d31a6c2378a341cdc63e24ddfb49cf6dd92e"
+    },
+    {
+      "t": 123108,
+      "event": "cycle",
+      "cart": null,
+      "station": "T303",
+      "duration": 125,
+      "cycle": 1
+    },
+    {
+      "t": 123233,
+      "event": "cycle",
+      "cart": null,
+      "station": "T303",
+      "duration": 125,
+      "cycle": 2
+    },
+    {
+      "t": 123358,
+      "event": "cycle",
+      "cart": null,
+      "station": "T303",
+      "duration": 125,
+      "cycle": 3
+    },
+    {
+      "t": 123483,
+      "event": "cycle",
+      "cart": null,
+      "station": "T303",
+      "duration": 125,
+      "cycle": 4
+    },
+    {
+      "t": 123608,
+      "event": "cycle",
+      "cart": null,
+      "station": "T303",
+      "duration": 125,
+      "cycle": 5
+    },
+    {
+      "t": 123733,
+      "event": "cycle",
+      "cart": null,
+      "station": "T303",
+      "duration": 125,
+      "cycle": 6
+    },
+    {
+      "t": 123858,
+      "event": "cycle",
+      "cart": null,
+      "station": "T303",
+      "duration": 125,
+      "cycle": 7
+    },
+    {
+      "t": 123983,
+      "event": "cycle",
+      "cart": null,
+      "station": "T303",
+      "duration": 125,
+      "cycle": 8
+    },
+    {
+      "t": 124108,
+      "event": "cycle",
+      "cart": null,
+      "station": "T303",
+      "duration": 125,
+      "cycle": 9
+    },
+    {
+      "t": 124233,
+      "event": "cycle",
+      "cart": null,
+      "station": "T303",
+      "duration": 125,
+      "cycle": 10
+    },
+    {
+      "t": 124358,
+      "event": "cycle",
+      "cart": null,
+      "station": "T303",
+      "duration": 125,
+      "cycle": 11
+    },
+    {
+      "t": 124483,
+      "event": "cycle",
+      "cart": null,
+      "station": "T303",
+      "duration": 125,
+      "cycle": 12
+    },
+    {
+      "t": 124608,
+      "event": "cycle",
+      "cart": null,
+      "station": "T303",
+      "duration": 125,
+      "cycle": 13
+    },
+    {
+      "t": 124733,
+      "event": "cycle",
+      "cart": null,
+      "station": "T303",
+      "duration": 125,
+      "cycle": 14
+    },
+    {
+      "t": 124858,
+      "event": "cycle",
+      "cart": null,
+      "station": "T303",
+      "duration": 125,
+      "cycle": 15
+    },
+    {
+      "t": 124983,
+      "event": "cycle",
+      "cart": null,
+      "station": "T303",
+      "duration": 125,
+      "cycle": 16
+    },
+    {
+      "t": 125108,
+      "event": "cycle",
+      "cart": null,
+      "station": "T303",
+      "duration": 125,
+      "cycle": 17
+    },
+    {
+      "t": 125233,
+      "event": "cycle",
+      "cart": null,
+      "station": "T303",
+      "duration": 125,
+      "cycle": 18
+    },
+    {
+      "t": 125358,
+      "event": "cycle",
+      "cart": null,
+      "station": "T303",
+      "duration": 125,
+      "cycle": 19
+    },
+    {
+      "t": 125483,
+      "event": "cycle",
+      "cart": null,
+      "station": "T303",
+      "duration": 125,
+      "cycle": 20
+    },
+    {
+      "t": 125608,
+      "event": "cycle",
+      "cart": null,
+      "station": "T303",
+      "duration": 125,
+      "cycle": 21
+    },
+    {
+      "t": 125733,
+      "event": "cycle",
+      "cart": null,
+      "station": "T303",
+      "duration": 125,
+      "cycle": 22
+    },
+    {
+      "t": 125858,
+      "event": "cycle",
+      "cart": null,
+      "station": "T303",
+      "duration": 125,
+      "cycle": 23
+    },
+    {
+      "t": 125983,
+      "event": "cycle",
+      "cart": null,
+      "station": "T303",
+      "duration": 125,
+      "cycle": 24
+    },
+    {
+      "t": 126108,
+      "event": "cycle",
+      "cart": null,
+      "station": "T303",
+      "duration": 125,
+      "cycle": 25
+    },
+    {
+      "t": 126233,
+      "event": "cycle",
+      "cart": null,
+      "station": "T303",
+      "duration": 125,
+      "cycle": 26
+    },
+    {
+      "t": 126358,
+      "event": "cycle",
+      "cart": null,
+      "station": "T303",
+      "duration": 125,
+      "cycle": 27
+    },
+    {
+      "t": 126483,
+      "event": "cycle",
+      "cart": null,
+      "station": "T303",
+      "duration": 125,
+      "cycle": 28
+    },
+    {
+      "t": 126608,
+      "event": "cycle",
+      "cart": null,
+      "station": "T303",
+      "duration": 125,
+      "cycle": 29
+    },
+    {
+      "t": 126733,
+      "event": "cycle",
+      "cart": null,
+      "station": "T303",
+      "duration": 125,
+      "cycle": 30
+    },
+    {
+      "t": 126858,
+      "event": "complete",
+      "cart": null,
+      "station": "T303",
+      "duration": 200,
+      "run": "d09c6c1d58be16e640"
+    },
+    {
+      "t": 127058,
+      "event": "permit",
+      "cart": null,
+      "station": "T303",
+      "duration": 190,
+      "run": "d09c6c1d58be16e640"
+    },
+    {
+      "t": 127250,
+      "event": "depart",
+      "cart": 2,
+      "slot": 2,
+      "wait": 2
+    },
+    {
+      "t": 130518,
+      "event": "dock",
+      "cart": 2,
+      "slot": 2
+    },
+    {
+      "t": 131517,
+      "event": "scan",
+      "cart": 2,
+      "load": 1,
+      "code": "B00000002"
+    },
+    {
+      "t": 131517,
+      "event": "reach",
+      "cart": 2,
+      "load": 1,
+      "src": "pad2",
+      "to": "nest2"
+    },
+    {
+      "t": 132369,
+      "event": "grip",
+      "cart": 2,
+      "load": 1,
+      "force": 4.5979
+    },
+    {
+      "t": 132859,
+      "event": "lift",
+      "cart": 2,
+      "load": 1
+    },
+    {
+      "t": 134462,
+      "event": "land",
+      "cart": 2,
+      "load": 1,
+      "to": "nest2"
+    },
+    {
+      "t": 135209,
+      "event": "settled",
+      "cart": 2,
+      "load": 1,
+      "to": "nest2",
+      "mm": 0.00019
+    },
+    {
+      "t": 135209,
+      "event": "stow",
+      "cart": 2,
+      "load": 1
+    },
+    {
+      "t": 135210,
+      "event": "depart",
+      "cart": 2,
+      "slot": 3,
+      "wait": 1
+    },
+    {
+      "t": 140261,
+      "event": "dock",
+      "cart": 2,
+      "slot": 3
+    },
+    {
+      "t": 140261,
+      "event": "reach",
+      "cart": 2,
+      "load": 1,
+      "src": "nest2",
+      "to": "pad3"
+    },
+    {
+      "t": 141113,
+      "event": "grip",
+      "cart": 2,
+      "load": 1,
+      "force": 4.5978
+    },
+    {
+      "t": 141603,
+      "event": "lift",
+      "cart": 2,
+      "load": 1
+    },
+    {
+      "t": 143206,
+      "event": "land",
+      "cart": 2,
+      "load": 1,
+      "to": "pad3"
+    },
+    {
+      "t": 143953,
+      "event": "settled",
+      "cart": 2,
+      "load": 1,
+      "to": "pad3",
+      "mm": 6e-05
+    },
+    {
+      "t": 144952,
+      "event": "stow",
+      "cart": 2,
+      "load": 1
+    },
+    {
+      "t": 144952,
+      "event": "gel_pack",
+      "cart": null,
+      "station": "G304",
+      "duration": 280
+    },
+    {
+      "t": 145232,
+      "event": "lane_scan",
+      "cart": null,
+      "station": "G304",
+      "duration": 120,
+      "vessel": "EP7",
+      "lane": 1,
+      "expected": "L"
+    },
+    {
+      "t": 145352,
+      "event": "contact_start",
+      "cart": null,
+      "station": "G304",
+      "vessel": "EP7",
+      "op": "open",
+      "index": 45
+    },
+    {
+      "t": 146110,
+      "event": "contact_end",
+      "cart": null,
+      "station": "G304",
+      "vessel": "EP7",
+      "op": "open",
+      "index": 45,
+      "reason": "ok"
+    },
+    {
+      "t": 146110,
+      "event": "uncap",
+      "cart": null,
+      "station": "G304",
+      "duration": 90,
+      "vessel": "EP7"
+    },
+    {
+      "t": 146200,
+      "event": "tip_pick",
+      "cart": null,
+      "station": "G304",
+      "duration": 90,
+      "src": "EP7",
+      "dst": "G1",
+      "ul": 10,
+      "tip": "PCR01-5293960381-T20"
+    },
+    {
+      "t": 146290,
+      "event": "aspirate",
+      "cart": null,
+      "station": "G304",
+      "duration": 175,
+      "src": "EP7",
+      "dst": "G1",
+      "ul": 10,
+      "tip": "PCR01-5293960381-T20"
+    },
+    {
+      "t": 146465,
+      "event": "dispense",
+      "cart": null,
+      "station": "G304",
+      "duration": 175,
+      "src": "EP7",
+      "dst": "G1",
+      "ul": 10,
+      "tip": "PCR01-5293960381-T20"
+    },
+    {
+      "t": 146640,
+      "event": "eject",
+      "cart": null,
+      "station": "G304",
+      "duration": 85,
+      "src": "EP7",
+      "dst": "G1",
+      "ul": 10,
+      "tip": "PCR01-5293960381-T20"
+    },
+    {
+      "t": 146725,
+      "event": "contact_start",
+      "cart": null,
+      "station": "G304",
+      "vessel": "EP7",
+      "op": "close",
+      "index": 46
+    },
+    {
+      "t": 147482,
+      "event": "contact_end",
+      "cart": null,
+      "station": "G304",
+      "vessel": "EP7",
+      "op": "close",
+      "index": 46,
+      "reason": "ok"
+    },
+    {
+      "t": 147482,
+      "event": "recap",
+      "cart": null,
+      "station": "G304",
+      "duration": 90,
+      "vessel": "EP7"
+    },
+    {
+      "t": 147572,
+      "event": "lane_scan",
+      "cart": null,
+      "station": "G304",
+      "duration": 120,
+      "vessel": "P2",
+      "lane": 2,
+      "expected": "A"
+    },
+    {
+      "t": 147692,
+      "event": "hold",
+      "cart": null,
+      "reason": "lane_identity"
+    }
+  ],
+  "seats": [
+    "pad0",
+    "pad3",
+    "side2"
+  ],
+  "layout": [
+    [
+      "pad0",
+      true
+    ],
+    [
+      "pad1",
+      true
+    ],
+    [
+      "pad3",
+      true
+    ]
+  ],
+  "seed": 5293960381,
+  "order": "PCR01-5293960381",
+  "scene": "swap_lane",
+  "status": "lane_identity",
+  "device": "idle",
+  "run": "d09c6c1d58be16e640",
+  "receipt": null,
+  "delay": [
+    40,
+    32,
+    0
+  ],
+  "tally": {
+    "remaining": {
+      "stock-MM": {
+        "MM": 625
+      },
+      "stock-PM": {
+        "PM": 450
+      },
+      "stock-A": {
+        "A": 90
+      },
+      "stock-B": {
+        "B": 90
+      },
+      "stock-H": {
+        "H": 90
+      },
+      "stock-D": {
+        "D": 90
+      },
+      "stock-L": {
+        "L": 135
+      },
+      "EP1": {
+        "PM": 10
+      },
+      "EP2": {
+        "A": 5
+      },
+      "EP3": {
+        "D": 5
+      },
+      "EP4": {
+        "MM": 15
+      },
+      "EP5": {
+        "H": 5
+      },
+      "EP6": {
+        "B": 5
+      },
+      "EP7": {
+        "L": 5
+      },
+      "P1": {
+        "A": 30
+      },
+      "P2": {
+        "B": 30
+      },
+      "P3": {
+        "H": 30
+      },
+      "P4": {
+        "D": 30
+      },
+      "G1": {
+        "L": 10
+      },
+      "G2": {},
+      "G3": {},
+      "G4": {},
+      "G5": {}
+    },
+    "sealed": [
+      "EP1",
+      "EP2",
+      "EP3",
+      "EP4",
+      "EP5",
+      "EP6",
+      "EP7",
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "stock-A",
+      "stock-B",
+      "stock-D",
+      "stock-H",
+      "stock-L",
+      "stock-MM",
+      "stock-PM"
+    ],
+    "supplies": {
+      "ep15": 0,
+      "pcr200": 0,
+      "small_tips": 4,
+      "large_tips": 0,
+      "gel_pack": 0
+    },
+    "tips": [
+      "PCR01-5293960381-T01",
+      "PCR01-5293960381-T02",
+      "PCR01-5293960381-T03",
+      "PCR01-5293960381-T04",
+      "PCR01-5293960381-T05",
+      "PCR01-5293960381-T06",
+      "PCR01-5293960381-T07",
+      "PCR01-5293960381-T08",
+      "PCR01-5293960381-T09",
+      "PCR01-5293960381-T10",
+      "PCR01-5293960381-T11",
+      "PCR01-5293960381-T12",
+      "PCR01-5293960381-T13",
+      "PCR01-5293960381-T14",
+      "PCR01-5293960381-T15",
+      "PCR01-5293960381-T16",
+      "PCR01-5293960381-T17",
+      "PCR01-5293960381-T18",
+      "PCR01-5293960381-T19",
+      "PCR01-5293960381-T20"
+    ],
+    "entries": [
+      {
+        "src": "stock-PM",
+        "dst": "EP1",
+        "ul": 50,
+        "tag": "PM",
+        "tip": "PCR01-5293960381-T01"
+      },
+      {
+        "src": "stock-A",
+        "dst": "EP2",
+        "ul": 10,
+        "tag": "A",
+        "tip": "PCR01-5293960381-T02"
+      },
+      {
+        "src": "stock-D",
+        "dst": "EP3",
+        "ul": 10,
+        "tag": "D",
+        "tip": "PCR01-5293960381-T03"
+      },
+      {
+        "src": "stock-MM",
+        "dst": "EP4",
+        "ul": 75,
+        "tag": "MM",
+        "tip": "PCR01-5293960381-T04"
+      },
+      {
+        "src": "stock-H",
+        "dst": "EP5",
+        "ul": 10,
+        "tag": "H",
+        "tip": "PCR01-5293960381-T05"
+      },
+      {
+        "src": "stock-B",
+        "dst": "EP6",
+        "ul": 10,
+        "tag": "B",
+        "tip": "PCR01-5293960381-T06"
+      },
+      {
+        "src": "stock-L",
+        "dst": "EP7",
+        "ul": 15,
+        "tag": "L",
+        "tip": "PCR01-5293960381-T07"
+      },
+      {
+        "src": "EP4",
+        "dst": "P1",
+        "ul": 15,
+        "tag": "MM",
+        "tip": "PCR01-5293960381-T08"
+      },
+      {
+        "src": "EP4",
+        "dst": "P2",
+        "ul": 15,
+        "tag": "MM",
+        "tip": "PCR01-5293960381-T09"
+      },
+      {
+        "src": "EP4",
+        "dst": "P3",
+        "ul": 15,
+        "tag": "MM",
+        "tip": "PCR01-5293960381-T10"
+      },
+      {
+        "src": "EP4",
+        "dst": "P4",
+        "ul": 15,
+        "tag": "MM",
+        "tip": "PCR01-5293960381-T11"
+      },
+      {
+        "src": "EP1",
+        "dst": "P1",
+        "ul": 10,
+        "tag": "PM",
+        "tip": "PCR01-5293960381-T12"
+      },
+      {
+        "src": "EP1",
+        "dst": "P2",
+        "ul": 10,
+        "tag": "PM",
+        "tip": "PCR01-5293960381-T13"
+      },
+      {
+        "src": "EP1",
+        "dst": "P3",
+        "ul": 10,
+        "tag": "PM",
+        "tip": "PCR01-5293960381-T14"
+      },
+      {
+        "src": "EP1",
+        "dst": "P4",
+        "ul": 10,
+        "tag": "PM",
+        "tip": "PCR01-5293960381-T15"
+      },
+      {
+        "src": "EP2",
+        "dst": "P1",
+        "ul": 5,
+        "tag": "A",
+        "tip": "PCR01-5293960381-T16"
+      },
+      {
+        "src": "EP6",
+        "dst": "P2",
+        "ul": 5,
+        "tag": "B",
+        "tip": "PCR01-5293960381-T17"
+      },
+      {
+        "src": "EP5",
+        "dst": "P3",
+        "ul": 5,
+        "tag": "H",
+        "tip": "PCR01-5293960381-T18"
+      },
+      {
+        "src": "EP3",
+        "dst": "P4",
+        "ul": 5,
+        "tag": "D",
+        "tip": "PCR01-5293960381-T19"
+      },
+      {
+        "src": "EP7",
+        "dst": "G1",
+        "ul": 10,
+        "tag": "L",
+        "tip": "PCR01-5293960381-T20"
+      }
+    ],
+    "ep": {
+      "PM": "EP1",
+      "A": "EP2",
+      "D": "EP3",
+      "MM": "EP4",
+      "H": "EP5",
+      "B": "EP6",
+      "L": "EP7"
+    },
+    "tubes": {
+      "A": "P1",
+      "B": "P2",
+      "H": "P3",
+      "D": "P4"
+    }
+  },
+  "gel": null,
+  "image_sha": null,
+  "operations": [
+    {
+      "index": 0,
+      "t": 495,
+      "station": "F101",
+      "vessel": "EP1",
+      "op": "place",
+      "kind": "ep15",
+      "steps": 1615,
+      "phases": [
+        [
+          0,
+          "approach"
+        ],
+        [
+          246,
+          "grasp"
+        ],
+        [
+          329,
+          "lift"
+        ],
+        [
+          521,
+          "carry"
+        ],
+        [
+          713,
+          "lower"
+        ],
+        [
+          903,
+          "seat"
+        ],
+        [
+          944,
+          "release"
+        ],
+        [
+          1027,
+          "retract"
+        ],
+        [
+          1273,
+          "home"
+        ],
+        [
+          1465,
+          "free"
+        ],
+        [
+          1498,
+          "secure"
+        ],
+        [
+          1582,
+          "located"
+        ]
+      ],
+      "peak_jaw": 0.6801284,
+      "peak_clamp": 0.9126641,
+      "peak_tool": 0.0,
+      "peak_stop": 0.0,
+      "peak_tilt": 0.0261613,
+      "contact_ticks": 0,
+      "stable": 33,
+      "free": 33,
+      "min_grip": 0.6647863,
+      "carry_z": 36.0005441,
+      "free_xy": 0.051123,
+      "held_min": null,
+      "sealed_max": null,
+      "rim_min": null,
+      "unexpected": null,
+      "reason": "ok",
+      "angle": -0.0282539,
+      "xy": 0.0101176,
+      "z": 0.0013776,
+      "track": "87246752799897d2e53326f5278a9b3660677d76cb231a8b1f1a6617ec7127d7"
+    },
+    {
+      "index": 1,
+      "t": 2110,
+      "station": "F101",
+      "vessel": "EP1",
+      "op": "open",
+      "kind": "ep15",
+      "steps": 758,
+      "phases": [
+        [
+          0,
+          "align"
+        ],
+        [
+          187,
+          "insert"
+        ],
+        [
+          280,
+          "pry"
+        ],
+        [
+          446,
+          "unload"
+        ],
+        [
+          461,
+          "withdraw"
+        ],
+        [
+          554,
+          "park"
+        ],
+        [
+          658,
+          "held"
+        ]
+      ],
+      "peak_jaw": 0.0,
+      "peak_clamp": 0.9126684,
+      "peak_tool": 0.0840274,
+      "peak_stop": 0.0,
+      "peak_tilt": 0.0536831,
+      "contact_ticks": 77,
+      "stable": 100,
+      "free": 0,
+      "min_grip": null,
+      "carry_z": null,
+      "free_xy": null,
+      "held_min": 112.0481157,
+      "sealed_max": null,
+      "rim_min": null,
+      "unexpected": null,
+      "reason": "ok",
+      "angle": 112.0481157,
+      "xy": 0.0038786,
+      "z": 0.0048092,
+      "track": "5f446446f8628eabf21ff164d50a799c477570c11d110484e345658a1ecd68f4"
+    },
+    {
+      "index": 2,
+      "t": 3143,
+      "station": "F101",
+      "vessel": "EP2",
+      "op": "place",
+      "kind": "ep15",
+      "steps": 1617,
+      "phases": [
+        [
+          0,
+          "approach"
+        ],
+        [
+          246,
+          "grasp"
+        ],
+        [
+          329,
+          "lift"
+        ],
+        [
+          521,
+          "carry"
+        ],
+        [
+          714,
+          "lower"
+        ],
+        [
+          904,
+          "seat"
+        ],
+        [
+          945,
+          "release"
+        ],
+        [
+          1028,
+          "retract"
+        ],
+        [
+          1274,
+          "home"
+        ],
+        [
+          1467,
+          "free"
+        ],
+        [
+          1500,
+          "secure"
+        ],
+        [
+          1584,
+          "located"
+        ]
+      ],
+      "peak_jaw": 0.6801014,
+      "peak_clamp": 0.9211245,
+      "peak_tool": 0.0,
+      "peak_stop": 0.0,
+      "peak_tilt": 0.0012294,
+      "contact_ticks": 0,
+      "stable": 33,
+      "free": 33,
+      "min_grip": 0.6648088,
+      "carry_z": 36.0015826,
+      "free_xy": 0.0330888,
+      "held_min": null,
+      "sealed_max": null,
+      "rim_min": null,
+      "unexpected": null,
+      "reason": "ok",
+      "angle": -0.0282539,
+      "xy": 0.0073114,
+      "z": -3.26e-05,
+      "track": "09fa1fcb18e96698510e9bc8e436131c94f23db1fbb9cc5481059e37f1d4af11"
+    },
+    {
+      "index": 3,
+      "t": 4760,
+      "station": "F101",
+      "vessel": "EP2",
+      "op": "open",
+      "kind": "ep15",
+      "steps": 758,
+      "phases": [
+        [
+          0,
+          "align"
+        ],
+        [
+          187,
+          "insert"
+        ],
+        [
+          280,
+          "pry"
+        ],
+        [
+          446,
+          "unload"
+        ],
+        [
+          461,
+          "withdraw"
+        ],
+        [
+          554,
+          "park"
+        ],
+        [
+          658,
+          "held"
+        ]
+      ],
+      "peak_jaw": 0.0,
+      "peak_clamp": 0.9136576,
+      "peak_tool": 0.083918,
+      "peak_stop": 0.0,
+      "peak_tilt": 0.0497467,
+      "contact_ticks": 77,
+      "stable": 100,
+      "free": 0,
+      "min_grip": null,
+      "carry_z": null,
+      "free_xy": null,
+      "held_min": 112.0481157,
+      "sealed_max": null,
+      "rim_min": null,
+      "unexpected": null,
+      "reason": "ok",
+      "angle": 112.0481157,
+      "xy": 0.0128397,
+      "z": 0.0044132,
+      "track": "5189e2faa6fce26f4d9e6ad42b904def54462edafdb8560ce9ad3083abfa450a"
+    },
+    {
+      "index": 4,
+      "t": 5793,
+      "station": "F101",
+      "vessel": "EP3",
+      "op": "place",
+      "kind": "ep15",
+      "steps": 1617,
+      "phases": [
+        [
+          0,
+          "approach"
+        ],
+        [
+          246,
+          "grasp"
+        ],
+        [
+          329,
+          "lift"
+        ],
+        [
+          521,
+          "carry"
+        ],
+        [
+          714,
+          "lower"
+        ],
+        [
+          904,
+          "seat"
+        ],
+        [
+          945,
+          "release"
+        ],
+        [
+          1028,
+          "retract"
+        ],
+        [
+          1274,
+          "home"
+        ],
+        [
+          1467,
+          "free"
+        ],
+        [
+          1500,
+          "secure"
+        ],
+        [
+          1584,
+          "located"
+        ]
+      ],
+      "peak_jaw": 0.6800949,
+      "peak_clamp": 0.9122928,
+      "peak_tool": 0.0,
+      "peak_stop": 0.0,
+      "peak_tilt": 0.0025218,
+      "contact_ticks": 0,
+      "stable": 33,
+      "free": 33,
+      "min_grip": 0.6648238,
+      "carry_z": 36.0013788,
+      "free_xy": 0.0633139,
+      "held_min": null,
+      "sealed_max": null,
+      "rim_min": null,
+      "unexpected": null,
+      "reason": "ok",
+      "angle": -0.0282539,
+      "xy": 0.0609486,
+      "z": 0.0023921,
+      "track": "f5ba3256c0d2567396d95fc0fbbc5dace9873c84e3d41b3c924567a019610b8a"
+    },
+    {
+      "index": 5,
+      "t": 7410,
+      "station": "F101",
+      "vessel": "EP3",
+      "op": "open",
+      "kind": "ep15",
+      "steps": 758,
+      "phases": [
+        [
+          0,
+          "align"
+        ],
+        [
+          187,
+          "insert"
+        ],
+        [
+          280,
+          "pry"
+        ],
+        [
+          446,
+          "unload"
+        ],
+        [
+          461,
+          "withdraw"
+        ],
+        [
+          554,
+          "park"
+        ],
+        [
+          658,
+          "held"
+        ]
+      ],
+      "peak_jaw": 0.0,
+      "peak_clamp": 0.9123269,
+      "peak_tool": 0.0835944,
+      "peak_stop": 0.0,
+      "peak_tilt": 0.0558326,
+      "contact_ticks": 76,
+      "stable": 100,
+      "free": 0,
+      "min_grip": null,
+      "carry_z": null,
+      "free_xy": null,
+      "held_min": 112.0481157,
+      "sealed_max": null,
+      "rim_min": null,
+      "unexpected": null,
+      "reason": "ok",
+      "angle": 112.0481157,
+      "xy": 0.0678729,
+      "z": 0.0050999,
+      "track": "103a5c9b97d43c756416ccee8c63bdc94bcd4e7c6bbc758dc436366ff742e267"
+    },
+    {
+      "index": 6,
+      "t": 8443,
+      "station": "F101",
+      "vessel": "EP4",
+      "op": "place",
+      "kind": "ep15",
+      "steps": 1617,
+      "phases": [
+        [
+          0,
+          "approach"
+        ],
+        [
+          246,
+          "grasp"
+        ],
+        [
+          329,
+          "lift"
+        ],
+        [
+          521,
+          "carry"
+        ],
+        [
+          714,
+          "lower"
+        ],
+        [
+          904,
+          "seat"
+        ],
+        [
+          945,
+          "release"
+        ],
+        [
+          1028,
+          "retract"
+        ],
+        [
+          1274,
+          "home"
+        ],
+        [
+          1467,
+          "free"
+        ],
+        [
+          1500,
+          "secure"
+        ],
+        [
+          1584,
+          "located"
+        ]
+      ],
+      "peak_jaw": 0.6800925,
+      "peak_clamp": 0.9122926,
+      "peak_tool": 0.0,
+      "peak_stop": 0.0,
+      "peak_tilt": 0.0082565,
+      "contact_ticks": 0,
+      "stable": 33,
+      "free": 33,
+      "min_grip": 0.6648009,
+      "carry_z": 36.000282,
+      "free_xy": 0.0418121,
+      "held_min": null,
+      "sealed_max": null,
+      "rim_min": null,
+      "unexpected": null,
+      "reason": "ok",
+      "angle": -0.0282539,
+      "xy": 0.0387783,
+      "z": 0.0026543,
+      "track": "40b2a19950e194c1f9d728feaebecee4ec317f23c2ae823ac5d0cba9c654fb45"
+    },
+    {
+      "index": 7,
+      "t": 10060,
+      "station": "F101",
+      "vessel": "EP4",
+      "op": "open",
+      "kind": "ep15",
+      "steps": 758,
+      "phases": [
+        [
+          0,
+          "align"
+        ],
+        [
+          187,
+          "insert"
+        ],
+        [
+          280,
+          "pry"
+        ],
+        [
+          446,
+          "unload"
+        ],
+        [
+          461,
+          "withdraw"
+        ],
+        [
+          554,
+          "park"
+        ],
+        [
+          658,
+          "held"
+        ]
+      ],
+      "peak_jaw": 0.0,
+      "peak_clamp": 0.9123063,
+      "peak_tool": 0.0837317,
+      "peak_stop": 0.0,
+      "peak_tilt": 0.0584296,
+      "contact_ticks": 77,
+      "stable": 100,
+      "free": 0,
+      "min_grip": null,
+      "carry_z": null,
+      "free_xy": null,
+      "held_min": 112.0481157,
+      "sealed_max": null,
+      "rim_min": null,
+      "unexpected": null,
+      "reason": "ok",
+      "angle": 112.0481158,
+      "xy": 0.0456648,
+      "z": 0.0054046,
+      "track": "b69632904666268c044b35a9e5e1bd9450ed736cc64c06c182b6a5e3c42319e2"
+    },
+    {
+      "index": 8,
+      "t": 11093,
+      "station": "F101",
+      "vessel": "EP5",
+      "op": "place",
+      "kind": "ep15",
+      "steps": 1615,
+      "phases": [
+        [
+          0,
+          "approach"
+        ],
+        [
+          246,
+          "grasp"
+        ],
+        [
+          329,
+          "lift"
+        ],
+        [
+          521,
+          "carry"
+        ],
+        [
+          713,
+          "lower"
+        ],
+        [
+          903,
+          "seat"
+        ],
+        [
+          944,
+          "release"
+        ],
+        [
+          1027,
+          "retract"
+        ],
+        [
+          1273,
+          "home"
+        ],
+        [
+          1465,
+          "free"
+        ],
+        [
+          1498,
+          "secure"
+        ],
+        [
+          1582,
+          "located"
+        ]
+      ],
+      "peak_jaw": 0.6801131,
+      "peak_clamp": 0.912293,
+      "peak_tool": 0.0,
+      "peak_stop": 0.0,
+      "peak_tilt": 0.0089426,
+      "contact_ticks": 0,
+      "stable": 33,
+      "free": 33,
+      "min_grip": 0.6647665,
+      "carry_z": 36.000384,
+      "free_xy": 0.0625514,
+      "held_min": null,
+      "sealed_max": null,
+      "rim_min": null,
+      "unexpected": null,
+      "reason": "ok",
+      "angle": -0.0282539,
+      "xy": 0.0312397,
+      "z": 0.0021362,
+      "track": "f7bd3ec82062570e9889f11409e19fa40178359dfbc107cad2d0599097a9d0a4"
+    },
+    {
+      "index": 9,
+      "t": 12708,
+      "station": "F101",
+      "vessel": "EP5",
+      "op": "open",
+      "kind": "ep15",
+      "steps": 758,
+      "phases": [
+        [
+          0,
+          "align"
+        ],
+        [
+          187,
+          "insert"
+        ],
+        [
+          280,
+          "pry"
+        ],
+        [
+          446,
+          "unload"
+        ],
+        [
+          461,
+          "withdraw"
+        ],
+        [
+          554,
+          "park"
+        ],
+        [
+          658,
+          "held"
+        ]
+      ],
+      "peak_jaw": 0.0,
+      "peak_clamp": 0.9123757,
+      "peak_tool": 0.0837779,
+      "peak_stop": 0.0,
+      "peak_tilt": 0.0568208,
+      "contact_ticks": 77,
+      "stable": 100,
+      "free": 0,
+      "min_grip": null,
+      "carry_z": null,
+      "free_xy": null,
+      "held_min": 112.0481157,
+      "sealed_max": null,
+      "rim_min": null,
+      "unexpected": null,
+      "reason": "ok",
+      "angle": 112.0481157,
+      "xy": 0.0372221,
+      "z": 0.0052184,
+      "track": "c399595e3ca9b66f44bd7bdd68f87ace5ee46648c236b78167730c6a05f200f0"
+    },
+    {
+      "index": 10,
+      "t": 13741,
+      "station": "F101",
+      "vessel": "EP6",
+      "op": "place",
+      "kind": "ep15",
+      "steps": 1617,
+      "phases": [
+        [
+          0,
+          "approach"
+        ],
+        [
+          246,
+          "grasp"
+        ],
+        [
+          329,
+          "lift"
+        ],
+        [
+          521,
+          "carry"
+        ],
+        [
+          714,
+          "lower"
+        ],
+        [
+          904,
+          "seat"
+        ],
+        [
+          945,
+          "release"
+        ],
+        [
+          1028,
+          "retract"
+        ],
+        [
+          1274,
+          "home"
+        ],
+        [
+          1467,
+          "free"
+        ],
+        [
+          1500,
+          "secure"
+        ],
+        [
+          1584,
+          "located"
+        ]
+      ],
+      "peak_jaw": 0.6800795,
+      "peak_clamp": 0.9170107,
+      "peak_tool": 0.0,
+      "peak_stop": 0.0,
+      "peak_tilt": 0.023614,
+      "contact_ticks": 0,
+      "stable": 33,
+      "free": 33,
+      "min_grip": 0.6647824,
+      "carry_z": 36.0004974,
+      "free_xy": 0.0412051,
+      "held_min": null,
+      "sealed_max": null,
+      "rim_min": null,
+      "unexpected": null,
+      "reason": "ok",
+      "angle": -0.0282539,
+      "xy": 0.0271947,
+      "z": 0.002064,
+      "track": "256711d17908c4b152d47b6ef985e20df1ca5273c62a756a9071fe5f5806b2f7"
+    },
+    {
+      "index": 11,
+      "t": 15358,
+      "station": "F101",
+      "vessel": "EP6",
+      "op": "open",
+      "kind": "ep15",
+      "steps": 758,
+      "phases": [
+        [
+          0,
+          "align"
+        ],
+        [
+          187,
+          "insert"
+        ],
+        [
+          280,
+          "pry"
+        ],
+        [
+          446,
+          "unload"
+        ],
+        [
+          461,
+          "withdraw"
+        ],
+        [
+          554,
+          "park"
+        ],
+        [
+          658,
+          "held"
+        ]
+      ],
+      "peak_jaw": 0.0,
+      "peak_clamp": 0.9129446,
+      "peak_tool": 0.0837868,
+      "peak_stop": 0.0,
+      "peak_tilt": 0.0523956,
+      "contact_ticks": 77,
+      "stable": 100,
+      "free": 0,
+      "min_grip": null,
+      "carry_z": null,
+      "free_xy": null,
+      "held_min": 112.0481157,
+      "sealed_max": null,
+      "rim_min": null,
+      "unexpected": null,
+      "reason": "ok",
+      "angle": 112.0481157,
+      "xy": 0.0366334,
+      "z": 0.004719,
+      "track": "7f9c3e79c7e47dabbe221c9fcddaa4c7d066c3e5ac47028277f232bd26508a7c"
+    },
+    {
+      "index": 12,
+      "t": 17461,
+      "station": "F101",
+      "vessel": "EP1",
+      "op": "close",
+      "kind": "ep15",
+      "steps": 757,
+      "phases": [
+        [
+          0,
+          "align"
+        ],
+        [
+          128,
+          "insert"
+        ],
+        [
+          221,
+          "press"
+        ],
+        [
+          387,
+          "unload"
+        ],
+        [
+          402,
+          "withdraw"
+        ],
+        [
+          495,
+          "park"
+        ],
+        [
+          657,
+          "sealed"
+        ]
+      ],
+      "peak_jaw": 0.0,
+      "peak_clamp": 0.9122913,
+      "peak_tool": 0.0834363,
+      "peak_stop": 0.0,
+      "peak_tilt": 0.0724541,
+      "contact_ticks": 77,
+      "stable": 100,
+      "free": 0,
+      "min_grip": null,
+      "carry_z": null,
+      "free_xy": null,
+      "held_min": null,
+      "sealed_max": 0.0282539,
+      "rim_min": 0.0607865,
+      "unexpected": null,
+      "reason": "ok",
+      "angle": -0.0282539,
+      "xy": 0.0283246,
+      "z": 0.008009,
+      "track": "40d9d07b087e204c9a34e84a2d8325998ae7d1a7209d14f360eb943eb5f96123"
+    },
+    {
+      "index": 13,
+      "t": 18948,
+      "station": "F101",
+      "vessel": "EP2",
+      "op": "close",
+      "kind": "ep15",
+      "steps": 757,
+      "phases": [
+        [
+          0,
+          "align"
+        ],
+        [
+          128,
+          "insert"
+        ],
+        [
+          221,
+          "press"
+        ],
+        [
+          387,
+          "unload"
+        ],
+        [
+          402,
+          "withdraw"
+        ],
+        [
+          495,
+          "park"
+        ],
+        [
+          657,
+          "sealed"
+        ]
+      ],
+      "peak_jaw": 0.0,
+      "peak_clamp": 0.9122899,
+      "peak_tool": 0.0834264,
+      "peak_stop": 0.0,
+      "peak_tilt": 0.0719107,
+      "contact_ticks": 77,
+      "stable": 100,
+      "free": 0,
+      "min_grip": null,
+      "carry_z": null,
+      "free_xy": null,
+      "held_min": null,
+      "sealed_max": 0.0282539,
+      "rim_min": 0.0607865,
+      "unexpected": null,
+      "reason": "ok",
+      "angle": -0.0282539,
+      "xy": 0.0107102,
+      "z": 0.0079473,
+      "track": "892e184aeb9ccc6558113288021a6fb19c1ce485927761d220a342e4dd4bd919"
+    },
+    {
+      "index": 14,
+      "t": 20435,
+      "station": "F101",
+      "vessel": "EP3",
+      "op": "close",
+      "kind": "ep15",
+      "steps": 757,
+      "phases": [
+        [
+          0,
+          "align"
+        ],
+        [
+          128,
+          "insert"
+        ],
+        [
+          221,
+          "press"
+        ],
+        [
+          387,
+          "unload"
+        ],
+        [
+          402,
+          "withdraw"
+        ],
+        [
+          495,
+          "park"
+        ],
+        [
+          657,
+          "sealed"
+        ]
+      ],
+      "peak_jaw": 0.0,
+      "peak_clamp": 0.9122886,
+      "peak_tool": 0.0833761,
+      "peak_stop": 0.0,
+      "peak_tilt": 0.0746556,
+      "contact_ticks": 78,
+      "stable": 100,
+      "free": 0,
+      "min_grip": null,
+      "carry_z": null,
+      "free_xy": null,
+      "held_min": null,
+      "sealed_max": 0.0282539,
+      "rim_min": 0.0607865,
+      "unexpected": null,
+      "reason": "ok",
+      "angle": -0.0282539,
+      "xy": 0.0425528,
+      "z": 0.0082553,
+      "track": "cd6f98d14f8c49f58005e9462983711178e6cc50a827f312023c9cab29cd7e0c"
+    },
+    {
+      "index": 15,
+      "t": 21922,
+      "station": "F101",
+      "vessel": "EP4",
+      "op": "close",
+      "kind": "ep15",
+      "steps": 757,
+      "phases": [
+        [
+          0,
+          "align"
+        ],
+        [
+          128,
+          "insert"
+        ],
+        [
+          221,
+          "press"
+        ],
+        [
+          387,
+          "unload"
+        ],
+        [
+          402,
+          "withdraw"
+        ],
+        [
+          495,
+          "park"
+        ],
+        [
+          657,
+          "sealed"
+        ]
+      ],
+      "peak_jaw": 0.0,
+      "peak_clamp": 0.9122894,
+      "peak_tool": 0.083392,
+      "peak_stop": 0.0,
+      "peak_tilt": 0.0747806,
+      "contact_ticks": 77,
+      "stable": 100,
+      "free": 0,
+      "min_grip": null,
+      "carry_z": null,
+      "free_xy": null,
+      "held_min": null,
+      "sealed_max": 0.0282539,
+      "rim_min": 0.0607865,
+      "unexpected": null,
+      "reason": "ok",
+      "angle": -0.0282539,
+      "xy": 0.0197856,
+      "z": 0.0082738,
+      "track": "0825a587512d99193a6442186b0b2fbbade68dbdbc1b0314b64ccb4526feaa77"
+    },
+    {
+      "index": 16,
+      "t": 23409,
+      "station": "F101",
+      "vessel": "EP5",
+      "op": "close",
+      "kind": "ep15",
+      "steps": 757,
+      "phases": [
+        [
+          0,
+          "align"
+        ],
+        [
+          128,
+          "insert"
+        ],
+        [
+          221,
+          "press"
+        ],
+        [
+          387,
+          "unload"
+        ],
+        [
+          402,
+          "withdraw"
+        ],
+        [
+          495,
+          "park"
+        ],
+        [
+          657,
+          "sealed"
+        ]
+      ],
+      "peak_jaw": 0.0,
+      "peak_clamp": 0.9122891,
+      "peak_tool": 0.0834002,
+      "peak_stop": 0.0,
+      "peak_tilt": 0.0741582,
+      "contact_ticks": 77,
+      "stable": 100,
+      "free": 0,
+      "min_grip": null,
+      "carry_z": null,
+      "free_xy": null,
+      "held_min": null,
+      "sealed_max": 0.0282539,
+      "rim_min": 0.0607865,
+      "unexpected": null,
+      "reason": "ok",
+      "angle": -0.0282539,
+      "xy": 0.0118013,
+      "z": 0.0082002,
+      "track": "5a80bc61db564494c2b289f19989b8d4c80b8120b116e85c232fb3a076cd4937"
+    },
+    {
+      "index": 17,
+      "t": 24896,
+      "station": "F101",
+      "vessel": "EP6",
+      "op": "close",
+      "kind": "ep15",
+      "steps": 757,
+      "phases": [
+        [
+          0,
+          "align"
+        ],
+        [
+          128,
+          "insert"
+        ],
+        [
+          221,
+          "press"
+        ],
+        [
+          387,
+          "unload"
+        ],
+        [
+          402,
+          "withdraw"
+        ],
+        [
+          495,
+          "park"
+        ],
+        [
+          657,
+          "sealed"
+        ]
+      ],
+      "peak_jaw": 0.0,
+      "peak_clamp": 0.9122897,
+      "peak_tool": 0.0834049,
+      "peak_stop": 0.0,
+      "peak_tilt": 0.0731371,
+      "contact_ticks": 77,
+      "stable": 100,
+      "free": 0,
+      "min_grip": null,
+      "carry_z": null,
+      "free_xy": null,
+      "held_min": null,
+      "sealed_max": 0.0282539,
+      "rim_min": 0.0607865,
+      "unexpected": null,
+      "reason": "ok",
+      "angle": -0.0282539,
+      "xy": 0.0123107,
+      "z": 0.0080804,
+      "track": "8415eca324b4c060b8d0d3cb7642277ee92848a4006f4e0f8834a11eaacae475"
+    },
+    {
+      "index": 18,
+      "t": 26283,
+      "station": "G304",
+      "vessel": "EP7",
+      "op": "place",
+      "kind": "ep15",
+      "steps": 1617,
+      "phases": [
+        [
+          0,
+          "approach"
+        ],
+        [
+          246,
+          "grasp"
+        ],
+        [
+          329,
+          "lift"
+        ],
+        [
+          521,
+          "carry"
+        ],
+        [
+          714,
+          "lower"
+        ],
+        [
+          904,
+          "seat"
+        ],
+        [
+          945,
+          "release"
+        ],
+        [
+          1028,
+          "retract"
+        ],
+        [
+          1274,
+          "home"
+        ],
+        [
+          1467,
+          "free"
+        ],
+        [
+          1500,
+          "secure"
+        ],
+        [
+          1584,
+          "located"
+        ]
+      ],
+      "peak_jaw": 0.6801028,
+      "peak_clamp": 0.912293,
+      "peak_tool": 0.0,
+      "peak_stop": 0.0,
+      "peak_tilt": 0.002921,
+      "contact_ticks": 0,
+      "stable": 33,
+      "free": 33,
+      "min_grip": 0.6648139,
+      "carry_z": 36.0013059,
+      "free_xy": 0.0285262,
+      "held_min": null,
+      "sealed_max": null,
+      "rim_min": null,
+      "unexpected": null,
+      "reason": "ok",
+      "angle": -0.0282539,
+      "xy": 0.0104795,
+      "z": 0.0014885,
+      "track": "1b029e08569b20cbc0d610b6aa6a37e14b5f38e128e5538568118fc7a6d822dc"
+    },
+    {
+      "index": 19,
+      "t": 27900,
+      "station": "G304",
+      "vessel": "EP7",
+      "op": "open",
+      "kind": "ep15",
+      "steps": 758,
+      "phases": [
+        [
+          0,
+          "align"
+        ],
+        [
+          187,
+          "insert"
+        ],
+        [
+          280,
+          "pry"
+        ],
+        [
+          446,
+          "unload"
+        ],
+        [
+          461,
+          "withdraw"
+        ],
+        [
+          554,
+          "park"
+        ],
+        [
+          658,
+          "held"
+        ]
+      ],
+      "peak_jaw": 0.0,
+      "peak_clamp": 0.9123758,
+      "peak_tool": 0.0840281,
+      "peak_stop": 0.0,
+      "peak_tilt": 0.0518809,
+      "contact_ticks": 77,
+      "stable": 100,
+      "free": 0,
+      "min_grip": null,
+      "carry_z": null,
+      "free_xy": null,
+      "held_min": 112.0481157,
+      "sealed_max": null,
+      "rim_min": null,
+      "unexpected": null,
+      "reason": "ok",
+      "angle": 112.0481157,
+      "xy": 0.0045687,
+      "z": 0.0046422,
+      "track": "2cfe6cc04f7818f458ab9ce67b14c0803132aceca102f4309b2e7d6043143ba5"
+    },
+    {
+      "index": 20,
+      "t": 30003,
+      "station": "G304",
+      "vessel": "EP7",
+      "op": "close",
+      "kind": "ep15",
+      "steps": 757,
+      "phases": [
+        [
+          0,
+          "align"
+        ],
+        [
+          128,
+          "insert"
+        ],
+        [
+          221,
+          "press"
+        ],
+        [
+          387,
+          "unload"
+        ],
+        [
+          402,
+          "withdraw"
+        ],
+        [
+          495,
+          "park"
+        ],
+        [
+          657,
+          "sealed"
+        ]
+      ],
+      "peak_jaw": 0.0,
+      "peak_clamp": 0.9122886,
+      "peak_tool": 0.0834383,
+      "peak_stop": 0.0,
+      "peak_tilt": 0.0720833,
+      "contact_ticks": 77,
+      "stable": 100,
+      "free": 0,
+      "min_grip": null,
+      "carry_z": null,
+      "free_xy": null,
+      "held_min": null,
+      "sealed_max": 0.0282539,
+      "rim_min": 0.0607865,
+      "unexpected": null,
+      "reason": "ok",
+      "angle": -0.0282539,
+      "xy": 0.0285803,
+      "z": 0.0079658,
+      "track": "a1603e001c4c504ae0cdacad6c5a0551bd6c731164d7532e618008ff9ffc02fe"
+    },
+    {
+      "index": 21,
+      "t": 31075,
+      "station": "W202",
+      "vessel": "P1",
+      "op": "place",
+      "kind": "pcr200",
+      "steps": 1647,
+      "phases": [
+        [
+          0,
+          "approach"
+        ],
+        [
+          246,
+          "grasp"
+        ],
+        [
+          359,
+          "lift"
+        ],
+        [
+          551,
+          "carry"
+        ],
+        [
+          743,
+          "lower"
+        ],
+        [
+          933,
+          "seat"
+        ],
+        [
+          974,
+          "release"
+        ],
+        [
+          1087,
+          "retract"
+        ],
+        [
+          1333,
+          "home"
+        ],
+        [
+          1525,
+          "free"
+        ],
+        [
+          1558,
+          "secure"
+        ],
+        [
+          1614,
+          "located"
+        ]
+      ],
+      "peak_jaw": 0.3926702,
+      "peak_clamp": 0.5089188,
+      "peak_tool": 0.0,
+      "peak_stop": 0.0,
+      "peak_tilt": 0.0648892,
+      "contact_ticks": 0,
+      "stable": 33,
+      "free": 33,
+      "min_grip": 0.3836283,
+      "carry_z": 36.0029535,
+      "free_xy": 0.0696029,
+      "held_min": null,
+      "sealed_max": null,
+      "rim_min": null,
+      "unexpected": null,
+      "reason": "ok",
+      "angle": -0.0461258,
+      "xy": 0.0444201,
+      "z": 0.0047933,
+      "track": "a237b475177bbccd573b732b97f321477e2259826a92574a0ebe9510be8daa00"
+    },
+    {
+      "index": 22,
+      "t": 32902,
+      "station": "W202",
+      "vessel": "P2",
+      "op": "place",
+      "kind": "pcr200",
+      "steps": 1649,
+      "phases": [
+        [
+          0,
+          "approach"
+        ],
+        [
+          246,
+          "grasp"
+        ],
+        [
+          359,
+          "lift"
+        ],
+        [
+          551,
+          "carry"
+        ],
+        [
+          744,
+          "lower"
+        ],
+        [
+          934,
+          "seat"
+        ],
+        [
+          975,
+          "release"
+        ],
+        [
+          1088,
+          "retract"
+        ],
+        [
+          1334,
+          "home"
+        ],
+        [
+          1527,
+          "free"
+        ],
+        [
+          1560,
+          "secure"
+        ],
+        [
+          1616,
+          "located"
+        ]
+      ],
+      "peak_jaw": 0.3926588,
+      "peak_clamp": 0.5085035,
+      "peak_tool": 0.0,
+      "peak_stop": 0.0,
+      "peak_tilt": 0.0057237,
+      "contact_ticks": 0,
+      "stable": 33,
+      "free": 33,
+      "min_grip": 0.3836468,
+      "carry_z": 36.005744,
+      "free_xy": 0.0205945,
+      "held_min": null,
+      "sealed_max": null,
+      "rim_min": null,
+      "unexpected": null,
+      "reason": "ok",
+      "angle": -0.0461258,
+      "xy": 0.0100381,
+      "z": 0.0056831,
+      "track": "1766d910a9c34c74d5c0b91fce08944f78542bee14378c30c6c8cb0fdca75e10"
+    },
+    {
+      "index": 23,
+      "t": 34731,
+      "station": "W202",
+      "vessel": "P3",
+      "op": "place",
+      "kind": "pcr200",
+      "steps": 1649,
+      "phases": [
+        [
+          0,
+          "approach"
+        ],
+        [
+          246,
+          "grasp"
+        ],
+        [
+          359,
+          "lift"
+        ],
+        [
+          551,
+          "carry"
+        ],
+        [
+          744,
+          "lower"
+        ],
+        [
+          934,
+          "seat"
+        ],
+        [
+          975,
+          "release"
+        ],
+        [
+          1088,
+          "retract"
+        ],
+        [
+          1334,
+          "home"
+        ],
+        [
+          1527,
+          "free"
+        ],
+        [
+          1560,
+          "secure"
+        ],
+        [
+          1616,
+          "located"
+        ]
+      ],
+      "peak_jaw": 0.3926416,
+      "peak_clamp": 0.508504,
+      "peak_tool": 0.0,
+      "peak_stop": 0.0,
+      "peak_tilt": 0.0315867,
+      "contact_ticks": 0,
+      "stable": 33,
+      "free": 33,
+      "min_grip": 0.3836123,
+      "carry_z": 36.002671,
+      "free_xy": 0.064704,
+      "held_min": null,
+      "sealed_max": null,
+      "rim_min": null,
+      "unexpected": null,
+      "reason": "ok",
+      "angle": -0.0461258,
+      "xy": 0.0057675,
+      "z": 0.003788,
+      "track": "9991f84b8e0238ddd6964c9f23e3b966a23766f5cbe16037dfac5ba80f4b81c3"
+    },
+    {
+      "index": 24,
+      "t": 36560,
+      "station": "W202",
+      "vessel": "P4",
+      "op": "place",
+      "kind": "pcr200",
+      "steps": 1649,
+      "phases": [
+        [
+          0,
+          "approach"
+        ],
+        [
+          246,
+          "grasp"
+        ],
+        [
+          359,
+          "lift"
+        ],
+        [
+          551,
+          "carry"
+        ],
+        [
+          744,
+          "lower"
+        ],
+        [
+          934,
+          "seat"
+        ],
+        [
+          975,
+          "release"
+        ],
+        [
+          1088,
+          "retract"
+        ],
+        [
+          1334,
+          "home"
+        ],
+        [
+          1527,
+          "free"
+        ],
+        [
+          1560,
+          "secure"
+        ],
+        [
+          1616,
+          "located"
+        ]
+      ],
+      "peak_jaw": 0.3926366,
+      "peak_clamp": 0.5140923,
+      "peak_tool": 0.0,
+      "peak_stop": 0.0,
+      "peak_tilt": 0.0758008,
+      "contact_ticks": 0,
+      "stable": 33,
+      "free": 33,
+      "min_grip": 0.3836162,
+      "carry_z": 35.9989023,
+      "free_xy": 0.0233486,
+      "held_min": null,
+      "sealed_max": null,
+      "rim_min": null,
+      "unexpected": null,
+      "reason": "ok",
+      "angle": -0.0461258,
+      "xy": 0.0167192,
+      "z": 0.0049474,
+      "track": "6612ff78184b6dca8d76d7ab33b679877d56c0521bfb7937fdbf3dabc1eb8970"
+    },
+    {
+      "index": 25,
+      "t": 71838,
+      "station": "W202",
+      "vessel": "P1",
+      "op": "open",
+      "kind": "pcr200",
+      "steps": 583,
+      "phases": [
+        [
+          0,
+          "align"
+        ],
+        [
+          118,
+          "insert"
+        ],
+        [
+          179,
+          "pry"
+        ],
+        [
+          339,
+          "unload"
+        ],
+        [
+          354,
+          "withdraw"
+        ],
+        [
+          415,
+          "park"
+        ],
+        [
+          483,
+          "held"
+        ]
+      ],
+      "peak_jaw": 0.0,
+      "peak_clamp": 0.5087097,
+      "peak_tool": 0.0301249,
+      "peak_stop": 0.0,
+      "peak_tilt": 0.1252614,
+      "contact_ticks": 72,
+      "stable": 100,
+      "free": 0,
+      "min_grip": null,
+      "carry_z": null,
+      "free_xy": null,
+      "held_min": 112.0486885,
+      "sealed_max": null,
+      "rim_min": null,
+      "unexpected": null,
+      "reason": "ok",
+      "angle": 112.0486885,
+      "xy": 0.0513771,
+      "z": 0.0077936,
+      "track": "5c91773a0731eba9a4e20da661519def588ffca5d93034f9d7a8174985f72c1d"
+    },
+    {
+      "index": 26,
+      "t": 72421,
+      "station": "W202",
+      "vessel": "P2",
+      "op": "open",
+      "kind": "pcr200",
+      "steps": 583,
+      "phases": [
+        [
+          0,
+          "align"
+        ],
+        [
+          118,
+          "insert"
+        ],
+        [
+          179,
+          "pry"
+        ],
+        [
+          339,
+          "unload"
+        ],
+        [
+          354,
+          "withdraw"
+        ],
+        [
+          415,
+          "park"
+        ],
+        [
+          483,
+          "held"
+        ]
+      ],
+      "peak_jaw": 0.0,
+      "peak_clamp": 0.5084845,
+      "peak_tool": 0.030242,
+      "peak_stop": 0.0,
+      "peak_tilt": 0.1168603,
+      "contact_ticks": 71,
+      "stable": 100,
+      "free": 0,
+      "min_grip": null,
+      "carry_z": null,
+      "free_xy": null,
+      "held_min": 112.0486884,
+      "sealed_max": null,
+      "rim_min": null,
+      "unexpected": null,
+      "reason": "ok",
+      "angle": 112.0486884,
+      "xy": 0.0207062,
+      "z": 0.0074659,
+      "track": "82766acc116bdb6efdc175ada51a6619b502f96d50ec8f500284a5924b09aabb"
+    },
+    {
+      "index": 27,
+      "t": 73004,
+      "station": "W202",
+      "vessel": "P3",
+      "op": "open",
+      "kind": "pcr200",
+      "steps": 583,
+      "phases": [
+        [
+          0,
+          "align"
+        ],
+        [
+          118,
+          "insert"
+        ],
+        [
+          179,
+          "pry"
+        ],
+        [
+          339,
+          "unload"
+        ],
+        [
+          354,
+          "withdraw"
+        ],
+        [
+          415,
+          "park"
+        ],
+        [
+          483,
+          "held"
+        ]
+      ],
+      "peak_jaw": 0.0,
+      "peak_clamp": 0.5084845,
+      "peak_tool": 0.030247,
+      "peak_stop": 0.0,
+      "peak_tilt": 0.0835647,
+      "contact_ticks": 72,
+      "stable": 100,
+      "free": 0,
+      "min_grip": null,
+      "carry_z": null,
+      "free_xy": null,
+      "held_min": 112.0486883,
+      "sealed_max": null,
+      "rim_min": null,
+      "unexpected": null,
+      "reason": "ok",
+      "angle": 112.0486883,
+      "xy": 0.0163321,
+      "z": 0.0055856,
+      "track": "9295a68488e18e40095e27120560fb391cdf3ed853c16d7334a119930970649c"
+    },
+    {
+      "index": 28,
+      "t": 73587,
+      "station": "W202",
+      "vessel": "P4",
+      "op": "open",
+      "kind": "pcr200",
+      "steps": 583,
+      "phases": [
+        [
+          0,
+          "align"
+        ],
+        [
+          118,
+          "insert"
+        ],
+        [
+          179,
+          "pry"
+        ],
+        [
+          339,
+          "unload"
+        ],
+        [
+          354,
+          "withdraw"
+        ],
+        [
+          415,
+          "park"
+        ],
+        [
+          483,
+          "held"
+        ]
+      ],
+      "peak_jaw": 0.0,
+      "peak_clamp": 0.5089416,
+      "peak_tool": 0.0303261,
+      "peak_stop": 0.0,
+      "peak_tilt": 0.0824213,
+      "contact_ticks": 72,
+      "stable": 100,
+      "free": 0,
+      "min_grip": null,
+      "carry_z": null,
+      "free_xy": null,
+      "held_min": 112.0486882,
+      "sealed_max": null,
+      "rim_min": null,
+      "unexpected": null,
+      "reason": "ok",
+      "angle": 112.0486883,
+      "xy": 0.005453,
+      "z": 0.0069755,
+      "track": "6a3d379112a02b71033f67e72dfdca85f680e356980493cc8dcfc77d048b384a"
+    },
+    {
+      "index": 29,
+      "t": 74320,
+      "station": "W202",
+      "vessel": "EP4",
+      "op": "open",
+      "kind": "ep15",
+      "steps": 758,
+      "phases": [
+        [
+          0,
+          "align"
+        ],
+        [
+          187,
+          "insert"
+        ],
+        [
+          280,
+          "pry"
+        ],
+        [
+          446,
+          "unload"
+        ],
+        [
+          461,
+          "withdraw"
+        ],
+        [
+          554,
+          "park"
+        ],
+        [
+          658,
+          "held"
+        ]
+      ],
+      "peak_jaw": 0.0,
+      "peak_clamp": 0.9122873,
+      "peak_tool": 0.0838224,
+      "peak_stop": 0.0,
+      "peak_tilt": 0.0683443,
+      "contact_ticks": 77,
+      "stable": 100,
+      "free": 0,
+      "min_grip": null,
+      "carry_z": null,
+      "free_xy": null,
+      "held_min": 112.0481156,
+      "sealed_max": null,
+      "rim_min": null,
+      "unexpected": null,
+      "reason": "ok",
+      "angle": 112.0481156,
+      "xy": 0.0313993,
+      "z": 0.0099564,
+      "track": "bcf1982420449a7668a5f6c921cd284c4eb531c26fd80810da6330e5b1d888dd"
+    },
+    {
+      "index": 30,
+      "t": 77638,
+      "station": "W202",
+      "vessel": "EP4",
+      "op": "close",
+      "kind": "ep15",
+      "steps": 757,
+      "phases": [
+        [
+          0,
+          "align"
+        ],
+        [
+          128,
+          "insert"
+        ],
+        [
+          221,
+          "press"
+        ],
+        [
+          387,
+          "unload"
+        ],
+        [
+          402,
+          "withdraw"
+        ],
+        [
+          495,
+          "park"
+        ],
+        [
+          657,
+          "sealed"
+        ]
+      ],
+      "peak_jaw": 0.0,
+      "peak_clamp": 0.9122957,
+      "peak_tool": 0.0835043,
+      "peak_stop": 0.0,
+      "peak_tilt": 0.113304,
+      "contact_ticks": 76,
+      "stable": 100,
+      "free": 0,
+      "min_grip": null,
+      "carry_z": null,
+      "free_xy": null,
+      "held_min": null,
+      "sealed_max": 0.0282539,
+      "rim_min": 0.0607865,
+      "unexpected": null,
+      "reason": "ok",
+      "angle": -0.0282539,
+      "xy": 0.0071832,
+      "z": 0.0126329,
+      "track": "d96d519bf269c0514f4e0898a49ccb44e6ee692090c25a4268f9b3d1a75a19ea"
+    },
+    {
+      "index": 31,
+      "t": 78485,
+      "station": "W202",
+      "vessel": "EP1",
+      "op": "open",
+      "kind": "ep15",
+      "steps": 758,
+      "phases": [
+        [
+          0,
+          "align"
+        ],
+        [
+          187,
+          "insert"
+        ],
+        [
+          280,
+          "pry"
+        ],
+        [
+          446,
+          "unload"
+        ],
+        [
+          461,
+          "withdraw"
+        ],
+        [
+          554,
+          "park"
+        ],
+        [
+          658,
+          "held"
+        ]
+      ],
+      "peak_jaw": 0.0,
+      "peak_clamp": 0.9122874,
+      "peak_tool": 0.0841179,
+      "peak_stop": 0.0,
+      "peak_tilt": 0.0661906,
+      "contact_ticks": 76,
+      "stable": 100,
+      "free": 0,
+      "min_grip": null,
+      "carry_z": null,
+      "free_xy": null,
+      "held_min": 112.0481156,
+      "sealed_max": null,
+      "rim_min": null,
+      "unexpected": null,
+      "reason": "ok",
+      "angle": 112.0481156,
+      "xy": 0.0167303,
+      "z": 0.0097754,
+      "track": "261943869e6438b59166e8a5aa2e7526e569c941068abcf7594f500615e6213b"
+    },
+    {
+      "index": 32,
+      "t": 81803,
+      "station": "W202",
+      "vessel": "EP1",
+      "op": "close",
+      "kind": "ep15",
+      "steps": 757,
+      "phases": [
+        [
+          0,
+          "align"
+        ],
+        [
+          128,
+          "insert"
+        ],
+        [
+          221,
+          "press"
+        ],
+        [
+          387,
+          "unload"
+        ],
+        [
+          402,
+          "withdraw"
+        ],
+        [
+          495,
+          "park"
+        ],
+        [
+          657,
+          "sealed"
+        ]
+      ],
+      "peak_jaw": 0.0,
+      "peak_clamp": 0.9122956,
+      "peak_tool": 0.0835384,
+      "peak_stop": 0.0,
+      "peak_tilt": 0.1105324,
+      "contact_ticks": 77,
+      "stable": 100,
+      "free": 0,
+      "min_grip": null,
+      "carry_z": null,
+      "free_xy": null,
+      "held_min": null,
+      "sealed_max": 0.0282539,
+      "rim_min": 0.0607865,
+      "unexpected": null,
+      "reason": "ok",
+      "angle": -0.0282539,
+      "xy": 0.0408392,
+      "z": 0.0123253,
+      "track": "ad7bef23489c7a90e4a50caaa06720aa7f4375fa9cc33c8ff5302ef048b9ec06"
+    },
+    {
+      "index": 33,
+      "t": 82650,
+      "station": "W202",
+      "vessel": "EP2",
+      "op": "open",
+      "kind": "ep15",
+      "steps": 758,
+      "phases": [
+        [
+          0,
+          "align"
+        ],
+        [
+          187,
+          "insert"
+        ],
+        [
+          280,
+          "pry"
+        ],
+        [
+          446,
+          "unload"
+        ],
+        [
+          461,
+          "withdraw"
+        ],
+        [
+          554,
+          "park"
+        ],
+        [
+          658,
+          "held"
+        ]
+      ],
+      "peak_jaw": 0.0,
+      "peak_clamp": 0.9122874,
+      "peak_tool": 0.0840098,
+      "peak_stop": 0.0,
+      "peak_tilt": 0.065591,
+      "contact_ticks": 77,
+      "stable": 100,
+      "free": 0,
+      "min_grip": null,
+      "carry_z": null,
+      "free_xy": null,
+      "held_min": 112.0481156,
+      "sealed_max": null,
+      "rim_min": null,
+      "unexpected": null,
+      "reason": "ok",
+      "angle": 112.0481156,
+      "xy": 0.0008829,
+      "z": 0.0096798,
+      "track": "7d10062988a32a8b112a7f1adac5690b1f2eef5201ca01c6d0a180edaa9b845f"
+    },
+    {
+      "index": 34,
+      "t": 84123,
+      "station": "W202",
+      "vessel": "EP2",
+      "op": "close",
+      "kind": "ep15",
+      "steps": 757,
+      "phases": [
+        [
+          0,
+          "align"
+        ],
+        [
+          128,
+          "insert"
+        ],
+        [
+          221,
+          "press"
+        ],
+        [
+          387,
+          "unload"
+        ],
+        [
+          402,
+          "withdraw"
+        ],
+        [
+          495,
+          "park"
+        ],
+        [
+          657,
+          "sealed"
+        ]
+      ],
+      "peak_jaw": 0.0,
+      "peak_clamp": 0.9122958,
+      "peak_tool": 0.083522,
+      "peak_stop": 0.0,
+      "peak_tilt": 0.1101181,
+      "contact_ticks": 77,
+      "stable": 100,
+      "free": 0,
+      "min_grip": null,
+      "carry_z": null,
+      "free_xy": null,
+      "held_min": null,
+      "sealed_max": 0.0282539,
+      "rim_min": 0.0607865,
+      "unexpected": null,
+      "reason": "ok",
+      "angle": -0.0282539,
+      "xy": 0.0232678,
+      "z": 0.0122821,
+      "track": "e2a3f7d969fbe32a7965c4f0ef92578bc4a3a50fe5913b1c008bb85caf5b9758"
+    },
+    {
+      "index": 35,
+      "t": 84970,
+      "station": "W202",
+      "vessel": "EP6",
+      "op": "open",
+      "kind": "ep15",
+      "steps": 758,
+      "phases": [
+        [
+          0,
+          "align"
+        ],
+        [
+          187,
+          "insert"
+        ],
+        [
+          280,
+          "pry"
+        ],
+        [
+          446,
+          "unload"
+        ],
+        [
+          461,
+          "withdraw"
+        ],
+        [
+          554,
+          "park"
+        ],
+        [
+          658,
+          "held"
+        ]
+      ],
+      "peak_jaw": 0.0,
+      "peak_clamp": 0.9122874,
+      "peak_tool": 0.0838685,
+      "peak_stop": 0.0,
+      "peak_tilt": 0.0666867,
+      "contact_ticks": 77,
+      "stable": 100,
+      "free": 0,
+      "min_grip": null,
+      "carry_z": null,
+      "free_xy": null,
+      "held_min": 112.0481156,
+      "sealed_max": null,
+      "rim_min": null,
+      "unexpected": null,
+      "reason": "ok",
+      "angle": 112.0481156,
+      "xy": 0.0239247,
+      "z": 0.0097775,
+      "track": "d68222ece992b7550220ae5879dd8d0a5951a8847d0fa91f91098b2e8ece588b"
+    },
+    {
+      "index": 36,
+      "t": 86443,
+      "station": "W202",
+      "vessel": "EP6",
+      "op": "close",
+      "kind": "ep15",
+      "steps": 757,
+      "phases": [
+        [
+          0,
+          "align"
+        ],
+        [
+          128,
+          "insert"
+        ],
+        [
+          221,
+          "press"
+        ],
+        [
+          387,
+          "unload"
+        ],
+        [
+          402,
+          "withdraw"
+        ],
+        [
+          495,
+          "park"
+        ],
+        [
+          657,
+          "sealed"
+        ]
+      ],
+      "peak_jaw": 0.0,
+      "peak_clamp": 0.9122956,
+      "peak_tool": 0.0835066,
+      "peak_stop": 0.0,
+      "peak_tilt": 0.1115596,
+      "contact_ticks": 77,
+      "stable": 100,
+      "free": 0,
+      "min_grip": null,
+      "carry_z": null,
+      "free_xy": null,
+      "held_min": null,
+      "sealed_max": 0.0282539,
+      "rim_min": 0.0607865,
+      "unexpected": null,
+      "reason": "ok",
+      "angle": -0.0282539,
+      "xy": 0.0002824,
+      "z": 0.0124426,
+      "track": "d7087f46090f0eeb1a9baa803cd207e17b39116d270e758a204a206ec33aba17"
+    },
+    {
+      "index": 37,
+      "t": 87290,
+      "station": "W202",
+      "vessel": "EP5",
+      "op": "open",
+      "kind": "ep15",
+      "steps": 758,
+      "phases": [
+        [
+          0,
+          "align"
+        ],
+        [
+          187,
+          "insert"
+        ],
+        [
+          280,
+          "pry"
+        ],
+        [
+          446,
+          "unload"
+        ],
+        [
+          461,
+          "withdraw"
+        ],
+        [
+          554,
+          "park"
+        ],
+        [
+          658,
+          "held"
+        ]
+      ],
+      "peak_jaw": 0.0,
+      "peak_clamp": 0.9122873,
+      "peak_tool": 0.0838714,
+      "peak_stop": 0.0,
+      "peak_tilt": 0.0677288,
+      "contact_ticks": 77,
+      "stable": 100,
+      "free": 0,
+      "min_grip": null,
+      "carry_z": null,
+      "free_xy": null,
+      "held_min": 112.0481156,
+      "sealed_max": null,
+      "rim_min": null,
+      "unexpected": null,
+      "reason": "ok",
+      "angle": 112.0481156,
+      "xy": 0.0234154,
+      "z": 0.0098982,
+      "track": "10dac014bb7431d372733aa2e65f07c9f4c2422f3baae6176bb65a99c9ae1cd3"
+    },
+    {
+      "index": 38,
+      "t": 88763,
+      "station": "W202",
+      "vessel": "EP5",
+      "op": "close",
+      "kind": "ep15",
+      "steps": 757,
+      "phases": [
+        [
+          0,
+          "align"
+        ],
+        [
+          128,
+          "insert"
+        ],
+        [
+          221,
+          "press"
+        ],
+        [
+          387,
+          "unload"
+        ],
+        [
+          402,
+          "withdraw"
+        ],
+        [
+          495,
+          "park"
+        ],
+        [
+          657,
+          "sealed"
+        ]
+      ],
+      "peak_jaw": 0.0,
+      "peak_clamp": 0.9122946,
+      "peak_tool": 0.0835097,
+      "peak_stop": 0.0,
+      "peak_tilt": 0.1126101,
+      "contact_ticks": 77,
+      "stable": 100,
+      "free": 0,
+      "min_grip": null,
+      "carry_z": null,
+      "free_xy": null,
+      "held_min": null,
+      "sealed_max": 0.0282539,
+      "rim_min": 0.0607865,
+      "unexpected": null,
+      "reason": "ok",
+      "angle": -0.0282539,
+      "xy": 0.0007923,
+      "z": 0.0125621,
+      "track": "b963702ff278014f3500a753f6da3727bed8199c7d6a0a15a54770084f38c5e6"
+    },
+    {
+      "index": 39,
+      "t": 89610,
+      "station": "W202",
+      "vessel": "EP3",
+      "op": "open",
+      "kind": "ep15",
+      "steps": 758,
+      "phases": [
+        [
+          0,
+          "align"
+        ],
+        [
+          187,
+          "insert"
+        ],
+        [
+          280,
+          "pry"
+        ],
+        [
+          446,
+          "unload"
+        ],
+        [
+          461,
+          "withdraw"
+        ],
+        [
+          554,
+          "park"
+        ],
+        [
+          658,
+          "held"
+        ]
+      ],
+      "peak_jaw": 0.0,
+      "peak_clamp": 0.9122874,
+      "peak_tool": 0.0836836,
+      "peak_stop": 0.0,
+      "peak_tilt": 0.0681273,
+      "contact_ticks": 77,
+      "stable": 100,
+      "free": 0,
+      "min_grip": null,
+      "carry_z": null,
+      "free_xy": null,
+      "held_min": 112.0481156,
+      "sealed_max": null,
+      "rim_min": null,
+      "unexpected": null,
+      "reason": "ok",
+      "angle": 112.0481156,
+      "xy": 0.0541528,
+      "z": 0.0099015,
+      "track": "185cc259629db52b6d9700f88eaf40e6b51eeca6264a2b237d6b1e66bbe6523c"
+    },
+    {
+      "index": 40,
+      "t": 91083,
+      "station": "W202",
+      "vessel": "EP3",
+      "op": "close",
+      "kind": "ep15",
+      "steps": 757,
+      "phases": [
+        [
+          0,
+          "align"
+        ],
+        [
+          128,
+          "insert"
+        ],
+        [
+          221,
+          "press"
+        ],
+        [
+          387,
+          "unload"
+        ],
+        [
+          402,
+          "withdraw"
+        ],
+        [
+          495,
+          "park"
+        ],
+        [
+          657,
+          "sealed"
+        ]
+      ],
+      "peak_jaw": 0.0,
+      "peak_clamp": 0.912295,
+      "peak_tool": 0.0834854,
+      "peak_stop": 0.0,
+      "peak_tilt": 0.1134816,
+      "contact_ticks": 77,
+      "stable": 100,
+      "free": 0,
+      "min_grip": null,
+      "carry_z": null,
+      "free_xy": null,
+      "held_min": null,
+      "sealed_max": 0.0282539,
+      "rim_min": 0.0607865,
+      "unexpected": null,
+      "reason": "ok",
+      "angle": -0.0282539,
+      "xy": 0.0298776,
+      "z": 0.0126546,
+      "track": "cdc7a2c0511cf07eedc3a65335d56f31e5ee8cebd1b136348180a810adc4b64b"
+    },
+    {
+      "index": 41,
+      "t": 91930,
+      "station": "W202",
+      "vessel": "P1",
+      "op": "close",
+      "kind": "pcr200",
+      "steps": 581,
+      "phases": [
+        [
+          0,
+          "align"
+        ],
+        [
+          82,
+          "insert"
+        ],
+        [
+          143,
+          "press"
+        ],
+        [
+          303,
+          "unload"
+        ],
+        [
+          318,
+          "withdraw"
+        ],
+        [
+          379,
+          "park"
+        ],
+        [
+          481,
+          "sealed"
+        ]
+      ],
+      "peak_jaw": 0.0,
+      "peak_clamp": 0.5085292,
+      "peak_tool": 0.0299804,
+      "peak_stop": 0.0,
+      "peak_tilt": 0.1220603,
+      "contact_ticks": 74,
+      "stable": 100,
+      "free": 0,
+      "min_grip": null,
+      "carry_z": null,
+      "free_xy": null,
+      "held_min": null,
+      "sealed_max": 0.0461258,
+      "rim_min": 0.0219236,
+      "unexpected": null,
+      "reason": "ok",
+      "angle": -0.0461258,
+      "xy": 0.0219468,
+      "z": 0.0084341,
+      "track": "501fa9abd40c79a3975984f184a5f59bc7094cbdabe0399e9c1b445f15f96422"
+    },
+    {
+      "index": 42,
+      "t": 92621,
+      "station": "W202",
+      "vessel": "P2",
+      "op": "close",
+      "kind": "pcr200",
+      "steps": 581,
+      "phases": [
+        [
+          0,
+          "align"
+        ],
+        [
+          82,
+          "insert"
+        ],
+        [
+          143,
+          "press"
+        ],
+        [
+          303,
+          "unload"
+        ],
+        [
+          318,
+          "withdraw"
+        ],
+        [
+          379,
+          "park"
+        ],
+        [
+          481,
+          "sealed"
+        ]
+      ],
+      "peak_jaw": 0.0,
+      "peak_clamp": 0.5084985,
+      "peak_tool": 0.029997,
+      "peak_stop": 0.0,
+      "peak_tilt": 0.1189797,
+      "contact_ticks": 73,
+      "stable": 100,
+      "free": 0,
+      "min_grip": null,
+      "carry_z": null,
+      "free_xy": null,
+      "held_min": null,
+      "sealed_max": 0.0461258,
+      "rim_min": 0.0219236,
+      "unexpected": null,
+      "reason": "ok",
+      "angle": -0.0461258,
+      "xy": 0.0072978,
+      "z": 0.0081691,
+      "track": "fb21bcc8a6aae543cf28b121c8dde4768c737c724ac6fbe52a13dd05b70a12e9"
+    },
+    {
+      "index": 43,
+      "t": 93312,
+      "station": "W202",
+      "vessel": "P3",
+      "op": "close",
+      "kind": "pcr200",
+      "steps": 581,
+      "phases": [
+        [
+          0,
+          "align"
+        ],
+        [
+          82,
+          "insert"
+        ],
+        [
+          143,
+          "press"
+        ],
+        [
+          303,
+          "unload"
+        ],
+        [
+          318,
+          "withdraw"
+        ],
+        [
+          379,
+          "park"
+        ],
+        [
+          481,
+          "sealed"
+        ]
+      ],
+      "peak_jaw": 0.0,
+      "peak_clamp": 0.5086375,
+      "peak_tool": 0.0300116,
+      "peak_stop": 0.0,
+      "peak_tilt": 0.1177358,
+      "contact_ticks": 72,
+      "stable": 100,
+      "free": 0,
+      "min_grip": null,
+      "carry_z": null,
+      "free_xy": null,
+      "held_min": null,
+      "sealed_max": 0.0461258,
+      "rim_min": 0.0219236,
+      "unexpected": null,
+      "reason": "ok",
+      "angle": -0.0461258,
+      "xy": 0.0070077,
+      "z": 0.0077835,
+      "track": "af8270f55663a0c0496a21f64ce7af6b97256489312c0ee5486e268ae67f8ecd"
+    },
+    {
+      "index": 44,
+      "t": 94003,
+      "station": "W202",
+      "vessel": "P4",
+      "op": "close",
+      "kind": "pcr200",
+      "steps": 581,
+      "phases": [
+        [
+          0,
+          "align"
+        ],
+        [
+          82,
+          "insert"
+        ],
+        [
+          143,
+          "press"
+        ],
+        [
+          303,
+          "unload"
+        ],
+        [
+          318,
+          "withdraw"
+        ],
+        [
+          379,
+          "park"
+        ],
+        [
+          481,
+          "sealed"
+        ]
+      ],
+      "peak_jaw": 0.0,
+      "peak_clamp": 0.5088467,
+      "peak_tool": 0.0300308,
+      "peak_stop": 0.0,
+      "peak_tilt": 0.1313166,
+      "contact_ticks": 73,
+      "stable": 100,
+      "free": 0,
+      "min_grip": null,
+      "carry_z": null,
+      "free_xy": null,
+      "held_min": null,
+      "sealed_max": 0.0461258,
+      "rim_min": 0.0219236,
+      "unexpected": null,
+      "reason": "ok",
+      "angle": -0.0461258,
+      "xy": 0.0292146,
+      "z": 0.0085991,
+      "track": "e004300c2dfd89ae316e2363d5ef0babb95188287877486aa54a4844bc749b07"
+    },
+    {
+      "index": 45,
+      "t": 145352,
+      "station": "G304",
+      "vessel": "EP7",
+      "op": "open",
+      "kind": "ep15",
+      "steps": 758,
+      "phases": [
+        [
+          0,
+          "align"
+        ],
+        [
+          187,
+          "insert"
+        ],
+        [
+          280,
+          "pry"
+        ],
+        [
+          446,
+          "unload"
+        ],
+        [
+          461,
+          "withdraw"
+        ],
+        [
+          554,
+          "park"
+        ],
+        [
+          658,
+          "held"
+        ]
+      ],
+      "peak_jaw": 0.0,
+      "peak_clamp": 0.9122873,
+      "peak_tool": 0.0841196,
+      "peak_stop": 0.0,
+      "peak_tilt": 0.0658163,
+      "contact_ticks": 76,
+      "stable": 100,
+      "free": 0,
+      "min_grip": null,
+      "carry_z": null,
+      "free_xy": null,
+      "held_min": 112.0481156,
+      "sealed_max": null,
+      "rim_min": null,
+      "unexpected": null,
+      "reason": "ok",
+      "angle": 112.0481156,
+      "xy": 0.0169861,
+      "z": 0.0097327,
+      "track": "d1b6eb91e9dc543ad82d83ce660ddf599e8eb74e6b2b342fd865153d35e6e17c"
+    },
+    {
+      "index": 46,
+      "t": 146725,
+      "station": "G304",
+      "vessel": "EP7",
+      "op": "close",
+      "kind": "ep15",
+      "steps": 757,
+      "phases": [
+        [
+          0,
+          "align"
+        ],
+        [
+          128,
+          "insert"
+        ],
+        [
+          221,
+          "press"
+        ],
+        [
+          387,
+          "unload"
+        ],
+        [
+          402,
+          "withdraw"
+        ],
+        [
+          495,
+          "park"
+        ],
+        [
+          657,
+          "sealed"
+        ]
+      ],
+      "peak_jaw": 0.0,
+      "peak_clamp": 0.9122955,
+      "peak_tool": 0.0835376,
+      "peak_stop": 0.0,
+      "peak_tilt": 0.1101557,
+      "contact_ticks": 77,
+      "stable": 100,
+      "free": 0,
+      "min_grip": null,
+      "carry_z": null,
+      "free_xy": null,
+      "held_min": null,
+      "sealed_max": 0.0282539,
+      "rim_min": 0.0607865,
+      "unexpected": null,
+      "reason": "ok",
+      "angle": -0.0282539,
+      "xy": 0.0410957,
+      "z": 0.0122823,
+      "track": "26f5c6c74b77d832e09976c55296d46c3d2e41d27c38a0fb472d29181223830d"
+    }
+  ],
+  "fixtures": {
+    "EP1": {
+      "bias": [
+        -0.04998,
+        0.01298
+      ],
+      "pickup": [
+        -0.00212,
+        -0.00428
+      ],
+      "friction": 0.95
+    },
+    "EP2": {
+      "bias": [
+        0.03223,
+        -0.00708
+      ],
+      "pickup": [
+        -0.01278,
+        0.00047
+      ],
+      "friction": 0.78
+    },
+    "EP3": {
+      "bias": [
+        -0.01491,
+        -0.05593
+      ],
+      "pickup": [
+        0.00648,
+        -0.01335
+      ],
+      "friction": 0.78
+    },
+    "EP4": {
+      "bias": [
+        0.01841,
+        -0.04095
+      ],
+      "pickup": [
+        -0.02074,
+        0.00939
+      ],
+      "friction": 0.95
+    },
+    "EP5": {
+      "bias": [
+        -0.05676,
+        -0.03242
+      ],
+      "pickup": [
+        0.02041,
+        0.01541
+      ],
+      "friction": 0.95
+    },
+    "EP6": {
+      "bias": [
+        0.03666,
+        -0.02844
+      ],
+      "pickup": [
+        -0.02332,
+        0.02295
+      ],
+      "friction": 0.95
+    },
+    "EP7": {
+      "bias": [
+        0.0265,
+        0.01339
+      ],
+      "pickup": [
+        0.01384,
+        -0.0061
+      ],
+      "friction": 0.88
+    },
+    "P1": {
+      "bias": [
+        -0.06748,
+        -0.00839
+      ],
+      "pickup": [
+        -0.00466,
+        -0.0175
+      ],
+      "friction": 0.78
+    },
+    "P2": {
+      "bias": [
+        0.01863,
+        -0.0046
+      ],
+      "pickup": [
+        0.02196,
+        -0.00844
+      ],
+      "friction": 0.95
+    },
+    "P3": {
+      "bias": [
+        0.06289,
+        -0.02136
+      ],
+      "pickup": [
+        0.00166,
+        0.01398
+      ],
+      "friction": 0.88
+    },
+    "P4": {
+      "bias": [
+        0.02376,
+        0.01549
+      ],
+      "pickup": [
+        -0.02229,
+        -0.03171
+      ],
+      "friction": 0.78
+    }
+  },
+  "checks": []
+}

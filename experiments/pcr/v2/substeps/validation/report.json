@@ -1,0 +1,41 @@
+{
+  "source": "85e3ea32e82790134ddbc8444efc8128fc47c96e",
+  "seed": 6388774354,
+  "freeze": "b3ab5d981887c71a2801de4d49fd0da686eeaec710d103dde1e2d2177ff76ba3",
+  "files": {
+    "contacts.npz": "d64f456f5474edf436c76bf103b635c1dde0032993876b905b0f9ab00b01805e",
+    "probes.json": "643bd0b145abbbec5fc0f3d7fe7196db3d9b3cc476bad9f32a290721160b049e",
+    "comparison.csv": "e2e077bd7ddaaf5ad798f5a975f394286eb39aa540d723b10b4dbd30f065ac98",
+    "probes.csv": "9699be7ab3d830b468bae6021ba40349d5134105e444dd3ee3c1f6b78604b2d6"
+  },
+  "unchanged": 0,
+  "jobs": 33,
+  "checked": 33,
+  "python": "3.13.5",
+  "numpy": "2.6.0",
+  "mujoco": "3.17.0",
+  "dt_s": 0.002,
+  "substeps": 4,
+  "repeat": {
+    "count": 40,
+    "failed": 0,
+    "reasons": {
+      "ok": 8,
+      "grip": 8,
+      "interference": 8,
+      "rebound": 8,
+      "obstruction": 8
+    }
+  },
+  "fresh": {
+    "count": 40,
+    "failed": 0,
+    "reasons": {
+      "ok": 8,
+      "grip": 8,
+      "interference": 8,
+      "rebound": 8,
+      "obstruction": 8
+    }
+  }
+}

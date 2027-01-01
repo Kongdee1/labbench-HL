@@ -1,0 +1,350 @@
+{
+  "steps": 3143,
+  "seconds": 6.286,
+  "min_mm": 466.0,
+  "service_mm_s": 0.0,
+  "peak": 0,
+  "triple_s": 0.0,
+  "overlap_s": 0.0,
+  "offset_mm": 0.00014,
+  "grip_N": null,
+  "max_mm": 0,
+  "moves": [],
+  "issues": [],
+  "events": [
+    {
+      "t": 0,
+      "event": "check_stock",
+      "cart": null,
+      "station": "F101",
+      "duration": 180,
+      "order": "PCR01-5293960381",
+      "verified": true
+    },
+    {
+      "t": 180,
+      "event": "drawer_open",
+      "cart": null,
+      "station": "F101",
+      "duration": 220
+    },
+    {
+      "t": 400,
+      "event": "vial_scan",
+      "cart": null,
+      "station": "F101",
+      "duration": 95,
+      "expected": "PM",
+      "observed": "PM"
+    },
+    {
+      "t": 495,
+      "event": "contact_start",
+      "cart": null,
+      "station": "F101",
+      "vessel": "EP1",
+      "op": "place",
+      "index": 0
+    },
+    {
+      "t": 2110,
+      "event": "contact_end",
+      "cart": null,
+      "station": "F101",
+      "vessel": "EP1",
+      "op": "place",
+      "index": 0,
+      "reason": "ok"
+    },
+    {
+      "t": 2110,
+      "event": "contact_start",
+      "cart": null,
+      "station": "F101",
+      "vessel": "EP1",
+      "op": "open",
+      "index": 1
+    },
+    {
+      "t": 2868,
+      "event": "contact_end",
+      "cart": null,
+      "station": "F101",
+      "vessel": "EP1",
+      "op": "open",
+      "index": 1,
+      "reason": "ok"
+    },
+    {
+      "t": 2868,
+      "event": "tube",
+      "cart": null,
+      "station": "F101",
+      "duration": 180,
+      "kind": "ep15",
+      "vessel": "EP1",
+      "role": "PM"
+    },
+    {
+      "t": 3048,
+      "event": "vial_scan",
+      "cart": null,
+      "station": "F101",
+      "duration": 95,
+      "expected": "A",
+      "observed": "B"
+    },
+    {
+      "t": 3143,
+      "event": "hold",
+      "cart": null,
+      "reason": "vial_identity"
+    }
+  ],
+  "seats": [
+    "pad0",
+    "pad1",
+    "pad3"
+  ],
+  "layout": [
+    [
+      "pad0",
+      true
+    ],
+    [
+      "pad1",
+      true
+    ],
+    [
+      "pad3",
+      true
+    ]
+  ],
+  "seed": 5293960381,
+  "order": "PCR01-5293960381",
+  "scene": "wrong_stock",
+  "status": "vial_identity",
+  "device": "idle",
+  "run": null,
+  "receipt": null,
+  "delay": [
+    40,
+    32,
+    0
+  ],
+  "tally": {
+    "remaining": {
+      "stock-MM": {
+        "MM": 700
+      },
+      "stock-PM": {
+        "PM": 500
+      },
+      "stock-A": {
+        "A": 100
+      },
+      "stock-B": {
+        "B": 100
+      },
+      "stock-H": {
+        "H": 100
+      },
+      "stock-D": {
+        "D": 100
+      },
+      "stock-L": {
+        "L": 150
+      },
+      "EP1": {}
+    },
+    "sealed": [
+      "stock-A",
+      "stock-B",
+      "stock-D",
+      "stock-H",
+      "stock-L",
+      "stock-MM",
+      "stock-PM"
+    ],
+    "supplies": {
+      "ep15": 6,
+      "pcr200": 4,
+      "small_tips": 22,
+      "large_tips": 2,
+      "gel_pack": 1
+    },
+    "tips": [],
+    "entries": [],
+    "ep": {
+      "PM": "EP1",
+      "A": "EP2",
+      "D": "EP3",
+      "MM": "EP4",
+      "H": "EP5",
+      "B": "EP6",
+      "L": "EP7"
+    },
+    "tubes": {
+      "A": "P1",
+      "B": "P2",
+      "H": "P3",
+      "D": "P4"
+    }
+  },
+  "gel": null,
+  "image_sha": null,
+  "operations": [
+    {
+      "index": 0,
+      "t": 495,
+      "station": "F101",
+      "vessel": "EP1",
+      "op": "place",
+      "kind": "ep15",
+      "steps": 1615,
+      "phases": [
+        [
+          0,
+          "approach"
+        ],
+        [
+          246,
+          "grasp"
+        ],
+        [
+          329,
+          "lift"
+        ],
+        [
+          521,
+          "carry"
+        ],
+        [
+          713,
+          "lower"
+        ],
+        [
+          903,
+          "seat"
+        ],
+        [
+          944,
+          "release"
+        ],
+        [
+          1027,
+          "retract"
+        ],
+        [
+          1273,
+          "home"
+        ],
+        [
+          1465,
+          "free"
+        ],
+        [
+          1498,
+          "secure"
+        ],
+        [
+          1582,
+          "located"
+        ]
+      ],
+      "peak_jaw": 0.6801284,
+      "peak_clamp": 0.9126641,
+      "peak_tool": 0.0,
+      "peak_stop": 0.0,
+      "peak_tilt": 0.0261613,
+      "contact_ticks": 0,
+      "stable": 33,
+      "free": 33,
+      "min_grip": 0.6647863,
+      "carry_z": 36.0005441,
+      "free_xy": 0.051123,
+      "held_min": null,
+      "sealed_max": null,
+      "rim_min": null,
+      "unexpected": null,
+      "reason": "ok",
+      "angle": -0.0282539,
+      "xy": 0.0101176,
+      "z": 0.0013776,
+      "track": "87246752799897d2e53326f5278a9b3660677d76cb231a8b1f1a6617ec7127d7"
+    },
+    {
+      "index": 1,
+      "t": 2110,
+      "station": "F101",
+      "vessel": "EP1",
+      "op": "open",
+      "kind": "ep15",
+      "steps": 758,
+      "phases": [
+        [
+          0,
+          "align"
+        ],
+        [
+          187,
+          "insert"
+        ],
+        [
+          280,
+          "pry"
+        ],
+        [
+          446,
+          "unload"
+        ],
+        [
+          461,
+          "withdraw"
+        ],
+        [
+          554,
+          "park"
+        ],
+        [
+          658,
+          "held"
+        ]
+      ],
+      "peak_jaw": 0.0,
+      "peak_clamp": 0.9126684,
+      "peak_tool": 0.0840274,
+      "peak_stop": 0.0,
+      "peak_tilt": 0.0536831,
+      "contact_ticks": 77,
+      "stable": 100,
+      "free": 0,
+      "min_grip": null,
+      "carry_z": null,
+      "free_xy": null,
+      "held_min": 112.0481157,
+      "sealed_max": null,
+      "rim_min": null,
+      "unexpected": null,
+      "reason": "ok",
+      "angle": 112.0481157,
+      "xy": 0.0038786,
+      "z": 0.0048092,
+      "track": "5f446446f8628eabf21ff164d50a799c477570c11d110484e345658a1ecd68f4"
+    }
+  ],
+  "fixtures": {
+    "EP1": {
+      "bias": [
+        -0.04998,
+        0.01298
+      ],
+      "pickup": [
+        -0.00212,
+        -0.00428
+      ],
+      "friction": 0.95
+    }
+  },
+  "checks": []
+}
