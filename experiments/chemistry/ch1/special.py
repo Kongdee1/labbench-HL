@@ -1,4 +1,4 @@
-"""Special cases through the full skill order: python3 -m experiments.chemistry.ch1.special SEED N OUT"""
+"""Special cases through the full skill order: python3 -m experiments.chemistry.ch1.special SEED N OUT [CASE ...]"""
 import hashlib
 import json
 import sys
@@ -60,11 +60,12 @@ def size(case, n):
 
 
 if __name__ == "__main__":
+    chosen = sys.argv[4:] or list(CASES)
     first, n, out = int(sys.argv[1]), int(sys.argv[2]), Path(sys.argv[3])
     with ProcessPoolExecutor() as pool:
-        rows = iter(list(pool.map(job, [(c, s) for c in CASES for s in range(first, first + size(c, n))], chunksize=2)))
+        rows = iter(list(pool.map(job, [(c, s) for c in chosen for s in range(first, first + size(c, n))], chunksize=2)))
     result = {}
-    for case in CASES:
+    for case in chosen:
         got = [next(rows) for _ in range(size(case, n))]
         errors = [abs(e) for _, _, e in got if e is not None]
         result[case] = {"orders": len(got), "correct": sum(e <= 0.01 for e in errors),

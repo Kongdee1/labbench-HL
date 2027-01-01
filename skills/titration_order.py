@@ -18,7 +18,7 @@ CUP_FAULTS = ("probe_drift", "scale_bias", "undissolved", "leak", "probe_stuck",
               "probe_spikes")
 BOTTLE_ML = 130.0  # 器件库规定的单瓶装液量
 MEAN_EXCESS_LIMIT = 1.35  # 三次平行取平均；开发起点上正常最高 1.30，含 5% 极弱酸最低 1.48
-HIDDEN_LIMIT, HIDDEN_FACTOR, HIDDEN_FLOOR = 0.011, 1.65, 1.5e-4  # 上限份额；单侧 95%；单杯噪声下限 mmol
+HIDDEN_LIMIT, HIDDEN_FACTOR, HIDDEN_FLOOR = 0.009, 1.65, 1.5e-4  # 上限份额；单侧 95%；单杯噪声下限 mmol
 SAMPLE_RANGE = (0.0095, 0.105)  # 已验证的 0.01–0.1 mol/L，留 5% 边缘
 BENCH_FAULTS = ("swapped_vessel", "scales_disagree", "base_expired", "control_wrong",
                 "feeder_empty", "feeder_runaway", "probe_fouled")
