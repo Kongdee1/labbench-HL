@@ -1,0 +1,8 @@
+{
+ "id":"PCR01-v4","inherits":"pcr-v3.json","status":"provisional",
+ "units":"mm, N, degrees except fields marked SI",
+ "capture":{"lip_in":5.88,"lip_out":6.85,"channel":6.32,"shoulder_y":6.20,"rail_half":7.4,"entry":16,"play":0.056,"lift":0.024,"roof_height":0.70},
+ "elastic":{"modulus_MPa":190000,"root":23,"contact":33,"back_end":26,"back_width":3,"back_height":3,"back_up":1.25,"damping_s":0.00042,"mass_kg":0.00032},
+ "path":{"press":1.40,"opening_arm":15.25,"closing_arm":15.65},
+ "variants":["round","back"]
+}
