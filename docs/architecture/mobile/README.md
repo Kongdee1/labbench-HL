@@ -93,6 +93,8 @@ S 可含用户设想的 A 货架。早期[单臂岛方案 B](../../../experiment
 
 ## 用什么完整实验来判断实验室是否有用？
 
+[PCR01 v3 满架取管与通用夹爪](../../../experiments/pcr/v3/index.html)把储存与翻盖分区。夹爪用一处固定凸起撬、压和拨，需要旋转时由工位转座承担。[同单耗时和载荷边界](../../../experiments/pcr/v3/README.md#pairs) · [夹座和薄壁管待核](../../../library/review-pcr-v3.json)
+
 [PCR01 v2 单管工位](../../../experiments/pcr/v2/index.html)把精细抓取和翻盖留在固定工位，三车继续运整盒。[与 v1 同单复核](../../../experiments/pcr/v2/README.md#pairs)中，归档工单平均增加 96.87 秒。局部管座与载盒共用时钟，暂未联解运输振动。
 
 已完成的[四管 PCR 教学工单仿真](../../../experiments/pcr/v1/index.html)采用固定模板和对照。F101 保管原管，W202 接收分装管，T303 接收薄壁管架，G304 单独保管标记和扩增后物件。双读数位由两种仪器占用，失去热备能力。[物件去向和异常证据](../../../experiments/pcr/v1/README.md#actions)

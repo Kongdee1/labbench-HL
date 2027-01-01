@@ -1,5 +1,7 @@
 # LabBench-HL 文档目录
 
+[PCR01 v3 满架与多用途夹爪](../experiments/pcr/v3/index.html) · [结构沿革、载荷与同单对比](../experiments/pcr/v3/README.md) · [暂用件冲突](../library/review-pcr-v3.json)
+
 [PCR01 v2 单管接触回放](../experiments/pcr/v2/index.html) · [两种管的动作判据与同单结果](../experiments/pcr/v2/README.md) · [偏位故障四次读数](../experiments/pcr/v2/validation/incident.csv) · [新增冲突](../library/review-pcr-v2.json)
 
 [PCR01 四管教学实验仿真](../experiments/pcr/v1/index.html) · [试剂、动作与验证](../experiments/pcr/v1/README.md) · [工作能力映射](../experiments/pcr/v1/actions.csv) · [暂用件冲突](../library/review-pcr-v1.json)

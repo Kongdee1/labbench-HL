@@ -1,5 +1,7 @@
 # LabBench-HL 实验与回放索引
 
+[PCR01 v3 满架与多用途夹爪](pcr/v3/index.html)可逐帧检查管套进退、固定凸起撬盖、按键和提环。[测试报告](pcr/v3/README.md) · [与 v2 同单对比](pcr/v3/validation/comparison.csv) · [载荷与故障](pcr/v3/validation/probes.csv)
+
 [PCR01 v2 单管接触回放](pcr/v2/index.html)将 EP 和 PCR 空管的抓放、定位和开合接入整室时钟。[仿真报告](pcr/v2/README.md) · [与 v1 配对](pcr/v2/validation/comparison.csv) · [子步监测复测](pcr/v2/substeps/validation/probes.csv) · [逐次动作](pcr/v2/validation/actions.csv)
 
 [PCR01 四管教学实验](pcr/v1/index.html)将冷冻领料、分装、配液、设备交接与读胶接入三车整室时钟。[动作清单](pcr/v1/actions.csv) · [试验报告](pcr/v1/README.md) · [工单明细](pcr/v1/validation/summary.csv) · [体积账](pcr/v1/validation/transfers.csv)

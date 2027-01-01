@@ -1,0 +1,30 @@
+{
+  "purpose": "post-hoc replay only. Same public inputs, unchanged mass. No additional independent validation.",
+  "baseline": "9432bc34c5ac8e692e3805dd93345d11b5e044035834386d6bec53a38b34a109",
+  "script": "6253f242ea19a1b474372ac9018ffec1df03ce5855b023326ca5c1ce633fa056",
+  "screening": "624238bec59bed2990cbd87414afa629a489ab346fe38ac3ba99001b0826a37c",
+  "start_x_mm": 23.0,
+  "end_x_mm": 26.0,
+  "section_mm": [
+    3.0,
+    3.0,
+    1.25
+  ],
+  "results": {
+    "utility": {
+      "count": 24,
+      "identical": 24,
+      "changed": []
+    },
+    "probes": {
+      "count": 90,
+      "identical": 90,
+      "changed": []
+    },
+    "orders": {
+      "count": 33,
+      "identical": 33,
+      "changed": []
+    }
+  }
+}
