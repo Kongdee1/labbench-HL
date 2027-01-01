@@ -92,3 +92,21 @@ def test_four_jobs_one_spare():
     assert w.seats[-1] == "pad1"
     assert sum(j["slot"] == "B" for j in r["rows"]) == 2
     assert all(j["starts"] == 1 for j in r["rows"])
+
+
+def test_conflict_requires_h1_rejection():
+    _, b, args, _ = next(
+        x
+        for x in suite("development", DEV)
+        if x[0] == "orders" and any(s["fault"] == "conflict" for s in x[1]["rows"])
+    )
+    with channel(frozen()) as step:
+        _, r = simulate(step, *args)
+    compare(r, b)
+    assert not r["issues"]
+    bad = next(row for row in r["rows"] if row["receiver_conflict"])
+    assert (
+        bad["stop"] == "LOG03" and bad["returned"] and bad["sha"] != bad["receiver_sha"]
+    )
+    bad["receipt"] = "unexpected"
+    assert "conflicting_post" in audit(r)

@@ -4,7 +4,7 @@ from contextlib import closing
 import json
 import sqlite3
 from ...capabilities.v2.station import fingerprint
-from ...device_handoff.v1.audit import ledger
+from ...device_handoff.v1.audit import check as h1_check, ledger
 from ...device_handoff.v1.ports import digest, result_key
 from ..v3.traffic import MAX_HOLD
 from .model import DT
@@ -41,9 +41,15 @@ def outcomes(result, jobs):
             or result_key(local["raw"]) != local["token"]
         ):
             errors.append("spool")
-        if inbox and (
-            inbox["raw"] != local["raw"] or result_key(inbox["raw"]) != local["token"]
-        ):
+        mismatch = bool(inbox) and inbox["raw"] != local["raw"]
+        # H1 injects a conflicting pre-existing receiver record. Keep both
+        # versions and require the original H1 audit to verify the refusal.
+        if inbox and result_key(inbox["raw"]) != local["token"]:
+            errors.append("receiver_key")
+        if j.fault == "conflict" and j.token:
+            if not mismatch or not h1_check(j)["ok"]:
+                errors.append("conflict_not_preserved")
+        elif mismatch:
             errors.append("receiver")
         if local["closed"]:
             if (
@@ -86,6 +92,8 @@ def outcomes(result, jobs):
                 ),
                 calls=" ".join(j.link.events),
                 received=bool(inbox),
+                receiver_conflict=mismatch,
+                receiver_sha=digest(inbox["raw"]) if inbox else None,
             )
         )
     with closing(sqlite3.connect(board.path / "rack.sqlite")) as db:
@@ -231,6 +239,17 @@ def audit(r):
     )
     for row in r["rows"]:
         seq = [e["event"] for e in events if e.get("order") == row["order"]]
+        if row["receiver_conflict"]:
+            check(
+                row["fault"] == "conflict"
+                and row["stop"] == "LOG03"
+                and not row["closed"]
+                and not row["receipt"]
+                and row["receiver_sha"] != row["sha"],
+                "conflicting_post",
+            )
+        elif row["received"]:
+            check(row["receiver_sha"] == row["sha"], "post_digest")
         check(
             seq.count("start") == row["starts"] <= 1
             and ("closed" in seq) == row["closed"]
@@ -312,7 +331,11 @@ def compare(r, ref):
     r["group"] = ref["group"]
     r["batch"] = ref["batch"]
     r["prior_ticks"] = ref["makespan"]
-    for row, base in zip(r["rows"], ref["rows"], strict=True):
+    if len(r["rows"]) != len(ref["rows"]):
+        r["issues"].append("incomplete_batch")
+    originals = {item["line"]: item for item in ref["rows"]}
+    for row in r["rows"]:
+        base = originals[row["line"]]
         if row["order"] != base["order"] or row["item"] != base["item"]:
             r["issues"].append("different_order")
         row["prior_closed"] = base["closed"]
