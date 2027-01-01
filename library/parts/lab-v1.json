@@ -120,13 +120,14 @@
         "estimate": {
           "thickness": 0.3,
           "pierce_limit": 3
-        }
+        },
+        "puncture_force_target_n": 6.0
       },
       "interface": "封 plate-96-sealed 与 ep15-septum；针见 pierce-needle",
       "verification": "重复穿刺后的密封与残留、耐温循环、穿刺力",
       "simulation": "none",
       "origin": "thread:标准件库 2027-01-01",
-      "rationale": "穿刺密封是整条路径不开盖的前提。穿刺次数上限先按 3 记，等验证后改。"
+      "rationale": "穿刺密封是整条路径不开盖的前提。穿刺次数上限先按 3 记，等验证后改。采购时把穿刺力 ≤6 N 列为要求：这样即使针的上限退回 8 N 也还有余量。"
     },
     "pierce-needle": {
       "name": "穿刺分液针",
@@ -140,12 +141,14 @@
           "od": 0.72,
           "id": 0.41,
           "length": 38.0
-        }
+        },
+        "axial_limit_n": 12.0
       },
       "interface": "装在移液头；配 septum-film；退出后需擦拭位",
       "verification": "穿刺力、挂滴、交叉污染、针道堵塞",
       "simulation": "none",
-      "origin": "thread:标准件库 2027-01-01"
+      "origin": "thread:标准件库 2027-01-01",
+      "rationale": "轴向工作上限 12 N：必须高过穿刺力上限 8 N 才有余量，8 对 8 时约 12% 的隔膜穿不透。配 needle-guide 把自由长度限到 12 mm 后，临界载荷约 39 N，12 N 留约 3.3 倍。"
     },
     "ep15-septum": {
       "name": "Safe-Lock 1.5 mL 改隔膜盖",
