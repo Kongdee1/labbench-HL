@@ -1,5 +1,7 @@
 # LabBench-HL 文档目录
 
+[PCR01 四管教学实验仿真](../experiments/pcr/v1/index.html) · [试剂、动作与验证](../experiments/pcr/v1/README.md) · [工作能力映射](../experiments/pcr/v1/actions.csv) · [暂用件冲突](../library/review-pcr-v1.json)
+
 [MO4 整室三维联调](../experiments/mobile_order/v4/index.html) · [同单对照与故障恢复](../experiments/mobile_order/v4/README.md) · [暂用件冲突](../library/review-mobile-v4.json)
 
 [三车通道与故障改派回放](../experiments/mobile_order/v3/index.html) · [MO3 接触与耗材](../experiments/mobile_order/v3/README.md) · [H3 备用位对照](../experiments/device_handoff/v3/README.md) · [MO3.1 计量复核](../experiments/mobile_order/v3_1/README.md)

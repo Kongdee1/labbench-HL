@@ -1,0 +1,19 @@
+area,task,events,capabilities,evidence,boundary
+F101,核实批次和储存记录,check_stock,PLAN01 STORE01 STORE02,记录有效才开启模拟柜,无温度传感器
+F101/G304,分区开仓与取料,drawer_open vial_scan drawer_closed,OPEN01 OPEN02 OPEN03 OPEN04 ID02,货位身份和领料顺序,柜门为示意动画
+F101/G304/W202,领取和绑定分装管及薄壁管,tube pack,STORE03 STORE05 ID06,不同种类容器可以对应同一试剂,未验证单管夹持
+F101/G304,检查试剂就绪与集液,condition collect,MIX05,记录工位和时间,无相态或液面测量
+F101/W202/G304,开盖与复盖,uncap recap seal sealed_rack,OPEN05 OPEN06,开口状态与整架锁盖,无扣合力测量
+F101/W202/G304,枪头预留和清退,tip_pick tip_absent eject,TIP02 TIP03 TIP04 VOL02,每笔单独编号并核对量程,未做实际装尖和退尖
+F101/W202/G304,分装与定量转移,aspirate dispense,VOL01 VOL03 VOL04 VOL06 VOL08 VOL09 VOL10,来源去向和整数体积余额,没有独立的体积实测
+F101/G304,原管与余量分开,stock_return residual_hold post_store,STORE05 LOG01,原管与各区封存记录,未连实物仓储
+三车,行走与停靠,depart dock park,NAV01 NAV02 NAV04 NAV05,轨迹和车体包络,既定路径
+三车,核对载盒并移交,scan reach grip lift land settled stow,ID02 PICK01 PICK02 PICK03 PICK04 PICK05 PICK06 NAV03,腕部图像和接触与落座记录,仅刚性载盒
+W202,核对反应管架,setup well_scan,ID06 VOL01,按模板区分反应管号,模拟管码
+W202,配比与混匀,mix collect,MIX05 MIX07,核对组成和混匀事件,没有均匀度测量
+T303,设备占用与放行,lock start cycle complete permit,DEV01 DEV02 DEV03,原运行号与放行先后,无温度控制
+T303,查回原运行号,disconnected recover,ERR02 ERR03,一次启动和原号恢复,仅逻辑断联
+G304,核对胶盒和泳道,gel_pack lane_scan gel_run,ID06 DEV06,独立核对五个源容器,没有电场模型
+G304,成像与判读,image classify,DEV07 LOG02,像素摘要与亮度峰,预设片段的模拟图
+G304,核对回执并结单,ack closed,LOG03 LOG04,运行号图像摘要和移液记录共同绑定,本地模拟回执
+全室,缺证即停,hold,ERR01,保留最后位置和未清退记录,未模拟人工处置

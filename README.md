@@ -2,6 +2,8 @@
 
 我们的目标是让一套机器人系统接收工单，到不同柜子取件，完成转移、称量与设备交接，把结果归到正确的容器和孔位，再清退耗材、归还原件。**人或上层程序确定实验目标、先决条件和验收要求，机器人负责把目标排成可执行的动作。** 当前处于仿真与设计阶段，部件均暂用。
 
+**[PCR01 四管教学实验三维仿真](experiments/pcr/v1/index.html)** · [从冷冻库存到读胶](experiments/pcr/v1/README.md) · [动作与能力对应表](experiments/pcr/v1/actions.csv) · [试剂和耗材](library/assemblies/pcr-v1.json) · [五泳道判读](experiments/pcr/v1/index.html#read)
+
 **[MO4 三车整室联调](experiments/mobile_order/v4/index.html)** · [腕部读码与整盒交接](experiments/mobile_order/v4/index.html#handoff) · [同单对照与恢复时间](experiments/mobile_order/v4/README.md) · [暂用件冲突](library/review-mobile-v4.json)
 
 **[三车共用通道三维仿真](experiments/mobile_order/v3/index.html)** · [H3 备用位回放](experiments/mobile_order/v3/index.html#queue) · [MO3 运输与接触](experiments/mobile_order/v3/README.md) · [H3 调度报告](experiments/device_handoff/v3/README.md) · [MO3.1 体积对照](experiments/mobile_order/v3_1/README.md)
@@ -24,6 +26,8 @@
 
 ## 整间实验室怎样完成一张工单？
 
+已经跑通的[四管教学 PCR 数字工单](experiments/pcr/v1/README.md#actions)用三台车连接冷冻柜、洁净配液台、热循环仪和电泳成像位。每份待判模板都有分装管、反应管、泳道和结果回执。整盒做接触仿真，单管操作和体积做记录核验。
+
 以**合成核酸参考品的盲样浓度复核**为设计例。科学上，要分清读数变动来自样品差异、转移偏差还是仪器漂移。工程上，要能证明哪只管、哪个孔、哪次交付对应哪份原始结果。首轮用空件、模拟液和数字读数验证这些关系，尚未开展该实验。
 
 | 环节 | 由谁完成 | 必须留下的证据 |
@@ -44,6 +48,8 @@
 <a id="evidence"></a>
 
 ## 已经验证了哪些能力？
+
+2027-01-01，[PCR01](experiments/pcr/v1/README.md#results)按公开教学手册完成四管仿真。冻结后 6 次正常或断联恢复工单归档，27 次异常按预登记拦截。模拟胶图和[手册照片的数值复核](experiments/pcr/v1/README.md#read)分开报告。尚无真实扩增或仪器测量。
 
 2027-01-01，[MO4 整室联调](experiments/mobile_order/v4/README.md)完成 628 组仿真。24 组整盒试验均出现三臂同时展开。6 组故障车获准撤离且确认清场后，后车均恢复工单。一个备用位下，1,920 张工单逐单与 H3 一致。加入抓放和等待后，48 组可完成路线比 MO3 多用 47.6% 的仿真时间。[逐组记录](experiments/mobile_order/v4/validation/comparisons.csv)
 
@@ -186,6 +192,8 @@
 <a id="now"></a>
 
 ## 目前在做什么？
+
+[PCR01 的下一步](experiments/pcr/v1/README.md#limits)是验证小管的支撑、盖耳扫掠和小量程校准。暂用夹指不能直接夹住 1.5 mL EP 管。[七项待核记录](library/review-pcr-v1.json)
 
 **下一步验证伸臂导向和无法自行撤离的故障车。** [MO4](experiments/mobile_order/v4/README.md#fit)使用理想滑动关节，伸到交接口时臂后端与梁前缘沿纵向还差 57 mm。需要把真实滑套、装配误差和负载纳入碰撞检查，并在故障车不能移动时保持隔离。[整室验收顺序](docs/architecture/mobile/README.md#next) · [对接、重启与计量记录](docs/status/README.md#plan)
 

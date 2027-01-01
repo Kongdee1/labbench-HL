@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>四管 PCR · 从冷冻柜到读胶 | LabBench-HL</title>
+    <link rel="stylesheet" href="../../../docs/capabilities/style.css" />
+    <link rel="stylesheet" href="../../mobile_order/v4/lab.css" />
+    <link rel="stylesheet" href="lab.css" />
+  </head>
+  <body>
+    <button id="menu" aria-controls="rail" aria-label="切换目录">☰</button>
+    <aside id="rail">
+      <a class="logo" href="../../../README.md">LabBench-HL</a><small>教学实验　 /　 PCR01</small>
+      <nav>
+        <a href="#room">01　整室与工位</a>
+        <a href="#read">02　五泳道判读</a>
+        <a href="#kit">03　试剂与管架</a>
+        <a href="#trace">04　动作与交接</a>
+        <a href="#sources">05　验证与来源</a>
+      </nav>
+      <button id="expand">收起全部</button>
+      <footer>
+        <a href="README.md">四管工单报告 ↗</a><a href="../../mobile_order/v4/README.md">MO4 接触模型 ↗</a>
+      </footer>
+    </aside>
+    <main>
+      <article>
+        <header>
+          <div class="kicker"><span>LABBENCH　 /　 PCR01</span><span>教学样品　·　数字仿真</span></div>
+          <h1>四管 PCR <span>从冷冻柜到读胶</span></h1>
+          <p>两份模拟模板 A、B 与两份长度对照 H、D 分管流转。跟随三台车，检查从领料到归档的每次交接。</p>
+          <div id="failure" role="alert"></div>
+        </header>
+        <details id="room" open>
+          <summary>整室与工位<span id="record"></span></summary>
+          <div class="bar">
+            <select id="scene" aria-label="仿真场景"></select>
+            <div id="views" class="group">
+              <button data-eye="guide">自动跟随</button><button data-eye="all">全室</button
+              ><button data-eye="top">俯视</button> <button data-eye="follow">跟车</button
+              ><button data-eye="tool">夹指</button><button data-eye="wrist">腕部</button>
+              <select id="cart" aria-label="跟随车辆">
+                <option value="0">M01</option>
+                <option value="1">M02</option>
+                <option value="2">M03</option>
+              </select>
+            </div>
+          </div>
+          <div id="world">
+            <div
+              id="stage"
+              role="img"
+              aria-label="三辆移动工作台及冷冻、配液、热循环和成像工位，可拖动旋转或滚轮缩放"
+            ></div>
+            <div class="hud"><span id="clock"></span><span id="area"></span></div>
+            <div id="event"></div>
+          </div>
+          <div class="scrub">
+            <button id="play">播放</button><button id="prev" aria-label="上一步">‹</button>
+            <input type="range" id="seek" min="0" step="1" value="0" aria-label="仿真时间" /><button
+              id="next"
+              aria-label="下一步"
+            >
+              ›
+            </button>
+            <select id="rate" aria-label="播放速度">
+              <option value=".25">¼×</option>
+              <option>1×</option>
+              <option selected>4×</option>
+              <option>12×</option>
+            </select>
+          </div>
+          <div class="group" id="jumpbar"></div>
+          <div id="telemetry">
+            <div><span>分装管</span><b id="eps"></b></div>
+            <div><span>反应管</span><b id="pcr"></b></div>
+            <div><span>退头</span><b id="tips"></b></div>
+            <div><span>循环进度</span><b id="cycles"></b></div>
+            <div><span>工单状态</span><b id="status"></b></div>
+          </div>
+          <div class="note">
+            拖动旋转，滚轮缩放。整盒采用连续接触模型。管架与枪头放大示意，液面按本次分配量显示，仪器时间压缩。
+          </div>
+          <form id="lab" class="bar" hidden>
+            <label
+              >新起点 <input type="number" id="seed" min="0" max="999999999" required value="91701" /></label
+            ><button id="run">重新仿真</button><button id="reset" type="button">还原归档</button
+            ><span id="live" role="status"></span>
+          </form>
+          <div id="verdict"></div>
+        </details>
+        <details id="read" open>
+          <summary>五条泳道如何区分长短片段？</summary>
+          <div class="pair">
+            <figure>
+              <h3>当前工单 · 终点记录</h3>
+              <div class="lanes"><b>L</b><b>A</b><b>B</b><b>H</b><b>D</b></div>
+              <div class="picture">
+                <img id="gel" alt="仿真生成的灰度胶图，依次为标记、样品 A 和 B、长短对照" /><span
+                  id="absent"
+                ></span>
+              </div>
+              <figcaption id="result"></figcaption>
+            </figure>
+            <figure>
+              <h3>手册照片 · 亮度曲线</h3>
+              <div class="lanes"><b>L</b><b>A</b><b>B</b><b>H</b><b>D</b></div>
+              <canvas
+                width="1200"
+                height="512"
+                id="reference"
+                role="img"
+                aria-label="公开胶图的五条纵向亮度曲线，圆点标出峰值"
+              ></canvas>
+              <figcaption>
+                从<a
+                  href="https://www.minipcr.com/wp-content/uploads/KT100003_miniPCR_MissyBaker_InstructorGuide_V2.3_110525.pdf#page=34"
+                  >教师手册第 34 页</a
+                >取第 348–410 像素行。每道单独归一化，峰越靠右表示该道内亮度越高。<a href="guide34.csv"
+                  >强度数据</a
+                >
+              </figcaption>
+            </figure>
+          </div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>依据</th>
+                  <th>A · 待判</th>
+                  <th>B · 待判</th>
+                  <th>H · 长对照</th>
+                  <th>D · 短对照</th>
+                </tr>
+              </thead>
+              <tbody id="sizes"></tbody>
+            </table>
+          </div>
+          <p class="note">
+            长度单位为碱基对（bp）。L
+            是长度标记。模拟图用预设长度和扰动生成，只检验读图和工单绑定。手册照片单独判读。两者都不能证明实际扩增成功。
+          </p>
+        </details>
+        <details id="kit" open>
+          <summary>哪些试剂进入哪支管？</summary>
+          <p>
+            从冷冻柜领出预制模板和对照，按管号放进 EP 分装管。P1–P4 是独立的薄壁反应管。标记 L
+            在扩增后区单独保存。
+          </p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>暂用库存</th>
+                  <th>分区</th>
+                  <th>分装管位</th>
+                  <th>计划分装</th>
+                  <th>当前余量</th>
+                  <th>计划去向</th>
+                </tr>
+              </thead>
+              <tbody id="stocks"></tbody>
+            </table>
+          </div>
+          <div id="rack"></div>
+          <p class="note">
+            以 µL 计，管位按本次起点分配。分装管 1.5 mL，反应管 0.2 mL。两档一次性枪头分别预留 22 和 2
+            支。G304 领用一份预制胶、荧光染料与缓冲液套件。<a href="../../../library/assemblies/pcr-v1.json"
+              >清单</a
+            >
+            · <a href="../../../library/review-pcr-v1.json">暂用件与冲突</a>
+          </p>
+        </details>
+        <details id="trace" open>
+          <summary>哪一步改变了管号、体积或位置？</summary>
+          <p>选一行动作或一张腕部照片，可回到对应的三维时刻。照片用于核验载盒，单管身份来自模拟读码事件。</p>
+          <div id="log"></div>
+          <div id="photos"></div>
+          <div class="note" id="digest"></div>
+        </details>
+        <details id="sources" open>
+          <summary>如何复查本次验证？</summary>
+          <p id="evidence"></p>
+          <p>
+            三车沿用 MO4
+            空载盒，主备读数位在这张工单内分别承担热循环和成像，二者不能相互代替。没有真实样品、硬件连接、温度或液滴实测。
+          </p>
+          <p class="links">
+            <a href="README.md">PCR01 报告</a> · <a href="PROTOCOL.md">预登记</a> ·
+            <a href="freeze.json">冻结文件</a> · <a href="validation/report.json">验证摘要</a> ·
+            <a href="validation/summary.csv">逐次结果</a> · <a href="validation/transfers.csv">逐笔移液</a> ·
+            <a href="validation/trials.jsonl.gz">事件原件</a>
+          </p>
+          <p class="links">
+            <a
+              href="https://www.minipcr.com/wp-content/uploads/KT100003_miniPCR_MissyBaker_InstructorGuide_V2.3_110525.pdf#page=5"
+              >miniPCR 教师手册 v2.3，第 5–19、34、36 页</a
+            >
+            · <a href="../../../scripts/pcr01_reference.py">照片提取</a> · <a href="trial.py">工单</a> ·
+            <a href="optics.py">判读</a> · <a href="audit.py">核验</a>
+          </p>
+        </details>
+      </article>
+    </main>
+    <script src="records.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

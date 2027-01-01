@@ -2,6 +2,8 @@
 
 截至 2026-12-31，首版收录 18 项零件与耗材、18 项器械与结构参考。**36 项均为暂用，未确认采购型号、接口或装配方案。** 这里统一编号、单位、来源和模型入口。实际采用哪一件，要和具体安装结构一起确认。
 
+[PCR01 暂用套件](assemblies/pcr-v1.json)列出七份试剂、两种管、两档枪头和预制胶套件。[七项复核](review-pcr-v1.json)标出夹指开口、校准范围、机位复用及待验证结构。[教学实验工单](../experiments/pcr/v1/README.md#stock)
+
 [MO4 暂用装配](assemblies/mobile-v4.json)记录三车、四个站口和双座位置。[七项冲突与待核事项](review-mobile-v4.json)包括梁高、开口、负向横移、窄间距、偏载、撤离和导向搭接。参见[整室静态极限检查](../experiments/mobile_order/v4/index.html#survey)。
 
 自组龙门可查[四根模组和配件询价表](assemblies/diy-v1.md)、[布置 B](../experiments/p0/diy/layout.step)和[公开仿真结果](../experiments/p0/diy/README.md)。

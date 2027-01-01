@@ -1,7 +1,7 @@
 import * as T from '../../t03_water/node_modules/three/build/three.module.js';
 import { OrbitControls } from '../../t03_water/node_modules/three/examples/jsm/controls/OrbitControls.js';
 
-export function room(host) {
+export function room(host, options = {}) {
   const renderer = new T.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.shadowMap.enabled = true;
@@ -136,7 +136,7 @@ export function room(host) {
       tint = colors[i];
     label(
       scene,
-      ['S101  /  库存柜', 'W202  /  工作台', 'A   /   主读数位', 'B   /   备用位'][i],
+      (options.stations || ['S101  /  库存柜', 'W202  /  工作台', 'A   /   主读数位', 'B   /   备用位'])[i],
       [X - 0.23, 1.4, 2.14],
       1.26,
     );
@@ -152,7 +152,12 @@ export function room(host) {
       const lamp = box(scene, ink, [X, 0.792, 1.142], [0.31, 0.026, 0.026]);
       lamp.material = lamp.material.clone();
       lamps.push(lamp);
-      label(scene, i === 2 ? 'D303   /   A' : 'D304   /   B', [X, 0.782, 1.06], 0.41);
+      label(
+        scene,
+        options.devices?.[i - 2] ?? (i === 2 ? 'D303   /   A' : 'D304   /   B'),
+        [X, 0.782, 1.06],
+        0.41,
+      );
     }
     if (i === 3) continue;
     label(scene, 'P0' + (i + 1), [X, -3.85, 0.006], 0.68, tint, true);
@@ -223,6 +228,7 @@ export function room(host) {
     for (let j = 0; j < 4; j++)
       box(scene, steel, [-0.65 + j * 0.153, 0.881, 0.98 + i * 0.245], [0.079, 0.01, 0.017]);
   const vec = (...a) => new T.Vector3(...a);
+  const decorate = options.setup?.({ scene, box, label });
   let mode = 'all',
     index = 0,
     lastZones;
@@ -240,6 +246,11 @@ export function room(host) {
     if (mode === 'follow' || mode === 'tool') {
       offset = mode === 'tool' ? vec(0.46, -0.34, 0.24) : vec(1.65, -2.48, 1.78);
       center.copy(focus());
+    }
+    if (options.views?.[key]) {
+      const [target, direction] = options.views[key];
+      center.set(...target);
+      offset = vec(...direction).multiplyScalar(Math.max(1, 1.4 / camera.aspect));
     }
     camera.position.copy(center).add(offset);
     orbit.target.copy(center);
@@ -267,7 +278,7 @@ export function room(host) {
   return {
     switchView,
     load,
-    draw(q, bounds, readers) {
+    draw(q, bounds, readers, context) {
       if (!host.clientWidth) return;
       if (previous === q && lastZones === bounds && !dirty) return;
       previous = q;
@@ -312,6 +323,7 @@ export function room(host) {
         }
         orbit.update();
       }
+      decorate?.(context);
       renderer.render(scene, camera);
       dirty = false;
     },

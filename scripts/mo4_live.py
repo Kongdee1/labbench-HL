@@ -59,6 +59,10 @@ def rerun(scene, seed):
 
 
 class Viewer(BaseHTTPRequestHandler):
+    base = BASE
+    files = FILES
+    simulate = staticmethod(rerun)
+
     def allowed(self):
         return self.headers.get("Host") == f"127.0.0.1:{self.server.server_port}"
 
@@ -77,10 +81,10 @@ class Viewer(BaseHTTPRequestHandler):
         path = urlsplit(self.path).path
         if path == "/":
             self.send_response(303)
-            self.send_header("Location", BASE + "index.html")
+            self.send_header("Location", self.base + "index.html")
             self.end_headers()
             return
-        if path not in FILES:
+        if path not in self.files:
             return self.send_error(404)
         mime = guess_type(path)[0] or "application/octet-stream"
         if mime.startswith("text/"):
@@ -91,7 +95,7 @@ class Viewer(BaseHTTPRequestHandler):
         if (
             not self.allowed()
             or self.headers.get("Origin") != "http://" + self.headers["Host"]
-            or self.path != BASE + "simulate"
+            or self.path != self.base + "simulate"
             or self.headers.get("Content-Type") != "application/json"
         ):
             return self.send_error(403)
@@ -102,7 +106,7 @@ class Viewer(BaseHTTPRequestHandler):
             req = json.loads(self.rfile.read(n))
             if not isinstance(req, dict) or set(req) != {"scene", "seed"}:
                 raise ValueError("input")
-            payload = rerun(**req)
+            payload = self.simulate(**req)
         except (ValueError, TypeError):
             return self.send_error(400)
         self.result(payload, "text/plain")
