@@ -113,6 +113,21 @@ python3 -m pytest tests/test_skills.py -q  # 52 项契约测试
 
 技能层不依赖 MuJoCo，用标准库即可运行。
 
+<a id="titration"></a>
+
+## 滴定技能（CH1）
+
+化学线沿用同一份契约，另有七个技能，在 `skills/titration.py`：核对杯号、称固体、查电极、溶解到澄清、测空白、加液到终点、滴定后复核电极。固定工单程序在 `skills/titration_order.py`。滴定动作不在 97 项能力表里，编号另用 `CHEM01` 至 `CHEM03`，判分用 `CHEM11` 至 `CHEM18`。
+
+共用步骤出错，整单停下；单个样品出错，只扣下该样品。
+
+```
+python3 -m skills.titration_order                    # 跑一张 CH1 示例工单
+python3 -m pytest tests/test_titration_skills.py -q  # 契约测试
+```
+
+结果与未解决的缺口见 [CH1 说明](../experiments/chemistry/ch1/README.md#special)。
+
 <a id="gaps"></a>
 
 ## 已知缺口
