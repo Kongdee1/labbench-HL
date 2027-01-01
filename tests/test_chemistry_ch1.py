@@ -7,6 +7,7 @@ from experiments.chemistry.ch1.baseline import Stop, titrate
 from experiments.chemistry.ch1.compare import RULES
 from experiments.chemistry.ch1.order import FAULTS, run
 from experiments.chemistry.ch1.plant import Cup, equilibrium_ph
+from experiments.chemistry.ch1.stress import V2
 
 
 def test_known_equilibria():
@@ -81,3 +82,13 @@ def test_adaptive_rules_need_fewer_additions(name):
 @pytest.mark.parametrize("fault", FAULTS)
 def test_adaptive_rule_stops_on_faults(fault):
     assert run(1, fault=fault, method=RULES["heuristic"])["status"] == "uncertain"
+
+
+def test_v2_fixes_the_recorded_v1_halt():
+    assert run(273410716, method=RULES["heuristic"])["reason"] == "curve_too_short"
+    assert run(273410716, method=V2["heuristic_v2"])["correct"]
+
+
+def test_extra_acid_adds_to_titratable_total():
+    plain = equilibrium_ph("acetic", 0.5, 0.5, 0, 55)
+    assert equilibrium_ph("acetic", 0.35, 0.5, 0, 55, ((0.15, 1.75e-5),)) == pytest.approx(plain)

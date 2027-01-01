@@ -20,14 +20,18 @@ def _charge(h, ks):
     return (a + 2 * b) / (h * h + a + b)
 
 
-def equilibrium_ph(kind, acid, base, co2, volume):
-    """Solve the charge balance. Amounts in mmol, volume in mL, activity ignored."""
+def equilibrium_ph(kind, acid, base, co2, volume, extra=()):
+    """Solve the charge balance. Amounts in mmol, volume in mL, activity ignored.
+
+    extra holds further monoprotic acids as (mmol, Ka).
+    """
     fixed = acid if kind == "khp" else 0.0  # K+ already balances one KHP charge
     low, high = 0.0, 14.0
     for _ in range(50):
         mid = (low + high) / 2
         h = 10 ** -mid
-        net = (base + fixed - acid * _charge(h, ACIDS[kind]) - co2 * _charge(h, CARBONIC)) / volume
+        net = (base + fixed - acid * _charge(h, ACIDS[kind]) - co2 * _charge(h, CARBONIC)
+               - sum(n * _charge(h, (ka,)) for n, ka in extra)) / volume
         if net + h - KW / h > 0:
             low = mid
         else:
@@ -38,26 +42,29 @@ def equilibrium_ph(kind, acid, base, co2, volume):
 class Cup:
     """One open, stirred cup fed from a sealed base bottle."""
 
-    def __init__(self, rng, kind, acid_mmol, base_molar, *, solid=False, fault=None):
+    def __init__(self, rng, kind, acid_mmol, base_molar, *, solid=False, fault=None,
+                 severity=1.0, extra=(), probe_lag=1.0):
+        """severity scales the injected fault; probe_lag multiplies the probe time constant."""
         self._rng, self._kind, self._base_molar, self._fault = rng, kind, base_molar, fault
+        self._severity, self._extra = severity, extra
         self._acid = 0.0 if solid else acid_mmol
         self._solid = acid_mmol if solid else 0.0
-        self._stuck = 0.1 * acid_mmol if solid and fault == "undissolved" else 0.0
+        self._stuck = 0.1 * severity * acid_mmol if solid and fault == "undissolved" else 0.0
         self._volume, self._base, self._unmixed, self._co2 = 50.0, 0.0, 0.0, 0.0
         self._lost, self._delivered, self._hanging = 0.0, 0.0, 0.0
         self._tau_mix = rng.uniform(1.0, 3.0)
-        self._tau_probe = rng.uniform(2.0, 6.0)
+        self._tau_probe = rng.uniform(2.0, 6.0) * probe_lag
         self._tau_dissolve = rng.uniform(15.0, 40.0)
         # Film estimate: k_L 2e-5 m/s x area 2e-3 m2 x 1.3e-5 mol/L at 400 ppm CO2
         # = about 5e-7 mmol/s. Uptake enhancement at high pH is ignored.
         self._co2_rate = rng.uniform(2e-7, 1e-6)
         self._offset = rng.gauss(0, 0.05)
-        self._drift = 0.3 / 60 if fault == "probe_drift" else rng.gauss(0, 0.002) / 60
+        self._drift = 0.3 * severity / 60 if fault == "probe_drift" else rng.gauss(0, 0.002) / 60
         self._clock = 0.0
         self._probe = self._true_ph()
 
     def _true_ph(self):
-        return equilibrium_ph(self._kind, max(self._acid, 1e-9), self._base, self._co2, self._volume)
+        return equilibrium_ph(self._kind, max(self._acid, 1e-9), self._base, self._co2, self._volume, self._extra)
 
     def wait(self, seconds):
         """Advance time by whole 0.5 s steps."""
@@ -89,14 +96,14 @@ class Cup:
             raise ValueError("dose must be in [0.005, 25] mL")
         actual = max(0.0, ml * (1 + self._rng.gauss(0, 0.02)) + self._rng.gauss(0, 0.001))
         self._lost += actual
-        arriving = actual * (0.95 if self._fault == "leak" else 1.0)
+        arriving = actual * (1 - 0.05 * self._severity if self._fault == "leak" else 1.0)
         hang = min(arriving, self._rng.uniform(0, 0.004))
         self._hanging += hang
         self._deliver(arriving - hang)
 
     def observe(self):
         """Public sensor values. Scales are zeroed before the first addition."""
-        gain = 1.02 if self._fault == "scale_bias" else 1.0
+        gain = 1 + 0.02 * self._severity if self._fault == "scale_bias" else 1.0
         noise = self._rng.gauss
         return {
             "time_s": self._clock,

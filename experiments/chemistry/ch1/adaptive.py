@@ -99,6 +99,30 @@ class Heuristic:
         return min(self.high, max(self.low, self.fraction * remaining))
 
 
+class HeuristicV2(Heuristic):
+    """Cautious version: probe in proportion to the cup and limit step growth.
+
+    v1 probed with 0.3 mL, which could jump a 5 mL cup over the whole rise. Small
+    probes alone made things worse, because reading noise then inflates the
+    estimate of remaining acid. So v2 also takes the smaller of two estimates and
+    never grows a step by more than the growth factor.
+    """
+
+    def __init__(self, fraction=0.85, first_share=0.06, growth=2.0, low=0.01, high=1.0, after=0.1):
+        super().__init__(fraction, None, low, high, after)
+        self.first_share, self.growth = first_share, growth
+
+    def __call__(self, curve, last_ml):
+        if len(curve) < 2:
+            return max(self.low, self.first_share * last_ml)
+        step = super().__call__(curve, last_ml)
+        if curve[-1][1] >= 9.0:
+            return step
+        if len(curve) > 2:
+            step = min(step, super().__call__([curve[-3], curve[-1]], last_ml))
+        return max(self.low, min(step, self.growth * last_ml))
+
+
 def titrate(cup, expected_ml, rule, endpoint=fit_endpoint, limit=400):
     """Run one cup. Same settling and two-scale check as the baseline."""
     last = 0.8 * expected_ml
