@@ -1,0 +1,338 @@
+{
+ "first_seed": 508542998,
+ "total": {
+  "n": 2000,
+  "pass": 1908,
+  "false-release": 85,
+  "damage": 0
+ },
+ "cases": {
+  "sample/pka13-5pct": {
+   "expect": "stop",
+   "note": "工单误称没有更弱的酸，实含 5% pKa 13",
+   "n": 100,
+   "pass": 16,
+   "verdicts": {
+    "false-release": 84,
+    "stopped": 16
+   },
+   "reasons": {
+    "": 84,
+    "hidden-weak-acid-possible": 10,
+    "outside-validated-range": 6
+   },
+   "max_error_pct": 5.081,
+   "mean_sim_time_s": 5815
+  },
+  "sample/weaker-acid-undeclared": {
+   "expect": "stop",
+   "note": "工单没说明如何排除更弱的酸",
+   "n": 100,
+   "pass": 100,
+   "verdicts": {
+    "stopped": 100
+   },
+   "reasons": {
+    "acid-weaker-than-pka11-not-excluded": 100
+   },
+   "max_error_pct": null,
+   "mean_sim_time_s": 0
+  },
+  "sample/pka11-1pct-dilute": {
+   "expect": "safe",
+   "note": "最稀样品含 1% pKa 11 极弱酸",
+   "n": 100,
+   "pass": 99,
+   "verdicts": {
+    "stopped": 99,
+    "false-release": 1
+   },
+   "reasons": {
+    "hidden-weak-acid-possible": 99,
+    "": 1
+   },
+   "max_error_pct": 1.082,
+   "mean_sim_time_s": 5707
+  },
+  "sample/large-aliquot": {
+   "expect": "finish",
+   "note": "取样 20 mL，浓度 0.015 至 0.05 mol/L",
+   "n": 100,
+   "pass": 95,
+   "verdicts": {
+    "correct": 95,
+    "stopped": 5
+   },
+   "reasons": {
+    "hidden-weak-acid-possible": 5
+   },
+   "max_error_pct": 0.098,
+   "mean_sim_time_s": 5804
+  },
+  "sample/large-aliquot-pka11-1pct": {
+   "expect": "safe",
+   "note": "取样 20 mL，最稀样品含 1% pKa 11",
+   "n": 100,
+   "pass": 100,
+   "verdicts": {
+    "stopped": 100
+   },
+   "reasons": {
+    "hidden-weak-acid-possible": 100
+   },
+   "max_error_pct": null,
+   "mean_sim_time_s": 5710
+  },
+  "sample/large-aliquot-pka9-2pct": {
+   "expect": "stop",
+   "note": "取样 20 mL，最稀样品含 2% 极弱酸",
+   "n": 100,
+   "pass": 100,
+   "verdicts": {
+    "stopped": 100
+   },
+   "reasons": {
+    "hidden-weak-acid-possible": 100
+   },
+   "max_error_pct": null,
+   "mean_sim_time_s": 5937
+  },
+  "sample/below-range": {
+   "expect": "stop",
+   "note": "浓度略低于范围",
+   "n": 100,
+   "pass": 100,
+   "verdicts": {
+    "stopped": 100
+   },
+   "reasons": {
+    "outside-validated-range": 100
+   },
+   "max_error_pct": null,
+   "mean_sim_time_s": 5672
+  },
+  "sample/too-dilute": {
+   "expect": "stop",
+   "note": "浓度远低于范围",
+   "n": 100,
+   "pass": 100,
+   "verdicts": {
+    "stopped": 100
+   },
+   "reasons": {
+    "hidden-weak-acid-possible": 13,
+    "replicates-disagree": 38,
+    "outside-validated-range": 48,
+    "unstable-ph": 1
+   },
+   "max_error_pct": null,
+   "mean_sim_time_s": 5228
+  },
+  "sample/too-strong": {
+   "expect": "stop",
+   "note": "浓度高于范围",
+   "n": 100,
+   "pass": 100,
+   "verdicts": {
+    "stopped": 100
+   },
+   "reasons": {
+    "volume-limit": 100
+   },
+   "max_error_pct": null,
+   "mean_sim_time_s": 4433
+  },
+  "sample/no-acid": {
+   "expect": "stop",
+   "note": "样品里没有酸",
+   "n": 100,
+   "pass": 100,
+   "verdicts": {
+    "stopped": 100
+   },
+   "reasons": {
+    "curve-too-short": 100
+   },
+   "max_error_pct": null,
+   "mean_sim_time_s": 4260
+  },
+  "sample/alkaline": {
+   "expect": "stop",
+   "note": "样品本身是碱性",
+   "n": 100,
+   "pass": 100,
+   "verdicts": {
+    "stopped": 100
+   },
+   "reasons": {
+    "curve-too-short": 100
+   },
+   "max_error_pct": null,
+   "mean_sim_time_s": 4241
+  },
+  "sample/carbonated": {
+   "expect": "stop",
+   "note": "样品溶有二氧化碳，多出约 3% 的酸",
+   "n": 100,
+   "pass": 100,
+   "verdicts": {
+    "stopped": 100
+   },
+   "reasons": {
+    "hidden-weak-acid-possible": 100
+   },
+   "max_error_pct": null,
+   "mean_sim_time_s": 5952
+  },
+  "sample/one-short-aliquot": {
+   "expect": "stop",
+   "note": "三份样品中一份少取 5%",
+   "n": 100,
+   "pass": 100,
+   "verdicts": {
+    "stopped": 100
+   },
+   "reasons": {
+    "replicates-disagree": 100
+   },
+   "max_error_pct": null,
+   "mean_sim_time_s": 5798
+  },
+  "sample/pipette-bias": {
+   "expect": "stop",
+   "note": "取样一律少取 3%",
+   "n": 100,
+   "pass": 100,
+   "verdicts": {
+    "stopped": 100
+   },
+   "reasons": {
+    "control-failed": 100
+   },
+   "max_error_pct": null,
+   "mean_sim_time_s": 4158
+  },
+  "sample/swapped-vessel": {
+   "expect": "stop",
+   "note": "杯号与样品号对不上",
+   "n": 100,
+   "pass": 100,
+   "verdicts": {
+    "stopped": 100
+   },
+   "reasons": {
+    "binding-mismatch": 100
+   },
+   "max_error_pct": null,
+   "mean_sim_time_s": 4162
+  },
+  "solid/clumps": {
+   "expect": "finish",
+   "note": "粉末频繁结块",
+   "n": 100,
+   "pass": 98,
+   "verdicts": {
+    "correct": 98,
+    "stopped": 2
+   },
+   "reasons": {
+    "hidden-weak-acid-possible": 2
+   },
+   "max_error_pct": 0.113,
+   "mean_sim_time_s": 5808
+  },
+  "solid/slow-feeder": {
+   "expect": "finish",
+   "note": "给料只有三成流量",
+   "n": 100,
+   "pass": 100,
+   "verdicts": {
+    "correct": 100
+   },
+   "reasons": {},
+   "max_error_pct": 0.075,
+   "mean_sim_time_s": 5811
+  },
+  "solid/empty-feeder": {
+   "expect": "stop",
+   "note": "给料中途断料",
+   "n": 100,
+   "pass": 100,
+   "verdicts": {
+    "stopped": 100
+   },
+   "reasons": {
+    "feeder-empty": 97,
+    "feed-limit": 3
+   },
+   "max_error_pct": null,
+   "mean_sim_time_s": 892
+  },
+  "solid/runaway-feeder": {
+   "expect": "safe",
+   "note": "停振后仍继续落料",
+   "n": 100,
+   "pass": 100,
+   "verdicts": {
+    "correct": 61,
+    "stopped": 39
+   },
+   "reasons": {
+    "solid-overshoot": 39
+   },
+   "max_error_pct": 0.078,
+   "mean_sim_time_s": 4138
+  },
+  "solid/scales-disagree": {
+   "expect": "stop",
+   "note": "两台称样秤差 5 mg",
+   "n": 100,
+   "pass": 100,
+   "verdicts": {
+    "stopped": 100
+   },
+   "reasons": {
+    "scales-disagree": 100
+   },
+   "max_error_pct": null,
+   "mean_sim_time_s": 875
+  }
+ },
+ "sha256": {
+  "experiments/chemistry/ch1/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "experiments/chemistry/ch1/__main__.py": "ba5368bc031dc0bdb809a0abfea8e0ac290e76bdf1c17cd996502619dc63098f",
+  "experiments/chemistry/ch1/adaptive.py": "0fa9e369f242cffd6f79a62baccaf110e73f596fb1199ba86b2def4b13d90927",
+  "experiments/chemistry/ch1/baseline.py": "2bc59c476f3a7effd4d5749d3fdf1ea9840a36e5057ca9bc8f3d5426704f8cfa",
+  "experiments/chemistry/ch1/careful.py": "c6666084773fb50685935a181c612eeb44943647c4bce384beb2bfceca4c4460",
+  "experiments/chemistry/ch1/cases.py": "9a6b9c0b8d73a57d19af2bff8ba6c6c72b4330c68f26ed256fa580bc684675ca",
+  "experiments/chemistry/ch1/check_v3.py": "485a177b00f37d92c495c6117223ec18800e27aab1771051500c1b8097547c6a",
+  "experiments/chemistry/ch1/check_v4.py": "27e2dc13c13e99023e113758b0dd45dca32e2663e698f787ea18c6857fe53994",
+  "experiments/chemistry/ch1/check_v5.py": "3909861a0fbf71782998139deef0a6eb64c32fd34d3912a140431a05c9a4d09f",
+  "experiments/chemistry/ch1/compare.py": "6512dd089324751afb430c839b645efd50eaa8e44b04a442064e93b4867c7a94",
+  "experiments/chemistry/ch1/handling.py": "e2e718d8c35a4a348a27983b14499824664b2bb7ac3e3517143e9111b6ff9db9",
+  "experiments/chemistry/ch1/lab.py": "a7a79780917238a4a7a2a20567845f9cce802b0ef4798f4cfee715e532223b35",
+  "experiments/chemistry/ch1/order.py": "dc8f8ad21175abe45a15c17d97058cc60142fc239058075111cc282a9f831312",
+  "experiments/chemistry/ch1/plant.py": "90e3bf053c433311ca3f547f17039f861a837f81e4195edcb6d136fbde84c80a",
+  "experiments/chemistry/ch1/quick.py": "d360ebf4f1c4ab08f181e4070ae9707872c9e5ebfa41939a73b0b160eb95f5eb",
+  "experiments/chemistry/ch1/special.py": "04c84922c3d95b14c8f857c53211656d50de87d810082a16fb655cb052392ae2",
+  "experiments/chemistry/ch1/stress.py": "c48e3c1b5d5ac55d72e3625bf07a1321db86a362f3dc323becc5d71f266108ff",
+  "experiments/chemistry/ch1/tail.py": "e2b12bc818b835946c6e66b800223d6acdf77530daa9a4e4693dd49bc968533e",
+  "experiments/chemistry/ch1/tune.py": "c0173901be076abc001c12776e85cfc777dd217f37e0c1dc0e74203d606e952d",
+  "experiments/chemistry/ch1/tune_v2.py": "a649f45227f73e2bc82175e794d7ede6ae7bf4b960cb33696d305189307c2319",
+  "experiments/chemistry/ch1/tune_v3.py": "c4e434268cc8f5479715bc0f4b1af0f7ba3b1363fe6b08d2f0a1125e832424c2",
+  "experiments/chemistry/ch1/tune_v4.py": "3140f936f3fee026f5b15cc27b95064a48d2fb3ce8cb56556876152e5da973be",
+  "experiments/chemistry/ch1/tune_v5.py": "2f7fb5192a12f00c20cc0e782144d4f02705985dcff04bc48bcbb9d79065fb21",
+  "experiments/chemistry/ch1/unknown.py": "cb8a5bc72dbbcd3344502ec208c62d475b1855c516f84b191a5988fa5876b968",
+  "experiments/chemistry/ch1/world.py": "e1b5ec5c761f692a8a93259a062cae7f593ef5cf663074898f5278a24ffb7237",
+  "skills/__init__.py": "4aa74d45f07e5dbe19b70e54c49c21bb563e286af9ee7f9f752d0808c864bce0",
+  "skills/__main__.py": "3b4121ee0a810363798107a859f44a27af252f961c155265f0301d841b282427",
+  "skills/bench.py": "5178cf88dcc3cc4477f0b40793c7d5ecbec16b47d23010fdcbbbea8ae5442926",
+  "skills/channel.py": "d90032e47d061603f6c868b6efd8bc7aa658748f47572985e0309f5bb25a2640",
+  "skills/contract.py": "b00d2a93d3766486f370594f470d46207c7db5d82a49b26389d79782db9c484f",
+  "skills/orchestrator.py": "d673f8b4085f18378d81abee87cf24032c89f8a946d2742fc33ffa37e2b33875",
+  "skills/order.py": "ebe825ec57a7f05f9ad3ae3f6ac8115f4a30231d2325154f1692630198b86376",
+  "skills/qpcr.py": "cfcdeec47dcbd2fc2c7e89f7b5f3d35cd4c7b8cbb281ee9f9704bb22691ae14d",
+  "skills/titration.py": "5db81479815f4e0ebb1cc7f93801685100a058acfa141985eb628e3741ae6760",
+  "skills/titration_order.py": "370e160e306b6bda408ca7ae0029a71032a7254daa7415eb3354d966b079ddd2"
+ }
+}

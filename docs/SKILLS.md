@@ -126,7 +126,7 @@ python3 -m skills.titration_order                    # 跑一张 CH1 示例工�
 python3 -m pytest tests/test_titration_skills.py -q  # 契约测试
 ```
 
-结果与未解决的缺口见 [CH1 说明](../experiments/chemistry/ch1/README.md#cases)。
+结果与未解决的缺口见 [CH1 说明](../experiments/chemistry/ch1/README.md#bound)。
 
 <a id="gaps"></a>
 
