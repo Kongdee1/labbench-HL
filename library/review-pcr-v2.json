@@ -1,0 +1,56 @@
+{
+  "assembly": "assemblies/pcr-v2.json",
+  "status": "provisional",
+  "date": "2027-01-01",
+  "inherits": "review-pcr-v1.json",
+  "review": [
+    {
+      "id": "PCR01-08",
+      "type": "冲突",
+      "name": "车端夹指与细管直径",
+      "detail": "MO4 沿用每侧 19 mm 内限，名义最小开口 38 mm。直径 10.8 mm 和 6.48 mm 的管体均不能直接使用。v2 在工位使用独立双指机构，3.6–20 mm 是两指关节参考点的距离范围，接触垫会改变有效开口。车端只夹载盒。",
+      "source": "../experiments/mobile_order/v2/scene.py",
+      "evidence": "../experiments/pcr/v2/model.py"
+    },
+    {
+      "id": "PCR01-09",
+      "type": "冲突",
+      "name": "定位肩与标准管孔",
+      "detail": "EP 数字件沿用管身直径 10.8 mm、长度 38.9 mm 和锥段 18.9 mm。新增 14.4 × 13.2 mm 一体方肩，定位和止转依赖这个假设。库内 ep15 未给出此肩，旧管架孔和仪器转接均未验证。需单独核对可拆管套的装卸与扫掠。",
+      "source": "parts/v1.json",
+      "evidence": "assemblies/pcr-v2.json"
+    },
+    {
+      "id": "PCR01-10",
+      "type": "冲突",
+      "name": "盖耳轮廓与铰链基准",
+      "detail": "v6 取铰链半径 9.55 mm。v2 把铰轴放在距中心 6.5 mm 处，盖耳外端距中心 9.7 mm，闭盖纵向外廓约 16.2 mm。零件库盖耳总跨距暂记 20 mm，盖高估计 4.1 mm，v2 盖片厚 2 mm。外廓与受力点不能直接互换。",
+      "source": "../experiments/contact/v6/parameters.json",
+      "evidence": "parts/v1.json"
+    },
+    {
+      "id": "PCR01-11",
+      "type": "冲突",
+      "name": "扣盖等效载荷与被动弹簧",
+      "detail": "v7 对比使用 27 N 等效关盖载荷。v2 采用越过中位后保持的被动弹簧和盖沿两点接触。33 张配对工单里，成功动作的最大工具法向力为 EP 0.0849 N、薄壁管 0.0315 N。两者测点、力臂和模型不同，不能用于选型、推断实际锁扣力或防漏。",
+      "source": "../experiments/contact/v7/README.md",
+      "evidence": "../experiments/pcr/v2/validation/report.json"
+    },
+    {
+      "id": "PCR01-12",
+      "type": "待核",
+      "name": "薄壁管与管架转接",
+      "detail": "pcr200 仍是概念件。直径 6.48 mm、长度 20.8 mm、管身 0.32 g、盖 0.065 g 和 0.6 倍工具尺度均为建模假设。没有用容积类别推定真实外廓，也没有验证薄壁变形、实际管座、热盖或脱扣。",
+      "source": "assemblies/pcr-v2.json",
+      "evidence": "../experiments/pcr/v2/model.py"
+    },
+    {
+      "id": "PCR01-13",
+      "type": "待核",
+      "name": "邻管、支架和运输",
+      "detail": "相邻占位仅覆盖目标孔两侧，间距 EP 28 mm、薄壁管 16.8 mm。每次局部求解一支自由管，夹具外壳、工具杆和立柱只供显示。交接沿用管座局部状态，车载振动、密排干涉、工位到载盒的机械连接尚未联解。v1 其余风险保留。",
+      "source": "../experiments/pcr/v2/rig.mjs",
+      "evidence": "review-pcr-v1.json"
+    }
+  ]
+}

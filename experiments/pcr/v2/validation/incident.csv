@@ -1,0 +1,5 @@
+seed,kind,fault,phase,tick,substep,relative_ms,pair,left_N,right_N
+6298424917,ep15,offset,lower,819,1,1636.5,,0.6725036,0.6725028
+6298424917,ep15,offset,lower,819,2,1637.0,targetR/taper,0.9562574,0.5589961
+6298424917,ep15,offset,lower,819,3,1637.5,,0.247399,0.0
+6298424917,ep15,offset,lower,819,4,1638.0,,0.0,0.2798597

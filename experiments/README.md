@@ -1,5 +1,7 @@
 # LabBench-HL 实验与回放索引
 
+[PCR01 v2 单管接触回放](pcr/v2/index.html)将 EP 和 PCR 空管的抓放、定位和开合接入整室时钟。[仿真报告](pcr/v2/README.md) · [与 v1 配对](pcr/v2/validation/comparison.csv) · [子步监测复测](pcr/v2/substeps/validation/probes.csv) · [逐次动作](pcr/v2/validation/actions.csv)
+
 [PCR01 四管教学实验](pcr/v1/index.html)将冷冻领料、分装、配液、设备交接与读胶接入三车整室时钟。[动作清单](pcr/v1/actions.csv) · [试验报告](pcr/v1/README.md) · [工单明细](pcr/v1/validation/summary.csv) · [体积账](pcr/v1/validation/transfers.csv)
 
 [MO4 整室联调](mobile_order/v4/index.html)在一个 2 ms 时钟内驱动三车、三臂和主备读数位。[试验报告](mobile_order/v4/README.md)分开列出 60 组 MO3 路线、544 批 H3 工单和 24 组整盒交接。[预登记](mobile_order/v4/PROTOCOL.md) · [逐组记录](mobile_order/v4/validation/comparisons.csv)
