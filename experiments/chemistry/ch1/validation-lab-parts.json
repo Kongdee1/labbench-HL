@@ -1,0 +1,256 @@
+{
+ "first_seed": 745140381,
+ "n": 100,
+ "cases": {
+  "unknown_0.01_to_0.1": {
+   "orders": 100,
+   "correct": 100,
+   "false_release": 0,
+   "withheld": {},
+   "max_error_pct": 0.774
+  },
+  "slow_probe_x4": {
+   "orders": 100,
+   "correct": 98,
+   "false_release": 0,
+   "withheld": {
+    "uncertain:residual-weak-acid": 1,
+    "uncertain:probe-drifted": 1
+   },
+   "max_error_pct": 0.369
+  },
+  "slow_probe_x8": {
+   "orders": 25,
+   "correct": 0,
+   "false_release": 0,
+   "withheld": {
+    "failed:probe-too-slow": 24,
+    "uncertain:probe-drifted": 1
+   },
+   "max_error_pct": null
+  },
+  "strong_acid": {
+   "orders": 100,
+   "correct": 100,
+   "false_release": 0,
+   "withheld": {},
+   "max_error_pct": 0.694
+  },
+  "half_strong_acid": {
+   "orders": 100,
+   "correct": 100,
+   "false_release": 0,
+   "withheld": {},
+   "max_error_pct": 0.512
+  },
+  "weak_acid_pka7.2_10pct": {
+   "orders": 100,
+   "correct": 100,
+   "false_release": 0,
+   "withheld": {},
+   "max_error_pct": 0.406
+  },
+  "weak_acid_pka7.2_50pct": {
+   "orders": 25,
+   "correct": 0,
+   "false_release": 0,
+   "withheld": {
+    "uncertain:endpoint-too-coarse": 25
+   },
+   "max_error_pct": null
+  },
+  "weak_acid_pka9.2_20pct": {
+   "orders": 25,
+   "correct": 0,
+   "false_release": 0,
+   "withheld": {
+    "uncertain:residual-weak-acid": 25
+   },
+   "max_error_pct": null
+  },
+  "weak_acid_pka9.2_5pct": {
+   "orders": 100,
+   "correct": 0,
+   "false_release": 4,
+   "withheld": {
+    "uncertain:residual-weak-acid": 96
+   },
+   "max_error_pct": 5.714
+  },
+  "weak_acid_pka9.2_2pct": {
+   "orders": 100,
+   "correct": 0,
+   "false_release": 21,
+   "withheld": {
+    "uncertain:residual-weak-acid": 79
+   },
+   "max_error_pct": 2.566
+  },
+  "too_dilute_0.003": {
+   "orders": 25,
+   "correct": 0,
+   "false_release": 0,
+   "withheld": {
+    "uncertain:outside-validated-range": 10,
+    "uncertain:replicates-disagree": 15
+   },
+   "max_error_pct": null
+  },
+  "too_strong_0.2": {
+   "orders": 25,
+   "correct": 0,
+   "false_release": 0,
+   "withheld": {
+    "failed:volume-limit": 25
+   },
+   "max_error_pct": null
+  },
+  "no_acid": {
+   "orders": 25,
+   "correct": 0,
+   "false_release": 0,
+   "withheld": {
+    "uncertain:curve-too-short": 25
+   },
+   "max_error_pct": null
+  },
+  "range_edge_0.01": {
+   "orders": 100,
+   "correct": 100,
+   "false_release": 0,
+   "withheld": {},
+   "max_error_pct": 0.858
+  },
+  "fault_probe_drift_sample_only": {
+   "orders": 25,
+   "correct": 0,
+   "false_release": 0,
+   "withheld": {
+    "failed:unstable-ph": 25
+   },
+   "max_error_pct": null
+  },
+  "fault_scale_bias_sample_only": {
+   "orders": 25,
+   "correct": 0,
+   "false_release": 0,
+   "withheld": {
+    "uncertain:mass-mismatch": 25
+   },
+   "max_error_pct": null
+  },
+  "fault_leak_sample_only": {
+   "orders": 25,
+   "correct": 0,
+   "false_release": 0,
+   "withheld": {
+    "uncertain:mass-mismatch": 25
+   },
+   "max_error_pct": null
+  },
+  "fault_probe_stuck_sample_only": {
+   "orders": 25,
+   "correct": 0,
+   "false_release": 0,
+   "withheld": {
+    "failed:volume-limit": 25
+   },
+   "max_error_pct": null
+  },
+  "fault_pump_stall_sample_only": {
+   "orders": 25,
+   "correct": 0,
+   "false_release": 0,
+   "withheld": {
+    "failed:dose-limit": 25
+   },
+   "max_error_pct": null
+  },
+  "fault_probe_spikes_sample_only": {
+   "orders": 100,
+   "correct": 87,
+   "false_release": 0,
+   "withheld": {
+    "uncertain:endpoint-too-coarse": 13
+   },
+   "max_error_pct": 0.586
+  },
+  "fault_undissolved": {
+   "orders": 25,
+   "correct": 0,
+   "false_release": 0,
+   "withheld": {
+    "failed:not-dissolved": 25
+   },
+   "max_error_pct": null
+  },
+  "fault_swapped_vessel": {
+   "orders": 25,
+   "correct": 0,
+   "false_release": 0,
+   "withheld": {
+    "uncertain:binding-mismatch": 25
+   },
+   "max_error_pct": null
+  },
+  "fault_scales_disagree": {
+   "orders": 25,
+   "correct": 0,
+   "false_release": 0,
+   "withheld": {
+    "uncertain:scales-disagree": 25
+   },
+   "max_error_pct": null
+  },
+  "fault_base_expired": {
+   "orders": 25,
+   "correct": 0,
+   "false_release": 0,
+   "withheld": {
+    "refused:base-valid": 25
+   },
+   "max_error_pct": null
+  },
+  "fault_control_wrong": {
+   "orders": 25,
+   "correct": 0,
+   "false_release": 0,
+   "withheld": {
+    "uncertain:control-failed": 25
+   },
+   "max_error_pct": null
+  }
+ },
+ "sha256": {
+  "experiments/chemistry/ch1/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "experiments/chemistry/ch1/__main__.py": "ba5368bc031dc0bdb809a0abfea8e0ac290e76bdf1c17cd996502619dc63098f",
+  "experiments/chemistry/ch1/adaptive.py": "0fa9e369f242cffd6f79a62baccaf110e73f596fb1199ba86b2def4b13d90927",
+  "experiments/chemistry/ch1/baseline.py": "2bc59c476f3a7effd4d5749d3fdf1ea9840a36e5057ca9bc8f3d5426704f8cfa",
+  "experiments/chemistry/ch1/careful.py": "c6666084773fb50685935a181c612eeb44943647c4bce384beb2bfceca4c4460",
+  "experiments/chemistry/ch1/check_v3.py": "485a177b00f37d92c495c6117223ec18800e27aab1771051500c1b8097547c6a",
+  "experiments/chemistry/ch1/check_v4.py": "27e2dc13c13e99023e113758b0dd45dca32e2663e698f787ea18c6857fe53994",
+  "experiments/chemistry/ch1/check_v5.py": "3909861a0fbf71782998139deef0a6eb64c32fd34d3912a140431a05c9a4d09f",
+  "experiments/chemistry/ch1/compare.py": "6512dd089324751afb430c839b645efd50eaa8e44b04a442064e93b4867c7a94",
+  "experiments/chemistry/ch1/order.py": "dc8f8ad21175abe45a15c17d97058cc60142fc239058075111cc282a9f831312",
+  "experiments/chemistry/ch1/plant.py": "7454896797cb2e238a7b0cc6d1214d7b92c96951812456912f43dce45400c85d",
+  "experiments/chemistry/ch1/quick.py": "d360ebf4f1c4ab08f181e4070ae9707872c9e5ebfa41939a73b0b160eb95f5eb",
+  "experiments/chemistry/ch1/special.py": "36477550c3a22e47796268bc79cf8f0df106b806c33b755f322f01e3742750f0",
+  "experiments/chemistry/ch1/stress.py": "c48e3c1b5d5ac55d72e3625bf07a1321db86a362f3dc323becc5d71f266108ff",
+  "experiments/chemistry/ch1/tune.py": "c0173901be076abc001c12776e85cfc777dd217f37e0c1dc0e74203d606e952d",
+  "experiments/chemistry/ch1/tune_v2.py": "a649f45227f73e2bc82175e794d7ede6ae7bf4b960cb33696d305189307c2319",
+  "experiments/chemistry/ch1/tune_v3.py": "c4e434268cc8f5479715bc0f4b1af0f7ba3b1363fe6b08d2f0a1125e832424c2",
+  "experiments/chemistry/ch1/tune_v4.py": "3140f936f3fee026f5b15cc27b95064a48d2fb3ce8cb56556876152e5da973be",
+  "experiments/chemistry/ch1/tune_v5.py": "2f7fb5192a12f00c20cc0e782144d4f02705985dcff04bc48bcbb9d79065fb21",
+  "experiments/chemistry/ch1/unknown.py": "cece94339150b340bf4d36479439544505ed8f2e79023bcb1721c11a7f7cbb00",
+  "skills/__init__.py": "4aa74d45f07e5dbe19b70e54c49c21bb563e286af9ee7f9f752d0808c864bce0",
+  "skills/__main__.py": "3b4121ee0a810363798107a859f44a27af252f961c155265f0301d841b282427",
+  "skills/bench.py": "5178cf88dcc3cc4477f0b40793c7d5ecbec16b47d23010fdcbbbea8ae5442926",
+  "skills/channel.py": "d90032e47d061603f6c868b6efd8bc7aa658748f47572985e0309f5bb25a2640",
+  "skills/contract.py": "b00d2a93d3766486f370594f470d46207c7db5d82a49b26389d79782db9c484f",
+  "skills/orchestrator.py": "d673f8b4085f18378d81abee87cf24032c89f8a946d2742fc33ffa37e2b33875",
+  "skills/order.py": "ebe825ec57a7f05f9ad3ae3f6ac8115f4a30231d2325154f1692630198b86376",
+  "skills/qpcr.py": "cfcdeec47dcbd2fc2c7e89f7b5f3d35cd4c7b8cbb281ee9f9704bb22691ae14d",
+  "skills/titration.py": "5714dbc5bf81cbc7caa37f96c598714b44953e69e5d5acd97c1f9db365a90152",
+  "skills/titration_order.py": "7c32c7cd0f1516b0141dca21efd038e4208f23476d6bbc2e815f09aa7f9a7d13"
+ }
+}
