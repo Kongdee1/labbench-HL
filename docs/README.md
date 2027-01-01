@@ -1,5 +1,7 @@
 # LabBench-HL 文档目录
 
+[三车通道与故障改派回放](../experiments/mobile_order/v3/index.html) · [MO3 接触与耗材](../experiments/mobile_order/v3/README.md) · [H3 备用位对照](../experiments/device_handoff/v3/README.md) · [MO3.1 计量复核](../experiments/mobile_order/v3_1/README.md)
+
 [移动工作台三维仿真](../experiments/mobile_order/v2/index.html) · [腕部原帧与体积学习](../experiments/mobile_order/v2/README.md) · [H2 并发调度对照](../experiments/device_handoff/v2/README.md)
 
 [H1 整单仿真与逐步回放](../experiments/device_handoff/v1/index.html) · [实验报告](../experiments/device_handoff/v1/README.md) · [模拟设备能力表](integration/mobile/H1.md)

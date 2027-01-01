@@ -1,5 +1,7 @@
 # LabBench-HL 实验与回放索引
 
+[MO3 三车三维回放](mobile_order/v3/index.html)对比逐车放行与按扫掠空间放行。[接触与耗材](mobile_order/v3/README.md)列出临时停车、持续阻塞和跨单换盒结果。[H3 备用位](device_handoff/v3/README.md)核对 115 张原受阻单。[MO3.1 体积复核](mobile_order/v3_1/README.md)保留 C3。
+
 [MO2 三维移动工作台](mobile_order/v2/index.html)接入腕部 RGB 图像、连续接触、设备重启、取退枪头和数字体积学习。[整室报告](mobile_order/v2/README.md)保留体积回退结果。[H2 共享仪器](device_handoff/v2/README.md)与 H1 逐单比较，可[按批次回放争用与阻塞](mobile_order/v2/index.html#queue)。
 
 [H1 数字色标整单](device_handoff/v1/README.md)复用 C3 动作，接入本地模拟参考表和八区读数台。可[逐步回放](device_handoff/v1/index.html)、[下载 576 张验证单](device_handoff/v1/validation/orders.csv)或[重跑实验](device_handoff/v1/README.md#run)。

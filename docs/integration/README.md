@@ -1,5 +1,7 @@
 # 设备接入先用模拟收件站验证交接与断线恢复
 
+2027-01-01，[H3 备用读数位](../../experiments/device_handoff/v3/README.md)在原工单上核对隔离、备用位失联、重复凭证和结果错接。[逐单回放](../../experiments/mobile_order/v3/index.html#queue)可查看分配位置与归还、入账证据。
+
 2027-01-01，[H2 报告](../../experiments/device_handoff/v2/README.md)补充多工单并发和单设备交权。可查看[按批次排队记录](../../experiments/mobile_order/v2/index.html#queue)和[三维单车重启复核](../../experiments/mobile_order/v2/README.md#checks)。
 
 2027-01-01，[H1 整单实验](../../experiments/device_handoff/v1/README.md)已接入模拟工作台、D01 读数台、R01 参考表和本地持久记录。见[模拟设备能力表](mobile/H1.md)与[16 类故障回放](../../experiments/device_handoff/v1/index.html#faults)。以下保留原接口设计。

@@ -2,7 +2,9 @@
 
 我们的目标是让一套机器人系统接收工单，到不同柜子取件，完成转移、称量与设备交接，把结果归到正确的容器和孔位，再清退耗材、归还原件。**人或上层程序确定实验目标、先决条件和验收要求，机器人负责把目标排成可执行的动作。** 当前处于仿真与设计阶段，部件均暂用。
 
-**[移动工作台三维仿真](experiments/mobile_order/v2/index.html)** · [腕部图像与接触验证](experiments/mobile_order/v2/README.md) · [H2 多单排队回放](experiments/mobile_order/v2/index.html#queue) · [H1 与 H2 对照报告](experiments/device_handoff/v2/README.md)
+**[三车共用通道三维仿真](experiments/mobile_order/v3/index.html)** · [H3 备用位回放](experiments/mobile_order/v3/index.html#queue) · [MO3 运输与接触](experiments/mobile_order/v3/README.md) · [H3 调度报告](experiments/device_handoff/v3/README.md) · [MO3.1 体积对照](experiments/mobile_order/v3_1/README.md)
+
+**[单车移动与抓放仿真](experiments/mobile_order/v2/index.html)** · [腕部图像与接触验证](experiments/mobile_order/v2/README.md) · [H2 多单排队回放](experiments/mobile_order/v2/index.html#queue) · [H1 与 H2 对照报告](experiments/device_handoff/v2/README.md)
 
 **[H1 从取件到八区色标复核](experiments/device_handoff/v1/index.html)** · [整单实验报告](experiments/device_handoff/v1/README.md) · [模拟仪器与回执](docs/integration/mobile/H1.md) · [576 张验证单](experiments/device_handoff/v1/validation/orders.csv)
 
@@ -40,6 +42,10 @@
 <a id="evidence"></a>
 
 ## 已经验证了哪些能力？
+
+2027-01-01，[MO3 三车收臂运输](experiments/mobile_order/v3/README.md#fleet)在 48 组可完成任务中使累计仿真时长缩短 22.8%，另有 12 组持续阻塞按预期停车。[18 套耗材](experiments/mobile_order/v3/README.md#stock)在单车复测中完成跨单核对。[体积复核](experiments/mobile_order/v3_1/README.md)未选出更可靠的补偿规则，保留 C3。
+
+[H3 备用位试验](experiments/device_handoff/v3/README.md#mixed)重跑 384 张故障单。结单数从 H2 的 82 张增加到一个备用位的 95 张、两个备用位的 96 张。只改派等待者，原设备上归属未明的工单继续隔离。
 
 [MO2 整室三维](experiments/mobile_order/v2/README.md)在同一场景中完成移动停靠、腕部图像识别、连续接触抓放、换头与取退枪头。30 张仿真单中 12 张完成，18 张按预期停机。独立校准后的[体积学习候选](experiments/mobile_order/v2/README.md#volume)虽满足容差，但验证误差增大，保留 C3 基线。
 
@@ -177,12 +183,12 @@
 
 ## 目前在做什么？
 
-**接下来将工单中的合成标签换成腕部图像，将空件四次交接接入同一个连续接触场景。** 先确认房间与接驳口，再让同一空件跨 S 库柜、W 大台和 D 设备往返。路上测试定位与停靠，靠站后核对身份和控制权。确认不会错交或重复执行，再加工具换装、模拟液和盲样读数。[整室验收顺序](docs/architecture/mobile/README.md#next) · [已有对接、重启与计量问题](docs/status/README.md#plan)
+**下一步把三车避碰和读数位占用接入同一仿真时钟。** 当前三车收臂运输、单车接触和多单仪器调度各有独立记录。先复查停靠后伸臂与相邻车辆的间距，再测试故障车隔离、等待队列恢复和跨批次耗材交接。[整室验收顺序](docs/architecture/mobile/README.md#next) · [对接、重启与计量记录](docs/status/README.md#plan)
 
 | 工作方向 | 已有证据 | 接下来 |
 |---|---|---|
-| 整室与移动工作台 | [固定岛 v2](experiments/multilevel/island_v2/README.md#contact)完成 15 单 × 4 条件，整室已有[布局试算](docs/architecture/mobile/README.md#size)和[工单编排](experiments/mobile_order/v1/README.md) | 拟定站口与传感器接口，先验证重新定位、读单件码和原件交回 |
-| T03 工作站 | [固定杯](experiments/t03_water/v3/README.md)已验证称量与调整。[V5.2](experiments/t03_water/v5/README.md)比较空气置换和正位移 | 用独立校准、有效行程和盲测体积检验低成本驱动，复测常规误差回退及耗材装卸接触 |
+| 整室与移动工作台 | [MO2](experiments/mobile_order/v2/README.md)用腕部图像完成空件往返，[MO3](experiments/mobile_order/v3/README.md)验证三车共用通道 | 联调车道、站口和备用位，复查停车后展开机械臂的扫掠区域 |
+| T03 工作站 | [两种驱动](experiments/t03_water/v5/README.md)已有对照，[MO3.1](experiments/mobile_order/v3_1/README.md)按独立体积检查保留 C3 | 先测现有信号能否预测残余误差，再评估新反馈和整盒接触交接 |
 | T03 分配精度 | [P4.1](experiments/t03_precision/p4/README.md) 从工具已装料开始，正常条件下 25,000 次中有 24,998 次合格 | 检查两台参考仪表共同漂移时的误放行 |
 | T01 视觉分拣 | [第五轮补充 v1 独立验证](experiments/t01_validation/r5/README.md)原图及四种干扰各 18/18，40% 遮挡 17/18 | 用开发样本检查漏检后的再次观测，保留[超时回放](experiments/t01_validation/r5/occlude40-failure.gif) |
 | 抓取、对接和末端工具 | [机械专项](docs/ROADMAP.md#contact)的偏心抓取和方销对接已通过 v2 公开仿真验收，开合盖仍在开发 | 复查贴壁、退让与回扣，按原判据记录失败 |

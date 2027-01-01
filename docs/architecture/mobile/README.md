@@ -1,5 +1,7 @@
 # 全自动化实验室整体设计 v1 · 一台移动工作台怎样连接多柜、多台与仪器
 
+2027-01-01，[三车共用通道](../../../experiments/mobile_order/v3/index.html)已验证收臂运输和持续阻塞停车。[单车复测](../../../experiments/mobile_order/v3/README.md#stock)增加跨单耗材核对。[H3 备用位](../../../experiments/device_handoff/v3/README.md)逐单记录隔离与改派。三项仍按独立时钟验证。
+
 2027-01-01 验证更新。[MO2 三维仿真](../../../experiments/mobile_order/v2/index.html)已在统一库存窗口、操作台和读数站间完成连续接触往返。[腕部原帧](../../../experiments/mobile_order/v2/index.html#camera)可逐条查看。[H2 共享仪器](../../../experiments/device_handoff/v2/README.md)另验多工单争用与断联。
 
 2027-01-01 方案评审。**先验证一台能行走、能靠站、能认物的单臂小工作台。** 将储存、精密计量、混匀和仪器处理留给固定设施。拟将扫码核验集成到腕部，每次交接都检查身份。[MO1 空件编排](../../../experiments/mobile_order/v1/README.md)已串起模拟交接与入账。MO1 使用模拟信号，MO2 已接入渲染图像和接触求解。真实设备仍待验。这里没有实际场地图，所有数量、尺寸与型号均暂用。
