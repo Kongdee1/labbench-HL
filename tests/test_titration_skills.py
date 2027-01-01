@@ -1,0 +1,72 @@
+"""滴定技能与固定工单程序的契约测试，只用仿真。"""
+import pytest
+
+from skills.contract import DONE, FAILED, REFUSED, RESULTS, UNCERTAIN
+from skills.titration import TITRATION_SKILLS, titration_catalog, titration_digests
+from skills.titration_order import TitrationBench, TitrationOrder, run_titration
+
+ORDER = TitrationOrder("CH1-T", ("s1",))
+
+
+def go(order=ORDER, seed=5, **options):
+    bench = TitrationBench(order, seed, **options)
+    return run_titration(order, bench), bench
+
+
+def test_catalog_declares_a_full_contract():
+    entries = titration_catalog()
+    assert len(entries) == len(TITRATION_SKILLS) == 7
+    for entry in entries:
+        assert entry["summary"] and entry["requires"] and entry["ensures"]
+        assert entry["evidence"] and entry["actions"]
+        assert entry["results"] == list(RESULTS)
+    assert all(len(v) == 16 for v in titration_digests().values())
+
+
+def test_two_unknown_samples_are_reported_correctly():
+    order = TitrationOrder("CH1-T", ("s1", "s2"))
+    run, bench = go(order)
+    assert run.status == DONE and set(run.values) == {"s1", "s2"}
+    for name, value in run.values.items():
+        assert value == pytest.approx(bench.truth[name], rel=0.01)
+
+
+def test_a_bad_sample_does_not_withhold_the_good_one():
+    run, bench = go(TitrationOrder("CH1-T", ("s1", "s2")), faults=("leak",), target="s1")
+    assert run.status == UNCERTAIN and set(run.values) == {"s2"}
+    assert run.values["s2"] == pytest.approx(bench.truth["s2"], rel=0.01)
+
+
+@pytest.mark.parametrize("fault,status", [
+    ("probe_drift", None), ("scale_bias", UNCERTAIN), ("leak", UNCERTAIN), ("probe_stuck", FAILED),
+    ("pump_stall", FAILED), ("undissolved", FAILED), ("swapped_vessel", UNCERTAIN),
+    ("scales_disagree", UNCERTAIN), ("base_expired", REFUSED), ("control_wrong", UNCERTAIN)])
+def test_faults_release_nothing(fault, status):
+    for seed in range(2):
+        run, _ = go(seed=seed, faults=(fault,))
+        assert run.values == {} and run.status != DONE
+        assert status is None or run.status == status
+
+
+@pytest.mark.parametrize("options,reason", [
+    ({"truth": {"s1": 0.2}}, "volume-limit"),
+    ({"truth": {"s1": 1e-6}}, "curve-too-short"),
+    ({"mixture": ((0.2, 6.3e-10),)}, "residual-weak-acid"),
+    ({"probe_lag": 8.0}, "probe-too-slow")])
+def test_unsuitable_samples_are_withheld(options, reason):
+    run, _ = go(**options)
+    assert run.values == {} and reason in run.reason
+
+
+def test_strong_acid_is_handled_by_the_same_skill():
+    run, bench = go(mixture=((1.0, 1e3),))
+    assert run.values["s1"] == pytest.approx(bench.truth["s1"], rel=0.01)
+
+
+@pytest.mark.parametrize("options", [
+    {"blank": False}, {"replicates": 1}, {"approved": False}, {"samples": ()},
+    {"samples": ("s1", "s1")}, {"samples": ("KHP",)}, {"control_molar": 0.5}])
+def test_incomplete_orders_are_refused_before_moving(options):
+    order = TitrationOrder("CH1-T", **{"samples": ("s1",), **options})
+    run, _ = go(order)
+    assert run.status == REFUSED and not run.results

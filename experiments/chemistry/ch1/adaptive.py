@@ -123,7 +123,8 @@ class HeuristicV2(Heuristic):
         return max(self.low, min(step, self.growth * last_ml))
 
 
-def titrate(cup, expected_ml, rule, endpoint=fit_endpoint, limit=400, settle=settle, start=0.8):
+def titrate(cup, expected_ml, rule, endpoint=fit_endpoint, limit=400, settle=settle, start=0.8,
+            max_g=None):
     """Run one cup. Same settling and two-scale check as the baseline."""
     last = start * expected_ml
     cup.dose(last)
@@ -138,6 +139,8 @@ def titrate(cup, expected_ml, rule, endpoint=fit_endpoint, limit=400, settle=set
             return endpoint(curve), doses, seen["time_s"]
         if doses >= limit:
             raise Stop("dose_limit")
+        if max_g is not None and gain > max_g:
+            raise Stop("volume_limit")
         last = rule(curve, last)
         cup.dose(last)
         doses += 1

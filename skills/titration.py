@@ -1,0 +1,302 @@
+"""CH1 滴定用的技能。契约、四种结果和能力通道与 QP1 共用，不改动它们。
+
+97 项能力表里没有滴定动作，这里另立 CHEM 编号，通过 Channel 的表传入，
+不冒充已冻结的能力编号。加液策略本身在 experiments/chemistry/ch1/。
+"""
+
+import hashlib
+from pathlib import Path
+
+from experiments.chemistry.ch1.adaptive import HeuristicV2, steepest, titrate
+from experiments.chemistry.ch1.baseline import Stop, dissolve
+from experiments.chemistry.ch1.careful import MIX_S
+from experiments.chemistry.ch1.quick import quick_step_test, zoned_settle
+from experiments.chemistry.ch1.unknown import Seek, excess_ratio, resolved_endpoint, sharp_blank
+from policies.capabilities_v1.core import ok, require
+
+from .channel import ROOT, Channel
+from .contract import Failed, Param, Skill, Uncertain
+
+# 证据矛盾是 uncertain；动作按自己的规则停下是 failed。
+CONTRADICTIONS = {
+    "mass_mismatch", "curve_too_short", "endpoint_too_coarse", "endpoint_not_bracketed",
+    "curve_contradicts_model", "probe_step_failed",
+}
+POLICIES = ("adaptive", "baseline", "careful", "quick", "unknown")
+RANGE_LIMIT, CONTROL_LIMIT, WEIGH_LIMIT_MG, PROBE_LIMIT = 0.01, 0.01, 2.0, 0.2
+EXCESS_LIMIT = 2.0  # 开发起点上正常样品最高 1.62，含 20% 极弱酸最低 2.6
+UNKNOWN_MAX_G = 12.0  # 0.1 mol/L 的 10 mL 样品约需 10 g
+
+
+# ---- 能力编号 ----
+
+def chem01(response_s, slowest_s):
+    """电极响应时间在上限内。"""
+    require(0 < response_s <= slowest_s, "probe-too-slow")
+    return ok(response_s, slowest_s=slowest_s)
+
+
+def chem02(turbidity, limit):
+    """连续读数都澄清。"""
+    require(len(turbidity) >= 3 and max(turbidity) < limit, "not-clear")
+    return ok(max(turbidity), readings=len(turbidity))
+
+
+def chem03(points, endpoint_g):
+    """终点落在曲线内，且曲线越过突变段。"""
+    masses = [m for m, _ in points]
+    require(masses[0] < endpoint_g < masses[-1], "endpoint-outside-curve")
+    require(points[-1][1] >= 9.8, "curve-not-finished")
+    return ok(endpoint_g, points=len(points), last_ph=points[-1][1])
+
+
+def chem11(first_mg, second_mg, target_mg, tolerance_mg):
+    """独立判分：两台天平一致，且称量在目标范围内。"""
+    require(abs(first_mg - second_mg) <= WEIGH_LIMIT_MG, "scales-disagree")
+    mean = (first_mg + second_mg) / 2
+    require(abs(mean - target_mg) <= tolerance_mg, "off-target")
+    return ok(mean, difference_mg=first_mg - second_mg)
+
+
+def chem12(reading, reference):
+    """独立判分：工单结束后电极仍能读对缓冲液。"""
+    require(abs(reading - reference) <= PROBE_LIMIT, "probe-drifted")
+    return ok(reading - reference, reference=reference)
+
+
+def chem13(expected, observed):
+    """独立判分：杯号、样品号与工单登记一致。"""
+    require(expected == observed, "binding-mismatch")
+    return ok(1, binding=observed)
+
+
+def chem14(values, limit):
+    """独立判分：平行结果的相对极差在限内。"""
+    require(len(values) >= 2 and min(values) > 0, "too-few-replicates")
+    mean = sum(values) / len(values)
+    spread = (max(values) - min(values)) / mean
+    require(spread <= limit, "replicates-disagree")
+    return ok(mean, spread=spread, replicates=len(values))
+
+
+def chem15(measured, known, limit):
+    """独立判分：质控样测值与已知值一致。"""
+    require(abs(measured / known - 1) <= limit, "control-failed")
+    return ok(measured / known - 1, known=known)
+
+
+def chem16(value, low, high):
+    """独立判分：结果在已验证的浓度范围内。"""
+    require(low <= value <= high, "outside-validated-range")
+    return ok(value)
+
+
+def chem17(ratio, limit):
+    """独立判分：终点后多耗的碱液能由游离氢氧根解释，没有残余极弱酸。"""
+    require(ratio <= limit, "residual-weak-acid")
+    return ok(ratio, limit=limit)
+
+
+def chem18(blank_g, bottle_loss_g, cup_gain_g):
+    """独立判分：空白用量合理，且两台秤对得上。"""
+    require(abs(bottle_loss_g - cup_gain_g) <= 0.05, "scales-disagree")
+    require(-0.01 <= blank_g <= cup_gain_g + 0.01, "blank-implausible")
+    return ok(blank_g)
+
+
+ACTIONS = {"CHEM01": chem01, "CHEM02": chem02, "CHEM03": chem03}
+JUDGES = {"CHEM11": chem11, "CHEM12": chem12, "CHEM13": chem13, "CHEM14": chem14, "CHEM15": chem15,
+          "CHEM16": chem16, "CHEM17": chem17, "CHEM18": chem18}
+
+
+def titration_channel():
+    return Channel(ACTIONS, JUDGES)
+
+
+def titration_digests():
+    """加液策略和本模块的指纹，随台账保存。"""
+    names = [f"experiments/chemistry/ch1/{n}.py" for n in POLICIES] + ["skills/titration.py"]
+    return {n: hashlib.sha256((ROOT / n).read_bytes()).hexdigest()[:16] for n in names}
+
+
+def _attempt(call):
+    try:
+        return call()
+    except Stop as stop:
+        reason = str(stop).replace("_", "-")
+        raise (Uncertain if str(stop) in CONTRADICTIONS else Failed)(reason) from None
+
+
+# ---- 技能 ----
+
+def _check_probe(bench, channel, p):
+    tau = _attempt(lambda: quick_step_test(bench.cup(p["vessel"])))
+    channel.step("CHEM01", {"response_s": tau, "slowest_s": p.get("slowest_s", 30.0)})
+    return tau, {"response_s": tau}
+
+
+check_probe = Skill(
+    name="check_probe",
+    summary="用缓冲液阶跃测电极响应时间，太慢就停。",
+    params=(Param("vessel", str), Param("slowest_s", float, "s", 5.0, 30.0, required=False)),
+    requires=("vessel-known",),
+    ensures=("响应时间已知且在上限内",),
+    evidence=("response_s",),
+    actions=("CHEM01",),
+    limits={"响应时间上限_s": 30.0},
+    gaps=("电极清洗与带液未仿真。",),
+    run=_check_probe,
+)
+
+
+def _weigh(bench, channel, p):
+    first, second = bench.weigh(p["vessel"])
+    channel.step("CHEM11", {"first_mg": first, "second_mg": second, "target_mg": p["target_mg"],
+                            "tolerance_mg": p["tolerance_mg"]}, judge=True)
+    return (first + second) / 2, {"first_mg": first, "second_mg": second}
+
+
+weigh_solid = Skill(
+    name="weigh_solid",
+    summary="称取基准物，由第二台天平复核。",
+    params=(Param("vessel", str), Param("target_mg", float, "mg", 300.0, 2000.0),
+            Param("tolerance_mg", float, "mg", 0.1, 50.0)),
+    requires=("vessel-known", "solid-vessel"),
+    ensures=("两台天平一致", "质量在目标范围内"),
+    evidence=("first_mg", "second_mg"),
+    actions=("CHEM11",),
+    limits={"两秤最大差_mg": WEIGH_LIMIT_MG},
+    gaps=("给料动作未仿真，只核对称量结果。", "两台天平同向偏差查不出，靠质控样兜底。"),
+    run=_weigh,
+)
+
+
+def _dissolve(bench, channel, p):
+    cup = bench.cup(p["vessel"])
+    _attempt(lambda: dissolve(cup))
+    cup.wait(60)  # 刚过阈值时还可能有少量残余，再搅一会儿
+    seen = [cup.observe()["turbidity"] for _ in range(3)]
+    channel.step("CHEM02", {"turbidity": seen, "limit": 0.003})
+    return max(seen), {"turbidity": seen}
+
+
+dissolve_to_clear = Skill(
+    name="dissolve_to_clear",
+    summary="搅拌到溶液澄清为止，超时就停。",
+    params=(Param("vessel", str),),
+    requires=("vessel-known", "solid-vessel"),
+    ensures=("连续读数均澄清",),
+    evidence=("turbidity",),
+    actions=("CHEM02",),
+    limits={"时限_s": 600},
+    run=_dissolve,
+)
+
+
+def _blank(bench, channel, p):
+    settle = zoned_settle(max(4.0, 0.5 * (p["response_s"] + MIX_S)), 0.03, fine=0.03)
+    grams, doses = _attempt(lambda: sharp_blank(bench.cup(p["vessel"]), settle))
+    last = bench.cup(p["vessel"]).observe()
+    masses = {k: last[k] for k in ("bottle_loss_g", "cup_gain_g")}
+    channel.step("CHEM18", {"blank_g": grams, **masses}, judge=True)
+    return grams, {"blank_g": grams, "doses": doses, **masses}
+
+
+measure_blank = Skill(
+    name="measure_blank",
+    summary="测出纯水本身消耗的碱液量，供后续扣除。",
+    params=(Param("vessel", str), Param("response_s", float, "s", 0.1, 30.0)),
+    requires=("vessel-known", "base-valid", "water-vessel"),
+    ensures=("空白消耗量已知",),
+    evidence=("blank_g", "doses", "bottle_loss_g", "cup_gain_g"),
+    actions=("CHEM18",),
+    limits={"最多加液次数": 60},
+    run=_blank,
+)
+
+
+def _dose(bench, channel, p):
+    cup, curve = bench.cup(p["vessel"]), []
+    settle = zoned_settle(max(4.0, 0.5 * (p["response_s"] + MIX_S)), 0.03)
+    known = "expected_ml" in p
+    bench.mark_dosed(p["vessel"])  # 一旦开始就不能在同一杯重来
+
+    def endpoint(points):
+        curve.extend(points)
+        return steepest(points) if known else resolved_endpoint(points)
+
+    if known:
+        call = lambda: titrate(cup, p["expected_ml"], HeuristicV2(0.85, 0.03, 3.0, high=2.0),
+                               endpoint, settle=settle, start=0.7,
+                               max_g=1.5 * p["expected_ml"])
+    else:
+        call = lambda: titrate(cup, 0.1, Seek(0.85, 2.0, cautious=True), endpoint, settle=settle, start=1.0,
+                               max_g=UNKNOWN_MAX_G)
+    grams, doses, _ = _attempt(call)
+    channel.step("CHEM03", {"points": [list(c) for c in curve], "endpoint_g": grams})
+    ratio = excess_ratio(curve, grams)
+    channel.step("CHEM17", {"ratio": ratio, "limit": EXCESS_LIMIT}, judge=True)
+    last = cup.observe()
+    return grams, {"curve": curve, "doses": doses, "excess_ratio": ratio, "bottle_loss_g": last["bottle_loss_g"],
+                   "cup_gain_g": last["cup_gain_g"]}
+
+
+dose_to_endpoint = Skill(
+    name="dose_to_endpoint",
+    summary="按 pH 读数逐次决定加液量，直到越过终点。不给预计用量就从零摸索。",
+    params=(Param("vessel", str), Param("response_s", float, "s", 0.1, 30.0),
+            Param("expected_ml", float, "mL", 1.0, 30.0, required=False)),
+    requires=("vessel-known", "base-valid", "not-yet-dosed"),
+    ensures=("终点由曲线确定", "每次加液两台秤一致", "读数稳定后才加下一次"),
+    evidence=("curve", "doses", "excess_ratio", "bottle_loss_g", "cup_gain_g"),
+    actions=("CHEM03", "CHEM17"),
+    limits={"单次加液_mL": [0.01, 2.0], "首次加液_mL": "已知用量时为预计用量的 70%",
+            "未知样品范围_mol/L": [0.01, 0.1]},
+    gaps=("只在仿真里验证过。", "样品中少量（约 5% 以下）pKa 9 左右的极弱酸可能漏判。", "搅拌对称量的干扰未仿真。"),
+    run=_dose,
+)
+
+
+def _verify(bench, channel, p):
+    reading = bench.cup(p["vessel"]).buffer_check(7.0)
+    out = channel.step("CHEM12", {"reading": reading, "reference": 7.0}, judge=True)
+    return out["value"], {"buffer_error": out["value"]}
+
+
+verify_probe = Skill(
+    name="verify_probe",
+    summary="滴定后用标准缓冲液复核电极。",
+    params=(Param("vessel", str),),
+    requires=("vessel-known",),
+    ensures=("电极偏差在限内",),
+    evidence=("buffer_error",),
+    actions=("CHEM12",),
+    limits={"最大偏差_pH": PROBE_LIMIT},
+    run=_verify,
+)
+
+
+def _bind(bench, channel, p):
+    seen = bench.identity(p["vessel"])
+    channel.step("CHEM13", {"expected": [p["vessel"], p["sample"]], "observed": seen}, judge=True)
+    return seen, {"binding": seen}
+
+
+bind_vessel = Skill(
+    name="bind_vessel",
+    summary="复读杯号与样品号，核对读数归属。",
+    params=(Param("vessel", str), Param("sample", str)),
+    requires=("vessel-known",),
+    ensures=("杯与样品一一对应",),
+    evidence=("binding",),
+    actions=("CHEM13",),
+    run=_bind,
+)
+
+TITRATION_SKILLS = {s.name: s for s in (
+    bind_vessel, weigh_solid, check_probe, dissolve_to_clear, measure_blank,
+    dose_to_endpoint, verify_probe)}
+
+
+def titration_catalog():
+    return [skill.describe() for skill in TITRATION_SKILLS.values()]

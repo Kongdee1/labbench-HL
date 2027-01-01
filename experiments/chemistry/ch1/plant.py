@@ -60,7 +60,7 @@ class Cup:
         self._co2_rate = rng.uniform(2e-7, 1e-6)
         self._offset = rng.gauss(0, 0.05)
         self._drift = 0.3 * severity / 60 if fault == "probe_drift" else rng.gauss(0, 0.002) / 60
-        self._clock = 0.0
+        self._clock, self._additions, self._frozen = 0.0, 0, None
         self._probe = self._true_ph()
 
     def _true_ph(self):
@@ -95,6 +95,9 @@ class Cup:
         if not 0.005 <= ml <= 25:
             raise ValueError("dose must be in [0.005, 25] mL")
         actual = max(0.0, ml * (1 + self._rng.gauss(0, 0.02)) + self._rng.gauss(0, 0.001))
+        self._additions += 1
+        if self._fault == "pump_stall" and self._additions > 8:
+            actual = 0.0
         self._lost += actual
         arriving = actual * (1 - 0.05 * self._severity if self._fault == "leak" else 1.0)
         hang = min(arriving, self._rng.uniform(0, 0.004))
@@ -105,9 +108,15 @@ class Cup:
         """Public sensor values. Scales are zeroed before the first addition."""
         gain = 1 + 0.02 * self._severity if self._fault == "scale_bias" else 1.0
         noise = self._rng.gauss
+        probe = self._probe
+        if self._fault == "probe_stuck" and self._additions > 8:
+            self._frozen = probe if self._frozen is None else self._frozen
+            probe = self._frozen
+        elif self._fault == "probe_spikes" and self._rng.random() < 0.02 * self._severity:
+            probe += self._rng.choice((-1.0, 1.0))
         return {
             "time_s": self._clock,
-            "ph": self._probe + self._offset + self._drift * self._clock + noise(0, 0.005),
+            "ph": probe + self._offset + self._drift * self._clock + noise(0, 0.005),
             "bottle_loss_g": self._lost * BASE_DENSITY + noise(0, 0.0005),
             "cup_gain_g": self._delivered * BASE_DENSITY * gain + noise(0, 0.0005),
             "turbidity": max(0.0, self._solid / 2.5 + noise(0, 0.0005)),
