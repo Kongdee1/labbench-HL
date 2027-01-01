@@ -1,0 +1,83 @@
+[
+  {
+    "part": "palm",
+    "volume_mm3": 3648.0,
+    "extent_mm": [
+      38.0,
+      12.0,
+      8.0
+    ]
+  },
+  {
+    "part": "jawL",
+    "volume_mm3": 61.656,
+    "extent_mm": [
+      1.7,
+      2.8,
+      20.6
+    ]
+  },
+  {
+    "part": "jawR",
+    "volume_mm3": 61.656,
+    "extent_mm": [
+      1.7,
+      2.8,
+      20.6
+    ]
+  },
+  {
+    "part": "round",
+    "volume_mm3": 298.338334,
+    "extent_mm": [
+      16.78,
+      4.0,
+      17.78
+    ]
+  },
+  {
+    "part": "back",
+    "volume_mm3": 321.321669,
+    "extent_mm": [
+      16.78,
+      4.0,
+      17.78
+    ]
+  },
+  {
+    "part": "ep15-collar",
+    "volume_mm3": 147.816969,
+    "extent_mm": [
+      14.4,
+      12.4,
+      1.7
+    ]
+  },
+  {
+    "part": "ep15-cassette",
+    "volume_mm3": 738.453488,
+    "extent_mm": [
+      37.0,
+      14.6,
+      15.1
+    ]
+  },
+  {
+    "part": "pcr200-collar",
+    "volume_mm3": 31.928465,
+    "extent_mm": [
+      8.64,
+      7.44,
+      1.02
+    ]
+  },
+  {
+    "part": "pcr200-cassette",
+    "volume_mm3": 339.6153,
+    "extent_mm": [
+      37.0,
+      8.76,
+      10.66
+    ]
+  }
+]
