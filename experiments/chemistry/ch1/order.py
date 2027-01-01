@@ -8,8 +8,11 @@ FAULTS = ("probe_drift", "scale_bias", "undissolved", "leak")
 TOLERANCE = 0.01  # judge: relative error of a released value
 
 
-def run(seed, step_ml=0.02, fault=None):
-    """Return the public result plus the judge's verdict."""
+def run(seed, step_ml=0.02, fault=None, method=titrate):
+    """Return the public result plus the judge's verdict.
+
+    method(cup, expected_ml, step_ml) returns endpoint mass, additions and time.
+    """
     if fault not in (None, *FAULTS):
         raise ValueError(f"unknown fault: {fault}")
     rng = random.Random(seed)
@@ -23,14 +26,14 @@ def run(seed, step_ml=0.02, fault=None):
     try:
         cup = Cup(rng, "khp", khp_g / KHP_MOLAR_MASS * 1000, base, solid=True, fault=fault)
         dissolve(cup)
-        grams, n, t = titrate(cup, khp_read / KHP_MOLAR_MASS * 1e4, step_ml)
+        grams, n, t = method(cup, khp_read / KHP_MOLAR_MASS * 1e4, step_ml)
         doses, time_s = doses + n, time_s + t
         check(cup)
         strength = khp_read / KHP_MOLAR_MASS * 1000 / grams  # mmol per g of base solution
         found = []
         for molar in (control, truth):
             cup = Cup(rng, "acetic", molar * 10, base, fault=fault)
-            grams, n, t = titrate(cup, 5.0, step_ml)
+            grams, n, t = method(cup, 5.0, step_ml)
             doses, time_s = doses + n, time_s + t
             check(cup)
             found.append(grams * strength / 10)

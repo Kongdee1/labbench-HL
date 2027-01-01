@@ -1,0 +1,1206 @@
+{
+ "pid": [
+  {
+   "options": {
+    "target": 0.3,
+    "kp": 0.4,
+    "ki": 0.4,
+    "first_ml": 0.15
+   },
+   "endpoint": "steepest",
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.916,
+   "mean_doses": 24.12
+  },
+  {
+   "options": {
+    "target": 0.2,
+    "kp": 0.4,
+    "ki": 0.4,
+    "first_ml": 0.15
+   },
+   "endpoint": "steepest",
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.423,
+   "mean_doses": 33.88
+  },
+  {
+   "options": {
+    "target": 0.2,
+    "kp": 0.0,
+    "ki": 0.8,
+    "first_ml": 0.05
+   },
+   "endpoint": "steepest",
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.525,
+   "mean_doses": 38.2
+  },
+  {
+   "options": {
+    "target": 0.2,
+    "kp": 0.4,
+    "ki": 0.4,
+    "first_ml": 0.05
+   },
+   "endpoint": "steepest",
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.344,
+   "mean_doses": 38.85
+  },
+  {
+   "options": {
+    "target": 0.2,
+    "kp": 0.4,
+    "ki": 0.8,
+    "first_ml": 0.15
+   },
+   "endpoint": "steepest",
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.325,
+   "mean_doses": 45.08
+  },
+  {
+   "options": {
+    "target": 0.1,
+    "kp": 0.0,
+    "ki": 0.4,
+    "first_ml": 0.15
+   },
+   "endpoint": "steepest",
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.144,
+   "mean_doses": 64.88
+  },
+  {
+   "options": {
+    "target": 0.1,
+    "kp": 0.0,
+    "ki": 0.4,
+    "first_ml": 0.05
+   },
+   "endpoint": "steepest",
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.196,
+   "mean_doses": 70.58
+  },
+  {
+   "options": {
+    "target": 0.1,
+    "kp": 0.4,
+    "ki": 0.4,
+    "first_ml": 0.15
+   },
+   "endpoint": "fit",
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.172,
+   "mean_doses": 72.95
+  },
+  {
+   "options": {
+    "target": 0.1,
+    "kp": 0.4,
+    "ki": 0.4,
+    "first_ml": 0.15
+   },
+   "endpoint": "steepest",
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.211,
+   "mean_doses": 72.95
+  },
+  {
+   "options": {
+    "target": 0.1,
+    "kp": 0.4,
+    "ki": 0.4,
+    "first_ml": 0.05
+   },
+   "endpoint": "fit",
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.193,
+   "mean_doses": 78.75
+  },
+  {
+   "options": {
+    "target": 0.1,
+    "kp": 0.4,
+    "ki": 0.4,
+    "first_ml": 0.05
+   },
+   "endpoint": "steepest",
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.207,
+   "mean_doses": 78.75
+  },
+  {
+   "options": {
+    "target": 0.1,
+    "kp": 0.4,
+    "ki": 0.8,
+    "first_ml": 0.15
+   },
+   "endpoint": "fit",
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.194,
+   "mean_doses": 83.05
+  },
+  {
+   "options": {
+    "target": 0.1,
+    "kp": 0.4,
+    "ki": 0.8,
+    "first_ml": 0.15
+   },
+   "endpoint": "steepest",
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.154,
+   "mean_doses": 83.05
+  },
+  {
+   "options": {
+    "target": 0.1,
+    "kp": 0.0,
+    "ki": 0.8,
+    "first_ml": 0.15
+   },
+   "endpoint": "fit",
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.153,
+   "mean_doses": 83.88
+  },
+  {
+   "options": {
+    "target": 0.1,
+    "kp": 0.0,
+    "ki": 0.8,
+    "first_ml": 0.15
+   },
+   "endpoint": "steepest",
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.194,
+   "mean_doses": 83.88
+  },
+  {
+   "options": {
+    "target": 0.1,
+    "kp": 0.0,
+    "ki": 0.8,
+    "first_ml": 0.05
+   },
+   "endpoint": "fit",
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.168,
+   "mean_doses": 85.67
+  },
+  {
+   "options": {
+    "target": 0.1,
+    "kp": 0.0,
+    "ki": 0.8,
+    "first_ml": 0.05
+   },
+   "endpoint": "steepest",
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.215,
+   "mean_doses": 85.67
+  },
+  {
+   "options": {
+    "target": 0.3,
+    "kp": 0.4,
+    "ki": 0.4,
+    "first_ml": 0.05
+   },
+   "endpoint": "steepest",
+   "false_release": 0,
+   "correct": 39,
+   "max_error_pct": 0.622,
+   "mean_doses": 27.12
+  },
+  {
+   "options": {
+    "target": 0.2,
+    "kp": 0.0,
+    "ki": 0.8,
+    "first_ml": 0.15
+   },
+   "endpoint": "steepest",
+   "false_release": 0,
+   "correct": 39,
+   "max_error_pct": 0.301,
+   "mean_doses": 37.5
+  },
+  {
+   "options": {
+    "target": 0.1,
+    "kp": 0.0,
+    "ki": 0.4,
+    "first_ml": 0.15
+   },
+   "endpoint": "fit",
+   "false_release": 0,
+   "correct": 39,
+   "max_error_pct": 0.128,
+   "mean_doses": 63.85
+  },
+  {
+   "options": {
+    "target": 0.2,
+    "kp": 0.4,
+    "ki": 0.8,
+    "first_ml": 0.15
+   },
+   "endpoint": "fit",
+   "false_release": 0,
+   "correct": 38,
+   "max_error_pct": 0.155,
+   "mean_doses": 44.08
+  },
+  {
+   "options": {
+    "target": 0.1,
+    "kp": 0.0,
+    "ki": 0.4,
+    "first_ml": 0.05
+   },
+   "endpoint": "fit",
+   "false_release": 0,
+   "correct": 38,
+   "max_error_pct": 0.155,
+   "mean_doses": 68.17
+  },
+  {
+   "options": {
+    "target": 0.1,
+    "kp": 0.4,
+    "ki": 0.8,
+    "first_ml": 0.05
+   },
+   "endpoint": "fit",
+   "false_release": 0,
+   "correct": 37,
+   "max_error_pct": 0.146,
+   "mean_doses": 78.83
+  },
+  {
+   "options": {
+    "target": 0.2,
+    "kp": 0.0,
+    "ki": 0.4,
+    "first_ml": 0.05
+   },
+   "endpoint": "steepest",
+   "false_release": 0,
+   "correct": 34,
+   "max_error_pct": 0.956,
+   "mean_doses": 29.73
+  },
+  {
+   "options": {
+    "target": 0.2,
+    "kp": 0.4,
+    "ki": 0.8,
+    "first_ml": 0.05
+   },
+   "endpoint": "fit",
+   "false_release": 0,
+   "correct": 19,
+   "max_error_pct": 0.143,
+   "mean_doses": 33.62
+  },
+  {
+   "options": {
+    "target": 0.2,
+    "kp": 0.4,
+    "ki": 0.4,
+    "first_ml": 0.05
+   },
+   "endpoint": "fit",
+   "false_release": 0,
+   "correct": 5,
+   "max_error_pct": 0.084,
+   "mean_doses": 16.73
+  },
+  {
+   "options": {
+    "target": 0.2,
+    "kp": 0.0,
+    "ki": 0.8,
+    "first_ml": 0.05
+   },
+   "endpoint": "fit",
+   "false_release": 0,
+   "correct": 4,
+   "max_error_pct": 0.133,
+   "mean_doses": 17.52
+  },
+  {
+   "options": {
+    "target": 0.2,
+    "kp": 0.4,
+    "ki": 0.4,
+    "first_ml": 0.15
+   },
+   "endpoint": "fit",
+   "false_release": 0,
+   "correct": 3,
+   "max_error_pct": 0.075,
+   "mean_doses": 14.53
+  },
+  {
+   "options": {
+    "target": 0.2,
+    "kp": 0.0,
+    "ki": 0.8,
+    "first_ml": 0.15
+   },
+   "endpoint": "fit",
+   "false_release": 0,
+   "correct": 3,
+   "max_error_pct": 0.062,
+   "mean_doses": 16.95
+  },
+  {
+   "options": {
+    "target": 0.3,
+    "kp": 0.4,
+    "ki": 0.8,
+    "first_ml": 0.15
+   },
+   "endpoint": "fit",
+   "false_release": 0,
+   "correct": 1,
+   "max_error_pct": 0.011,
+   "mean_doses": 10.32
+  },
+  {
+   "options": {
+    "target": 0.2,
+    "kp": 0.0,
+    "ki": 0.4,
+    "first_ml": 0.05
+   },
+   "endpoint": "fit",
+   "false_release": 0,
+   "correct": 0,
+   "max_error_pct": null,
+   "mean_doses": 0.0
+  },
+  {
+   "options": {
+    "target": 0.2,
+    "kp": 0.0,
+    "ki": 0.4,
+    "first_ml": 0.15
+   },
+   "endpoint": "fit",
+   "false_release": 0,
+   "correct": 0,
+   "max_error_pct": null,
+   "mean_doses": 0.0
+  },
+  {
+   "options": {
+    "target": 0.3,
+    "kp": 0.0,
+    "ki": 0.4,
+    "first_ml": 0.05
+   },
+   "endpoint": "fit",
+   "false_release": 0,
+   "correct": 0,
+   "max_error_pct": null,
+   "mean_doses": 0.0
+  },
+  {
+   "options": {
+    "target": 0.3,
+    "kp": 0.0,
+    "ki": 0.4,
+    "first_ml": 0.15
+   },
+   "endpoint": "fit",
+   "false_release": 0,
+   "correct": 0,
+   "max_error_pct": null,
+   "mean_doses": 0.0
+  },
+  {
+   "options": {
+    "target": 0.3,
+    "kp": 0.0,
+    "ki": 0.8,
+    "first_ml": 0.05
+   },
+   "endpoint": "fit",
+   "false_release": 0,
+   "correct": 0,
+   "max_error_pct": null,
+   "mean_doses": 0.0
+  },
+  {
+   "options": {
+    "target": 0.3,
+    "kp": 0.0,
+    "ki": 0.8,
+    "first_ml": 0.15
+   },
+   "endpoint": "fit",
+   "false_release": 0,
+   "correct": 0,
+   "max_error_pct": null,
+   "mean_doses": 0.0
+  },
+  {
+   "options": {
+    "target": 0.3,
+    "kp": 0.4,
+    "ki": 0.4,
+    "first_ml": 0.05
+   },
+   "endpoint": "fit",
+   "false_release": 0,
+   "correct": 0,
+   "max_error_pct": null,
+   "mean_doses": 0.0
+  },
+  {
+   "options": {
+    "target": 0.3,
+    "kp": 0.4,
+    "ki": 0.4,
+    "first_ml": 0.15
+   },
+   "endpoint": "fit",
+   "false_release": 0,
+   "correct": 0,
+   "max_error_pct": null,
+   "mean_doses": 0.0
+  },
+  {
+   "options": {
+    "target": 0.3,
+    "kp": 0.4,
+    "ki": 0.8,
+    "first_ml": 0.05
+   },
+   "endpoint": "fit",
+   "false_release": 0,
+   "correct": 0,
+   "max_error_pct": null,
+   "mean_doses": 8.75
+  },
+  {
+   "options": {
+    "target": 0.3,
+    "kp": 0.4,
+    "ki": 0.8,
+    "first_ml": 0.15
+   },
+   "endpoint": "steepest",
+   "false_release": 1,
+   "correct": 38,
+   "max_error_pct": 1.397,
+   "mean_doses": 25.3
+  },
+  {
+   "options": {
+    "target": 0.2,
+    "kp": 0.0,
+    "ki": 0.4,
+    "first_ml": 0.15
+   },
+   "endpoint": "steepest",
+   "false_release": 1,
+   "correct": 37,
+   "max_error_pct": 1.029,
+   "mean_doses": 26.02
+  },
+  {
+   "options": {
+    "target": 0.1,
+    "kp": 0.4,
+    "ki": 0.8,
+    "first_ml": 0.05
+   },
+   "endpoint": "steepest",
+   "false_release": 2,
+   "correct": 37,
+   "max_error_pct": 3.438,
+   "mean_doses": 79.85
+  },
+  {
+   "options": {
+    "target": 0.2,
+    "kp": 0.4,
+    "ki": 0.8,
+    "first_ml": 0.05
+   },
+   "endpoint": "steepest",
+   "false_release": 2,
+   "correct": 28,
+   "max_error_pct": 1.459,
+   "mean_doses": 39.98
+  },
+  {
+   "options": {
+    "target": 0.3,
+    "kp": 0.0,
+    "ki": 0.8,
+    "first_ml": 0.15
+   },
+   "endpoint": "steepest",
+   "false_release": 4,
+   "correct": 32,
+   "max_error_pct": 1.17,
+   "mean_doses": 20.55
+  },
+  {
+   "options": {
+    "target": 0.3,
+    "kp": 0.4,
+    "ki": 0.8,
+    "first_ml": 0.05
+   },
+   "endpoint": "steepest",
+   "false_release": 4,
+   "correct": 20,
+   "max_error_pct": 4.885,
+   "mean_doses": 21.6
+  },
+  {
+   "options": {
+    "target": 0.3,
+    "kp": 0.0,
+    "ki": 0.4,
+    "first_ml": 0.05
+   },
+   "endpoint": "steepest",
+   "false_release": 7,
+   "correct": 23,
+   "max_error_pct": 1.95,
+   "mean_doses": 23.32
+  },
+  {
+   "options": {
+    "target": 0.3,
+    "kp": 0.0,
+    "ki": 0.8,
+    "first_ml": 0.05
+   },
+   "endpoint": "steepest",
+   "false_release": 8,
+   "correct": 18,
+   "max_error_pct": 2.85,
+   "mean_doses": 20.45
+  },
+  {
+   "options": {
+    "target": 0.3,
+    "kp": 0.0,
+    "ki": 0.4,
+    "first_ml": 0.15
+   },
+   "endpoint": "steepest",
+   "false_release": 14,
+   "correct": 16,
+   "max_error_pct": 1.815,
+   "mean_doses": 20.27
+  }
+ ],
+ "heuristic": [
+  {
+   "options": {
+    "fraction": 0.85,
+    "first_ml": 0.3,
+    "after": 0.1
+   },
+   "endpoint": "steepest",
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.194,
+   "mean_doses": 29.18
+  },
+  {
+   "options": {
+    "fraction": 0.85,
+    "first_ml": 0.3,
+    "after": 0.06
+   },
+   "endpoint": "fit",
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.145,
+   "mean_doses": 31.07
+  },
+  {
+   "options": {
+    "fraction": 0.85,
+    "first_ml": 0.3,
+    "after": 0.06
+   },
+   "endpoint": "steepest",
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.126,
+   "mean_doses": 31.07
+  },
+  {
+   "options": {
+    "fraction": 0.7,
+    "first_ml": 0.3,
+    "after": 0.1
+   },
+   "endpoint": "fit",
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.144,
+   "mean_doses": 32.95
+  },
+  {
+   "options": {
+    "fraction": 0.7,
+    "first_ml": 0.3,
+    "after": 0.1
+   },
+   "endpoint": "steepest",
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.169,
+   "mean_doses": 32.95
+  },
+  {
+   "options": {
+    "fraction": 0.7,
+    "first_ml": 0.3,
+    "after": 0.06
+   },
+   "endpoint": "fit",
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.144,
+   "mean_doses": 34.75
+  },
+  {
+   "options": {
+    "fraction": 0.7,
+    "first_ml": 0.3,
+    "after": 0.06
+   },
+   "endpoint": "steepest",
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.134,
+   "mean_doses": 34.75
+  },
+  {
+   "options": {
+    "fraction": 0.7,
+    "first_ml": 0.1,
+    "after": 0.06
+   },
+   "endpoint": "fit",
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.149,
+   "mean_doses": 35.6
+  },
+  {
+   "options": {
+    "fraction": 0.7,
+    "first_ml": 0.1,
+    "after": 0.06
+   },
+   "endpoint": "steepest",
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.199,
+   "mean_doses": 35.6
+  },
+  {
+   "options": {
+    "fraction": 0.85,
+    "first_ml": 0.3,
+    "after": 0.03
+   },
+   "endpoint": "fit",
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.175,
+   "mean_doses": 37.52
+  },
+  {
+   "options": {
+    "fraction": 0.85,
+    "first_ml": 0.3,
+    "after": 0.03
+   },
+   "endpoint": "steepest",
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.152,
+   "mean_doses": 37.52
+  },
+  {
+   "options": {
+    "fraction": 0.55,
+    "first_ml": 0.3,
+    "after": 0.1
+   },
+   "endpoint": "fit",
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.15,
+   "mean_doses": 38.52
+  },
+  {
+   "options": {
+    "fraction": 0.55,
+    "first_ml": 0.3,
+    "after": 0.1
+   },
+   "endpoint": "steepest",
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.184,
+   "mean_doses": 38.52
+  },
+  {
+   "options": {
+    "fraction": 0.55,
+    "first_ml": 0.3,
+    "after": 0.06
+   },
+   "endpoint": "fit",
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.147,
+   "mean_doses": 40.45
+  },
+  {
+   "options": {
+    "fraction": 0.55,
+    "first_ml": 0.3,
+    "after": 0.06
+   },
+   "endpoint": "steepest",
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.199,
+   "mean_doses": 40.45
+  },
+  {
+   "options": {
+    "fraction": 0.7,
+    "first_ml": 0.3,
+    "after": 0.03
+   },
+   "endpoint": "fit",
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.139,
+   "mean_doses": 41.3
+  },
+  {
+   "options": {
+    "fraction": 0.7,
+    "first_ml": 0.3,
+    "after": 0.03
+   },
+   "endpoint": "steepest",
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.187,
+   "mean_doses": 41.3
+  },
+  {
+   "options": {
+    "fraction": 0.55,
+    "first_ml": 0.3,
+    "after": 0.03
+   },
+   "endpoint": "fit",
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.143,
+   "mean_doses": 46.65
+  },
+  {
+   "options": {
+    "fraction": 0.55,
+    "first_ml": 0.3,
+    "after": 0.03
+   },
+   "endpoint": "steepest",
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.2,
+   "mean_doses": 46.65
+  },
+  {
+   "options": {
+    "fraction": 0.4,
+    "first_ml": 0.3,
+    "after": 0.1
+   },
+   "endpoint": "fit",
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.155,
+   "mean_doses": 46.95
+  },
+  {
+   "options": {
+    "fraction": 0.4,
+    "first_ml": 0.3,
+    "after": 0.1
+   },
+   "endpoint": "steepest",
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.203,
+   "mean_doses": 46.95
+  },
+  {
+   "options": {
+    "fraction": 0.4,
+    "first_ml": 0.1,
+    "after": 0.1
+   },
+   "endpoint": "fit",
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.18,
+   "mean_doses": 48.58
+  },
+  {
+   "options": {
+    "fraction": 0.4,
+    "first_ml": 0.1,
+    "after": 0.1
+   },
+   "endpoint": "steepest",
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.22,
+   "mean_doses": 48.58
+  },
+  {
+   "options": {
+    "fraction": 0.4,
+    "first_ml": 0.3,
+    "after": 0.06
+   },
+   "endpoint": "fit",
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.148,
+   "mean_doses": 49.0
+  },
+  {
+   "options": {
+    "fraction": 0.4,
+    "first_ml": 0.3,
+    "after": 0.06
+   },
+   "endpoint": "steepest",
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.198,
+   "mean_doses": 49.0
+  },
+  {
+   "options": {
+    "fraction": 0.4,
+    "first_ml": 0.1,
+    "after": 0.06
+   },
+   "endpoint": "fit",
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.16,
+   "mean_doses": 50.25
+  },
+  {
+   "options": {
+    "fraction": 0.4,
+    "first_ml": 0.1,
+    "after": 0.06
+   },
+   "endpoint": "steepest",
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.201,
+   "mean_doses": 50.25
+  },
+  {
+   "options": {
+    "fraction": 0.4,
+    "first_ml": 0.3,
+    "after": 0.03
+   },
+   "endpoint": "fit",
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.152,
+   "mean_doses": 55.42
+  },
+  {
+   "options": {
+    "fraction": 0.4,
+    "first_ml": 0.3,
+    "after": 0.03
+   },
+   "endpoint": "steepest",
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.195,
+   "mean_doses": 55.42
+  },
+  {
+   "options": {
+    "fraction": 0.4,
+    "first_ml": 0.1,
+    "after": 0.03
+   },
+   "endpoint": "fit",
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.146,
+   "mean_doses": 56.75
+  },
+  {
+   "options": {
+    "fraction": 0.4,
+    "first_ml": 0.1,
+    "after": 0.03
+   },
+   "endpoint": "steepest",
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.156,
+   "mean_doses": 56.75
+  },
+  {
+   "options": {
+    "fraction": 0.85,
+    "first_ml": 0.1,
+    "after": 0.03
+   },
+   "endpoint": "fit",
+   "false_release": 0,
+   "correct": 39,
+   "max_error_pct": 0.157,
+   "mean_doses": 37.25
+  },
+  {
+   "options": {
+    "fraction": 0.85,
+    "first_ml": 0.1,
+    "after": 0.03
+   },
+   "endpoint": "steepest",
+   "false_release": 0,
+   "correct": 39,
+   "max_error_pct": 0.149,
+   "mean_doses": 37.62
+  },
+  {
+   "options": {
+    "fraction": 0.55,
+    "first_ml": 0.1,
+    "after": 0.1
+   },
+   "endpoint": "fit",
+   "false_release": 0,
+   "correct": 39,
+   "max_error_pct": 0.147,
+   "mean_doses": 38.52
+  },
+  {
+   "options": {
+    "fraction": 0.55,
+    "first_ml": 0.1,
+    "after": 0.1
+   },
+   "endpoint": "steepest",
+   "false_release": 0,
+   "correct": 39,
+   "max_error_pct": 0.19,
+   "mean_doses": 38.95
+  },
+  {
+   "options": {
+    "fraction": 0.55,
+    "first_ml": 0.1,
+    "after": 0.06
+   },
+   "endpoint": "fit",
+   "false_release": 0,
+   "correct": 39,
+   "max_error_pct": 0.154,
+   "mean_doses": 41.02
+  },
+  {
+   "options": {
+    "fraction": 0.55,
+    "first_ml": 0.1,
+    "after": 0.06
+   },
+   "endpoint": "steepest",
+   "false_release": 0,
+   "correct": 39,
+   "max_error_pct": 0.209,
+   "mean_doses": 41.02
+  },
+  {
+   "options": {
+    "fraction": 0.7,
+    "first_ml": 0.1,
+    "after": 0.03
+   },
+   "endpoint": "fit",
+   "false_release": 0,
+   "correct": 39,
+   "max_error_pct": 0.158,
+   "mean_doses": 41.4
+  },
+  {
+   "options": {
+    "fraction": 0.7,
+    "first_ml": 0.1,
+    "after": 0.03
+   },
+   "endpoint": "steepest",
+   "false_release": 0,
+   "correct": 39,
+   "max_error_pct": 0.134,
+   "mean_doses": 41.4
+  },
+  {
+   "options": {
+    "fraction": 0.55,
+    "first_ml": 0.1,
+    "after": 0.03
+   },
+   "endpoint": "fit",
+   "false_release": 0,
+   "correct": 39,
+   "max_error_pct": 0.157,
+   "mean_doses": 46.73
+  },
+  {
+   "options": {
+    "fraction": 0.55,
+    "first_ml": 0.1,
+    "after": 0.03
+   },
+   "endpoint": "steepest",
+   "false_release": 0,
+   "correct": 39,
+   "max_error_pct": 0.195,
+   "mean_doses": 46.73
+  },
+  {
+   "options": {
+    "fraction": 0.85,
+    "first_ml": 0.3,
+    "after": 0.1
+   },
+   "endpoint": "fit",
+   "false_release": 0,
+   "correct": 37,
+   "max_error_pct": 0.16,
+   "mean_doses": 28.23
+  },
+  {
+   "options": {
+    "fraction": 0.85,
+    "first_ml": 0.1,
+    "after": 0.06
+   },
+   "endpoint": "fit",
+   "false_release": 0,
+   "correct": 37,
+   "max_error_pct": 0.15,
+   "mean_doses": 30.68
+  },
+  {
+   "options": {
+    "fraction": 0.7,
+    "first_ml": 0.1,
+    "after": 0.1
+   },
+   "endpoint": "steepest",
+   "false_release": 0,
+   "correct": 37,
+   "max_error_pct": 0.209,
+   "mean_doses": 32.52
+  },
+  {
+   "options": {
+    "fraction": 0.7,
+    "first_ml": 0.1,
+    "after": 0.1
+   },
+   "endpoint": "fit",
+   "false_release": 0,
+   "correct": 36,
+   "max_error_pct": 0.145,
+   "mean_doses": 31.95
+  },
+  {
+   "options": {
+    "fraction": 0.85,
+    "first_ml": 0.1,
+    "after": 0.1
+   },
+   "endpoint": "fit",
+   "false_release": 0,
+   "correct": 31,
+   "max_error_pct": 0.149,
+   "mean_doses": 26.45
+  },
+  {
+   "options": {
+    "fraction": 0.85,
+    "first_ml": 0.1,
+    "after": 0.1
+   },
+   "endpoint": "steepest",
+   "false_release": 1,
+   "correct": 38,
+   "max_error_pct": 4.139,
+   "mean_doses": 29.25
+  },
+  {
+   "options": {
+    "fraction": 0.85,
+    "first_ml": 0.1,
+    "after": 0.06
+   },
+   "endpoint": "steepest",
+   "false_release": 2,
+   "correct": 37,
+   "max_error_pct": 1.665,
+   "mean_doses": 31.23
+  }
+ ]
+}

@@ -2,7 +2,9 @@ import random
 
 import pytest
 
+from experiments.chemistry.ch1.adaptive import fit_endpoint
 from experiments.chemistry.ch1.baseline import Stop, titrate
+from experiments.chemistry.ch1.compare import RULES
 from experiments.chemistry.ch1.order import FAULTS, run
 from experiments.chemistry.ch1.plant import Cup, equilibrium_ph
 
@@ -54,3 +56,28 @@ def test_invalid_actions_are_rejected():
 def test_dose_limit_stops():
     with pytest.raises(Stop, match="dose_limit"):
         titrate(Cup(random.Random(1), "acetic", 0.5, 0.1), 5.0, 0.02, limit=3)
+
+
+def test_fit_recovers_endpoint_with_probe_offset():
+    curve = []
+    for grams in (4.9, 4.95, 4.98, 5.0, 5.02, 5.05, 5.1):
+        ph = equilibrium_ph("acetic", 0.5, grams * 0.1, 0, 50 + grams)
+        curve.append((grams, ph + 0.1))
+    assert fit_endpoint(curve) == pytest.approx(5.0, abs=0.003)
+
+
+def test_fit_refuses_an_unbracketed_curve():
+    with pytest.raises(Stop, match="endpoint_not_bracketed"):
+        fit_endpoint([(4.9, 6.5), (5.1, 10.5)])
+
+
+@pytest.mark.parametrize("name", ["pid_fast", "pid_precise", "heuristic"])
+def test_adaptive_rules_need_fewer_additions(name):
+    new, old = run(1, method=RULES[name]), run(1)
+    assert new["correct"] and old["correct"]
+    assert new["doses"] < old["doses"] / 2
+
+
+@pytest.mark.parametrize("fault", FAULTS)
+def test_adaptive_rule_stops_on_faults(fault):
+    assert run(1, fault=fault, method=RULES["heuristic"])["status"] == "uncertain"
