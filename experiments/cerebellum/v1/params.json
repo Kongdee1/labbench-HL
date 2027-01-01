@@ -1,0 +1,12 @@
+{
+  "source": "provisional",
+  "note": "器件库定稿前的假设范围。每项 [下限, 上限]，每次试验独立均匀抽样。单位写在键名里。",
+  "pierce": {"surface_mm": [-1.0, 1.0], "thickness_mm": [1.3, 1.7], "stiffness_n_per_mm": [0.8, 2.0], "puncture_n": [1.2, 3.5], "friction_n": [0.2, 0.6], "bottom_mm": [13.7, 14.3], "force_bias_n": [-0.1, 0.1], "force_noise_n": [0.05, 0.05], "force_limit_n": [8.0, 8.0], "target_mm": [5.0, 9.0]},
+  "level": {"depth_mm": [14.0, 14.0], "height_mm": [1.5, 6.0], "dead_mm": [0.8, 0.8], "signal": [0.7, 1.3], "noise": [0.04, 0.04], "tolerance_mm": [0.3, 0.3]},
+  "meter": {"resistance_kpa_s_per_ul": [0.3, 1.2], "compliance_ul_per_kpa": [0.05, 0.15], "backlash_ul": [0.05, 0.4], "gain": [0.985, 1.015], "pressure_noise_kpa": [0.03, 0.03], "pressure_limit_kpa": [30.0, 30.0], "scale_noise_ul": [0.03, 0.03], "scale_bias": [-0.005, 0.005], "droplet_ul": [0.0, 0.03]},
+  "mix": {"rate_per_s": [0.15, 0.5], "foam_speed": [0.75, 1.0], "start": [0.8, 1.0], "noise": [0.008, 0.008], "limit": [0.03, 0.03]},
+  "thermal": {"heater_c_per_s": [3.5, 5.0], "loss_per_s": [0.01, 0.02], "sample_lag_s": [3.0, 6.0], "sensor_lag_s": [0.3, 0.8], "ambient_c": [21.0, 26.0], "sensor_bias_c": [-0.15, 0.15], "noise_c": [0.03, 0.03], "band_c": [0.5, 0.5], "hold_s": [20.0, 20.0], "ceiling_c": [102.0, 102.0]},
+  "rinse": {"wash_factor": [0.04, 0.2], "stuck_share": [0.0005, 0.003], "stuck_factor": [0.3, 0.5], "floor": [0.00001, 0.00003], "limit": [0.0001, 0.0001]},
+  "seal": {"leak_kpa_per_s": [0.0, 0.025], "limit_kpa_per_s": [0.05, 0.05], "charge_kpa": [9.0, 11.0], "settle_s": [3.0, 8.0], "settle_kpa": [0.2, 0.8], "noise_kpa": [0.03, 0.03]},
+  "curve": {"cq": [14.0, 32.0], "slope": [1.3, 1.9], "amplitude": [0.8, 1.6], "base": [0.15, 0.35], "drift": [-0.002, 0.004], "noise": [0.006, 0.006], "tolerance_cycles": [0.3, 0.3]}
+}

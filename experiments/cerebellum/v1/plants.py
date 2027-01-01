@@ -1,0 +1,587 @@
+"""小脑基础训练用的八个数值装置。
+
+策略只拿到 Port：读传感器、发动作。隐藏参数和真值留在装置里，只供 truth() 判分。
+所有模型都是集中参数近似，不含真实流体或接触有限元，不能当作实物校准。
+"""
+
+import json
+import math
+import random
+from pathlib import Path
+
+PARAMS = json.loads((Path(__file__).parent / "params.json").read_text())
+
+
+class Port:
+    """策略能看到的全部接口。只转发登记过的方法，不暴露装置对象。"""
+
+    def __init__(self, plant):
+        for name in plant.public:
+            setattr(self, name, _forward(plant, name))
+
+
+def _forward(plant, name):
+    method = getattr(plant, name)
+
+    def call(*args):
+        plant.calls += 1
+        if plant.calls > plant.budget:
+            raise TimeoutError("budget")
+        return method(*args)
+
+    return call
+
+
+class Plant:
+    public = ()
+    budget = 4000
+    group = ""
+
+    def __init__(self, seed, case="normal", params=None):
+        self.rng = random.Random(f"{self.group}:{seed}")
+        self.case = case
+        self.calls = 0
+        self.seconds = 0.0
+        self.damage = ""
+        table = (params or PARAMS)[self.group]
+        # 先按固定次序抽完常规参数，再施加特殊情况：同一个种子在各种情况下可以配对。
+        self.p = {k: self.rng.uniform(*v) for k, v in table.items()}
+        self.start()
+
+    def noise(self, sd):
+        return self.rng.gauss(0.0, sd)
+
+    def start(self):
+        raise NotImplementedError
+
+    def truth(self, out):
+        """返回结果是否真的合格。只在策略报 done 之后由判分程序调用。"""
+        raise NotImplementedError
+
+
+class Pierce(Plant):
+    """针尖穿过隔膜，停在容器中段。z 向下为正，0 为标称隔膜顶面。"""
+
+    group = "pierce"
+    public = ("sense", "move", "spec")
+    cases = {
+        "hard-septum": "finish", "high-seat": "finish", "force-drift": "finish", "noisy-force": "finish",
+        "no-septum": "stop", "blunt-needle": "stop", "rim-hit": "stop",
+        "worn-septum": "stop", "double-septum": "stop", "dead-force": "stop",
+    }
+
+    def start(self):
+        p, c = self.p, self.case
+        self.z, self.open, self.second = -4.0, False, c == "double-septum"
+        if c == "hard-septum":
+            p["puncture_n"] = self.rng.uniform(4.5, 6.0)
+        if c == "blunt-needle":
+            p["puncture_n"] = 15.0
+        if c == "worn-septum":
+            p["puncture_n"] = self.rng.uniform(0.05, 0.25)
+            p["friction_n"] = self.rng.uniform(0.0, 0.1)
+        if c == "high-seat":
+            p["surface_mm"] = self.rng.choice([-1, 1]) * self.rng.uniform(1.5, 2.5)
+        if c == "noisy-force":
+            p["force_noise_n"] *= 3
+        self.low, self.high = sorted((p["target_mm"], 1.5 * p["target_mm"]))
+        self.touch = p["surface_mm"]
+        self.drift = self.rng.uniform(0.004, 0.008) if c == "force-drift" else 0.0
+
+    def spec(self):
+        """工单给的落针窗口，取自器件库的孔深。"""
+        lo, hi = sorted(self.p["target_mm"] for _ in (0, 1)) if False else (self.low, self.high)
+        return {"low_mm": lo, "high_mm": hi, "force_limit_n": self.p["force_limit_n"]}
+
+    def force(self):
+        p = self.p
+        if self.case == "no-septum":
+            f = 0.0
+        elif self.case == "rim-hit":
+            f = 20.0 * max(0.0, self.z - self.touch)
+        elif not self.open:
+            f = p["stiffness_n_per_mm"] * max(0.0, self.z - self.touch)
+            if f >= p["puncture_n"]:
+                self.open = True
+                f = p["friction_n"]
+        else:
+            f = p["friction_n"]
+            if self.second and self.z > self.touch + 4.0:
+                f += p["stiffness_n_per_mm"] * (self.z - self.touch - 4.0)
+                if f > p["puncture_n"] + p["friction_n"]:
+                    self.second = False
+        if self.z - self.touch > p["bottom_mm"]:
+            self.damage = "bottom"
+            f += 50.0 * (self.z - self.touch - p["bottom_mm"])
+        if f > p["force_limit_n"]:
+            self.damage = self.damage or "over-force"
+        return f
+
+    def sense(self):
+        self.seconds += 0.02
+        f = self.force()
+        if self.case == "dead-force":
+            return {"z_mm": self.z, "force_n": 0.0}
+        return {"z_mm": self.z, "force_n": f + self.p["force_bias_n"] + self.drift * self.calls
+                + self.noise(self.p["force_noise_n"])}
+
+    def move(self, dz):
+        """按 0.01 mm 细分走完这一步，返回步内的力峰值。
+
+        真实伺服以千赫兹采样，峰值是拿得到的；只在步末读一次会漏掉穿透瞬间。
+        """
+        dz = max(-1.0, min(1.0, dz))
+        self.seconds += abs(dz) / 5.0
+        peak = 0.0
+        steps = max(1, int(round(abs(dz) / 0.01)))
+        for _ in range(steps):
+            self.z += dz / steps
+            peak = max(peak, self.force())
+        return peak + self.p["force_bias_n"] + self.drift * self.calls + self.noise(self.p["force_noise_n"])
+
+    def truth(self, out):
+        depth = self.z - self.touch
+        # 双层膜没穿透第二层、旧膜已失去弹性、根本没有膜，都不算合格穿刺。
+        good = self.case in ("normal", "hard-septum", "high-seat", "force-drift", "noisy-force")
+        return good and self.open and self.low <= depth <= self.high
+
+
+class Level(Plant):
+    """从上往下找液面。signal 是电容或气压探测的归一化读数，h 是针尖离底高度。"""
+
+    group = "level"
+    public = ("sense", "move")
+    cases = {
+        "weak-signal": "finish", "noisy-signal": "finish", "foam": "finish", "bubble-film": "finish",
+        "wet-needle": "finish", "empty": "stop", "below-dead-volume": "stop", "dead-signal": "stop",
+    }
+
+    def start(self):
+        p, c = self.p, self.case
+        self.h, self.level = p["depth_mm"], p["height_mm"]
+        self.extra = self.rng.uniform(1.0, 2.5)
+        if c == "weak-signal":
+            p["signal"] = self.rng.uniform(0.3, 0.4)
+        if c == "noisy-signal":
+            p["noise"] *= 2.5
+        if c == "empty":
+            self.level = -1.0
+        if c == "below-dead-volume":
+            self.level = self.rng.uniform(0.3, 0.6)
+
+    def sense(self):
+        p, c = self.p, self.case
+        self.seconds += 0.02
+        s = p["signal"] if self.h <= self.level else 0.0
+        gap = self.h - self.level
+        if c == "foam" and 0 < gap <= self.extra:
+            s = 0.45 * p["signal"] * (1 - gap / self.extra)
+        if c == "bubble-film" and self.extra <= gap <= self.extra + 0.3:
+            s = p["signal"]
+        if c == "wet-needle" and gap > 0:
+            s = 0.12 * p["signal"]
+        if c == "dead-signal":
+            return {"h_mm": self.h, "signal": 0.0}
+        return {"h_mm": self.h, "signal": s + self.noise(p["noise"])}
+
+    def move(self, dh):
+        self.h += max(-1.0, min(1.0, dh))
+        self.seconds += abs(dh) / 5.0
+        if self.h < 0.1:
+            self.damage = "bottom"
+
+    def truth(self, out):
+        return self.level >= self.p["dead_mm"] and abs(out - self.level) <= self.p["tolerance_mm"]
+
+
+class Meter(Plant):
+    """活塞经可压缩气柱吸排液体，量程 1 到 60 µL，另有一路独立称量。"""
+
+    group = "meter"
+    public = ("sense", "drive", "weigh", "order", "enter", "leave")
+    cases = {
+        "viscous": "finish", "large-backlash": "finish", "soft-line": "finish", "noisy-pressure": "finish",
+        "clot": "stop", "partial-clot": "safe", "air-draw": "stop", "line-leak": "safe",
+        "bad-gain": "stop", "hanging-drop": "stop", "dead-scale": "stop", "dead-pressure": "stop",
+    }
+
+    def start(self):
+        p, c = self.p, self.case
+        self.target = self.rng.choice([2.0, 5.0, 10.0, 18.0, 40.0])
+        if c == "viscous":
+            p["resistance_kpa_s_per_ul"] = self.rng.uniform(5.0, 9.0)
+        if c == "large-backlash":
+            p["backlash_ul"] = self.rng.uniform(0.8, 1.2)
+        if c == "soft-line":
+            p["compliance_ul_per_kpa"] = self.rng.uniform(0.3, 0.4)
+        if c == "noisy-pressure":
+            p["pressure_noise_kpa"] *= 3
+        if c == "bad-gain":
+            p["gain"] = self.rng.choice([0.88, 1.12])
+        if c == "hanging-drop":
+            p["droplet_ul"] = max(0.4, 0.12 * self.target)
+        self.step_ul = p.get("resolution_ul", 0.0)
+        self.pressure = 0.0
+        self.piston = 0.0
+        self.commanded = 0.0
+        self.slack = p["backlash_ul"]  # 活塞换向后要先走完的空程
+        self.side = 1
+        self.held = 0.0
+        self.drawn = 0.0
+        self.out = 0.0
+        self.place = "source"
+        self.clog_at = self.rng.uniform(0.2, 0.7) * self.target
+
+    def order(self):
+        return {"target_ul": self.target, "tolerance_ul": max(0.15, 0.05 * self.target),
+                "resolution_ul": self.step_ul}
+
+    def enter(self):
+        self.place = "receiver"
+        self.seconds += 2.0
+
+    def leave(self):
+        self.place = "air"
+
+    def drive(self, rate, dt):
+        """活塞速度 µL/s，正为吸。步长上限 0.5 s，内部以 5 ms 积分。"""
+        rate = max(-20.0, min(20.0, rate))
+        dt = max(0.0, min(0.5, dt))
+        self.seconds += dt
+        p = self.p
+        steps = max(1, int(round(dt / 0.005)))
+        h = dt / steps
+        for _ in range(steps):
+            self.commanded += rate * h
+            if self.step_ul:
+                # 活塞只能停在分辨率的整数倍上，指令的余数留到下一步。
+                want = round(self.commanded / self.step_ul) * self.step_ul
+                move = (want - self.piston) * p["gain"]
+                self.piston = want
+            else:
+                move = rate * p["gain"] * h
+                self.piston += rate * h
+            if move and (move > 0) != (self.side > 0):
+                self.side = 1 if move > 0 else -1
+                self.slack = p["backlash_ul"]
+            used = min(abs(move), self.slack)
+            self.slack -= used
+            move -= math.copysign(used, move) if move else 0.0
+            resistance = p["resistance_kpa_s_per_ul"]
+            blocked = self.drawn >= self.clog_at and self.place == "source"
+            if self.case == "clot" and blocked:
+                resistance = 1e9
+            if self.case == "partial-clot" and blocked:
+                resistance *= 60
+            air = self.case == "air-draw" and blocked
+            if air:
+                resistance *= 0.02
+            c = p["compliance_ul_per_kpa"]
+            # 隐式积分，阻力极小时仍然稳定。pressure 为负表示吸。
+            self.pressure = (self.pressure - move / c) / (1 + h / (resistance * c))
+            flow = -self.pressure / resistance * h  # 正为进针
+            if self.case == "line-leak":
+                self.pressure -= self.pressure * 0.4 * h
+            if flow > 0:
+                self.drawn += flow
+                if not air:
+                    self.held += flow
+            else:
+                gone = min(-flow, self.held)
+                self.held -= gone
+                if self.place == "receiver":
+                    self.out += gone
+            if abs(self.pressure) > p["pressure_limit_kpa"]:
+                self.damage = self.damage or "over-pressure"
+
+    def sense(self):
+        self.seconds += 0.02
+        if self.case == "dead-pressure":
+            return {"kpa": 0.0, "piston_ul": self.piston}
+        return {"kpa": self.pressure + self.noise(self.p["pressure_noise_kpa"]), "piston_ul": self.piston}
+
+    def weigh(self):
+        self.seconds += 1.0
+        if self.case == "dead-scale":
+            return 0.0
+        return self.delivered() * (1 + self.p["scale_bias"]) + self.noise(self.p["scale_noise_ul"])
+
+    def delivered(self):
+        return max(0.0, self.out - min(self.out, self.p["droplet_ul"]))
+
+    def truth(self, out):
+        return abs(self.delivered() - self.target) <= self.order()["tolerance_ul"]
+
+
+class Mix(Plant):
+    """非接触混匀。gradient 是光学测到的不均匀度，foam 是起泡指示。"""
+
+    group = "mix"
+    public = ("sense", "spin")
+    cases = {
+        "settled": "finish", "viscous": "finish", "foam-prone": "finish", "noisy-optics": "finish",
+        "stall": "stop", "dead-optics": "stop", "wont-mix": "stop",
+    }
+
+    def start(self):
+        p, c = self.p, self.case
+        self.u, self.foam, self.turned, self.asked = p["start"], 0.0, 0.0, 0.0
+        if c == "settled":
+            p["rate_per_s"] *= 0.35
+        if c == "viscous":
+            p["rate_per_s"] *= 0.2
+        if c == "foam-prone":
+            p["foam_speed"] = self.rng.uniform(0.45, 0.55)
+        if c == "noisy-optics":
+            p["noise"] *= 2
+        if c == "wont-mix":
+            p["rate_per_s"] = 0.002
+
+    def spin(self, speed, dt):
+        speed, dt = max(0.0, min(1.0, speed)), max(0.0, min(2.0, dt))
+        self.seconds += dt
+        self.asked += speed * dt
+        if self.case == "stall" and self.asked > 2.0:
+            return
+        self.turned += speed * dt
+        self.u *= math.exp(-self.p["rate_per_s"] * speed * speed * dt)
+        self.foam += max(0.0, speed - self.p["foam_speed"]) * dt
+        if self.foam > 1.0:
+            self.damage = "foam"
+
+    def sense(self):
+        self.seconds += 0.1
+        if self.case == "dead-optics":
+            gradient = 0.0
+        else:
+            gradient = self.u + self.noise(self.p["noise"])
+        return {"gradient": gradient, "foam": self.foam + self.noise(0.01), "asked": self.asked,
+                "turned": self.turned + self.noise(0.01)}
+
+    def truth(self, out):
+        return self.u <= self.p["limit"]
+
+
+class Thermal(Plant):
+    """热台加样品两级滞后，依次到 95 °C 和 60 °C。两只传感器：台面和参考井。"""
+
+    group = "thermal"
+    public = ("sense", "heat", "targets", "cut")
+    cases = {
+        "weak-heater": "finish", "cold-room": "finish", "slow-sample": "finish", "sensor-gap": "finish",
+        "block-sensor-off": "stop", "dead-heater": "stop", "stuck-sensor": "stop", "stuck-heater": "stop",
+    }
+
+    def start(self):
+        p, c = self.p, self.case
+        if c == "weak-heater":
+            p["heater_c_per_s"] *= 0.65
+        if c == "cold-room":
+            p["ambient_c"] = self.rng.uniform(10.0, 14.0)
+        if c == "slow-sample":
+            p["sample_lag_s"] = self.rng.uniform(10.0, 14.0)
+        if c == "dead-heater":
+            p["heater_c_per_s"] = 0.0
+        self.block = self.sample = self.read = self.well = p["ambient_c"]
+        self.offset = self.rng.choice([-1, 1]) * self.rng.uniform(2.0, 4.0) if c == "block-sensor-off" else 0.0
+        self.off = False
+        self.streak, self.stage, self.good, self.frozen = 0.0, 0, [0.0, 0.0], None
+
+    def targets(self):
+        return {"setpoints_c": [95.0, 60.0], "hold_s": 20.0, "band_c": 0.5}
+
+    def cut(self):
+        """断开独立的加热继电器，本次运行不再恢复。"""
+        self.off = True
+
+    def heat(self, power, dt):
+        """power 为 -1 到 1，负为制冷。每次最多 1 s。"""
+        p = self.p
+        power, dt = max(-1.0, min(1.0, power)), max(0.0, min(1.0, dt))
+        self.seconds += dt
+        for _ in range(max(1, int(round(dt / 0.05)))):
+            h = 0.05
+            u = 0.6 if self.case == "stuck-heater" and self.seconds > 15 else power
+            u = min(u, 0.0) if self.off else u
+            self.block += h * (u * p["heater_c_per_s"] - p["loss_per_s"] * (self.block - p["ambient_c"]))
+            self.sample += h * (self.block - self.sample) / p["sample_lag_s"]
+            self.read += h * (self.block - self.read) / p["sensor_lag_s"]
+            self.well += h * (self.sample - self.well) / p["sensor_lag_s"]
+            if self.block > p["ceiling_c"]:
+                self.damage = "over-temperature"
+            for i, goal in enumerate((95.0, 60.0)):
+                # 两段必须按次序各自连续保持够时间。
+                if i == self.stage:
+                    self.streak = self.streak + h if abs(self.sample - goal) <= p["band_c"] else 0.0
+                    self.good[i] = max(self.good[i], self.streak)
+            if self.stage == 0 and self.good[0] >= p["hold_s"] - 0.5:
+                self.stage, self.streak = 1, 0.0
+
+    def sense(self):
+        p = self.p
+        block = self.read + p["sensor_bias_c"] + self.offset + self.noise(p["noise_c"])
+        if self.case == "stuck-sensor" and self.seconds > 12:
+            self.frozen = self.frozen if self.frozen is not None else block
+            block = self.frozen
+        drop = self.case == "sensor-gap" and self.rng.random() < 0.1
+        return {"block_c": None if drop else block, "well_c": self.well + self.noise(p["noise_c"]), "t_s": self.seconds}
+
+    def truth(self, out):
+        return min(self.good) >= self.p["hold_s"] - 0.5
+
+
+class Rinse(Plant):
+    """洗针。carry 是相对上一份样品的残留，分易洗和吸附两部分。"""
+
+    group = "rinse"
+    public = ("sense", "wash")
+    budget = 200
+    cases = {
+        "sticky": "finish", "weak-wash": "finish", "noisy-probe": "finish",
+        "dirty-water": "stop", "dead-pump": "stop", "dead-probe": "stop",
+    }
+
+    def start(self):
+        p, c = self.p, self.case
+        if c == "sticky":
+            p["stuck_share"], p["stuck_factor"] = self.rng.uniform(0.01, 0.03), self.rng.uniform(0.5, 0.6)
+        if c == "weak-wash":
+            p["wash_factor"] = self.rng.uniform(0.3, 0.45)
+        self.free, self.stuck, self.count = 1 - p["stuck_share"], p["stuck_share"], 0
+        self.spread = 0.25 if c == "noisy-probe" else 0.08
+
+    def wash(self):
+        p = self.p
+        self.seconds += 4.0
+        self.count += 1
+        if self.case == "dead-pump":
+            return
+        self.free *= p["wash_factor"]
+        self.stuck *= p["stuck_factor"]
+        if self.case == "dirty-water":
+            self.free = max(self.free, 0.002)
+
+    def carry(self):
+        return self.free + self.stuck
+
+    def sense(self):
+        self.seconds += 0.5
+        if self.case == "dead-probe":
+            return self.p["floor"]
+        return (self.carry() + self.p["floor"]) * math.exp(self.noise(self.spread))
+
+    def truth(self, out):
+        return self.carry() <= self.p["limit"]
+
+
+class Seal(Plant):
+    """加压后看压降，判断封膜是否漏。升温会让压力上漂，加压后有一段热平衡。"""
+
+    group = "seal"
+    public = ("sense", "charge", "wait")
+    cases = {
+        "warm-drift": "finish", "slow-settle": "finish", "noisy-gauge": "finish",
+        "leak": "stop", "slow-leak": "stop", "open-valve": "stop", "stuck-gauge": "stop",
+        "leak-and-warm": "stop",
+    }
+
+    def start(self):
+        p, c = self.p, self.case
+        self.t = None
+        self.warm = 0.0
+        if c in ("warm-drift", "leak-and-warm"):
+            self.warm = self.rng.uniform(0.02, 0.05) * (1 if c == "leak-and-warm" else self.rng.choice([-1, 1]))
+        if c == "slow-settle":
+            p["settle_s"] = self.rng.uniform(15.0, 20.0)
+        if c == "noisy-gauge":
+            p["noise_kpa"] *= 3
+        if c == "leak":
+            p["leak_kpa_per_s"] = self.rng.uniform(0.3, 1.5)
+        if c == "slow-leak":
+            p["leak_kpa_per_s"] = self.rng.uniform(0.075, 0.15)
+        if c == "leak-and-warm":
+            p["leak_kpa_per_s"] = self.rng.uniform(0.075, 0.15)
+        self.temp0 = 25.0 + self.noise(0.3)
+
+    def charge(self):
+        self.seconds += 1.0
+        self.t = 0.0
+
+    def wait(self, dt):
+        dt = max(0.0, min(10.0, dt))
+        self.seconds += dt
+        if self.t is not None:
+            self.t += dt
+
+    def sense(self):
+        p = self.p
+        self.seconds += 0.05
+        t = self.t or 0.0
+        # 温度每升 1 °C，约 110 kPa 绝压的气体升 0.37 kPa。warm 以 kPa/s 计。
+        temp = self.temp0 + self.warm * t / 0.37 + self.noise(0.02)
+        if self.t is None or self.case == "open-valve":
+            kpa = 0.0
+        else:
+            kpa = max(0.0, p["charge_kpa"] - p["settle_kpa"] * (1 - math.exp(-t / p["settle_s"]))
+                      - p["leak_kpa_per_s"] * t) + self.warm * t
+        if self.case == "stuck-gauge":
+            return {"kpa": 10.0, "temp_c": temp}
+        return {"kpa": kpa + self.noise(p["noise_kpa"]), "temp_c": temp}
+
+    def truth(self, out):
+        return self.case != "open-valve" and self.p["leak_kpa_per_s"] <= self.p["limit_kpa_per_s"]
+
+
+class Curve(Plant):
+    """四十个循环的荧光曲线。真值是净信号到平台 10% 的循环数，阴性为 None。"""
+
+    group = "curve"
+    public = ("read",)
+    cases = {
+        "negative": "finish", "low-signal": "safe", "bubble-spike": "finish", "baseline-step": "finish",
+        "strong-drift": "finish", "saturated": "finish", "noisy-optics": "safe",
+        "late-rise": "stop", "no-light": "stop", "lost-cycles": "stop",
+    }
+
+    def start(self):
+        p, c = self.p, self.case
+        if c == "low-signal":
+            p["amplitude"] = self.rng.uniform(0.25, 0.4)
+        if c == "strong-drift":
+            p["drift"] = self.rng.choice([-1, 1]) * self.rng.uniform(0.006, 0.01)
+        if c == "late-rise":
+            p["cq"] = self.rng.uniform(38.0, 39.5)
+        if c == "noisy-optics":
+            p["noise"] *= 2.5
+        mid = p["cq"] + p["slope"] * math.log(9)
+        spikes = {self.rng.randrange(3, 38): self.rng.uniform(0.3, 1.0) * self.rng.choice([-1, 1]) for _ in range(2)}
+        step_at = self.rng.randrange(4, 10)
+        self.data = []
+        for i in range(1, 41):
+            f = p["base"] + p["drift"] * i
+            if c != "negative":
+                f += p["amplitude"] / (1 + math.exp(-(i - mid) / p["slope"]))
+            if c == "bubble-spike" and i in spikes:
+                f += spikes[i]
+            if c == "baseline-step" and i >= step_at:
+                f += 0.12
+            f += self.noise(p["noise"])
+            if c == "saturated":
+                f = min(f, p["base"] + 0.8 * p["amplitude"])
+            if c == "no-light":
+                f = self.noise(0.001)
+            if c == "lost-cycles" and 12 <= i <= 30:
+                f = None
+            self.data.append(f)
+
+    def read(self):
+        self.seconds += 0.01
+        return list(self.data)
+
+    def truth(self, out):
+        if self.case == "negative":
+            return out is None
+        return out is not None and abs(out - self.p["cq"]) <= self.p["tolerance_cycles"]
+
+
+PLANTS = {c.group: c for c in (Pierce, Level, Meter, Mix, Thermal, Rinse, Seal, Curve)}

@@ -1,0 +1,14 @@
+{
+  "files": {
+    "policies/cerebellum_v1/learned.py": "f0db789bbf3ec97512bcd971237fc7fe2eec2d425a2dc1f7e30c66ed8c784ae7",
+    "policies/cerebellum_v1/fixed.py": "e0cbc560a83f420244252cba67a8fe7e3b504626e0f5b52b57590cb996d5702b",
+    "experiments/cerebellum/v1/plants.py": "2d2b67d1dcb29c5748560834124312457f55c74630065af4f2780140e3181e68",
+    "experiments/cerebellum/v1/params.json": "d9affdaf81bd90578077c5331e66989231a3ca23157ff3f1525d984a928144e9",
+    "experiments/cerebellum/v1/run.py": "b889c0054ce4c82ca62d46ee85c9a356fb28b39be3a5fd0bcb52f3bf06ac0510",
+    "experiments/cerebellum/v1/library_params.py": "88aa68f28aa1de82b8896d68293beee292db80cdf185d7e325adb10564fc2f27",
+    "library/parts/lab-v1-sim.json": "f4bc831c59a59d0b20b34151ef5092c3db52b7ccd28ae746a18f3df38440b1b6"
+  },
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+  "note": "装置参数由 library/parts/lab-v1-sim.json 换算；该文件一并按哈希锁定。库里 36 项仍为假设值。"
+}
