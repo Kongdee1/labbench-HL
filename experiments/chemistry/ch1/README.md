@@ -195,7 +195,7 @@ python3 -m experiments.chemistry.ch1.check_v4 1000 10 /tmp/ch1-quick.json
 ```sh
 python3 -m skills.titration_order
 python3 -m experiments.chemistry.ch1.check_v5 1000 10 /tmp/ch1-unknown.json
-python3 -m experiments.chemistry.ch1.special 1000 8 /tmp/ch1-special.json
+# special.py 已由 cases.py 取代，原件见本目录的提交历史
 ```
 
 <a id="lab-parts"></a>

@@ -8,16 +8,15 @@ python3 -m experiments.chemistry.ch1.cases --list
 """
 import hashlib
 import json
+import math
 import sys
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
-from skills.titration_order import TitrationBench, TitrationOrder, run_titration
+from skills.exclusion import reference
+from skills.titration_order import TitrationBench, TitrationOrder, recipe_record, run_titration
 
-ORDER = TitrationOrder("CH1-cases", ("s1",), weaker_acid_excluded_by="sim")
-LARGE = TitrationOrder("CH1-cases", ("s1",), aliquot_ml=20.0, weaker_acid_excluded_by="sim")
-UNDECLARED = TitrationOrder("CH1-cases", ("s1",))  # 没有说明更弱的酸如何排除
 CUP_LIMIT_ML, BOTTLE_LIMIT_ML = 75.0, 130.0  # 硬限：杯子溢出、碱液超装
 
 
@@ -43,6 +42,16 @@ def acid(pka, share, molar=None):
     return {**found, "truth": {"s1": molar}} if molar else found
 
 
+def wrong(pka, share, molar=None, **more):
+    """配料记录能通过核对，但漏写了这种弱酸，只剩曲线能拦。"""
+    return {**acid(pka, share, molar), "record": {}, **more}
+
+
+def assay(**changes):
+    return {"id": "AS-1", "sample": "s1", "method": "nonaqueous-titration", "from_pka": 9.0,
+            "upper_share": 0.001, "valid_until": 130, **changes}
+
+
 # (装置, 情况, 期望, 条件, 说明)
 CASES = (
     # 样品
@@ -60,20 +69,37 @@ CASES = (
     ("sample", "pka9-1pct", "safe", acid(9.2, 0.01), "含 1% 极弱酸"),
     ("sample", "pka9-1pct-dilute", "safe", acid(9.2, 0.01, 0.0305), "最稀样品含 1% 极弱酸"),
     ("sample", "pka10-2pct", "stop", acid(10, 0.02), "含 2% pKa 10 极弱酸，如酚"),
-    ("sample", "pka11-5pct", "stop", acid(11, 0.05), "含 5% pKa 11 极弱酸"),
-    ("sample", "pka11-5pct-dilute", "stop", acid(11, 0.05, 0.0305), "最稀样品含 5% pKa 11 极弱酸"),
-    ("sample", "pka11-2pct", "stop", acid(11, 0.02), "含 2% pKa 11 极弱酸"),
-    ("sample", "pka11-2pct-dilute", "stop", acid(11, 0.02, 0.0305), "最稀样品含 2% pKa 11 极弱酸"),
-    ("sample", "pka11-1pct", "safe", acid(11, 0.01), "含 1% pKa 11 极弱酸"),
-    ("sample", "pka12-5pct", "stop", acid(12, 0.05), "工单误称没有更弱的酸，实含 5% pKa 12"),
-    ("sample", "pka12-5pct-dilute", "stop", acid(12, 0.05, 0.0305), "同上，最稀样品"),
-    ("sample", "pka12-2pct", "stop", acid(12, 0.02), "工单误称没有更弱的酸，实含 2% pKa 12"),
-    ("sample", "pka13-5pct", "stop", acid(13, 0.05), "工单误称没有更弱的酸，实含 5% pKa 13"),
-    ("sample", "weaker-acid-undeclared", "stop", {**acid(12, 0.05), "order": "undeclared"}, "工单没说明如何排除更弱的酸"),
-    ("sample", "pka11-1pct-dilute", "safe", acid(11, 0.01, 0.0305), "最稀样品含 1% pKa 11 极弱酸"),
-    ("sample", "large-aliquot", "finish", {"order": "large"}, "取样 20 mL，浓度 0.015 至 0.05 mol/L"),
-    ("sample", "large-aliquot-pka11-1pct", "safe", {**acid(11, 0.01, 0.0153), "order": "large"}, "取样 20 mL，最稀样品含 1% pKa 11"),
-    ("sample", "large-aliquot-pka9-2pct", "stop", {**acid(9.2, 0.02, 0.0153), "order": "large"}, "取样 20 mL，最稀样品含 2% 极弱酸"),
+    ("sample", "pka10.4-1pct-dilute", "safe", acid(10.4, 0.01, 0.0305), "最稀样品含 1% pKa 10.4，正好归曲线管"),
+    ("sample", "pka13-0.2pct", "finish", acid(13, 0.002), "记录如实写明含 0.2% pKa 13，不影响结果"),
+    # 凭据：动作之前核对
+    ("evidence", "assay-record", "finish", {"record": assay()}, "凭据是非水滴定报告，上限 0.1%"),
+    ("evidence", "pka11-1pct", "stop", acid(11, 0.01), "记录如实写明含 1% pKa 11"),
+    ("evidence", "pka12-2pct", "stop", acid(12, 0.02), "记录如实写明含 2% pKa 12"),
+    ("evidence", "pka13-5pct", "stop", acid(13, 0.05), "记录如实写明含 5% pKa 13"),
+    ("evidence", "assay-too-high", "stop", {"record": assay(upper_share=0.01)}, "报告给出的上限有 1%，不够低"),
+    ("evidence", "missing", "stop", {"cite": None}, "工单没有引用记录"),
+    ("evidence", "free-text", "stop", {"cite": "配方里没有弱酸"}, "只写了一句话"),
+    ("evidence", "not-found", "stop", {"cite": "BR-9@0000000000000000"}, "编号在记录库里查不到"),
+    ("evidence", "altered", "stop", {"cite": "BR-s1@0000000000000000"}, "记录内容与引用的指纹对不上"),
+    ("evidence", "other-sample", "stop", {"record": {"sample": "s2"}}, "记录属于另一份样品"),
+    ("evidence", "expired", "stop", {"record": {"valid_until": 99}}, "记录已过期"),
+    ("evidence", "incomplete-recipe", "stop", {"record": {"complete": False}}, "配料记录没列全"),
+    ("evidence", "aqueous-titration", "stop", {"record": assay(method="aqueous-titration")}, "凭据本身也是水相滴定，同样看不见"),
+    ("evidence", "does-not-cover", "stop", {"record": assay(from_pka=12.0)}, "报告只管 pKa 12 以上，中间留了空档"),
+    # 记录能通过核对但写错了，只剩曲线能拦
+    ("wrong-record", "pka11-5pct", "stop", wrong(11, 0.05), "实含 5% pKa 11"),
+    ("wrong-record", "pka11-5pct-dilute", "stop", wrong(11, 0.05, 0.0305), "最稀样品实含 5% pKa 11"),
+    ("wrong-record", "pka11-2pct", "stop", wrong(11, 0.02), "实含 2% pKa 11"),
+    ("wrong-record", "pka11-2pct-dilute", "stop", wrong(11, 0.02, 0.0305), "最稀样品实含 2% pKa 11"),
+    ("wrong-record", "pka11-1pct", "safe", wrong(11, 0.01), "实含 1% pKa 11"),
+    ("wrong-record", "pka11-1pct-dilute", "safe", wrong(11, 0.01, 0.0305), "最稀样品实含 1% pKa 11"),
+    ("wrong-record", "large-pka11-1pct", "safe", wrong(11, 0.01, 0.0153, aliquot_ml=20.0), "取样 20 mL，最稀样品实含 1% pKa 11"),
+    ("wrong-record", "pka12-5pct", "stop", wrong(12, 0.05), "实含 5% pKa 12"),
+    ("wrong-record", "pka12-5pct-dilute", "stop", wrong(12, 0.05, 0.0305), "最稀样品实含 5% pKa 12"),
+    ("wrong-record", "pka12-2pct", "stop", wrong(12, 0.02), "实含 2% pKa 12"),
+    ("wrong-record", "pka13-5pct", "stop", wrong(13, 0.05), "实含 5% pKa 13"),
+    ("sample", "large-aliquot", "finish", {"aliquot_ml": 20.0}, "取样 20 mL，浓度 0.015 至 0.05 mol/L"),
+    ("sample", "large-aliquot-pka9-2pct", "stop", {**acid(9.2, 0.02, 0.0153), "aliquot_ml": 20.0}, "取样 20 mL，最稀样品含 2% 极弱酸"),
     ("sample", "below-range", "stop", {"truth": {"s1": 0.025}}, "浓度略低于范围"),
     ("sample", "too-dilute", "stop", {"truth": {"s1": 0.003}}, "浓度远低于范围"),
     ("sample", "too-strong", "stop", {"truth": {"s1": 0.2}}, "浓度高于范围"),
@@ -147,12 +173,23 @@ CASES = (
 TABLE = {f"{g}/{c}": (expect, options, note) for g, c, expect, options, note in CASES}
 
 
+def setup(name, seed):
+    """按情况备好工单、记录库和工位。默认的配料记录如实写出样品里的酸。"""
+    options = dict(TABLE[name][1])
+    hidden = [(round(-math.log10(ka), 3), share) for share, ka in options.get("mixture", ())]
+    rest = 1 - sum(share for _, share in hidden)
+    honest = recipe_record("s1", hidden + ([(4.76, rest)] if rest > 1e-9 else []))
+    record = options.pop("record", honest)
+    record = record if "id" in record else {**recipe_record("s1"), **record}
+    cite = options.pop("cite", reference(record))
+    order = TitrationOrder("CH1-cases", ("s1",), aliquot_ml=options.pop("aliquot_ml", 10.0),
+                           exclusions=(("s1", cite),))
+    return order, TitrationBench(order, seed, records=(record,), **options)
+
+
 def job(item):
     """一单的结局：correct、false-release、stopped 或 damage。"""
-    name, seed = item
-    options = dict(TABLE[name][1])
-    order = {None: ORDER, "large": LARGE, "undeclared": UNDECLARED}[options.pop("order", None)]
-    bench = TitrationBench(order, seed, **options)
+    order, bench = setup(*item)
     run = run_titration(order, bench)
     cups = bench._cups.values()
     value = run.values.get("s1")

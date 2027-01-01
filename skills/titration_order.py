@@ -10,6 +10,7 @@ from experiments.chemistry.ch1.lab import hydroxide_scale
 from experiments.chemistry.ch1.tail import excess_bound, late_uptake
 from experiments.chemistry.ch1.world import LabCup
 
+from .exclusion import check_exclusion, reference
 from .contract import DONE, REFUSED, UNCERTAIN, Refused, Result, Uncertain
 from .orchestrator import Run
 from .titration import (CONTROL_LIMIT, RANGE_LIMIT, TITRATION_SKILLS, UNKNOWN_MAX_G, titration_channel,
@@ -23,7 +24,6 @@ MEAN_EXCESS_LIMIT = 1.35  # 三次平行取平均；开发起点上正常最高 
 HIDDEN_FACTOR, HIDDEN_FLOOR = 1.65, 1e-4  # 单侧 95%；单杯噪声下限 mmol
 HIDDEN_SHARE, LATE_PH = 0.009, 9.4  # 从终点算起的份额上限；第二判据的起点
 LATE_MMOL = 6e-4  # 从 pH 9.4 算起的上限 mmol。不随酸量放宽：干净样品的这个量与浓度无关
-RESOLVED_PKA = 11.0  # 曲线能限住含量的最弱的酸。更弱的酸在水里几乎不耗碱，任何阈值都看不见
 CONTROL_MMOL = (1.6e-3, 1.6e-3)  # 质控样相对空白的上限 mmol
 BLANK_SPREAD_G = 0.012
 SAMPLE_RANGE = (0.297, 1.05)  # 每杯酸量 mmol。取 10 mL 对应 0.03–0.1 mol/L，取 20 mL 对应 0.015–0.05；更少时分不清 1% pKa 11 酸
@@ -44,7 +44,7 @@ class TitrationOrder:
     controls: int = 5  # 质控样是隐藏酸判据的参照。五份时一瓶碱液只够一个样品，两个样品要减到三份，停机会多一些
     aliquot_ml: float = ALIQUOT_ML  # 样品取样量；质控样固定 10 mL
     approved: bool = True
-    weaker_acid_excluded_by: str = ""  # 凭什么说样品里没有 pKa 大于 11 的酸：配方、来源或另一种测量的编号
+    exclusions: tuple = ()  # （样品号，记录编号@指纹）：排除更弱的酸的凭据，由程序从记录库取出核对
 
     def vessels(self):
         """杯号到（种类，样品号）。空白、基准、质控和样品都占固定杯位。"""
@@ -64,8 +64,6 @@ class TitrationOrder:
             raise Refused("order:incomplete")
         if not self.approved:
             raise Refused("order:unapproved")
-        if not self.weaker_acid_excluded_by.strip():
-            raise Refused("scope:acid-weaker-than-pka11-not-excluded")
         if self.blanks < 2:
             raise Refused("controls:no-blank")
         if min(self.replicates, self.controls) < 2:
@@ -85,11 +83,12 @@ class TitrationBench:
     """仿真工位。truth 只供判分，技能和工单程序都不读。"""
 
     def __init__(self, order, seed=0, faults=(), truth=None, target=None, mixture=(), world=None, bottle_ml=BOTTLE_ML,
-                 **cup_options):
+                 records=(), today=100, **cup_options):
         """mixture 是 (份额, Ka) 列表，只替换样品里的醋酸，truth 仍是总酸。"""
         unknown = set(faults) - set(CUP_FAULTS) - set(BENCH_FAULTS)
         if unknown:
             raise ValueError(f"unknown fault: {sorted(unknown)[0]}")
+        self._records, self.today = {r["id"]: r for r in records}, today
         self._rng, self._faults = random.Random(seed), set(faults)
         self._target, self._vessels, self._mixture = target, order.vessels(), tuple(mixture)
         rng = self._rng
@@ -101,6 +100,10 @@ class TitrationBench:
         self._options, self._cups, self._dosed, self._solid = cup_options, {}, set(), {}
         self._feeders, self._rinses, self._clean = {}, {}, set()
         self._world, self._bottle = dict(world or {}), {"left": bottle_ml}
+
+    def record(self, name):
+        """记录库：按编号取原件，没有就是 None。"""
+        return self._records.get(name)
 
     def precondition(self, name, p):
         vessel = p.get("vessel")
@@ -277,6 +280,8 @@ def run_titration(order, bench):
 
     try:
         order.check()
+        cited = dict(order.exclusions)
+        run.exclusions = {s: check_exclusion(s, cited.get(s), bench.record, bench.today) for s in order.samples}
     except Refused as e:
         run.status, run.reason = REFUSED, str(e)
         return run
@@ -308,8 +313,16 @@ def run_titration(order, bench):
     return run
 
 
+def recipe_record(sample, acids=((4.76, 1.0),), **changes):
+    """自配样品的配料记录，acids 是（pKa，占总酸份额）。"""
+    return {"id": f"BR-{sample}", "sample": sample, "method": "batch-record", "complete": True,
+            "acids": [{"pka": k, "share": x} for k, x in acids], "valid_until": 130, **changes}
+
+
 if __name__ == "__main__":
     import json
-    demo = TitrationOrder("CH1-0001", ("s1", "s2"), controls=3, weaker_acid_excluded_by="demo-recipe")
-    result = run_titration(demo, TitrationBench(demo, seed=5))
+    records = [recipe_record(s) for s in ("s1", "s2")]
+    demo = TitrationOrder("CH1-0001", ("s1", "s2"), controls=3,
+                          exclusions=tuple((r["sample"], reference(r)) for r in records))
+    result = run_titration(demo, TitrationBench(demo, seed=5, records=records))
     print(json.dumps({**result.summary(), "values_molar": result.values}, ensure_ascii=False, indent=2))

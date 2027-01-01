@@ -2,17 +2,20 @@
 import pytest
 
 from skills.contract import DONE, FAILED, REFUSED, RESULTS, UNCERTAIN, Refused
+from skills.exclusion import reference
 from skills.titration import TITRATION_SKILLS, titration_catalog, titration_digests
-from skills.titration_order import TitrationBench, TitrationOrder, run_titration
+from skills.titration_order import TitrationBench, TitrationOrder, recipe_record, run_titration
 
 def make(samples, **options):
-    return TitrationOrder("CH1-T", samples, **{"weaker_acid_excluded_by": "recipe-1", **options})
+    cited = tuple((s, reference(recipe_record(s))) for s in samples)
+    return TitrationOrder("CH1-T", samples, **{"exclusions": cited, **options})
 
 
 ORDER = make(("s1",))
 
 
 def go(order=ORDER, seed=5, **options):
+    options.setdefault("records", [recipe_record(s) for s in order.samples])
     bench = TitrationBench(order, seed, **options)
     return run_titration(order, bench), bench
 
@@ -69,6 +72,17 @@ def test_dilute_sample_is_reported_with_the_larger_aliquot():
     assert run.values["s1"] == pytest.approx(0.02, rel=0.01)
 
 
+def test_every_bad_exclusion_record_refuses_the_order_before_moving():
+    from experiments.chemistry.ch1.cases import TABLE, setup
+    names = [n for n, (expect, *_) in TABLE.items() if n.startswith("evidence/") and expect == "stop"]
+    reasons = set()
+    for name in names:
+        run = run_titration(*setup(name, 1))
+        assert run.status == REFUSED and not run.results and run.reason.startswith("evidence:s1:"), name
+        reasons.add(run.reason)
+    assert len(names) == 13 and len(reasons) == 9
+
+
 @pytest.mark.parametrize("share,pka", [(0.01, 11), (0.05, 12)])
 def test_one_percent_of_pka11_and_five_percent_of_pka12_are_withheld(share, pka):
     for seed in range(3):
@@ -84,7 +98,7 @@ def test_strong_acid_is_handled_by_the_same_skill():
 @pytest.mark.parametrize("options", [
     {"blanks": 1}, {"replicates": 1}, {"controls": 1}, {"approved": False}, {"samples": ()},
     {"samples": ("s1", "s1")}, {"samples": ("KHP",)}, {"control_molar": 0.5},
-    {"weaker_acid_excluded_by": " "}, {"aliquot_ml": 15.0}])
+    {"exclusions": ()}, {"aliquot_ml": 15.0}])
 def test_incomplete_orders_are_refused_before_moving(options):
     order = make(**{"samples": ("s1",), **options})
     run, _ = go(order)
