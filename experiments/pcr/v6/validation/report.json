@@ -1,0 +1,418 @@
+{
+  "start": {
+    "source": "4ac543ddc1fd8284cd69d0556dcf13ccdc998769",
+    "policy": "cba4ac470c9a7496e9b648fed563eb254bbbce0f8600afbc05c02a1e39ec8547",
+    "timestamp": "2027-01-01T17:39:39.170898+00:00",
+    "python": "3.13.5",
+    "numpy": "2.6.0",
+    "mujoco": "3.17.0",
+    "pillow": "13.0.0",
+    "dt": 0.002,
+    "substeps": 8,
+    "near_detent_step": 6.25e-05,
+    "budget": 200000,
+    "freeze": "02896dfd0fb49416a2418044656e64800ba3ae18a37e161c35e43280d3c2801e",
+    "seed": 9787414039
+  },
+  "manifests": {
+    "public/back/trials": "0f48c585c90987b8dbf9f9f7f52589f50e0828cc227a01f967195219c819fa03",
+    "public/round/trials": "ca51ed9d9eeb2794899a757c7cf9daae3dcad1cc725bfb47b1aacff4a5e0e58b",
+    "independent/back/trials": "0042e37547eb31219b801df5bf3edbab49afb3634525370a688fc1ea36c91eef",
+    "independent/round/trials": "9d56e57cb67281ef1ac9f54b17332f29f156652aacf93e65dcea3c940bf8dfc2",
+    "independent/back/aging": "d0baa1c6c612499dbfe9e5305de77fe0279ddd329895b27a4f386185d9050ed6",
+    "independent/round/aging": "e230456cbb7beb5c745eb6966fd43aabc72c3991e319a5e431a9b6b14350c584",
+    "public/back/repeat": "418622ba984e0620107c4ce6717af6b6b2326347429fef43ff081828a2f72869",
+    "public/round/repeat": "0e1fc0ac546df08c778ec3707db51586f68c4299c687498c84a06f0b70a56484",
+    "independent/back/repeat": "ebf05142a0a318ba5f050dd3f1a4d040f06439ac656959f18f8423a12855b54e",
+    "independent/round/repeat": "413bee6be37c9882cc35d7b83b28f5ee5893437589655e5d73cdebf427f0822d",
+    "public/back/probes": "4ec3bf74657eb4ccd74fabd6076abec7b2b829e260e5fcfe14c24309252148b9",
+    "public/round/probes": "aa2007456428223d51ca9749dfcdef68b6c3ffc9e3228d183ee65c1f4318bf73",
+    "independent/back/probes": "de434de2b73d9f4332cf5d090f059de537dc6a5da55224cfd5d4feb384678427",
+    "independent/round/probes": "dcef93b8b94111cd7cfd0f0be6e6dbacfa42b4093642652a304cfdc879840432",
+    "independent/back/shift": "ee79cc360e36e36ce77c688f47e7f9ae7909deaf7d8f87f79661419cc6c6dcb9",
+    "independent/round/shift": "73deab08947a5dc5c47b89752132441919cb16ee59a88df650d6100f8f0e8638",
+    "independent/back/drive": "6bd8aeebc8d99e26a89f9a1b39e567068f28c0b70646ad5eda431ee209c3813b",
+    "independent/round/drive": "367a63ecc10aa7b583d0cdcba2708c94744dd96c136b458f5da4f9322b2e167e",
+    "independent/back/wear": "a277051646d5ed0e1fc42b94845ff0cc8ce63888fb0ca9a3604b64dc93e9acf1",
+    "independent/round/wear": "5ec6f246107d2570945597e009d9d15fb14fb341d64234829bf5665b9399926d",
+    "public/back/corners": "b412b37440d746f713f2d9efadb9f05881a1718e37d7c829901bac53a7bc686c",
+    "public/round/corners": "163ee66f16c1d5d72d9f7d54e848118c29eb6f755a0401b05c682e97393890bd",
+    "independent/back/corners": "aabdb534ab865b44f070623f61ed7329d29801f98cf77aca6af018a2d7b03a83",
+    "independent/round/corners": "bb4e335a85cf6910af3bd08aa362e4523645ec4fc726767f2a131dca73e8fde8",
+    "public/back/witness": "fbaf72e543db988fb8e8bc423e032c6f91411ba2ba3660f05f98a5a5f7aa5072",
+    "public/round/witness": "ea399dd4dad93252b8de7f84dff5053b0c4f773a9acedf0c165dd2f396418092",
+    "independent/back/witness": "17d3a3ec4495bdb588969015128ee50f2806955e74969edf877bb5d689a92f53",
+    "independent/round/witness": "9c27533df21e8fe360fa83282ac3a679cdad3edac4926c803dc717f9335b23ef"
+  },
+  "summary": {
+    "public": {
+      "back": {
+        "trials": {
+          "n": 33,
+          "errors": 0,
+          "actions": 1471,
+          "max_MPa": 102.74758563042332,
+          "closed": 6,
+          "held": 27,
+          "mean_s": 383.705333,
+          "changed": 0
+        },
+        "repeat": {
+          "n": 2,
+          "errors": 0,
+          "actions": 100,
+          "max_MPa": 249.1350889957814,
+          "joint": 2,
+          "outcomes": {
+            "ok": 2
+          },
+          "cycles": {
+            "ep15": 24,
+            "pcr200": 24
+          }
+        },
+        "probes": {
+          "n": 236,
+          "errors": 0,
+          "actions": 1178,
+          "max_MPa": 271.6585138051935,
+          "joint": 182,
+          "outcomes": {
+            "ok": 182,
+            "grip": 6,
+            "no_contact": 6,
+            "obstruction": 6,
+            "interference": 24,
+            "rebound": 6,
+            "unlocked": 2,
+            "stale": 4
+          },
+          "design": {
+            "n": 30,
+            "joint": 30,
+            "peak": 249.716339243494
+          }
+        },
+        "corners": {
+          "n": 128,
+          "errors": 0,
+          "actions": 768,
+          "max_MPa": 283.9986959958296,
+          "joint": 128,
+          "outcomes": {
+            "ok": 128
+          }
+        },
+        "witness": {
+          "utility": {
+            "ok": 24
+          },
+          "pull": 4,
+          "static": 8,
+          "frequency": 65
+        }
+      },
+      "round": {
+        "trials": {
+          "n": 33,
+          "errors": 0,
+          "actions": 1471,
+          "max_MPa": 340.06874553198793,
+          "closed": 6,
+          "held": 27,
+          "mean_s": 383.745333,
+          "changed": 0
+        },
+        "repeat": {
+          "n": 2,
+          "errors": 1,
+          "actions": 59,
+          "max_MPa": 813.41428565678,
+          "joint": 0,
+          "outcomes": {
+            "interference": 1,
+            "ok": 1
+          },
+          "cycles": {
+            "ep15": 3,
+            "pcr200": 24
+          }
+        },
+        "probes": {
+          "n": 236,
+          "errors": 3,
+          "actions": 1169,
+          "max_MPa": 860.9847057722176,
+          "joint": 79,
+          "outcomes": {
+            "ok": 179,
+            "grip": 6,
+            "no_contact": 6,
+            "obstruction": 6,
+            "interference": 24,
+            "rebound": 6,
+            "unlocked": 2,
+            "overload": 3,
+            "stale": 4
+          },
+          "design": {
+            "n": 30,
+            "joint": 12,
+            "peak": 814.9175922742124
+          }
+        },
+        "corners": {
+          "n": 128,
+          "errors": 32,
+          "actions": 672,
+          "max_MPa": 863.579462804693,
+          "joint": 0,
+          "outcomes": {
+            "ok": 96,
+            "overload": 32
+          }
+        },
+        "witness": {
+          "utility": {
+            "ok": 24
+          },
+          "pull": 4,
+          "static": 8,
+          "frequency": 65
+        }
+      }
+    },
+    "independent": {
+      "back": {
+        "trials": {
+          "n": 33,
+          "errors": 0,
+          "actions": 1467,
+          "max_MPa": 102.7575378031518,
+          "closed": 6,
+          "held": 27,
+          "mean_s": 383.718667
+        },
+        "aging": {
+          "n": 2,
+          "errors": 0,
+          "actions": 196,
+          "max_MPa": 249.37388887368405,
+          "joint": 2,
+          "outcomes": {
+            "ok": 2
+          },
+          "cycles": {
+            "ep15": 48,
+            "pcr200": 48
+          }
+        },
+        "repeat": {
+          "n": 2,
+          "errors": 0,
+          "actions": 100,
+          "max_MPa": 247.67106764159664,
+          "joint": 2,
+          "outcomes": {
+            "ok": 2
+          },
+          "cycles": {
+            "ep15": 24,
+            "pcr200": 24
+          }
+        },
+        "probes": {
+          "n": 236,
+          "errors": 0,
+          "actions": 1178,
+          "max_MPa": 272.6424854612872,
+          "joint": 182,
+          "outcomes": {
+            "ok": 182,
+            "grip": 6,
+            "no_contact": 6,
+            "obstruction": 6,
+            "interference": 24,
+            "rebound": 6,
+            "unlocked": 2,
+            "stale": 4
+          },
+          "design": {
+            "n": 30,
+            "joint": 30,
+            "peak": 249.9993802002803
+          }
+        },
+        "shift": {
+          "n": 30,
+          "errors": 0,
+          "actions": 36,
+          "max_MPa": 249.6658404941681,
+          "joint": 4,
+          "outcomes": {
+            "datum": 20,
+            "ok": 4,
+            "no_contact": 6
+          }
+        },
+        "drive": {
+          "n": 50,
+          "errors": 0,
+          "actions": 300,
+          "max_MPa": 288.9760873276101,
+          "joint": 50,
+          "outcomes": {
+            "ok": 50
+          }
+        },
+        "wear": {
+          "n": 40,
+          "errors": 0,
+          "actions": 180,
+          "max_MPa": 271.2405888703458,
+          "joint": 30,
+          "outcomes": {
+            "ok": 30,
+            "wear": 10
+          }
+        },
+        "corners": {
+          "n": 128,
+          "errors": 0,
+          "actions": 768,
+          "max_MPa": 282.80730450581956,
+          "joint": 128,
+          "outcomes": {
+            "ok": 128
+          }
+        },
+        "witness": {
+          "utility": {
+            "ok": 24
+          },
+          "pull": 4,
+          "static": 8,
+          "frequency": 325
+        }
+      },
+      "round": {
+        "trials": {
+          "n": 33,
+          "errors": 0,
+          "actions": 1467,
+          "max_MPa": 339.12713103513136,
+          "closed": 6,
+          "held": 27,
+          "mean_s": 383.758667
+        },
+        "aging": {
+          "n": 2,
+          "errors": 1,
+          "actions": 108,
+          "max_MPa": 863.8962049010743,
+          "joint": 0,
+          "outcomes": {
+            "interference": 1,
+            "ok": 1
+          },
+          "cycles": {
+            "ep15": 4,
+            "pcr200": 48
+          }
+        },
+        "repeat": {
+          "n": 2,
+          "errors": 1,
+          "actions": 59,
+          "max_MPa": 813.0588677128239,
+          "joint": 0,
+          "outcomes": {
+            "interference": 1,
+            "ok": 1
+          },
+          "cycles": {
+            "ep15": 3,
+            "pcr200": 24
+          }
+        },
+        "probes": {
+          "n": 236,
+          "errors": 3,
+          "actions": 1169,
+          "max_MPa": 859.4170222014365,
+          "joint": 79,
+          "outcomes": {
+            "ok": 179,
+            "grip": 6,
+            "no_contact": 6,
+            "obstruction": 6,
+            "interference": 24,
+            "rebound": 6,
+            "unlocked": 2,
+            "overload": 3,
+            "stale": 4
+          },
+          "design": {
+            "n": 30,
+            "joint": 12,
+            "peak": 815.5963063584288
+          }
+        },
+        "shift": {
+          "n": 30,
+          "errors": 0,
+          "actions": 36,
+          "max_MPa": 816.6828854752298,
+          "joint": 0,
+          "outcomes": {
+            "datum": 20,
+            "ok": 4,
+            "no_contact": 6
+          }
+        },
+        "drive": {
+          "n": 50,
+          "errors": 5,
+          "actions": 287,
+          "max_MPa": 900.9779652648222,
+          "joint": 19,
+          "outcomes": {
+            "retention": 1,
+            "overload": 4,
+            "ok": 45
+          }
+        },
+        "wear": {
+          "n": 40,
+          "errors": 0,
+          "actions": 180,
+          "max_MPa": 909.8028699048668,
+          "joint": 11,
+          "outcomes": {
+            "ok": 30,
+            "wear": 10
+          }
+        },
+        "corners": {
+          "n": 128,
+          "errors": 32,
+          "actions": 672,
+          "max_MPa": 874.6599450586956,
+          "joint": 0,
+          "outcomes": {
+            "ok": 96,
+            "overload": 32
+          }
+        },
+        "witness": {
+          "utility": {
+            "ok": 24
+          },
+          "pull": 4,
+          "static": 8,
+          "frequency": 325
+        }
+      }
+    }
+  }
+}

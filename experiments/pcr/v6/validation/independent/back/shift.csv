@@ -1,0 +1,31 @@
+index,group,seed,kind,zone,fault,open_N,close_N,fit,raw_channel_mm,guide_mm,delay_ms,pole_hz,wear_mm,pose,slip,signal,expected,guard,x_mm,v5,v6,at,pair,checks,joint,v5_stress_MPa,stress_MPa,yield_factor,fatigue_factor,fatigue_1e8,strength_ok,fatigue_ok,peak_N,reaction_N,keeper_N,deflection_mm,duration_s
+0,shift,9787414239,ep15,middle,load,13,67,nominal,0.0,0.0,1,120,0,"[-0.35, 0, 0, 0]",,,datum,,,,datum,preflight,,,False,,0,,,,True,True,0,0,0,0,0.0
+1,shift,9787414239,ep15,middle,load,13,67,nominal,0.0,0.0,1,120,0,"[0, -0.21, 0, 0]",,,datum,,,,datum,preflight,,,False,,0,,,,True,True,0,0,0,0,0.0
+2,shift,9787414239,ep15,middle,load,13,67,nominal,0.0,0.0,1,120,0,"[0, 0, -0.1, 0]",,,datum,,,,datum,preflight,,,False,,0,,,,True,True,0,0,0,0,0.0
+3,shift,9787414239,ep15,middle,load,13,67,nominal,0.0,0.0,1,120,0,"[0, 0, 0, -0.5]",,,datum,,,,datum,preflight,,,False,,0,,,,True,True,0,0,0,0,0.0
+4,shift,9787414239,ep15,middle,load,13,67,nominal,0.0,0.0,1,120,0,"[-0.03, 0.015, 0, 0]",,,ok,,,,ok,return,,,True,,229.67542504973542,5.09415,2.02786,1.64254,True,True,28.0150021,28.0574094,15.4239971,0.0181913,13.142
+5,shift,9787414239,ep15,middle,load,13,67,nominal,0.0,0.0,1,120,0,,"[-0.11, 0, 0, 0]",,datum,datum,-31.5,,no_contact,open,,,False,,0.0,,,,True,True,0.0,0.1128757,0.0,5.4e-06,4.166
+6,shift,9787414239,ep15,middle,load,13,67,nominal,0.0,0.0,1,120,0,"[0.35, 0, 0, 0]",,,datum,,,,datum,preflight,,,False,,0,,,,True,True,0,0,0,0,0.0
+7,shift,9787414239,ep15,middle,load,13,67,nominal,0.0,0.0,1,120,0,"[0, 0.21, 0, 0]",,,datum,,,,datum,preflight,,,False,,0,,,,True,True,0,0,0,0,0.0
+8,shift,9787414239,ep15,middle,load,13,67,nominal,0.0,0.0,1,120,0,"[0, 0, 0.1, 0]",,,datum,,,,datum,preflight,,,False,,0,,,,True,True,0,0,0,0,0.0
+9,shift,9787414239,ep15,middle,load,13,67,nominal,0.0,0.0,1,120,0,"[0, 0, 0, 0.5]",,,datum,,,,datum,preflight,,,False,,0,,,,True,True,0,0,0,0,0.0
+10,shift,9787414239,ep15,middle,load,13,67,nominal,0.0,0.0,1,120,0,"[0.03, -0.015, 0, 0]",,,ok,,,,ok,return,,,True,,229.67548660924544,5.09414,2.02786,1.64253,True,True,28.0150019,28.0574093,15.4239971,0.0181913,13.142
+11,shift,9787414239,ep15,middle,load,13,67,nominal,0.0,0.0,1,120,0,,"[0.11, 0, 0, 0]",,datum,datum,-31.5,,no_contact,open,,,False,,0.0,,,,True,True,0.0,0.1128757,0.0,5.4e-06,4.166
+12,shift,9787414239,ep15,middle,load,13,67,nominal,0.0,0.0,1,120,0,,,blind,datum,,,,datum,preflight,,,False,,0,,,,True,True,0,0,0,0,0.0
+13,shift,9787414239,ep15,middle,load,13,67,nominal,0.0,0.0,1,120,0,,,late,datum,,,,datum,preflight,,,False,,0,,,,True,True,0,0,0,0,0.0
+14,shift,9787414239,ep15,middle,load,13,67,nominal,0.0,0.0,1,120,0,,,axis_loss,encoder,encoder,,,no_contact,open,,,False,,0.0,,,,True,True,0.0,0.1128757,0.0,5.4e-06,4.166
+15,shift,9787414239,pcr200,middle,load,13,67,nominal,0.0,0.0125,1,120,0,"[-0.35, 0, 0, 0]",,,datum,,,,datum,preflight,,,False,,0,,,,True,True,0,0,0,0,0.0
+16,shift,9787414239,pcr200,middle,load,13,67,nominal,0.0,0.0125,1,120,0,"[0, -0.21, 0, 0]",,,datum,,,,datum,preflight,,,False,,0,,,,True,True,0,0,0,0,0.0
+17,shift,9787414239,pcr200,middle,load,13,67,nominal,0.0,0.0125,1,120,0,"[0, 0, -0.1, 0]",,,datum,,,,datum,preflight,,,False,,0,,,,True,True,0,0,0,0,0.0
+18,shift,9787414239,pcr200,middle,load,13,67,nominal,0.0,0.0125,1,120,0,"[0, 0, 0, -0.5]",,,datum,,,,datum,preflight,,,False,,0,,,,True,True,0,0,0,0,0.0
+19,shift,9787414239,pcr200,middle,load,13,67,nominal,0.0,0.0125,1,120,0,"[-0.03, 0.015, 0, 0]",,,ok,,,,ok,return,,,True,,249.6658404941681,4.68626,1.86549,1.51102,True,True,28.1185317,28.127674,15.3748271,0.0192123,12.918000000000001
+20,shift,9787414239,pcr200,middle,load,13,67,nominal,0.0,0.0125,1,120,0,,"[-0.11, 0, 0, 0]",,datum,datum,-31.5,,no_contact,open,,,False,,0.0,,,,True,True,0.0,0.0409283,0.0,5.4e-06,4.038
+21,shift,9787414239,pcr200,middle,load,13,67,nominal,0.0,0.0125,1,120,0,"[0.35, 0, 0, 0]",,,datum,,,,datum,preflight,,,False,,0,,,,True,True,0,0,0,0,0.0
+22,shift,9787414239,pcr200,middle,load,13,67,nominal,0.0,0.0125,1,120,0,"[0, 0.21, 0, 0]",,,datum,,,,datum,preflight,,,False,,0,,,,True,True,0,0,0,0,0.0
+23,shift,9787414239,pcr200,middle,load,13,67,nominal,0.0,0.0125,1,120,0,"[0, 0, 0.1, 0]",,,datum,,,,datum,preflight,,,False,,0,,,,True,True,0,0,0,0,0.0
+24,shift,9787414239,pcr200,middle,load,13,67,nominal,0.0,0.0125,1,120,0,"[0, 0, 0, 0.5]",,,datum,,,,datum,preflight,,,False,,0,,,,True,True,0,0,0,0,0.0
+25,shift,9787414239,pcr200,middle,load,13,67,nominal,0.0,0.0125,1,120,0,"[0.03, -0.015, 0, 0]",,,ok,,,,ok,return,,,True,,249.66564861612727,4.68627,1.86549,1.51102,True,True,28.1185319,28.1276744,15.3748271,0.0192123,12.918000000000001
+26,shift,9787414239,pcr200,middle,load,13,67,nominal,0.0,0.0125,1,120,0,,"[0.11, 0, 0, 0]",,datum,datum,-31.5,,no_contact,open,,,False,,0.0,,,,True,True,0.0,0.0409283,0.0,5.4e-06,4.038
+27,shift,9787414239,pcr200,middle,load,13,67,nominal,0.0,0.0125,1,120,0,,,blind,datum,,,,datum,preflight,,,False,,0,,,,True,True,0,0,0,0,0.0
+28,shift,9787414239,pcr200,middle,load,13,67,nominal,0.0,0.0125,1,120,0,,,late,datum,,,,datum,preflight,,,False,,0,,,,True,True,0,0,0,0,0.0
+29,shift,9787414239,pcr200,middle,load,13,67,nominal,0.0,0.0125,1,120,0,,,axis_loss,encoder,encoder,,,no_contact,open,,,False,,0.0,,,,True,True,0.0,0.0409283,0.0,5.4e-06,4.038
