@@ -15,6 +15,7 @@ base-bottle-septum,250 mL 碱液瓶改隔膜盖与吸收管,改造件,ch1,gl250,
 fine-needle,细口加液针,改造件,ch1,pierce-needle,provisional,none,装在 syringe20 或 zeus 上,挂滴实测 0–4 µL、浸入深度对读数的影响、清洗
 stir-bar,搅拌子,标准件,ch1,,provisional,none,配 titration-cup 与 stirrer,与杯底配合、取放方式、清洗
 sample-bottle-septum,样品瓶改隔膜盖,改造件,ch1,c50,provisional,geometry-only,配 pierce-needle,隔膜耐酸、穿刺后残留
+needle-guide,穿刺针导向套,自定义件,shared,,provisional,none,套在 pierce-needle 外，装在移液头下端；退出后让位给擦拭位,导向间隙对穿刺偏摆的影响、套内残留与清洗、与封膜的贴靠
 syringe20,注射泵 20 mL,外购件,ch1,,provisional,none,装在移动头或固定配液位；细加用现有 zeus,换向空程、压力反馈、与针的配合、清洗
 thermal-block,热循环与荧光读数设备,外购件,bio,,provisional,none,接收 carrier-a 上的 plate-96-sealed；回执对应能力编号 DEV01 到 DEV04,孔型配合、封膜后的热传导、读数与孔位的绑定方式、断联恢复
 ph-probe,pH 电极与变送器,外购件,ch1,,provisional,none,经 titration-cup 定位环的导向孔插入；配 rinse-station,响应时间、漂移、清洗后带液、浸没深度
@@ -22,3 +23,4 @@ stirrer,搅拌器,外购件,ch1,,provisional,none,装在 wxs 秤位下方或旁�
 clarity-check,澄清判定,外购件,ch1,,provisional,none,看 titration-cup；固定光照,与目视判读的一致性、气泡与划痕的误判
 rinse-station,电极清洗与缓冲液工位,自定义件,ch1,,provisional,none,配 ph-probe 与 fine-needle；废液进 waste-chute 一侧,带液量、缓冲液有效期、清洗后读数回零
 ep-rack,EP 管架,自定义件,bio,,provisional,geometry-only,坐进 carrier-a；配 ep15-septum,取放净空、管身定位肩配合、清洁
+micro-dose,微量计量泵,外购件,bio,,provisional,none,装在移液头；与 syringe20 分工：粗加走 syringe20，模板与预混液走本件,2 µL 点的重复性与正确度、空程、针腔残留、与封膜穿刺同步

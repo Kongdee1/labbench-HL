@@ -8,184 +8,46 @@
     "assumed": "项目假设，尚无实测，按区间使用"
   },
   "parameters": {
-    "septum.thickness_mm": {
-      "part": "septum-film",
-      "unit": "mm",
-      "source": "assumed",
-      "range": [
-        0.2,
-        0.4
-      ]
-    },
-    "septum.puncture_force_n": {
-      "part": "septum-film",
-      "unit": "N",
-      "source": "assumed",
-      "range": [
-        2.0,
-        8.0
-      ],
-      "note": "22G 钝头穿弹性体的估计，穿刺力实验后替换"
-    },
-    "septum.punctures_allowed": {
-      "part": "septum-film",
-      "unit": "次",
-      "source": "assumed",
-      "range": [
-        1,
-        3
-      ],
-      "note": "上限验证前按 1 次用，按 3 次设计"
-    },
-    "septum.leak_limit_ul_per_h": {
-      "part": "septum-film",
-      "unit": "µL/h",
-      "source": "assumed",
-      "value": 0.1,
-      "note": "60 °C 下每孔蒸发与渗漏预算"
-    },
-    "needle.od_mm": {
-      "part": "pierce-needle",
-      "unit": "mm",
+    "balance.bottle_capacity_g": {
+      "part": "tal221",
+      "unit": "g",
       "source": "datasheet",
-      "value": 0.72,
-      "note": "22G 标称外径"
+      "value": 500.0,
+      "note": "碱液瓶满瓶约 285 g，超出 wxs 量程"
     },
-    "needle.id_mm": {
-      "part": "pierce-needle",
-      "unit": "mm",
+    "balance.bottle_noise_mg": {
+      "part": "tal221",
+      "unit": "mg",
+      "source": "assumed",
+      "value": 1.0,
+      "note": "原表即标为估计"
+    },
+    "balance.cup_capacity_g": {
+      "part": "wxs",
+      "unit": "g",
       "source": "datasheet",
-      "value": 0.41,
-      "note": "22G 常规壁厚"
+      "value": 220.0,
+      "note": "滴定杯秤，满载约 150 g，余量够"
     },
-    "needle.tip_length_mm": {
-      "part": "pierce-needle",
-      "unit": "mm",
+    "balance.cup_noise_mg": {
+      "part": "wxs",
+      "unit": "mg",
+      "source": "assumed",
+      "value": 0.5,
+      "note": "化学线的仿真假设，待实测"
+    },
+    "balance.cup_readability_mg": {
+      "part": "wxs",
+      "unit": "mg",
       "source": "datasheet",
-      "value": 38.0
+      "value": 0.1
     },
-    "needle.bend_limit_n": {
-      "part": "pierce-needle",
-      "unit": "N",
+    "balance.stir_disturbance_mg": {
+      "part": "wxs",
+      "unit": "mg",
       "source": "assumed",
-      "range": [
-        0.5,
-        2.0
-      ],
-      "note": "侧向力上限，超过即判为弯针"
-    },
-    "needle.fine_id_mm": {
-      "part": "fine-needle",
-      "unit": "mm",
-      "source": "assumed",
-      "value": 0.33
-    },
-    "needle.hang_drop_ul": {
-      "part": "fine-needle",
-      "unit": "µL",
-      "source": "assumed",
-      "range": [
-        0.0,
-        4.0
-      ],
-      "note": "化学线 CH1 的仿真假设"
-    },
-    "vessel.well_id_mm": {
-      "part": "plate-96-sealed",
-      "unit": "mm",
-      "source": "assumed",
-      "value": 5.5,
-      "note": "0.2 mL 孔口内径估计"
-    },
-    "vessel.well_depth_mm": {
-      "part": "plate-96-sealed",
-      "unit": "mm",
-      "source": "assumed",
-      "value": 15.0
-    },
-    "vessel.usable_volume_ul": {
-      "part": "plate-96-sealed",
-      "unit": "µL",
-      "source": "assumed",
-      "range": [
-        5.0,
-        150.0
-      ],
-      "note": "QP1 单孔用 20 µL"
-    },
-    "vessel.dead_volume_ul": {
-      "part": "plate-96-sealed",
-      "unit": "µL",
-      "source": "assumed",
-      "value": 2.0
-    },
-    "vessel.tube_id_mm": {
-      "part": "ep15-septum",
-      "unit": "mm",
-      "source": "assumed",
-      "value": 9.0,
-      "note": "ep15 外径 10.8 为 datasheet，内径为估计"
-    },
-    "pump.stroke_volume_ml": {
-      "part": "syringe20",
-      "unit": "mL",
-      "source": "assumed",
-      "range": [
-        0.01,
-        20.0
-      ],
-      "note": "选型要求，非实测"
-    },
-    "pump.resolution_ul": {
-      "part": "syringe20",
-      "unit": "µL",
-      "source": "assumed",
-      "value": 1.0
-    },
-    "pump.backlash_ul": {
-      "part": "syringe20",
-      "unit": "µL",
-      "source": "assumed",
-      "range": [
-        0.5,
-        3.0
-      ],
-      "note": "换向空程，直接进体积误差"
-    },
-    "pump.pressure_range_kpa": {
-      "part": "syringe20",
-      "unit": "kPa",
-      "source": "assumed",
-      "range": [
-        -80.0,
-        300.0
-      ],
-      "note": "堵针与空吸的判据靠它"
-    },
-    "pump.fine_stroke_ul": {
-      "part": "zeus",
-      "unit": "µL",
-      "source": "datasheet",
-      "range": [
-        1.0,
-        1000.0
-      ],
-      "note": "终点前的细加用现有件"
-    },
-    "coldzone.setpoint_c": {
-      "part": "cold-holder",
-      "unit": "°C",
-      "source": "assumed",
-      "value": 4.0
-    },
-    "coldzone.range_c": {
-      "part": "cold-holder",
-      "unit": "°C",
-      "source": "assumed",
-      "range": [
-        2.0,
-        8.0
-      ]
+      "value": 10.0,
+      "note": "搅拌开启时杯秤的扰动，化学线的假设。正因为它比读数分辨率大两个数量级，称量前才必须停搅"
     },
     "block.ramp_rate_c_per_s": {
       "part": "thermal-block",
@@ -210,6 +72,269 @@
       "source": "assumed",
       "value": 1.0
     },
+    "carrier.mass_g": {
+      "part": "carrier-a",
+      "unit": "g",
+      "source": "assumed",
+      "value": 240.0,
+      "note": "空载体估重，装具与容器另计"
+    },
+    "clarity.resolution_fraction": {
+      "part": "clarity-check",
+      "unit": "1",
+      "source": "assumed",
+      "value": 0.002,
+      "note": "分辨约 0.2% 未溶固体"
+    },
+    "coldzone.range_c": {
+      "part": "cold-holder",
+      "unit": "°C",
+      "source": "assumed",
+      "range": [
+        2.0,
+        8.0
+      ]
+    },
+    "coldzone.setpoint_c": {
+      "part": "cold-holder",
+      "unit": "°C",
+      "source": "assumed",
+      "value": 4.0
+    },
+    "needle-guide.bore_mm": {
+      "part": "needle-guide",
+      "unit": "mm",
+      "source": "derived",
+      "value": 0.8,
+      "note": "导向孔，按 22G 外径 0.72 留 0.08 间隙。间隙越小导向越好，但清洗越难"
+    },
+    "needle.axial_force_limit_n": {
+      "part": "pierce-needle",
+      "unit": "N",
+      "source": "derived",
+      "value": 8.0,
+      "note": "自由长度 12 mm 时临界载荷 39 N，取约 1/5 作为工作上限；超过即停，判为穿不透或针受阻"
+    },
+    "needle.bend_limit_n": {
+      "part": "pierce-needle",
+      "unit": "N",
+      "source": "assumed",
+      "range": [
+        0.5,
+        2.0
+      ],
+      "note": "侧向力上限，超过即判为弯针"
+    },
+    "needle.fine_flow_limit_ml_min": {
+      "part": "fine-needle",
+      "unit": "mL/min",
+      "source": "derived",
+      "value": 138,
+      "note": "按 300 kPa、水、内径 0.33 mm、长 38 mm 的泊肃叶流算。远大于泵的行程速度，所以限流的是泵不是针"
+    },
+    "needle.fine_id_mm": {
+      "part": "fine-needle",
+      "unit": "mm",
+      "source": "assumed",
+      "value": 0.33
+    },
+    "needle.free_length_mm": {
+      "part": "pierce-needle",
+      "unit": "mm",
+      "source": "derived",
+      "value": 12.0,
+      "note": "导向套把针的自由长度限到 12 mm。自由长度 38 mm 时欧拉临界载荷只有 3.9 N，低于穿刺力上限 8 N，会先弯针"
+    },
+    "needle.hang_drop_ul": {
+      "part": "fine-needle",
+      "unit": "µL",
+      "source": "assumed",
+      "range": [
+        0.0,
+        4.0
+      ],
+      "note": "化学线 CH1 的仿真假设"
+    },
+    "needle.id_mm": {
+      "part": "pierce-needle",
+      "unit": "mm",
+      "source": "datasheet",
+      "value": 0.41,
+      "note": "22G 常规壁厚"
+    },
+    "needle.od_mm": {
+      "part": "pierce-needle",
+      "unit": "mm",
+      "source": "datasheet",
+      "value": 0.72,
+      "note": "22G 标称外径"
+    },
+    "needle.tip_length_mm": {
+      "part": "pierce-needle",
+      "unit": "mm",
+      "source": "datasheet",
+      "value": 38.0
+    },
+    "optics.cycle_noise_frac": {
+      "part": "thermal-block",
+      "unit": "比例",
+      "source": "assumed",
+      "range": [
+        0.001,
+        0.005
+      ],
+      "note": "每循环荧光噪声，按平台期读数的比例给。绝对 RFU 在选定读数器前没有意义，所以判据用比例"
+    },
+    "probe.bias_ph": {
+      "part": "ph-probe",
+      "unit": "pH",
+      "source": "assumed",
+      "value": 0.05
+    },
+    "probe.noise_ph": {
+      "part": "ph-probe",
+      "unit": "pH",
+      "source": "assumed",
+      "value": 0.005
+    },
+    "probe.reject_s": {
+      "part": "ph-probe",
+      "unit": "s",
+      "source": "assumed",
+      "value": 30.0,
+      "note": "时间常数超过 30 s 即判电极不可用，与 response_s 同一口径"
+    },
+    "probe.response_s": {
+      "part": "ph-probe",
+      "unit": "s",
+      "source": "assumed",
+      "range": [
+        2.0,
+        6.0
+      ],
+      "note": "一阶时间常数，不是到 95% 的时间。到 95% 约为三倍，即 6–18 s。化学线报的就是时间常数，原先记成到 95% 是我写错了"
+    },
+    "pump.backlash_ul": {
+      "part": "syringe20",
+      "unit": "µL",
+      "source": "assumed",
+      "range": [
+        0.5,
+        3.0
+      ],
+      "note": "换向空程，直接进体积误差"
+    },
+    "pump.compliance_ul_per_kpa": {
+      "part": "syringe20",
+      "unit": "µL/kPa",
+      "source": "derived",
+      "range": [
+        0.05,
+        0.15
+      ],
+      "note": "气腔顺性，按 5–15 µL 死体积除以大气压；管路壁顺性未计入"
+    },
+    "pump.dead_volume_ul": {
+      "part": "pierce-needle",
+      "unit": "µL",
+      "source": "derived",
+      "value": 5.02,
+      "note": "针腔容积，按 22G 内径与 38 mm 长算；接头另计"
+    },
+    "pump.fine_stroke_ul": {
+      "part": "zeus",
+      "unit": "µL",
+      "source": "datasheet",
+      "range": [
+        1.0,
+        1000.0
+      ],
+      "note": "终点前的细加用现有件"
+    },
+    "pump.flow_rate_ml_min": {
+      "part": "syringe20",
+      "unit": "mL/min",
+      "source": "assumed",
+      "range": [
+        0.5,
+        20.0
+      ],
+      "note": "选型要求。取上限时 20 mL 行程需 1 min，进工单用时"
+    },
+    "pump.micro_accuracy_ul": {
+      "part": "micro-dose",
+      "unit": "µL",
+      "source": "assumed",
+      "value": 0.08,
+      "note": "2 µL 点的目标误差，须优于 QP1 的 ±0.15 µL"
+    },
+    "pump.micro_backlash_ul": {
+      "part": "micro-dose",
+      "unit": "µL",
+      "source": "assumed",
+      "value": 0.03,
+      "note": "换向空程，按分辨率的约 1.5 倍给。选型时要求厂家给实测值；它直接进 2 µL 步的误差"
+    },
+    "pump.micro_pressure_kpa": {
+      "part": "micro-dose",
+      "unit": "kPa",
+      "source": "assumed",
+      "range": [
+        -60.0,
+        200.0
+      ],
+      "note": "选型要求。穿刺进样时压力上限比 syringe20 低，因为 25 µL 注射器的活塞面积小"
+    },
+    "pump.micro_range_ul": {
+      "part": "micro-dose",
+      "unit": "µL",
+      "source": "assumed",
+      "range": [
+        0.2,
+        20.0
+      ],
+      "note": "选型要求，非实测"
+    },
+    "pump.micro_resolution_ul": {
+      "part": "micro-dose",
+      "unit": "µL",
+      "source": "derived",
+      "value": 0.02,
+      "note": "25 µL 注射器配细牙丝杠，按 1/1250 行程取整；厂家样本常给到 0.001 µL"
+    },
+    "pump.pressure_range_kpa": {
+      "part": "syringe20",
+      "unit": "kPa",
+      "source": "assumed",
+      "range": [
+        -80.0,
+        300.0
+      ],
+      "note": "堵针与空吸的判据靠它"
+    },
+    "pump.resolution_ul": {
+      "part": "syringe20",
+      "unit": "µL",
+      "source": "assumed",
+      "value": 1.0
+    },
+    "pump.stroke_volume_ml": {
+      "part": "syringe20",
+      "unit": "mL",
+      "source": "assumed",
+      "range": [
+        0.01,
+        20.0
+      ],
+      "note": "选型要求，非实测"
+    },
+    "rinse.carryover_fraction": {
+      "part": "rinse-station",
+      "unit": "1",
+      "source": "assumed",
+      "value": 0.0001,
+      "note": "清洗后残留比例上限"
+    },
     "rinse.cycles": {
       "part": "rinse-station",
       "unit": "次",
@@ -222,12 +347,56 @@
       "source": "assumed",
       "value": 2.0
     },
-    "rinse.carryover_fraction": {
-      "part": "rinse-station",
-      "unit": "1",
+    "seat.capture_mm": {
+      "part": "carrier-seat",
+      "unit": "mm",
+      "source": "derived",
+      "value": 0.1,
+      "note": "只靠重力时的捕获范围，仿真扫描得到，且有方向性：锥窝朝向一侧能回正 0.8 mm，反向只有 0.1 mm"
+    },
+    "seat.dither_force_n": {
+      "part": "carrier-seat",
+      "unit": "N",
+      "source": "derived",
+      "value": 0.6,
+      "note": "落座后横向抖动的力幅，约为载体重量的 1/4。0.3 N 只能回正 0.4 mm，0.6 N 可回正 0.8 mm，1.0 N 反而会把载体推出"
+    },
+    "seat.dither_hz": {
+      "part": "carrier-seat",
+      "unit": "Hz",
+      "source": "derived",
+      "value": 30.0,
+      "note": "抖动频率，配 0.3 s 时长。作用是解开静摩擦，让 45° 斜面把载体拉到底"
+    },
+    "seat.flat_offset_mm": {
+      "part": "carrier-seat",
+      "unit": "mm",
+      "source": "derived",
+      "value": 35.0,
+      "note": "平面点的 y。与锥窝-V 槽那条边分列重心两侧，重心才落在支承三角形内"
+    },
+    "seat.friction_steel": {
+      "part": "carrier-seat",
+      "unit": "比例",
       "source": "assumed",
-      "value": 0.0001,
-      "note": "清洗后残留比例上限"
+      "value": 0.15,
+      "note": "淬硬钢对钢、干燥洁净的滑动摩擦系数，常见区间 0.1–0.2。三点座能不能自动归位由它决定：45° 的斜面给出约 1/3 重量的回正力，另两点的摩擦阻力约为 μ×2/3 重量，所以 μ 必须小于 0.5"
+    },
+    "seat.insert_force_n": {
+      "part": "carrier-seat",
+      "unit": "N",
+      "source": "assumed",
+      "range": [
+        1.0,
+        6.0
+      ]
+    },
+    "seat.pair_offset_mm": {
+      "part": "carrier-seat",
+      "unit": "mm",
+      "source": "derived",
+      "value": -25.0,
+      "note": "锥窝与 V 槽的 y。原先把两点放在 y=0、平面放在 y=40，重心正好落在三角形的边上，仿真里载体就绕这条边翻了 6.5°"
     },
     "seat.pin_clearance_mm": {
       "part": "carrier-seat",
@@ -242,77 +411,55 @@
       "value": 0.02,
       "note": "三点座的重复落座偏差目标"
     },
-    "seat.insert_force_n": {
+    "seat.span_mm": {
       "part": "carrier-seat",
+      "unit": "mm",
+      "source": "derived",
+      "value": 96.0,
+      "note": "锥窝到 V 槽的间距，取 96 与 96 孔板的长向柱距一致，便于装具换位"
+    },
+    "septum.leak_gross_limit_kpa_per_s": {
+      "part": "septum-film",
+      "unit": "kPa/s",
+      "source": "derived",
+      "value": 0.02,
+      "note": "只用于抓粗漏。0.1 µL/h 的蒸发预算折算压降约 0.0016 kPa/s，低于常规压力计噪声，蒸发必须另用 1 h 失重法核"
+    },
+    "septum.leak_limit_ul_per_h": {
+      "part": "septum-film",
+      "unit": "µL/h",
+      "source": "assumed",
+      "value": 0.1,
+      "note": "60 °C 下每孔蒸发与渗漏预算"
+    },
+    "septum.puncture_force_n": {
+      "part": "septum-film",
       "unit": "N",
       "source": "assumed",
       "range": [
-        1.0,
-        6.0
-      ]
+        2.0,
+        8.0
+      ],
+      "note": "22G 钝头穿弹性体的估计，穿刺力实验后替换"
     },
-    "balance.cup_capacity_g": {
-      "part": "wxs",
-      "unit": "g",
-      "source": "datasheet",
-      "value": 220.0,
-      "note": "滴定杯秤，满载约 150 g，余量够"
-    },
-    "balance.cup_readability_mg": {
-      "part": "wxs",
-      "unit": "mg",
-      "source": "datasheet",
-      "value": 0.1
-    },
-    "balance.cup_noise_mg": {
-      "part": "wxs",
-      "unit": "mg",
-      "source": "assumed",
-      "value": 0.5,
-      "note": "化学线的仿真假设，待实测"
-    },
-    "balance.bottle_capacity_g": {
-      "part": "tal221",
-      "unit": "g",
-      "source": "datasheet",
-      "value": 500.0,
-      "note": "碱液瓶满瓶约 285 g，超出 wxs 量程"
-    },
-    "balance.bottle_noise_mg": {
-      "part": "tal221",
-      "unit": "mg",
-      "source": "assumed",
-      "value": 1.0,
-      "note": "原表即标为估计"
-    },
-    "probe.response_s": {
-      "part": "ph-probe",
-      "unit": "s",
+    "septum.punctures_allowed": {
+      "part": "septum-film",
+      "unit": "次",
       "source": "assumed",
       "range": [
-        2.0,
-        6.0
+        1,
+        3
       ],
-      "note": "到 95% 的时间"
+      "note": "上限验证前按 1 次用，按 3 次设计"
     },
-    "probe.reject_s": {
-      "part": "ph-probe",
-      "unit": "s",
+    "septum.thickness_mm": {
+      "part": "septum-film",
+      "unit": "mm",
       "source": "assumed",
-      "value": 30.0,
-      "note": "超过即判电极不可用"
-    },
-    "probe.noise_ph": {
-      "part": "ph-probe",
-      "unit": "pH",
-      "source": "assumed",
-      "value": 0.005
-    },
-    "probe.bias_ph": {
-      "part": "ph-probe",
-      "unit": "pH",
-      "source": "assumed",
-      "value": 0.05
+      "range": [
+        0.2,
+        0.4
+      ]
     },
     "stirrer.mix_time_constant_s": {
       "part": "stirrer",
@@ -333,12 +480,41 @@
       ],
       "note": "停搅到读数稳定的等待"
     },
-    "clarity.resolution_fraction": {
-      "part": "clarity-check",
-      "unit": "1",
+    "vessel.dead_volume_ul": {
+      "part": "plate-96-sealed",
+      "unit": "µL",
       "source": "assumed",
-      "value": 0.002,
-      "note": "分辨约 0.2% 未溶固体"
+      "value": 2.0
+    },
+    "vessel.tube_id_mm": {
+      "part": "ep15-septum",
+      "unit": "mm",
+      "source": "assumed",
+      "value": 9.0,
+      "note": "ep15 外径 10.8 为 datasheet，内径为估计"
+    },
+    "vessel.usable_volume_ul": {
+      "part": "plate-96-sealed",
+      "unit": "µL",
+      "source": "assumed",
+      "range": [
+        5.0,
+        150.0
+      ],
+      "note": "QP1 单孔用 20 µL"
+    },
+    "vessel.well_depth_mm": {
+      "part": "plate-96-sealed",
+      "unit": "mm",
+      "source": "assumed",
+      "value": 15.0
+    },
+    "vessel.well_id_mm": {
+      "part": "plate-96-sealed",
+      "unit": "mm",
+      "source": "assumed",
+      "value": 5.5,
+      "note": "0.2 mL 孔口内径估计"
     }
   }
 }

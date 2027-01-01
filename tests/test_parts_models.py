@@ -1,0 +1,91 @@
+"""The part models read the library, and the library decides what they do."""
+
+import json
+from pathlib import Path
+
+import pytest
+
+mj = pytest.importorskip("mujoco")
+
+from experiments.parts.v1.seat import CENTRE, Seat, heights  # noqa: E402
+from experiments.parts.v1.septum import Puncture  # noqa: E402
+from experiments.parts.v1.spec import Spec  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+@pytest.fixture
+def spec():
+    return Spec()
+
+
+def test_every_value_comes_from_the_library(spec):
+    with pytest.raises(KeyError):
+        spec.get("seat.invented_mm")
+    spec.get("seat.span_mm")
+    assert spec.used == {"seat.span_mm": "derived"}
+
+
+def test_sources_are_reported_so_a_result_can_say_what_it_rests_on(spec):
+    Seat(spec).points()
+    Puncture(spec).push()
+    kinds = spec.provenance()
+    assert set(kinds) <= {"measured", "datasheet", "derived", "assumed"}
+    assert "septum.puncture_force_n" in spec.assumed()
+
+
+def test_the_seat_has_six_contact_points_not_five(spec):
+    """Two vees and a flat would be five, leaving one freedom. Cone plus vee plus flat is six."""
+    model = Seat(spec).model()
+    names = {mj.mj_id2name(model, mj.mjtObj.mjOBJ_GEOM, i) for i in range(model.ngeom)}
+    assert {"socket0", "socket1", "socket2", "rod-1", "rod1", "flat"} <= names
+
+
+def test_all_three_features_hold_the_carrier_at_one_height():
+    h = heights()
+    assert h["socket_z"] == pytest.approx(h["rod_z"])
+    assert h["flat_z"] < CENTRE
+
+
+def test_the_carrier_settles_in_the_same_place_every_time(spec):
+    out = Seat(spec, lift=0.5, shift=0.3, yaw=0.3).repeatability(seeds=range(701, 705))
+    assert out["seated"] == 4
+    assert out["spread_mm"]["y"] < 0.02
+    assert out["tilt_max_deg"] < 0.5
+
+
+def test_gravity_alone_does_not_pull_the_carrier_home(spec):
+    """Recorded because it is a requirement on the placing skill, not a passing grade."""
+    out = Seat(spec, lift=0.5).capture(offsets=(0.1, 0.4))
+    assert out["capture_mm"] <= 0.4
+
+
+def test_a_sideways_dither_pulls_it_home_from_further_out(spec):
+    seat = Seat(spec, lift=0.5)
+    assert abs(seat.dither(-0.8, force_n=0.6)["after_mm"]) < 0.01
+    assert abs(seat.dither(-0.8, force_n=0.0)["after_mm"]) > 0.1
+
+
+def test_the_needle_goes_through_at_the_puncture_force(spec):
+    run = Puncture(spec).push()
+    assert run["outcome"] == "through"
+    assert run["peak_force_n"] == pytest.approx(run["puncture_force_n"], abs=0.2)
+
+
+def test_a_needle_that_would_buckle_stops_before_it_is_through(spec):
+    run = Puncture(spec).push(force_limit=3.0)
+    assert run["outcome"] == "stopped"
+    assert run["peak_force_n"] <= 3.2
+
+
+def test_the_seal_is_marked_untrusted_past_its_allowed_punctures(spec):
+    out = Puncture(spec).series()
+    assert [r["sealed"] for r in out["runs"]][: out["allowed"]] == [True] * out["allowed"]
+    assert out["runs"][-1]["sealed"] is False
+
+
+def test_the_needle_guide_keeps_the_axial_limit_below_buckling(spec):
+    """38 mm of free needle buckles at about 3.9 N, under the 8 N upper puncture force."""
+    values = json.loads((ROOT / "library/parts/lab-v1-sim.json").read_text())["parameters"]
+    assert values["needle.free_length_mm"]["value"] == 12.0
+    assert spec.get("needle.axial_force_limit_n") >= spec.get("septum.puncture_force_n", pick="high")
