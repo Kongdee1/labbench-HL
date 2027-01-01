@@ -1,5 +1,7 @@
 # LabBench-HL 实验与回放索引
 
+[PCR01 v5 夹爪强度与反馈延迟](pcr/v5/index.html)可切换两种截面和两版模型，逐轮查看接触、横向位移和停机位置。[结论与复测](pcr/v5/README.md) · [冻结结果](pcr/v5/validation/report.json)
+
 [PCR01 v4 锁止与夹爪变形](pcr/v4/index.html)可切换 v3、原圆头、背筋，查看扣边承力、缺件拦截及卸载复位。[同单报告](pcr/v4/README.md) · [测试记录](pcr/v4/validation/report.json)
 
 [PCR01 v3 满架与多用途夹爪](pcr/v3/index.html)可逐帧检查管套进退、固定凸起撬盖、按键和提环。[测试报告](pcr/v3/README.md) · [与 v2 同单对比](pcr/v3/validation/comparison.csv) · [载荷与故障](pcr/v3/validation/probes.csv)

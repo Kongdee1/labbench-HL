@@ -2,6 +2,8 @@
 
 截至 2026-12-31，首版收录 18 项零件与耗材、18 项器械与结构参考。**36 项均为暂用，未确认采购型号、接口或装配方案。** 这里统一编号、单位、来源和模型入口。实际采用哪一件，要和具体安装结构一起确认。
 
+[PCR01 v5 暂用装配](assemblies/pcr-v5.json)记录 H05 背筋与 H04 圆头的材料假设、五项尺寸偏差和反馈时钟。[36 项零件](parts/pcr-v5.csv) · [碰撞体编号](models/pcr-v5/mapping.csv) · [9 个概念实体](../experiments/pcr/v5/README.md#cad) · [冲突与待核](review-pcr-v5.json)
+
 [PCR01 v4 暂用装配](assemblies/pcr-v4.json)另列[本工位的 36 项标准件、外购件、自定义件、替身和工装](parts/pcr-v4.csv)。H04 和 H05 为互斥方案。[碰撞体编号](models/pcr-v4/mapping.csv) · [9 个概念实体](../experiments/pcr/v4/README.md#cad) · [四项冲突和三项待核](review-pcr-v4.json)
 
 [PCR01 v3 暂用夹爪与满架](assemblies/pcr-v3.json)登记联动双指、固定凸起、两类架和留轨管套。[四项冲突和两项待核](review-pcr-v3.json) · [截面与载荷复核](../experiments/pcr/v3/README.md#rib)
