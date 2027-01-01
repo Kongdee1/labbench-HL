@@ -2,6 +2,8 @@
 
 截至 2026-12-31，首版收录 18 项零件与耗材、18 项器械与结构参考。**36 项均为暂用，未确认采购型号、接口或装配方案。** 这里统一编号、单位、来源和模型入口。实际采用哪一件，要和具体安装结构一起确认。
 
+[MO4 暂用装配](assemblies/mobile-v4.json)记录三车、四个站口和双座位置。[七项冲突与待核事项](review-mobile-v4.json)包括梁高、开口、负向横移、窄间距、偏载、撤离和导向搭接。参见[整室静态极限检查](../experiments/mobile_order/v4/index.html#survey)。
+
 自组龙门可查[四根模组和配件询价表](assemblies/diy-v1.md)、[布置 B](../experiments/p0/diy/layout.step)和[公开仿真结果](../experiments/p0/diy/README.md)。
 
 新开发优先查 [bench-v1 共用部件和适用工位](assemblies/bench-v1.md)。[换件复测](../experiments/standard_parts/v1/README.md)保留原时限和失败记录。

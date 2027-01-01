@@ -1,6 +1,6 @@
 # LabBench-HL 任务进度与路线图 · 九个工作站分项通过公开仿真
 
-2027-01-01，[MO3](../experiments/mobile_order/v3/README.md)完成三车共用通道和跨单耗材验证。[H3](../experiments/device_handoff/v3/README.md)复查备用位与故障改派。[MO3.1](../experiments/mobile_order/v3_1/README.md)保留 C3。下一步将车道和仪器接入同一时钟，检查展开机械臂时的相邻车辆间距。
+2027-01-01，[MO3](../experiments/mobile_order/v3/README.md)完成三车共用通道和跨单耗材验证。[H3](../experiments/device_handoff/v3/README.md)复查备用位与故障改派。[MO3.1](../experiments/mobile_order/v3_1/README.md)保留 C3。[MO4 共享时钟](../experiments/mobile_order/v4/README.md)覆盖三臂展开、整盒换手和故障车撤离。下一步复核滑套搭接和失驱救援。
 
 2027-01-01，[H1 数字色标整单](../experiments/device_handoff/v1/README.md)已通过 192 张常规仿真单和 384 张挑战单的预登记检查。[H2](../experiments/device_handoff/v2/README.md)已在两、三、四路并发下复查争用同一读数台的行为。[模拟设备能力表](integration/mobile/H1.md)列出了已接入的信号和仍缺少的实机证据。
 

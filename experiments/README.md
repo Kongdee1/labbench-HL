@@ -1,5 +1,7 @@
 # LabBench-HL 实验与回放索引
 
+[MO4 整室联调](mobile_order/v4/index.html)在一个 2 ms 时钟内驱动三车、三臂和主备读数位。[试验报告](mobile_order/v4/README.md)分开列出 60 组 MO3 路线、544 批 H3 工单和 24 组整盒交接。[预登记](mobile_order/v4/PROTOCOL.md) · [逐组记录](mobile_order/v4/validation/comparisons.csv)
+
 [MO3 三车三维回放](mobile_order/v3/index.html)对比逐车放行与按扫掠空间放行。[接触与耗材](mobile_order/v3/README.md)列出临时停车、持续阻塞和跨单换盒结果。[H3 备用位](device_handoff/v3/README.md)核对 115 张原受阻单。[MO3.1 体积复核](mobile_order/v3_1/README.md)保留 C3。
 
 [MO2 三维移动工作台](mobile_order/v2/index.html)接入腕部 RGB 图像、连续接触、设备重启、取退枪头和数字体积学习。[整室报告](mobile_order/v2/README.md)保留体积回退结果。[H2 共享仪器](device_handoff/v2/README.md)与 H1 逐单比较，可[按批次回放争用与阻塞](mobile_order/v2/index.html#queue)。

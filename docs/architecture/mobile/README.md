@@ -1,6 +1,8 @@
 # 全自动化实验室整体设计 v1 · 一台移动工作台怎样连接多柜、多台与仪器
 
-2027-01-01，[三车共用通道](../../../experiments/mobile_order/v3/index.html)已验证收臂运输和持续阻塞停车。[单车复测](../../../experiments/mobile_order/v3/README.md#stock)增加跨单耗材核对。[H3 备用位](../../../experiments/device_handoff/v3/README.md)逐单记录隔离与改派。三项仍按独立时钟验证。
+2027-01-01，[MO4 整室联调](../../../experiments/mobile_order/v4/index.html)已把三车运输、伸臂交接、设备占用和撤离接到同一时钟。6 组有撤离许可且确认清场的任务均恢复，缺任一证据时后车未接管。[配对报告](../../../experiments/mobile_order/v4/README.md)和[结构冲突](../../../library/review-mobile-v4.json)列出了适用边界。
+
+2027-01-01，[三车共用通道](../../../experiments/mobile_order/v3/index.html)已验证收臂运输和持续阻塞停车。[单车复测](../../../experiments/mobile_order/v3/README.md#stock)增加跨单耗材核对。[H3 备用位](../../../experiments/device_handoff/v3/README.md)逐单记录隔离与改派。这些早期记录按独立时钟验证，保留作对照。
 
 2027-01-01 验证更新。[MO2 三维仿真](../../../experiments/mobile_order/v2/index.html)已在统一库存窗口、操作台和读数站间完成连续接触往返。[腕部原帧](../../../experiments/mobile_order/v2/index.html#camera)可逐条查看。[H2 共享仪器](../../../experiments/device_handoff/v2/README.md)另验多工单争用与断联。
 

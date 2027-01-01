@@ -1,6 +1,6 @@
 # LabBench-HL 待办清单与验收条件
 
-2027-01-01 · [整室规划](docs/architecture/mobile/README.md)已完成单车跨站和三车收臂运输的分项仿真。下一步验证共用通道时的站口占用、设备故障与交权。仅安排设计、仿真和资料评审。
+2027-01-01 · [整室规划](docs/architecture/mobile/README.md)已完成[三车、三臂和主备读数位联调](experiments/mobile_order/v4/README.md)。下一步核对伸臂导向、满盒偏载和无法自行撤离的故障车。仅安排设计、仿真和资料评审。
 
 [任务成绩与适用范围](docs/ROADMAP.md#scores) · [归档规则](docs/README.md#filing) · [首批交付](#first) · [STD-01](#standards) · [当前工作](#now) · [基础动作之后](#operations) · [多层实验室](#architecture) · [联调顺序](#next) · [已完成](#done) · [依据](#sources) · [返回场景](README.md#watch)
 
@@ -17,7 +17,10 @@
 - [x] [H1 八区色标工单](experiments/device_handoff/v1/README.md)串联从取件到归还入账的 91 个编号，另测 6 个隔离与恢复编号。192 张常规单、384 张挑战单均符合预期。
 - [x] [H2 共享读数台](experiments/device_handoff/v2/README.md)完成两、三、四路并发和断联验证。[MO2 移动工作台](experiments/mobile_order/v2/README.md)已接入腕部渲染、连续抓放、换头、耗材和独立校准后的体积搜索。
 - [x] [H3 备用位对照](experiments/device_handoff/v3/README.md)已逐项核对 115 张受阻单的去向。[MO3 三车对照](experiments/mobile_order/v3/README.md)验证 60 对运输场景、18 套耗材和 1,024 组体积输入。[MO3.1](experiments/mobile_order/v3_1/README.md)另用 4,096 组输入确认保留 C3。
-- [ ] 集成负责人让车道、停靠和读数位共用仿真时钟。先测一个备用位，检查故障车隔离、已确认清障后恢复排队、收臂与展开时的相邻车间距。不得自动迁移已启动动作。计量负责人在独立开发组评估响应与松弛信号能否预测残余误差。
+- [x] [MO4 共享时钟](experiments/mobile_order/v4/index.html)完成三车运输、伸臂抓放、整盒换手和主备仪器联调。628 组通过预登记检查，停机与未入场工单单列。[逐单结果](experiments/mobile_order/v4/validation/orders.csv)
+- [ ] 机械负责人在下一轮增加真实滑套和导向，先处理[纵向相差 57 mm、开口和立柱冲突](library/review-mobile-v4.json)。复用 MO4 同单，另测满盒偏载、开口公差和撤离途中失驱，报告碰撞、滑移、隔离和工单去向。
+- [ ] 集成负责人验证不可移动故障车的救援与交权。缺少救援、清场或物件证据时不得继续，已启动动作不得迁移。
+- [ ] 计量负责人在独立开发组评估响应与松弛信号能否预测残余误差。
 - [ ] 计量负责人另取开发样本改变参考噪声和通道相对漂移，复核[四张修正后误差上升的记录](experiments/device_handoff/v1/index.html#compare)。
 - [ ] 计量负责人按[分档回退记录](experiments/capabilities/v3/README.md#volume)另设开发组，优先检查常规 150 µL、滞留翻倍 350 和 420 µL、负漂移。导航负责人从[逐次明细](experiments/capabilities/v3/paired.csv)复核 9 段偏差上升的停靠。集成负责人用独立故障类型复测连续交接、并发和断联重启。
 - [ ] [机构复核](experiments/capabilities/v2/README.md#contact)保留 P0 原定位及 12 次换用配准程序后的拒绝。机构负责人需核对轻载盖与 P1 力通道，保留 6 N 冲突，在真实载荷范围内复测三车侧推。
