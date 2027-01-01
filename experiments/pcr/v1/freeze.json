@@ -1,0 +1,62 @@
+{
+  "source": "0fd491ac098be64a4df2f129cd499b0059f47ed1",
+  "files": {
+    "experiments/pcr/v1/__init__.py": "88973849263a3cc3af711c8ad7bfab742f86893892ce4deb262c33a1fcdac41b",
+    "experiments/pcr/v1/audit.py": "5e410296835342c5a415e19bd94e6f73262abef20779aab4cceab214ad24d95a",
+    "experiments/pcr/v1/ledger.py": "417465505b4c731f35a56ebb36beb6f5f52f072ac4ab64a3a08925f01c20cd05",
+    "experiments/pcr/v1/optics.py": "18ef8cc4f60c6f2c9c251249cab99606c415c7d137a03a61e69496324711d65a",
+    "experiments/pcr/v1/study.py": "6525d5cb8a1c8d3adfe5fd687031e0c0fe14b9a8ea6d4d95b8267c88da4c9dbf",
+    "experiments/pcr/v1/trial.py": "836ac9e67087f3bc28a55046389fe0ed3731557d05e75d07db2660d2729aba67",
+    "library/assemblies/pcr-v1.json": "5138a9b37326a57ebda926b8f12acc5b7f505126ea817ffbbb4fda9c390aa125",
+    "experiments/pcr/v1/guide34.csv": "3d57310f8c720aab2346fa81ecf87237a1762f8e498132b3101ac1fe87a05808",
+    "experiments/pcr/v1/PROTOCOL.md": "562191526017c160b8c91c243e975a3ae0c4e9832d50274fc50dc1fc036378a9",
+    "experiments/mobile_order/v4/freeze.json": "650ad788e5a4b4d8da0d1c33efde716a627e19b0d86617704f90b8c4a5ebc482",
+    "experiments/mobile_order/v4/validation/start.json": "fc7b6672fb7f53dc8c9c63a9f2d5333bf860c4c8a19d2f34ffb44562315bf16e",
+    "tests/test_pcr01.py": "4f7ba916e95588b7eb44fe4a1a768938855d141bdf9e4e95b7b001c027cce1f8",
+    "scripts/pcr01_reference.py": "94eeb54e85ee4566a3b184b5f1b9e3ae5bed72e1d959991a0a3ed9d4ed677626"
+  },
+  "policy": "2d3a138c34368d7b7b16d2f754166b0a60618882113988e9ab947fe2c3ffc64e",
+  "development": {
+    "phase": "development",
+    "source": "debb9b1eaa9ecf25de3484c7b8fcbbf33b4c889f",
+    "policy": "2d3a138c34368d7b7b16d2f754166b0a60618882113988e9ab947fe2c3ffc64e",
+    "seed": 91700,
+    "count": 1,
+    "dt_s": 0.002,
+    "max_steps": 200000,
+    "python": "3.13.5",
+    "numpy": "2.6.0",
+    "mujoco": "3.17.0",
+    "files": {
+      "normal.npz": "ee8d9edc85ef3d4f0d40b74df3d82a25b9bd5e518977fa94a715052a75b12c57",
+      "gel-91700-normal.png": "5a08e318b430b969a8e965173850831ed1ca525a6b87dd8bed01c8768ecd1948",
+      "restart.npz": "d97e4b80e07bb3e35601ea8abdc57ea53d0c4d85977ee294a3fa34641d963bf4",
+      "gel-91700-restart.png": "5a08e318b430b969a8e965173850831ed1ca525a6b87dd8bed01c8768ecd1948",
+      "cold.npz": "0f41081858cc9cd0cf9f2e6432ab4418d9a42f7563e44f1f6c21def14337423f",
+      "wrong_stock.npz": "3a2b04b187b371656d3c1d64783d5e6533692d55f0bfdad2839e1077b5e9123a",
+      "missing_tip.npz": "df14ae1f6f7856028625437ab83e4657e48ace7976744c51bf78a255e159b64b",
+      "wrong_tube.npz": "4fe9be5e22d856eaf675077918aef0bd2b2559b4f78d5bed41701507ef577629",
+      "lid.npz": "64f4746ac0b7cabac148ba6b78f054e80511947ea576a37b56219842587ac21a",
+      "no_permit.npz": "2401f3189208619f502bbe4f37b4230a8d9ce6ab08c7a150fd99bd0a7534a412",
+      "swap_lane.npz": "c1a5cdc4a65891efe1966d9db0a56026704558753a83818330e5f8c05c75bc7a",
+      "weak_control.npz": "bb4cb9d9ed6832c870e49491d4a1a6ec64c33d4fc98f4965f7abbf7a4ca1f2b9",
+      "gel-91700-weak_control.png": "d6845163f3bc64acd8cef0182a1ad861fd7f3c85463cbf6666d013342100be7d",
+      "wrong_ack.npz": "ee8d9edc85ef3d4f0d40b74df3d82a25b9bd5e518977fa94a715052a75b12c57",
+      "gel-91700-wrong_ack.png": "5a08e318b430b969a8e965173850831ed1ca525a6b87dd8bed01c8768ecd1948",
+      "trials.jsonl.gz": "e13072f663f7a6e370ef603c303dccb532e4cfa64358973b97c7c1abe60e0679",
+      "summary.csv": "83795f4ae93a9cfe4005703c8843873367c2f98a6e842531c092b28f2b075a72",
+      "transfers.csv": "1f02c3ca5d2b48e2832abf239b885a592db376df2203e25bb0f92d9076e6277a"
+    },
+    "summary": {
+      "trials": 11,
+      "failed": 0,
+      "closed": 2,
+      "held": 9,
+      "steps": 806224,
+      "moves": 67,
+      "min_mm": 460.0,
+      "max_mm": 0.00019,
+      "wrist_reads": 41
+    }
+  }
+}
