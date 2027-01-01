@@ -10,6 +10,7 @@ from pathlib import Path
 from experiments.chemistry.ch1.adaptive import HeuristicV2, steepest, titrate
 from experiments.chemistry.ch1.baseline import Stop, dissolve
 from experiments.chemistry.ch1.careful import MIX_S
+from experiments.chemistry.ch1.handling import feed_powder, rinse_probe
 from experiments.chemistry.ch1.quick import quick_step_test, zoned_settle
 from experiments.chemistry.ch1.unknown import Seek, excess_ratio, resolved_endpoint, sharp_blank
 from policies.capabilities_v1.core import ok, require
@@ -22,8 +23,9 @@ CONTRADICTIONS = {
     "mass_mismatch", "curve_too_short", "endpoint_too_coarse", "endpoint_not_bracketed",
     "curve_contradicts_model", "probe_step_failed",
 }
-POLICIES = ("adaptive", "baseline", "careful", "quick", "unknown")
+POLICIES = ("adaptive", "baseline", "careful", "handling", "quick", "unknown")
 RANGE_LIMIT, CONTROL_LIMIT, WEIGH_LIMIT_MG, PROBE_LIMIT = 0.01, 0.01, 1.5, 0.2
+RINSE_CLEAN = 4e-4  # 相对缓冲液本身的电导
 EXCESS_LIMIT = 2.0  # 开发起点上正常样品最高 1.62，含 20% 极弱酸最低 2.6
 UNKNOWN_MAX_G = 12.0  # 0.1 mol/L 的 10 mL 样品约需 10 g
 
@@ -104,9 +106,23 @@ def chem18(blank_g, bottle_loss_g, cup_gain_g):
     return ok(blank_g)
 
 
-ACTIONS = {"CHEM01": chem01, "CHEM02": chem02, "CHEM03": chem03}
+def chem04(mass_mg, target_mg, tolerance_mg):
+    """给料停在目标范围内。"""
+    require(abs(mass_mg - target_mg) <= tolerance_mg, "solid-out-of-range")
+    return ok(mass_mg)
+
+
+def chem19(readings, limit):
+    """独立判分：最后一次冲洗水已干净，且比前一次明显更低。"""
+    require(len(readings) >= 2, "too-few-rinses")
+    require(readings[-1] <= limit and readings[-1] <= 0.5 * readings[-2] + 1e-4, "probe-not-clean")
+    return ok(readings[-1], rinses=len(readings))
+
+
+ACTIONS = {"CHEM01": chem01, "CHEM02": chem02, "CHEM03": chem03, "CHEM04": chem04}
 JUDGES = {"CHEM11": chem11, "CHEM12": chem12, "CHEM13": chem13, "CHEM14": chem14, "CHEM15": chem15,
-          "CHEM16": chem16, "CHEM17": chem17, "CHEM18": chem18}
+          "CHEM16": chem16, "CHEM17": chem17, "CHEM18": chem18,
+          "CHEM19": chem19}
 
 
 def titration_channel():
@@ -144,8 +160,50 @@ check_probe = Skill(
     evidence=("response_s",),
     actions=("CHEM01",),
     limits={"响应时间上限_s": 30.0},
-    gaps=("电极清洗与带液未仿真。",),
     run=_check_probe,
+)
+
+
+def _clean(bench, channel, p):
+    readings = _attempt(lambda: rinse_probe(bench.rinse(p["vessel"]), RINSE_CLEAN))
+    channel.step("CHEM19", {"readings": readings, "limit": RINSE_CLEAN}, judge=True)
+    bench.mark_clean(p["vessel"])
+    return len(readings), {"readings": readings}
+
+
+clean_probe = Skill(
+    name="clean_probe",
+    summary="测完缓冲液后逐次浸洗电极，直到冲洗水干净。",
+    params=(Param("vessel", str),),
+    requires=("vessel-known", "probe-checked"),
+    ensures=("带进样品杯的缓冲液可忽略",),
+    evidence=("readings",),
+    actions=("CHEM19",),
+    limits={"冲洗水相对电导上限": RINSE_CLEAN, "最多浸洗次数": 8},
+    gaps=("冲洗水电导探头不在器件库里，带液量是假设值。",),
+    run=_clean,
+)
+
+
+def _dose_solid(bench, channel, p):
+    mass, trace = _attempt(lambda: feed_powder(bench.feeder(p["vessel"]), p["target_mg"], p["tolerance_mg"]))
+    channel.step("CHEM04", {"mass_mg": mass, "target_mg": p["target_mg"], "tolerance_mg": p["tolerance_mg"]})
+    bench.load_solid(p["vessel"])
+    return mass, {"mass_mg": mass, "pulses": trace}
+
+
+dose_solid = Skill(
+    name="dose_solid",
+    summary="边称边给固体，从少到多逼近目标，过量或断料就停。",
+    params=(Param("vessel", str), Param("target_mg", float, "mg", 200.0, 2000.0),
+            Param("tolerance_mg", float, "mg", 5.0, 50.0)),
+    requires=("vessel-known", "solid-vessel", "solid-empty"),
+    ensures=("固体质量在目标范围内",),
+    evidence=("mass_mg", "pulses"),
+    actions=("CHEM04",),
+    limits={"单次给料_s": [0.05, 20.0], "最多给料次数": 40},
+    gaps=("振动给料器不在器件库里，流量、结块和秤滞后都是假设值。",),
+    run=_dose_solid,
 )
 
 
@@ -161,7 +219,7 @@ weigh_solid = Skill(
     summary="称取基准物，由第二台天平复核。",
     params=(Param("vessel", str), Param("target_mg", float, "mg", 200.0, 2000.0),
             Param("tolerance_mg", float, "mg", 0.1, 50.0)),
-    requires=("vessel-known", "solid-vessel"),
+    requires=("vessel-known", "solid-vessel", "solid-loaded"),
     ensures=("两台天平一致", "质量在目标范围内"),
     evidence=("first_mg", "second_mg"),
     actions=("CHEM11",),
@@ -204,6 +262,7 @@ def still(settle):
 def _blank(bench, channel, p):
     settle = zoned_settle(max(4.0, 0.5 * (p["response_s"] + MIX_S)), 0.03, fine=0.03)
     settle = still(settle)
+    bench.start(p["vessel"])
     grams, doses = _attempt(lambda: sharp_blank(bench.cup(p["vessel"]), settle))
     cup = bench.cup(p["vessel"])
     last = {**cup.observe(), **cup.weigh()}
@@ -216,7 +275,7 @@ measure_blank = Skill(
     name="measure_blank",
     summary="测出纯水本身消耗的碱液量，供后续扣除。",
     params=(Param("vessel", str), Param("response_s", float, "s", 0.1, 30.0)),
-    requires=("vessel-known", "base-valid", "water-vessel"),
+    requires=("vessel-known", "base-valid", "water-vessel", "probe-clean"),
     ensures=("空白消耗量已知",),
     evidence=("blank_g", "doses", "bottle_loss_g", "cup_gain_g"),
     actions=("CHEM18",),
@@ -230,6 +289,7 @@ def _dose(bench, channel, p):
     settle = zoned_settle(max(4.0, 0.5 * (p["response_s"] + MIX_S)), 0.03)
     settle = still(settle)
     known = "expected_ml" in p
+    bench.start(p["vessel"])
     bench.mark_dosed(p["vessel"])  # 一旦开始就不能在同一杯重来
 
     def endpoint(points):
@@ -257,7 +317,7 @@ dose_to_endpoint = Skill(
     summary="按 pH 读数逐次决定加液量，直到越过终点。不给预计用量就从零摸索。",
     params=(Param("vessel", str), Param("response_s", float, "s", 0.1, 30.0),
             Param("expected_ml", float, "mL", 1.0, 30.0, required=False)),
-    requires=("vessel-known", "base-valid", "not-yet-dosed"),
+    requires=("vessel-known", "base-valid", "not-yet-dosed", "probe-clean"),
     ensures=("终点由曲线确定", "每次加液两台秤一致", "读数稳定后才加下一次"),
     evidence=("curve", "doses", "excess_ratio", "bottle_loss_g", "cup_gain_g"),
     actions=("CHEM03", "CHEM17"),
@@ -305,7 +365,7 @@ bind_vessel = Skill(
 )
 
 TITRATION_SKILLS = {s.name: s for s in (
-    bind_vessel, weigh_solid, check_probe, dissolve_to_clear, measure_blank,
+    bind_vessel, dose_solid, weigh_solid, check_probe, clean_probe, dissolve_to_clear, measure_blank,
     dose_to_endpoint, verify_probe)}
 
 

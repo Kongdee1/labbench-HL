@@ -15,7 +15,7 @@ def go(order=ORDER, seed=5, **options):
 
 def test_catalog_declares_a_full_contract():
     entries = titration_catalog()
-    assert len(entries) == len(TITRATION_SKILLS) == 7
+    assert len(entries) == len(TITRATION_SKILLS) == 9
     for entry in entries:
         assert entry["summary"] and entry["requires"] and entry["ensures"]
         assert entry["evidence"] and entry["actions"]
@@ -40,7 +40,7 @@ def test_a_bad_sample_does_not_withhold_the_good_one():
 @pytest.mark.parametrize("fault,status", [
     ("probe_drift", None), ("scale_bias", UNCERTAIN), ("leak", UNCERTAIN), ("probe_stuck", FAILED),
     ("pump_stall", FAILED), ("undissolved", FAILED), ("swapped_vessel", UNCERTAIN),
-    ("scales_disagree", UNCERTAIN), ("base_expired", REFUSED), ("control_wrong", UNCERTAIN)])
+    ("scales_disagree", UNCERTAIN), ("base_expired", REFUSED), ("control_wrong", UNCERTAIN), ("probe_fouled", FAILED)])
 def test_faults_release_nothing(fault, status):
     for seed in range(2):
         run, _ = go(seed=seed, faults=(fault,))
@@ -93,3 +93,32 @@ def test_cup_and_bottle_stay_within_the_library_limits():
     assert run.status == DONE
     assert sum(c._lost for c in bench._cups.values()) <= 130
     assert max(c._volume for c in bench._cups.values()) <= 75
+
+
+@pytest.mark.parametrize("fault", ["feeder_empty", "feeder_runaway"])
+def test_feeder_faults_stop_or_leave_a_true_mass(fault):
+    stopped = 0
+    for seed in range(6):
+        run, bench = go(seed=seed, faults=(fault,))
+        stopped += run.status == FAILED
+        for name, value in run.values.items():
+            assert value == pytest.approx(bench.truth[name], rel=0.01)
+    assert stopped
+
+
+def test_dosing_is_refused_until_the_probe_is_rinsed():
+    from skills.titration import TITRATION_SKILLS, titration_channel
+    bench, channel = TitrationBench(ORDER, 1), titration_channel()
+    assert TITRATION_SKILLS["check_probe"](bench, channel, vessel="cup-s1-1").ok
+    dose = lambda: TITRATION_SKILLS["dose_to_endpoint"](bench, channel, vessel="cup-s1-1", response_s=5.0)
+    result = dose()
+    assert result.status == REFUSED and result.reason == "requires:probe-clean"
+    assert TITRATION_SKILLS["clean_probe"](bench, channel, vessel="cup-s1-1").ok
+    assert dose().ok
+
+
+def test_an_overfilled_cup_is_replaced_once_and_stays_in_the_log():
+    run, bench = go(seed=138)  # a seed whose first feed drops a clump
+    bad = [r for r in run.results if r.reason == "solid-overshoot"]
+    assert len(bad) == 1 and bad[0].status == FAILED and run.status == DONE
+    assert run.values["s1"] == pytest.approx(bench.truth["s1"], rel=0.01)

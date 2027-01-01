@@ -28,7 +28,8 @@ CASES = {
        ("probe_drift", "scale_bias", "leak", "probe_stuck", "pump_stall", "probe_spikes")},
     "fault_undissolved": {"faults": ("undissolved",)},
     **{f"fault_{f}": {"faults": (f,)} for f in
-       ("swapped_vessel", "scales_disagree", "base_expired", "control_wrong")},
+       ("swapped_vessel", "scales_disagree", "base_expired", "control_wrong",
+        "feeder_empty", "feeder_runaway", "probe_fouled")},
 }
 
 

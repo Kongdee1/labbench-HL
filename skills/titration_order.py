@@ -4,6 +4,7 @@ import random
 from dataclasses import dataclass
 
 from experiments.chemistry.ch1.plant import BASE_DENSITY, KHP_MOLAR_MASS, Cup
+from experiments.chemistry.ch1.handling import BUFFER_KA, Feeder, Rinse
 
 from .contract import DONE, REFUSED, UNCERTAIN, Refused, Result, Uncertain
 from .orchestrator import Run
@@ -16,7 +17,8 @@ CUP_FAULTS = ("probe_drift", "scale_bias", "undissolved", "leak", "probe_stuck",
 BOTTLE_ML = 130.0  # 器件库规定的单瓶装液量
 MEAN_EXCESS_LIMIT = 1.35  # 三次平行取平均；开发起点上正常最高 1.30，含 5% 极弱酸最低 1.48
 SAMPLE_RANGE = (0.0095, 0.105)  # 已验证的 0.01–0.1 mol/L，留 5% 边缘
-BENCH_FAULTS = ("swapped_vessel", "scales_disagree", "base_expired", "control_wrong")
+BENCH_FAULTS = ("swapped_vessel", "scales_disagree", "base_expired", "control_wrong",
+                "feeder_empty", "feeder_runaway", "probe_fouled")
 
 
 @dataclass(frozen=True)
@@ -77,16 +79,16 @@ class TitrationBench:
         self._molar = {**self.truth, "CONTROL": order.control_molar * (
             1.03 if "control_wrong" in self._faults else 1.0)}
         self._options, self._cups, self._dosed, self._solid = cup_options, {}, set(), {}
-        for vessel, (kind, _) in self._vessels.items():
-            if kind == "solid":
-                self._solid[vessel] = order.solid_mg + rng.uniform(-10, 10)
+        self._feeders, self._rinses, self._clean = {}, {}, set()
 
     def precondition(self, name, p):
         vessel = p.get("vessel")
         kind = self._vessels.get(vessel, (None,))[0]
         return {"vessel-known": vessel in self._vessels, "solid-vessel": kind == "solid",
                 "water-vessel": kind == "water", "base-valid": "base_expired" not in self._faults,
-                "not-yet-dosed": vessel not in self._dosed}.get(name, False)
+                "not-yet-dosed": vessel not in self._dosed, "solid-empty": vessel not in self._feeders,
+                "solid-loaded": vessel in self._solid, "probe-checked": vessel in self._cups,
+                "probe-clean": vessel in self._clean}.get(name, False)
 
     def cup(self, vessel):
         if vessel not in self._cups:
@@ -104,6 +106,29 @@ class TitrationBench:
                 main = mmol * (1 - sum(share for share, _ in mix))
                 self._cups[vessel] = Cup(self._rng, "acetic", main, self._base, extra=extra, **options)
         return self._cups[vessel]
+
+    def _fault(self, *names):
+        return next((f for f in names if f in self._faults), None)
+
+    def feeder(self, vessel):
+        return self._feeders.setdefault(vessel, Feeder(self._rng, self._fault("feeder_empty", "feeder_runaway")))
+
+    def replace_empty_cup(self, vessel):
+        """撤走给料过量、尚未加水的杯，换上同号空杯。"""
+        del self._feeders[vessel]
+
+    def load_solid(self, vessel):
+        self._solid[vessel] = self._feeders[vessel]._mass
+
+    def rinse(self, vessel):
+        return self._rinses.setdefault(vessel, Rinse(self._rng, self._fault("probe_fouled")))
+
+    def mark_clean(self, vessel):
+        self._clean.add(vessel)
+
+    def start(self, vessel):
+        """电极进杯：没洗掉的缓冲液随它带进去。"""
+        self._cups[vessel]._extra += ((self._rinses[vessel]._carried_mmol(), BUFFER_KA),)
 
     def mark_dosed(self, vessel):
         self._dosed.add(vessel)
@@ -156,11 +181,20 @@ def run_titration(order, bench):
     def grams(vessel, name, **expected):
         call("bind_vessel", vessel=vessel, sample=name)
         response = call("check_probe", vessel=vessel)
+        call("clean_probe", vessel=vessel)
         mass = call("dose_to_endpoint", vessel=vessel, response_s=response, **expected)
         call("verify_probe", vessel=vessel)
         return mass - water
 
     def strength(vessel):
+        for spare in (1, 0):
+            try:
+                call("dose_solid", vessel=vessel, target_mg=order.solid_mg, tolerance_mg=15.0)
+                break
+            except _Halt as halt:  # 过量没法往回取，只能换一只空杯重给，每杯最多换一次
+                if not (spare and halt.reason.endswith("solid-overshoot")):
+                    raise
+                bench.replace_empty_cup(vessel)
         mg = call("weigh_solid", vessel=vessel, target_mg=order.solid_mg, tolerance_mg=15.0)
         call("dissolve_to_clear", vessel=vessel)
         mmol = mg / KHP_MOLAR_MASS
@@ -182,7 +216,9 @@ def run_titration(order, bench):
         groups.setdefault(name, []).append(vessel)
     try:
         cup = groups["BLANK"][0]
-        water = call("measure_blank", vessel=cup, response_s=call("check_probe", vessel=cup))
+        response = call("check_probe", vessel=cup)
+        call("clean_probe", vessel=cup)
+        water = call("measure_blank", vessel=cup, response_s=response)
         call("verify_probe", vessel=cup)
         base = judge("CHEM14", {"values": [strength(v) for v in groups["KHP"]], "limit": RANGE_LIMIT})
         control = concentration("CONTROL")
