@@ -2,8 +2,9 @@ import random
 
 import pytest
 
-from experiments.chemistry.ch1.adaptive import fit_endpoint
+from experiments.chemistry.ch1.adaptive import HeuristicV2, fit_endpoint
 from experiments.chemistry.ch1.baseline import Stop, titrate
+from experiments.chemistry.ch1.careful import careful, response_time, run_replicated
 from experiments.chemistry.ch1.compare import RULES
 from experiments.chemistry.ch1.order import FAULTS, run
 from experiments.chemistry.ch1.plant import Cup, equilibrium_ph
@@ -92,3 +93,23 @@ def test_v2_fixes_the_recorded_v1_halt():
 def test_extra_acid_adds_to_titratable_total():
     plain = equilibrium_ph("acetic", 0.5, 0.5, 0, 55)
     assert equilibrium_ph("acetic", 0.35, 0.5, 0, 55, ((0.15, 1.75e-5),)) == pytest.approx(plain)
+
+
+@pytest.mark.parametrize("lag", [1.0, 4.0])
+def test_response_time_is_recovered(lag):
+    for seed in range(5):
+        cup = Cup(random.Random(seed), "acetic", 0.5, 0.1, probe_lag=lag)
+        assert response_time(cup.step_test()) == pytest.approx(cup._tau_probe, rel=0.1)
+
+
+def test_slow_probe_is_refused():
+    cup = Cup(random.Random(1), "acetic", 0.5, 0.1, probe_lag=20.0)
+    with pytest.raises(Stop, match="probe_too_slow"):
+        careful(HeuristicV2)(cup, 5.0, 0.02)
+
+
+def test_replicated_order_corrects_acid_water_only_with_a_blank():
+    method = careful(HeuristicV2)
+    assert run_replicated(1000, method, water_acid_mmol=0.01)["correct"]
+    ignored = run_replicated(1000, method, water_acid_mmol=0.01, subtract_blank=False)
+    assert ignored["reason"] == "control_failed"

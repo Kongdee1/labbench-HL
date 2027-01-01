@@ -113,6 +113,19 @@ class Cup:
             "turbidity": max(0.0, self._solid / 2.5 + noise(0, 0.0005)),
         }
 
+    def step_test(self, start_ph=4.0, end_ph=7.0, seconds=120):
+        """Move a settled probe between two buffers and read it once a second.
+
+        The cup stays open meanwhile, and the probe returns to it afterwards.
+        """
+        error = self._offset + self._drift * self._clock
+        trace = [(t, end_ph + (start_ph - end_ph) * math.exp(-t / self._tau_probe)
+                  + error + self._rng.gauss(0, 0.005)) for t in range(seconds + 1)]
+        for _ in range(seconds // 60):
+            self.wait(60)
+        self._probe = trace[-1][1] - error
+        return trace
+
     def buffer_check(self, reference):
         """Read a standard buffer after the run, with the current probe error."""
         return reference + self._offset + self._drift * self._clock + self._rng.gauss(0, 0.005)
