@@ -1,0 +1,333 @@
+{
+  "seat": {
+    "repeatability": {
+      "runs": [
+        {
+          "seed": 701,
+          "released_mm": [
+            -0.15143957210908768,
+            -0.15070415425023345
+          ],
+          "x_mm": -0.0002661264877600986,
+          "y_mm": -0.0007580863670696117,
+          "z_mm": -0.005517622954782756,
+          "tilt_deg": 0.0030687670349221854,
+          "yaw_deg": 2.5691948418760234e-08,
+          "resting": true
+        },
+        {
+          "seed": 702,
+          "released_mm": [
+            -0.2803034120327965,
+            0.1444586416186786
+          ],
+          "x_mm": -0.00026612647708328146,
+          "y_mm": -0.0007580863696292028,
+          "z_mm": -0.005517622952224883,
+          "tilt_deg": 0.0030687670439221333,
+          "yaw_deg": 2.5689427999213623e-08,
+          "resting": true
+        },
+        {
+          "seed": 703,
+          "released_mm": [
+            0.11349200905861734,
+            0.032112472679262094
+          ],
+          "x_mm": -0.0002661266272129406,
+          "y_mm": -0.0007580863722438497,
+          "z_mm": -0.005517622958155741,
+          "tilt_deg": 0.0030687670255643584,
+          "yaw_deg": 2.5720600674409817e-08,
+          "resting": true
+        },
+        {
+          "seed": 704,
+          "released_mm": [
+            0.28601532602699814,
+            0.11142447889673374
+          ],
+          "x_mm": -0.0002661266140126937,
+          "y_mm": -0.0007580860802876151,
+          "z_mm": -0.005517623159002926,
+          "tilt_deg": 0.003068766503213919,
+          "yaw_deg": 2.5692723898000056e-08,
+          "resting": true
+        },
+        {
+          "seed": 705,
+          "released_mm": [
+            -0.11978092704762999,
+            0.21134031992809715
+          ],
+          "x_mm": -0.0002661263482785066,
+          "y_mm": -0.0007580860597458704,
+          "z_mm": -0.005517623161874178,
+          "tilt_deg": 0.003068766491272429,
+          "yaw_deg": 2.563962585560524e-08,
+          "resting": true
+        },
+        {
+          "seed": 706,
+          "released_mm": [
+            -0.2801845255659,
+            -0.028478581138825176
+          ],
+          "x_mm": -0.03661495989672808,
+          "y_mm": -0.0027556104690924193,
+          "z_mm": -0.001009550369286029,
+          "tilt_deg": 0.014559450126164577,
+          "yaw_deg": 0.00041009490864093865,
+          "resting": true
+        },
+        {
+          "seed": 707,
+          "released_mm": [
+            -0.09440382567860398,
+            0.22459374681690875
+          ],
+          "x_mm": -0.0002661263841536379,
+          "y_mm": -0.0007580860640438147,
+          "z_mm": -0.005517623160402141,
+          "tilt_deg": 0.003068766497747763,
+          "yaw_deg": 2.564662563843901e-08,
+          "resting": true
+        },
+        {
+          "seed": 708,
+          "released_mm": [
+            0.25556033430267305,
+            -0.19105760775261227
+          ],
+          "x_mm": -0.00026612639985451977,
+          "y_mm": -0.0007580860693277246,
+          "z_mm": -0.00551762315677885,
+          "tilt_deg": 0.0030687665097049637,
+          "yaw_deg": 2.5649226877773678e-08,
+          "resting": true
+        },
+        {
+          "seed": 709,
+          "released_mm": [
+            -0.242789381507528,
+            -0.11464336119381363
+          ],
+          "x_mm": -0.0002661264651177507,
+          "y_mm": -0.0007580863569012726,
+          "z_mm": -0.00551762296205853,
+          "tilt_deg": 0.003068767011845233,
+          "yaw_deg": 2.5688290744664993e-08,
+          "resting": true
+        },
+        {
+          "seed": 710,
+          "released_mm": [
+            -0.12710741871640052,
+            -0.28210976951141814
+          ],
+          "x_mm": -0.00026612642456867605,
+          "y_mm": -0.0007580860752822068,
+          "z_mm": -0.005517623153086804,
+          "tilt_deg": 0.0030687665214404686,
+          "yaw_deg": 2.5653650595313966e-08,
+          "resting": true
+        },
+        {
+          "seed": 711,
+          "released_mm": [
+            0.09723525719470483,
+            -0.10348821716294807
+          ],
+          "x_mm": -0.00026612653898246434,
+          "y_mm": -0.0007580863644299054,
+          "z_mm": -0.005517622960101016,
+          "tilt_deg": 0.0030687670197383572,
+          "yaw_deg": 2.5703030841443048e-08,
+          "resting": true
+        },
+        {
+          "seed": 712,
+          "released_mm": [
+            0.08744441222324373,
+            -0.2709942802249822
+          ],
+          "x_mm": -0.0002661264609680841,
+          "y_mm": -0.0007580860673926479,
+          "z_mm": -0.005517623161378102,
+          "tilt_deg": 0.0030687664941181254,
+          "yaw_deg": 2.5662163043734515e-08,
+          "resting": true
+        }
+      ],
+      "seated": 12,
+      "spread_mm": {
+        "x": 0.036348833548449574,
+        "y": 0.001997524409346549,
+        "z": 0.00450807279258815
+      },
+      "tilt_max_deg": 0.014559450126164577,
+      "target_mm": 0.02
+    },
+    "capture": {
+      "sweep": [
+        {
+          "offset_mm": 0.1,
+          "left_mm": 0.0003,
+          "homed": true
+        },
+        {
+          "offset_mm": 0.2,
+          "left_mm": 0.0858,
+          "homed": false
+        },
+        {
+          "offset_mm": 0.3,
+          "left_mm": 0.2107,
+          "homed": false
+        },
+        {
+          "offset_mm": 0.4,
+          "left_mm": 0.3309,
+          "homed": false
+        },
+        {
+          "offset_mm": 0.5,
+          "left_mm": 0.448,
+          "homed": false
+        },
+        {
+          "offset_mm": 0.6,
+          "left_mm": 0.5551,
+          "homed": false
+        },
+        {
+          "offset_mm": 0.8,
+          "left_mm": 0.7757,
+          "homed": false
+        }
+      ],
+      "capture_mm": 0.1,
+      "tolerance_mm": 0.01
+    },
+    "dither": [
+      {
+        "offset_mm": -0.2,
+        "landed_mm": -0.1192,
+        "after_mm": -0.0003,
+        "y_mm": -0.0008,
+        "force_n": 0.6
+      },
+      {
+        "offset_mm": -0.4,
+        "landed_mm": -0.3594,
+        "after_mm": -0.0003,
+        "y_mm": -0.0008,
+        "force_n": 0.6
+      },
+      {
+        "offset_mm": -0.8,
+        "landed_mm": -0.7966,
+        "after_mm": -0.0003,
+        "y_mm": -0.0008,
+        "force_n": 0.6
+      }
+    ]
+  },
+  "septum": {
+    "single": {
+      "outcome": "through",
+      "peak_force_n": 5.01,
+      "puncture_force_n": 5.0,
+      "axial_limit_n": 8.0,
+      "travel_mm": 7.988,
+      "assumed_inputs": [
+        "carrier.mass_g",
+        "seat.friction_steel",
+        "seat.repeatability_mm",
+        "septum.puncture_force_n",
+        "septum.thickness_mm"
+      ]
+    },
+    "series": {
+      "allowed": 1,
+      "runs": [
+        {
+          "outcome": "through",
+          "peak_force_n": 5.01,
+          "puncture_force_n": 5.0,
+          "axial_limit_n": 8.0,
+          "travel_mm": 7.988,
+          "assumed_inputs": [
+            "carrier.mass_g",
+            "seat.friction_steel",
+            "seat.repeatability_mm",
+            "septum.puncture_force_n",
+            "septum.punctures_allowed",
+            "septum.thickness_mm"
+          ],
+          "puncture_no": 1,
+          "sealed": true,
+          "note": ""
+        },
+        {
+          "outcome": "through",
+          "peak_force_n": 5.01,
+          "puncture_force_n": 5.0,
+          "axial_limit_n": 8.0,
+          "travel_mm": 7.988,
+          "assumed_inputs": [
+            "carrier.mass_g",
+            "seat.friction_steel",
+            "seat.repeatability_mm",
+            "septum.puncture_force_n",
+            "septum.punctures_allowed",
+            "septum.thickness_mm"
+          ],
+          "puncture_no": 2,
+          "sealed": false,
+          "note": "超过 1 次，密封不再可信，须换膜"
+        },
+        {
+          "outcome": "through",
+          "peak_force_n": 5.01,
+          "puncture_force_n": 5.0,
+          "axial_limit_n": 8.0,
+          "travel_mm": 7.988,
+          "assumed_inputs": [
+            "carrier.mass_g",
+            "seat.friction_steel",
+            "seat.repeatability_mm",
+            "septum.puncture_force_n",
+            "septum.punctures_allowed",
+            "septum.thickness_mm"
+          ],
+          "puncture_no": 3,
+          "sealed": false,
+          "note": "超过 1 次，密封不再可信，须换膜"
+        }
+      ]
+    }
+  },
+  "inputs": {
+    "assumed": [
+      "carrier.mass_g",
+      "seat.friction_steel",
+      "seat.repeatability_mm",
+      "septum.puncture_force_n",
+      "septum.punctures_allowed",
+      "septum.thickness_mm"
+    ],
+    "derived": [
+      "needle-guide.bore_mm",
+      "needle.axial_force_limit_n",
+      "needle.free_length_mm",
+      "seat.flat_offset_mm",
+      "seat.pair_offset_mm",
+      "seat.span_mm"
+    ],
+    "datasheet": [
+      "needle.od_mm"
+    ]
+  },
+  "caveat": "全部结果出自仿真，且多数输入仍是假设值，只能用来排除方案和定出要求，不能当实测。每项结果依赖的参数见 inputs。"
+}
