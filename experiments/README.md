@@ -1,5 +1,7 @@
 # LabBench-HL 实验与回放索引
 
+[MO2 三维移动工作台](mobile_order/v2/index.html)接入腕部 RGB 图像、连续接触、设备重启、取退枪头和数字体积学习。[整室报告](mobile_order/v2/README.md)保留体积回退结果。[H2 共享仪器](device_handoff/v2/README.md)与 H1 逐单比较，可[按批次回放争用与阻塞](mobile_order/v2/index.html#queue)。
+
 [H1 数字色标整单](device_handoff/v1/README.md)复用 C3 动作，接入本地模拟参考表和八区读数台。可[逐步回放](device_handoff/v1/index.html)、[下载 576 张验证单](device_handoff/v1/validation/orders.csv)或[重跑实验](device_handoff/v1/README.md#run)。
 
 [C3 逐项优化](capabilities/v3/README.md)补充 95 项输入检查和 2 项评估记录核查，复测工具切换、排程、停靠和数字体积误差。用 `python3 -m experiments.capabilities.v3` 执行示例。可查[逐项拦截](capabilities/v3/validation/actions.csv)、[配对变化](capabilities/v3/paired.csv)和[分档误差](capabilities/v3/validation/volumes.csv)。

@@ -1,5 +1,7 @@
 # LabBench-HL 文档目录
 
+[移动工作台三维仿真](../experiments/mobile_order/v2/index.html) · [腕部原帧与体积学习](../experiments/mobile_order/v2/README.md) · [H2 并发调度对照](../experiments/device_handoff/v2/README.md)
+
 [H1 整单仿真与逐步回放](../experiments/device_handoff/v1/index.html) · [实验报告](../experiments/device_handoff/v1/README.md) · [模拟设备能力表](integration/mobile/H1.md)
 
 **[97 项能力与工单回放](capabilities/index.html) · [按动作查验收要求](capabilities/README.md) · [C3 逐项复测](../experiments/capabilities/v3/README.md) · [97 项对照](../experiments/capabilities/v3/validation/actions.csv) · [回退明细](../experiments/capabilities/v3/paired.csv)**

@@ -2,6 +2,8 @@
 
 我们的目标是让一套机器人系统接收工单，到不同柜子取件，完成转移、称量与设备交接，把结果归到正确的容器和孔位，再清退耗材、归还原件。**人或上层程序确定实验目标、先决条件和验收要求，机器人负责把目标排成可执行的动作。** 当前处于仿真与设计阶段，部件均暂用。
 
+**[移动工作台三维仿真](experiments/mobile_order/v2/index.html)** · [腕部图像与接触验证](experiments/mobile_order/v2/README.md) · [H2 多单排队回放](experiments/mobile_order/v2/index.html#queue) · [H1 与 H2 对照报告](experiments/device_handoff/v2/README.md)
+
 **[H1 从取件到八区色标复核](experiments/device_handoff/v1/index.html)** · [整单实验报告](experiments/device_handoff/v1/README.md) · [模拟仪器与回执](docs/integration/mobile/H1.md) · [576 张验证单](experiments/device_handoff/v1/validation/orders.csv)
 
 **[97 项工作能力与工单回放](docs/capabilities/index.html)** · [C3 逐项优化报告](experiments/capabilities/v3/README.md) · [97 项对照表](experiments/capabilities/v3/validation/actions.csv) · [逐次改善与回退](experiments/capabilities/v3/paired.csv) · [四档体积误差](experiments/capabilities/v3/validation/volumes.csv)
@@ -31,13 +33,17 @@
 
 ## 启发式学习要解决什么？
 
-编程代理依据开发场景的失败改写可读的控制程序。冻结后，独立评估者用新场景复核。运行时只允许读取规定的传感器信号。当前 [T01](docs/HARDWARE_SPEC.md#inputs) 看固定斜俯视相机，识别的是颜色、形状与位置。腕部看标签、曲面条码和移动后重定位需要新的观测与评估。
+编程代理依据开发场景的失败改写可读的控制程序。冻结后，独立评估者用新场景复核。运行时只允许读取规定的传感器信号。当前 [T01](docs/HARDWARE_SPEC.md#inputs) 看固定斜俯视相机，识别的是颜色、形状与位置。[MO2](experiments/mobile_order/v2/README.md#vision)已用腕部图像读自定义平面标签并重新对准。曲面条码和真实标签仍待验证。
 
 **移液量取体积。** 工单用 µL 或 mL 指定交付量。天平只在独立校准时提供参考，作业程序不读秤。工具停下后，液体仍可能挂壁、滴落或留在尖端。我们要研究程序能否根据压力、液面与行程的变化决定等待、补偿或拒绝。已有[双头甘油开发仿真](experiments/t03_water/v5/README.md#results)按预设物性选头。**能否用反馈降低硬件成本，同时守住精度和误放行要求，仍待配对验证。** 见[学习对照方案](docs/t03/MOBILE.md#study)。
 
 <a id="evidence"></a>
 
 ## 已经验证了哪些能力？
+
+[MO2 整室三维](experiments/mobile_order/v2/README.md)在同一场景中完成移动停靠、腕部图像识别、连续接触抓放、换头与取退枪头。30 张仿真单中 12 张完成，18 张按预期停机。独立校准后的[体积学习候选](experiments/mobile_order/v2/README.md#volume)虽满足容差，但验证误差增大，保留 C3 基线。
+
+[H2 并发调度](experiments/device_handoff/v2/README.md#compare)另用独立准备线争用 D01。相同 192 张常规单的四路累计仿真时长比 H1 减少 42.98%。混排挑战单中 115 张因前单未交权被阻塞。两项试验均未使用真机。
 
 [H1 整单仿真](experiments/device_handoff/v1/README.md#flow)已把取件、工具、体积、称量、色标、读数和归还接在一起。2027-01-01，192 张常规单全部结单。384 张挑战单中，96 张恢复后结单，288 张按预期停机。两台本地模拟仪器分别返回八区读数与黑白参考。[四张读数修正后误差上升的工单](experiments/device_handoff/v1/index.html#compare)单独保留。运行 `.venv/bin/python -m experiments.device_handoff.v1 --matrix` 可从一个起点复测 24 种场景。
 

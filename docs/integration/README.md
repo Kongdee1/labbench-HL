@@ -1,5 +1,7 @@
 # 设备接入先用模拟收件站验证交接与断线恢复
 
+2027-01-01，[H2 报告](../../experiments/device_handoff/v2/README.md)补充多工单并发和单设备交权。可查看[按批次排队记录](../../experiments/mobile_order/v2/index.html#queue)和[三维单车重启复核](../../experiments/mobile_order/v2/README.md#checks)。
+
 2027-01-01，[H1 整单实验](../../experiments/device_handoff/v1/README.md)已接入模拟工作台、D01 读数台、R01 参考表和本地持久记录。见[模拟设备能力表](mobile/H1.md)与[16 类故障回放](../../experiments/device_handoff/v1/index.html#faults)。以下保留原接口设计。
 
 移动工作台的结果回传见[设备归还与外部入账](mobile/README.md)。示例可离线检查，尚未接入真实设备或外部结果系统。
