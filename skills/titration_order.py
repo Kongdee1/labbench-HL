@@ -5,6 +5,7 @@ from dataclasses import dataclass
 
 from experiments.chemistry.ch1.plant import BASE_DENSITY, KHP_MOLAR_MASS, Cup
 from experiments.chemistry.ch1.handling import BUFFER_KA, Feeder, Rinse
+from experiments.chemistry.ch1.tail import hidden_bound, late_uptake
 
 from .contract import DONE, REFUSED, UNCERTAIN, Refused, Result, Uncertain
 from .orchestrator import Run
@@ -16,6 +17,7 @@ CUP_FAULTS = ("probe_drift", "scale_bias", "undissolved", "leak", "probe_stuck",
               "probe_spikes")
 BOTTLE_ML = 130.0  # 器件库规定的单瓶装液量
 MEAN_EXCESS_LIMIT = 1.35  # 三次平行取平均；开发起点上正常最高 1.30，含 5% 极弱酸最低 1.48
+HIDDEN_LIMIT, HIDDEN_FACTOR, HIDDEN_FLOOR = 0.011, 1.65, 1.5e-4  # 上限份额；单侧 95%；单杯噪声下限 mmol
 SAMPLE_RANGE = (0.0095, 0.105)  # 已验证的 0.01–0.1 mol/L，留 5% 边缘
 BENCH_FAULTS = ("swapped_vessel", "scales_disagree", "base_expired", "control_wrong",
                 "feeder_empty", "feeder_runaway", "probe_fouled")
@@ -28,28 +30,28 @@ class TitrationOrder:
     replicates: int = 3
     control_molar: float = 0.05
     solid_mg: float = 250.0  # 两个样品共用一瓶碱液
-    blank: bool = True
+    blanks: int = 3
     approved: bool = True
 
     def vessels(self):
         """杯号到（种类，样品号）。空白、基准、质控和样品都占固定杯位。"""
-        groups = [("water", "BLANK", 1), ("solid", "KHP", self.replicates),
+        groups = [("water", "BLANK", self.blanks), ("solid", "KHP", self.replicates),
                   ("acid", "CONTROL", self.replicates)]
         groups += [("acid", s, self.replicates) for s in self.samples]
         return {f"cup-{name}-{i + 1}": (kind, name) for kind, name, n in groups for i in range(n)}
 
     def base_needed_ml(self):
-        """最坏情况的碱液用量：空白 0.6，基准和质控按 1.1 倍，样品按单杯上限。"""
+        """最坏情况的碱液用量：每个空白 1.0，基准和质控按 1.1 倍，样品按单杯上限。"""
         per_sample = self.replicates * UNKNOWN_MAX_G / BASE_DENSITY
         known = self.replicates * (self.solid_mg / KHP_MOLAR_MASS + self.control_molar * ALIQUOT_ML) * 10
-        return 0.6 + 1.1 * known + per_sample * len(self.samples)
+        return 1.0 * self.blanks + 1.1 * known + per_sample * len(self.samples)
 
     def check(self):
         if not self.order or not self.samples:
             raise Refused("order:incomplete")
         if not self.approved:
             raise Refused("order:unapproved")
-        if not self.blank:
+        if self.blanks < 2:
             raise Refused("controls:no-blank")
         if self.replicates < 2:
             raise Refused("controls:no-replicates")
@@ -200,12 +202,25 @@ def run_titration(order, bench):
         mmol = mg / KHP_MOLAR_MASS
         return mmol / grams(vessel, "KHP", expected_ml=mmol * 10)
 
+    def tail_bound(name, molar):
+        """终点后多耗的碱液减去空白，换算成极弱酸的份额和上限。"""
+        late = {}
+        for group in ("BLANK", name):
+            by = {(r.skill, r.params.get("vessel")): r.evidence for r in run.results if r.ok}
+            late[group] = [late_uptake(
+                by["measure_blank" if group == "BLANK" else "dose_to_endpoint", v]["curve"],
+                by["verify_probe", v]["buffer_error"], base / BASE_DENSITY) for v in groups[group]]
+        return hidden_bound(late[name], late["BLANK"], molar * ALIQUOT_ML, HIDDEN_FLOOR, HIDDEN_FACTOR)
+
     def concentration(name):
         found = [grams(v, name) * base / ALIQUOT_ML for v in groups[name]]
         ratios = [r.evidence["excess_ratio"] for r in run.results
                   if r.skill == "dose_to_endpoint" and r.params["vessel"] in groups[name]]
+        value = judge("CHEM14", {"values": found, "limit": RANGE_LIMIT})
         judge("CHEM17", {"ratio": sum(ratios) / len(ratios), "limit": MEAN_EXCESS_LIMIT})
-        return judge("CHEM14", {"values": found, "limit": RANGE_LIMIT})
+        share, bound = tail_bound(name, value)
+        judge("CHEM20", {"bound": bound, "limit": HIDDEN_LIMIT})
+        return value
 
     try:
         order.check()
@@ -215,11 +230,13 @@ def run_titration(order, bench):
     for vessel, (_, name) in order.vessels().items():
         groups.setdefault(name, []).append(vessel)
     try:
-        cup = groups["BLANK"][0]
-        response = call("check_probe", vessel=cup)
-        call("clean_probe", vessel=cup)
-        water = call("measure_blank", vessel=cup, response_s=response)
-        call("verify_probe", vessel=cup)
+        found = []
+        for cup in groups["BLANK"]:
+            response = call("check_probe", vessel=cup)
+            call("clean_probe", vessel=cup)
+            found.append(call("measure_blank", vessel=cup, response_s=response))
+            call("verify_probe", vessel=cup)
+        water = sum(found) / len(found)
         base = judge("CHEM14", {"values": [strength(v) for v in groups["KHP"]], "limit": RANGE_LIMIT})
         control = concentration("CONTROL")
         judge("CHEM15", {"measured": control, "known": order.control_molar, "limit": CONTROL_LIMIT})

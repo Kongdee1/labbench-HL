@@ -64,7 +64,7 @@ def test_strong_acid_is_handled_by_the_same_skill():
 
 
 @pytest.mark.parametrize("options", [
-    {"blank": False}, {"replicates": 1}, {"approved": False}, {"samples": ()},
+    {"blanks": 1}, {"replicates": 1}, {"approved": False}, {"samples": ()},
     {"samples": ("s1", "s1")}, {"samples": ("KHP",)}, {"control_molar": 0.5}])
 def test_incomplete_orders_are_refused_before_moving(options):
     order = TitrationOrder("CH1-T", **{"samples": ("s1",), **options})
@@ -98,7 +98,7 @@ def test_cup_and_bottle_stay_within_the_library_limits():
 @pytest.mark.parametrize("fault", ["feeder_empty", "feeder_runaway"])
 def test_feeder_faults_stop_or_leave_a_true_mass(fault):
     stopped = 0
-    for seed in range(6):
+    for seed in range(7):
         run, bench = go(seed=seed, faults=(fault,))
         stopped += run.status == FAILED
         for name, value in run.values.items():
@@ -118,7 +118,20 @@ def test_dosing_is_refused_until_the_probe_is_rinsed():
 
 
 def test_an_overfilled_cup_is_replaced_once_and_stays_in_the_log():
-    run, bench = go(seed=138)  # a seed whose first feed drops a clump
+    run, bench = go(seed=6)  # a seed whose first feed drops a clump
     bad = [r for r in run.results if r.reason == "solid-overshoot"]
     assert len(bad) == 1 and bad[0].status == FAILED and run.status == DONE
     assert run.values["s1"] == pytest.approx(bench.truth["s1"], rel=0.01)
+
+
+@pytest.mark.parametrize("molar", [0.01, 0.03, 0.1])
+@pytest.mark.parametrize("ka", [6.3e-10, 1e-10])
+def test_two_percent_of_a_very_weak_acid_is_never_reported(molar, ka):
+    run, _ = go(truth={"s1": molar}, mixture=((0.02, ka),))
+    assert run.status == UNCERTAIN and run.values == {}
+
+
+def test_hidden_acid_bound_never_drops_below_the_noise_floor():
+    from experiments.chemistry.ch1.tail import hidden_bound
+    share, bound = hidden_bound([1e-4] * 3, [1e-4] * 3, 0.1, 1.5e-4, 1.65)
+    assert share == 0 and bound > 0.0015

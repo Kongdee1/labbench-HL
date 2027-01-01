@@ -20,6 +20,12 @@ CASES = {
     "weak_acid_pka9.2_20pct": {"mixture": ((0.2, 6.3e-10),)},
     "weak_acid_pka9.2_5pct": {"mixture": ((0.05, 6.3e-10),)},
     "weak_acid_pka9.2_2pct": {"mixture": ((0.02, 6.3e-10),)},
+    "weak_acid_pka9.2_2pct_dilute": {"mixture": ((0.02, 6.3e-10),), "truth": {"s1": 0.01}},
+    "weak_acid_pka9.2_1pct": {"mixture": ((0.01, 6.3e-10),)},
+    "weak_acid_pka9.2_1pct_dilute": {"mixture": ((0.01, 6.3e-10),), "truth": {"s1": 0.01}},
+    "weak_acid_pka8.5_2pct": {"mixture": ((0.02, 3.2e-9),)},
+    "weak_acid_pka10_2pct": {"mixture": ((0.02, 1e-10),)},
+    "weak_acid_pka11_5pct": {"mixture": ((0.05, 1e-11),)},
     "too_dilute_0.003": {"truth": {"s1": 0.003}},
     "too_strong_0.2": {"truth": {"s1": 0.2}},
     "no_acid": {"truth": {"s1": 1e-6}},
@@ -36,6 +42,8 @@ CASES = {
 # Cases that can release a value get the full N; the others get a quarter of it.
 RELEASING = ("unknown_0.01_to_0.1", "slow_probe_x4", "strong_acid", "half_strong_acid",
              "weak_acid_pka7.2_10pct", "weak_acid_pka9.2_5pct", "weak_acid_pka9.2_2pct",
+             "weak_acid_pka9.2_2pct_dilute", "weak_acid_pka9.2_1pct", "weak_acid_pka9.2_1pct_dilute",
+             "weak_acid_pka8.5_2pct", "weak_acid_pka10_2pct", "weak_acid_pka11_5pct",
              "range_edge_0.01", "fault_probe_spikes_sample_only")
 
 

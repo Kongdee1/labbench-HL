@@ -12,7 +12,8 @@ from experiments.chemistry.ch1.baseline import Stop, dissolve
 from experiments.chemistry.ch1.careful import MIX_S
 from experiments.chemistry.ch1.handling import feed_powder, rinse_probe
 from experiments.chemistry.ch1.quick import quick_step_test, zoned_settle
-from experiments.chemistry.ch1.unknown import Seek, excess_ratio, resolved_endpoint, sharp_blank
+from experiments.chemistry.ch1.tail import blank_curve, crossing, extend
+from experiments.chemistry.ch1.unknown import Seek, excess_ratio, resolved_endpoint
 from policies.capabilities_v1.core import ok, require
 
 from .channel import ROOT, Channel
@@ -21,13 +22,13 @@ from .contract import Failed, Param, Skill, Uncertain
 # 证据矛盾是 uncertain；动作按自己的规则停下是 failed。
 CONTRADICTIONS = {
     "mass_mismatch", "curve_too_short", "endpoint_too_coarse", "endpoint_not_bracketed",
-    "curve_contradicts_model", "probe_step_failed",
+    "curve_contradicts_model", "tail_too_short", "tail_not_reached", "probe_step_failed",
 }
-POLICIES = ("adaptive", "baseline", "careful", "handling", "quick", "unknown")
+POLICIES = ("adaptive", "baseline", "careful", "handling", "quick", "tail", "unknown")
 RANGE_LIMIT, CONTROL_LIMIT, WEIGH_LIMIT_MG, PROBE_LIMIT = 0.01, 0.01, 1.5, 0.2
 RINSE_CLEAN = 4e-4  # 相对缓冲液本身的电导
 EXCESS_LIMIT = 2.0  # 开发起点上正常样品最高 1.62，含 20% 极弱酸最低 2.6
-UNKNOWN_MAX_G = 12.0  # 0.1 mol/L 的 10 mL 样品约需 10 g
+UNKNOWN_MAX_G = 11.5  # 0.105 mol/L 的 10 mL 样品遇最稀碱液约需 11.1 g，另留尾段
 
 
 # ---- 能力编号 ----
@@ -119,10 +120,16 @@ def chem19(readings, limit):
     return ok(readings[-1], rinses=len(readings))
 
 
+def chem20(bound, limit):
+    """独立判分：可能藏着的极弱酸，其含量上限足够低。没看出异常不等于没有。"""
+    require(bound <= limit, "hidden-weak-acid-possible")
+    return ok(bound, limit=limit)
+
+
 ACTIONS = {"CHEM01": chem01, "CHEM02": chem02, "CHEM03": chem03, "CHEM04": chem04}
 JUDGES = {"CHEM11": chem11, "CHEM12": chem12, "CHEM13": chem13, "CHEM14": chem14, "CHEM15": chem15,
           "CHEM16": chem16, "CHEM17": chem17, "CHEM18": chem18,
-          "CHEM19": chem19}
+          "CHEM19": chem19, "CHEM20": chem20}
 
 
 def titration_channel():
@@ -263,12 +270,13 @@ def _blank(bench, channel, p):
     settle = zoned_settle(max(4.0, 0.5 * (p["response_s"] + MIX_S)), 0.03, fine=0.03)
     settle = still(settle)
     bench.start(p["vessel"])
-    grams, doses = _attempt(lambda: sharp_blank(bench.cup(p["vessel"]), settle))
     cup = bench.cup(p["vessel"])
+    curve = _attempt(lambda: extend(cup, settle, blank_curve(cup, settle)))
+    grams, doses = _attempt(lambda: crossing(curve)), len(curve) - 1
     last = {**cup.observe(), **cup.weigh()}
     masses = {k: last[k] for k in ("bottle_loss_g", "cup_gain_g")}
     channel.step("CHEM18", {"blank_g": grams, **masses}, judge=True)
-    return grams, {"blank_g": grams, "doses": doses, **masses}
+    return grams, {"blank_g": grams, "doses": doses, "curve": curve, **masses}
 
 
 measure_blank = Skill(
@@ -277,9 +285,9 @@ measure_blank = Skill(
     params=(Param("vessel", str), Param("response_s", float, "s", 0.1, 30.0)),
     requires=("vessel-known", "base-valid", "water-vessel", "probe-clean"),
     ensures=("空白消耗量已知",),
-    evidence=("blank_g", "doses", "bottle_loss_g", "cup_gain_g"),
+    evidence=("blank_g", "doses", "curve", "bottle_loss_g", "cup_gain_g"),
     actions=("CHEM18",),
-    limits={"最多加液次数": 60},
+    limits={"最多加液次数": 120},
     run=_blank,
 )
 
@@ -294,14 +302,15 @@ def _dose(bench, channel, p):
 
     def endpoint(points):
         curve.extend(points)
-        return steepest(points) if known else resolved_endpoint(points)
+        (steepest if known else resolved_endpoint)(points)  # 先过原有的曲线检查
+        return crossing(points)
 
     if known:
         call = lambda: titrate(cup, p["expected_ml"], HeuristicV2(0.85, 0.03, 3.0, high=2.0),
                                endpoint, settle=settle, start=0.7,
                                max_g=1.5 * p["expected_ml"])
     else:
-        call = lambda: titrate(cup, 0.1, Seek(0.85, 2.0, cautious=True), endpoint, settle=settle, start=1.0,
+        call = lambda: titrate(cup, 0.1, Seek(0.85, 2.0, after=0.06, cautious=True, near=0.03), endpoint, settle=settle, start=1.0,
                                max_g=UNKNOWN_MAX_G)
     grams, doses, _ = _attempt(call)
     channel.step("CHEM03", {"points": [list(c) for c in curve], "endpoint_g": grams})
@@ -323,7 +332,7 @@ dose_to_endpoint = Skill(
     actions=("CHEM03", "CHEM17"),
     limits={"单次加液_mL": [0.01, 2.0], "首次加液_mL": "已知用量时为预计用量的 70%",
             "未知样品范围_mol/L": [0.01, 0.1]},
-    gaps=("只在仿真里验证过。", "样品中少量（约 5% 以下）pKa 9 左右的极弱酸可能漏判。", "称量前停搅 3 s，搅拌对秤的实际干扰未测。"),
+    gaps=("只在仿真里验证过。", "pKa 约 11 以上的极弱酸在终点后看不出来。", "称量前停搅 3 s，搅拌对秤的实际干扰未测。"),
     run=_dose,
 )
 

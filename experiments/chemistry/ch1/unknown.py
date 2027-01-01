@@ -69,8 +69,8 @@ class Seek:
     """
 
     def __init__(self, fraction=0.7, growth=2.0, low=0.01, high=2.0, after=0.1,
-                 cautious=False):
-        self.cautious = cautious
+                 cautious=False, near=None):
+        self.cautious, self.near = cautious, near
         self.fraction, self.growth = fraction, growth
         self.low, self.high, self.after = low, high, after
 
@@ -78,7 +78,7 @@ class Seek:
         if len(curve) < 2:
             return last_ml
         if curve[-1][1] >= 9.0:
-            return self.after
+            return self.near if self.near and curve[-1][1] < 9.3 else self.after
         totals = [total_needed(c, curve[-1]) for c in curve[-3:-1]]
         if self.cautious:
             totals.append(strong_total(curve[-2], curve[-1]))
