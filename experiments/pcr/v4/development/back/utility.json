@@ -1,0 +1,314 @@
+[
+  {
+    "task": "top",
+    "variant": "back",
+    "deflection_mm": 8.63e-06,
+    "shift_mm": 0,
+    "steps": 567,
+    "phases": [
+      [
+        0,
+        "approach"
+      ],
+      [
+        44,
+        "grasp"
+      ],
+      [
+        73,
+        "pull"
+      ],
+      [
+        196,
+        "confirm"
+      ],
+      [
+        256,
+        "seat"
+      ],
+      [
+        390,
+        "release"
+      ],
+      [
+        419,
+        "withdraw"
+      ],
+      [
+        463,
+        "rest"
+      ]
+    ],
+    "peak_N": 0.808873,
+    "value": 17.27597,
+    "unit": "mm",
+    "rotation_slip_deg": 0.0,
+    "reason": "ok",
+    "track": "771deb34c8d4b7a0cdf5c8ad4cf6471f406b95b36b1f477b18d07110c2b2a6e8"
+  },
+  {
+    "task": "under",
+    "variant": "back",
+    "deflection_mm": 8.63e-06,
+    "shift_mm": 0,
+    "steps": 567,
+    "phases": [
+      [
+        0,
+        "approach"
+      ],
+      [
+        44,
+        "grasp"
+      ],
+      [
+        73,
+        "pull"
+      ],
+      [
+        196,
+        "confirm"
+      ],
+      [
+        256,
+        "seat"
+      ],
+      [
+        390,
+        "release"
+      ],
+      [
+        419,
+        "withdraw"
+      ],
+      [
+        463,
+        "rest"
+      ]
+    ],
+    "peak_N": 0.808873,
+    "value": 17.27597,
+    "unit": "mm",
+    "rotation_slip_deg": 0.0,
+    "reason": "ok",
+    "track": "63e2917d0545c357b4f3a2cc5573b6b016e708349355a2badb7ea96b772b954b"
+  },
+  {
+    "task": "toe",
+    "variant": "back",
+    "deflection_mm": 7.27e-06,
+    "shift_mm": 0,
+    "steps": 499,
+    "phases": [
+      [
+        0,
+        "under"
+      ],
+      [
+        39,
+        "pull"
+      ],
+      [
+        162,
+        "confirm"
+      ],
+      [
+        222,
+        "seat"
+      ],
+      [
+        356,
+        "exit"
+      ],
+      [
+        395,
+        "rest"
+      ]
+    ],
+    "peak_N": 0.420487,
+    "value": 16.99583,
+    "unit": "mm",
+    "rotation_slip_deg": 0.0,
+    "reason": "ok",
+    "track": "4fb9afc46634cc0967ef182c3c1789401719eec28e34133edb58fbd137b97d99"
+  },
+  {
+    "task": "twist",
+    "variant": "back",
+    "deflection_mm": 8.95e-06,
+    "shift_mm": 0,
+    "steps": 1007,
+    "phases": [
+      [
+        0,
+        "approach"
+      ],
+      [
+        41,
+        "grasp"
+      ],
+      [
+        71,
+        "twist"
+      ],
+      [
+        761,
+        "remove"
+      ],
+      [
+        903,
+        "rest"
+      ]
+    ],
+    "peak_N": 0.813921,
+    "value": 13.58586,
+    "unit": "mm",
+    "rotation_slip_deg": 0.58082,
+    "reason": "ok",
+    "track": "8c3e2298a094ddd19dd1bf7d59d8bd1e4bbcb5b24b9f1d8d87690c6e64719bee"
+  },
+  {
+    "task": "ring",
+    "variant": "back",
+    "deflection_mm": 0.0022609,
+    "shift_mm": 0,
+    "steps": 606,
+    "phases": [
+      [
+        0,
+        "engage"
+      ],
+      [
+        35,
+        "lift"
+      ],
+      [
+        435,
+        "unload"
+      ],
+      [
+        463,
+        "exit"
+      ],
+      [
+        502,
+        "rest"
+      ]
+    ],
+    "peak_N": 2.023142,
+    "value": 56.83807,
+    "unit": "deg",
+    "rotation_slip_deg": 0.0,
+    "reason": "ok",
+    "track": "426049cedef2f364c827689cc35822229105ea71e1da312b3cac0c7b59d3f0fc"
+  },
+  {
+    "task": "cover",
+    "variant": "back",
+    "deflection_mm": 0.00561817,
+    "shift_mm": 0,
+    "steps": 606,
+    "phases": [
+      [
+        0,
+        "engage"
+      ],
+      [
+        35,
+        "lift"
+      ],
+      [
+        435,
+        "unload"
+      ],
+      [
+        463,
+        "exit"
+      ],
+      [
+        502,
+        "rest"
+      ]
+    ],
+    "peak_N": 3.433459,
+    "value": 95.53632,
+    "unit": "deg",
+    "rotation_slip_deg": 0.0,
+    "reason": "ok",
+    "track": "969bd401b7a7b83ef4ca82357764c751a4b5f79d745c932d721c83faffe0384b"
+  },
+  {
+    "task": "button",
+    "variant": "back",
+    "deflection_mm": 0.00500243,
+    "shift_mm": 0,
+    "steps": 473,
+    "phases": [
+      [
+        0,
+        "align"
+      ],
+      [
+        88,
+        "press"
+      ],
+      [
+        185,
+        "confirm"
+      ],
+      [
+        245,
+        "release"
+      ],
+      [
+        369,
+        "rest"
+      ]
+    ],
+    "peak_N": 2.463609,
+    "value": 1.62733,
+    "unit": "mm",
+    "rotation_slip_deg": 0.0,
+    "reason": "ok",
+    "track": "f172507e6081686162d17313cd55e0fec3c3aa9772f4ea1f9089319650c01baa"
+  },
+  {
+    "task": "panel",
+    "variant": "back",
+    "deflection_mm": 0.00120562,
+    "shift_mm": 0,
+    "steps": 626,
+    "phases": [
+      [
+        0,
+        "align"
+      ],
+      [
+        88,
+        "press"
+      ],
+      [
+        153,
+        "swipe"
+      ],
+      [
+        332,
+        "confirm"
+      ],
+      [
+        392,
+        "release"
+      ],
+      [
+        522,
+        "rest"
+      ]
+    ],
+    "peak_N": 1.119907,
+    "value": 0.64112,
+    "unit": "mm",
+    "rotation_slip_deg": 0.0,
+    "reason": "ok",
+    "track": "099e6bf9ced6179de7abe0708bd6091db2f951d64ac42c3ba28e4f664ef833d1"
+  }
+]
