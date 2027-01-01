@@ -2,6 +2,8 @@
 
 [大小脑与共享技能库总体规划](PLAN_HL.md) · [技能层实现、四种结果与故障对照](SKILLS.md) · [第一性原理设计的决定](PLAN_HL.md#decisions)
 
+[PCR01 v5 夹爪强度与反馈延迟](../experiments/pcr/v5/index.html) · [材料筛查与干涉复测](../experiments/pcr/v5/README.md) · [装配冲突](../library/review-pcr-v5.json)
+
 [PCR01 v4 侧滑锁止与夹爪变形](../experiments/pcr/v4/index.html) · [三版对照与受力](../experiments/pcr/v4/README.md) · [装配冲突](../library/review-pcr-v4.json)
 
 [PCR01 v3 满架与多用途夹爪](../experiments/pcr/v3/index.html) · [结构沿革、载荷与同单对比](../experiments/pcr/v3/README.md) · [暂用件冲突](../library/review-pcr-v3.json)

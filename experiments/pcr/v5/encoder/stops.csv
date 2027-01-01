@@ -1,0 +1,9 @@
+seed,kind,fault,v5_combined,old_checks,guard,x_mm,op,result,tool_N,checks
+7000542377,ep15,miss,retention,diagnosis,True,-37.5,open,no_contact,0.0,
+7000542377,pcr200,miss,no_contact,,True,-37.5,open,no_contact,0.0,
+7000542378,ep15,miss,retention,diagnosis,True,-37.5,open,no_contact,0.0,
+7000542378,pcr200,miss,rebound,diagnosis,True,-37.5,open,no_contact,0.0,
+7000542379,ep15,miss,retention,diagnosis,True,-37.5,open,no_contact,0.0,
+7000542379,pcr200,miss,rebound,diagnosis,True,-37.5,open,no_contact,0.0,
+7000542377,ep15,normal,ok,,False,,return,ok,0.0,
+7000542377,pcr200,normal,ok,,False,,return,ok,0.0,

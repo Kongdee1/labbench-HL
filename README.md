@@ -2,6 +2,8 @@
 
 我们的目标是让一套机器人系统接收工单，到不同柜子取件，完成转移、称量与设备交接，把结果归到正确的容器和孔位，再清退耗材、归还原件。**人或上层程序确定实验目标、先决条件和验收要求，机器人负责把目标排成可执行的动作。** 当前处于仿真与设计阶段，部件均暂用。
 
+**[PCR01 v5 夹爪强度与反馈延迟](experiments/pcr/v5/index.html)** · [同单结果](experiments/pcr/v5/README.md#pairs) · [连续开合和公差复测](experiments/pcr/v5/README.md#recheck) · [零件与冲突](library/review-pcr-v5.json)
+
 **[PCR01 v4 侧滑锁止和夹爪变形](experiments/pcr/v4/index.html)** · [三版对照](experiments/pcr/v4/README.md#pairs) · [上拉反例与挠度](experiments/pcr/v4/README.md#forces) · [36 项暂用件](library/parts/pcr-v4.csv) · [装配冲突](library/review-pcr-v4.json)
 
 **[PCR01 v3 满架取管、管套装卸和多用途夹爪](experiments/pcr/v3/index.html)** · [固定凸起的受力与局限](experiments/pcr/v3/README.md#rib) · [与 v2 同单对比](experiments/pcr/v3/README.md#pairs) · [八种操作](experiments/pcr/v3/README.md#tools) · [暂用件冲突](library/review-pcr-v3.json)
@@ -32,7 +34,7 @@
 
 ## 整间实验室怎样完成一张工单？
 
-已经跑通的[四管教学 PCR 数字工单](experiments/pcr/v1/README.md#actions)用三台车连接冷冻柜、洁净配液台、热循环仪和电泳成像位。每份待判模板都有分装管、反应管、泳道和结果回执。三车运输整盒，[固定工位](experiments/pcr/v4/README.md#motion)逐支求解空管接触。两者共用工单时钟，体积仍按账核验。
+已经跑通的[四管教学 PCR 数字工单](experiments/pcr/v1/README.md#actions)用三台车连接冷冻柜、洁净配液台、热循环仪和电泳成像位。每份待判模板都有分装管、反应管、泳道和结果回执。三车运输整盒，[固定工位](experiments/pcr/v5/README.md#motion)逐支求解空管接触。两者共用工单时钟，体积仍按账核验。
 
 以**合成核酸参考品的盲样浓度复核**为设计例。科学上，要分清读数变动来自样品差异、转移偏差还是仪器漂移。工程上，要能证明哪只管、哪个孔、哪次交付对应哪份原始结果。首轮用空件、模拟液和数字读数验证这些关系，尚未开展该实验。
 
@@ -54,6 +56,8 @@
 <a id="evidence"></a>
 
 ## 已经验证了哪些能力？
+
+2027-01-01，[PCR01 v5](experiments/pcr/v5/README.md)保留原圆头作为对照。背筋版在五组载荷下通过 30/30 组动作、屈服与疲劳筛查。连续开合暴露出横移累积，改用更深的接触位置后，两类空件各完成 24 轮并取还。所有规格暂用。
 
 2027-01-01，[PCR01 v4](experiments/pcr/v4/README.md)用侧滑扣边固定空管肩，保留同一副夹爪。原圆头和背筋分别用相同的 33 单和五组载荷与 v3 对照。材料、带宽和装配公差仍需核实。
 
@@ -225,7 +229,7 @@
 
 ## 目前在做什么？
 
-[PCR01 的下一步](experiments/pcr/v4/README.md#limits)是量化控制延迟和装配公差，复核强度与运输状态。[v4 暂用件冲突](library/review-pcr-v4.json) · [v3 结构冲突](library/review-pcr-v3.json) · 小量程校准仍待独立验证。[单管装配冲突](library/review-pcr-v2.json) · [原套件待核项](library/review-pcr-v1.json)
+[PCR01 的下一步](experiments/pcr/v5/README.md#limits)是复核过渡圆角、配选可行性和执行器带宽。[v5 暂用件冲突](library/review-pcr-v5.json) · [v4 暂用件冲突](library/review-pcr-v4.json) · [v3 结构冲突](library/review-pcr-v3.json) · 小量程校准仍待独立验证。[单管装配冲突](library/review-pcr-v2.json) · [原套件待核项](library/review-pcr-v1.json)
 
 **下一步验证伸臂导向和无法自行撤离的故障车。** [MO4](experiments/mobile_order/v4/README.md#fit)使用理想滑动关节，伸到交接口时臂后端与梁前缘沿纵向还差 57 mm。需要把真实滑套、装配误差和负载纳入碰撞检查，并在故障车不能移动时保持隔离。[整室验收顺序](docs/architecture/mobile/README.md#next) · [对接、重启与计量记录](docs/status/README.md#plan)
 

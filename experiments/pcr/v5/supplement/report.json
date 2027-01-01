@@ -1,0 +1,13 @@
+{
+  "freeze": "1f9da2855b5f15e965c3e460dd5f4e8861abfd3edc089cb5acceb74f48e94154",
+  "seed": 9008949527,
+  "code": "db2b881a4d6b691d6dabd2a506425047af57b20fa603e40c3853cb750e07f084",
+  "advance_mm": 1.5,
+  "guide_min_mm": 0.01,
+  "files": {
+    "cases.csv": "5bfa5dba75ffbf7976670fa31dc0a2e53d5599f3d970e9e3d1d177dade1cd493",
+    "cycles.csv": "1c841c5e94956de48a5e0e549998ea034e77bfe3b70e8b55dfacab73db9744de",
+    "trials.jsonl.gz": "505a418899df697ea665fb762e287d7b7a7e7a845a43dd84e652f35944866291",
+    "tracks.npz": "e3971c12765213b2b3c72474c14d655f5ac224b71523aceea33e33e7edc62325"
+  }
+}
