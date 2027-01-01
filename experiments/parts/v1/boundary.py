@@ -23,9 +23,20 @@ class State:
     touched_post: bool  # the item has been on the post-amplification side
 
 
-def moves(state):
-    """Every move the hardware permits from here. The interlock is in the guards, not in a rule."""
+def moves(state, faults=()):
+    """Every move the hardware permits from here. The interlock is in the guards, not in a rule.
+
+    A fault makes a guard read the wrong thing, which is how an interlock fails in practice:
+    "outer_sensor_stuck_closed" means the interlock believes the outer door is shut when it is
+    open, and "lock_forgets_history" means the lock cannot tell a used item from a fresh one.
+    """
     out = []
+    blind = "outer_sensor_stuck_closed" in faults
+    amnesia = "lock_forgets_history" in faults
+    if blind and not state.inner:
+        out.append(State(state.item, state.outer, True, state.touched_post))
+    if amnesia and state.inner and not state.outer and state.item == "post":
+        out.append(State("lock", False, True, state.touched_post))
     if not state.inner and not state.outer:
         out.append(State(state.item, True, False, state.touched_post))
         out.append(State(state.item, False, True, state.touched_post))
@@ -49,11 +60,11 @@ def moves(state):
     return out
 
 
-def reachable(start=None):
+def reachable(start=None, faults=()):
     start = start or State("pre", False, False, False)
     seen, queue = {start}, [start]
     while queue:
-        for nxt in moves(queue.pop()):
+        for nxt in moves(queue.pop(), faults):
             if nxt not in seen:
                 seen.add(nxt)
                 queue.append(nxt)
@@ -90,11 +101,21 @@ def geometry(spec=None):
     }
 
 
-def report(spec=None):
-    states = reachable()
+def report(spec=None, faults=()):
+    states = reachable(faults=faults)
     bad = violations(states)
     return {
+        "faults": list(faults),
         "states": len(states),
         "violations": {k: len(v) for k, v in bad.items()},
         "geometry": geometry(spec),
+    }
+
+
+def with_faults(spec=None):
+    """The same check with each interlock fault injected, so the check is shown to have teeth."""
+    return {
+        "clean": report(spec),
+        "outer_sensor_stuck_closed": report(spec, ("outer_sensor_stuck_closed",)),
+        "lock_forgets_history": report(spec, ("lock_forgets_history",)),
     }

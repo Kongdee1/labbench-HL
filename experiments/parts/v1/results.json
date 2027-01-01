@@ -349,22 +349,69 @@
     "clearance_mm": 1.5
   },
   "boundary": {
-    "states": 12,
-    "violations": {
-      "both_doors_open": 0,
-      "returned_after_post": 0,
-      "left_the_chute": 0
+    "clean": {
+      "faults": [],
+      "states": 12,
+      "violations": {
+        "both_doors_open": 0,
+        "returned_after_post": 0,
+        "left_the_chute": 0
+      },
+      "geometry": {
+        "chute_throat_mm": 95.0,
+        "chute_slot_height_mm": 20.0,
+        "plate_short_side_mm": 85.48,
+        "chute_passes_a_sealed_plate": true,
+        "chute_blocks_a_loaded_carrier": true,
+        "port_bore_mm": 2.0,
+        "needle_od_mm": 0.72,
+        "port_passes_the_needle": true,
+        "port_clearance_mm": 1.28
+      }
     },
-    "geometry": {
-      "chute_throat_mm": 95.0,
-      "chute_slot_height_mm": 20.0,
-      "plate_short_side_mm": 85.48,
-      "chute_passes_a_sealed_plate": true,
-      "chute_blocks_a_loaded_carrier": true,
-      "port_bore_mm": 2.0,
-      "needle_od_mm": 0.72,
-      "port_passes_the_needle": true,
-      "port_clearance_mm": 1.28
+    "outer_sensor_stuck_closed": {
+      "faults": [
+        "outer_sensor_stuck_closed"
+      ],
+      "states": 16,
+      "violations": {
+        "both_doors_open": 4,
+        "returned_after_post": 0,
+        "left_the_chute": 0
+      },
+      "geometry": {
+        "chute_throat_mm": 95.0,
+        "chute_slot_height_mm": 20.0,
+        "plate_short_side_mm": 85.48,
+        "chute_passes_a_sealed_plate": true,
+        "chute_blocks_a_loaded_carrier": true,
+        "port_bore_mm": 2.0,
+        "needle_od_mm": 0.72,
+        "port_passes_the_needle": true,
+        "port_clearance_mm": 1.28
+      }
+    },
+    "lock_forgets_history": {
+      "faults": [
+        "lock_forgets_history"
+      ],
+      "states": 15,
+      "violations": {
+        "both_doors_open": 0,
+        "returned_after_post": 3,
+        "left_the_chute": 0
+      },
+      "geometry": {
+        "chute_throat_mm": 95.0,
+        "chute_slot_height_mm": 20.0,
+        "plate_short_side_mm": 85.48,
+        "chute_passes_a_sealed_plate": true,
+        "chute_blocks_a_loaded_carrier": true,
+        "port_bore_mm": 2.0,
+        "needle_od_mm": 0.72,
+        "port_passes_the_needle": true,
+        "port_clearance_mm": 1.28
+      }
     }
   },
   "holder": {

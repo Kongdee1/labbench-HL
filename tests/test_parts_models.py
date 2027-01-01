@@ -130,3 +130,13 @@ def test_the_chute_passes_a_sealed_plate_and_stops_a_loaded_carrier(spec):
     assert geo["chute_passes_a_sealed_plate"] is True
     assert geo["chute_blocks_a_loaded_carrier"] is True
     assert geo["port_passes_the_needle"] is True
+
+
+def test_injecting_an_interlock_fault_breaks_the_boundary(spec):
+    """A check that nothing can break is a check that proves nothing."""
+    from experiments.parts.v1.boundary import with_faults
+
+    out = with_faults(spec)
+    assert sum(out["clean"]["violations"].values()) == 0
+    assert out["outer_sensor_stuck_closed"]["violations"]["both_doors_open"] > 0
+    assert out["lock_forgets_history"]["violations"]["returned_after_post"] > 0

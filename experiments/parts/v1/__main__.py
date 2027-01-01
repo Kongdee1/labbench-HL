@@ -8,7 +8,7 @@ from .seat import Seat
 from .septum import Puncture
 from .holder import Holder
 from .cup import Pan
-from .boundary import report as boundary
+from .boundary import with_faults
 
 HERE = Path(__file__).resolve().parent
 
@@ -24,7 +24,7 @@ def main():
         },
         "septum": {"single": Puncture(spec).push(), "series": Puncture(spec).series()},
         "cup": Pan(spec).compare(),
-        "boundary": boundary(spec),
+        "boundary": with_faults(spec),
         "holder": {
             "needed": Holder(spec).needed(),
             "without_retention": Holder(spec, retention_n=0.0).withdraw(drag_n=2.0),
@@ -43,7 +43,7 @@ def main():
     print("septum", out["septum"]["single"]["outcome"], out["septum"]["single"]["peak_force_n"], "N")
     print("cup reads", out["cup"]["collar_clear"]["reading_g"], "g, error",
           out["cup"]["collar_clear"]["error_mg"], "mg")
-    print("boundary states", out["boundary"]["states"], out["boundary"]["violations"])
+    print("boundary", {k: v["violations"] for k, v in out["boundary"].items()})
     print("holder needs", out["holder"]["needed"]["required_n"], "N against a",
           out["holder"]["needed"]["weight_n"], "N tube")
 
