@@ -1,0 +1,344 @@
+{
+  "version": "lab-v1-sim",
+  "drawn_utc": "2027-01-01",
+  "note": "仿真用数值。source 只有三种：measured 实测、datasheet 厂家资料、assumed 假设。测量量的 assumed 给区间，判据和目标值可给单点。任何一项改动都要同时改 source。",
+  "sources": {
+    "measured": "本仓库里有实测记录，写明出处",
+    "datasheet": "厂家公开资料，url 在器件库条目里",
+    "assumed": "项目假设，尚无实测，按区间使用"
+  },
+  "parameters": {
+    "septum.thickness_mm": {
+      "part": "septum-film",
+      "unit": "mm",
+      "source": "assumed",
+      "range": [
+        0.2,
+        0.4
+      ]
+    },
+    "septum.puncture_force_n": {
+      "part": "septum-film",
+      "unit": "N",
+      "source": "assumed",
+      "range": [
+        2.0,
+        8.0
+      ],
+      "note": "22G 钝头穿弹性体的估计，穿刺力实验后替换"
+    },
+    "septum.punctures_allowed": {
+      "part": "septum-film",
+      "unit": "次",
+      "source": "assumed",
+      "range": [
+        1,
+        3
+      ],
+      "note": "上限验证前按 1 次用，按 3 次设计"
+    },
+    "septum.leak_limit_ul_per_h": {
+      "part": "septum-film",
+      "unit": "µL/h",
+      "source": "assumed",
+      "value": 0.1,
+      "note": "60 °C 下每孔蒸发与渗漏预算"
+    },
+    "needle.od_mm": {
+      "part": "pierce-needle",
+      "unit": "mm",
+      "source": "datasheet",
+      "value": 0.72,
+      "note": "22G 标称外径"
+    },
+    "needle.id_mm": {
+      "part": "pierce-needle",
+      "unit": "mm",
+      "source": "datasheet",
+      "value": 0.41,
+      "note": "22G 常规壁厚"
+    },
+    "needle.tip_length_mm": {
+      "part": "pierce-needle",
+      "unit": "mm",
+      "source": "datasheet",
+      "value": 38.0
+    },
+    "needle.bend_limit_n": {
+      "part": "pierce-needle",
+      "unit": "N",
+      "source": "assumed",
+      "range": [
+        0.5,
+        2.0
+      ],
+      "note": "侧向力上限，超过即判为弯针"
+    },
+    "needle.fine_id_mm": {
+      "part": "fine-needle",
+      "unit": "mm",
+      "source": "assumed",
+      "value": 0.33
+    },
+    "needle.hang_drop_ul": {
+      "part": "fine-needle",
+      "unit": "µL",
+      "source": "assumed",
+      "range": [
+        0.0,
+        4.0
+      ],
+      "note": "化学线 CH1 的仿真假设"
+    },
+    "vessel.well_id_mm": {
+      "part": "plate-96-sealed",
+      "unit": "mm",
+      "source": "assumed",
+      "value": 5.5,
+      "note": "0.2 mL 孔口内径估计"
+    },
+    "vessel.well_depth_mm": {
+      "part": "plate-96-sealed",
+      "unit": "mm",
+      "source": "assumed",
+      "value": 15.0
+    },
+    "vessel.usable_volume_ul": {
+      "part": "plate-96-sealed",
+      "unit": "µL",
+      "source": "assumed",
+      "range": [
+        5.0,
+        150.0
+      ],
+      "note": "QP1 单孔用 20 µL"
+    },
+    "vessel.dead_volume_ul": {
+      "part": "plate-96-sealed",
+      "unit": "µL",
+      "source": "assumed",
+      "value": 2.0
+    },
+    "vessel.tube_id_mm": {
+      "part": "ep15-septum",
+      "unit": "mm",
+      "source": "assumed",
+      "value": 9.0,
+      "note": "ep15 外径 10.8 为 datasheet，内径为估计"
+    },
+    "pump.stroke_volume_ml": {
+      "part": "syringe20",
+      "unit": "mL",
+      "source": "assumed",
+      "range": [
+        0.01,
+        20.0
+      ],
+      "note": "选型要求，非实测"
+    },
+    "pump.resolution_ul": {
+      "part": "syringe20",
+      "unit": "µL",
+      "source": "assumed",
+      "value": 1.0
+    },
+    "pump.backlash_ul": {
+      "part": "syringe20",
+      "unit": "µL",
+      "source": "assumed",
+      "range": [
+        0.5,
+        3.0
+      ],
+      "note": "换向空程，直接进体积误差"
+    },
+    "pump.pressure_range_kpa": {
+      "part": "syringe20",
+      "unit": "kPa",
+      "source": "assumed",
+      "range": [
+        -80.0,
+        300.0
+      ],
+      "note": "堵针与空吸的判据靠它"
+    },
+    "pump.fine_stroke_ul": {
+      "part": "zeus",
+      "unit": "µL",
+      "source": "datasheet",
+      "range": [
+        1.0,
+        1000.0
+      ],
+      "note": "终点前的细加用现有件"
+    },
+    "coldzone.setpoint_c": {
+      "part": "cold-holder",
+      "unit": "°C",
+      "source": "assumed",
+      "value": 4.0
+    },
+    "coldzone.range_c": {
+      "part": "cold-holder",
+      "unit": "°C",
+      "source": "assumed",
+      "range": [
+        2.0,
+        8.0
+      ]
+    },
+    "block.ramp_rate_c_per_s": {
+      "part": "thermal-block",
+      "unit": "°C/s",
+      "source": "assumed",
+      "range": [
+        2.0,
+        4.0
+      ],
+      "note": "半导体制冷热循环仪的常见区间"
+    },
+    "block.sensor_accuracy_c": {
+      "part": "thermal-block",
+      "unit": "°C",
+      "source": "assumed",
+      "value": 0.3,
+      "note": "对应能力编号 DEV04 的带宽判据"
+    },
+    "block.setpoint_band_c": {
+      "part": "thermal-block",
+      "unit": "°C",
+      "source": "assumed",
+      "value": 1.0
+    },
+    "rinse.cycles": {
+      "part": "rinse-station",
+      "unit": "次",
+      "source": "assumed",
+      "value": 3
+    },
+    "rinse.volume_ml": {
+      "part": "rinse-station",
+      "unit": "mL",
+      "source": "assumed",
+      "value": 2.0
+    },
+    "rinse.carryover_fraction": {
+      "part": "rinse-station",
+      "unit": "1",
+      "source": "assumed",
+      "value": 0.0001,
+      "note": "清洗后残留比例上限"
+    },
+    "seat.pin_clearance_mm": {
+      "part": "carrier-seat",
+      "unit": "mm",
+      "source": "assumed",
+      "value": 0.05
+    },
+    "seat.repeatability_mm": {
+      "part": "carrier-seat",
+      "unit": "mm",
+      "source": "assumed",
+      "value": 0.02,
+      "note": "三点座的重复落座偏差目标"
+    },
+    "seat.insert_force_n": {
+      "part": "carrier-seat",
+      "unit": "N",
+      "source": "assumed",
+      "range": [
+        1.0,
+        6.0
+      ]
+    },
+    "balance.cup_capacity_g": {
+      "part": "wxs",
+      "unit": "g",
+      "source": "datasheet",
+      "value": 220.0,
+      "note": "滴定杯秤，满载约 150 g，余量够"
+    },
+    "balance.cup_readability_mg": {
+      "part": "wxs",
+      "unit": "mg",
+      "source": "datasheet",
+      "value": 0.1
+    },
+    "balance.cup_noise_mg": {
+      "part": "wxs",
+      "unit": "mg",
+      "source": "assumed",
+      "value": 0.5,
+      "note": "化学线的仿真假设，待实测"
+    },
+    "balance.bottle_capacity_g": {
+      "part": "tal221",
+      "unit": "g",
+      "source": "datasheet",
+      "value": 500.0,
+      "note": "碱液瓶满瓶约 285 g，超出 wxs 量程"
+    },
+    "balance.bottle_noise_mg": {
+      "part": "tal221",
+      "unit": "mg",
+      "source": "assumed",
+      "value": 1.0,
+      "note": "原表即标为估计"
+    },
+    "probe.response_s": {
+      "part": "ph-probe",
+      "unit": "s",
+      "source": "assumed",
+      "range": [
+        2.0,
+        6.0
+      ],
+      "note": "到 95% 的时间"
+    },
+    "probe.reject_s": {
+      "part": "ph-probe",
+      "unit": "s",
+      "source": "assumed",
+      "value": 30.0,
+      "note": "超过即判电极不可用"
+    },
+    "probe.noise_ph": {
+      "part": "ph-probe",
+      "unit": "pH",
+      "source": "assumed",
+      "value": 0.005
+    },
+    "probe.bias_ph": {
+      "part": "ph-probe",
+      "unit": "pH",
+      "source": "assumed",
+      "value": 0.05
+    },
+    "stirrer.mix_time_constant_s": {
+      "part": "stirrer",
+      "unit": "s",
+      "source": "assumed",
+      "range": [
+        1.0,
+        3.0
+      ]
+    },
+    "stirrer.settle_after_stop_s": {
+      "part": "stirrer",
+      "unit": "s",
+      "source": "assumed",
+      "range": [
+        1.0,
+        3.0
+      ],
+      "note": "停搅到读数稳定的等待"
+    },
+    "clarity.resolution_fraction": {
+      "part": "clarity-check",
+      "unit": "1",
+      "source": "assumed",
+      "value": 0.002,
+      "note": "分辨约 0.2% 未溶固体"
+    }
+  }
+}

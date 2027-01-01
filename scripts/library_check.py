@@ -1,0 +1,155 @@
+"""Check the parts library and write the human-readable view of lab-v1.
+
+Rules enforced here, so they cannot quietly rot:
+
+- every item carries class, status, basis, interface, verification, simulation;
+- a modified standard part (改造件) names the part it came from, what changed,
+  why, what that invalidates and what it keeps, and the base must exist;
+- simulation is one of ready, geometry-only, none, so a consumer can tell what
+  can be modelled today;
+- every simulation parameter points at an item that exists and says whether its
+  value is measured, from a datasheet, or assumed;
+- ids do not collide with the older catalogs.
+
+    python -m scripts.library_check            # check only
+    python -m scripts.library_check --csv      # check, then rewrite the CSV view
+"""
+
+import argparse
+import csv
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+LIB = ROOT / "library"
+OLD_PARTS = LIB / "parts" / "v1.json"
+OLD_INSTRUMENTS = LIB / "instruments" / "v1.json"
+NEW_PARTS = LIB / "parts" / "lab-v1.json"
+NEW_INSTRUMENTS = LIB / "instruments" / "lab-v1.json"
+SIM = LIB / "parts" / "lab-v1-sim.json"
+VIEW = LIB / "parts" / "lab-v1.csv"
+
+CLASSES = {"标准件", "外购件", "自定义件", "改造件", "替身", "工装"}
+STATUS = {"provisional", "reviewed"}
+SIMULATION = {"ready", "geometry-only", "none"}
+SOURCES = {"measured", "datasheet", "assumed"}
+REQUIRED = ("name", "class", "line", "status", "basis", "interface", "verification", "simulation")
+MODIFICATION = ("base", "base_file", "changed", "reason", "invalidates", "keeps")
+COLUMNS = ["编号", "名称", "类别", "线", "改自", "状态", "仿真", "接口", "定型前核对"]
+
+
+def load():
+    return {
+        "old_parts": json.loads(OLD_PARTS.read_text()),
+        "old_instruments": json.loads(OLD_INSTRUMENTS.read_text()),
+        "parts": json.loads(NEW_PARTS.read_text()),
+        "instruments": json.loads(NEW_INSTRUMENTS.read_text()),
+        "sim": json.loads(SIM.read_text()),
+    }
+
+
+def items(data):
+    return {**data["parts"]["items"], **data["instruments"]["items"]}
+
+
+def known(data):
+    return set(items(data)) | set(data["old_parts"]) | set(data["old_instruments"])
+
+
+def problems(data=None):
+    """Return every problem as one line. An empty list means the library checks out."""
+    data = data or load()
+    found = []
+    new = items(data)
+    old = set(data["old_parts"]) | set(data["old_instruments"])
+    for key in sorted(set(new) & old):
+        found.append(f"{key}: id already used in the v1 catalogs")
+    for key, item in sorted(new.items()):
+        for field in REQUIRED:
+            if not item.get(field):
+                found.append(f"{key}: missing {field}")
+        if item.get("class") not in CLASSES:
+            found.append(f"{key}: class {item.get('class')!r} is not one of {sorted(CLASSES)}")
+        if item.get("status") not in STATUS:
+            found.append(f"{key}: status {item.get('status')!r}")
+        if item.get("simulation") not in SIMULATION:
+            found.append(f"{key}: simulation {item.get('simulation')!r}")
+        if item.get("class") == "改造件":
+            mod = item.get("modification")
+            if not mod:
+                found.append(f"{key}: 改造件 without a modification record")
+                continue
+            for field in MODIFICATION:
+                if not mod.get(field):
+                    found.append(f"{key}: modification missing {field}")
+            base = mod.get("base")
+            if base and base not in known(data):
+                found.append(f"{key}: modification base {base!r} is not in the library")
+            if base == key:
+                found.append(f"{key}: modification base points at itself")
+            if item.get("basis") != "modified":
+                found.append(f"{key}: 改造件 should carry basis 'modified'")
+        elif item.get("modification"):
+            found.append(f"{key}: modification record on a {item['class']}")
+    for name, row in sorted(data["sim"]["parameters"].items()):
+        if row.get("source") not in SOURCES:
+            found.append(f"{name}: source {row.get('source')!r}")
+        if row.get("part") not in known(data):
+            found.append(f"{name}: part {row.get('part')!r} is not in the library")
+        if ("value" in row) == ("range" in row):
+            found.append(f"{name}: give either value or range")
+        span = row.get("range")
+        if span is not None and (len(span) != 2 or span[0] >= span[1]):
+            found.append(f"{name}: range {span} is not ordered")
+        if not row.get("unit"):
+            found.append(f"{name}: missing unit")
+    return found
+
+
+def view(data=None):
+    data = data or load()
+    rows = []
+    for key, item in items(data).items():
+        mod = item.get("modification") or {}
+        rows.append(
+            {
+                "编号": key,
+                "名称": item["name"],
+                "类别": item["class"],
+                "线": item["line"],
+                "改自": mod.get("base", ""),
+                "状态": item["status"],
+                "仿真": item["simulation"],
+                "接口": item["interface"],
+                "定型前核对": item["verification"],
+            }
+        )
+    return rows
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--csv", action="store_true", help="rewrite the CSV view")
+    args = parser.parse_args(argv)
+    data = load()
+    found = problems(data)
+    for line in found:
+        print(line)
+    if found:
+        return 1
+    if args.csv:
+        with VIEW.open("w", newline="") as stream:
+            writer = csv.DictWriter(stream, fieldnames=COLUMNS)
+            writer.writeheader()
+            writer.writerows(view(data))
+        print(f"wrote {VIEW}")
+    counted = {}
+    for item in items(data).values():
+        counted[item["class"]] = counted.get(item["class"], 0) + 1
+    print("items", len(items(data)), counted)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
