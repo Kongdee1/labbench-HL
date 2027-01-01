@@ -5,7 +5,11 @@ from skills.contract import DONE, FAILED, REFUSED, RESULTS, UNCERTAIN
 from skills.titration import TITRATION_SKILLS, titration_catalog, titration_digests
 from skills.titration_order import TitrationBench, TitrationOrder, run_titration
 
-ORDER = TitrationOrder("CH1-T", ("s1",))
+def make(samples, **options):
+    return TitrationOrder("CH1-T", samples, **{"weaker_acid_excluded_by": "recipe-1", **options})
+
+
+ORDER = make(("s1",))
 
 
 def go(order=ORDER, seed=5, **options):
@@ -24,7 +28,7 @@ def test_catalog_declares_a_full_contract():
 
 
 def test_two_unknown_samples_are_reported_correctly():
-    order = TitrationOrder("CH1-T", ("s1", "s2"))
+    order = make(("s1", "s2"))
     run, bench = go(order)
     assert run.status == DONE and set(run.values) == {"s1", "s2"}
     for name, value in run.values.items():
@@ -32,7 +36,7 @@ def test_two_unknown_samples_are_reported_correctly():
 
 
 def test_a_bad_sample_does_not_withhold_the_good_one():
-    run, bench = go(TitrationOrder("CH1-T", ("s1", "s2")), faults=("leak",), target="s1")
+    run, bench = go(make(("s1", "s2")), faults=("leak",), target="s1")
     assert run.status == UNCERTAIN and set(run.values) == {"s2"}
     assert run.values["s2"] == pytest.approx(bench.truth["s2"], rel=0.01)
 
@@ -40,7 +44,7 @@ def test_a_bad_sample_does_not_withhold_the_good_one():
 @pytest.mark.parametrize("fault,status", [
     ("probe_drift", None), ("scale_bias", UNCERTAIN), ("leak", UNCERTAIN), ("probe_stuck", None),
     ("pump_stall", FAILED), ("undissolved", FAILED), ("swapped_vessel", UNCERTAIN),
-    ("scales_disagree", UNCERTAIN), ("base_expired", REFUSED), ("control_wrong", UNCERTAIN), ("probe_fouled", FAILED)])
+    ("scales_disagree", UNCERTAIN), ("base_expired", REFUSED), ("trap_expired", REFUSED), ("control_wrong", UNCERTAIN), ("probe_fouled", FAILED)])
 def test_faults_release_nothing(fault, status):
     for seed in range(2):
         run, _ = go(seed=seed, faults=(fault,))
@@ -58,6 +62,20 @@ def test_unsuitable_samples_are_withheld(options, reason):
     assert run.values == {} and reason in run.reason
 
 
+def test_dilute_sample_is_reported_with_the_larger_aliquot():
+    run, _ = go(truth={"s1": 0.02})
+    assert run.values == {}
+    run, _ = go(make(("s1",), aliquot_ml=20.0), truth={"s1": 0.02})
+    assert run.values["s1"] == pytest.approx(0.02, rel=0.01)
+
+
+@pytest.mark.parametrize("share,pka", [(0.01, 11), (0.05, 12)])
+def test_one_percent_of_pka11_and_five_percent_of_pka12_are_withheld(share, pka):
+    for seed in range(3):
+        run, _ = go(seed=seed, mixture=((share, 10 ** -pka),))
+        assert run.values == {}
+
+
 def test_strong_acid_is_handled_by_the_same_skill():
     run, bench = go(mixture=((1.0, 1e3),))
     assert run.values["s1"] == pytest.approx(bench.truth["s1"], rel=0.01)
@@ -65,16 +83,17 @@ def test_strong_acid_is_handled_by_the_same_skill():
 
 @pytest.mark.parametrize("options", [
     {"blanks": 1}, {"replicates": 1}, {"approved": False}, {"samples": ()},
-    {"samples": ("s1", "s1")}, {"samples": ("KHP",)}, {"control_molar": 0.5}])
+    {"samples": ("s1", "s1")}, {"samples": ("KHP",)}, {"control_molar": 0.5},
+    {"weaker_acid_excluded_by": " "}, {"aliquot_ml": 15.0}])
 def test_incomplete_orders_are_refused_before_moving(options):
-    order = TitrationOrder("CH1-T", **{"samples": ("s1",), **options})
+    order = make(**{"samples": ("s1",), **options})
     run, _ = go(order)
     assert run.status == REFUSED and not run.results
 
 
 def test_one_bottle_serves_two_samples_but_not_three():
-    TitrationOrder("CH1-T", ("s1", "s2")).check()
-    run, _ = go(TitrationOrder("CH1-T", ("s1", "s2", "s3")))
+    make(("s1", "s2")).check()
+    run, _ = go(make(("s1", "s2", "s3")))
     assert run.status == REFUSED and run.reason == "supply:base-insufficient"
 
 
@@ -88,7 +107,7 @@ def test_evaporation_is_told_apart_from_a_leak():
 
 
 def test_cup_and_bottle_stay_within_the_library_limits():
-    order = TitrationOrder("CH1-T", ("s1", "s2"))
+    order = make(("s1", "s2"))
     run, bench = go(order, truth={"s1": 0.1, "s2": 0.1})
     assert run.status == DONE
     assert sum(c._lost for c in bench._cups.values()) <= 130

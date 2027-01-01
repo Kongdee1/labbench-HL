@@ -13,6 +13,7 @@ class LabCup(Cup):
     def __init__(self, rng, kind, acid_mmol, base_molar, *, world=None, bottle=None, **options):
         world = world or {}
         self._world, self._bottle = world, bottle or {"left": 130.0}
+        self._bottle_noise = world.get("bottle_noise", Cup._bottle_noise)
         self._slope = world.get("slope", rng.uniform(0.98, 1.0))
         self._evap_rate = rng.uniform(*EVAPORATION_G_S) * world.get("evaporation", 1.0)
         self._evaporated = self._zero_evap = self._false_mass = 0.0

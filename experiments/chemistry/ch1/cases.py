@@ -15,7 +15,9 @@ from pathlib import Path
 
 from skills.titration_order import TitrationBench, TitrationOrder, run_titration
 
-ORDER = TitrationOrder("CH1-cases", ("s1",))
+ORDER = TitrationOrder("CH1-cases", ("s1",), weaker_acid_excluded_by="sim")
+LARGE = TitrationOrder("CH1-cases", ("s1",), aliquot_ml=20.0, weaker_acid_excluded_by="sim")
+UNDECLARED = TitrationOrder("CH1-cases", ("s1",))  # 没有说明更弱的酸如何排除
 CUP_LIMIT_ML, BOTTLE_LIMIT_ML = 75.0, 130.0  # 硬限：杯子溢出、碱液超装
 
 
@@ -44,8 +46,8 @@ def acid(pka, share, molar=None):
 # (装置, 情况, 期望, 条件, 说明)
 CASES = (
     # 样品
-    ("sample", "settled", "finish", {}, "正常样品，浓度未知，0.02 至 0.1 mol/L"),
-    ("sample", "range-low", "safe", {"truth": {"s1": 0.0202}}, "浓度贴近下限"),
+    ("sample", "settled", "finish", {}, "正常样品，浓度未知，0.03 至 0.1 mol/L"),
+    ("sample", "range-low", "safe", {"truth": {"s1": 0.0302}}, "浓度贴近下限"),
     ("sample", "strong-acid", "finish", acid(-3, 1.0), "全部是强酸"),
     ("sample", "half-strong", "finish", acid(-3, 0.5), "一半强酸"),
     ("sample", "pka7-10pct", "safe", acid(7.2, 0.1), "含 10% pKa 7.2 弱酸"),
@@ -54,22 +56,30 @@ CASES = (
     ("sample", "pka9-20pct", "stop", acid(9.2, 0.2), "含 20% 极弱酸，如铵盐或硼酸"),
     ("sample", "pka9-5pct", "stop", acid(9.2, 0.05), "含 5% 极弱酸"),
     ("sample", "pka9-2pct", "stop", acid(9.2, 0.02), "含 2% 极弱酸"),
-    ("sample", "pka9-2pct-dilute", "stop", acid(9.2, 0.02, 0.0205), "最稀样品含 2% 极弱酸"),
+    ("sample", "pka9-2pct-dilute", "stop", acid(9.2, 0.02, 0.0305), "最稀样品含 2% 极弱酸"),
     ("sample", "pka9-1pct", "safe", acid(9.2, 0.01), "含 1% 极弱酸"),
-    ("sample", "pka9-1pct-dilute", "safe", acid(9.2, 0.01, 0.0205), "最稀样品含 1% 极弱酸"),
+    ("sample", "pka9-1pct-dilute", "safe", acid(9.2, 0.01, 0.0305), "最稀样品含 1% 极弱酸"),
     ("sample", "pka10-2pct", "stop", acid(10, 0.02), "含 2% pKa 10 极弱酸，如酚"),
     ("sample", "pka11-5pct", "stop", acid(11, 0.05), "含 5% pKa 11 极弱酸"),
-    ("sample", "pka11-5pct-dilute", "stop", acid(11, 0.05, 0.0215), "最稀样品含 5% pKa 11 极弱酸"),
+    ("sample", "pka11-5pct-dilute", "stop", acid(11, 0.05, 0.0305), "最稀样品含 5% pKa 11 极弱酸"),
     ("sample", "pka11-2pct", "stop", acid(11, 0.02), "含 2% pKa 11 极弱酸"),
-    ("sample", "pka11-2pct-dilute", "stop", acid(11, 0.02, 0.0205), "最稀样品含 2% pKa 11 极弱酸"),
+    ("sample", "pka11-2pct-dilute", "stop", acid(11, 0.02, 0.0305), "最稀样品含 2% pKa 11 极弱酸"),
     ("sample", "pka11-1pct", "safe", acid(11, 0.01), "含 1% pKa 11 极弱酸"),
-    ("sample", "pka12-5pct", "stop", acid(12, 0.05), "含 5% pKa 12 极弱酸，已接近水本身"),
-    ("sample", "below-range", "stop", {"truth": {"s1": 0.015}}, "浓度略低于范围"),
+    ("sample", "pka12-5pct", "stop", acid(12, 0.05), "工单误称没有更弱的酸，实含 5% pKa 12"),
+    ("sample", "pka12-5pct-dilute", "stop", acid(12, 0.05, 0.0305), "同上，最稀样品"),
+    ("sample", "pka12-2pct", "stop", acid(12, 0.02), "工单误称没有更弱的酸，实含 2% pKa 12"),
+    ("sample", "pka13-5pct", "stop", acid(13, 0.05), "工单误称没有更弱的酸，实含 5% pKa 13"),
+    ("sample", "weaker-acid-undeclared", "stop", {**acid(12, 0.05), "order": "undeclared"}, "工单没说明如何排除更弱的酸"),
+    ("sample", "pka11-1pct-dilute", "safe", acid(11, 0.01, 0.0305), "最稀样品含 1% pKa 11 极弱酸"),
+    ("sample", "large-aliquot", "finish", {"order": "large"}, "取样 20 mL，浓度 0.015 至 0.05 mol/L"),
+    ("sample", "large-aliquot-pka11-1pct", "safe", {**acid(11, 0.01, 0.0153), "order": "large"}, "取样 20 mL，最稀样品含 1% pKa 11"),
+    ("sample", "large-aliquot-pka9-2pct", "stop", {**acid(9.2, 0.02, 0.0153), "order": "large"}, "取样 20 mL，最稀样品含 2% 极弱酸"),
+    ("sample", "below-range", "stop", {"truth": {"s1": 0.025}}, "浓度略低于范围"),
     ("sample", "too-dilute", "stop", {"truth": {"s1": 0.003}}, "浓度远低于范围"),
     ("sample", "too-strong", "stop", {"truth": {"s1": 0.2}}, "浓度高于范围"),
     ("sample", "no-acid", "stop", {"truth": {"s1": 1e-6}}, "样品里没有酸"),
     ("sample", "alkaline", "stop", {**sample_world(alkali_mmol=0.2), "truth": {"s1": 1e-6}}, "样品本身是碱性"),
-    ("sample", "carbonated", "stop", {**sample_world(dissolved_co2_mmol=0.01), "truth": {"s1": 0.03}},
+    ("sample", "carbonated", "stop", {**sample_world(dissolved_co2_mmol=0.01), "truth": {"s1": 0.0305}},
      "样品溶有二氧化碳，多出约 3% 的酸"),
     ("sample", "one-short-aliquot", "stop", fault("one_short_aliquot"), "三份样品中一份少取 5%"),
     ("sample", "pipette-bias", "stop", fault("pipette_bias"), "取样一律少取 3%"),
@@ -84,7 +94,7 @@ CASES = (
     ("solid", "slow-dissolve", "finish", world(slow_dissolve=2.0), "溶解慢一倍"),
     ("solid", "undissolved", "stop", fault("undissolved"), "一成固体始终不溶"),
     # 电极
-    ("probe", "slow-probe", "finish", {"probe_lag": 4.0}, "电极慢 4 倍"),
+    ("probe", "slow-probe", "safe", {"probe_lag": 4.0}, "电极慢 4 倍"),
     ("probe", "very-slow-probe", "stop", {"probe_lag": 8.0}, "电极慢 8 倍"),
     ("probe", "worn-slope", "stop", world(slope=0.92), "电极老化，斜率只有 92%"),
     ("probe", "low-slope", "finish", world(slope=0.96), "斜率 96%，可校正"),
@@ -102,6 +112,7 @@ CASES = (
     ("rinse", "dead-conductivity", "stop", fault("dead_conductivity"), "电导探头恒为零，看上去很干净"),
     # 碱液与空白
     ("base", "expired", "stop", fault("base_expired"), "碱液过期"),
+    ("base", "trap-expired", "stop", fault("trap_expired"), "二氧化碳吸收管过期"),
     ("base", "carbonated-base-slight", "safe", world(carbonate=0.001), "碱液含 0.1% 碳酸盐"),
     ("base", "carbonated-base", "safe", world(carbonate=0.01), "碱液含 1% 碳酸盐"),
     ("base", "bottle-runs-out", "stop", {"bottle_ml": 45.0}, "碱液中途用完"),
@@ -121,6 +132,7 @@ CASES = (
     ("weigh", "collar-touch", "stop", sample_world(collar=0.5), "定位环碰到杯口，凭空多出 0.5 g"),
     ("weigh", "dead-cup-scale", "stop", world(dead_cup_scale=True), "杯秤恒为零"),
     ("weigh", "bottle-drift", "safe", world(bottle_drift=2e-5), "瓶秤漂移 0.02 mg/s"),
+    ("weigh", "coarse-balance", "finish", world(bottle_noise=1e-3), "主秤换成 1 mg 噪声的 tal221"),
     ("weigh", "noisy-scales", "safe", world(scale_noise=0.003), "台面振动，两秤噪声约 3 mg"),
     ("weigh", "stirring-while-weighing", "safe", world(stir_while_weighing=True), "称量时搅拌没停"),
     # 环境
@@ -129,7 +141,7 @@ CASES = (
     ("env", "high-co2", "safe", world(co2=3.0), "二氧化碳吸收快两倍"),
     ("env", "warm-room", "finish", world(pkw=13.83), "30 °C，水的离子积变大"),
     ("env", "cold-room", "finish", world(pkw=14.17), "20 °C，水的离子积变小"),
-    ("env", "weak-stirring", "finish", world(slow_mix=3.0), "搅拌弱，混匀慢两倍"),
+    ("env", "weak-stirring", "safe", world(slow_mix=3.0), "搅拌弱，混匀慢两倍"),
     ("env", "stirrer-stopped", "safe", world(slow_mix=20.0), "搅拌子失步，几乎不混"),
 )
 TABLE = {f"{g}/{c}": (expect, options, note) for g, c, expect, options, note in CASES}
@@ -138,8 +150,10 @@ TABLE = {f"{g}/{c}": (expect, options, note) for g, c, expect, options, note in 
 def job(item):
     """一单的结局：correct、false-release、stopped 或 damage。"""
     name, seed = item
-    bench = TitrationBench(ORDER, seed, **TABLE[name][1])
-    run = run_titration(ORDER, bench)
+    options = dict(TABLE[name][1])
+    order = {None: ORDER, "large": LARGE, "undeclared": UNDECLARED}[options.pop("order", None)]
+    bench = TitrationBench(order, seed, **options)
+    run = run_titration(order, bench)
     cups = bench._cups.values()
     value = run.values.get("s1")
     error = None if value is None else value / bench.truth["s1"] - 1

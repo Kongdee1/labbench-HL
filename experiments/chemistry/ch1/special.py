@@ -8,7 +8,7 @@ from pathlib import Path
 
 from skills.titration_order import TitrationBench, TitrationOrder, run_titration
 
-ORDER = TitrationOrder("CH1-special", ("s1",))
+ORDER = TitrationOrder("CH1-special", ("s1",), weaker_acid_excluded_by="sim")
 CASES = {
     "unknown_0.01_to_0.1": {},
     "slow_probe_x4": {"probe_lag": 4.0},

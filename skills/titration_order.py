@@ -22,14 +22,15 @@ BOTTLE_ML = 130.0  # 器件库规定的单瓶装液量
 MEAN_EXCESS_LIMIT = 1.35  # 三次平行取平均；开发起点上正常最高 1.30，含 5% 极弱酸最低 1.48
 HIDDEN_FACTOR, HIDDEN_FLOOR = 1.65, 1e-4  # 单侧 95%；单杯噪声下限 mmol
 HIDDEN_SHARE, LATE_PH = 0.009, 9.4  # 从终点算起的份额上限；第二判据的起点
-LATE_MMOL = ((3e-4, 2e-3), (7e-4, 6e-4))  # 从 pH 9.4 算起的上限 mmol：两条线（常数，随酸量）取较小者
+LATE_MMOL = 6e-4  # 从 pH 9.4 算起的上限 mmol。不随酸量放宽：干净样品的这个量与浓度无关
+RESOLVED_PKA = 11.0  # 曲线能限住含量的最弱的酸。更弱的酸在水里几乎不耗碱，任何阈值都看不见
 CONTROL_MMOL = (1.6e-3, 1.6e-3)  # 质控样相对空白的上限 mmol
 BLANK_SPREAD_G = 0.012
-SAMPLE_RANGE = (0.0198, 0.105)  # 已验证的 0.02–0.1 mol/L；更稀时分不清少量 pKa 11 酸
+SAMPLE_RANGE = (0.297, 1.05)  # 每杯酸量 mmol。取 10 mL 对应 0.03–0.1 mol/L，取 20 mL 对应 0.015–0.05；更少时分不清 1% pKa 11 酸
 BENCH_FAULTS = ("swapped_vessel", "scales_disagree", "base_expired", "control_wrong",
                 "feeder_empty", "feeder_runaway", "feeder_slow", "clumps", "probe_fouled",
                 "dead_conductivity", "dirty_rinse_water", "damp_standard", "one_short_aliquot",
-                "pipette_bias", "one_dirty_blank", "dirty_blanks")
+                "pipette_bias", "trap_expired", "one_dirty_blank", "dirty_blanks")
 
 
 @dataclass(frozen=True)
@@ -40,7 +41,9 @@ class TitrationOrder:
     control_molar: float = 0.05
     solid_mg: float = 250.0  # 两个样品共用一瓶碱液
     blanks: int = 3
+    aliquot_ml: float = ALIQUOT_ML  # 样品取样量；质控样固定 10 mL
     approved: bool = True
+    weaker_acid_excluded_by: str = ""  # 凭什么说样品里没有 pKa 大于 11 的酸：配方、来源或另一种测量的编号
 
     def vessels(self):
         """杯号到（种类，样品号）。空白、基准、质控和样品都占固定杯位。"""
@@ -60,12 +63,16 @@ class TitrationOrder:
             raise Refused("order:incomplete")
         if not self.approved:
             raise Refused("order:unapproved")
+        if not self.weaker_acid_excluded_by.strip():
+            raise Refused("scope:acid-weaker-than-pka11-not-excluded")
         if self.blanks < 2:
             raise Refused("controls:no-blank")
         if self.replicates < 2:
             raise Refused("controls:no-replicates")
         if not 0.01 <= self.control_molar <= 0.1:
             raise Refused("controls:control-out-of-range")
+        if self.aliquot_ml not in (10.0, 20.0):
+            raise Refused("order:aliquot-not-validated")
         if self.base_needed_ml() > BOTTLE_ML:
             raise Refused("supply:base-insufficient")
         names = ("BLANK", "KHP", "CONTROL", *self.samples)
@@ -86,9 +93,10 @@ class TitrationBench:
         self._target, self._vessels, self._mixture = target, order.vessels(), tuple(mixture)
         rng = self._rng
         self._base = rng.uniform(0.095, 0.105)
-        self.truth = dict(truth or {s: rng.uniform(0.02, 0.1) for s in order.samples})
+        self.truth = dict(truth or {s: rng.uniform(0.3, 1.0) / order.aliquot_ml for s in order.samples})
         self._molar = {**self.truth, "CONTROL": order.control_molar * (
             1.03 if "control_wrong" in self._faults else 1.0)}
+        self._aliquot = order.aliquot_ml
         self._options, self._cups, self._dosed, self._solid = cup_options, {}, set(), {}
         self._feeders, self._rinses, self._clean = {}, {}, set()
         self._world, self._bottle = dict(world or {}), {"left": bottle_ml}
@@ -97,7 +105,7 @@ class TitrationBench:
         vessel = p.get("vessel")
         kind = self._vessels.get(vessel, (None,))[0]
         return {"vessel-known": vessel in self._vessels, "solid-vessel": kind == "solid",
-                "water-vessel": kind == "water", "base-valid": "base_expired" not in self._faults,
+                "water-vessel": kind == "water", "base-valid": not {"base_expired", "trap_expired"} & self._faults,
                 "not-yet-dosed": vessel not in self._dosed, "solid-empty": vessel not in self._feeders,
                 "solid-loaded": vessel in self._solid, "probe-checked": vessel in self._cups,
                 "probe-clean": vessel in self._clean}.get(name, False)
@@ -113,7 +121,7 @@ class TitrationBench:
                 mmol = self._solid[vessel] / KHP_MOLAR_MASS * (0.97 if "damp_standard" in self._faults else 1)
                 self._cups[vessel] = LabCup(self._rng, "khp", mmol, self._base, solid=True, **options)
             else:
-                mmol = 0.0 if kind == "water" else self._molar[name] * ALIQUOT_ML
+                mmol = 0.0 if kind == "water" else self._molar[name] * (self._aliquot if name in self.truth else ALIQUOT_ML)
                 mmol *= 0.97 if "pipette_bias" in self._faults else 1.0
                 if "one_short_aliquot" in self._faults and vessel.endswith("-2") and name in self.truth:
                     mmol *= 0.95
@@ -250,17 +258,18 @@ def run_titration(order, bench):
             run.results.append(Result("order-check", UNCERTAIN, None, reason, steps=channel.taken()))
             raise _Halt(UNCERTAIN, reason) from None
         against, limits = ("BLANK", CONTROL_MMOL) if name == "CONTROL" else (
-            "CONTROL", (HIDDEN_SHARE * acid, min(a + b * acid for a, b in LATE_MMOL)))
+            "CONTROL", (HIDDEN_SHARE * acid, LATE_MMOL))
         for own, reference, limit in zip(late[name], late[against], limits):
             judge("CHEM20", {"bound_mmol": excess_bound(own, reference, HIDDEN_FLOOR, HIDDEN_FACTOR),
                              "limit_mmol": limit})
 
     def concentration(name):
-        found = [grams(v, name) * base / ALIQUOT_ML for v in groups[name]]
+        aliquot = ALIQUOT_ML if name == "CONTROL" else order.aliquot_ml
+        found = [grams(v, name) * base / aliquot for v in groups[name]]
         ratios = [r.evidence["excess_ratio"] for r in run.results
                   if r.skill == "dose_to_endpoint" and r.params["vessel"] in groups[name]]
         value = judge("CHEM14", {"values": found, "limit": RANGE_LIMIT})
-        hidden(name, value * ALIQUOT_ML)
+        hidden(name, value * aliquot)
         # 比值按空白实测的氢氧根标度修正，温度变化不会被误当成极弱酸
         judge("CHEM17", {"ratio": sum(ratios) / len(ratios) / late["scale"], "limit": MEAN_EXCESS_LIMIT})
         return value
@@ -289,7 +298,7 @@ def run_titration(order, bench):
         for name in order.samples:
             try:
                 found = concentration(name)
-                judge("CHEM16", {"value": found, "low": SAMPLE_RANGE[0], "high": SAMPLE_RANGE[1]})
+                judge("CHEM16", {"value": found * order.aliquot_ml, "low": SAMPLE_RANGE[0], "high": SAMPLE_RANGE[1]})
                 values[name] = found
             except _Halt as halt:
                 if run.ok:
@@ -300,6 +309,6 @@ def run_titration(order, bench):
 
 if __name__ == "__main__":
     import json
-    demo = TitrationOrder("CH1-0001", ("s1", "s2"))
+    demo = TitrationOrder("CH1-0001", ("s1", "s2"), weaker_acid_excluded_by="demo-recipe")
     result = run_titration(demo, TitrationBench(demo, seed=5))
     print(json.dumps({**result.summary(), "values_molar": result.values}, ensure_ascii=False, indent=2))

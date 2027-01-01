@@ -113,13 +113,15 @@ class Cup:
         self._hanging += hang
         self._deliver(arriving - hang)
 
+    _bottle_noise = 1e-4  # balance.primary_readability_mg, library primary-balance
+
     def observe(self):
         """Public sensor values. Scales are zeroed before the first addition."""
         gain = 1 + 0.02 * self._severity if self._fault == "scale_bias" else 1.0
         noise = self._rng.gauss
         cup_noise = bottle_noise = 0.0005
         if self._lab:  # stirring disturbance of 10 mg is assumed
-            cup_noise, bottle_noise = (0.01 if self._stirring else 0.0005), 0.001
+            cup_noise, bottle_noise = (0.01 if self._stirring else 0.0005), self._bottle_noise
         probe = self._probe
         if self._fault == "probe_stuck" and self._additions > 8:
             self._frozen = probe if self._frozen is None else self._frozen
