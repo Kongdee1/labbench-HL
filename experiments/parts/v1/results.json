@@ -348,6 +348,25 @@
     "readability_mg": 0.1,
     "clearance_mm": 1.5
   },
+  "boundary": {
+    "states": 12,
+    "violations": {
+      "both_doors_open": 0,
+      "returned_after_post": 0,
+      "left_the_chute": 0
+    },
+    "geometry": {
+      "chute_throat_mm": 95.0,
+      "chute_slot_height_mm": 20.0,
+      "plate_short_side_mm": 85.48,
+      "chute_passes_a_sealed_plate": true,
+      "chute_blocks_a_loaded_carrier": true,
+      "port_bore_mm": 2.0,
+      "needle_od_mm": 0.72,
+      "port_passes_the_needle": true,
+      "port_clearance_mm": 1.28
+    }
+  },
   "holder": {
     "needed": {
       "drag_high_n": 2.0,
@@ -384,6 +403,7 @@
       "carrier.mass_g",
       "cup.mass_g",
       "holder.depth_mm",
+      "plate.height_mm",
       "probe.mass_g",
       "seat.friction_steel",
       "seat.repeatability_mm",
@@ -394,6 +414,9 @@
       "tube.mass_g"
     ],
     "derived": [
+      "carrier.loaded_height_mm",
+      "chute.slot_height_mm",
+      "chute.throat_mm",
       "cup.collar_clearance_mm",
       "cup.fill_g",
       "holder.bore_mm",

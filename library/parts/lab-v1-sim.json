@@ -100,12 +100,33 @@
       "value": 60.0,
       "note": "载体侧面的抓取面宽度。主线夹爪最大指间距 72 mm，装不下 96 孔板 85.48 mm 的短边，所以板不再被直夹，改为随载体走；60 mm 给夹爪留 12 mm 余量"
     },
+    "carrier.loaded_height_mm": {
+      "part": "carrier-a",
+      "unit": "mm",
+      "source": "derived",
+      "value": 50.0,
+      "note": "载体 8 mm 加冷区管座 30 mm 加管高出的部分，用来核对废弃滑槽挡不挡得住满载载体"
+    },
     "carrier.mass_g": {
       "part": "carrier-a",
       "unit": "g",
       "source": "assumed",
       "value": 240.0,
       "note": "空载体估重，装具与容器另计"
+    },
+    "chute.slot_height_mm": {
+      "part": "waste-chute",
+      "unit": "mm",
+      "source": "derived",
+      "value": 20.0,
+      "note": "喉口高度。封板约 15 mm 高可过，装了管座和管的载体约 50 mm 高过不去，所以满载载体是被几何挡住的，不是靠纪律"
+    },
+    "chute.throat_mm": {
+      "part": "waste-chute",
+      "unit": "mm",
+      "source": "derived",
+      "value": 95.0,
+      "note": "喉口宽度。要让封好的 96 孔板平着下去，板短边 85.48 加两侧余量，原来的 40 mm 连板都过不去"
     },
     "clarity.resolution_fraction": {
       "part": "clarity-check",
@@ -332,6 +353,13 @@
         0.005
       ],
       "note": "每循环荧光噪声，按平台期读数的比例给。绝对 RFU 在选定读数器前没有意义，所以判据用比例"
+    },
+    "plate.height_mm": {
+      "part": "plate-96-sealed",
+      "unit": "mm",
+      "source": "assumed",
+      "value": 15.0,
+      "note": "封膜后的总高估值，待按实际板型核"
     },
     "probe.bias_ph": {
       "part": "ph-probe",

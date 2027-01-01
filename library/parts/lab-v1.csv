@@ -8,7 +8,7 @@ pierce-needle,穿刺分液针,外购件,bio,,provisional,none,装在移液头；
 ep15-septum,Safe-Lock 1.5 mL 改隔膜盖,改造件,bio,ep15,provisional,geometry-only,配 ep-rack 与 pierce-needle,隔膜盖压入力、密封、穿刺后残留、离心耐受
 cold-holder,冷区管座,自定义件,bio,,provisional,none,坐进 carrier-a；配 ep15-septum 与 ep20,取放净空、温度均匀性、结露、退针时的压管力与管是否跟起
 supply-port,固定供液口,自定义件,shared,,provisional,none,对应能力编号 VOL11；接收件坐在 carrier-seat 上,对位重复性、死体积、阀关断时的残留
-waste-chute,单向废弃滑槽,自定义件,shared,,provisional,none,扩增后区专用，物件只出不进,卡料、气流方向、满料检测
+waste-chute,单向废弃滑槽,自定义件,shared,,provisional,none,扩增后区专用，物件只出不进,卡料、气流方向、满料检测、封板实际总高、满载载体确实过不去
 reagent-bottle-septum,100 mL 储瓶改隔膜盖,改造件,bio,gl100,provisional,geometry-only,配 pierce-needle 与瓶托,隔膜耐溶剂、通气过滤、取液后残留
 titration-cup,100 mL 高型烧杯改定位环,改造件,ch1,beaker50,provisional,none,坐 wxs 秤盘（盘径 50，杯底 48，单边余 1）；导向孔配 ph-probe 与 fine-needle,坐盘稳定性、定位环夹持不传力、75 mL 时电极浸没深度、搅拌子扰动
 base-bottle-septum,250 mL 碱液瓶改隔膜盖与吸收管,改造件,ch1,gl250,provisional,geometry-only,称量用 tal221（500 g），不用 wxs：满瓶约 285 g 超 220 g 量程,吸收管寿命、隔膜耐碱、tal221 实测噪声

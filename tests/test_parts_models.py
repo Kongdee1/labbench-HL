@@ -108,3 +108,25 @@ def test_the_weighing_path_is_cup_to_pan_and_nothing_else(spec):
     assert abs(out["collar_clear"]["error_mg"]) < 1.0  # the clear collar adds no weight
     worst = out["interference_analytic_on_a_real_cell"][0]["false_weight_mg"]
     assert worst > 1000 * out["readability_mg"]  # one micron of contact ruins the reading
+
+
+def test_the_one_way_boundary_has_no_way_back(spec):
+    """Checked by walking every reachable state, not by trusting the procedure."""
+    from experiments.parts.v1.boundary import report
+
+    out = report(spec)
+    assert out["states"] > 1
+    assert out["violations"] == {
+        "both_doors_open": 0,
+        "returned_after_post": 0,
+        "left_the_chute": 0,
+    }
+
+
+def test_the_chute_passes_a_sealed_plate_and_stops_a_loaded_carrier(spec):
+    from experiments.parts.v1.boundary import geometry
+
+    geo = geometry(spec)
+    assert geo["chute_passes_a_sealed_plate"] is True
+    assert geo["chute_blocks_a_loaded_carrier"] is True
+    assert geo["port_passes_the_needle"] is True
