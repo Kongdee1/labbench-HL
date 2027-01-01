@@ -1,0 +1,243 @@
+{
+ "first_seed": 1657623429,
+ "n": 200,
+ "groups": {
+  "v3|normal": {
+   "orders": 600,
+   "correct": 598,
+   "false_release": 0,
+   "stopped": {
+    "curve_too_short": 2
+   },
+   "median_error_pct": 0.052,
+   "p95_error_pct": 0.157,
+   "max_error_pct": 0.257,
+   "mean_doses": 29.3,
+   "mean_sim_time_s": 1241.6
+  },
+  "v4|normal": {
+   "orders": 600,
+   "correct": 600,
+   "false_release": 0,
+   "stopped": {},
+   "median_error_pct": 0.051,
+   "p95_error_pct": 0.152,
+   "max_error_pct": 0.292,
+   "mean_doses": 33.7,
+   "mean_sim_time_s": 974.0
+  },
+  "pid_v4|normal": {
+   "orders": 600,
+   "correct": 600,
+   "false_release": 0,
+   "stopped": {},
+   "median_error_pct": 0.223,
+   "p95_error_pct": 0.574,
+   "max_error_pct": 0.858,
+   "mean_doses": 34.3,
+   "mean_sim_time_s": 828.9
+  },
+  "v3|slow_x4": {
+   "orders": 200,
+   "correct": 200,
+   "false_release": 0,
+   "stopped": {},
+   "median_error_pct": 0.064,
+   "p95_error_pct": 0.173,
+   "max_error_pct": 0.245,
+   "mean_doses": 29.6,
+   "mean_sim_time_s": 2488.4
+  },
+  "v4|slow_x4": {
+   "orders": 200,
+   "correct": 200,
+   "false_release": 0,
+   "stopped": {},
+   "median_error_pct": 0.062,
+   "p95_error_pct": 0.167,
+   "max_error_pct": 0.229,
+   "mean_doses": 34.0,
+   "mean_sim_time_s": 2501.0
+  },
+  "pid_v4|slow_x4": {
+   "orders": 200,
+   "correct": 200,
+   "false_release": 0,
+   "stopped": {},
+   "median_error_pct": 0.258,
+   "p95_error_pct": 0.627,
+   "max_error_pct": 0.732,
+   "mean_doses": 33.1,
+   "mean_sim_time_s": 2072.0
+  },
+  "v3|slow_x8": {
+   "orders": 200,
+   "correct": 23,
+   "false_release": 0,
+   "stopped": {
+    "probe_too_slow": 177
+   },
+   "median_error_pct": 0.059,
+   "p95_error_pct": 0.181,
+   "max_error_pct": 0.186,
+   "mean_doses": 30.4,
+   "mean_sim_time_s": 3309.0
+  },
+  "v4|slow_x8": {
+   "orders": 200,
+   "correct": 28,
+   "false_release": 0,
+   "stopped": {
+    "probe_too_slow": 172
+   },
+   "median_error_pct": 0.046,
+   "p95_error_pct": 0.149,
+   "max_error_pct": 0.223,
+   "mean_doses": 34.5,
+   "mean_sim_time_s": 3293.6
+  },
+  "pid_v4|slow_x8": {
+   "orders": 200,
+   "correct": 29,
+   "false_release": 0,
+   "stopped": {
+    "probe_too_slow": 170,
+    "probe_check_failed": 1
+   },
+   "median_error_pct": 0.256,
+   "p95_error_pct": 0.551,
+   "max_error_pct": 0.659,
+   "mean_doses": 33.0,
+   "mean_sim_time_s": 2660.9
+  },
+  "v3|wide_range": {
+   "orders": 200,
+   "correct": 173,
+   "false_release": 0,
+   "stopped": {
+    "curve_too_short": 27
+   },
+   "median_error_pct": 0.054,
+   "p95_error_pct": 0.161,
+   "max_error_pct": 0.942,
+   "mean_doses": 29.6,
+   "mean_sim_time_s": 1243.6
+  },
+  "v4|wide_range": {
+   "orders": 200,
+   "correct": 200,
+   "false_release": 0,
+   "stopped": {},
+   "median_error_pct": 0.052,
+   "p95_error_pct": 0.17,
+   "max_error_pct": 0.212,
+   "mean_doses": 33.6,
+   "mean_sim_time_s": 971.6
+  },
+  "pid_v4|wide_range": {
+   "orders": 200,
+   "correct": 196,
+   "false_release": 1,
+   "stopped": {
+    "curve_too_short": 3
+   },
+   "median_error_pct": 0.261,
+   "p95_error_pct": 0.68,
+   "max_error_pct": 1.131,
+   "mean_doses": 34.4,
+   "mean_sim_time_s": 831.0
+  },
+  "v4|probe_drift_x0.25": {
+   "orders": 100,
+   "correct": 0,
+   "false_release": 0,
+   "stopped": {
+    "probe_check_failed": 100
+   },
+   "median_error_pct": null,
+   "p95_error_pct": null,
+   "max_error_pct": null,
+   "mean_doses": null,
+   "mean_sim_time_s": null
+  },
+  "v4|scale_bias_x0.25": {
+   "orders": 100,
+   "correct": 0,
+   "false_release": 0,
+   "stopped": {
+    "mass_mismatch": 100
+   },
+   "median_error_pct": null,
+   "p95_error_pct": null,
+   "max_error_pct": null,
+   "mean_doses": null,
+   "mean_sim_time_s": null
+  },
+  "v4|undissolved_x0.05": {
+   "orders": 100,
+   "correct": 0,
+   "false_release": 0,
+   "stopped": {
+    "not_dissolved": 100
+   },
+   "median_error_pct": null,
+   "p95_error_pct": null,
+   "max_error_pct": null,
+   "mean_doses": null,
+   "mean_sim_time_s": null
+  },
+  "v4|leak_x0.1": {
+   "orders": 100,
+   "correct": 0,
+   "false_release": 0,
+   "stopped": {
+    "mass_mismatch": 100
+   },
+   "median_error_pct": null,
+   "p95_error_pct": null,
+   "max_error_pct": null,
+   "mean_doses": null,
+   "mean_sim_time_s": null
+  },
+  "v3|replicated": {
+   "orders": 100,
+   "correct": 100,
+   "false_release": 0,
+   "stopped": {},
+   "median_error_pct": 0.137,
+   "p95_error_pct": 0.213,
+   "max_error_pct": 0.24,
+   "mean_doses": 89.1,
+   "mean_sim_time_s": 3899.8
+  },
+  "v4|replicated": {
+   "orders": 100,
+   "correct": 100,
+   "false_release": 0,
+   "stopped": {},
+   "median_error_pct": 0.14,
+   "p95_error_pct": 0.229,
+   "max_error_pct": 0.289,
+   "mean_doses": 102.1,
+   "mean_sim_time_s": 3076.9
+  }
+ },
+ "sha256": {
+  "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "__main__.py": "ba5368bc031dc0bdb809a0abfea8e0ac290e76bdf1c17cd996502619dc63098f",
+  "adaptive.py": "5074e8a1d9017cb455f3d5554735eb7e23eb49b676fd29d494d90d2119547a73",
+  "baseline.py": "2bc59c476f3a7effd4d5749d3fdf1ea9840a36e5057ca9bc8f3d5426704f8cfa",
+  "careful.py": "c6666084773fb50685935a181c612eeb44943647c4bce384beb2bfceca4c4460",
+  "check_v3.py": "485a177b00f37d92c495c6117223ec18800e27aab1771051500c1b8097547c6a",
+  "check_v4.py": "27e2dc13c13e99023e113758b0dd45dca32e2663e698f787ea18c6857fe53994",
+  "compare.py": "6512dd089324751afb430c839b645efd50eaa8e44b04a442064e93b4867c7a94",
+  "order.py": "dc8f8ad21175abe45a15c17d97058cc60142fc239058075111cc282a9f831312",
+  "plant.py": "3154e625fcc9d23c55a3c919518848fe2b81bf236bc0d188002a59666ed963c1",
+  "quick.py": "d360ebf4f1c4ab08f181e4070ae9707872c9e5ebfa41939a73b0b160eb95f5eb",
+  "stress.py": "c48e3c1b5d5ac55d72e3625bf07a1321db86a362f3dc323becc5d71f266108ff",
+  "tune.py": "c0173901be076abc001c12776e85cfc777dd217f37e0c1dc0e74203d606e952d",
+  "tune_v2.py": "a649f45227f73e2bc82175e794d7ede6ae7bf4b960cb33696d305189307c2319",
+  "tune_v3.py": "c4e434268cc8f5479715bc0f4b1af0f7ba3b1363fe6b08d2f0a1125e832424c2",
+  "tune_v4.py": "3140f936f3fee026f5b15cc27b95064a48d2fb3ce8cb56556876152e5da973be"
+ }
+}
