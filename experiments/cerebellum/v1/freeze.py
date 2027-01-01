@@ -6,6 +6,8 @@ import platform
 import sys
 from pathlib import Path
 
+from .library_params import gaps, rests_on
+
 ROOT = Path(__file__).resolve().parents[3]
 FILES = (
     "policies/cerebellum_v1/learned.py",
@@ -13,6 +15,7 @@ FILES = (
     "experiments/cerebellum/v1/plants.py",
     "experiments/cerebellum/v1/params.json",
     "experiments/cerebellum/v1/run.py",
+    "experiments/cerebellum/v1/order.py",
     "experiments/cerebellum/v1/library_params.py",
     "library/parts/lab-v1-sim.json",
 )
@@ -25,6 +28,8 @@ def digests():
 def record():
     return {
         "files": digests(),
+        "rests_on": rests_on(),
+        "library_gaps": gaps(),
         "python": sys.version.split()[0],
         "platform": platform.platform(),
         "note": "装置参数由 library/parts/lab-v1-sim.json 换算；该文件一并按哈希锁定。库里 36 项仍为假设值。",

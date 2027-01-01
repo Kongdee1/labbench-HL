@@ -79,6 +79,29 @@ def params():
     return out
 
 
+# 每个装置读了库里的哪些参数。实测值落地后，只需重跑读到那个参数的装置。
+READS = {
+    "pierce": ["septum.thickness_mm", "septum.puncture_force_n", "vessel.well_depth_mm"],
+    "level": ["vessel.well_depth_mm", "vessel.dead_volume_ul"],
+    "meter": ["pump.backlash_ul", "pump.fine_stroke_ul", "pump.pressure_range_kpa"],
+    "mix": ["stirrer.mix_time_constant_s"],
+    "thermal": ["block.ramp_rate_c_per_s", "block.sensor_accuracy_c", "block.setpoint_band_c",
+                "coldzone.range_c"],
+    "rinse": ["rinse.carryover_fraction"],
+    "seal": [],
+    "curve": [],
+}
+
+
+def rests_on():
+    """逐个装置列出它依赖的库参数及其来源，写进冻结记录和验证结果。"""
+    p = lib()
+    out = {}
+    for group, keys in READS.items():
+        out[group] = {k: p[k].get("source", "missing") for k in keys}
+    return out
+
+
 def gaps():
     """器件库还缺、但训练需要的参数。"""
     return {

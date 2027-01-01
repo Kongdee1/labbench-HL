@@ -53,3 +53,34 @@ def test_validation_record_matches_the_expectation_table():
     # 冻结验证里只剩 1 例误放行（curve/saturated，见 README 的限制一节）。
     # 这个上限是用来盯住回归的：再多一例就要先查清原因，不能顺手放宽。
     assert data["by_policy"]["learned"]["false_release"] <= 1
+
+
+def test_one_whole_order_runs_end_to_end():
+    """八个技能串成一张 QP1 工单，每一步都要由技能真的驱动装置。"""
+    from experiments.cerebellum.v1.order import run
+
+    out, bench = run(seed=12_345)
+    assert out.status == "done", (out.status, out.reason)
+    assert len(bench.runs) > 50
+    assert {r["group"] for r in bench.runs} >= {"pierce", "meter", "rinse", "mix", "thermal", "seal", "curve"}
+
+
+def test_a_device_fault_stops_the_order_at_that_skill():
+    from experiments.cerebellum.v1.order import run
+
+    out, _ = run(devices={"seal": "leak"}, seed=12_345)
+    assert out.status == "failed"
+    assert "seal" in out.reason
+
+
+def test_end_to_end_record_is_complete():
+    """整单里约 1% 会因为计量复核对不上而拒绝，这是安全的一侧，但不能再多。
+
+    关键的一条是：任何一张单都不会在该停的时候报完成，所以只允许落在预期结果或
+    uncertain 上。
+    """
+    data = json.loads((HERE / "e2e.json").read_text())
+    assert data["pass"] / data["orders"] >= 0.97
+    for case, cell in data["cells"].items():
+        assert cell["pass"] / cell["n"] >= 0.95, (case, cell)
+        assert set(cell["status"]) <= {cell["want"], "uncertain"}, (case, cell)

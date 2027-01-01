@@ -5,8 +5,45 @@
     "experiments/cerebellum/v1/plants.py": "2d2b67d1dcb29c5748560834124312457f55c74630065af4f2780140e3181e68",
     "experiments/cerebellum/v1/params.json": "d9affdaf81bd90578077c5331e66989231a3ca23157ff3f1525d984a928144e9",
     "experiments/cerebellum/v1/run.py": "b889c0054ce4c82ca62d46ee85c9a356fb28b39be3a5fd0bcb52f3bf06ac0510",
-    "experiments/cerebellum/v1/library_params.py": "88aa68f28aa1de82b8896d68293beee292db80cdf185d7e325adb10564fc2f27",
+    "experiments/cerebellum/v1/order.py": "a08ffba810705aa6fba7aeb438649fe181abded58c4a0bd205a4f3e568182659",
+    "experiments/cerebellum/v1/library_params.py": "1ed16936cb3b644dcd00f86c1e0d4840da96091056972e5121dbbd55c29190d8",
     "library/parts/lab-v1-sim.json": "f4bc831c59a59d0b20b34151ef5092c3db52b7ccd28ae746a18f3df38440b1b6"
+  },
+  "rests_on": {
+    "pierce": {
+      "septum.thickness_mm": "assumed",
+      "septum.puncture_force_n": "assumed",
+      "vessel.well_depth_mm": "assumed"
+    },
+    "level": {
+      "vessel.well_depth_mm": "assumed",
+      "vessel.dead_volume_ul": "assumed"
+    },
+    "meter": {
+      "pump.backlash_ul": "assumed",
+      "pump.fine_stroke_ul": "datasheet",
+      "pump.pressure_range_kpa": "assumed"
+    },
+    "mix": {
+      "stirrer.mix_time_constant_s": "assumed"
+    },
+    "thermal": {
+      "block.ramp_rate_c_per_s": "assumed",
+      "block.sensor_accuracy_c": "assumed",
+      "block.setpoint_band_c": "assumed",
+      "coldzone.range_c": "assumed"
+    },
+    "rinse": {
+      "rinse.carryover_fraction": "assumed"
+    },
+    "seal": {},
+    "curve": {}
+  },
+  "library_gaps": {
+    "needle.axial_force_limit_n": "针的轴向承载上限。现在按穿刺力上限的 1.5 倍代替，用于穿刺停机判据。",
+    "septum.leak_limit_kpa_per_s": "封膜检漏现在只有 µL/h 的蒸发预算，没有压降判据。检漏技能按压降判断，需要一条。",
+    "pump.dead_volume_compliance_ul_per_kpa": "气室顺应性，决定吸液时压力怎么建立，现按 0.05–0.15 假设。",
+    "optics.cycle_noise_rfu": "荧光读数的单循环噪声，决定 Cq 能不能报。现按 0.006 假设。"
   },
   "python": "3.13.18",
   "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",

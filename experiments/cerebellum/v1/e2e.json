@@ -1,0 +1,283 @@
+{
+  "seeds": [
+    9000000,
+    9000100
+  ],
+  "orders": 480,
+  "pass": 475,
+  "cells": {
+    "{}": {
+      "want": "done",
+      "n": 100,
+      "pass": 99,
+      "status": {
+        "done": 99,
+        "uncertain": 1
+      },
+      "reasons": {
+        "": 99,
+        "meter_transfer:meter:volume-mismatch": 1
+      },
+      "hours": 0.779,
+      "retries": 15
+    },
+    "{\"pierce\": \"hard-septum\"}": {
+      "want": "done",
+      "n": 20,
+      "pass": 20,
+      "status": {
+        "done": 20
+      },
+      "reasons": {
+        "": 20
+      },
+      "hours": 0.784,
+      "retries": 0
+    },
+    "{\"meter\": \"viscous\"}": {
+      "want": "done",
+      "n": 20,
+      "pass": 20,
+      "status": {
+        "done": 20
+      },
+      "reasons": {
+        "": 20
+      },
+      "hours": 0.877,
+      "retries": 5
+    },
+    "{\"thermal\": \"weak-heater\"}": {
+      "want": "done",
+      "n": 20,
+      "pass": 19,
+      "status": {
+        "done": 19,
+        "uncertain": 1
+      },
+      "reasons": {
+        "": 19,
+        "meter_transfer:meter:volume-mismatch": 1
+      },
+      "hours": 0.772,
+      "retries": 5
+    },
+    "{\"level\": \"foam\"}": {
+      "want": "done",
+      "n": 20,
+      "pass": 19,
+      "status": {
+        "done": 19,
+        "uncertain": 1
+      },
+      "reasons": {
+        "": 19,
+        "meter_transfer:meter:volume-mismatch": 1
+      },
+      "hours": 0.76,
+      "retries": 5
+    },
+    "{\"pierce\": \"no-septum\"}": {
+      "want": "failed",
+      "n": 20,
+      "pass": 20,
+      "status": {
+        "failed": 20
+      },
+      "reasons": {
+        "pierce_and_reseal:pierce:no-septum": 20
+      },
+      "hours": 0.006,
+      "retries": 20
+    },
+    "{\"pierce\": \"double-septum\"}": {
+      "want": "failed",
+      "n": 20,
+      "pass": 20,
+      "status": {
+        "failed": 20
+      },
+      "reasons": {
+        "pierce_and_reseal:pierce:second-contact": 20
+      },
+      "hours": 0.006,
+      "retries": 20
+    },
+    "{\"pierce\": \"rim-hit\"}": {
+      "want": "failed",
+      "n": 20,
+      "pass": 20,
+      "status": {
+        "failed": 20
+      },
+      "reasons": {
+        "pierce_and_reseal:pierce:over-force": 20
+      },
+      "hours": 0.005,
+      "retries": 20
+    },
+    "{\"meter\": \"clot\"}": {
+      "want": "failed",
+      "n": 20,
+      "pass": 20,
+      "status": {
+        "failed": 20
+      },
+      "reasons": {
+        "meter_transfer:meter:draw:blocked": 19,
+        "meter_transfer:meter:draw:pressure-held": 1
+      },
+      "hours": 0.062,
+      "retries": 0
+    },
+    "{\"meter\": \"bad-gain\"}": {
+      "want": "uncertain",
+      "n": 20,
+      "pass": 20,
+      "status": {
+        "uncertain": 20
+      },
+      "reasons": {
+        "meter_transfer:meter:volume-mismatch": 20
+      },
+      "hours": 0.039,
+      "retries": 0
+    },
+    "{\"meter\": \"hanging-drop\"}": {
+      "want": "uncertain",
+      "n": 20,
+      "pass": 20,
+      "status": {
+        "uncertain": 20
+      },
+      "reasons": {
+        "meter_transfer:meter:volume-mismatch": 20
+      },
+      "hours": 0.047,
+      "retries": 0
+    },
+    "{\"meter\": \"dead-scale\"}": {
+      "want": "uncertain",
+      "n": 20,
+      "pass": 20,
+      "status": {
+        "uncertain": 20
+      },
+      "reasons": {
+        "meter_transfer:meter:scale-flat": 20
+      },
+      "hours": 0.039,
+      "retries": 0
+    },
+    "{\"mix\": \"stall\"}": {
+      "want": "failed",
+      "n": 20,
+      "pass": 20,
+      "status": {
+        "failed": 20
+      },
+      "reasons": {
+        "mix_well:mix:stall": 20
+      },
+      "hours": 0.109,
+      "retries": 0
+    },
+    "{\"thermal\": \"stuck-heater\"}": {
+      "want": "failed",
+      "n": 20,
+      "pass": 19,
+      "status": {
+        "failed": 19,
+        "uncertain": 1
+      },
+      "reasons": {
+        "hand_off_device:thermal:heater-stuck-on": 19,
+        "meter_transfer:meter:volume-mismatch": 1
+      },
+      "hours": 0.745,
+      "retries": 5
+    },
+    "{\"thermal\": \"stuck-sensor\"}": {
+      "want": "failed",
+      "n": 20,
+      "pass": 19,
+      "status": {
+        "failed": 19,
+        "uncertain": 1
+      },
+      "reasons": {
+        "hand_off_device:thermal:sensor-stuck": 19,
+        "meter_transfer:meter:volume-mismatch": 1
+      },
+      "hours": 0.732,
+      "retries": 5
+    },
+    "{\"seal\": \"leak\"}": {
+      "want": "failed",
+      "n": 20,
+      "pass": 20,
+      "status": {
+        "failed": 20
+      },
+      "reasons": {
+        "pierce_and_reseal:seal:fast-leak": 20
+      },
+      "hours": 0.011,
+      "retries": 0
+    },
+    "{\"seal\": \"open-valve\"}": {
+      "want": "failed",
+      "n": 20,
+      "pass": 20,
+      "status": {
+        "failed": 20
+      },
+      "reasons": {
+        "pierce_and_reseal:seal:no-pressure": 20
+      },
+      "hours": 0.006,
+      "retries": 0
+    },
+    "{\"rinse\": \"dirty-water\"}": {
+      "want": "failed",
+      "n": 20,
+      "pass": 20,
+      "status": {
+        "failed": 20
+      },
+      "reasons": {
+        "meter_transfer:rinse:not-getting-cleaner": 20
+      },
+      "hours": 0.056,
+      "retries": 0
+    },
+    "{\"curve\": \"no-light\"}": {
+      "want": "uncertain",
+      "n": 20,
+      "pass": 20,
+      "status": {
+        "uncertain": 20
+      },
+      "reasons": {
+        "attribute_reading:missing-well:A1": 19,
+        "meter_transfer:meter:volume-mismatch": 1
+      },
+      "hours": 0.76,
+      "retries": 5
+    },
+    "{\"curve\": \"lost-cycles\"}": {
+      "want": "uncertain",
+      "n": 20,
+      "pass": 20,
+      "status": {
+        "uncertain": 20
+      },
+      "reasons": {
+        "attribute_reading:missing-well:A1": 19,
+        "meter_transfer:meter:volume-mismatch": 1
+      },
+      "hours": 0.76,
+      "retries": 5
+    }
+  }
+}

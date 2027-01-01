@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 from . import freeze
+from .library_params import rests_on
 from .run import EXPECT, sweep, table
 
 HERE = Path(__file__).parent
@@ -24,6 +25,7 @@ def main(start=7_000_000, n=400, workers=4):
             }
             for w in ("fixed", "learned")
         },
+        "rests_on": rests_on(),
         "cells": sorted(cells, key=lambda c: (c["group"], c["case"], c["policy"])),
     }
     (HERE / "validation.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n")
