@@ -67,8 +67,8 @@
       "part": "primary-balance",
       "unit": "mg",
       "source": "derived",
-      "value": 0.1,
-      "note": "主秤分辨率要求。1–2 g 加液量上 1 mg 噪声是 0.05%–0.1%；取 0.1 mg 把它压到 0.01% 以下，留给蒸发与漏液判据余量"
+      "value": 1.0,
+      "note": "由 0.1 放宽到 1。化学线第二轮对照：1 mg 时 96/100、0.1 mg 时 95/100，正常样品最大误差都约 0.1%，仿真不支持『必须 0.1 mg』。1 mg 在 1–2 g 加液量上是 0.05%–0.1%，与观察到的误差同量级但不是主因。若每次测定的加液量降到 0.5 g 以下，这一条要重算"
     },
     "balance.real_stiffness_n_per_mm": {
       "part": "wxs",
@@ -222,6 +222,13 @@
       "source": "assumed",
       "value": 70.0,
       "note": "100 mL 高型玻璃杯加定位环的估重"
+    },
+    "cup.max_content_ml": {
+      "part": "titration-cup",
+      "unit": "mL",
+      "source": "derived",
+      "value": 63.0,
+      "note": "化学线实测的杯内最大量：20 mL 取样加碱液与冲洗水仍低于 75 mL 工作容量"
     },
     "feeder.clump_mg": {
       "part": "powder-feeder",
@@ -488,6 +495,13 @@
         20.0
       ],
       "note": "选型要求。取上限时 20 mL 行程需 1 min，进工单用时"
+    },
+    "pump.max_single_draw_ml": {
+      "part": "syringe20",
+      "unit": "mL",
+      "source": "derived",
+      "value": 18.0,
+      "note": "单次抽取上限取行程的 90%，避免满行程端的误差与撞限。因此 20 mL 取样分两次 10 mL 完成，多一次换向只多 0.5–3 µL 空程，在 20 mL 上可忽略；不必为此换更大的泵"
     },
     "pump.micro_accuracy_ul": {
       "part": "micro-dose",
