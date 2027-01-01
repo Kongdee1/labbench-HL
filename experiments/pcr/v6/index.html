@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>PCR01 v6 · 工装定位与连续开合 | LabBench-HL</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="lab.css" />
+  </head>
+  <body>
+    <button id="menu" aria-controls="rail" aria-label="切换目录">☰</button>
+    <aside id="rail">
+      <a class="logo" href="../../../README.md">LabBench-HL</a>
+      <small>机械验证　/　PCR01 v6</small>
+      <nav>
+        <a href="#playback">01　接触仿真</a><a href="#bench">02　自选工况</a><a href="#pairs">03　同单对照</a
+        ><a href="#cycles">04　连续磨损</a><a href="#frequency">05　驱动响应</a
+        ><a href="#sources">06　暂用件与依据</a>
+      </nav>
+      <button id="toggle">收起全部</button>
+      <footer><a href="README.md">v6 验证报告 ↗</a><a href="../v5/README.md">v5 基线报告 ↗</a></footer>
+    </aside>
+    <main>
+      <header>
+        <div class="eyebrow"><b>PCR01　/　V6</b><span>空件接触　·　暂用规格</span></div>
+        <h1>工装定位与连续开合</h1>
+        <p>切换背筋和原圆头，逐帧查看夹爪如何进给、核对基准和受力。选择工单可查看整室交接。</p>
+      </header>
+      <div id="error" role="alert" hidden></div>
+      <details id="playback" open>
+        <summary>接触仿真 <small id="source"></small></summary>
+        <div class="selects">
+          <label>批次<select id="phase"></select></label>
+          <label
+            >截面<select id="variant">
+              <option value="back">H05 背面加筋</option>
+              <option value="round">H04 原圆头</option>
+            </select></label
+          >
+          <label>试验<select id="group"></select></label>
+          <label>工单或工况<select id="case"></select></label>
+        </div>
+        <div class="panel">
+          <div class="viewport">
+            <div id="fixture" role="img" aria-label="可旋转的夹爪、空件、扣边和导轨三维接触回放"></div>
+            <div id="room" hidden role="img" aria-label="三车与四个工位的整室时钟"></div>
+            <div id="eyes">
+              <button data-view="auto">跟随</button><button data-view="tip">凸起</button
+              ><button data-view="rail">扣边</button><button data-view="head">夹爪</button
+              ><button data-view="rack">整架</button><button data-view="bench">工位</button
+              ><button data-view="all">整室</button>
+            </div>
+            <div class="stamp"><span id="stage"></span><output id="clock"></output></div>
+          </div>
+          <div class="readout">
+            <div class="eyebrow"><span id="scope"></span><span id="flag"></span></div>
+            <h3 id="verb"></h3>
+            <div id="signals"></div>
+            <div id="curve">
+              <select aria-label="曲线通道" id="field"></select>
+              <svg id="plot" viewBox="0 0 284 94" role="img" aria-label="当前动作曲线，点击可跳转">
+                <path id="grid" d="M1 11H283 M1 48H283 M1 85H283" />
+                <path id="line2" />
+                <path id="line1" />
+                <line id="cursor" y1="3" y2="92" />
+              </svg>
+              <small id="range"></small>
+            </div>
+          </div>
+        </div>
+        <div class="control">
+          <button id="play" class="primary">播放</button
+          ><button id="stepBack" aria-label="后退两毫秒">−</button
+          ><button id="stepNext" aria-label="前进两毫秒">+</button>
+          <input type="range" id="seek" min="0" value="0" step="1" aria-label="全程进度" />
+          <select id="speed" aria-label="回放速度">
+            <option>0.1×</option>
+            <option>0.25×</option>
+            <option selected>1×</option>
+            <option>4×</option>
+            <option>16×</option>
+            <option>64×</option>
+          </select>
+          <button id="end">末帧</button>
+        </div>
+        <div class="control two">
+          <select id="action" aria-label="局部动作"></select
+          ><button id="contact">受力峰值</button><button id="axis">轴核验</button
+          ><label><input type="checkbox" id="plain" />只看接触体</label
+          ><label><input type="checkbox" id="gain" />挠度 ×20</label>
+        </div>
+        <p id="verdict" aria-live="polite"></p>
+        <div id="quick">
+          <span>定位到</span><button data-jump="slip">途中移位</button
+          ><button data-jump="miss">撬空拦截</button><button data-jump="jam">卡轨停机</button
+          ><button data-jump="aging">磨损末轮</button><button data-jump="normal">整室工单</button>
+        </div>
+      </details>
+      <details id="bench">
+        <summary>自选工况</summary>
+        <p id="runHint">在本机重新积分一组空件。试跑结果仅在当前页面展示，不计入冻结统计。</p>
+        <form id="live">
+          <label
+            >空件<select id="kind">
+              <option value="ep15">EP</option>
+              <option value="pcr200">薄壁</option>
+            </select></label
+          >
+          <label>载荷 / N<select id="load"></select></label><label>极点 / Hz<select id="pole"></select></label
+          ><label>磨损 / μm<select id="depth"></select></label>
+          <label
+            >偏差<select id="fault">
+              <option value="fixed">名义</option>
+              <option value="offset">小平移</option>
+              <option value="slip">途中移位</option>
+              <option value="blind">基准缺失</option>
+              <option value="miss">轴偏位</option>
+              <option value="jam">卡轨</option>
+            </select></label
+          >
+          <label>起点<input type="number" min="0" max="999999999" id="seed" required value="97100" /></label>
+          <button class="primary" id="run">运行仿真</button>
+        </form>
+        <button id="revert" hidden>回到冻结记录</button>
+      </details>
+      <details id="pairs" open>
+        <summary>相同工单和载荷</summary>
+        <p>
+          每批每种截面有 33 张工单。另测 236
+          个工位，预期故障只有按指定原因停止才通过。综合通过要求动作、屈服、疲劳与原检查同时合格。
+        </p>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>批次 · 截面</th>
+                <th>归档 / 拦截</th>
+                <th>均时 s</th>
+                <th>工位判定</th>
+                <th>五组力综合</th>
+                <th>角点综合</th>
+                <th>应力峰值 MPa</th>
+              </tr>
+            </thead>
+            <tbody id="comparison"></tbody>
+          </table>
+        </div>
+        <small>均时只计归档单。应力峰值取五组载荷下的 30 个配对样本。独立批使用新的起点，单列结果。</small>
+      </details>
+      <details id="cycles" open>
+        <summary>连续磨损与工装移位</summary>
+        <p>
+          13 / 67 N 连续开合时，每 8
+          轮根据受载滑移更新凸起、导向面和扣边。下表按真实完成的轮数计数，末轮退套另验。
+        </p>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>截面</th>
+                <th>空件</th>
+                <th>v5 连续 24 轮</th>
+                <th>v6 连续 24 轮</th>
+                <th>独立 24 轮</th>
+                <th>累积磨损 48 轮</th>
+              </tr>
+            </thead>
+            <tbody id="repeat"></tbody>
+          </table>
+        </div>
+        <p id="shiftNote"></p>
+        <small>磨损系数和量具精度为暂用假设。该仿真不能给出实物更换周期。</small>
+      </details>
+      <details id="frequency" open>
+        <summary>驱动响应</summary>
+        <p>改变指令滤波极点，测量四轴的位置响应。压合时 Z 轴单列。点击极点可查看同一档下的接触测试。</p>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>指令极点</th>
+                <th>X</th>
+                <th>Y</th>
+                <th>Z</th>
+                <th>夹爪</th>
+                <th>压合 Z</th>
+                <th>背筋综合</th>
+                <th>圆头综合</th>
+              </tr>
+            </thead>
+            <tbody id="sweep"></tbody>
+          </table>
+        </div>
+        <small
+          >单位为 Hz。仿真空载正弦扫频，以 2 Hz 增益为基准，插值估算首次衰减到 −3 dB
+          的频率。尚无实机曲线。</small
+        >
+      </details>
+      <details id="sources" open>
+        <summary>暂用件与依据</summary>
+        <p>
+          两种截面共用三条平移轴和一条联动夹爪轴。导向件在装配前配选。两个基准点读取的是量化坐标，实际相机视野和测深精度待核。
+        </p>
+        <div class="links">
+          <a href="PROTOCOL.md">验收条件</a><a href="freeze.json">冻结清单</a
+          ><a href="validation/report.json">整批记录</a
+          ><a href="initial/validation/report.json">首次冻结的漏报</a><a href="comparison.json">对照数据</a
+          ><a href="../../../library/parts/pcr-v6-register.csv">暂用零件表</a
+          ><a href="../../../library/review-pcr-v6.json">冲突清单</a
+          ><a href="../../../library/models/pcr-v5/mapping.csv">名义几何映射</a>
+        </div>
+      </details>
+    </main>
+    <script src="records.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

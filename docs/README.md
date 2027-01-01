@@ -1,5 +1,7 @@
 # LabBench-HL 文档目录
 
+[PCR01 v6 工装定位与连续开合](../experiments/pcr/v6/index.html) · [独立整批验证](../experiments/pcr/v6/README.md) · [暂用件冲突](../library/review-pcr-v6.json)
+
 [PCR01 v5 夹爪强度与反馈延迟](../experiments/pcr/v5/index.html) · [材料筛查与干涉复测](../experiments/pcr/v5/README.md) · [装配冲突](../library/review-pcr-v5.json)
 
 [PCR01 v4 侧滑锁止与夹爪变形](../experiments/pcr/v4/index.html) · [三版对照与受力](../experiments/pcr/v4/README.md) · [装配冲突](../library/review-pcr-v4.json)

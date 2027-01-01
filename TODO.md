@@ -1,6 +1,6 @@
 # LabBench-HL 待办清单与验收条件
 
-2027-01-01 · [整室规划](docs/architecture/mobile/README.md)已完成[三车、三臂和主备读数位联调](experiments/mobile_order/v4/README.md)。[PCR01 数字工单](experiments/pcr/v1/README.md)已完成四管教学场景。[v2 单管机构](experiments/pcr/v2/README.md)已完成空管接触和异常复测。[v3 满架与夹爪](experiments/pcr/v3/README.md)已验证标称间距、导轨管套及带载开合。[v4 扣边和背筋](experiments/pcr/v4/README.md)已比较实体抗拔与弹性响应，[v5](experiments/pcr/v5/README.md)补测强度、公差和延迟。下一步复核长期磨损、驱动带宽、体积校准和故障车救援。仅安排设计、仿真和资料评审。
+2027-01-02 · [整室规划](docs/architecture/mobile/README.md)已完成[三车、三臂和主备读数位联调](experiments/mobile_order/v4/README.md)。[PCR01 数字工单](experiments/pcr/v1/README.md)已完成四管教学场景。[v2 单管机构](experiments/pcr/v2/README.md)已完成空管接触和异常复测。[v3 满架与夹爪](experiments/pcr/v3/README.md)已验证标称间距、导轨管套及带载开合。[v4 扣边和背筋](experiments/pcr/v4/README.md)已比较实体抗拔与弹性响应，[v5](experiments/pcr/v5/README.md)补测强度、公差和延迟。[v6](experiments/pcr/v6/README.md)已仿真移位、磨损和驱动响应。下一步核对实机记录、体积校准和故障车救援。仅安排设计、仿真和资料评审。
 
 [任务成绩与适用范围](docs/ROADMAP.md#scores) · [归档规则](docs/README.md#filing) · [首批交付](#first) · [STD-01](#standards) · [当前工作](#now) · [基础动作之后](#operations) · [多层实验室](#architecture) · [联调顺序](#next) · [已完成](#done) · [依据](#sources) · [返回场景](README.md#watch)
 
@@ -18,6 +18,8 @@
 - [x] [H2 共享读数台](experiments/device_handoff/v2/README.md)完成两、三、四路并发和断联验证。[MO2 移动工作台](experiments/mobile_order/v2/README.md)已接入腕部渲染、连续抓放、换头、耗材和独立校准后的体积搜索。
 - [x] [H3 备用位对照](experiments/device_handoff/v3/README.md)已逐项核对 115 张受阻单的去向。[MO3 三车对照](experiments/mobile_order/v3/README.md)验证 60 对运输场景、18 套耗材和 1,024 组体积输入。[MO3.1](experiments/mobile_order/v3_1/README.md)另用 4,096 组输入确认保留 C3。
 - [x] [MO4 共享时钟](experiments/mobile_order/v4/index.html)完成三车运输、伸臂抓放、整盒换手和主备仪器联调。628 组通过预登记检查，停机与未入场工单单列。[逐单结果](experiments/mobile_order/v4/validation/orders.csv)
+- [x] [PCR01 v6 工装定位与连续开合](experiments/pcr/v6/index.html)完成两轮冻结，首轮卡轨漏报隔离，修订版已完成同单和独立整批验证。[结果](experiments/pcr/v6/validation/report.json) · [原圆头失败与限制](experiments/pcr/v6/README.md#drive)
+
 - [x] [PCR01 v5 夹爪和管套](experiments/pcr/v5/index.html)已完成同单、同载荷对照，保留失抓、后止挡干涉及修正复测记录。[冻结结果](experiments/pcr/v5/validation/report.json) · [复测](experiments/pcr/v5/README.md#recheck)
 
 - [x] [PCR01 v4 侧滑扣边和弹性凸起](experiments/pcr/v4/index.html)保留原圆头、背筋两套轨迹，完成同单对照、静载卸力、撤掉扣边的反例和通用工装检查。[结果](experiments/pcr/v4/validation/report.json) · [零件清单](library/parts/pcr-v4.csv)
@@ -25,7 +27,7 @@
 - [x] [PCR01 v3 满架和通用夹爪](experiments/pcr/v3/index.html)完成两类满架检查、导轨管套进退、五组载荷和八类通用动作测试。[同单对比](experiments/pcr/v3/validation/comparison.csv) · [异常记录](experiments/pcr/v3/validation/probes.csv)
 
 - [x] [PCR01 v2 空管接触](experiments/pcr/v2/index.html)已完成两类管的单管抓放、撤爪后定位和两轮开合。[同单验证](experiments/pcr/v2/validation/comparison.csv) · [偏位碰壁复测](experiments/pcr/v2/README.md#faults)
-- [ ] [PCR01 结构待核](library/review-pcr-v5.json)机械维护者复核过渡圆角、导向件配选及安装面。控制维护者核对驱动带宽、饱和与硬停止通道。仿真维护者补齐磨损、外壳和运输振动。[v4 遗留项](library/review-pcr-v4.json) · [v3 遗留项](library/review-pcr-v3.json) · [v2 遗留项](library/review-pcr-v2.json)
+- [ ] [PCR01 结构待核](library/review-pcr-v6.json)机械维护者复核过渡圆角、5 μm 配选窗口和磨损系数。控制维护者比对实测驱动响应、饱和与硬停止通道。视觉维护者复核基准可见性。仿真维护者补齐外壳和运输振动。[v5 遗留项](library/review-pcr-v5.json) · [v4 遗留项](library/review-pcr-v4.json) · [v3 遗留项](library/review-pcr-v3.json) · [v2 遗留项](library/review-pcr-v2.json)
 - [x] [PCR01 四管教学仿真](experiments/pcr/v1/index.html)接入三车及四工位。已完成[试剂和管架清单](library/assemblies/pcr-v1.json)、[动作映射](experiments/pcr/v1/actions.csv)以及[归档与异常验证](experiments/pcr/v1/README.md#results)。
 - [ ] 机构负责人按[暂用件复核记录](library/review-pcr-v1.json)用空管仿真验证管架定位、盖扣和夹指扫掠，计量负责人独立检查小体积档。验收时单列夹持失败、误封、体积误差和缺证停机。
 - [ ] 机械负责人在下一轮增加真实滑套和导向，先处理[纵向相差 57 mm、开口和立柱冲突](library/review-mobile-v4.json)。复用 MO4 同单，另测满盒偏载、开口公差和撤离途中失驱，报告碰撞、滑移、隔离和工单去向。

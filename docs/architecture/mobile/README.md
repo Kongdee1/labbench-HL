@@ -93,6 +93,8 @@ S 可含用户设想的 A 货架。早期[单臂岛方案 B](../../../experiment
 
 ## 用什么完整实验来判断实验室是否有用？
 
+[PCR01 v6 工装定位与连续开合](../../../experiments/pcr/v6/index.html)在同一工单时钟下核对四轴响应和工装位置。[两批验证](../../../experiments/pcr/v6/README.md) · [暂用件冲突](../../../library/review-pcr-v6.json)
+
 [PCR01 v5 夹爪强度与反馈延迟](../../../experiments/pcr/v5/index.html)用原有轴对比名义尺寸、装配偏差和测力延迟。[同单对照及失效复测](../../../experiments/pcr/v5/README.md) · [暂用件冲突](../../../library/review-pcr-v5.json)
 
 [PCR01 v4 固定扣边和弹性夹爪](../../../experiments/pcr/v4/index.html)由夹爪带管肩侧向进退，导轨仍为被动件。[同单用时](../../../experiments/pcr/v4/README.md#pairs) · [零件和冲突](../../../library/review-pcr-v4.json)

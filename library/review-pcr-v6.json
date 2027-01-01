@@ -1,0 +1,106 @@
+{
+  "assembly": "assemblies/pcr-v6.json",
+  "parts": "parts/pcr-v6-register.csv",
+  "status": "provisional",
+  "date": "2027-01-02",
+  "inherits": "review-pcr-v5.json",
+  "review": [
+    {
+      "id": "PCR01-35",
+      "type": "冲突",
+      "name": "原圆头在高载荷与延迟叠加时触发过载",
+      "parts": [
+        "H04",
+        "H05",
+        "BUY01",
+        "BUY03",
+        "D05"
+      ],
+      "detail": "H04 仅作对照。两个批次各有 3 个工位和 32 个角点过载，EP 件连续开合第 4 轮触挡。五组载荷综合通过 12/30。两种截面不能同时装配。",
+      "source": "../experiments/pcr/v6/validation/public/round/probes.csv",
+      "evidence": "../experiments/pcr/v6/validation/independent/round/corners.csv"
+    },
+    {
+      "id": "PCR01-36",
+      "type": "冲突",
+      "name": "薄壁导向件的配选窗口与服役磨损余量重叠",
+      "parts": [
+        "D01",
+        "D03",
+        "D04",
+        "T02",
+        "J09"
+      ],
+      "detail": "D03 单侧偏差 +10 至 +15 μm 的窗口只有 5 μm。配选按装配前尺寸建模。磨损后有可能离开窗口，不能作为制造合格率或服役放行标准。量规、温漂、侧隙实测待核。",
+      "source": "parts/pcr-v6-register.csv",
+      "evidence": "../experiments/pcr/v6/validation/independent/back/aging.csv"
+    },
+    {
+      "id": "PCR01-37",
+      "type": "待核",
+      "name": "轴位置正常时仍需独立工装基准",
+      "parts": [
+        "BUY01",
+        "BUY06",
+        "D08",
+        "STD04"
+      ],
+      "detail": "X 轴伸入增加 1.5 mm。两处被动标记的坐标由仿真传感器提供。0.005 mm 分辨率、2 ms 延迟、安装面、实际可见性、深度标定与运动中突移的识别时限均未验证。没有增加驱动器。",
+      "source": "assemblies/pcr-v6.json",
+      "evidence": "../experiments/pcr/v6/validation/independent/back/shift.csv"
+    },
+    {
+      "id": "PCR01-38",
+      "type": "冲突",
+      "name": "指令滤波极点不能作为压力阶段的位置带宽",
+      "parts": [
+        "BUY01",
+        "BUY02",
+        "BUY03",
+        "H05"
+      ],
+      "detail": "120 Hz 暂用指令极点下，背筋空载压合阻尼对应的 Z 轴带宽约 7.57 Hz。20 Hz 指令极点下接触峰值达 29.41 N，距原 30 N 硬停止仅约 0.59 N。缺实机闭环、饱和恢复、跟随误差与安全通道测量。",
+      "source": "../experiments/pcr/v6/validation/independent/back/witness/frequency.csv",
+      "evidence": "../experiments/pcr/v6/validation/independent/back/drive.csv"
+    },
+    {
+      "id": "PCR01-39",
+      "type": "待核",
+      "name": "磨损深度与真实寿命尚未建立对应关系",
+      "parts": [
+        "H05",
+        "D03",
+        "D04",
+        "J09"
+      ],
+      "detail": "受载相对滑移按 8 轮分段更新，固定的磨损系数和摩擦变化是假设。0.040 mm 离线更换线仅限仿真。缺成品轮廓、磨损速率、疲劳试验和扣边磨耗记录。",
+      "source": "assemblies/pcr-v6.json",
+      "evidence": "../experiments/pcr/v6/validation/independent/back/wear.csv"
+    },
+    {
+      "id": "PCR01-40",
+      "type": "已修正",
+      "name": "首次冻结的父子碰撞过滤导致卡轨漏报",
+      "parts": [
+        "D01",
+        "D02",
+        "J02"
+      ],
+      "detail": "首次两批卡轨试验分别在两个截面漏报 6/6。拆分同步工装坐标系并重冻后，两批两种截面的 24 个卡轨试验全部在挡块和脊板接触时停止。旧批次隔离，不计入结果。",
+      "source": "../experiments/pcr/v6/initial/validation/report.json",
+      "evidence": "../experiments/pcr/v6/validation/report.json"
+    },
+    {
+      "id": "PCR01-41",
+      "type": "已修正",
+      "name": "被动标记与原手柄的编号冲突",
+      "parts": [
+        "D06",
+        "D08"
+      ],
+      "detail": "冻结原表在管套与导轨两处使用 D06。发布表保留手柄 D06，将导轨基准标记更正为 D08。仅改编号，装配尺寸、控制、碰撞体与验证数据均未改变。",
+      "source": "parts/pcr-v6.csv",
+      "evidence": "parts/pcr-v6-register.csv"
+    }
+  ]
+}
