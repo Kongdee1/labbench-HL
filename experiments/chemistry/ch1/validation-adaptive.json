@@ -1,0 +1,223 @@
+{
+ "first_seed": 273410685,
+ "n": 200,
+ "groups": {
+  "fixed_0.02|normal": {
+   "orders": 200,
+   "correct": 200,
+   "false_release": 0,
+   "stopped": {},
+   "median_error_pct": 0.102,
+   "p95_error_pct": 0.459,
+   "max_error_pct": 0.566,
+   "mean_doses": 139.0,
+   "mean_sim_time_s": 1784.3
+  },
+  "pid_fast|normal": {
+   "orders": 200,
+   "correct": 199,
+   "false_release": 0,
+   "stopped": {
+    "control_failed": 1
+   },
+   "median_error_pct": 0.341,
+   "p95_error_pct": 0.811,
+   "max_error_pct": 0.961,
+   "mean_doses": 24.0,
+   "mean_sim_time_s": 709.2
+  },
+  "pid_precise|normal": {
+   "orders": 200,
+   "correct": 200,
+   "false_release": 0,
+   "stopped": {},
+   "median_error_pct": 0.143,
+   "p95_error_pct": 0.391,
+   "max_error_pct": 0.733,
+   "mean_doses": 33.6,
+   "mean_sim_time_s": 885.8
+  },
+  "heuristic|normal": {
+   "orders": 200,
+   "correct": 199,
+   "false_release": 0,
+   "stopped": {
+    "curve_too_short": 1
+   },
+   "median_error_pct": 0.054,
+   "p95_error_pct": 0.139,
+   "max_error_pct": 0.218,
+   "mean_doses": 28.7,
+   "mean_sim_time_s": 868.6
+  },
+  "pid_fast|probe_drift": {
+   "orders": 200,
+   "correct": 0,
+   "false_release": 0,
+   "stopped": {
+    "probe_check_failed": 169,
+    "unstable_ph": 31
+   },
+   "median_error_pct": null,
+   "p95_error_pct": null,
+   "max_error_pct": null,
+   "mean_doses": null,
+   "mean_sim_time_s": null
+  },
+  "pid_fast|scale_bias": {
+   "orders": 200,
+   "correct": 0,
+   "false_release": 0,
+   "stopped": {
+    "mass_mismatch": 200
+   },
+   "median_error_pct": null,
+   "p95_error_pct": null,
+   "max_error_pct": null,
+   "mean_doses": null,
+   "mean_sim_time_s": null
+  },
+  "pid_fast|undissolved": {
+   "orders": 200,
+   "correct": 0,
+   "false_release": 0,
+   "stopped": {
+    "not_dissolved": 200
+   },
+   "median_error_pct": null,
+   "p95_error_pct": null,
+   "max_error_pct": null,
+   "mean_doses": null,
+   "mean_sim_time_s": null
+  },
+  "pid_fast|leak": {
+   "orders": 200,
+   "correct": 0,
+   "false_release": 0,
+   "stopped": {
+    "mass_mismatch": 200
+   },
+   "median_error_pct": null,
+   "p95_error_pct": null,
+   "max_error_pct": null,
+   "mean_doses": null,
+   "mean_sim_time_s": null
+  },
+  "pid_precise|probe_drift": {
+   "orders": 200,
+   "correct": 0,
+   "false_release": 0,
+   "stopped": {
+    "probe_check_failed": 159,
+    "unstable_ph": 41
+   },
+   "median_error_pct": null,
+   "p95_error_pct": null,
+   "max_error_pct": null,
+   "mean_doses": null,
+   "mean_sim_time_s": null
+  },
+  "pid_precise|scale_bias": {
+   "orders": 200,
+   "correct": 0,
+   "false_release": 0,
+   "stopped": {
+    "mass_mismatch": 200
+   },
+   "median_error_pct": null,
+   "p95_error_pct": null,
+   "max_error_pct": null,
+   "mean_doses": null,
+   "mean_sim_time_s": null
+  },
+  "pid_precise|undissolved": {
+   "orders": 200,
+   "correct": 0,
+   "false_release": 0,
+   "stopped": {
+    "not_dissolved": 200
+   },
+   "median_error_pct": null,
+   "p95_error_pct": null,
+   "max_error_pct": null,
+   "mean_doses": null,
+   "mean_sim_time_s": null
+  },
+  "pid_precise|leak": {
+   "orders": 200,
+   "correct": 0,
+   "false_release": 0,
+   "stopped": {
+    "mass_mismatch": 200
+   },
+   "median_error_pct": null,
+   "p95_error_pct": null,
+   "max_error_pct": null,
+   "mean_doses": null,
+   "mean_sim_time_s": null
+  },
+  "heuristic|probe_drift": {
+   "orders": 200,
+   "correct": 0,
+   "false_release": 0,
+   "stopped": {
+    "probe_check_failed": 160,
+    "unstable_ph": 40
+   },
+   "median_error_pct": null,
+   "p95_error_pct": null,
+   "max_error_pct": null,
+   "mean_doses": null,
+   "mean_sim_time_s": null
+  },
+  "heuristic|scale_bias": {
+   "orders": 200,
+   "correct": 0,
+   "false_release": 0,
+   "stopped": {
+    "mass_mismatch": 200
+   },
+   "median_error_pct": null,
+   "p95_error_pct": null,
+   "max_error_pct": null,
+   "mean_doses": null,
+   "mean_sim_time_s": null
+  },
+  "heuristic|undissolved": {
+   "orders": 200,
+   "correct": 0,
+   "false_release": 0,
+   "stopped": {
+    "not_dissolved": 200
+   },
+   "median_error_pct": null,
+   "p95_error_pct": null,
+   "max_error_pct": null,
+   "mean_doses": null,
+   "mean_sim_time_s": null
+  },
+  "heuristic|leak": {
+   "orders": 200,
+   "correct": 0,
+   "false_release": 0,
+   "stopped": {
+    "mass_mismatch": 200
+   },
+   "median_error_pct": null,
+   "p95_error_pct": null,
+   "max_error_pct": null,
+   "mean_doses": null,
+   "mean_sim_time_s": null
+  }
+ },
+ "sha256": {
+  "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "__main__.py": "ba5368bc031dc0bdb809a0abfea8e0ac290e76bdf1c17cd996502619dc63098f",
+  "adaptive.py": "554d14cdfc9a9bfbfd8465c0f8633b63ff909d14076053f0518e2c3ee3b4d392",
+  "baseline.py": "2bc59c476f3a7effd4d5749d3fdf1ea9840a36e5057ca9bc8f3d5426704f8cfa",
+  "compare.py": "6512dd089324751afb430c839b645efd50eaa8e44b04a442064e93b4867c7a94",
+  "order.py": "0f047b7dc1296ad5a493ff6830cb7cf796d32038f207b7dd2ca091a20ae4898b",
+  "plant.py": "fe7d60b96a4591c9663e8d122dd574ae637c04f63969897524193f312cf29b79",
+  "tune.py": "c0173901be076abc001c12776e85cfc777dd217f37e0c1dc0e74203d606e952d"
+ }
+}
