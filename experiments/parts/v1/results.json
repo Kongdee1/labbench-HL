@@ -308,16 +308,44 @@
       ]
     }
   },
+  "holder": {
+    "needed": {
+      "drag_high_n": 2.0,
+      "required_n": 3.0,
+      "weight_n": 0.0103,
+      "ratio": 194
+    },
+    "without_retention": {
+      "drag_n": 2.0,
+      "retention_n": 0.0,
+      "lift_mm": 5.0,
+      "left_the_bore": true,
+      "stayed": false,
+      "weight_n": 0.0103
+    },
+    "with_retention": {
+      "drag_n": 2.0,
+      "retention_n": 3.0,
+      "lift_mm": -0.0,
+      "left_the_bore": false,
+      "stayed": true,
+      "weight_n": 0.0103
+    }
+  },
   "inputs": {
     "assumed": [
       "carrier.mass_g",
+      "holder.depth_mm",
       "seat.friction_steel",
       "seat.repeatability_mm",
       "septum.puncture_force_n",
       "septum.punctures_allowed",
-      "septum.thickness_mm"
+      "septum.thickness_mm",
+      "septum.withdraw_drag_n",
+      "tube.mass_g"
     ],
     "derived": [
+      "holder.bore_mm",
       "needle-guide.bore_mm",
       "needle.axial_force_limit_n",
       "needle.free_length_mm",

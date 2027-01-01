@@ -6,7 +6,7 @@ plate-96-sealed,封闭 96 孔反应板,外购件,bio,,provisional,ready,坐进 c
 septum-film,可穿刺封膜,外购件,shared,,provisional,none,封 plate-96-sealed 与 ep15-septum；针见 pierce-needle,重复穿刺后的密封与残留、耐温循环、穿刺力
 pierce-needle,穿刺分液针,外购件,bio,,provisional,none,装在移液头；配 septum-film；退出后需擦拭位,穿刺力、挂滴、交叉污染、针道堵塞
 ep15-septum,Safe-Lock 1.5 mL 改隔膜盖,改造件,bio,ep15,provisional,geometry-only,配 ep-rack 与 pierce-needle,隔膜盖压入力、密封、穿刺后残留、离心耐受
-cold-holder,冷区管座,自定义件,bio,,provisional,none,坐进 carrier-a；配 ep15-septum 与 ep20,取放净空、温度均匀性、结露
+cold-holder,冷区管座,自定义件,bio,,provisional,none,坐进 carrier-a；配 ep15-septum 与 ep20,取放净空、温度均匀性、结露、退针时的压管力与管是否跟起
 supply-port,固定供液口,自定义件,shared,,provisional,none,对应能力编号 VOL11；接收件坐在 carrier-seat 上,对位重复性、死体积、阀关断时的残留
 waste-chute,单向废弃滑槽,自定义件,shared,,provisional,none,扩增后区专用，物件只出不进,卡料、气流方向、满料检测
 reagent-bottle-septum,100 mL 储瓶改隔膜盖,改造件,bio,gl100,provisional,geometry-only,配 pierce-needle 与瓶托,隔膜耐溶剂、通气过滤、取液后残留

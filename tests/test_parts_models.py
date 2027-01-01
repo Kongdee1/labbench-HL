@@ -89,3 +89,13 @@ def test_the_needle_guide_keeps_the_axial_limit_below_buckling(spec):
     values = json.loads((ROOT / "library/parts/lab-v1-sim.json").read_text())["parameters"]
     assert values["needle.free_length_mm"]["value"] == 12.0
     assert spec.get("needle.axial_force_limit_n") >= spec.get("septum.puncture_force_n", pick="high")
+
+
+def test_the_tube_rides_out_with_the_needle_unless_the_holder_holds_it(spec):
+    from experiments.parts.v1.holder import Holder
+
+    need = Holder(spec).needed()
+    assert need["ratio"] > 100  # drag beats the tube's own weight by two orders of magnitude
+    assert Holder(spec, retention_n=0.0).withdraw(drag_n=2.0)["left_the_bore"] is True
+    held = Holder(spec, retention_n=need["required_n"]).withdraw(drag_n=2.0)
+    assert held["stayed"] is True

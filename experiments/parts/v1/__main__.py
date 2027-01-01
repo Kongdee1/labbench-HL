@@ -6,6 +6,7 @@ from pathlib import Path
 from .spec import Spec
 from .seat import Seat
 from .septum import Puncture
+from .holder import Holder
 
 HERE = Path(__file__).resolve().parent
 
@@ -20,6 +21,11 @@ def main():
             "dither": [seat.dither(off, force_n=0.6) for off in (-0.2, -0.4, -0.8)],
         },
         "septum": {"single": Puncture(spec).push(), "series": Puncture(spec).series()},
+        "holder": {
+            "needed": Holder(spec).needed(),
+            "without_retention": Holder(spec, retention_n=0.0).withdraw(drag_n=2.0),
+            "with_retention": Holder(spec, retention_n=3.0).withdraw(drag_n=2.0),
+        },
     }
     out["inputs"] = spec.provenance()
     out["caveat"] = (
@@ -31,6 +37,8 @@ def main():
     print("seated", out["seat"]["repeatability"]["seated"], out["seat"]["repeatability"]["spread_mm"])
     print("capture", out["seat"]["capture"]["capture_mm"], "mm")
     print("septum", out["septum"]["single"]["outcome"], out["septum"]["single"]["peak_force_n"], "N")
+    print("holder needs", out["holder"]["needed"]["required_n"], "N against a",
+          out["holder"]["needed"]["weight_n"], "N tube")
 
 
 if __name__ == "__main__":

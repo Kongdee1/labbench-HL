@@ -194,12 +194,14 @@
         "bore": 11.0,
         "estimate": {
           "depth": 30.0
-        }
+        },
+        "retention": "压管特征（弹性卡爪或压板），须承受 3 N 向上力"
       },
       "interface": "坐进 carrier-a；配 ep15-septum 与 ep20",
-      "verification": "取放净空、温度均匀性、结露",
+      "verification": "取放净空、温度均匀性、结露、退针时的压管力与管是否跟起",
       "simulation": "none",
-      "origin": "thread:标准件库 2027-01-01"
+      "origin": "thread:标准件库 2027-01-01",
+      "rationale": "退针时隔膜夹持针的阻力约 0.5–2 N，而空管重量只有 0.0103 N，差两个数量级，管会跟着针一起被提起来。所以孔座必须压住管，或者在站位上加脱针板。"
     },
     "supply-port": {
       "name": "固定供液口",

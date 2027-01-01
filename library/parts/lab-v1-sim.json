@@ -101,6 +101,27 @@
       "source": "assumed",
       "value": 4.0
     },
+    "holder.bore_mm": {
+      "part": "cold-holder",
+      "unit": "mm",
+      "source": "derived",
+      "value": 11.0,
+      "note": "孔径，按 ep15 管身 10.8 留 0.2 间隙；与 ep-rack 同径，装具可互换"
+    },
+    "holder.depth_mm": {
+      "part": "cold-holder",
+      "unit": "mm",
+      "source": "assumed",
+      "value": 30.0,
+      "note": "孔深，原表即标为估计。够埋住管身液面段，又留出夹爪抓取面"
+    },
+    "holder.retention_n": {
+      "part": "cold-holder",
+      "unit": "N",
+      "source": "derived",
+      "value": 3.0,
+      "note": "压管特征须承受的向上力：退针阻力上限 2 N 乘 1.5 倍余量。靠管自重按不住，差两个数量级"
+    },
     "needle-guide.bore_mm": {
       "part": "needle-guide",
       "unit": "mm",
@@ -461,6 +482,16 @@
         0.4
       ]
     },
+    "septum.withdraw_drag_n": {
+      "part": "septum-film",
+      "unit": "N",
+      "source": "assumed",
+      "range": [
+        0.5,
+        2.0
+      ],
+      "note": "退针时隔膜对针的夹持阻力，按穿刺力的 1/4 估。它比空管重量 0.0103 N 大约两个数量级，所以管必须被压住或有脱针板"
+    },
     "stirrer.mix_time_constant_s": {
       "part": "stirrer",
       "unit": "s",
@@ -479,6 +510,13 @@
         3.0
       ],
       "note": "停搅到读数稳定的等待"
+    },
+    "tube.mass_g": {
+      "part": "ep15-septum",
+      "unit": "g",
+      "source": "assumed",
+      "value": 1.05,
+      "note": "空管估重，含隔膜盖；装液另计"
     },
     "vessel.dead_volume_ul": {
       "part": "plate-96-sealed",
