@@ -194,12 +194,14 @@
         "bore": 11.0,
         "estimate": {
           "depth": 30.0
-        }
+        },
+        "retention": "压管特征（弹性卡爪或压板），须承受 3 N 向上力"
       },
       "interface": "坐进 carrier-a；配 ep15-septum 与 ep20",
-      "verification": "取放净空、温度均匀性、结露",
+      "verification": "取放净空、温度均匀性、结露、退针时的压管力与管是否跟起",
       "simulation": "none",
-      "origin": "thread:标准件库 2027-01-01"
+      "origin": "thread:标准件库 2027-01-01",
+      "rationale": "退针时隔膜夹持针的阻力约 0.5–2 N，而空管重量只有 0.0103 N，差两个数量级，管会跟着针一起被提起来。所以孔座必须压住管，或者在站位上加脱针板。"
     },
     "supply-port": {
       "name": "固定供液口",
@@ -225,15 +227,17 @@
       "basis": "concept",
       "spec": {
         "slope": 35,
-        "estimate": {
-          "throat": 40.0
-        }
+        "throat": [
+          95.0,
+          20.0
+        ],
+        "scope": "只走耗材：封好的板、管、封膜、针头"
       },
       "interface": "扩增后区专用，物件只出不进",
-      "verification": "卡料、气流方向、满料检测",
+      "verification": "卡料、气流方向、满料检测、封板实际总高、满载载体确实过不去",
       "simulation": "none",
       "origin": "thread:标准件库 2027-01-01",
-      "rationale": "把污染控制做成物理单向，而不是靠流程纪律。"
+      "rationale": "把污染控制做成物理单向，而不是靠流程纪律。喉口 95 × 20 mm：封好的 96 孔板平着能下去，装了管座的载体约 50 mm 高，过不去。载体是复用件，走清洗后经气闸出，不进滑槽。"
     },
     "reagent-bottle-septum": {
       "name": "100 mL 储瓶改隔膜盖",

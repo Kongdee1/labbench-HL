@@ -118,14 +118,16 @@
           "pH 4",
           "pH 7"
         ],
-        "cycles": 3,
+        "cycles": "洗到冲洗水干净为止，最多 8 次，不再固定 3 次",
         "volume_ml": 2.0,
-        "carryover_fraction": 0.0001
+        "carryover_fraction": 0.0001,
+        "judge": "每次浸洗后读回水电导，低于阈值即停"
       },
       "interface": "配 ph-probe 与 fine-needle；废液进 waste-chute 一侧",
       "verification": "带液量、缓冲液有效期、清洗后读数回零",
       "simulation": "none",
-      "origin": "thread:化学线 CH1 清单 E8"
+      "origin": "thread:化学线 CH1 清单 E8",
+      "rationale": "挂液 0.05–0.15 mL、每次留 5%–30% 时，最坏情况要 7 次才能把缓冲液稀释到 0.04% 以下（0.3 的 7 次方约 1/4,600），固定 3 次只能到 2.7%，所以化学线在 0.01 mol/L 样品上出现误放行是必然的。最好情况 3 次就够，因此次数必须由读数决定，不能写死。"
     },
     "ep-rack": {
       "name": "EP 管架",
@@ -164,6 +166,52 @@
       "simulation": "none",
       "origin": "thread:标准件库 2027-01-01",
       "rationale": "QP1 的模板步是 2 µL、容差 ±0.15 µL，syringe20 的 1 µL 分辨率根本做不了这一步。改大模板体积会改掉反应体系，买分辨率比改化学便宜。"
+    },
+    "powder-feeder": {
+      "name": "振动粉末给料器",
+      "class": "外购件",
+      "line": "ch1",
+      "status": "provisional",
+      "basis": "catalog-envelope",
+      "spec": {
+        "mode": "两段给料：粗振到 90%，细振收尾",
+        "flow_mg_s": [
+          2.0,
+          15.0
+        ],
+        "stop_delay_s": [
+          0.2,
+          0.5
+        ],
+        "sieve": "出料口加筛网或破拱，结块限 10 mg 以内"
+      },
+      "interface": "装在 titration-cup 上方、wxs 秤盘正上方；给料时停搅",
+      "verification": "落料延迟、结块频次与粒径、停振后残留、湿度影响",
+      "simulation": "none",
+      "origin": "thread:化学线 CH1 固体给料",
+      "rationale": "基准物按差减法称量：实际质量记多少就按多少算浓度，所以 250 mg 只是让滴定体积落在量程内的目标，不是必须命中的值。真正的约束是超量不可逆——粉末加多了拿不回来，所以细振收尾把停振后的在途量压到 1 mg 级。"
+    },
+    "conductivity-probe": {
+      "name": "冲洗水电导探头",
+      "class": "外购件",
+      "line": "ch1",
+      "status": "provisional",
+      "basis": "catalog-envelope",
+      "spec": {
+        "cell_constant_per_cm": 0.1,
+        "range_us_cm": [
+          0.05,
+          200.0
+        ],
+        "resolution_us_cm": 0.01,
+        "accuracy": "读数的 ±1% 加 0.05 µS/cm",
+        "temperature": "须温补，约 2%/°C"
+      },
+      "interface": "装在 rinse-station 的回水侧，测离开电极的冲洗水",
+      "verification": "分辨率实测、温补、气泡干扰、探头自身挂液",
+      "simulation": "none",
+      "origin": "thread:化学线 CH1 电极清洗",
+      "rationale": "判据必须相对进水自身的电导，不能用绝对值：理论纯水 25 °C 是 0.055 µS/cm，实际进水常在 1–20 µS/cm。洁净阈值定为进水电导加 1.5 µS/cm，对应 0.05 mol/L 缓冲液稀释约 2,500 倍。"
     }
   }
 }

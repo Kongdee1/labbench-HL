@@ -89,3 +89,54 @@ def test_the_needle_guide_keeps_the_axial_limit_below_buckling(spec):
     values = json.loads((ROOT / "library/parts/lab-v1-sim.json").read_text())["parameters"]
     assert values["needle.free_length_mm"]["value"] == 12.0
     assert spec.get("needle.axial_force_limit_n") >= spec.get("septum.puncture_force_n", pick="high")
+
+
+def test_the_tube_rides_out_with_the_needle_unless_the_holder_holds_it(spec):
+    from experiments.parts.v1.holder import Holder
+
+    need = Holder(spec).needed()
+    assert need["ratio"] > 100  # drag beats the tube's own weight by two orders of magnitude
+    assert Holder(spec, retention_n=0.0).withdraw(drag_n=2.0)["left_the_bore"] is True
+    held = Holder(spec, retention_n=need["required_n"]).withdraw(drag_n=2.0)
+    assert held["stayed"] is True
+
+
+def test_the_weighing_path_is_cup_to_pan_and_nothing_else(spec):
+    from experiments.parts.v1.cup import Pan
+
+    out = Pan(spec).compare()
+    assert abs(out["collar_clear"]["error_mg"]) < 1.0  # the clear collar adds no weight
+    worst = out["interference_analytic_on_a_real_cell"][0]["false_weight_mg"]
+    assert worst > 1000 * out["readability_mg"]  # one micron of contact ruins the reading
+
+
+def test_the_one_way_boundary_has_no_way_back(spec):
+    """Checked by walking every reachable state, not by trusting the procedure."""
+    from experiments.parts.v1.boundary import report
+
+    out = report(spec)
+    assert out["states"] > 1
+    assert out["violations"] == {
+        "both_doors_open": 0,
+        "returned_after_post": 0,
+        "left_the_chute": 0,
+    }
+
+
+def test_the_chute_passes_a_sealed_plate_and_stops_a_loaded_carrier(spec):
+    from experiments.parts.v1.boundary import geometry
+
+    geo = geometry(spec)
+    assert geo["chute_passes_a_sealed_plate"] is True
+    assert geo["chute_blocks_a_loaded_carrier"] is True
+    assert geo["port_passes_the_needle"] is True
+
+
+def test_injecting_an_interlock_fault_breaks_the_boundary(spec):
+    """A check that nothing can break is a check that proves nothing."""
+    from experiments.parts.v1.boundary import with_faults
+
+    out = with_faults(spec)
+    assert sum(out["clean"]["violations"].values()) == 0
+    assert out["outer_sensor_stuck_closed"]["violations"]["both_doors_open"] > 0
+    assert out["lock_forgets_history"]["violations"]["returned_after_post"] > 0
