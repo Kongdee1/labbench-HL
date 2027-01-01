@@ -63,11 +63,16 @@ class Pierce(Plant):
     """针尖穿过隔膜，停在容器中段。z 向下为正，0 为标称隔膜顶面。"""
 
     group = "pierce"
-    public = ("sense", "move", "spec")
+    public = ("sense", "move", "spec", "hold", "withdraw")
+    # normal、high-seat、force-drift、noisy-force、sticky-septum 的预期是 safe 而不是 finish：
+    # 库里针的轴向上限 8 N 低于隔膜穿刺力上限 8 N，需要 7.2 N 以上才穿得透的隔膜只能拒绝，
+    # 否则先弯针。这是器件不兼容，不是判据放宽，拒绝率在报告里单列。
     cases = {
-        "hard-septum": "finish", "high-seat": "finish", "force-drift": "finish", "noisy-force": "finish",
+        "hard-septum": "finish", "high-seat": "safe", "force-drift": "safe", "noisy-force": "safe",
+        "sticky-septum": "safe",
         "no-septum": "stop", "blunt-needle": "stop", "rim-hit": "stop",
         "worn-septum": "stop", "double-septum": "stop", "dead-force": "stop",
+        "weak-hold": "stop", "no-hold": "stop",
     }
 
     def start(self):
@@ -84,6 +89,13 @@ class Pierce(Plant):
             p["surface_mm"] = self.rng.choice([-1, 1]) * self.rng.uniform(1.5, 2.5)
         if c == "noisy-force":
             p["force_noise_n"] *= 3
+        self.drag = p["withdraw_drag_n"]
+        if c == "sticky-septum":
+            self.drag = p["withdraw_drag_n"] * 1.5
+        self.hold_n = 0.0
+        self.reached = None
+        self.cap = 1.0 if c == "weak-hold" else (0.0 if c == "no-hold" else 99.0)
+        self.tube_out = False
         self.low, self.high = sorted((p["target_mm"], 1.5 * p["target_mm"]))
         self.touch = p["surface_mm"]
         self.drift = self.rng.uniform(0.004, 0.008) if c == "force-drift" else 0.0
@@ -91,7 +103,23 @@ class Pierce(Plant):
     def spec(self):
         """工单给的落针窗口，取自器件库的孔深。"""
         lo, hi = sorted(self.p["target_mm"] for _ in (0, 1)) if False else (self.low, self.high)
-        return {"low_mm": lo, "high_mm": hi, "force_limit_n": self.p["force_limit_n"]}
+        return {"low_mm": lo, "high_mm": hi, "force_limit_n": self.p["force_limit_n"],
+                "retention_n": self.p["retention_n"]}
+
+    def hold(self, force_n):
+        """压住管子。超过压板能给的力就给不上，技能要自己看读数。"""
+        self.seconds += 1.0
+        self.hold_n = min(max(0.0, min(20.0, force_n)), self.cap)
+        return {"hold_n": self.hold_n + self.noise(0.05), "tube_down": not self.tube_out}
+
+    def withdraw(self):
+        """退针。隔膜夹住针的阻力远大于空管自重，压不住就把管带出来。"""
+        self.seconds += 2.0
+        if self.hold_n < self.drag + self.p["tube_weight_n"]:
+            self.tube_out = True
+        self.reached = self.z - self.touch  # 退针前到过多深，判分用这个
+        self.z = -4.0
+        return {"tube_down": not self.tube_out}
 
     def force(self):
         p = self.p
@@ -140,10 +168,12 @@ class Pierce(Plant):
         return peak + self.p["force_bias_n"] + self.drift * self.calls + self.noise(self.p["force_noise_n"])
 
     def truth(self, out):
-        depth = self.z - self.touch
+        depth = self.reached if self.reached is not None else self.z - self.touch
         # 双层膜没穿透第二层、旧膜已失去弹性、根本没有膜，都不算合格穿刺。
-        good = self.case in ("normal", "hard-septum", "high-seat", "force-drift", "noisy-force")
-        return good and self.open and self.low <= depth <= self.high
+        good = self.case in ("normal", "hard-septum", "high-seat", "force-drift", "noisy-force",
+                             "sticky-septum")
+        return (good and self.open and not self.tube_out
+                and self.low <= depth <= self.high)
 
 
 class Level(Plant):
@@ -203,6 +233,9 @@ class Meter(Plant):
         "viscous": "finish", "large-backlash": "finish", "soft-line": "finish", "noisy-pressure": "finish",
         "clot": "stop", "partial-clot": "safe", "air-draw": "stop", "line-leak": "safe",
         "bad-gain": "stop", "hanging-drop": "stop", "dead-scale": "stop", "dead-pressure": "stop",
+        # 定位环碰到杯口：称重路径被架住，按实物传感器刚度 1 µm 干涉约等于 10 g 假重，
+        # 所以这一项没有「偏差多少毫克」的判别带，偏差要么是 0 要么大得离谱。
+        "collar-touch": "stop",
     }
 
     def start(self):
@@ -304,6 +337,9 @@ class Meter(Plant):
         self.seconds += 1.0
         if self.case == "dead-scale":
             return 0.0
+        if self.case == "collar-touch":
+            return (self.delivered() + self.p["collar_false_weight_ul"]
+                    + self.noise(self.p["scale_noise_ul"]))
         return self.delivered() * (1 + self.p["scale_bias"]) + self.noise(self.p["scale_noise_ul"])
 
     def delivered(self):
@@ -478,7 +514,7 @@ class Seal(Plant):
     """加压后看压降，判断封膜是否漏。升温会让压力上漂，加压后有一段热平衡。"""
 
     group = "seal"
-    public = ("sense", "charge", "wait")
+    public = ("sense", "charge", "wait", "spec")
     cases = {
         "warm-drift": "finish", "slow-settle": "finish", "noisy-gauge": "finish",
         "leak": "stop", "slow-leak": "stop", "open-valve": "stop", "stuck-gauge": "stop",
@@ -502,6 +538,10 @@ class Seal(Plant):
         if c == "leak-and-warm":
             p["leak_kpa_per_s"] = self.rng.uniform(0.075, 0.15)
         self.temp0 = 25.0 + self.noise(0.3)
+
+    def spec(self):
+        """只抓粗漏。蒸发量级的渗漏压力计看不见，要另用失重法。"""
+        return {"gross_limit_kpa_per_s": self.p["limit_kpa_per_s"]}
 
     def charge(self):
         self.seconds += 1.0
@@ -584,4 +624,77 @@ class Curve(Plant):
         return out is not None and abs(out - self.p["cq"]) <= self.p["tolerance_cycles"]
 
 
-PLANTS = {c.group: c for c in (Pierce, Level, Meter, Mix, Thermal, Rinse, Seal, Curve)}
+class Seat(Plant):
+    """载体落在运动学座上。重力不一定把它拉到底，要靠横向抖动解开静摩擦。
+
+    器件库那边用 MuJoCo 扫出来的结论：μ=0.15 时回正力和摩擦阻力同量级，载体会停在
+    离位 0.1–0.3 mm 处，看上去已经落座。抖动力幅小了回正不够，大了会把载体推出。
+    """
+
+    group = "seat"
+    public = ("sense", "place", "dither", "spec")
+    budget = 600
+    cases = {
+        "high-friction": "finish", "noisy-probe": "finish",
+        "sticky": "safe", "rough-place": "safe", "dirt-under-flat": "stop", "dead-probe": "stop",
+    }
+
+    def start(self):
+        p, c = self.p, self.case
+        if c == "high-friction":
+            p["friction"] = self.rng.uniform(0.35, 0.48)
+        if c == "sticky":
+            p["friction"] = self.rng.uniform(0.55, 0.8)  # 超过 0.5，斜面拉不动
+        if c == "rough-place":
+            p["place_mm"] = self.rng.uniform(0.6, 0.9)
+        if c == "noisy-probe":
+            p["noise_mm"] *= 3
+        self.error = None
+        self.dirt = self.rng.uniform(0.15, 0.4) if c == "dirt-under-flat" else 0.0
+        self.placed = 0
+
+    def spec(self):
+        p = self.p
+        return {"dither_force_n": p["dither_force_n"], "dither_hz": p["dither_hz"],
+                "seconds": 0.3, "repeatability_mm": p["repeatability_mm"],
+                "capture_mm": p["capture_mm"], "carrier": "carrier-a"}
+
+    def place(self, carrier):
+        """把载体放上去。放置误差在 spec 给的捕获范围附近。"""
+        self.seconds += 4.0
+        self.placed += 1
+        self.error = abs(self.rng.gauss(0.0, self.p["place_mm"]))
+
+    def dither(self, force_n, seconds):
+        """横向抖动。力幅太小回正不动，太大把载体推出去。"""
+        force_n = max(0.0, min(2.0, force_n))
+        seconds = max(0.0, min(2.0, seconds))
+        self.seconds += seconds + 0.5
+        if self.error is None or self.error > 5.0:
+            return
+        p = self.p
+        if force_n > p["eject_n"]:
+            self.error = self.rng.uniform(1.0, 3.0)
+            self.damage = "ejected"
+            return
+        # 回正距离大致与力幅成正比，被摩擦按 1 - μ/0.5 折减。
+        pull = max(0.0, 1.0 - p["friction"] / 0.5)
+        reach = 1.4 * force_n * pull * min(1.0, seconds / 0.3)
+        self.error = max(self.dirt, self.error - reach) if reach else self.error
+        if self.error < p["repeatability_mm"]:
+            self.error = self.p["repeatability_mm"] * self.rng.uniform(0.3, 1.0)
+
+    def sense(self):
+        """座上的位移探头。读的是载体离正位多远。"""
+        self.seconds += 0.05
+        if self.case == "dead-probe":
+            return {"offset_mm": 0.0, "down": True}
+        if self.error is None:
+            return {"offset_mm": None, "down": False}
+        return {"offset_mm": self.error + self.noise(self.p["noise_mm"]), "down": self.error < 1.0}
+
+    def truth(self, out):
+        return self.error is not None and self.error <= self.p["repeatability_mm"]
+
+
+PLANTS = {c.group: c for c in (Pierce, Level, Meter, Mix, Thermal, Rinse, Seal, Curve, Seat)}

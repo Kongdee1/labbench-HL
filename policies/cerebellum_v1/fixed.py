@@ -89,4 +89,9 @@ def curve(port, cfg=None):
     return UNCERTAIN, None, "no-crossing"
 
 
-POLICIES = {f.__name__: f for f in (pierce, level, meter, mix, thermal, rinse, seal, curve)}
+def seat(port, cfg=None):
+    port.place(port.spec()["carrier"])
+    return (DONE, 0.0, "") if port.sense()["down"] else (FAILED, None, "not-down")
+
+
+POLICIES = {f.__name__: f for f in (pierce, level, meter, mix, thermal, rinse, seal, curve, seat)}

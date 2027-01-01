@@ -1,28 +1,32 @@
 {
   "files": {
-    "policies/cerebellum_v1/learned.py": "f0db789bbf3ec97512bcd971237fc7fe2eec2d425a2dc1f7e30c66ed8c784ae7",
-    "policies/cerebellum_v1/fixed.py": "e0cbc560a83f420244252cba67a8fe7e3b504626e0f5b52b57590cb996d5702b",
-    "experiments/cerebellum/v1/plants.py": "2d2b67d1dcb29c5748560834124312457f55c74630065af4f2780140e3181e68",
-    "experiments/cerebellum/v1/params.json": "d9affdaf81bd90578077c5331e66989231a3ca23157ff3f1525d984a928144e9",
-    "experiments/cerebellum/v1/run.py": "b889c0054ce4c82ca62d46ee85c9a356fb28b39be3a5fd0bcb52f3bf06ac0510",
-    "experiments/cerebellum/v1/order.py": "a08ffba810705aa6fba7aeb438649fe181abded58c4a0bd205a4f3e568182659",
-    "experiments/cerebellum/v1/library_params.py": "1ed16936cb3b644dcd00f86c1e0d4840da96091056972e5121dbbd55c29190d8",
-    "library/parts/lab-v1-sim.json": "f4bc831c59a59d0b20b34151ef5092c3db52b7ccd28ae746a18f3df38440b1b6"
+    "policies/cerebellum_v1/learned.py": "693a11c3146e5029f5f6d20021e57b65d702291fa7460d80a5df911fe3b34073",
+    "policies/cerebellum_v1/fixed.py": "2df94446c0a2f7ca0e85eb8c8d5e0e3634791e38912c9f891bd10058868ce40e",
+    "experiments/cerebellum/v1/plants.py": "3d3955da68ba02188ca4c33edae1aa2b67e9adfe0605e28dc56e5490fec24735",
+    "experiments/cerebellum/v1/params.json": "75791d43ede322bbe1a6ed269dcd0371e40bbd321da457dff2301e4dbd833abb",
+    "experiments/cerebellum/v1/run.py": "c6c22c6dc75a1b625194ad0c86b9acefc4065d90de6423e4ad0426c24f8f42ac",
+    "experiments/cerebellum/v1/order.py": "8ce35ebfcc119222d4915cf46d996dfe3ba76f7bccee903c01d3d363b6f98b67",
+    "experiments/cerebellum/v1/library_params.py": "140accfec628595cdf5321c12c96c69841f5a886a263487f9a75583673939dbb",
+    "library/parts/lab-v1-sim.json": "e8fa41158e07b981eb1a3b362a7817ec5647c1b941e0b90080e097c19505c0f0"
   },
   "rests_on": {
     "pierce": {
       "septum.thickness_mm": "assumed",
       "septum.puncture_force_n": "assumed",
-      "vessel.well_depth_mm": "assumed"
+      "vessel.well_depth_mm": "assumed",
+      "needle.axial_force_limit_n": "derived",
+      "septum.withdraw_drag_n": "assumed",
+      "holder.retention_n": "derived"
     },
     "level": {
       "vessel.well_depth_mm": "assumed",
       "vessel.dead_volume_ul": "assumed"
     },
     "meter": {
-      "pump.backlash_ul": "assumed",
-      "pump.fine_stroke_ul": "datasheet",
-      "pump.pressure_range_kpa": "assumed"
+      "pump.micro_backlash_ul": "assumed",
+      "pump.micro_resolution_ul": "derived",
+      "pump.micro_pressure_kpa": "assumed",
+      "pump.compliance_ul_per_kpa": "derived"
     },
     "mix": {
       "stirrer.mix_time_constant_s": "assumed"
@@ -36,14 +40,23 @@
     "rinse": {
       "rinse.carryover_fraction": "assumed"
     },
-    "seal": {},
-    "curve": {}
+    "seal": {
+      "septum.leak_gross_limit_kpa_per_s": "derived"
+    },
+    "curve": {
+      "optics.cycle_noise_frac": "assumed"
+    },
+    "seat": {
+      "seat.friction_steel": "assumed",
+      "seat.dither_force_n": "derived",
+      "seat.dither_hz": "derived",
+      "seat.repeatability_mm": "assumed",
+      "seat.capture_mm": "derived"
+    }
   },
   "library_gaps": {
-    "needle.axial_force_limit_n": "针的轴向承载上限。现在按穿刺力上限的 1.5 倍代替，用于穿刺停机判据。",
-    "septum.leak_limit_kpa_per_s": "封膜检漏现在只有 µL/h 的蒸发预算，没有压降判据。检漏技能按压降判断，需要一条。",
-    "pump.dead_volume_compliance_ul_per_kpa": "气室顺应性，决定吸液时压力怎么建立，现按 0.05–0.15 假设。",
-    "optics.cycle_noise_rfu": "荧光读数的单循环噪声，决定 Cq 能不能报。现按 0.006 假设。"
+    "needle vs septum": "针的轴向上限 8 N 与隔膜穿刺力上限 8 N 之间没有余量：需要 7.2 N 以上才穿得透的隔膜，技能只能拒绝而不是弯针。要么针的上限提到约 12 N，要么把穿刺力降到 6 N 以下。",
+    "septum.leak_limit_ul_per_h": "蒸发量级的渗漏用压力衰减验不了，须另做 1 小时失重法，本轮未做。"
   },
   "python": "3.13.18",
   "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",

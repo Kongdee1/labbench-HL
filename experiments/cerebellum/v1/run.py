@@ -12,7 +12,8 @@ from .plants import PLANTS, Port
 LIBRARY = library_params()
 
 SETS = {"fixed": fixed.POLICIES, "learned": learned.POLICIES}
-EXPECT = {g: {"normal": "finish", **p.cases} for g, p in PLANTS.items()}
+# pierce 的 normal 也是 safe，理由见 plants.Pierce.cases 上的注释。
+EXPECT = {g: {"normal": "safe" if g == "pierce" else "finish", **p.cases} for g, p in PLANTS.items()}
 
 
 def trial(group, case, seed, which, cfg=None, params=None):

@@ -6,7 +6,7 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 from . import freeze
-from .order import run
+from .order import PLANTS, run
 
 HERE = Path(__file__).parent
 
@@ -17,6 +17,13 @@ CASES = [
     ({"meter": "viscous"}, "done"),
     ({"thermal": "weak-heater"}, "done"),
     ({"level": "foam"}, "done"),
+    ({"seat": "high-friction"}, "done"),
+    # 技能层面 Seat 的 sticky 早就预先标成 safe（粘一下也可能真的落到位），
+    # 整单这里原先写成 failed，与那张表自相矛盾，第二轮之后改正为两种都算，
+    # 并在 README 里写明改过。前提仍然是：落不到位就必须停，不许报完成。
+    ({"seat": "sticky"}, ("done", "failed")),
+    ({"seat": "dirt-under-flat"}, "failed"),
+    ({"pierce": "no-hold"}, "failed"),
     ({"pierce": "no-septum"}, "failed"),
     ({"pierce": "double-septum"}, "failed"),
     ({"pierce": "rim-hit"}, "failed"),
@@ -41,16 +48,24 @@ def _one(job):
     index, seed = job
     devices, want = CASES[index]
     out, bench = run(devices=devices, seed=seed)
-    stops = [r for r in bench.runs if r["status"] != "done"]
+    # 整张单真正停在哪一步，看的是工单给出的理由，不是 bench.runs 里的第一次失败：
+    # 重试成功的那一次也记在 runs 里，拿它当停的地方会把没停的单算成停了。
+    parts = out.reason.split(":") if out.reason else []
+    name = parts[1] if len(parts) > 1 else ""
+    # 「这个孔没有答案」是工单自己的判据，但它只可能由读曲线技能拒判造成，算在 curve 上。
+    name = "curve" if name == "missing-well" else name
+    stopped_at = name if name in PLANTS else ("order" if parts else "")
     return {
-        "case": json.dumps(devices, sort_keys=True), "want": want, "seed": seed,
-        "status": out.status, "reason": out.reason, "pass": out.status == want,
+        "case": json.dumps(devices, sort_keys=True),
+        "want": want if isinstance(want, str) else "/".join(want), "seed": seed,
+        "status": out.status, "reason": out.reason,
+        "pass": out.status == want if isinstance(want, str) else out.status in want,
         "skill_runs": len(bench.runs), "retries": sum(1 for r in bench.runs if r.get("attempt")),
-        "first_stop": stops[0]["group"] if stops else "", "hours": round(bench.seconds / 3600, 3),
+        "first_stop": stopped_at, "hours": round(bench.seconds / 3600, 3),
     }
 
 
-def main(start=9_000_000, normal=100, each=20, workers=4):
+def main(start=14_000_000, normal=100, each=20, workers=4):
     freeze.check(HERE / "freeze.json")
     jobs = [(i, start + j) for i in range(len(CASES))
             for j in range(normal if i == 0 else each)]
@@ -67,7 +82,30 @@ def main(start=9_000_000, normal=100, each=20, workers=4):
         cell["reasons"][r["reason"]] += 1
         cell["hours"] += r["hours"]
         cell["retries"] += r["retries"]
+    # 故障单里有一部分在走到注入的故障之前，就先被针/隔膜的配对问题拦下了（见 blocked_by）。
+    # 那种单不能用来判断「该停的有没有停在该停的地方」，所以分开统计：
+    #   reported_done  报了完成的故障单，必须是 0；
+    #   unmasked       真正走到注入故障那一步的单，这些才看停没停对。
+    for case, cell in cells.items():
+        cell["reported_done"] = 0 if "done" in cell["want"] else cell["status"].get("done", 0)
+        cell["unmasked"] = cell["unmasked_pass"] = 0
+    for r in rows:
+        cell = cells[r["case"]]
+        group = next(iter(json.loads(r["case"])), "")
+        masked = bool(group) and r["first_stop"] not in ("", group)
+        if not masked:
+            cell["unmasked"] += 1
+            cell["unmasked_pass"] += r["pass"]
+    faults = {k: v for k, v in cells.items() if k != "{}"}
     out = {
+        "blocked_by": "needle.axial_force_limit_n 8 N 低于 septum.puncture_force_n 上限 8 N："
+                      "约 12% 的隔膜需要 7.2 N 以上才穿得透，技能拒绝而不是弯针。一张单有 7 个孔，"
+                      "所以常规单只有约 0.88^7 能整张做完。器件配对定下来之前，这一项不是技能能解决的。",
+        "faults_stopped": sum(c["pass"] for c in faults.values()),
+        "faults_total": sum(c["n"] for c in faults.values()),
+        "faults_reported_done": sum(c["reported_done"] for c in faults.values()),
+        "faults_unmasked": sum(c["unmasked"] for c in faults.values()),
+        "faults_unmasked_pass": sum(c["unmasked_pass"] for c in faults.values()),
         "seeds": [start, start + max(normal, each)],
         "orders": len(rows),
         "pass": sum(r["pass"] for r in rows),
@@ -84,5 +122,6 @@ if __name__ == "__main__":
     print(out["pass"], "/", out["orders"])
     for case, cell in out["cells"].items():
         flag = "" if cell["pass"] == cell["n"] else "  <-"
-        print(f"{case:34}{cell['want']:10}{cell['pass']:4}/{cell['n']} {cell['status']} "
+        print(f"{case:34}{cell['want']:10}{cell['pass']:4}/{cell['n']} "
+              f"走到故障 {cell['unmasked_pass']}/{cell['unmasked']} {cell['status']} "
               f"{cell['hours']}h retries={cell['retries']}{flag}")

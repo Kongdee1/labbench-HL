@@ -16,8 +16,9 @@ CFG = {
     "mix": {"speed": 0.7, "goal": 0.022, "reads": 9, "most": 500},
     "thermal": {"gain": 0.4, "gap_c": 1.2, "excess_c": 0.3, "cold_gap_c": 0.8},
     "rinse": {"goal": 0.00006, "most": 16},
-    "seal": {"settle_s": 20.0, "watch_s": 60.0, "limit": 0.04, "lost_kpa": 4.0},
-    "curve": {"rise": 7.0, "left": 3.0, "spread": 0.11},
+    "seal": {"settle_cap_s": 60.0, "watch_s": 60.0, "limit": 0.04, "lost_kpa": 4.0},
+    "seat": {"reject_mm": 8.0, "tries": 8, "stall": 0.97, "slack_share": 0.2, "more_reads": 150},
+    "curve": {"rise": 7.0, "left": 3.0, "spread": 0.10},
 }
 
 
@@ -33,6 +34,12 @@ def pierce(port, cfg=None):
     window = port.spec()
     goal_mm = 0.5 * (window["low_mm"] + window["high_mm"])
     stop_n = window["force_limit_n"]
+    # 退针前必须压住管子：隔膜夹针的阻力比空管自重大两个数量级，压不住管就跟着针走。
+    want = window.get("retention_n", 0.0)
+    if want:
+        got = port.hold(want)
+        if got["hold_n"] < 0.8 * want or not got["tube_down"]:
+            return FAILED, None, "no-retention"
     count = 0
 
     def raw(n):
@@ -109,6 +116,9 @@ def pierce(port, cfg=None):
         base = min(base, now)
         if spike - base > rise or now - base > rise:
             return FAILED, None, "second-contact"
+    if want:
+        if not port.withdraw()["tube_down"]:
+            return FAILED, None, "tube-followed-needle"
     return DONE, z - touch, ""
 
 
@@ -205,6 +215,9 @@ def meter(port, cfg=None):
     weighs = [port.weigh() for _ in range(5)]
     if max(weighs) - min(weighs) < 1e-9:
         return UNCERTAIN, None, "scale-flat"
+    # 称出来的量根本不在可能的范围里（例如称重路径被架住），就不要再拿它去比对。
+    if min(weighs) > goal + 10 * tol or max(weighs) < -10 * tol:
+        return UNCERTAIN, None, "scale-implausible"
     got = sum(weighs) / 5
     if abs(got - goal) > c["gap"] * tol:
         return UNCERTAIN, got, "volume-mismatch"
@@ -335,6 +348,8 @@ def rinse(port, cfg=None):
 def seal(port, cfg=None):
     """先等热平衡，再用斜率判断。温度漂移按测到的温度扣掉。"""
     c = cfg or CFG["seal"]
+    # 判据来自器件库，只抓粗漏；蒸发量级的渗漏压力计看不见，要另做失重法。
+    limit = port.spec()["gross_limit_kpa_per_s"]
     rest = [port.sense()["kpa"] for _ in range(10)]
     if sum(rest) / 10 > 1.0:
         return UNCERTAIN, None, "gauge-not-zero"
@@ -342,8 +357,14 @@ def seal(port, cfg=None):
     full = sum(port.sense()["kpa"] for _ in range(10)) / 10
     if full < 5.0:
         return FAILED, None, "no-pressure"
-    port.wait(10.0)
-    port.wait(max(0.0, c["settle_s"] - 10.0))
+    # 等到压力不再自己往下掉为止：热平衡有多慢，现场测，不按固定时长。
+    last = None
+    for _ in range(int(c["settle_cap_s"] / 5)):
+        port.wait(5.0)
+        now = sum(port.sense()["kpa"] - 0.37 * port.sense()["temp_c"] for _ in range(4)) / 4
+        if last is not None and abs(now - last) < max(5.0 * limit, 0.02):
+            break
+        last = now
     # 漏得快时，等平衡这段时间气已经跑光，再看斜率反而是平的。
     if sum(port.sense()["kpa"] for _ in range(10)) / 10 < full - c["lost_kpa"]:
         return FAILED, None, "fast-leak"
@@ -354,7 +375,7 @@ def seal(port, cfg=None):
         ps.append(sum(v["kpa"] - 0.37 * v["temp_c"] for v in r) / 4)
         port.wait(2.0)
     leak = -slope(ts, ps)
-    return (DONE, leak, "") if leak < c["limit"] else (FAILED, leak, "leak")
+    return (DONE, leak, "") if leak < limit else (FAILED, leak, "leak")
 
 
 WIDTH = (1.6, 0.25)
@@ -459,4 +480,51 @@ def curve(port, cfg=None):
     return DONE, mid - width * math.log(9), ""
 
 
-POLICIES = {f.__name__: f for f in (pierce, level, meter, mix, thermal, rinse, seal, curve)}
+def seat(port, cfg=None):
+    """落座：放上去之后必须抖动收尾，再用抖动后的位置读数确认。
+
+    器件库那边扫出来的事实：只靠重力，载体会停在离位 0.1–0.3 mm 处，位置探头看上去
+    已经落座。所以确认判据绑在抖动之后，而不是放下之后。
+    """
+    c = cfg or CFG["seat"]
+    spec = port.spec()
+
+    def look(n=25):
+        """取均值，并按读数自己的散布给出均值的不确定度。"""
+        values = [port.sense()["offset_mm"] for _ in range(n)]
+        if any(v is None for v in values):
+            return None, 0.0, 0.0
+        mean = sum(values) / n
+        sd = math.sqrt(sum((v - mean) ** 2 for v in values) / (n - 1))
+        return mean, max(values) - min(values), 2 * sd / math.sqrt(n)
+
+    port.place(spec["carrier"])
+    first, spread, slack = look()
+    if first is None:
+        return FAILED, None, "not-placed"
+    if spread < 1e-9:
+        return UNCERTAIN, None, "probe-flat"
+    if first > c["reject_mm"] * spec["capture_mm"]:
+        return FAILED, first, "placed-too-far"
+    before = first
+    for turn in range(c["tries"]):
+        port.dither(spec["dither_force_n"], spec["seconds"])
+        now, _, slack = look()
+        if slack > c["slack_share"] * spec["repeatability_mm"]:
+            # 探头噪声大就多读几次：不确定度按读数次数的平方根缩小。
+            now, _, slack = look(c["more_reads"])
+        if now is None:
+            return FAILED, None, "lost-carrier"
+        if now > before + c["reject_mm"] * spec["capture_mm"]:
+            return FAILED, now, "pushed-out"
+        # 抖动之后仍然没有到位，而且不再变好：座里有东西，或者摩擦太大。
+        # 判到位时把均值的不确定度算进去，不卡在判据线上。
+        if now + slack <= spec["repeatability_mm"]:
+            return DONE, now, ""
+        if now > c["stall"] * before:
+            return FAILED, now, "will-not-settle"
+        before = now
+    return FAILED, before, "will-not-settle"
+
+
+POLICIES = {f.__name__: f for f in (pierce, level, meter, mix, thermal, rinse, seal, curve, seat)}

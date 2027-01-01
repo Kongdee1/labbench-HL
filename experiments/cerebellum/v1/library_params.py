@@ -12,10 +12,13 @@ LIB = ROOT / "library/parts/lab-v1-sim.json"
 
 # 库里没有、本轮自行推导的量：名称 -> (依据, 取值)
 DERIVED = {
-    "pierce.force_limit_n": ("按 septum.puncture_force_n 上限的 1.5 倍作停机限", None),
+    "meter.collar_false_weight_ul": "主线程实测刚度 1 µm 干涉约 10 g 假重，换成 10,000 µL 当量；"
+                                    "库里没有这一项，这是按那条刚度推的",
+    "pierce.force_limit_n": ("直接取 needle.axial_force_limit_n", None),
     "pierce.stiffness_n_per_mm": ("由穿刺力与隔膜厚度相除得到的弹性近似", None),
-    "seal.limit_kpa_per_s": ("库里的泄漏上限是 µL/h，没有压降判据，暂用 0.05 kPa/s", 0.05),
-    "meter.line_compliance_ul_per_kpa": ("气室顺应性无实测，按 0.05–0.15 假设", None),
+    "seal.leak_kpa_per_s": ("合格件的渗漏速率无实测，按粗漏判据的六成以内取", None),
+    "seat.eject_n": ("把载体推出的力幅，库里只说明了 1.0 N 这一档，按 1.0 N 取", 1.0),
+
     "curve.*": ("荧光曲线的形状参数与器件无关，仍用本实验的假设", None),
 }
 
@@ -51,7 +54,9 @@ def params():
         "stiffness_n_per_mm": [force[0] / thick[1], force[1] / thick[0]],
         "friction_n": [0.1 * force[0], 0.25 * force[1]],
         "bottom_mm": [depth - 0.5, depth],
-        "force_limit_n": [1.5 * force[1], 1.5 * force[1]],
+        "force_limit_n": span(p, "needle.axial_force_limit_n"),
+        "withdraw_drag_n": span(p, "septum.withdraw_drag_n", [0.5, 2.0]),
+        "retention_n": span(p, "holder.retention_n", [3.0, 3.0]),
         "target_mm": [0.4 * depth, 0.6 * depth],
     })
     out["level"].update({
@@ -60,10 +65,32 @@ def params():
         "dead_mm": [span(p, "vessel.dead_volume_ul")[1] / 3.0, span(p, "vessel.dead_volume_ul")[1] / 3.0],
     })
     press = span(p, "pump.pressure_range_kpa")
+    micro = span(p, "pump.micro_pressure_kpa", press)
     out["meter"].update({
-        "backlash_ul": span(p, "pump.backlash_ul"),
-        "resolution_ul": [span(p, "pump.fine_stroke_ul")[0] / 20.0] * 2,
-        "pressure_limit_kpa": [min(abs(press[0]), press[1]), min(abs(press[0]), press[1])],
+        # 计量用细泵 micro-dose；syringe20 只做粗加，本轮不建模。
+        "backlash_ul": span(p, "pump.micro_backlash_ul"),
+        "resolution_ul": span(p, "pump.micro_resolution_ul"),
+        "compliance_ul_per_kpa": span(p, "pump.compliance_ul_per_kpa"),
+        "pressure_limit_kpa": [min(abs(micro[0]), micro[1])] * 2,
+        # 定位环架住称重路径时的假重。主线程给的实物刚度：1 µm 干涉约 10 g，
+        # 这里换成体积当量（1 g 水 = 1000 µL），干涉按 1 µm 起算。
+        "collar_false_weight_ul": [10_000.0, 10_000.0],
+    })
+    gross = span(p, "septum.leak_gross_limit_kpa_per_s")
+    out["seal"]["limit_kpa_per_s"] = gross
+    # 合格件的渗漏要明确低于判据，否则「常规」这一组里混着真漏。
+    out["seal"]["leak_kpa_per_s"] = [0.0, 0.6 * gross[1]]
+    # 荧光噪声在库里是比例量，乘以平台幅度换成绝对值。
+    frac = span(p, "optics.cycle_noise_frac")
+    amp = out["curve"]["amplitude"]
+    out["curve"]["noise"] = [frac[0] * amp[0], frac[1] * amp[1]]
+    out["seat"].update({
+        "friction": [0.1, span(p, "seat.friction_steel")[1] + 0.05],
+        "dither_force_n": span(p, "seat.dither_force_n"),
+        "dither_hz": span(p, "seat.dither_hz"),
+        "repeatability_mm": span(p, "seat.repeatability_mm"),
+        "capture_mm": span(p, "seat.capture_mm"),
+        "place_mm": [0.05, 3.5 * span(p, "seat.capture_mm")[1]],
     })
     out["thermal"].update({
         "heater_c_per_s": ramp,
@@ -81,15 +108,19 @@ def params():
 
 # 每个装置读了库里的哪些参数。实测值落地后，只需重跑读到那个参数的装置。
 READS = {
-    "pierce": ["septum.thickness_mm", "septum.puncture_force_n", "vessel.well_depth_mm"],
+    "pierce": ["septum.thickness_mm", "septum.puncture_force_n", "vessel.well_depth_mm",
+               "needle.axial_force_limit_n", "septum.withdraw_drag_n", "holder.retention_n"],
     "level": ["vessel.well_depth_mm", "vessel.dead_volume_ul"],
-    "meter": ["pump.backlash_ul", "pump.fine_stroke_ul", "pump.pressure_range_kpa"],
+    "meter": ["pump.micro_backlash_ul", "pump.micro_resolution_ul", "pump.micro_pressure_kpa",
+              "pump.compliance_ul_per_kpa"],
     "mix": ["stirrer.mix_time_constant_s"],
     "thermal": ["block.ramp_rate_c_per_s", "block.sensor_accuracy_c", "block.setpoint_band_c",
                 "coldzone.range_c"],
     "rinse": ["rinse.carryover_fraction"],
-    "seal": [],
-    "curve": [],
+    "seal": ["septum.leak_gross_limit_kpa_per_s"],
+    "curve": ["optics.cycle_noise_frac"],
+    "seat": ["seat.friction_steel", "seat.dither_force_n", "seat.dither_hz",
+             "seat.repeatability_mm", "seat.capture_mm"],
 }
 
 
@@ -98,17 +129,16 @@ def rests_on():
     p = lib()
     out = {}
     for group, keys in READS.items():
-        out[group] = {k: p[k].get("source", "missing") for k in keys}
+        out[group] = {k: p[k].get("source", "missing") if k in p else "missing" for k in keys}
     return out
 
 
 def gaps():
     """器件库还缺、但训练需要的参数。"""
     return {
-        "needle.axial_force_limit_n": "针的轴向承载上限。现在按穿刺力上限的 1.5 倍代替，用于穿刺停机判据。",
-        "septum.leak_limit_kpa_per_s": "封膜检漏现在只有 µL/h 的蒸发预算，没有压降判据。检漏技能按压降判断，需要一条。",
-        "pump.dead_volume_compliance_ul_per_kpa": "气室顺应性，决定吸液时压力怎么建立，现按 0.05–0.15 假设。",
-        "optics.cycle_noise_rfu": "荧光读数的单循环噪声，决定 Cq 能不能报。现按 0.006 假设。",
+        "needle vs septum": "针的轴向上限 8 N 与隔膜穿刺力上限 8 N 之间没有余量：需要 7.2 N 以上才穿得透的隔膜，"
+                            "技能只能拒绝而不是弯针。要么针的上限提到约 12 N，要么把穿刺力降到 6 N 以下。",
+        "septum.leak_limit_ul_per_h": "蒸发量级的渗漏用压力衰减验不了，须另做 1 小时失重法，本轮未做。",
     }
 
 

@@ -31,20 +31,24 @@ class LiveBench(Bench):
 
     # 可以原地重来一次的技能：换一个落点再试。穿刺顶到硬物往往是这一点不行，
     # 不是这张单不行。重试次数写在这里，便于单独统计。
-    RETRY = {"pierce": 2}
+    RETRY = {"pierce": 2, "seat": 2}
 
-    def skill(self, group, **kw):
-        """跑一个小脑技能，返回它的数值。停下就按结果类型抛出。"""
+    def skill(self, group, key=None, **kw):
+        """跑一个小脑技能，返回它的数值。停下就按结果类型抛出。
+
+        key 固定这一件耗材的抽样：同一个孔的隔膜重试时还是同一张膜，换落点不会换膜。
+        """
         for attempt in range(self.RETRY.get(group, 1)):
             try:
-                return self.attempt(group, attempt, **kw)
+                return self.attempt(group, attempt, key, **kw)
             except Failed as e:
                 last = e
         raise last
 
-    def attempt(self, group, attempt=0, **kw):
+    def attempt(self, group, attempt=0, key=None, **kw):
         case = self.devices.get(group, "normal")
-        plant = PLANTS[group](f"{self.seed}:{len(self.runs)}:{attempt}", case, self.params)
+        tag = key if key is not None else f"{len(self.runs)}:{attempt}"
+        plant = PLANTS[group](f"{self.seed}:{tag}", case, self.params)
         for name, value in kw.items():
             setattr(plant, name, value)
         status, value, reason = learned.POLICIES[group](Port(plant))
@@ -62,7 +66,10 @@ class LiveBench(Bench):
     # ---- 下面每一个都替换掉 Bench 里编造的那一份观测 ----
 
     def vol11(self, port, source, well, amount_ul):
-        self.skill("pierce")
+        # 同一个孔的隔膜是同一张：穿不透就是穿不透，换落点不会换来一张更软的膜。
+        self.skill("pierce", key=f"septum:{well}")
+        # 穿过去之后要找到液面才能吸：同一个源瓶的液面是同一个，所以按源瓶记键。
+        self.skill("level", key=f"liquid:{source}")
         return super().vol11(port, source, well, amount_ul)
 
     def open09(self, well):
@@ -79,6 +86,11 @@ class LiveBench(Bench):
         state["parts"][part] = state["parts"].get(part, 0.0) + plant.delivered()
         self.skill("rinse")
         return before, state["volume_ul"]
+
+    def pick04(self):
+        """落座：由落座技能真的放一次、抖一次、确认一次。"""
+        self.skill("seat")
+        return super().pick04()
 
     def mix01(self, cycles):
         self.skill("mix")
