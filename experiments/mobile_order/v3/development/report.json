@@ -1,0 +1,57 @@
+{
+  "phase": "development",
+  "source": "35c3ef0fe677b4340de260642fd7d06983198397",
+  "python": "3.13.5",
+  "numpy": "2.6.0",
+  "mujoco": "3.17.0",
+  "sqlite": "3.50.2",
+  "start": 79500,
+  "tuning": [
+    0.08,
+    4.44,
+    0.2
+  ],
+  "lanes": {
+    "total": 20,
+    "failed": 0,
+    "serial_s": 630.634,
+    "concurrent_s": 490.172,
+    "min_mm": 452.382,
+    "max_slip_mm": 0.3189,
+    "holds": 4,
+    "steps": 575099
+  },
+  "motion": {
+    "total": 10,
+    "failed": 0,
+    "closed": 4,
+    "tips": 13,
+    "moves": 36,
+    "max_mm": 0.28363171773933066,
+    "images": 166,
+    "packages": 6,
+    "challenges": {
+      "wrong_box": "stale_stock",
+      "wrong_hole": "stale_stock",
+      "duplicate_0": "stale_stock",
+      "duplicate_1": "stale_stock",
+      "foreign_bin": "unconfirmed_package",
+      "no_receipt": "exchange_pending",
+      "lost_ack": "lookup",
+      "exhausted": "stock_empty",
+      "repeat": "duplicate_job"
+    }
+  },
+  "volume": {},
+  "files": {
+    "search.csv.gz": "b007692bc1697351a45b8a9f6de04d02c5e245dccf0f55f764a747808b7ffcc9",
+    "candidates.json": "f0c1ce7271fe357f49db0887760f37a793644e518f944621549f7357e504c05e",
+    "fleet.xml": "9a7653d6efbcdd29096330996b5a08dfcd317527445324fa036a35532e468f8a",
+    "fleet.jsonl.gz": "f8094b91a09e40d3994f5112c4e3426709b01f0bbacdf2b2f86db08c12c57cfe",
+    "lanes.csv": "772622c5596d1c7500f9d1bd4fc1d11a6176fa221a6ac5942455d96c43a0e802",
+    "stock.csv": "a9b2a4b1dd70511c7f8808ca08f007db8950337d28a1978d85cb494829cc64c7",
+    "orders.csv": "09a6c957a939f33c47b8f7c38815215961c9db7a3f37eed88fb1e3ae0f2bb266",
+    "records.jsonl.gz": "e01cca1f759a255396c4b8ea6740a7d0af85ca30d6b05d3562ffc99302da184b",
+    "wrist.npz": "d2204d20cb271ca4a5049f2b18a17829165c82eaad60b60cffb6dfb71c9d7e98"
+  }
+}
