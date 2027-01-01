@@ -42,6 +42,27 @@
       "source": "datasheet",
       "value": 0.1
     },
+    "balance.pan_mm": {
+      "part": "wxs",
+      "unit": "mm",
+      "source": "datasheet",
+      "value": 50.0,
+      "note": "秤盘直径，杯底 48，单边余 1"
+    },
+    "balance.pan_stiffness_n_per_mm": {
+      "part": "wxs",
+      "unit": "N/mm",
+      "source": "assumed",
+      "value": 2.0,
+      "note": "仿真里把力换成读数用的软刚度：1.42 N 的载荷压下约 0.7 mm，便于读。真实称重传感器刚得多，这个值不描述实物"
+    },
+    "balance.real_stiffness_n_per_mm": {
+      "part": "wxs",
+      "unit": "N/mm",
+      "source": "assumed",
+      "value": 100.0,
+      "note": "实物称重传感器的刚度量级，用来算干涉造成的假重：1 µm 干涉约等于 10 g 假重，是 0.1 mg 分辨率的十万倍。所以定位环绝不能碰到杯口，核对方式是接触检查而不是称量"
+    },
     "balance.stir_disturbance_mg": {
       "part": "wxs",
       "unit": "mg",
@@ -128,6 +149,27 @@
       "source": "assumed",
       "value": 2.0,
       "note": "稀溶液电导的温度系数。不温补时 2 °C 温差就吃掉整个判据余量"
+    },
+    "cup.collar_clearance_mm": {
+      "part": "titration-cup",
+      "unit": "mm",
+      "source": "derived",
+      "value": 1.5,
+      "note": "定位环底面到杯口的间隙。必须大于搅拌与加液引起的液面波动和杯的倾摆，否则定位环会压到杯口，把电极的重量压进读数"
+    },
+    "cup.fill_g": {
+      "part": "titration-cup",
+      "unit": "g",
+      "source": "derived",
+      "value": 75.0,
+      "note": "75 mL 水，按 1 g/mL"
+    },
+    "cup.mass_g": {
+      "part": "titration-cup",
+      "unit": "g",
+      "source": "assumed",
+      "value": 70.0,
+      "note": "100 mL 高型玻璃杯加定位环的估重"
     },
     "feeder.clump_mg": {
       "part": "powder-feeder",
@@ -296,6 +338,13 @@
       "unit": "pH",
       "source": "assumed",
       "value": 0.05
+    },
+    "probe.mass_g": {
+      "part": "ph-probe",
+      "unit": "g",
+      "source": "assumed",
+      "value": 60.0,
+      "note": "电极加导线的估重。它是假重的来源：60 g 相当于 0.1 mg 分辨率的 60 万倍"
     },
     "probe.noise_ph": {
       "part": "ph-probe",

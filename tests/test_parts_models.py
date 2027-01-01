@@ -99,3 +99,12 @@ def test_the_tube_rides_out_with_the_needle_unless_the_holder_holds_it(spec):
     assert Holder(spec, retention_n=0.0).withdraw(drag_n=2.0)["left_the_bore"] is True
     held = Holder(spec, retention_n=need["required_n"]).withdraw(drag_n=2.0)
     assert held["stayed"] is True
+
+
+def test_the_weighing_path_is_cup_to_pan_and_nothing_else(spec):
+    from experiments.parts.v1.cup import Pan
+
+    out = Pan(spec).compare()
+    assert abs(out["collar_clear"]["error_mg"]) < 1.0  # the clear collar adds no weight
+    worst = out["interference_analytic_on_a_real_cell"][0]["false_weight_mg"]
+    assert worst > 1000 * out["readability_mg"]  # one micron of contact ruins the reading

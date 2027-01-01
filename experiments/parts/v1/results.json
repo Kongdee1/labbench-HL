@@ -308,6 +308,46 @@
       ]
     }
   },
+  "cup": {
+    "collar_clear": {
+      "reading_g": 144.9999,
+      "true_g": 145.0,
+      "error_mg": -0.13,
+      "interference_mm": 0.0,
+      "probe_g": 60.0
+    },
+    "interference_in_this_soft_model": [
+      {
+        "interference_mm": 0.02,
+        "false_weight_mg": 0.1
+      },
+      {
+        "interference_mm": 0.05,
+        "false_weight_mg": 0.3
+      },
+      {
+        "interference_mm": 0.2,
+        "false_weight_mg": -0.1
+      }
+    ],
+    "interference_analytic_on_a_real_cell": [
+      {
+        "interference_um": 1,
+        "false_weight_mg": 10194
+      },
+      {
+        "interference_um": 10,
+        "false_weight_mg": 101937
+      },
+      {
+        "interference_um": 100,
+        "false_weight_mg": 1019368
+      }
+    ],
+    "model_limit": "软刚度下 0.02–0.2 mm 的干涉只给出 0.1–0.3 mg，落在仿真噪声里，所以干涉量用解析式算：假重 = 干涉量 × 称重传感器刚度。仿真在这里只能确认称量路径本身干净。",
+    "readability_mg": 0.1,
+    "clearance_mm": 1.5
+  },
   "holder": {
     "needed": {
       "drag_high_n": 2.0,
@@ -333,9 +373,18 @@
     }
   },
   "inputs": {
+    "datasheet": [
+      "balance.cup_readability_mg",
+      "balance.pan_mm",
+      "needle.od_mm"
+    ],
     "assumed": [
+      "balance.pan_stiffness_n_per_mm",
+      "balance.real_stiffness_n_per_mm",
       "carrier.mass_g",
+      "cup.mass_g",
       "holder.depth_mm",
+      "probe.mass_g",
       "seat.friction_steel",
       "seat.repeatability_mm",
       "septum.puncture_force_n",
@@ -345,6 +394,8 @@
       "tube.mass_g"
     ],
     "derived": [
+      "cup.collar_clearance_mm",
+      "cup.fill_g",
       "holder.bore_mm",
       "needle-guide.bore_mm",
       "needle.axial_force_limit_n",
@@ -352,9 +403,6 @@
       "seat.flat_offset_mm",
       "seat.pair_offset_mm",
       "seat.span_mm"
-    ],
-    "datasheet": [
-      "needle.od_mm"
     ]
   },
   "caveat": "全部结果出自仿真，且多数输入仍是假设值，只能用来排除方案和定出要求，不能当实测。每项结果依赖的参数见 inputs。"
