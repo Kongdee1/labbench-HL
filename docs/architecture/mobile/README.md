@@ -93,6 +93,8 @@ S 可含用户设想的 A 货架。早期[单臂岛方案 B](../../../experiment
 
 ## 用什么完整实验来判断实验室是否有用？
 
+[PCR01 v4 固定扣边和弹性夹爪](../../../experiments/pcr/v4/index.html)由夹爪带管肩侧向进退，导轨仍为被动件。[同单用时](../../../experiments/pcr/v4/README.md#pairs) · [零件和冲突](../../../library/review-pcr-v4.json)
+
 [PCR01 v3 满架取管与通用夹爪](../../../experiments/pcr/v3/index.html)把储存与翻盖分区。夹爪用一处固定凸起撬、压和拨，需要旋转时由工位转座承担。[同单耗时和载荷边界](../../../experiments/pcr/v3/README.md#pairs) · [夹座和薄壁管待核](../../../library/review-pcr-v3.json)
 
 [PCR01 v2 单管工位](../../../experiments/pcr/v2/index.html)把精细抓取和翻盖留在固定工位，三车继续运整盒。[与 v1 同单复核](../../../experiments/pcr/v2/README.md#pairs)中，归档工单平均增加 96.87 秒。局部管座与载盒共用时钟，暂未联解运输振动。
