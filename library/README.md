@@ -1,5 +1,7 @@
 # 零件与器械库 · 暂用规格和待核冲突
 
+**[机器实验室器件库：核对结果与新增件](MACHINE-LAB.md)** · [lab-v1 零件 16 项](parts/lab-v1.json) · [lab-v1 器械 7 项](instruments/lab-v1.json) · [43 项仿真数值及其来源](parts/lab-v1-sim.json) · [人读清单](parts/lab-v1.csv) · [改造件标注规则](MACHINE-LAB.md#mark)
+
 截至 2026-12-31，首版收录 18 项零件与耗材、18 项器械与结构参考。**36 项均为暂用，未确认采购型号、接口或装配方案。** 这里统一编号、单位、来源和模型入口。实际采用哪一件，要和具体安装结构一起确认。
 
 [PCR01 v5 暂用装配](assemblies/pcr-v5.json)记录 H05 背筋与 H04 圆头的材料假设、五项尺寸偏差和反馈时钟。[36 项零件](parts/pcr-v5.csv) · [碰撞体编号](models/pcr-v5/mapping.csv) · [9 个概念实体](../experiments/pcr/v5/README.md#cad) · [冲突与待核](review-pcr-v5.json)
