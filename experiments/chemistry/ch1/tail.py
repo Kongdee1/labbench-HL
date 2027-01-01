@@ -9,7 +9,7 @@ from statistics import mean, stdev
 
 from .baseline import Stop
 
-CROSS_PH, TAIL_FROM, TAIL_END = 8.8, 9.7, 10.3
+CROSS_PH, TAIL_FROM, TAIL_END = 8.8, 10.2, 10.7
 
 
 def crossing(curve, ph=None):
@@ -42,7 +42,7 @@ def blank_curve(cup, settle, step_ml=0.01, limit=80):
 
 
 def extend(cup, settle, curve, step_ml=0.06, limit=40):
-    """Keep adding small amounts until pH 10.3 with two tail points, appending to the curve."""
+    """Keep adding small amounts until pH 10.7 with two tail points, appending to the curve."""
     for _ in range(limit):
         if curve[-1][1] >= TAIL_END and sum(p >= TAIL_FROM for _, p in curve) >= 2:
             return curve
@@ -54,15 +54,27 @@ def extend(cup, settle, curve, step_ml=0.06, limit=40):
     raise Stop("tail_not_reached")
 
 
-def late_uptake(curve, offset, base_mmol_per_g=0.0996, water_ml=50.0):
-    """Base in mmol taken up after the endpoint beyond free hydroxide, mean over the tail."""
-    start = crossing(curve)
-    free = lambda mass, ph: 10 ** (ph - offset - 14) * (water_ml + mass)
-    first = free(start, CROSS_PH)
+def late_uptake(curve, offset, base_mmol_per_g=0.0996, water_ml=50.0, scale=1.0, start_ph=None):
+    """Base in mmol taken up after start_ph beyond free hydroxide, mean over the tail.
+
+    From the crossing it sees any acid left there. From pH 9.4 it ignores acids
+    near pKa 7, which are used up by then, and keeps those near pKa 11.
+    """
+    curve = [(m, p - offset) for m, p in curve]
+    start_ph = start_ph or CROSS_PH
+    start = crossing(curve, start_ph)
+    free = lambda mass, ph: scale * 10 ** (ph - 14) * (water_ml + mass)
+    first = free(start, start_ph)
     found = [(m - start) * base_mmol_per_g - (free(m, p) - first) for m, p in curve if p >= TAIL_FROM]
     if len(found) < 2:
         raise Stop("tail_too_short")
     return mean(found)
+
+
+def excess_bound(samples, references, floor_mmol, factor):
+    """Upper bound in mmol on what the samples take up beyond the references."""
+    spread = lambda v: max(floor_mmol, stdev(v)) / math.sqrt(len(v))
+    return mean(samples) - mean(references) + factor * math.hypot(spread(samples), spread(references))
 
 
 def hidden_bound(samples, blanks, acid_mmol, floor_mmol, factor):

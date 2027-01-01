@@ -7,11 +7,11 @@
 import hashlib
 from pathlib import Path
 
-from experiments.chemistry.ch1.adaptive import HeuristicV2, steepest, titrate
+from experiments.chemistry.ch1.adaptive import END_PH, HeuristicV2, steepest, titrate
 from experiments.chemistry.ch1.baseline import Stop, dissolve
 from experiments.chemistry.ch1.careful import MIX_S
 from experiments.chemistry.ch1.handling import feed_powder, rinse_probe
-from experiments.chemistry.ch1.quick import quick_step_test, zoned_settle
+from experiments.chemistry.ch1.lab import EVAPORATION_MAX, LEAK_LIMIT, RESIDUAL_LIMIT, Bench, mass_balance, probe_check
 from experiments.chemistry.ch1.tail import blank_curve, crossing, extend
 from experiments.chemistry.ch1.unknown import Seek, excess_ratio, resolved_endpoint
 from policies.capabilities_v1.core import ok, require
@@ -22,21 +22,24 @@ from .contract import Failed, Param, Skill, Uncertain
 # 证据矛盾是 uncertain；动作按自己的规则停下是 failed。
 CONTRADICTIONS = {
     "mass_mismatch", "curve_too_short", "endpoint_too_coarse", "endpoint_not_bracketed",
-    "curve_contradicts_model", "tail_too_short", "tail_not_reached", "probe_step_failed",
+    "curve_contradicts_model", "tail_too_short", "tail_not_reached", "readings_missing", "balance_undetermined", "probe_step_failed",
 }
-POLICIES = ("adaptive", "baseline", "careful", "handling", "quick", "tail", "unknown")
+POLICIES = ("adaptive", "baseline", "careful", "handling", "lab", "tail", "unknown")
 RANGE_LIMIT, CONTROL_LIMIT, WEIGH_LIMIT_MG, PROBE_LIMIT = 0.01, 0.01, 1.5, 0.2
 RINSE_CLEAN = 4e-4  # 相对缓冲液本身的电导
 EXCESS_LIMIT = 2.0  # 开发起点上正常样品最高 1.62，含 20% 极弱酸最低 2.6
+BLANK_MAX_G = 0.08
 UNKNOWN_MAX_G = 11.5  # 0.105 mol/L 的 10 mL 样品遇最稀碱液约需 11.1 g，另留尾段
 
 
 # ---- 能力编号 ----
 
-def chem01(response_s, slowest_s):
-    """电极响应时间在上限内。"""
-    require(0 < response_s <= slowest_s, "probe-too-slow")
-    return ok(response_s, slowest_s=slowest_s)
+def chem01(response_s, slowest_s, slope, offset_ph):
+    """电极响应够快，斜率正常。"""
+    require(response_s <= slowest_s, "probe-too-slow")
+    require(0.95 <= slope <= 1.03, "probe-slope")
+    require(abs(offset_ph) <= 0.3, "probe-offset")
+    return ok(response_s, slope=slope)
 
 
 def chem02(turbidity, limit):
@@ -100,10 +103,10 @@ def chem17(ratio, limit):
     return ok(ratio, limit=limit)
 
 
-def chem18(blank_g, bottle_loss_g, cup_gain_g):
-    """独立判分：空白用量合理，且两台秤对得上。"""
-    require(abs(bottle_loss_g - cup_gain_g) <= 0.05, "scales-disagree")
-    require(-0.01 <= blank_g <= cup_gain_g + 0.01, "blank-implausible")
+def chem18(blank_g, seconds, bottle_loss_g, cup_gain_g):
+    """独立判分：空白用量合理，两台秤的差能由蒸发解释。"""
+    require(-0.02 <= bottle_loss_g - cup_gain_g <= 0.02 + EVAPORATION_MAX * seconds, "scales-disagree")
+    require(-0.01 <= blank_g <= BLANK_MAX_G, "blank-implausible")
     return ok(blank_g)
 
 
@@ -120,16 +123,31 @@ def chem19(readings, limit):
     return ok(readings[-1], rinses=len(readings))
 
 
-def chem20(bound, limit):
+def chem20(bound_mmol, limit_mmol):
     """独立判分：可能藏着的极弱酸，其含量上限足够低。没看出异常不等于没有。"""
-    require(bound <= limit, "hidden-weak-acid-possible")
-    return ok(bound, limit=limit)
+    require(bound_mmol <= limit_mmol, "hidden-weak-acid-possible")
+    return ok(bound_mmol, limit=limit_mmol)
+
+
+def chem21(evaporation_g_s, leak_share, residual_g):
+    """独立判分：碱液瓶失重与杯重的差只由蒸发造成，没有随加液量增长的部分。"""
+    require(abs(leak_share) <= LEAK_LIMIT, "leak-or-scale-error")
+    require(-5e-5 <= evaporation_g_s <= EVAPORATION_MAX, "evaporation-implausible")
+    require(residual_g <= RESIDUAL_LIMIT, "scales-inconsistent")
+    return ok(leak_share)
+
+
+def chem22(values, limit):
+    """独立判分：几次空白互相一致。"""
+    require(len(values) >= 2 and max(values) - min(values) <= limit, "blanks-disagree")
+    return ok(sum(values) / len(values))
 
 
 ACTIONS = {"CHEM01": chem01, "CHEM02": chem02, "CHEM03": chem03, "CHEM04": chem04}
 JUDGES = {"CHEM11": chem11, "CHEM12": chem12, "CHEM13": chem13, "CHEM14": chem14, "CHEM15": chem15,
           "CHEM16": chem16, "CHEM17": chem17, "CHEM18": chem18,
-          "CHEM19": chem19, "CHEM20": chem20}
+          "CHEM19": chem19, "CHEM20": chem20, "CHEM21": chem21,
+          "CHEM22": chem22}
 
 
 def titration_channel():
@@ -153,20 +171,21 @@ def _attempt(call):
 # ---- 技能 ----
 
 def _check_probe(bench, channel, p):
-    tau = _attempt(lambda: quick_step_test(bench.cup(p["vessel"])))
-    channel.step("CHEM01", {"response_s": tau, "slowest_s": p.get("slowest_s", 30.0)})
-    return tau, {"response_s": tau}
+    tau, slope, offset = _attempt(lambda: probe_check(bench.cup(p["vessel"])))
+    channel.step("CHEM01", {"response_s": tau, "slowest_s": p.get("slowest_s", 30.0), "slope": slope, "offset_ph": offset})
+    found = {"response_s": tau, "slope": slope, "offset_ph": offset}
+    return found, found
 
 
 check_probe = Skill(
     name="check_probe",
-    summary="用缓冲液阶跃测电极响应时间，太慢就停。",
+    summary="用 pH 4 到 7 的缓冲液阶跃测电极响应时间、斜率和零点，太慢或老化就停。",
     params=(Param("vessel", str), Param("slowest_s", float, "s", 5.0, 30.0, required=False)),
     requires=("vessel-known",),
     ensures=("响应时间已知且在上限内",),
-    evidence=("response_s",),
+    evidence=("response_s", "slope", "offset_ph"),
     actions=("CHEM01",),
-    limits={"响应时间上限_s": 30.0},
+    limits={"响应时间上限_s": 30.0, "斜率": [0.95, 1.03]},
     run=_check_probe,
 )
 
@@ -258,31 +277,31 @@ dissolve_to_clear = Skill(
 )
 
 
-def still(settle):
-    """等 pH 稳定后停搅再称，用静止时的质量替换搅拌中的读数。"""
-    def read(cup):
-        seen = settle(cup)
-        return {**seen, **cup.weigh()}
-    return read
+def _reader(bench, p, **limits):
+    window = max(4.0, 0.5 * (p["response_s"] + 2 * MIX_S))  # 给弱搅拌留余量
+    return Bench(bench.cup(p["vessel"]), window, p["slope"], p["offset_ph"], **limits)
+
+
+PROBE_PARAMS = (Param("response_s", float, "s", 0.1, 30.0), Param("slope", float, "", 0.9, 1.1),
+                Param("offset_ph", float, "pH", -1.0, 1.0))
 
 
 def _blank(bench, channel, p):
-    settle = zoned_settle(max(4.0, 0.5 * (p["response_s"] + MIX_S)), 0.03, fine=0.03)
-    settle = still(settle)
+    settle = _reader(bench, p, fine=0.03)
     bench.start(p["vessel"])
     cup = bench.cup(p["vessel"])
-    curve = _attempt(lambda: extend(cup, settle, blank_curve(cup, settle)))
+    curve = _attempt(lambda: extend(cup, settle, blank_curve(cup, settle), 0.02))
     grams, doses = _attempt(lambda: crossing(curve)), len(curve) - 1
-    last = {**cup.observe(), **cup.weigh()}
-    masses = {k: last[k] for k in ("bottle_loss_g", "cup_gain_g")}
-    channel.step("CHEM18", {"blank_g": grams, **masses}, judge=True)
+    seconds, loss, gain = settle.log[-1]
+    masses = {"bottle_loss_g": loss, "cup_gain_g": gain}
+    channel.step("CHEM18", {"blank_g": grams, "seconds": seconds, **masses}, judge=True)
     return grams, {"blank_g": grams, "doses": doses, "curve": curve, **masses}
 
 
 measure_blank = Skill(
     name="measure_blank",
     summary="测出纯水本身消耗的碱液量，供后续扣除。",
-    params=(Param("vessel", str), Param("response_s", float, "s", 0.1, 30.0)),
+    params=(Param("vessel", str), *PROBE_PARAMS),
     requires=("vessel-known", "base-valid", "water-vessel", "probe-clean"),
     ensures=("空白消耗量已知",),
     evidence=("blank_g", "doses", "curve", "bottle_loss_g", "cup_gain_g"),
@@ -294,8 +313,7 @@ measure_blank = Skill(
 
 def _dose(bench, channel, p):
     cup, curve = bench.cup(p["vessel"]), []
-    settle = zoned_settle(max(4.0, 0.5 * (p["response_s"] + MIX_S)), 0.03)
-    settle = still(settle)
+    settle = _reader(bench, p)
     known = "expected_ml" in p
     bench.start(p["vessel"])
     bench.mark_dosed(p["vessel"])  # 一旦开始就不能在同一杯重来
@@ -318,44 +336,48 @@ def _dose(bench, channel, p):
         _attempt(lambda: extend(cup, settle, curve))
         doses += len(curve) - before
     channel.step("CHEM03", {"points": [list(c) for c in curve], "endpoint_g": grams})
-    ratio = excess_ratio(curve, grams)
+    first = next(i for i, (_, ph) in enumerate(curve) if ph >= END_PH or i == len(curve) - 1)
+    ratio = excess_ratio(curve[:first + 1], grams)  # 仍在 pH 10.3 处判断，与原判据一致
     channel.step("CHEM17", {"ratio": ratio, "limit": EXCESS_LIMIT}, judge=True)
-    last = {**cup.observe(), **cup.weigh()}
-    return grams, {"curve": curve, "doses": doses, "excess_ratio": ratio, "bottle_loss_g": last["bottle_loss_g"],
-                   "cup_gain_g": last["cup_gain_g"]}
+    rate, leak, rms = _attempt(lambda: mass_balance(settle.log))
+    channel.step("CHEM21", {"evaporation_g_s": rate, "leak_share": leak, "residual_g": rms}, judge=True)
+    _, loss, gain = settle.log[-1]
+    return grams, {"curve": curve, "doses": doses, "excess_ratio": ratio, "bottle_loss_g": loss,
+                   "cup_gain_g": gain, "leak_share": leak, "evaporation_g_s": rate}
 
 
 dose_to_endpoint = Skill(
     name="dose_to_endpoint",
     summary="按 pH 读数逐次决定加液量，直到越过终点。不给预计用量就从零摸索。",
-    params=(Param("vessel", str), Param("response_s", float, "s", 0.1, 30.0),
+    params=(Param("vessel", str), *PROBE_PARAMS,
             Param("expected_ml", float, "mL", 1.0, 30.0, required=False)),
     requires=("vessel-known", "base-valid", "not-yet-dosed", "probe-clean"),
     ensures=("终点由曲线确定", "每次加液两台秤一致", "读数稳定后才加下一次"),
-    evidence=("curve", "doses", "excess_ratio", "bottle_loss_g", "cup_gain_g"),
-    actions=("CHEM03", "CHEM17"),
+    evidence=("curve", "doses", "excess_ratio", "bottle_loss_g", "cup_gain_g", "leak_share", "evaporation_g_s"),
+    actions=("CHEM03", "CHEM17", "CHEM21"),
     limits={"单次加液_mL": [0.01, 2.0], "首次加液_mL": "已知用量时为预计用量的 70%",
-            "未知样品范围_mol/L": [0.01, 0.1]},
-    gaps=("只在仿真里验证过。", "pKa 约 11 以上的极弱酸在终点后看不出来。", "称量前停搅 3 s，搅拌对秤的实际干扰未测。"),
+            "未知样品范围_mol/L": [0.02, 0.1]},
+    gaps=("只在仿真里验证过。", "pKa 约 11 以上的极弱酸在终点后看不出来。", "称量前停搅 3 s，搅拌对秤的实际干扰未测。", "蒸发速率按常见室内条件假设。"),
     run=_dose,
 )
 
 
 def _verify(bench, channel, p):
-    reading = bench.cup(p["vessel"]).buffer_check(7.0)
-    out = channel.step("CHEM12", {"reading": reading, "reference": 7.0}, judge=True)
-    return out["value"], {"buffer_error": out["value"]}
+    cup = bench.cup(p["vessel"])
+    reading, high = cup.buffer_check(7.0), cup.buffer_check(10.0)
+    out = channel.step("CHEM12", {"reading": reading, "reference": 7.0 + p["offset_ph"]}, judge=True)
+    return out["value"], {"buffer_error": out["value"], "buffer_10": high}
 
 
 verify_probe = Skill(
     name="verify_probe",
-    summary="滴定后用标准缓冲液复核电极。",
-    params=(Param("vessel", str),),
+    summary="滴定后用 pH 7 和 pH 10 标准缓冲液复核电极。",
+    params=(Param("vessel", str), Param("offset_ph", float, "pH", -1.0, 1.0)),
     requires=("vessel-known",),
-    ensures=("电极偏差在限内",),
-    evidence=("buffer_error",),
+    ensures=("滴定期间电极漂移在限内",),
+    evidence=("buffer_error", "buffer_10"),
     actions=("CHEM12",),
-    limits={"最大偏差_pH": PROBE_LIMIT},
+    limits={"最大漂移_pH": PROBE_LIMIT},
     run=_verify,
 )
 

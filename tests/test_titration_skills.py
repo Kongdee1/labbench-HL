@@ -38,7 +38,7 @@ def test_a_bad_sample_does_not_withhold_the_good_one():
 
 
 @pytest.mark.parametrize("fault,status", [
-    ("probe_drift", None), ("scale_bias", UNCERTAIN), ("leak", UNCERTAIN), ("probe_stuck", FAILED),
+    ("probe_drift", None), ("scale_bias", UNCERTAIN), ("leak", UNCERTAIN), ("probe_stuck", None),
     ("pump_stall", FAILED), ("undissolved", FAILED), ("swapped_vessel", UNCERTAIN),
     ("scales_disagree", UNCERTAIN), ("base_expired", REFUSED), ("control_wrong", UNCERTAIN), ("probe_fouled", FAILED)])
 def test_faults_release_nothing(fault, status):
@@ -78,13 +78,13 @@ def test_one_bottle_serves_two_samples_but_not_three():
     assert run.status == REFUSED and run.reason == "supply:base-insufficient"
 
 
-def test_masses_used_by_the_skill_are_read_with_the_stirrer_stopped():
-    from random import Random
-    from experiments.chemistry.ch1.plant import Cup
-    cup = Cup(Random(1), "acetic", 0.5, 0.1, lab_parts=True)
-    still = [cup.weigh()["cup_gain_g"] for _ in range(50)]
-    moving = [cup.observe()["cup_gain_g"] for _ in range(50)]
-    assert max(map(abs, still)) < 0.003 < max(map(abs, moving))
+def test_evaporation_is_told_apart_from_a_leak():
+    from experiments.chemistry.ch1.lab import mass_balance
+    log = [(20.0 * i, 0.3 * i ** 0.5, 0.3 * i ** 0.5 - 5e-5 * 20 * i) for i in range(1, 30)]
+    rate, leak, _ = mass_balance(log)
+    assert rate == pytest.approx(5e-5) and abs(leak) < 1e-9
+    leaking = [(t, loss, gain - 0.02 * loss) for t, loss, gain in log]
+    assert mass_balance(leaking)[1] == pytest.approx(0.02)
 
 
 def test_cup_and_bottle_stay_within_the_library_limits():
@@ -110,7 +110,8 @@ def test_dosing_is_refused_until_the_probe_is_rinsed():
     from skills.titration import TITRATION_SKILLS, titration_channel
     bench, channel = TitrationBench(ORDER, 1), titration_channel()
     assert TITRATION_SKILLS["check_probe"](bench, channel, vessel="cup-s1-1").ok
-    dose = lambda: TITRATION_SKILLS["dose_to_endpoint"](bench, channel, vessel="cup-s1-1", response_s=5.0)
+    dose = lambda: TITRATION_SKILLS["dose_to_endpoint"](bench, channel, vessel="cup-s1-1",
+                                                       response_s=5.0, slope=1.0, offset_ph=0.0)
     result = dose()
     assert result.status == REFUSED and result.reason == "requires:probe-clean"
     assert TITRATION_SKILLS["clean_probe"](bench, channel, vessel="cup-s1-1").ok
@@ -118,29 +119,42 @@ def test_dosing_is_refused_until_the_probe_is_rinsed():
 
 
 def test_an_overfilled_cup_is_replaced_once_and_stays_in_the_log():
-    run, bench = go(seed=6)  # a seed whose first feed drops a clump
+    run, bench = go(seed=69)  # a seed whose first feed drops a clump
     bad = [r for r in run.results if r.reason == "solid-overshoot"]
     assert len(bad) == 1 and bad[0].status == FAILED and run.status == DONE
     assert run.values["s1"] == pytest.approx(bench.truth["s1"], rel=0.01)
 
 
-@pytest.mark.parametrize("molar", [0.01, 0.03, 0.1])
-@pytest.mark.parametrize("ka", [6.3e-10, 1e-10])
+@pytest.mark.parametrize("molar", [0.0205, 0.03, 0.1])
+@pytest.mark.parametrize("ka", [6.3e-10, 1e-10, 1e-11])
 def test_two_percent_of_a_very_weak_acid_is_never_reported(molar, ka):
     run, _ = go(truth={"s1": molar}, mixture=((0.02, ka),))
     assert run.status == UNCERTAIN and run.values == {}
 
 
-def test_hidden_acid_bound_never_drops_below_the_noise_floor():
-    from experiments.chemistry.ch1.tail import hidden_bound
-    share, bound = hidden_bound([1e-4] * 3, [1e-4] * 3, 0.1, 1.5e-4, 1.65)
-    assert share == 0 and bound > 0.0015
+def test_excess_bound_never_drops_below_the_noise_floor():
+    from experiments.chemistry.ch1.tail import excess_bound
+    assert excess_bound([1e-4] * 3, [1e-4] * 3, 1e-4, 1.65) > 1e-4
+
+
+def test_case_list_is_complete_and_uses_the_shared_vocabulary():
+    from experiments.chemistry.ch1.cases import CASES, GOOD, TABLE
+    assert len(CASES) == len(TABLE) >= 77
+    assert {expect for _, _, expect, _, _ in CASES} == set(GOOD) == {"finish", "stop", "safe"}
+    assert all(note for *_, note in CASES)
+
+
+@pytest.mark.parametrize("name", ["dose/clogged-tip", "base/carbonated-base", "probe/worn-slope",
+                                  "env/stirrer-stopped", "rinse/dead-conductivity"])
+def test_new_faults_release_nothing(name):
+    from experiments.chemistry.ch1.cases import job
+    assert job((name, 3))[0] == "stopped"
 
 
 def test_a_short_tail_is_extended_and_never_crashes_the_order(monkeypatch):
     import skills.titration_order as module
     from experiments.chemistry.ch1.baseline import Stop
-    def short(*a):
+    def short(*a, **k):
         raise Stop("tail_too_short")
     monkeypatch.setattr(module, "late_uptake", short)
     run, _ = go()

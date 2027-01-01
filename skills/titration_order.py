@@ -3,10 +3,12 @@
 import random
 from dataclasses import dataclass
 
-from experiments.chemistry.ch1.plant import BASE_DENSITY, KHP_MOLAR_MASS, Cup
+from experiments.chemistry.ch1.plant import BASE_DENSITY, KHP_MOLAR_MASS
 from experiments.chemistry.ch1.baseline import Stop
 from experiments.chemistry.ch1.handling import BUFFER_KA, Feeder, Rinse
-from experiments.chemistry.ch1.tail import hidden_bound, late_uptake
+from experiments.chemistry.ch1.lab import hydroxide_scale
+from experiments.chemistry.ch1.tail import excess_bound, late_uptake
+from experiments.chemistry.ch1.world import LabCup
 
 from .contract import DONE, REFUSED, UNCERTAIN, Refused, Result, Uncertain
 from .orchestrator import Run
@@ -18,10 +20,16 @@ CUP_FAULTS = ("probe_drift", "scale_bias", "undissolved", "leak", "probe_stuck",
               "probe_spikes")
 BOTTLE_ML = 130.0  # 器件库规定的单瓶装液量
 MEAN_EXCESS_LIMIT = 1.35  # 三次平行取平均；开发起点上正常最高 1.30，含 5% 极弱酸最低 1.48
-HIDDEN_LIMIT, HIDDEN_FACTOR, HIDDEN_FLOOR = 0.009, 1.65, 1.5e-4  # 上限份额；单侧 95%；单杯噪声下限 mmol
-SAMPLE_RANGE = (0.0095, 0.105)  # 已验证的 0.01–0.1 mol/L，留 5% 边缘
+HIDDEN_FACTOR, HIDDEN_FLOOR = 1.65, 1e-4  # 单侧 95%；单杯噪声下限 mmol
+HIDDEN_SHARE, LATE_PH = 0.009, 9.4  # 从终点算起的份额上限；第二判据的起点
+LATE_MMOL = ((3e-4, 2e-3), (7e-4, 6e-4))  # 从 pH 9.4 算起的上限 mmol：两条线（常数，随酸量）取较小者
+CONTROL_MMOL = (1.6e-3, 1.6e-3)  # 质控样相对空白的上限 mmol
+BLANK_SPREAD_G = 0.012
+SAMPLE_RANGE = (0.0198, 0.105)  # 已验证的 0.02–0.1 mol/L；更稀时分不清少量 pKa 11 酸
 BENCH_FAULTS = ("swapped_vessel", "scales_disagree", "base_expired", "control_wrong",
-                "feeder_empty", "feeder_runaway", "probe_fouled")
+                "feeder_empty", "feeder_runaway", "feeder_slow", "clumps", "probe_fouled",
+                "dead_conductivity", "dirty_rinse_water", "damp_standard", "one_short_aliquot",
+                "pipette_bias", "one_dirty_blank", "dirty_blanks")
 
 
 @dataclass(frozen=True)
@@ -68,7 +76,7 @@ class TitrationOrder:
 class TitrationBench:
     """仿真工位。truth 只供判分，技能和工单程序都不读。"""
 
-    def __init__(self, order, seed=0, faults=(), truth=None, target=None, mixture=(),
+    def __init__(self, order, seed=0, faults=(), truth=None, target=None, mixture=(), world=None, bottle_ml=BOTTLE_ML,
                  **cup_options):
         """mixture 是 (份额, Ka) 列表，只替换样品里的醋酸，truth 仍是总酸。"""
         unknown = set(faults) - set(CUP_FAULTS) - set(BENCH_FAULTS)
@@ -78,11 +86,12 @@ class TitrationBench:
         self._target, self._vessels, self._mixture = target, order.vessels(), tuple(mixture)
         rng = self._rng
         self._base = rng.uniform(0.095, 0.105)
-        self.truth = dict(truth or {s: rng.uniform(0.01, 0.1) for s in order.samples})
+        self.truth = dict(truth or {s: rng.uniform(0.02, 0.1) for s in order.samples})
         self._molar = {**self.truth, "CONTROL": order.control_molar * (
             1.03 if "control_wrong" in self._faults else 1.0)}
         self._options, self._cups, self._dosed, self._solid = cup_options, {}, set(), {}
         self._feeders, self._rinses, self._clean = {}, {}, set()
+        self._world, self._bottle = dict(world or {}), {"left": bottle_ml}
 
     def precondition(self, name, p):
         vessel = p.get("vessel")
@@ -98,23 +107,30 @@ class TitrationBench:
             kind, name = self._vessels[vessel]
             # target 为空时故障影响所有杯，否则只影响指定样品。
             hit = [f for f in CUP_FAULTS if f in self._faults and self._target in (None, name)]
-            options = dict({"lab_parts": True}, **self._options, fault=hit[0] if hit else None)
+            options = dict(self._options, fault=hit[0] if hit else None, bottle=self._bottle,
+                           world=self._world if self._target in (None, name) else None)
             if kind == "solid":
-                mmol = self._solid[vessel] / KHP_MOLAR_MASS
-                self._cups[vessel] = Cup(self._rng, "khp", mmol, self._base, solid=True, **options)
+                mmol = self._solid[vessel] / KHP_MOLAR_MASS * (0.97 if "damp_standard" in self._faults else 1)
+                self._cups[vessel] = LabCup(self._rng, "khp", mmol, self._base, solid=True, **options)
             else:
                 mmol = 0.0 if kind == "water" else self._molar[name] * ALIQUOT_ML
+                mmol *= 0.97 if "pipette_bias" in self._faults else 1.0
+                if "one_short_aliquot" in self._faults and vessel.endswith("-2") and name in self.truth:
+                    mmol *= 0.95
+                if kind == "water" and ("dirty_blanks" in self._faults or (
+                        "one_dirty_blank" in self._faults and vessel.endswith("-2"))):
+                    mmol = 0.01
                 mix = self._mixture if name in self.truth else ()
                 extra = tuple((mmol * share, ka) for share, ka in mix)
                 main = mmol * (1 - sum(share for share, _ in mix))
-                self._cups[vessel] = Cup(self._rng, "acetic", main, self._base, extra=extra, **options)
+                self._cups[vessel] = LabCup(self._rng, "acetic", main, self._base, extra=extra, **options)
         return self._cups[vessel]
 
     def _fault(self, *names):
         return next((f for f in names if f in self._faults), None)
 
     def feeder(self, vessel):
-        return self._feeders.setdefault(vessel, Feeder(self._rng, self._fault("feeder_empty", "feeder_runaway")))
+        return self._feeders.setdefault(vessel, Feeder(self._rng, self._fault("feeder_empty", "feeder_runaway", "feeder_slow", "clumps")))
 
     def replace_empty_cup(self, vessel):
         """撤走给料过量、尚未加水的杯，换上同号空杯。"""
@@ -124,13 +140,14 @@ class TitrationBench:
         self._solid[vessel] = self._feeders[vessel]._mass
 
     def rinse(self, vessel):
-        return self._rinses.setdefault(vessel, Rinse(self._rng, self._fault("probe_fouled")))
+        return self._rinses.setdefault(vessel, Rinse(self._rng, self._fault("probe_fouled", "dead_conductivity", "dirty_rinse_water")))
 
     def mark_clean(self, vessel):
         self._clean.add(vessel)
 
     def start(self, vessel):
         """电极进杯：没洗掉的缓冲液随它带进去。"""
+        self._cups[vessel].tare()
         self._cups[vessel]._extra += ((self._rinses[vessel]._carried_mmol(), BUFFER_KA),)
 
     def mark_dosed(self, vessel):
@@ -139,7 +156,9 @@ class TitrationBench:
     def weigh(self, vessel):
         shift = 5.0 if "scales_disagree" in self._faults else 0.0
         mg = self._solid[vessel]
-        return mg + self._rng.gauss(0, 0.3), mg + shift + self._rng.gauss(0, 0.3)
+        # 每台读三次取平均，只读一次时正常噪声偶尔会超出两秤允许差
+        read = lambda offset: mg + offset + sum(self._rng.gauss(0, 0.3) for _ in range(3)) / 3
+        return read(0.0), read(shift)
 
     def identity(self, vessel):
         name = self._vessels[vessel][1]
@@ -162,7 +181,7 @@ def run_titration(order, bench):
     channel, values = titration_channel(), {}
     run = Run(order=order.order, status=DONE, frozen=titration_digests())
     run.values = values
-    groups = {}
+    groups, late = {}, {}
 
     def call(name, **params):
         result = TITRATION_SKILLS[name](bench, channel, **params)
@@ -183,10 +202,10 @@ def run_titration(order, bench):
 
     def grams(vessel, name, **expected):
         call("bind_vessel", vessel=vessel, sample=name)
-        response = call("check_probe", vessel=vessel)
+        probe = call("check_probe", vessel=vessel)
         call("clean_probe", vessel=vessel)
-        mass = call("dose_to_endpoint", vessel=vessel, response_s=response, **expected)
-        call("verify_probe", vessel=vessel)
+        mass = call("dose_to_endpoint", vessel=vessel, **probe, **expected)
+        call("verify_probe", vessel=vessel, offset_ph=probe["offset_ph"])
         return mass - water
 
     def strength(vessel):
@@ -203,29 +222,47 @@ def run_titration(order, bench):
         mmol = mg / KHP_MOLAR_MASS
         return mmol / grams(vessel, "KHP", expected_ml=mmol * 10)
 
-    def tail_bound(name, molar):
-        """终点后多耗的碱液减去空白，换算成极弱酸的份额和上限。"""
-        late = {}
-        for group in ("BLANK", name):
-            by = {(r.skill, r.params.get("vessel")): r.evidence for r in run.results if r.ok}
-            late[group] = [late_uptake(
-                by["measure_blank" if group == "BLANK" else "dose_to_endpoint", v]["curve"],
-                by["verify_probe", v]["buffer_error"], base / BASE_DENSITY) for v in groups[group]]
-        return hidden_bound(late[name], late["BLANK"], molar * ALIQUOT_ML, HIDDEN_FLOOR, HIDDEN_FACTOR)
+    def evidence(skill, name):
+        by = {(r.skill, r.params.get("vessel")): r.evidence for r in run.results if r.ok}
+        return [by[skill, v] for v in groups[name]]
+
+    def tail(name):
+        """终点后多耗的碱液，分别从终点和 pH 9.4 算起。pH 用滴定后的 pH 10 缓冲液校准。"""
+        blank = name == "BLANK"
+        curves = [e["curve"] for e in evidence("measure_blank" if blank else "dose_to_endpoint", name)]
+        probes = evidence("check_probe", name)
+        drift = [7 + (e["buffer_10"] - p["offset_ph"] - 7) / p["slope"] - 10
+                 for e, p in zip(evidence("verify_probe", name), probes)]
+        density = base / BASE_DENSITY
+        if blank:
+            late["scale"] = hydroxide_scale(curves, density)
+        late[name] = [[late_uptake(c, d, density, scale=late["scale"], start_ph=start)
+                       for c, d in zip(curves, drift)] for start in (None, LATE_PH)]
+
+    def hidden(name, acid):
+        """质控样已知干净，基质相同，用它作参照；质控样自己以空白为参照。"""
+        try:
+            if name == "CONTROL":
+                tail("BLANK")
+            tail(name)
+        except Stop as stop:  # 证据不够算上限，与超限一样不可信
+            reason = str(stop).replace("_", "-")
+            run.results.append(Result("order-check", UNCERTAIN, None, reason, steps=channel.taken()))
+            raise _Halt(UNCERTAIN, reason) from None
+        against, limits = ("BLANK", CONTROL_MMOL) if name == "CONTROL" else (
+            "CONTROL", (HIDDEN_SHARE * acid, min(a + b * acid for a, b in LATE_MMOL)))
+        for own, reference, limit in zip(late[name], late[against], limits):
+            judge("CHEM20", {"bound_mmol": excess_bound(own, reference, HIDDEN_FLOOR, HIDDEN_FACTOR),
+                             "limit_mmol": limit})
 
     def concentration(name):
         found = [grams(v, name) * base / ALIQUOT_ML for v in groups[name]]
         ratios = [r.evidence["excess_ratio"] for r in run.results
                   if r.skill == "dose_to_endpoint" and r.params["vessel"] in groups[name]]
         value = judge("CHEM14", {"values": found, "limit": RANGE_LIMIT})
-        judge("CHEM17", {"ratio": sum(ratios) / len(ratios), "limit": MEAN_EXCESS_LIMIT})
-        try:
-            share, bound = tail_bound(name, value)
-        except Stop as stop:  # 证据不够算上限，与超限一样不可信
-            reason = str(stop).replace("_", "-")
-            run.results.append(Result("order-check", UNCERTAIN, None, reason, steps=channel.taken()))
-            raise _Halt(UNCERTAIN, reason) from None
-        judge("CHEM20", {"bound": bound, "limit": HIDDEN_LIMIT})
+        hidden(name, value * ALIQUOT_ML)
+        # 比值按空白实测的氢氧根标度修正，温度变化不会被误当成极弱酸
+        judge("CHEM17", {"ratio": sum(ratios) / len(ratios) / late["scale"], "limit": MEAN_EXCESS_LIMIT})
         return value
 
     try:
@@ -238,11 +275,11 @@ def run_titration(order, bench):
     try:
         found = []
         for cup in groups["BLANK"]:
-            response = call("check_probe", vessel=cup)
+            probe = call("check_probe", vessel=cup)
             call("clean_probe", vessel=cup)
-            found.append(call("measure_blank", vessel=cup, response_s=response))
-            call("verify_probe", vessel=cup)
-        water = sum(found) / len(found)
+            found.append(call("measure_blank", vessel=cup, **probe))
+            call("verify_probe", vessel=cup, offset_ph=probe["offset_ph"])
+        water = judge("CHEM22", {"values": found, "limit": BLANK_SPREAD_G})
         base = judge("CHEM14", {"values": [strength(v) for v in groups["KHP"]], "limit": RANGE_LIMIT})
         control = concentration("CONTROL")
         judge("CHEM15", {"measured": control, "known": order.control_molar, "limit": CONTROL_LIMIT})

@@ -20,7 +20,7 @@ def _charge(h, ks):
     return (a + 2 * b) / (h * h + a + b)
 
 
-def equilibrium_ph(kind, acid, base, co2, volume, extra=()):
+def equilibrium_ph(kind, acid, base, co2, volume, extra=(), kw=KW):
     """Solve the charge balance. Amounts in mmol, volume in mL, activity ignored.
 
     extra holds further monoprotic acids as (mmol, Ka).
@@ -32,7 +32,7 @@ def equilibrium_ph(kind, acid, base, co2, volume, extra=()):
         h = 10 ** -mid
         net = (base + fixed - acid * _charge(h, ACIDS[kind]) - co2 * _charge(h, CARBONIC)
                - sum(n * _charge(h, (ka,)) for n, ka in extra)) / volume
-        if net + h - KW / h > 0:
+        if net + h - kw / h > 0:
             low = mid
         else:
             high = mid
@@ -40,6 +40,7 @@ def equilibrium_ph(kind, acid, base, co2, volume, extra=()):
 
 
 class Cup:
+    _kw = KW
     """One open, stirred cup fed from a sealed base bottle."""
 
     def __init__(self, rng, kind, acid_mmol, base_molar, *, solid=False, fault=None,
@@ -69,7 +70,7 @@ class Cup:
         self._probe = self._true_ph()
 
     def _true_ph(self):
-        return equilibrium_ph(self._kind, max(self._acid, 1e-9), self._base, self._co2, self._volume, self._extra)
+        return equilibrium_ph(self._kind, max(self._acid, 1e-9), self._base, self._co2, self._volume, self._extra, self._kw)
 
     def wait(self, seconds):
         """Advance time by whole 0.5 s steps."""
