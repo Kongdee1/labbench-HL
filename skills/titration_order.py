@@ -3,16 +3,17 @@
 import random
 from dataclasses import dataclass
 
-from experiments.chemistry.ch1.plant import KHP_MOLAR_MASS, Cup
+from experiments.chemistry.ch1.plant import BASE_DENSITY, KHP_MOLAR_MASS, Cup
 
 from .contract import DONE, REFUSED, UNCERTAIN, Refused, Result, Uncertain
 from .orchestrator import Run
-from .titration import (CONTROL_LIMIT, RANGE_LIMIT, TITRATION_SKILLS, titration_channel,
+from .titration import (CONTROL_LIMIT, RANGE_LIMIT, TITRATION_SKILLS, UNKNOWN_MAX_G, titration_channel,
                         titration_digests)
 
 ALIQUOT_ML = 10.0
 CUP_FAULTS = ("probe_drift", "scale_bias", "undissolved", "leak", "probe_stuck", "pump_stall",
               "probe_spikes")
+BOTTLE_ML = 130.0  # 器件库规定的单瓶装液量
 MEAN_EXCESS_LIMIT = 1.35  # 三次平行取平均；开发起点上正常最高 1.30，含 5% 极弱酸最低 1.48
 SAMPLE_RANGE = (0.0095, 0.105)  # 已验证的 0.01–0.1 mol/L，留 5% 边缘
 BENCH_FAULTS = ("swapped_vessel", "scales_disagree", "base_expired", "control_wrong")
@@ -24,7 +25,7 @@ class TitrationOrder:
     samples: tuple
     replicates: int = 3
     control_molar: float = 0.05
-    solid_mg: float = 500.0
+    solid_mg: float = 250.0  # 两个样品共用一瓶碱液
     blank: bool = True
     approved: bool = True
 
@@ -34,6 +35,12 @@ class TitrationOrder:
                   ("acid", "CONTROL", self.replicates)]
         groups += [("acid", s, self.replicates) for s in self.samples]
         return {f"cup-{name}-{i + 1}": (kind, name) for kind, name, n in groups for i in range(n)}
+
+    def base_needed_ml(self):
+        """最坏情况的碱液用量：空白 0.6，基准和质控按 1.1 倍，样品按单杯上限。"""
+        per_sample = self.replicates * UNKNOWN_MAX_G / BASE_DENSITY
+        known = self.replicates * (self.solid_mg / KHP_MOLAR_MASS + self.control_molar * ALIQUOT_ML) * 10
+        return 0.6 + 1.1 * known + per_sample * len(self.samples)
 
     def check(self):
         if not self.order or not self.samples:
@@ -46,6 +53,8 @@ class TitrationOrder:
             raise Refused("controls:no-replicates")
         if not 0.01 <= self.control_molar <= 0.1:
             raise Refused("controls:control-out-of-range")
+        if self.base_needed_ml() > BOTTLE_ML:
+            raise Refused("supply:base-insufficient")
         names = ("BLANK", "KHP", "CONTROL", *self.samples)
         if len(set(names)) != len(names):
             raise Refused("order:duplicate-sample")
@@ -84,7 +93,7 @@ class TitrationBench:
             kind, name = self._vessels[vessel]
             # target 为空时故障影响所有杯，否则只影响指定样品。
             hit = [f for f in CUP_FAULTS if f in self._faults and self._target in (None, name)]
-            options = dict(self._options, fault=hit[0] if hit else None)
+            options = dict({"lab_parts": True}, **self._options, fault=hit[0] if hit else None)
             if kind == "solid":
                 mmol = self._solid[vessel] / KHP_MOLAR_MASS
                 self._cups[vessel] = Cup(self._rng, "khp", mmol, self._base, solid=True, **options)

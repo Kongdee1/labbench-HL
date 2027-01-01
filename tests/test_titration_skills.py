@@ -70,3 +70,26 @@ def test_incomplete_orders_are_refused_before_moving(options):
     order = TitrationOrder("CH1-T", **{"samples": ("s1",), **options})
     run, _ = go(order)
     assert run.status == REFUSED and not run.results
+
+
+def test_one_bottle_serves_two_samples_but_not_three():
+    TitrationOrder("CH1-T", ("s1", "s2")).check()
+    run, _ = go(TitrationOrder("CH1-T", ("s1", "s2", "s3")))
+    assert run.status == REFUSED and run.reason == "supply:base-insufficient"
+
+
+def test_masses_used_by_the_skill_are_read_with_the_stirrer_stopped():
+    from random import Random
+    from experiments.chemistry.ch1.plant import Cup
+    cup = Cup(Random(1), "acetic", 0.5, 0.1, lab_parts=True)
+    still = [cup.weigh()["cup_gain_g"] for _ in range(50)]
+    moving = [cup.observe()["cup_gain_g"] for _ in range(50)]
+    assert max(map(abs, still)) < 0.003 < max(map(abs, moving))
+
+
+def test_cup_and_bottle_stay_within_the_library_limits():
+    order = TitrationOrder("CH1-T", ("s1", "s2"))
+    run, bench = go(order, truth={"s1": 0.1, "s2": 0.1})
+    assert run.status == DONE
+    assert sum(c._lost for c in bench._cups.values()) <= 130
+    assert max(c._volume for c in bench._cups.values()) <= 75

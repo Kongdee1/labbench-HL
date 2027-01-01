@@ -1,6 +1,6 @@
 """CH1 titration cup, simulated. Units: s, mL, g, mmol, mol/L. Not a validated physical model.
 
-A policy may call only Cup.observe, Cup.dose and Cup.wait. Names starting with
+A policy may call only Cup.observe, Cup.weigh, Cup.dose and Cup.wait. Names starting with
 an underscore are hidden state and belong to the judge.
 """
 import math
@@ -43,8 +43,13 @@ class Cup:
     """One open, stirred cup fed from a sealed base bottle."""
 
     def __init__(self, rng, kind, acid_mmol, base_molar, *, solid=False, fault=None,
-                 severity=1.0, extra=(), probe_lag=1.0):
-        """severity scales the injected fault; probe_lag multiplies the probe time constant."""
+                 severity=1.0, extra=(), probe_lag=1.0, lab_parts=False):
+        """severity scales the injected fault; probe_lag multiplies the probe time constant.
+
+        lab_parts applies library/parts/lab-v1-sim.json: a noisier bottle scale,
+        two pumps, and scales that are only accurate with the stirrer stopped.
+        """
+        self._lab, self._stirring = lab_parts, True
         self._rng, self._kind, self._base_molar, self._fault = rng, kind, base_molar, fault
         self._severity, self._extra = severity, extra
         self._acid = 0.0 if solid else acid_mmol
@@ -75,7 +80,7 @@ class Cup:
             fall = self._hanging * (1 - math.exp(-0.5 / 10))  # a hanging drop falls slowly
             self._hanging -= fall
             self._deliver(fall)
-            moved = self._unmixed * (1 - math.exp(-0.5 / self._tau_mix))
+            moved = self._unmixed * (1 - math.exp(-0.5 / (self._tau_mix * (1 if self._stirring else 10))))
             self._unmixed -= moved
             self._base += moved
             free = max(self._solid - self._stuck, 0.0)
@@ -95,6 +100,9 @@ class Cup:
         if not 0.005 <= ml <= 25:
             raise ValueError("dose must be in [0.005, 25] mL")
         actual = max(0.0, ml * (1 + self._rng.gauss(0, 0.02)) + self._rng.gauss(0, 0.001))
+        if self._lab and ml > 1.0:  # syringe20; smaller doses use zeus
+            error = max(-0.02, min(0.02, self._rng.gauss(0, 0.01)))
+            actual = round(ml * (1 + error) - self._rng.uniform(0.0005, 0.003), 3)
         self._additions += 1
         if self._fault == "pump_stall" and self._additions > 8:
             actual = 0.0
@@ -108,6 +116,9 @@ class Cup:
         """Public sensor values. Scales are zeroed before the first addition."""
         gain = 1 + 0.02 * self._severity if self._fault == "scale_bias" else 1.0
         noise = self._rng.gauss
+        cup_noise = bottle_noise = 0.0005
+        if self._lab:  # stirring disturbance of 10 mg is assumed
+            cup_noise, bottle_noise = (0.01 if self._stirring else 0.0005), 0.001
         probe = self._probe
         if self._fault == "probe_stuck" and self._additions > 8:
             self._frozen = probe if self._frozen is None else self._frozen
@@ -117,10 +128,20 @@ class Cup:
         return {
             "time_s": self._clock,
             "ph": probe + self._offset + self._drift * self._clock + noise(0, 0.005),
-            "bottle_loss_g": self._lost * BASE_DENSITY + noise(0, 0.0005),
-            "cup_gain_g": self._delivered * BASE_DENSITY * gain + noise(0, 0.0005),
+            "bottle_loss_g": self._lost * BASE_DENSITY + noise(0, bottle_noise),
+            "cup_gain_g": self._delivered * BASE_DENSITY * gain + noise(0, cup_noise),
             "turbidity": max(0.0, self._solid / 2.5 + noise(0, 0.0005)),
         }
+
+    def weigh(self):
+        """Masses with the stirrer stopped for 3 s, then stirring resumes."""
+        if not self._lab:
+            return {}
+        self._stirring = False
+        self.wait(3)
+        seen = self.observe()
+        self._stirring = True
+        return {k: seen[k] for k in ("bottle_loss_g", "cup_gain_g")}
 
     def step_test(self, start_ph=4.0, end_ph=7.0, seconds=120):
         """Move a settled probe between two buffers and read it once a second.

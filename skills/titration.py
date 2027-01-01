@@ -23,7 +23,7 @@ CONTRADICTIONS = {
     "curve_contradicts_model", "probe_step_failed",
 }
 POLICIES = ("adaptive", "baseline", "careful", "quick", "unknown")
-RANGE_LIMIT, CONTROL_LIMIT, WEIGH_LIMIT_MG, PROBE_LIMIT = 0.01, 0.01, 2.0, 0.2
+RANGE_LIMIT, CONTROL_LIMIT, WEIGH_LIMIT_MG, PROBE_LIMIT = 0.01, 0.01, 1.5, 0.2
 EXCESS_LIMIT = 2.0  # 开发起点上正常样品最高 1.62，含 20% 极弱酸最低 2.6
 UNKNOWN_MAX_G = 12.0  # 0.1 mol/L 的 10 mL 样品约需 10 g
 
@@ -159,7 +159,7 @@ def _weigh(bench, channel, p):
 weigh_solid = Skill(
     name="weigh_solid",
     summary="称取基准物，由第二台天平复核。",
-    params=(Param("vessel", str), Param("target_mg", float, "mg", 300.0, 2000.0),
+    params=(Param("vessel", str), Param("target_mg", float, "mg", 200.0, 2000.0),
             Param("tolerance_mg", float, "mg", 0.1, 50.0)),
     requires=("vessel-known", "solid-vessel"),
     ensures=("两台天平一致", "质量在目标范围内"),
@@ -193,10 +193,20 @@ dissolve_to_clear = Skill(
 )
 
 
+def still(settle):
+    """等 pH 稳定后停搅再称，用静止时的质量替换搅拌中的读数。"""
+    def read(cup):
+        seen = settle(cup)
+        return {**seen, **cup.weigh()}
+    return read
+
+
 def _blank(bench, channel, p):
     settle = zoned_settle(max(4.0, 0.5 * (p["response_s"] + MIX_S)), 0.03, fine=0.03)
+    settle = still(settle)
     grams, doses = _attempt(lambda: sharp_blank(bench.cup(p["vessel"]), settle))
-    last = bench.cup(p["vessel"]).observe()
+    cup = bench.cup(p["vessel"])
+    last = {**cup.observe(), **cup.weigh()}
     masses = {k: last[k] for k in ("bottle_loss_g", "cup_gain_g")}
     channel.step("CHEM18", {"blank_g": grams, **masses}, judge=True)
     return grams, {"blank_g": grams, "doses": doses, **masses}
@@ -218,6 +228,7 @@ measure_blank = Skill(
 def _dose(bench, channel, p):
     cup, curve = bench.cup(p["vessel"]), []
     settle = zoned_settle(max(4.0, 0.5 * (p["response_s"] + MIX_S)), 0.03)
+    settle = still(settle)
     known = "expected_ml" in p
     bench.mark_dosed(p["vessel"])  # 一旦开始就不能在同一杯重来
 
@@ -236,7 +247,7 @@ def _dose(bench, channel, p):
     channel.step("CHEM03", {"points": [list(c) for c in curve], "endpoint_g": grams})
     ratio = excess_ratio(curve, grams)
     channel.step("CHEM17", {"ratio": ratio, "limit": EXCESS_LIMIT}, judge=True)
-    last = cup.observe()
+    last = {**cup.observe(), **cup.weigh()}
     return grams, {"curve": curve, "doses": doses, "excess_ratio": ratio, "bottle_loss_g": last["bottle_loss_g"],
                    "cup_gain_g": last["cup_gain_g"]}
 
@@ -252,7 +263,7 @@ dose_to_endpoint = Skill(
     actions=("CHEM03", "CHEM17"),
     limits={"单次加液_mL": [0.01, 2.0], "首次加液_mL": "已知用量时为预计用量的 70%",
             "未知样品范围_mol/L": [0.01, 0.1]},
-    gaps=("只在仿真里验证过。", "样品中少量（约 5% 以下）pKa 9 左右的极弱酸可能漏判。", "搅拌对称量的干扰未仿真。"),
+    gaps=("只在仿真里验证过。", "样品中少量（约 5% 以下）pKa 9 左右的极弱酸可能漏判。", "称量前停搅 3 s，搅拌对秤的实际干扰未测。"),
     run=_dose,
 )
 
