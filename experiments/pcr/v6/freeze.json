@@ -1,0 +1,189 @@
+{
+  "source": "1a3688267d982dc81873637b0159db1898d5cd6e",
+  "policy": "cba4ac470c9a7496e9b648fed563eb254bbbce0f8600afbc05c02a1e39ec8547",
+  "timestamp": "2027-01-01T17:39:31.990898+00:00",
+  "python": "3.13.5",
+  "numpy": "2.6.0",
+  "mujoco": "3.17.0",
+  "pillow": "13.0.0",
+  "dt": 0.002,
+  "substeps": 8,
+  "near_detent_step": 6.25e-05,
+  "budget": 200000,
+  "files": {
+    "experiments/pcr/v6/__init__.py": "e8a4b4798da687bdcca928175f48a7b5523624be79b1d66acae3a0dc45f65862",
+    "experiments/pcr/v6/audit.py": "4f1573573c613274212496e2bc132e84b046fd30a83f386b0283177181a82964",
+    "experiments/pcr/v6/bench.py": "b2875596960b8322a69a7fdce51e5120968ef048574faf7296e6d2e9c28a4834",
+    "experiments/pcr/v6/cell.py": "c7de4da472b9638496775b8a32f3aa0d98a28483fa4a79d20cf97f70a3665726",
+    "experiments/pcr/v6/matrix.py": "0c6cc4b9ed56194f8f0e1383dcc6bbf31cd99418c4c6532fc022e77e1895e241",
+    "experiments/pcr/v6/model.py": "8548ab7d9aeb5e0aff07b735ce705c96eb3a733234e5d15e3308bdb0f16f4dbc",
+    "experiments/pcr/v6/run.py": "9411ce8c9a8def05750f3d3d57fd1f96a626a7233e0d2b6c09c7510b54b22ba4",
+    "experiments/pcr/v6/study.py": "e4f28ea188dd111af8e6e3148e8c422dc98d0c8b0cb8bffa93c85840335d3f13",
+    "experiments/pcr/v6/trial.py": "bd8d9a67424bac6fa2adb0b482e5a7f8922fb41dd5c5e3aaef33039f6163abf5",
+    "library/assemblies/pcr-v6.json": "06b42d68ac1a0ddccea923ed7963d7a0aa04748fdd5b21840c69d04c36734a3d",
+    "experiments/pcr/v6/PROTOCOL.md": "a09de0c62bf7e1cbefa93777048f0444f71d13edf95804eb2d6830d2354f61d5",
+    "experiments/pcr/v5/freeze.json": "1f9da2855b5f15e965c3e460dd5f4e8861abfd3edc089cb5acceb74f48e94154",
+    "experiments/pcr/v5/validation/start.json": "b552508d8fa52169f4db2b60d6f5af07bcf2b1f96105a65ccdb42db9c83a290e",
+    "experiments/pcr/v5/validation/report.json": "29cf46a79015bde6ef80a446350a4187eb830f01f8f8caaeb2881dca28107ca4",
+    "experiments/pcr/v5/assembly-corners.csv": "9486bdb059fda9c89723877673940fd63e5fbb47f866fb034ff0c8c0f7c02e3f",
+    "scripts/pcr05_review.py": "22a34120e3724fd4a875801300656cd91e4dc6b1a5d4fe74b5b60b77e4abc788",
+    "library/parts/pcr-v6.csv": "ffe4294488db82827d151ede3c4d97ba622cfd5fd473a52a4a6da262ad752d4b",
+    "tests/test_pcr06.py": "8fb38e91a8fb35813ae0fff10a508134310eecafd9c6116cb147965a42ef4da8"
+  },
+  "development": {
+    "start": {
+      "source": "4e5ac0579ffe051944c756902ec33f5cfcceec26",
+      "policy": "cba4ac470c9a7496e9b648fed563eb254bbbce0f8600afbc05c02a1e39ec8547",
+      "timestamp": "2027-01-01T17:38:15.111835+00:00",
+      "python": "3.13.5",
+      "numpy": "2.6.0",
+      "mujoco": "3.17.0",
+      "pillow": "13.0.0",
+      "dt": 0.002,
+      "substeps": 8,
+      "near_detent_step": 6.25e-05,
+      "budget": 200000,
+      "seed": 97100
+    },
+    "manifests": {
+      "development/back/trials": "5a54900ea3a13bc3aea5de90787b21e664a67707a088c4c46b81030fc73655af",
+      "development/round/trials": "5005ab28871bf7a0b54ab56373e3195573880ba3718b95e38230b6cfa5d00b97",
+      "development/back/repeat": "598a26d93da6a4d3f3ddca87c9076bc510f3a0cefba68286bc7d04c24f6c532a",
+      "development/round/repeat": "d3063d2c4a88e1a11191c8df3e17d2dfcfbbb6faed17e29c5eff8b4b1fdd1578",
+      "development/back/probes": "4cf49319dd3170cada9176ffad1eea9db35b33d36230ba44e3b56a1a287a0038",
+      "development/round/probes": "5eb7fd0f872d3a70209ce023c88a2626118bd36116cb525fa37cb61a57ff0152",
+      "development/back/shift": "493786b7ba629bb54dbadaa414d5c5eee6e2c9f4c703b943e682ccb271d55310",
+      "development/round/shift": "cfd837ded0ee134192497ae76b2d0f038326d75390ca3820aba7ab531ee5ffb2",
+      "development/back/witness": "25373b9b194cca189432d91058d753b7a2191e223f443ee3d5bddb9f7ef02ad2",
+      "development/round/witness": "927797229ed873820acbba5edd4ac7a584f45cddbde7f2ba186a0e8747320019"
+    },
+    "summary": {
+      "development": {
+        "back": {
+          "trials": {
+            "n": 1,
+            "errors": 0,
+            "actions": 66,
+            "max_MPa": 102.54341161708189,
+            "closed": 1,
+            "held": 0,
+            "mean_s": 383.082
+          },
+          "repeat": {
+            "n": 2,
+            "errors": 0,
+            "actions": 16,
+            "max_MPa": 247.25192962232828,
+            "joint": 2,
+            "outcomes": {
+              "ok": 2
+            },
+            "cycles": {
+              "ep15": 3,
+              "pcr200": 3
+            }
+          },
+          "probes": {
+            "n": 14,
+            "errors": 0,
+            "actions": 66,
+            "max_MPa": 248.2856747989596,
+            "joint": 10,
+            "outcomes": {
+              "ok": 10,
+              "no_contact": 2,
+              "interference": 2
+            },
+            "design": {
+              "n": 10,
+              "joint": 10,
+              "peak": 248.2856747989596
+            }
+          },
+          "shift": {
+            "n": 10,
+            "errors": 0,
+            "actions": 34,
+            "max_MPa": 248.0148261313252,
+            "joint": 4,
+            "outcomes": {
+              "ok": 4,
+              "no_contact": 5,
+              "datum": 1
+            }
+          },
+          "witness": {
+            "utility": {
+              "ok": 8
+            },
+            "pull": 4,
+            "static": 8,
+            "frequency": 65
+          }
+        },
+        "round": {
+          "trials": {
+            "n": 1,
+            "errors": 0,
+            "actions": 66,
+            "max_MPa": 338.85462870963795,
+            "closed": 1,
+            "held": 0,
+            "mean_s": 383.122
+          },
+          "repeat": {
+            "n": 2,
+            "errors": 0,
+            "actions": 16,
+            "max_MPa": 810.6194756373901,
+            "joint": 0,
+            "outcomes": {
+              "ok": 2
+            },
+            "cycles": {
+              "ep15": 3,
+              "pcr200": 3
+            }
+          },
+          "probes": {
+            "n": 14,
+            "errors": 0,
+            "actions": 66,
+            "max_MPa": 810.4256173598562,
+            "joint": 4,
+            "outcomes": {
+              "ok": 10,
+              "no_contact": 2,
+              "interference": 2
+            },
+            "design": {
+              "n": 10,
+              "joint": 4,
+              "peak": 810.4256173598562
+            }
+          },
+          "shift": {
+            "n": 10,
+            "errors": 0,
+            "actions": 34,
+            "max_MPa": 812.7885477413682,
+            "joint": 0,
+            "outcomes": {
+              "ok": 4,
+              "no_contact": 5,
+              "datum": 1
+            }
+          },
+          "witness": {
+            "utility": {
+              "ok": 8
+            },
+            "pull": 4,
+            "static": 8,
+            "frequency": 65
+          }
+        }
+      }
+    }
+  }
+}
