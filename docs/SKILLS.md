@@ -119,6 +119,8 @@ python3 -m pytest tests/test_skills.py -q  # 52 项契约测试
 
 化学线沿用同一份契约，另有九个技能，在 `skills/titration.py`：核对杯号、给固体、称固体、查电极、洗电极、溶解到澄清、测空白、加液到终点、滴定后复核电极。固定工单程序在 `skills/titration_order.py`。滴定动作不在 97 项能力表里，编号另用 `CHEM01` 至 `CHEM04`，判分用 `CHEM11` 至 `CHEM22`。
 
+工单须为每个样品引用一份可核对的记录，证明里面没有滴定曲线看不见的极弱酸（`skills/exclusion.py`）。缺记录或核对不过，在第一个动作前拒单。
+
 共用步骤出错，整单停下；单个样品出错，只扣下该样品。
 
 ```
@@ -126,7 +128,7 @@ python3 -m skills.titration_order                    # 跑一张 CH1 示例工�
 python3 -m pytest tests/test_titration_skills.py -q  # 契约测试
 ```
 
-结果与未解决的缺口见 [CH1 说明](../experiments/chemistry/ch1/README.md#gate)。
+结果与未解决的缺口见 [CH1 说明](../experiments/chemistry/ch1/README.md#evidence)。
 
 <a id="gaps"></a>
 
