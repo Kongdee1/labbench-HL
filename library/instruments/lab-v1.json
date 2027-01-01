@@ -65,7 +65,8 @@
         "bias_ph": 0.05,
         "reject_s": {
           "time_constant_over": 30.0
-        }
+        },
+        "slope_min": 0.95
       },
       "interface": "经 titration-cup 定位环的导向孔插入；配 rinse-station",
       "verification": "响应时间、漂移、清洗后带液、浸没深度",
@@ -116,7 +117,8 @@
       "spec": {
         "buffers": [
           "pH 4",
-          "pH 7"
+          "pH 7",
+          "pH 10"
         ],
         "cycles": "洗到冲洗水干净为止，最多 8 次，不再固定 3 次",
         "volume_ml": 2.0,
@@ -212,6 +214,24 @@
       "simulation": "none",
       "origin": "thread:化学线 CH1 电极清洗",
       "rationale": "判据必须相对进水自身的电导，不能用绝对值：理论纯水 25 °C 是 0.055 µS/cm，实际进水常在 1–20 µS/cm。洁净阈值定为进水电导加 1.5 µS/cm，对应 0.05 mol/L 缓冲液稀释约 2,500 倍。"
+    },
+    "primary-balance": {
+      "name": "碱液瓶主秤（待选型）",
+      "class": "外购件",
+      "line": "ch1",
+      "status": "provisional",
+      "basis": "catalog-envelope",
+      "spec": {
+        "capacity_g": 500,
+        "readability_mg": 0.1,
+        "drift_mg_s_max": 0.02,
+        "note": "量程要托得住满瓶约 285 g 加瓶托"
+      },
+      "interface": "承载 base-bottle-septum；滴定定量以它的失重为准，杯秤只作核对",
+      "verification": "分辨率与重复性实测、长时漂移、取液时的冲击恢复、温漂",
+      "simulation": "none",
+      "origin": "thread:化学线 CH1 定量方式改为瓶端失重",
+      "rationale": "定量主秤从杯秤改到瓶秤之后，这台秤的噪声直接进结果。tal221 是 500 g、1 mg 估值的条式传感器，只能当占位：1–2 g 加液量上 1 mg 噪声是 0.05%–0.1%，虽小于蒸发误差，但不该把主秤建在一个未实测的估值上。500 g 配 0.1 mg 的精密天平是现成的一类产品，按它选型。"
     }
   }
 }

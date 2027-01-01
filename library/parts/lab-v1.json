@@ -449,6 +449,56 @@
       "simulation": "none",
       "origin": "thread:标准件库 2027-01-01",
       "rationale": "裸针自由长度 38 mm 时欧拉临界载荷约 3.9 N，低于穿刺力上限 8 N，会先弯针再穿透。把自由长度限到 12 mm，临界载荷约 39 N，留五倍余量。"
+    },
+    "draft-shield": {
+      "name": "滴定位挡风罩",
+      "class": "自定义件",
+      "line": "ch1",
+      "status": "provisional",
+      "basis": "principle",
+      "spec": {
+        "opening": "上方留给料与电极的进出口，侧面全封",
+        "estimate": {
+          "height": 140.0
+        }
+      },
+      "interface": "罩住 titration-cup 与 wxs 秤盘，不接触秤盘与定位环",
+      "verification": "罩内外蒸发速率对比、进出口开合时的扰动、与给料器的净空",
+      "simulation": "none",
+      "origin": "thread:化学线 CH1 79 种特殊情况",
+      "rationale": "开口杯蒸发 0.02–0.08 mg/s；正对风口时快约四倍，仿真里 100 单全部停机。挡风是比补偿算法便宜得多的解法。"
+    },
+    "co2-trap": {
+      "name": "碱液瓶二氧化碳吸收管",
+      "class": "外购件",
+      "line": "ch1",
+      "status": "provisional",
+      "basis": "principle",
+      "spec": {
+        "media": "钠石灰或烧碱石棉",
+        "fitting": "接 base-bottle-septum 的通气口"
+      },
+      "interface": "装在碱液瓶通气口；瓶身仍为隔膜密封",
+      "verification": "吸收容量与更换周期、气阻对取液的影响、失效判据",
+      "simulation": "none",
+      "origin": "thread:化学线 CH1 79 种特殊情况",
+      "rationale": "必需件，不是选配：碱液含 1% 碳酸盐时仿真里 100 单全部停机，含 0.1% 时全部合格。瓶子每取一次液就要进一次空气，没有吸收管就一定会吸收二氧化碳。"
+    },
+    "buffer-ph10": {
+      "name": "pH 10 缓冲液",
+      "class": "外购件",
+      "line": "ch1",
+      "status": "provisional",
+      "basis": "principle",
+      "spec": {
+        "nominal_ph": 10.0,
+        "packaging": "密封小瓶，标有效期"
+      },
+      "interface": "存放在 rinse-station；与 pH 4、pH 7 一起用于滴定后校准",
+      "verification": "有效期内的漂移、开封后吸收二氧化碳的速度、与电极斜率的关系",
+      "simulation": "none",
+      "origin": "thread:化学线 CH1 79 种特殊情况",
+      "rationale": "滴定后要用它校准电极，少量极弱酸靠它才分得出来。它吸收二氧化碳会变质，所以必须密封并按有效期管理。"
     }
   }
 }

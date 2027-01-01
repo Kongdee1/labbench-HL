@@ -56,6 +56,20 @@
       "value": 2.0,
       "note": "仿真里把力换成读数用的软刚度：1.42 N 的载荷压下约 0.7 mm，便于读。真实称重传感器刚得多，这个值不描述实物"
     },
+    "balance.primary_drift_mg_s": {
+      "part": "primary-balance",
+      "unit": "mg/s",
+      "source": "derived",
+      "value": 0.02,
+      "note": "主秤长时漂移上限。化学线只测过 0.02 mg/s 可接受，0.5 mg/s 级别未测，所以按 0.02 立为要求并列为优先实测项"
+    },
+    "balance.primary_readability_mg": {
+      "part": "primary-balance",
+      "unit": "mg",
+      "source": "derived",
+      "value": 0.1,
+      "note": "主秤分辨率要求。1–2 g 加液量上 1 mg 噪声是 0.05%–0.1%；取 0.1 mg 把它压到 0.01% 以下，留给蒸发与漏液判据余量"
+    },
     "balance.real_stiffness_n_per_mm": {
       "part": "wxs",
       "unit": "N/mm",
@@ -69,6 +83,13 @@
       "source": "assumed",
       "value": 10.0,
       "note": "搅拌开启时杯秤的扰动，化学线的假设。正因为它比读数分辨率大两个数量级，称量前才必须停搅"
+    },
+    "base.carbonate_limit_pct": {
+      "part": "base-bottle-septum",
+      "unit": "%",
+      "source": "derived",
+      "value": 0.1,
+      "note": "碱液碳酸盐上限。仿真里 1% 时 100 单全部停机、0.1% 时全部合格，所以二氧化碳吸收管 co2-trap 是必需件而非选配"
     },
     "block.ramp_rate_c_per_s": {
       "part": "thermal-block",
@@ -177,6 +198,16 @@
       "source": "derived",
       "value": 1.5,
       "note": "定位环底面到杯口的间隙。必须大于搅拌与加液引起的液面波动和杯的倾摆，否则定位环会压到杯口，把电极的重量压进读数"
+    },
+    "cup.evaporation_mg_s": {
+      "part": "titration-cup",
+      "unit": "mg/s",
+      "source": "assumed",
+      "range": [
+        0.02,
+        0.08
+      ],
+      "note": "开口杯蒸发。一次滴定失重 30–60 mg，而稀样品总加液只有 1–2 g，所以定量不能建在杯秤一侧。正对风口时约快四倍，因此滴定位要挡风"
     },
     "cup.fill_g": {
       "part": "titration-cup",
@@ -403,6 +434,13 @@
         6.0
       ],
       "note": "一阶时间常数，不是到 95% 的时间。到 95% 约为三倍，即 6–18 s。化学线报的就是时间常数，原先记成到 95% 是我写错了"
+    },
+    "probe.slope_min": {
+      "part": "ph-probe",
+      "unit": "比例",
+      "source": "assumed",
+      "value": 0.95,
+      "note": "电极斜率，低于即拒用。化学线 79 种特殊情况给出的判据"
     },
     "pump.backlash_ul": {
       "part": "syringe20",
