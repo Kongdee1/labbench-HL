@@ -2,7 +2,7 @@
 
 查验收结论看[任务进度表](ROADMAP.md#scores)，查原始证据看[实验索引](../experiments/README.md)，查下一步和责任人看[待办清单](../TODO.md)。[图解总规划](plan/index.html)说明系统如何分阶段扩展。
 
-[HL 选题与对照方案](HL_COMPARISON.md) · [目录约定](#filing) · [正在做的事](../TODO.md) · [基础操作清单](OPERATIONS.md) · [任务指南](#tasks) · [规范与来源](#sources) · [返回项目首页](../README.md)
+[大小脑总体规划](PLAN_HL.md) · [HL 选题与对照方案](HL_COMPARISON.md) · [目录约定](#filing) · [正在做的事](../TODO.md) · [基础操作清单](OPERATIONS.md) · [任务指南](#tasks) · [规范与来源](#sources) · [返回项目首页](../README.md)
 
 <a id="tasks"></a>
 
@@ -35,7 +35,7 @@
 
 | 内容 | 固定入口 | 版本与维护规则 |
 |---|---|---|
-| 全局范围与优先级 | [PROJECT_SPEC.md](PROJECT_SPEC.md)、[ROADMAP.md](ROADMAP.md)、[图解](plan/index.html)、[TODO.md](../TODO.md) | 改变优先级时同步首页和图解。版本沿用 Git 历史，原始委托放在 [sources/](sources/PROJECT_BRIEF.md) |
+| 全局范围与优先级 | [PROJECT_SPEC.md](PROJECT_SPEC.md)、[PLAN_HL.md](PLAN_HL.md)、[ROADMAP.md](ROADMAP.md)、[图解](plan/index.html)、[TODO.md](../TODO.md) | 改变优先级时同步首页和图解。版本沿用 Git 历史，原始委托放在 [sources/](sources/PROJECT_BRIEF.md) |
 | 任务设计与系统接口 | [transfer/](transfer/README.md)、[integration/](integration/README.md)、[architecture/](architecture/STORAGE.md) | 独立任务沿用 t01、t03 的命名。立项后才建对应的 t02、t04–t08 目录。设备能力表按型号和固件版本分开 |
 | 部件与具体装配 | [器材库](../library/README.md)、[standards/](../library/standards/README.md)、[assemblies/](../library/assemblies/dry-v0.csv) | 规格按版本保留。装配表按用途和修订号另存，引用器材版本、实测依据和适用范围。调度不从产品网页取实时参数 |
 | 实验与复核 | [experiments/](../experiments/README.md#new)、[results/](../results/README.md) | 已有课题不改名。新课题使用 dry_handoff、device_handoff、dry_transfer 等可区分的组名和版本号。复核后才将公开证据归档 |

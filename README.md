@@ -8,11 +8,29 @@ LabBench-HL 研究如何让机器人逐步接手实验室工作，从接收任�
 
 [任务表](docs/ROADMAP.md#tasks) · [本地与云端](docs/ROADMAP.md#repos) · [实验索引](experiments/README.md) · [待办](TODO.md) · [归档规则](docs/README.md#filing) · [图解总规划](docs/plan/index.html)
 
-- **项目进度**　[当前工作](#now) · [HL 选题与对照方案](docs/HL_COMPARISON.md) · [六阶段路线](docs/ROADMAP.md#system) · [首台样机](docs/transfer/README.md) · [设备接入](docs/integration/README.md)
+- **项目进度**　[当前工作](#now) · [大小脑规划](#hl-plan) · [HL 选题与对照方案](docs/HL_COMPARISON.md) · [六阶段路线](docs/ROADMAP.md#system) · [首台样机](docs/transfer/README.md) · [设备接入](docs/integration/README.md)
 - **任务演示**　[称量场景](#watch) · [任务拆分](#tasks) · [称量之后](#operations) · [基础操作清单](docs/OPERATIONS.md)
 - **机械专项**　[偏心抓取](experiments/contact/v2/grip/README.md) · [方销对接](experiments/contact/v2/dock/README.md) · [空件取放](experiments/contact/v3/README.md) · [翻盖与回扣](experiments/contact/v7/README.md) · [三维回放](experiments/contact/v7/index.html)
 - **多层实验室**　[布局说明](#architecture) · [三车 v3 结构对照](experiments/multilevel/v3/index.html) · [五层三维仿真](experiments/multilevel/v1/index.html) · [仓储](docs/architecture/STORAGE.md)
 - **开发与选型**　[初始化](#start) · [目录说明](#docs) · [器材库](library/README.md) · [部件统一 STD-01](library/standards/README.md)
+
+<a id="hl-plan"></a>
+
+## 大脑和小脑怎样分工，分几步做？
+
+**大脑是大模型，负责理解工单、选技能、填参数和失败后重新规划。小脑是 HL 技能，负责感知、运动、接触判断和局部恢复，运行时不联网、不调用大模型。** 两者之间由确定性的编排器校验前置条件、锁定资源、记录台账并独立核对结果。安全层独立于技能，限位、限速、限力、碰撞检查和急停不得被任何一层关闭。大模型的第二个角色是离线的编程代理，读失败记录改写技能代码，与在线大脑隔离。
+
+首个场景是分子生物学实验室，现阶段先做研究，大脑暂用云端模型，实机等仿真训练完成后再做。设计从第一性原理出发，机器实验室不必沿用人类实验室的布局和器材，只要功能等价；标准件可自行改造，改造项在[器材库](library/README.md)中标明。按第一性原理重新设计的流程、工位和器材，以及对现有成果的复用清单，正在编写。
+
+| 阶段 | 主要交付 | 过关条件 |
+|---|---|---|
+| 1. 统一接口 | 技能契约、运行器、技能目录，包装现有搬运与对接技能 | 包装前后动作逐条一致，超限、超时、断联和哈希不符都会停下 |
+| 2. 打通大小脑 | 参数化搬运技能、编排器、物件台账、模拟设备、规划接口 | 一句话工单完成送件、等回执、取回，重复动作和错件为 0 |
+| 3. 证明共享有用 | 多技能组合，有库与无库的配对实验 | 预算相同、开局未见、至少 3 批独立开发，结论能重复 |
+| 4. 跨场景试点 | 嵌入式、质检、机械臂、无人机各一个最小任务 | 按各场景预先登记的标准分别判断 |
+| 5. 实机 | 首台样机，同一技能哈希的仿真与实机对照 | 完成标定与安全审查，并获得项目所有者的明确授权 |
+
+关卡未过时不扩大范围，其他场景只做调研。投入人数、每周工时和实机预算未定，因此暂不排日期。完整规划、场景顺序、大脑评测方法和风险见[总体规划](docs/PLAN_HL.md)。
 
 <a id="watch"></a>
 <a id="先看一次称量决策"></a>
