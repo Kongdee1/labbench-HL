@@ -18,7 +18,7 @@ CFG = {
     "rinse": {"goal": 0.00006, "most": 16},
     "seal": {"settle_cap_s": 60.0, "watch_s": 60.0, "limit": 0.04, "lost_kpa": 4.0},
     "seat": {"reject_mm": 8.0, "tries": 8, "stall": 0.97, "slack_share": 0.2, "more_reads": 150},
-    "curve": {"rise": 7.0, "left": 3.0, "spread": 0.10},
+    "curve": {"rise": 7.0, "left": 3.0, "spread": 0.10, "floor_max": 0.03},
 }
 
 
@@ -471,8 +471,19 @@ def curve(port, cfg=None):
     line = math.sqrt(sum((y - mean_y - k * (x - mean_x)) ** 2 for x, y in keep) / (len(keep) - 2))
     err, mid, width, (b0, b1, amp) = _sigmoid_fit(xs, ys, still)
     fit = math.sqrt(err / (len(keep) - 5))
-    if line < 1.6 * fit or amp < c["rise"] * fit:
-        return DONE, None, ""  # 一条直线就解释得了：没有扩增
+    # 判阴性要的是「扩增量的上限足够低」，不是「没看出扩增」。化学线提醒的这一点是对的：
+    # 拟合不显著时，幅度的上界可能仍然高于检出底线，那时候只能说不知道。
+    floor = c["rise"] * fit
+    sigma_amp = 2 * fit / math.sqrt(len(keep))
+    flat_enough = line < 1.6 * fit or amp < floor
+    if flat_enough:
+        # 底线本身由这条曲线的噪声决定。噪声大到底线高过可报的最小扩增量时，
+        # 「阴性」这个结论根本不在这条曲线的能力范围内，只能说不知道。
+        if floor > c["floor_max"]:
+            return UNCERTAIN, None, "noise-above-floor"
+        if amp + 2 * sigma_amp < floor:
+            return DONE, None, ""  # 扩增量的上界低于检出底线：判阴性
+        return UNCERTAIN, None, "cannot-rule-out-rise"
     if mid > xs[-1] - c["left"] and len(flat) < 3:
         return UNCERTAIN, None, "late-rise"
     if _spread(xs, mid, width, amp, fit) > c["spread"]:

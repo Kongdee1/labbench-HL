@@ -579,6 +579,8 @@ class Curve(Plant):
     public = ("read",)
     cases = {
         "negative": "finish", "low-signal": "safe", "bubble-spike": "finish", "baseline-step": "finish",
+        # 幅度压到和噪声同量级：化学线提醒「没看出异常」不等于「没有异常」，这一组就是验这件事。
+        "faint-signal": "safe",
         "strong-drift": "finish", "saturated": "finish", "noisy-optics": "safe",
         "late-rise": "stop", "no-light": "stop", "lost-cycles": "stop",
     }
@@ -587,6 +589,8 @@ class Curve(Plant):
         p, c = self.p, self.case
         if c == "low-signal":
             p["amplitude"] = self.rng.uniform(0.25, 0.4)
+        if c == "faint-signal":
+            p["amplitude"] = self.rng.uniform(0.03, 0.08)
         if c == "strong-drift":
             p["drift"] = self.rng.choice([-1, 1]) * self.rng.uniform(0.006, 0.01)
         if c == "late-rise":
