@@ -24,3 +24,5 @@ clarity-check,澄清判定,外购件,ch1,,provisional,none,看 titration-cup；�
 rinse-station,电极清洗与缓冲液工位,自定义件,ch1,,provisional,none,配 ph-probe 与 fine-needle；废液进 waste-chute 一侧,带液量、缓冲液有效期、清洗后读数回零
 ep-rack,EP 管架,自定义件,bio,,provisional,geometry-only,坐进 carrier-a；配 ep15-septum,取放净空、管身定位肩配合、清洁
 micro-dose,微量计量泵,外购件,bio,,provisional,none,装在移液头；与 syringe20 分工：粗加走 syringe20，模板与预混液走本件,2 µL 点的重复性与正确度、空程、针腔残留、与封膜穿刺同步
+powder-feeder,振动粉末给料器,外购件,ch1,,provisional,none,装在 titration-cup 上方、wxs 秤盘正上方；给料时停搅,落料延迟、结块频次与粒径、停振后残留、湿度影响
+conductivity-probe,冲洗水电导探头,外购件,ch1,,provisional,none,装在 rinse-station 的回水侧，测离开电极的冲洗水,分辨率实测、温补、气泡干扰、探头自身挂液

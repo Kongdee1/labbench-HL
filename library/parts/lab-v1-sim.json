@@ -72,6 +72,13 @@
       "source": "assumed",
       "value": 1.0
     },
+    "carrier.grip_width_mm": {
+      "part": "carrier-a",
+      "unit": "mm",
+      "source": "derived",
+      "value": 60.0,
+      "note": "载体侧面的抓取面宽度。主线夹爪最大指间距 72 mm，装不下 96 孔板 85.48 mm 的短边，所以板不再被直夹，改为随载体走；60 mm 给夹爪留 12 mm 余量"
+    },
     "carrier.mass_g": {
       "part": "carrier-a",
       "unit": "g",
@@ -100,6 +107,84 @@
       "unit": "°C",
       "source": "assumed",
       "value": 4.0
+    },
+    "cond.clean_margin_us_cm": {
+      "part": "conductivity-probe",
+      "unit": "µS/cm",
+      "source": "derived",
+      "value": 1.5,
+      "note": "洁净阈值 = 进水电导 + 1.5。0.05 mol/L 缓冲液约 3–5 mS/cm，稀释 2,500 倍即 1.2–2.0 µS/cm，取 1.5 作判据"
+    },
+    "cond.resolution_us_cm": {
+      "part": "conductivity-probe",
+      "unit": "µS/cm",
+      "source": "assumed",
+      "value": 0.01,
+      "note": "选型要求。常见低量程电导仪可达 0.01"
+    },
+    "cond.temp_coeff_pct_per_c": {
+      "part": "conductivity-probe",
+      "unit": "%/°C",
+      "source": "assumed",
+      "value": 2.0,
+      "note": "稀溶液电导的温度系数。不温补时 2 °C 温差就吃掉整个判据余量"
+    },
+    "feeder.clump_mg": {
+      "part": "powder-feeder",
+      "unit": "mg",
+      "source": "assumed",
+      "range": [
+        2.0,
+        20.0
+      ],
+      "note": "偶发结块。20 mg 一次就超出 ±15 mg 目标窗，所以出料口要加筛网或破拱，把结块限在 10 mg 内"
+    },
+    "feeder.flow_mg_s": {
+      "part": "powder-feeder",
+      "unit": "mg/s",
+      "source": "assumed",
+      "range": [
+        2.0,
+        15.0
+      ],
+      "note": "粗振 15、细振 2。化学线的假设"
+    },
+    "feeder.inflight_mg": {
+      "part": "powder-feeder",
+      "unit": "mg",
+      "source": "derived",
+      "range": [
+        0.4,
+        7.5
+      ],
+      "note": "停振后仍会落下的量，等于流量乘延迟。粗振收尾最多 7.5 mg，细振收尾只有 0.4–1.0 mg，所以必须两段给料"
+    },
+    "feeder.stop_delay_s": {
+      "part": "powder-feeder",
+      "unit": "s",
+      "source": "assumed",
+      "range": [
+        0.2,
+        0.5
+      ],
+      "note": "停振后的落料延迟。化学线的假设"
+    },
+    "feeder.window_mg": {
+      "part": "powder-feeder",
+      "unit": "mg",
+      "source": "derived",
+      "range": [
+        235.0,
+        265.0
+      ],
+      "note": "250 mg 目标的可接受窗，只为让滴定体积落在量程内。浓度按实际称量值算，所以窗内任何值都不必补料；超窗不可逆，只能整杯作废"
+    },
+    "gantry.z_speed_target_mm_s": {
+      "part": "carrier-seat",
+      "unit": "mm/s",
+      "source": "derived",
+      "value": 60.0,
+      "note": "Z 轴速度要求。冻结的 T01 用时按最高 150 mm/s 算，而现有候选龙门只有 20 mm/s，两者都不能直接用；60 是按 QP1 单孔节拍反推的下限，选型须以它为准，并重算用时"
     },
     "holder.bore_mm": {
       "part": "cold-holder",
@@ -356,11 +441,38 @@
       "value": 0.0001,
       "note": "清洗后残留比例上限"
     },
+    "rinse.carryover_ml": {
+      "part": "rinse-station",
+      "unit": "mL",
+      "source": "assumed",
+      "range": [
+        0.05,
+        0.15
+      ],
+      "note": "电极带液量。化学线的假设"
+    },
     "rinse.cycles": {
       "part": "rinse-station",
       "unit": "次",
       "source": "assumed",
       "value": 3
+    },
+    "rinse.leave_fraction": {
+      "part": "rinse-station",
+      "unit": "比例",
+      "source": "assumed",
+      "range": [
+        0.05,
+        0.3
+      ],
+      "note": "每次浸洗后仍留在电极上的比例。化学线的假设"
+    },
+    "rinse.max_cycles": {
+      "part": "rinse-station",
+      "unit": "次",
+      "source": "derived",
+      "value": 8.0,
+      "note": "最坏情况（每次留 30%）要 6.5 次才能稀释到 0.04% 以下，取整到 7，留一次余量定 8。固定 3 次只能到 2.7%，必然误放行"
     },
     "rinse.volume_ml": {
       "part": "rinse-station",

@@ -86,3 +86,15 @@ def test_the_old_catalogs_are_not_touched():
     assert "carrier-a" not in DATA["old_parts"]
     queue = list(csv.DictReader((ROOT / "library/standards/review.csv").open()))
     assert len(queue) == 19
+
+
+def test_nothing_in_the_library_needs_a_wider_gripper_than_the_main_line_has():
+    """The main line opens to 72 mm, so a 96-well plate's 85.48 mm short side is out of reach.
+    Plates ride on the carrier instead, and the carrier's grip face must fit."""
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    values = json.loads((root / "library/parts/lab-v1-sim.json").read_text())["parameters"]
+    grip = values["carrier.grip_width_mm"]["value"]
+    assert grip <= 72 - 12  # 12 mm of clearance, per the gripper's per-finger tolerance
