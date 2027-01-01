@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>移动工作台与共享仪器 · 三维实验室</title>
+    <link rel="stylesheet" href="../../../docs/capabilities/style.css" />
+    <link rel="stylesheet" href="room.css" />
+  </head>
+  <body>
+    <button id="menu" aria-label="切换目录" aria-controls="rail">☰</button>
+    <aside id="rail">
+      <a class="logo" href="../../../README.md">LabBench-HL</a>
+      <small>整室仿真　/　移动工作台</small>
+      <nav>
+        <a href="#room">01　整室三维</a><a href="#camera">02　腕部原帧</a><a href="#tools">03　工具与计量</a
+        ><a href="#queue">04　多单争用</a><a href="#sources">05　复现与范围</a>
+      </nav>
+      <button id="expand">收起全部</button>
+      <footer>
+        <a href="README.md">MO2 实验报告 ↗</a><a href="../../device_handoff/v2/README.md">H2 并发对照 ↗</a
+        ><a href="../../device_handoff/v1/index.html">H1 单张工单 ↗</a
+        ><a href="../../../docs/architecture/mobile/index.html">实验室整体规划 ↗</a>
+      </footer>
+    </aside>
+    <main>
+      <article>
+        <header>
+          <div class="kicker"><span>MO2　 /　 MUJOCO　·　空件与数字体积</span><span>2027.01.01</span></div>
+          <h1>移动工作台跨站仿真</h1>
+          <p>
+            从五层柜取件，在工作台换头、取退枪头，再到读数站交付并归还原件。拖动三维画面可绕行查看。下方 H2
+            独立回放多张工单对同一台仪器的争用。
+          </p>
+        </header>
+        <details open id="room">
+          <summary>一张工单的往返</summary>
+          <div class="roomBar">
+            <select id="scenario" aria-label="三维工单"></select>
+            <div id="views" role="group" aria-label="三维视角">
+              <button data-view="all">全室</button><button data-view="follow">跟车</button
+              ><button data-view="arm">夹爪</button><button data-view="eye">腕部</button
+              ><button data-view="front">车载</button>
+            </div>
+          </div>
+          <div id="canvasBox">
+            <div id="screen"></div>
+            <div class="top"><span id="time">加载轨迹…</span><span id="view"></span></div>
+            <div id="live">
+              <img id="scan" alt="最近一次用于解码的腕部 RGB 图像" />
+              <div id="read"></div>
+            </div>
+            <div id="caption"></div>
+          </div>
+          <div class="scrub">
+            <button id="play">播放</button
+            ><input type="range" step=".01" min="0" id="seek" aria-label="仿真时间" />
+            <select id="rate" aria-label="播放倍速">
+              <option value="1">1 ×</option>
+              <option value="3">3 ×</option>
+              <option value="6" selected>6 ×</option>
+              <option value="12">12 ×</option></select
+            ><button id="reset">回到起点</button>
+          </div>
+          <div class="row" id="marks"></div>
+          <div class="caption" id="out"></div>
+          <p class="note">
+            按记录的刚体位姿插值显示。左下角保留最近一次 MuJoCo
+            相机读数，带时间戳。腕部和车载视角可跟随运动。点击工序可暂停定位。
+          </p>
+        </details>
+        <details open id="camera">
+          <summary>腕部相机当时看见了什么？</summary>
+          <div class="sensor">
+            <div><img id="rgb" alt="MuJoCo 渲染的腕部原始 RGB 画面" width="320" height="240" /></div>
+            <div>
+              <label>观测帧　<select id="capture"></select></label>
+              <h3 id="value"></h3>
+              <p id="pose"></p>
+              <button id="locate">回到这一帧的三维位置</button>
+            </div>
+          </div>
+          <p class="note">
+            标签采用本项目的二进制图案和校验字节。站点、物件均由 320 × 240
+            像素图像解码。空位另查中心颜色。此处显示未加标注的原帧。
+          </p>
+        </details>
+        <details open id="tools">
+          <summary>两套工具怎样完成取头与退头？</summary>
+          <p>
+            夹爪先取工具，接触新枪头后锁定。模拟执行按体积计量，退头后确认落入废弃位，再把工具放回。下表列出所选工单实际到达的步骤。
+          </p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>工具</th>
+                  <th>取头</th>
+                  <th>目标</th>
+                  <th>偏差</th>
+                  <th>退头</th>
+                  <th>归架</th>
+                </tr>
+              </thead>
+              <tbody id="toolRows"></tbody>
+            </table>
+          </div>
+          <p id="inventory" class="note"></p>
+          <h3>独立校准后的参数对照</h3>
+          <p id="learn"></p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>程序</th>
+                  <th>通过数</th>
+                  <th>均值</th>
+                  <th>P95</th>
+                  <th>最大值</th>
+                </tr>
+              </thead>
+              <tbody id="error"></tbody>
+            </table>
+          </div>
+          <p class="note">
+            单位为 µL，统计目标体积与实际接收增量的绝对误差。P95 为第 95
+            百分位。校准侧读取天平，作业侧只接收传感反馈。两种头的几何为暂用件，数值传动模型尚未验证真实液体。
+          </p>
+        </details>
+        <details open id="queue">
+          <summary>多张工单能否共用一台 D01？</summary>
+          <p>
+            H2 的各线独立准备，按就绪顺序获得读数台。原件归还后才能交权。若归属不明，队列保持等待。此处使用
+            H1 的抽象时钟，和上面的单车物理时间分开计量。
+          </p>
+          <div class="roomBar">
+            <label>对照组　<select id="load"></select></label
+            ><label>批次　<select id="batch"></select></label>
+          </div>
+          <div id="key"><i></i>准备　<i></i>排队　<i></i>独占 D01　<i></i>隔离</div>
+          <div id="gantt"></div>
+          <p id="verdict"></p>
+          <p class="note" id="explain"></p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>物件号</th>
+                  <th>工单号</th>
+                  <th>就绪</th>
+                  <th>获得设备</th>
+                  <th>启动次数</th>
+                  <th>终态</th>
+                </tr>
+              </thead>
+              <tbody id="lineRows"></tbody>
+            </table>
+          </div>
+          <a href="../../device_handoff/v2/README.md">对比 H1 与 H2 的全部批次 ↗</a>
+        </details>
+        <details open id="sources">
+          <summary>数据与复现范围</summary>
+          <p>
+            本页展示 MO2 公开验证中第一个起点的十条三维轨迹和 H2 全部批次。三维部分由 MuJoCo 生成，Three.js
+            在本地重放。所有工单使用模拟设备，未连接硬件。底盘简化为两个平移轴，耗材卡扣用接触后启用的约束近似。
+          </p>
+          <p>
+            <a href="README.md">MO2 报告与命令</a>　<a href="validation/orders.csv">三维验收记录</a>　<a
+              href="validation/volumes.csv"
+              >体积配对表</a
+            >　<a href="../../device_handoff/v2/validation/orders.csv">H2 调度表</a>　<a
+              href="validation/records.jsonl.gz"
+              >图像摘要与事件</a
+            >　<a href="THREE-LICENSE.txt">Three.js 许可</a>
+          </p>
+        </details>
+      </article>
+    </main>
+    <script src="records.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

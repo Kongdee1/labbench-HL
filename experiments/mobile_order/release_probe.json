@@ -1,0 +1,112 @@
+[
+  {
+    "denials_before_release": 0,
+    "first_station_queries": 1,
+    "steps": 80,
+    "completed": true,
+    "owner": "S731",
+    "starts": 2,
+    "unique": 2,
+    "posted": 2
+  },
+  {
+    "denials_before_release": 1,
+    "first_station_queries": 2,
+    "steps": 81,
+    "completed": true,
+    "owner": "S731",
+    "starts": 2,
+    "unique": 2,
+    "posted": 2
+  },
+  {
+    "denials_before_release": 2,
+    "first_station_queries": 3,
+    "steps": 82,
+    "completed": true,
+    "owner": "S731",
+    "starts": 2,
+    "unique": 2,
+    "posted": 2
+  },
+  {
+    "denials_before_release": 3,
+    "first_station_queries": 4,
+    "steps": 83,
+    "completed": true,
+    "owner": "S731",
+    "starts": 2,
+    "unique": 2,
+    "posted": 2
+  },
+  {
+    "denials_before_release": 4,
+    "first_station_queries": 5,
+    "steps": 84,
+    "completed": true,
+    "owner": "S731",
+    "starts": 2,
+    "unique": 2,
+    "posted": 2
+  },
+  {
+    "denials_before_release": 5,
+    "first_station_queries": 6,
+    "steps": 85,
+    "completed": true,
+    "owner": "S731",
+    "starts": 2,
+    "unique": 2,
+    "posted": 2
+  },
+  {
+    "denials_before_release": 6,
+    "first_station_queries": 6,
+    "steps": 36,
+    "completed": false,
+    "owner": "W321",
+    "starts": 1,
+    "unique": 1,
+    "posted": 0
+  },
+  {
+    "denials_before_release": 7,
+    "first_station_queries": 6,
+    "steps": 36,
+    "completed": false,
+    "owner": "W321",
+    "starts": 1,
+    "unique": 1,
+    "posted": 0
+  },
+  {
+    "denials_before_release": 8,
+    "first_station_queries": 6,
+    "steps": 36,
+    "completed": false,
+    "owner": "W321",
+    "starts": 1,
+    "unique": 1,
+    "posted": 0
+  },
+  {
+    "denials_before_release": 9,
+    "first_station_queries": 6,
+    "steps": 36,
+    "completed": false,
+    "owner": "W321",
+    "starts": 1,
+    "unique": 1,
+    "posted": 0
+  },
+  {
+    "denials_before_release": 10,
+    "first_station_queries": 6,
+    "steps": 36,
+    "completed": false,
+    "owner": "W321",
+    "starts": 1,
+    "unique": 1,
+    "posted": 0
+  }
+]

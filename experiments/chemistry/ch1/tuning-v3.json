@@ -1,0 +1,223 @@
+{
+ "pid|0.5|1.0": {
+  "orders": 60,
+  "correct": 60,
+  "false_release": 0,
+  "stopped": {},
+  "median_error_pct": 0.204,
+  "p95_error_pct": 0.602,
+  "max_error_pct": 0.755,
+  "mean_doses": 31.0,
+  "mean_sim_time_s": 1167.5
+ },
+ "pid|0.5|4.0": {
+  "orders": 60,
+  "correct": 60,
+  "false_release": 0,
+  "stopped": {},
+  "median_error_pct": 0.258,
+  "p95_error_pct": 0.746,
+  "max_error_pct": 0.914,
+  "mean_doses": 30.5,
+  "mean_sim_time_s": 2268.7
+ },
+ "pid|0.5|8.0": {
+  "orders": 60,
+  "correct": 8,
+  "false_release": 0,
+  "stopped": {
+   "probe_too_slow": 52
+  },
+  "median_error_pct": 0.192,
+  "p95_error_pct": 0.67,
+  "max_error_pct": 0.67,
+  "mean_doses": 30.2,
+  "mean_sim_time_s": 2984.2
+ },
+ "pid|1.0|1.0": {
+  "orders": 60,
+  "correct": 60,
+  "false_release": 0,
+  "stopped": {},
+  "median_error_pct": 0.279,
+  "p95_error_pct": 0.61,
+  "max_error_pct": 0.83,
+  "mean_doses": 31.2,
+  "mean_sim_time_s": 1378.9
+ },
+ "pid|1.0|4.0": {
+  "orders": 60,
+  "correct": 60,
+  "false_release": 0,
+  "stopped": {},
+  "median_error_pct": 0.25,
+  "p95_error_pct": 0.734,
+  "max_error_pct": 0.778,
+  "mean_doses": 31.0,
+  "mean_sim_time_s": 2931.7
+ },
+ "pid|1.0|8.0": {
+  "orders": 60,
+  "correct": 1,
+  "false_release": 0,
+  "stopped": {
+   "probe_too_slow": 59
+  },
+  "median_error_pct": 0.826,
+  "p95_error_pct": 0.826,
+  "max_error_pct": 0.826,
+  "mean_doses": 32.0,
+  "mean_sim_time_s": 4353.0
+ },
+ "pid|1.5|1.0": {
+  "orders": 60,
+  "correct": 60,
+  "false_release": 0,
+  "stopped": {},
+  "median_error_pct": 0.221,
+  "p95_error_pct": 0.68,
+  "max_error_pct": 0.856,
+  "mean_doses": 31.3,
+  "mean_sim_time_s": 1566.8
+ },
+ "pid|1.5|4.0": {
+  "orders": 60,
+  "correct": 52,
+  "false_release": 0,
+  "stopped": {
+   "unstable_ph": 7,
+   "probe_check_failed": 1
+  },
+  "median_error_pct": 0.208,
+  "p95_error_pct": 0.741,
+  "max_error_pct": 0.776,
+  "mean_doses": 31.4,
+  "mean_sim_time_s": 3440.8
+ },
+ "pid|1.5|8.0": {
+  "orders": 60,
+  "correct": 5,
+  "false_release": 0,
+  "stopped": {
+   "probe_too_slow": 54,
+   "unstable_ph": 1
+  },
+  "median_error_pct": 0.268,
+  "p95_error_pct": 0.765,
+  "max_error_pct": 0.765,
+  "mean_doses": 31.4,
+  "mean_sim_time_s": 4524.3
+ },
+ "heuristic|0.5|1.0": {
+  "orders": 60,
+  "correct": 60,
+  "false_release": 0,
+  "stopped": {},
+  "median_error_pct": 0.055,
+  "p95_error_pct": 0.147,
+  "max_error_pct": 0.178,
+  "mean_doses": 29.8,
+  "mean_sim_time_s": 1256.7
+ },
+ "heuristic|0.5|4.0": {
+  "orders": 60,
+  "correct": 60,
+  "false_release": 0,
+  "stopped": {},
+  "median_error_pct": 0.073,
+  "p95_error_pct": 0.139,
+  "max_error_pct": 0.178,
+  "mean_doses": 30.0,
+  "mean_sim_time_s": 2569.5
+ },
+ "heuristic|0.5|8.0": {
+  "orders": 60,
+  "correct": 6,
+  "false_release": 0,
+  "stopped": {
+   "probe_too_slow": 54
+  },
+  "median_error_pct": 0.152,
+  "p95_error_pct": 0.253,
+  "max_error_pct": 0.253,
+  "mean_doses": 30.7,
+  "mean_sim_time_s": 3466.8
+ },
+ "heuristic|1.0|1.0": {
+  "orders": 60,
+  "correct": 60,
+  "false_release": 0,
+  "stopped": {},
+  "median_error_pct": 0.063,
+  "p95_error_pct": 0.135,
+  "max_error_pct": 0.177,
+  "mean_doses": 29.8,
+  "mean_sim_time_s": 1455.0
+ },
+ "heuristic|1.0|4.0": {
+  "orders": 60,
+  "correct": 56,
+  "false_release": 0,
+  "stopped": {
+   "unstable_ph": 4
+  },
+  "median_error_pct": 0.076,
+  "p95_error_pct": 0.22,
+  "max_error_pct": 0.248,
+  "mean_doses": 30.2,
+  "mean_sim_time_s": 3212.5
+ },
+ "heuristic|1.0|8.0": {
+  "orders": 60,
+  "correct": 4,
+  "false_release": 0,
+  "stopped": {
+   "probe_too_slow": 54,
+   "unstable_ph": 2
+  },
+  "median_error_pct": 0.062,
+  "p95_error_pct": 0.123,
+  "max_error_pct": 0.123,
+  "mean_doses": 30.5,
+  "mean_sim_time_s": 4419.2
+ },
+ "heuristic|1.5|1.0": {
+  "orders": 60,
+  "correct": 60,
+  "false_release": 0,
+  "stopped": {},
+  "median_error_pct": 0.068,
+  "p95_error_pct": 0.136,
+  "max_error_pct": 0.152,
+  "mean_doses": 29.6,
+  "mean_sim_time_s": 1625.7
+ },
+ "heuristic|1.5|4.0": {
+  "orders": 60,
+  "correct": 35,
+  "false_release": 0,
+  "stopped": {
+   "unstable_ph": 25
+  },
+  "median_error_pct": 0.063,
+  "p95_error_pct": 0.196,
+  "max_error_pct": 0.203,
+  "mean_doses": 30.1,
+  "mean_sim_time_s": 3640.0
+ },
+ "heuristic|1.5|8.0": {
+  "orders": 60,
+  "correct": 2,
+  "false_release": 0,
+  "stopped": {
+   "probe_too_slow": 50,
+   "unstable_ph": 7,
+   "probe_check_failed": 1
+  },
+  "median_error_pct": 0.109,
+  "p95_error_pct": 0.178,
+  "max_error_pct": 0.178,
+  "mean_doses": 29.0,
+  "mean_sim_time_s": 4760.2
+ }
+}

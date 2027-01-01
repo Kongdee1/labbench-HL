@@ -1,0 +1,14 @@
+{
+  "id":"PCR01-v2","status":"provisional","basis":"digital mechanical test inserts only",
+  "inherits":"pcr-v1.json","reference":"../parts/v1.json",
+  "units":"mm, g, deg, N except named SI quantities",
+  "inserts":{
+    "ep15":{"reference":"ep15","length":38.9,"diameter":10.8,"taper":18.9,"body_g":1,"lid_g":0.15,"scale":1},
+    "pcr200":{"reference":"concept only","length":20.8,"diameter":6.48,"taper":10,"body_g":0.32,"lid_g":0.065,"scale":0.6}
+  },
+  "tool_at_scale_1":{"pivot":6.5,"cap_radius":6.5,"tab_tip":9.7,"tab_width":5,"ball":1.05,"touch_radius":8.35,
+    "shoulder_width":14.4,"shoulder_depth":13.2,"shoulder_z":-11,"shoulder_height":2,"finger_width":5,"finger_height":4,"finger_z":-6,
+    "guide_clearance":0.3,"keepout_pitch":28,"spring_arm":4,"spring_N_m":90},
+  "travel":{"from":[-18,0],"to":[18,4],"lift":36,"safe_z":47,"finger_open":9,"axis_mm_s":190,"probe_mm_s":165},
+  "limits":{"jaw_N":3,"retainer_N":4,"probe_N":3,"grip_min_N":0.02,"lift_mm":25,"xy_mm":0.35,"tilt_deg":2,"open_deg":100,"held_deg":90,"closed_deg":1,"hinge_deg":112,"hold_s":0.2,"stable_s":0.05}
+}

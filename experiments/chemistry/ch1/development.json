@@ -1,0 +1,91 @@
+{
+  "kind": "development",
+  "first_seed": 1000,
+  "n": 30,
+  "sha256": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "__main__.py": "ba5368bc031dc0bdb809a0abfea8e0ac290e76bdf1c17cd996502619dc63098f",
+    "baseline.py": "2bc59c476f3a7effd4d5749d3fdf1ea9840a36e5057ca9bc8f3d5426704f8cfa",
+    "order.py": "940607ba176851810c5001cf93c7657011efce8e769e64224fa7e25ab23c9e3c",
+    "plant.py": "fe7d60b96a4591c9663e8d122dd574ae637c04f63969897524193f312cf29b79"
+  },
+  "groups": {
+    "normal_step_0.02": {
+      "orders": 30,
+      "correct": 30,
+      "false_release": 0,
+      "stopped": {},
+      "max_abs_error_pct": 0.589,
+      "mean_doses": 139.9,
+      "mean_sim_time_s": 1803.0
+    },
+    "normal_step_0.05": {
+      "orders": 30,
+      "correct": 25,
+      "false_release": 2,
+      "stopped": {
+        "control_failed": 3
+      },
+      "max_abs_error_pct": 1.382,
+      "mean_doses": 55.5,
+      "mean_sim_time_s": 1077.6
+    },
+    "normal_step_0.1": {
+      "orders": 30,
+      "correct": 2,
+      "false_release": 5,
+      "stopped": {
+        "curve_too_short": 12,
+        "control_failed": 11
+      },
+      "max_abs_error_pct": 2.486,
+      "mean_doses": 29.9,
+      "mean_sim_time_s": 790.3
+    },
+    "fault_probe_drift": {
+      "orders": 30,
+      "correct": 0,
+      "false_release": 0,
+      "stopped": {
+        "probe_check_failed": 23,
+        "unstable_ph": 7
+      },
+      "max_abs_error_pct": null,
+      "mean_doses": null,
+      "mean_sim_time_s": null
+    },
+    "fault_scale_bias": {
+      "orders": 30,
+      "correct": 0,
+      "false_release": 0,
+      "stopped": {
+        "mass_mismatch": 30
+      },
+      "max_abs_error_pct": null,
+      "mean_doses": null,
+      "mean_sim_time_s": null
+    },
+    "fault_undissolved": {
+      "orders": 30,
+      "correct": 0,
+      "false_release": 0,
+      "stopped": {
+        "not_dissolved": 30
+      },
+      "max_abs_error_pct": null,
+      "mean_doses": null,
+      "mean_sim_time_s": null
+    },
+    "fault_leak": {
+      "orders": 30,
+      "correct": 0,
+      "false_release": 0,
+      "stopped": {
+        "mass_mismatch": 30
+      },
+      "max_abs_error_pct": null,
+      "mean_doses": null,
+      "mean_sim_time_s": null
+    }
+  }
+}

@@ -1,0 +1,134 @@
+[
+  {
+    "commit": "41e12e84287a970a61bbf2ffb0dc3d327910de9b",
+    "path": "experiments/t02_hl/final/analysis/summary.csv",
+    "sha256": "c39c31f14d44baf3d19d3294294a532ad1e28e616d85b7e7de7617d8745025a5",
+    "h4": {
+      "reference": [
+        300,
+        300
+      ],
+      "angle": [
+        300,
+        300
+      ],
+      "fit": [
+        297,
+        300
+      ],
+      "sensor": [
+        296,
+        300
+      ],
+      "combined": [
+        294,
+        300
+      ],
+      "square": [
+        297,
+        300
+      ],
+      "stress": [
+        291,
+        300
+      ]
+    }
+  },
+  {
+    "commit": "2f59c0fd5264db5fb72bfc403b6acc390d337ca9",
+    "path": "experiments/arm_tasks/v1/validation/summary.json",
+    "sha256": "733bd91207abd07e14b533972fe89203adb9d3d69a9a32dc3f9b9431d95a40b1",
+    "perturbed_ok": {
+      "cross": 10,
+      "side": 10,
+      "change": 10,
+      "drawer": 10,
+      "door": 10,
+      "screw": 10,
+      "lid": 10,
+      "invert": 10,
+      "rack": 10
+    }
+  },
+  {
+    "commit": "2f59c0fd5264db5fb72bfc403b6acc390d337ca9",
+    "path": "experiments/arm_tasks/v1/flow/validation/summary.json",
+    "sha256": "8abdf3f61993f2a9f200cf459acadd234de5636a30fab86a0c24714da2a4587c",
+    "ok_total": {
+      "original/P0": [
+        4,
+        6
+      ],
+      "original/P1": [
+        3,
+        3
+      ],
+      "original/P1_stop": [
+        8,
+        8
+      ],
+      "original/wire": [
+        28,
+        28
+      ]
+    }
+  },
+  {
+    "commit": "2f59c0fd5264db5fb72bfc403b6acc390d337ca9",
+    "path": "experiments/arm_tasks/v1/flow/recheck/validation/summary.json",
+    "sha256": "9f03cb73028a30f46be691add4b2d9c9da4590f29ed3aef607f38226bcf98c11",
+    "ok_total": {
+      "original/P0": [
+        5,
+        6
+      ],
+      "original/P1": [
+        2,
+        3
+      ],
+      "original/P1_stop": [
+        8,
+        8
+      ],
+      "original/wire": [
+        28,
+        28
+      ]
+    }
+  },
+  {
+    "commit": "2f59c0fd5264db5fb72bfc403b6acc390d337ca9",
+    "path": "experiments/arm_tasks/v1/flow/marked/validation/summary.json",
+    "sha256": "2a63c680128cfe5a7cd4d3a0fb1584a618260a2f21362805d59252f5052c5244",
+    "ok_total": {
+      "marked/P0": [
+        18,
+        18
+      ],
+      "blind/P0": [
+        16,
+        18
+      ],
+      "marked/P1": [
+        9,
+        9
+      ],
+      "blind/P1": [
+        9,
+        9
+      ],
+      "marked/P1_stop": [
+        8,
+        8
+      ],
+      "marked/wire": [
+        28,
+        28
+      ],
+      "sensor/pin": [
+        3,
+        3
+      ]
+    }
+  }
+]

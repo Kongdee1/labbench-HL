@@ -1,0 +1,101 @@
+{
+  "basis": "Serialized JSON including per-operation trace SHA-256. Compare NPZ bytes for the first paired seed.",
+  "initial": {
+    "trials": 33,
+    "closed": 6,
+    "held": 27,
+    "failed": 0,
+    "v1_only_sealed": 3,
+    "mean_completed_s": {
+      "v1_s": 240.0453,
+      "v2_s": 336.9187,
+      "delta_s": 96.8733,
+      "contact_s": 96.87
+    },
+    "operations": 1276,
+    "reasons": {
+      "ok": 1273,
+      "obstruction": 3
+    },
+    "contacts": {
+      "ep15": {
+        "successes": {
+          "place": 197,
+          "open": 350,
+          "close": 336
+        },
+        "min_grip_N": 0.6647665,
+        "min_clearance_mm": 35.9964692,
+        "max_free_xy_mm": 0.0881203,
+        "max_tilt_deg": 0.116456,
+        "min_held_deg": 112.0481156,
+        "max_sealed_deg": 0.0282539,
+        "min_rim_N": 0.0607865,
+        "max_tool_N": 0.0848911
+      },
+      "pcr200": {
+        "successes": {
+          "place": 108,
+          "open": 156,
+          "close": 126
+        },
+        "min_grip_N": 0.3835756,
+        "min_clearance_mm": 35.9961065,
+        "max_free_xy_mm": 0.0710848,
+        "max_tilt_deg": 0.2096744,
+        "min_held_deg": 112.0486878,
+        "max_sealed_deg": 0.0461258,
+        "min_rim_N": 0.0219236,
+        "max_tool_N": 0.031503
+      }
+    },
+    "probes": 40,
+    "probe_reasons": {
+      "ok": 8,
+      "grip": 9,
+      "interference": 7,
+      "rebound": 8,
+      "obstruction": 8
+    },
+    "probe_failed": 1
+  },
+  "monitored": {
+    "paired": 33,
+    "passed": 33,
+    "same_serialized_trial": 33,
+    "same_room_npz": 11,
+    "repeat": {
+      "count": 40,
+      "failed": 0,
+      "reasons": {
+        "ok": 8,
+        "grip": 8,
+        "interference": 8,
+        "rebound": 8,
+        "obstruction": 8
+      }
+    },
+    "fresh": {
+      "count": 40,
+      "failed": 0,
+      "reasons": {
+        "ok": 8,
+        "grip": 8,
+        "interference": 8,
+        "rebound": 8,
+        "obstruction": 8
+      }
+    }
+  },
+  "raw_object_check": {
+    "unchanged": 0,
+    "note": "Raw Python layout tuple and decoded JSON list compare unequal. See substeps/validation/wire.csv for the serialized comparison."
+  },
+  "hashes": {
+    "incident.csv": "561379ba5a50c88ee840be01225d1804c39fab854157cc668f71ebe5c675d023",
+    "actions.csv": "00f8d5e0cb7f785682e2276ebc998a14a08fc7d0dd7191cf14386eb12e98c272",
+    "paired": "ca2148e35695840556c551a5b4729b5ac18f670d37dc40ef63b0898db6ac2ac4",
+    "monitor": "c1630330ae2e78644870db332e031630778750670ac1dbbbabfc6a4693fa9cf1",
+    "wire": "7fbb61ca0c3510f63b289e3d1a6b2554112964bad9aebc71a600377ed61de6a7"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "phase": "validation",
+  "source": "ed575f91bbe34ea4d503533e199f7a645cd42b88",
+  "python": "3.13.5",
+  "sqlite": "3.50.2",
+  "start": 4325429080,
+  "count": 12,
+  "files": {
+    "batches.jsonl.gz": "e6e0bcb3b91501a92c3cdc664c9277964ddc97f84a883629901a6a7131f38f11",
+    "controls.jsonl.gz": "68317727b118bc9d8bc746617fafccd6f24bbd82813c334881de0f052cdc9da3",
+    "orders.csv": "61a5c1556d1b789e4621a98b2494c65684c35df88e27a80f5029ea968d1bfade",
+    "scores.csv": "f7fc99dfb7fc29218d1aff5a73ad513c8e237f899f3aacbfb950ceb4596694af"
+  },
+  "failures": [],
+  "policy": "22d5a15f21d260359591022f7f96eeafc9b83752e48f76df9d54c7c9a49f39aa",
+  "overall": {
+    "batches": 472,
+    "orders": 1632,
+    "failed_batches": 0,
+    "h1_closed": 1344,
+    "closed": 1102,
+    "blocked": 259,
+    "held": 271,
+    "starts": 1241,
+    "peak": 3,
+    "p50": 906,
+    "p95": 2763,
+    "serial": 3292505,
+    "makespan": 1671666
+  },
+  "faster": true
+}

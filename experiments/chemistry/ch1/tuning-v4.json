@@ -1,0 +1,678 @@
+{
+ "heuristic": [
+  {
+   "options": {
+    "start": 0.7,
+    "coarse": 0.03,
+    "first": 0.06,
+    "gain": 2.0
+   },
+   "orders": 60,
+   "false_release": 0,
+   "correct": 60,
+   "max_error_pct": 0.214,
+   "mean_doses": 33.1,
+   "mean_time_s": 1471
+  },
+  {
+   "options": {
+    "start": 0.7,
+    "coarse": 0.03,
+    "first": 0.03,
+    "gain": 3.0
+   },
+   "orders": 60,
+   "false_release": 0,
+   "correct": 60,
+   "max_error_pct": 0.217,
+   "mean_doses": 33.9,
+   "mean_time_s": 1478
+  },
+  {
+   "options": {
+    "start": 0.7,
+    "coarse": 0.03,
+    "first": 0.06,
+    "gain": 3.0
+   },
+   "orders": 60,
+   "false_release": 0,
+   "correct": 60,
+   "max_error_pct": 0.209,
+   "mean_doses": 32.4,
+   "mean_time_s": 1479
+  },
+  {
+   "options": {
+    "start": 0.65,
+    "coarse": 0.03,
+    "first": 0.06,
+    "gain": 2.0
+   },
+   "orders": 60,
+   "false_release": 0,
+   "correct": 60,
+   "max_error_pct": 0.202,
+   "mean_doses": 34.9,
+   "mean_time_s": 1500
+  },
+  {
+   "options": {
+    "start": 0.65,
+    "coarse": 0.03,
+    "first": 0.06,
+    "gain": 3.0
+   },
+   "orders": 60,
+   "false_release": 0,
+   "correct": 60,
+   "max_error_pct": 0.166,
+   "mean_doses": 34.3,
+   "mean_time_s": 1513
+  },
+  {
+   "options": {
+    "start": 0.7,
+    "coarse": 0.03,
+    "first": 0.03,
+    "gain": 2.0
+   },
+   "orders": 60,
+   "false_release": 0,
+   "correct": 60,
+   "max_error_pct": 0.206,
+   "mean_doses": 35.4,
+   "mean_time_s": 1513
+  },
+  {
+   "options": {
+    "start": 0.65,
+    "coarse": 0.03,
+    "first": 0.03,
+    "gain": 3.0
+   },
+   "orders": 60,
+   "false_release": 0,
+   "correct": 60,
+   "max_error_pct": 0.196,
+   "mean_doses": 35.5,
+   "mean_time_s": 1532
+  },
+  {
+   "options": {
+    "start": 0.65,
+    "coarse": 0.03,
+    "first": 0.03,
+    "gain": 2.0
+   },
+   "orders": 60,
+   "false_release": 0,
+   "correct": 60,
+   "max_error_pct": 0.207,
+   "mean_doses": 37.3,
+   "mean_time_s": 1540
+  },
+  {
+   "options": {
+    "start": 0.7,
+    "coarse": 0.01,
+    "first": 0.06,
+    "gain": 3.0
+   },
+   "orders": 60,
+   "false_release": 0,
+   "correct": 60,
+   "max_error_pct": 0.193,
+   "mean_doses": 31.9,
+   "mean_time_s": 1640
+  },
+  {
+   "options": {
+    "start": 0.7,
+    "coarse": 0.01,
+    "first": 0.03,
+    "gain": 3.0
+   },
+   "orders": 60,
+   "false_release": 0,
+   "correct": 60,
+   "max_error_pct": 0.187,
+   "mean_doses": 33.6,
+   "mean_time_s": 1643
+  },
+  {
+   "options": {
+    "start": 0.7,
+    "coarse": 0.01,
+    "first": 0.06,
+    "gain": 2.0
+   },
+   "orders": 60,
+   "false_release": 0,
+   "correct": 60,
+   "max_error_pct": 0.227,
+   "mean_doses": 32.4,
+   "mean_time_s": 1667
+  },
+  {
+   "options": {
+    "start": 0.65,
+    "coarse": 0.01,
+    "first": 0.03,
+    "gain": 3.0
+   },
+   "orders": 60,
+   "false_release": 0,
+   "correct": 60,
+   "max_error_pct": 0.186,
+   "mean_doses": 35.3,
+   "mean_time_s": 1687
+  },
+  {
+   "options": {
+    "start": 0.65,
+    "coarse": 0.01,
+    "first": 0.06,
+    "gain": 3.0
+   },
+   "orders": 60,
+   "false_release": 0,
+   "correct": 60,
+   "max_error_pct": 0.226,
+   "mean_doses": 33.7,
+   "mean_time_s": 1709
+  },
+  {
+   "options": {
+    "start": 0.65,
+    "coarse": 0.01,
+    "first": 0.06,
+    "gain": 2.0
+   },
+   "orders": 60,
+   "false_release": 0,
+   "correct": 60,
+   "max_error_pct": 0.187,
+   "mean_doses": 34.3,
+   "mean_time_s": 1713
+  },
+  {
+   "options": {
+    "start": 0.7,
+    "coarse": 0.01,
+    "first": 0.03,
+    "gain": 2.0
+   },
+   "orders": 60,
+   "false_release": 0,
+   "correct": 60,
+   "max_error_pct": 0.234,
+   "mean_doses": 35.0,
+   "mean_time_s": 1722
+  },
+  {
+   "options": {
+    "start": 0.65,
+    "coarse": 0.01,
+    "first": 0.03,
+    "gain": 2.0
+   },
+   "orders": 60,
+   "false_release": 0,
+   "correct": 60,
+   "max_error_pct": 0.214,
+   "mean_doses": 36.7,
+   "mean_time_s": 1736
+  },
+  {
+   "options": {
+    "start": 0.8,
+    "coarse": 0.01,
+    "first": 0.03,
+    "gain": 3.0
+   },
+   "orders": 60,
+   "false_release": 0,
+   "correct": 59,
+   "max_error_pct": 0.195,
+   "mean_doses": 29.9,
+   "mean_time_s": 1567
+  },
+  {
+   "options": {
+    "start": 0.8,
+    "coarse": 0.03,
+    "first": 0.03,
+    "gain": 2.0
+   },
+   "orders": 60,
+   "false_release": 0,
+   "correct": 58,
+   "max_error_pct": 0.199,
+   "mean_doses": 31.1,
+   "mean_time_s": 1439
+  },
+  {
+   "options": {
+    "start": 0.8,
+    "coarse": 0.01,
+    "first": 0.06,
+    "gain": 3.0
+   },
+   "orders": 60,
+   "false_release": 0,
+   "correct": 58,
+   "max_error_pct": 0.202,
+   "mean_doses": 28.0,
+   "mean_time_s": 1479
+  },
+  {
+   "options": {
+    "start": 0.8,
+    "coarse": 0.01,
+    "first": 0.06,
+    "gain": 2.0
+   },
+   "orders": 60,
+   "false_release": 0,
+   "correct": 58,
+   "max_error_pct": 0.198,
+   "mean_doses": 28.4,
+   "mean_time_s": 1504
+  },
+  {
+   "options": {
+    "start": 0.8,
+    "coarse": 0.01,
+    "first": 0.03,
+    "gain": 2.0
+   },
+   "orders": 60,
+   "false_release": 0,
+   "correct": 58,
+   "max_error_pct": 0.167,
+   "mean_doses": 30.5,
+   "mean_time_s": 1547
+  },
+  {
+   "options": {
+    "start": 0.8,
+    "coarse": 0.03,
+    "first": 0.03,
+    "gain": 3.0
+   },
+   "orders": 60,
+   "false_release": 1,
+   "correct": 58,
+   "max_error_pct": 1.187,
+   "mean_doses": 30.3,
+   "mean_time_s": 1408
+  },
+  {
+   "options": {
+    "start": 0.8,
+    "coarse": 0.03,
+    "first": 0.06,
+    "gain": 2.0
+   },
+   "orders": 60,
+   "false_release": 1,
+   "correct": 57,
+   "max_error_pct": 1.747,
+   "mean_doses": 28.6,
+   "mean_time_s": 1400
+  },
+  {
+   "options": {
+    "start": 0.8,
+    "coarse": 0.03,
+    "first": 0.06,
+    "gain": 3.0
+   },
+   "orders": 60,
+   "false_release": 5,
+   "correct": 47,
+   "max_error_pct": 3.462,
+   "mean_doses": 27.0,
+   "mean_time_s": 1289
+  }
+ ],
+ "pid": [
+  {
+   "options": {
+    "start": 0.8,
+    "coarse": 0.03,
+    "first": 0.05,
+    "gain": 0.2
+   },
+   "orders": 60,
+   "false_release": 0,
+   "correct": 60,
+   "max_error_pct": 0.559,
+   "mean_doses": 34.0,
+   "mean_time_s": 1251
+  },
+  {
+   "options": {
+    "start": 0.8,
+    "coarse": 0.01,
+    "first": 0.1,
+    "gain": 0.2
+   },
+   "orders": 60,
+   "false_release": 0,
+   "correct": 60,
+   "max_error_pct": 0.64,
+   "mean_doses": 30.7,
+   "mean_time_s": 1439
+  },
+  {
+   "options": {
+    "start": 0.8,
+    "coarse": 0.03,
+    "first": 0.1,
+    "gain": 0.2
+   },
+   "orders": 60,
+   "false_release": 0,
+   "correct": 59,
+   "max_error_pct": 0.886,
+   "mean_doses": 28.7,
+   "mean_time_s": 1168
+  },
+  {
+   "options": {
+    "start": 0.7,
+    "coarse": 0.01,
+    "first": 0.05,
+    "gain": 0.2
+   },
+   "orders": 60,
+   "false_release": 0,
+   "correct": 58,
+   "max_error_pct": 0.809,
+   "mean_doses": 35.6,
+   "mean_time_s": 1500
+  },
+  {
+   "options": {
+    "start": 0.7,
+    "coarse": 0.01,
+    "first": 0.1,
+    "gain": 0.2
+   },
+   "orders": 60,
+   "false_release": 0,
+   "correct": 54,
+   "max_error_pct": 0.977,
+   "mean_doses": 31.9,
+   "mean_time_s": 1465
+  },
+  {
+   "options": {
+    "start": 0.8,
+    "coarse": 0.01,
+    "first": 0.05,
+    "gain": 0.2
+   },
+   "orders": 60,
+   "false_release": 1,
+   "correct": 59,
+   "max_error_pct": 1.519,
+   "mean_doses": 34.4,
+   "mean_time_s": 1508
+  },
+  {
+   "options": {
+    "start": 0.65,
+    "coarse": 0.03,
+    "first": 0.1,
+    "gain": 0.2
+   },
+   "orders": 60,
+   "false_release": 1,
+   "correct": 52,
+   "max_error_pct": 1.117,
+   "mean_doses": 31.8,
+   "mean_time_s": 1194
+  },
+  {
+   "options": {
+    "start": 0.7,
+    "coarse": 0.03,
+    "first": 0.05,
+    "gain": 0.2
+   },
+   "orders": 60,
+   "false_release": 2,
+   "correct": 54,
+   "max_error_pct": 1.199,
+   "mean_doses": 35.0,
+   "mean_time_s": 1250
+  },
+  {
+   "options": {
+    "start": 0.7,
+    "coarse": 0.03,
+    "first": 0.1,
+    "gain": 0.2
+   },
+   "orders": 60,
+   "false_release": 3,
+   "correct": 53,
+   "max_error_pct": 1.138,
+   "mean_doses": 30.8,
+   "mean_time_s": 1192
+  },
+  {
+   "options": {
+    "start": 0.65,
+    "coarse": 0.03,
+    "first": 0.05,
+    "gain": 0.2
+   },
+   "orders": 60,
+   "false_release": 3,
+   "correct": 51,
+   "max_error_pct": 1.067,
+   "mean_doses": 35.9,
+   "mean_time_s": 1274
+  },
+  {
+   "options": {
+    "start": 0.8,
+    "coarse": 0.03,
+    "first": 0.1,
+    "gain": 0.3
+   },
+   "orders": 60,
+   "false_release": 4,
+   "correct": 43,
+   "max_error_pct": 1.593,
+   "mean_doses": 22.8,
+   "mean_time_s": 1041
+  },
+  {
+   "options": {
+    "start": 0.8,
+    "coarse": 0.03,
+    "first": 0.05,
+    "gain": 0.3
+   },
+   "orders": 60,
+   "false_release": 5,
+   "correct": 44,
+   "max_error_pct": 1.266,
+   "mean_doses": 26.7,
+   "mean_time_s": 1105
+  },
+  {
+   "options": {
+    "start": 0.8,
+    "coarse": 0.01,
+    "first": 0.05,
+    "gain": 0.3
+   },
+   "orders": 60,
+   "false_release": 6,
+   "correct": 42,
+   "max_error_pct": 1.251,
+   "mean_doses": 26.9,
+   "mean_time_s": 1266
+  },
+  {
+   "options": {
+    "start": 0.65,
+    "coarse": 0.01,
+    "first": 0.1,
+    "gain": 0.2
+   },
+   "orders": 60,
+   "false_release": 7,
+   "correct": 43,
+   "max_error_pct": 1.475,
+   "mean_doses": 32.9,
+   "mean_time_s": 1465
+  },
+  {
+   "options": {
+    "start": 0.65,
+    "coarse": 0.03,
+    "first": 0.1,
+    "gain": 0.3
+   },
+   "orders": 60,
+   "false_release": 7,
+   "correct": 20,
+   "max_error_pct": 1.709,
+   "mean_doses": 24.6,
+   "mean_time_s": 1060
+  },
+  {
+   "options": {
+    "start": 0.65,
+    "coarse": 0.01,
+    "first": 0.05,
+    "gain": 0.2
+   },
+   "orders": 60,
+   "false_release": 9,
+   "correct": 45,
+   "max_error_pct": 1.54,
+   "mean_doses": 36.3,
+   "mean_time_s": 1519
+  },
+  {
+   "options": {
+    "start": 0.8,
+    "coarse": 0.01,
+    "first": 0.1,
+    "gain": 0.3
+   },
+   "orders": 60,
+   "false_release": 9,
+   "correct": 43,
+   "max_error_pct": 1.614,
+   "mean_doses": 24.2,
+   "mean_time_s": 1253
+  },
+  {
+   "options": {
+    "start": 0.7,
+    "coarse": 0.03,
+    "first": 0.1,
+    "gain": 0.3
+   },
+   "orders": 60,
+   "false_release": 11,
+   "correct": 22,
+   "max_error_pct": 1.642,
+   "mean_doses": 24.3,
+   "mean_time_s": 1066
+  },
+  {
+   "options": {
+    "start": 0.7,
+    "coarse": 0.03,
+    "first": 0.05,
+    "gain": 0.3
+   },
+   "orders": 60,
+   "false_release": 13,
+   "correct": 29,
+   "max_error_pct": 1.577,
+   "mean_doses": 27.6,
+   "mean_time_s": 1104
+  },
+  {
+   "options": {
+    "start": 0.7,
+    "coarse": 0.01,
+    "first": 0.1,
+    "gain": 0.3
+   },
+   "orders": 60,
+   "false_release": 13,
+   "correct": 20,
+   "max_error_pct": 2.316,
+   "mean_doses": 25.3,
+   "mean_time_s": 1276
+  },
+  {
+   "options": {
+    "start": 0.7,
+    "coarse": 0.01,
+    "first": 0.05,
+    "gain": 0.3
+   },
+   "orders": 60,
+   "false_release": 14,
+   "correct": 41,
+   "max_error_pct": 2.054,
+   "mean_doses": 28.1,
+   "mean_time_s": 1281
+  },
+  {
+   "options": {
+    "start": 0.65,
+    "coarse": 0.01,
+    "first": 0.1,
+    "gain": 0.3
+   },
+   "orders": 60,
+   "false_release": 15,
+   "correct": 23,
+   "max_error_pct": 1.869,
+   "mean_doses": 25.8,
+   "mean_time_s": 1254
+  },
+  {
+   "options": {
+    "start": 0.65,
+    "coarse": 0.01,
+    "first": 0.05,
+    "gain": 0.3
+   },
+   "orders": 60,
+   "false_release": 25,
+   "correct": 21,
+   "max_error_pct": 2.383,
+   "mean_doses": 28.4,
+   "mean_time_s": 1303
+  },
+  {
+   "options": {
+    "start": 0.65,
+    "coarse": 0.03,
+    "first": 0.05,
+    "gain": 0.3
+   },
+   "orders": 60,
+   "false_release": 31,
+   "correct": 24,
+   "max_error_pct": 2.304,
+   "mean_doses": 28.1,
+   "mean_time_s": 1100
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "first_seed": 1612821204,
+ "n": 200,
+ "groups": {
+  "seek|unknown": {
+   "orders": 200,
+   "correct": 200,
+   "false_release": 0,
+   "stopped": {},
+   "median_error_pct": 0.055,
+   "p95_error_pct": 0.229,
+   "max_error_pct": 0.462,
+   "mean_doses": 45.0,
+   "mean_sim_time_s": 1168.8
+  },
+  "pid|unknown": {
+   "orders": 200,
+   "correct": 200,
+   "false_release": 0,
+   "stopped": {},
+   "median_error_pct": 0.072,
+   "p95_error_pct": 0.236,
+   "max_error_pct": 0.413,
+   "mean_doses": 87.9,
+   "mean_sim_time_s": 1534.3
+  },
+  "seek|unknown_slow_x4": {
+   "orders": 200,
+   "correct": 200,
+   "false_release": 0,
+   "stopped": {},
+   "median_error_pct": 0.082,
+   "p95_error_pct": 0.339,
+   "max_error_pct": 0.967,
+   "mean_doses": 45.9,
+   "mean_sim_time_s": 3001.4
+  },
+  "pid|unknown_slow_x4": {
+   "orders": 200,
+   "correct": 199,
+   "false_release": 0,
+   "stopped": {
+    "probe_check_failed": 1
+   },
+   "median_error_pct": 0.097,
+   "p95_error_pct": 0.45,
+   "max_error_pct": 0.718,
+   "mean_doses": 87.8,
+   "mean_sim_time_s": 3861.6
+  }
+ },
+ "sha256": {
+  "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "__main__.py": "ba5368bc031dc0bdb809a0abfea8e0ac290e76bdf1c17cd996502619dc63098f",
+  "adaptive.py": "0fa9e369f242cffd6f79a62baccaf110e73f596fb1199ba86b2def4b13d90927",
+  "baseline.py": "2bc59c476f3a7effd4d5749d3fdf1ea9840a36e5057ca9bc8f3d5426704f8cfa",
+  "careful.py": "c6666084773fb50685935a181c612eeb44943647c4bce384beb2bfceca4c4460",
+  "check_v3.py": "485a177b00f37d92c495c6117223ec18800e27aab1771051500c1b8097547c6a",
+  "check_v4.py": "27e2dc13c13e99023e113758b0dd45dca32e2663e698f787ea18c6857fe53994",
+  "check_v5.py": "3909861a0fbf71782998139deef0a6eb64c32fd34d3912a140431a05c9a4d09f",
+  "compare.py": "6512dd089324751afb430c839b645efd50eaa8e44b04a442064e93b4867c7a94",
+  "order.py": "dc8f8ad21175abe45a15c17d97058cc60142fc239058075111cc282a9f831312",
+  "plant.py": "6817a888de3c216f10a615c15531e7a79f948d5a186caec7e7b3aec9eca3360d",
+  "quick.py": "d360ebf4f1c4ab08f181e4070ae9707872c9e5ebfa41939a73b0b160eb95f5eb",
+  "special.py": "36477550c3a22e47796268bc79cf8f0df106b806c33b755f322f01e3742750f0",
+  "stress.py": "c48e3c1b5d5ac55d72e3625bf07a1321db86a362f3dc323becc5d71f266108ff",
+  "tune.py": "c0173901be076abc001c12776e85cfc777dd217f37e0c1dc0e74203d606e952d",
+  "tune_v2.py": "a649f45227f73e2bc82175e794d7ede6ae7bf4b960cb33696d305189307c2319",
+  "tune_v3.py": "c4e434268cc8f5479715bc0f4b1af0f7ba3b1363fe6b08d2f0a1125e832424c2",
+  "tune_v4.py": "3140f936f3fee026f5b15cc27b95064a48d2fb3ce8cb56556876152e5da973be",
+  "tune_v5.py": "2f7fb5192a12f00c20cc0e782144d4f02705985dcff04bc48bcbb9d79065fb21",
+  "unknown.py": "cece94339150b340bf4d36479439544505ed8f2e79023bcb1721c11a7f7cbb00"
+ }
+}

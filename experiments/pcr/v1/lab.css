@@ -1,0 +1,216 @@
+#room summary {
+  padding: 6px 0 10px;
+}
+#world {
+  height: clamp(345px, 48vh, 680px);
+}
+#jumpbar {
+  margin: 4px 0 13px;
+  gap: 6px;
+}
+#jumpbar button {
+  flex: auto;
+  padding: 4px 7px;
+}
+#jumpbar button.current {
+  border-color: var(--ink);
+}
+#lab {
+  margin: 12px 0 0;
+}
+#verdict {
+  padding-top: 10px;
+}
+#event {
+  white-space: pre-line;
+}
+#kit {
+  color: var(--ink);
+  font-size: inherit;
+}
+#kit .note,
+#read .note,
+#room .note {
+  margin-top: 12px;
+}
+#rack {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin: 20px 0;
+}
+#rack div {
+  position: relative;
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+}
+#rack span {
+  display: block;
+  font-size: 14px;
+  color: var(--soft);
+}
+#rack i {
+  display: block;
+  height: 4px;
+  background: #465a80;
+  max-width: 100%;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 16px;
+}
+figure {
+  margin: 0;
+  min-width: 0;
+}
+figure h3 {
+  margin: 0 0 8px;
+}
+.lanes {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  font: 14px/2 monospace;
+  text-align: center;
+}
+.picture,
+#reference {
+  display: grid;
+  width: 100%;
+  aspect-ratio: 300 / 128;
+  background: var(--ink);
+  color: var(--paper);
+  place-items: center;
+}
+#gel {
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+}
+#gel[hidden],
+#absent[hidden] {
+  display: none;
+}
+figcaption {
+  font-size: 14px;
+  color: var(--soft);
+  line-height: 1.7;
+  margin-top: 9px;
+}
+#log button {
+  grid-template-columns: 90px 105px 1fr 2fr;
+}
+#photos img {
+  aspect-ratio: 4 / 3;
+}
+#photos span {
+  overflow-wrap: anywhere;
+}
+#trace .note {
+  font-family: monospace;
+}
+#log {
+  overscroll-behavior: contain;
+}
+@media (max-width: 680px) {
+  #world {
+    height: clamp(290px, 84vw, 378px);
+  }
+  .pair {
+    grid-template-columns: 1fr;
+  }
+  #log button {
+    grid-template-columns: 60px 60px auto;
+  }
+  #views {
+    grid-template-columns: 1.75fr repeat(5, 1fr) 1.5fr;
+  }
+  #jumpbar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  #jumpbar button {
+    font-size: 13px;
+    padding: 4px 2px;
+  }
+  #rack {
+    grid-template-columns: 1fr 1fr;
+  }
+  #photos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  #record {
+    display: none;
+  }
+  #room summary {
+    padding-top: 10px;
+  }
+}
+@media (max-width: 680px) {
+  #kit table,
+  #kit tbody {
+    display: block;
+  }
+  #kit thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  #stocks tr {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px 5px;
+    border-top: 1px solid var(--line);
+    padding: 9px 0;
+  }
+  #stocks td {
+    padding: 0;
+    text-align: left;
+    border: none;
+    white-space: normal;
+  }
+  #stocks td:first-child {
+    grid-column: span 2;
+    font-weight: 600;
+  }
+  #stocks td:nth-child(2) {
+    grid-column: 3;
+    text-align: right;
+  }
+  #stocks td:nth-child(3) {
+    grid-column: 1;
+  }
+  #stocks td:nth-child(4) {
+    grid-column: 2;
+  }
+  #stocks td:nth-child(5) {
+    grid-column: 3;
+  }
+  #stocks td:nth-child(6) {
+    grid-column: 1/-1;
+  }
+  #stocks td:nth-child(n + 3)::before {
+    content: attr(data-head);
+    font-size: 13px;
+    color: var(--soft);
+    display: block;
+  }
+  #stocks td:last-child::before {
+    display: inline;
+    margin-right: 8px;
+  }
+  #read table {
+    white-space: normal;
+    font-size: 14px;
+  }
+  #read td,
+  #read th {
+    padding: 6px 3px;
+  }
+  #read td:first-child {
+    width: 24%;
+  }
+}

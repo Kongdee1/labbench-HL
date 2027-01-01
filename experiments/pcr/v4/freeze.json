@@ -1,0 +1,138 @@
+{
+  "source": "462ae277e70601389898c74e505d18fa7ee3ab25",
+  "files": {
+    "experiments/pcr/v4/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/pcr/v4/audit.py": "ea486ed54e8bee23fde23f4f7db4193e93e5f3743cf334dba9ab4d78318e0018",
+    "experiments/pcr/v4/bench.py": "2ff6c1e6d651780ddb5938795658e2d9b10ce8801c2c46a3db879886834b1264",
+    "experiments/pcr/v4/cell.py": "3e2ffd4db9cc9736d569d09720429b638172d5f0d2c57a326ec6038409a9e940",
+    "experiments/pcr/v4/model.py": "0c6e394a0b3ea479c741f6df02d3de6d73e85301289a51d57648f05d9e3a0300",
+    "experiments/pcr/v4/motion.py": "cf1cd241e5d0fabe0c968e15cfb52108c5b76659a5852e43197d0fb591731aad",
+    "experiments/pcr/v4/study.py": "f915765cc1314a47b56146d1f84fdd0f131e4bb327fe044d1373612558760516",
+    "experiments/pcr/v4/trial.py": "31092eba3ba727315da8c112d79d8ee5fcf862f8e3b9bfaa74de334658759b26",
+    "experiments/pcr/v4/utility.py": "31eab9d848eb0d3f4e818436b0703a09c74c5bce78d8c87b5a1176b5b7b35aac",
+    "library/assemblies/pcr-v4.json": "de63368167b9d63d9ab828d34c97f829dd49eadceb5049dd5a4b0575bc93b2c6",
+    "experiments/pcr/v4/PROTOCOL.md": "aa2e6fd839f0031108e297481877b53f3f57d74e060cd1b74e8c9f3fe9ab5c84",
+    "tests/test_pcr04.py": "90b9e234f09ab84c4558f9cd3cd6b833b79ac9343cfa03b4cfc1148748335b66",
+    "experiments/pcr/v3/freeze.json": "3fc9eb478cc428a85f7b46fdca8da448e26de9f7f2fe707b09cc58404b9a5618",
+    "experiments/pcr/v3/validation/start.json": "90e0c260cd457d22121af6dfc572a6bcb6cd2b7795bd4a5d95341bad01ee5fe9",
+    "experiments/pcr/v3/development/report.json": "29f91a70c2ede075ed85ccf06233922d376b0b53a4d2dddbf5f9c8e8eb57415f",
+    "experiments/pcr/v3/validation/report.json": "9432bc34c5ac8e692e3805dd93345d11b5e044035834386d6bec53a38b34a109"
+  },
+  "policy": "375c110c83bf6ff7c3933b4b7e25e69172c9fc0f28e6d0a6b90468fd93437bb0",
+  "development": {
+    "phase": "development",
+    "source": "737609d82d1562e2277bfc241a0911ef475873e4",
+    "policy": "375c110c83bf6ff7c3933b4b7e25e69172c9fc0f28e6d0a6b90468fd93437bb0",
+    "seed": 91700,
+    "paired_seeds": [
+      91700
+    ],
+    "python": "3.13.5",
+    "numpy": "2.6.0",
+    "mujoco": "3.17.0",
+    "pillow": "13.0.0",
+    "dt": 0.002,
+    "substeps": 8,
+    "step": 0.00025,
+    "near_detent_step": 6.25e-05,
+    "budget": 200000,
+    "files": {
+      "round/image-91700-normal.png": "5a08e318b430b969a8e965173850831ed1ca525a6b87dd8bed01c8768ecd1948",
+      "round/image-91700-restart.png": "5a08e318b430b969a8e965173850831ed1ca525a6b87dd8bed01c8768ecd1948",
+      "round/image-91700-weak_control.png": "d6845163f3bc64acd8cef0182a1ad861fd7f3c85463cbf6666d013342100be7d",
+      "round/image-91700-wrong_ack.png": "5a08e318b430b969a8e965173850831ed1ca525a6b87dd8bed01c8768ecd1948",
+      "round/tracks.npz": "735276a3577d50892ac3fe45e69e617d1b334149e6ac9df50a55ed3a797ff761",
+      "round/trials.jsonl.gz": "8da56b1bd97b0cc85bbe3e289b5b45f905832b90ebd3bc1c1da66869b50e2685",
+      "round/probes.jsonl.gz": "bf8bc24b0758610daa9b5c5e0f958cfd66d4321c8fe0dfc7809f0f0abd054e25",
+      "round/utility.json": "0718c93fa64a389d1af8909097b2ed1cb2c45fe9eeefc06d2601266f27c6c041",
+      "round/pull.json": "001dea00baa526d3c2aedb52c83ea62a2b3bd84c643825212a91241996c6ec12",
+      "round/compliance.json": "a746b78d6791005fc0cacf26e52b6e8b1a8f8379326ff40842e3899646f3fefc",
+      "round/comparison.csv": "bc3ab3c4774a37a853c35ee9bc3ce360a8ff6d80cccf1c8a2f7deec40b0025ca",
+      "round/actions.csv": "c15ca12259caa21fb39246a7ca285375d1de853c5eb27bf77252219cb92268cb",
+      "round/probes.csv": "be7ea4a51460a457a5861d782a11ea1bcb442d243b7da40517461ef6a65ec9e2",
+      "round/utility.csv": "4d5111814568c6e3488cd36ad0c0454ad4c2e35b685033693b195e4bd8d73142",
+      "round/pull.csv": "cf19e248ea70017ae5c414fec7f734c6f5d999b389f47a0b8f5f1ebfac31ee38",
+      "round/compliance.csv": "1fa71a8a53ac521e45d60dd3b0eecf339b5ad6bb343ce7a306b26b172bb99cfe",
+      "back/image-91700-normal.png": "5a08e318b430b969a8e965173850831ed1ca525a6b87dd8bed01c8768ecd1948",
+      "back/image-91700-restart.png": "5a08e318b430b969a8e965173850831ed1ca525a6b87dd8bed01c8768ecd1948",
+      "back/image-91700-weak_control.png": "d6845163f3bc64acd8cef0182a1ad861fd7f3c85463cbf6666d013342100be7d",
+      "back/image-91700-wrong_ack.png": "5a08e318b430b969a8e965173850831ed1ca525a6b87dd8bed01c8768ecd1948",
+      "back/tracks.npz": "739e679b02089eb52df0eb68c9bcb81132b108d671ca92ce4d8d6a70efdd1a60",
+      "back/trials.jsonl.gz": "98460745c38776ed034dbe6398cff6d9461151135b32f879008cd5cd7cf4907f",
+      "back/probes.jsonl.gz": "3d8bcb1bc243a9710f14e4640cef9b1ed8c4ce9bb07748f8174dee545dde4152",
+      "back/utility.json": "9889aab6bd3647b76b97ebbfb07226b4c0a4b15004cfbd73a7acf79ebd8f9d29",
+      "back/pull.json": "d011116e843f4cc56274ba6905f658cdbd061589d034af2016252985f52b5bf3",
+      "back/compliance.json": "9b2387a9db82a3d6151482c42e9de522c5e94c0ddb85f593013e65f7493148df",
+      "back/comparison.csv": "243256954366b5b65c053f4fad0069a224927dda4d4199c85b9b305e667c4d6e",
+      "back/actions.csv": "9de04cea65c059b3947f4d61e494c86e812c991ab9b1a84f125446ff679a38fd",
+      "back/probes.csv": "f8d16cb23c83e05bd81999f1313475f50b4d4281f53830203dd5a2a90db12a9f",
+      "back/utility.csv": "134c8d291b150ece50c5be893437c39770bc541162ea5550113676cdb42b2529",
+      "back/pull.csv": "cdc672ddd886e8e4582df00ab89a2df15e982213ae48f0ce9d6610f63b8e7a4f",
+      "back/compliance.csv": "33914a5f43fb4d9dbbab5039187c6e67a693425c890b1611a1c02addbbeeb252"
+    },
+    "summary": {
+      "round": {
+        "jobs": 11,
+        "closed": 2,
+        "held": 9,
+        "failed": 0,
+        "seconds": {
+          "v3_s": 374.152,
+          "v4_s": 383.232,
+          "delta_s": 9.08
+        },
+        "operations": 493,
+        "reasons": {
+          "ok": 492,
+          "obstruction": 1
+        },
+        "controls": 32,
+        "control_errors": 0,
+        "baseline": {
+          "ok": 4,
+          "unseated": 2,
+          "retention": 4
+        },
+        "loads": {
+          "ok": 10
+        },
+        "fresh": {},
+        "utility": {
+          "ok": 8
+        },
+        "witness_errors": 0
+      },
+      "back": {
+        "jobs": 11,
+        "closed": 2,
+        "held": 9,
+        "failed": 0,
+        "seconds": {
+          "v3_s": 374.152,
+          "v4_s": 383.232,
+          "delta_s": 9.08
+        },
+        "operations": 493,
+        "reasons": {
+          "ok": 492,
+          "obstruction": 1
+        },
+        "controls": 32,
+        "control_errors": 0,
+        "baseline": {
+          "ok": 4,
+          "unseated": 2,
+          "retention": 4
+        },
+        "loads": {
+          "ok": 10
+        },
+        "fresh": {},
+        "utility": {
+          "ok": 8
+        },
+        "witness_errors": 0
+      }
+    }
+  }
+}

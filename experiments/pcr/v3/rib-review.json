@@ -1,0 +1,1596 @@
+{
+  "analysis": "post-hoc outer boxes. Overlap requires review. No strength or certification claim.",
+  "source": "9432bc34c5ac8e692e3805dd93345d11b5e044035834386d6bec53a38b34a109",
+  "script": "7777ea90b45f015b545790bd738f3abf369f586c13e8651455600973537270d9",
+  "step_ms": 2,
+  "margin_mm": 0.2,
+  "width_height_offset_mm": {
+    "centred": [
+      3.0,
+      3.0,
+      0.0
+    ],
+    "back": [
+      3.0,
+      3.0,
+      1.25
+    ],
+    "flat": [
+      3.0,
+      1.0,
+      0.0
+    ]
+  },
+  "root_mm": 23.0,
+  "load_x_mm": 33.0,
+  "load_N": 14.9162192,
+  "frames": 124664,
+  "baseline_MPa": 400.207,
+  "summary": [
+    {
+      "section": "centred",
+      "end_mm": 25,
+      "stress_MPa": 320.166,
+      "blocked": 6
+    },
+    {
+      "section": "centred",
+      "end_mm": 26,
+      "stress_MPa": 280.145,
+      "blocked": 6
+    },
+    {
+      "section": "centred",
+      "end_mm": 27,
+      "stress_MPa": 240.124,
+      "blocked": 15
+    },
+    {
+      "section": "centred",
+      "end_mm": 29,
+      "stress_MPa": 160.083,
+      "blocked": 30
+    },
+    {
+      "section": "centred",
+      "end_mm": 31,
+      "stress_MPa": 80.041,
+      "blocked": 30
+    },
+    {
+      "section": "back",
+      "end_mm": 25,
+      "stress_MPa": 320.166,
+      "blocked": 0
+    },
+    {
+      "section": "back",
+      "end_mm": 26,
+      "stress_MPa": 280.145,
+      "blocked": 0
+    },
+    {
+      "section": "back",
+      "end_mm": 27,
+      "stress_MPa": 240.124,
+      "blocked": 9
+    },
+    {
+      "section": "back",
+      "end_mm": 29,
+      "stress_MPa": 160.083,
+      "blocked": 24
+    },
+    {
+      "section": "back",
+      "end_mm": 31,
+      "stress_MPa": 80.041,
+      "blocked": 24
+    },
+    {
+      "section": "flat",
+      "end_mm": 25,
+      "stress_MPa": 320.166,
+      "blocked": 0
+    },
+    {
+      "section": "flat",
+      "end_mm": 26,
+      "stress_MPa": 298.324,
+      "blocked": 0
+    },
+    {
+      "section": "flat",
+      "end_mm": 27,
+      "stress_MPa": 298.324,
+      "blocked": 9
+    },
+    {
+      "section": "flat",
+      "end_mm": 29,
+      "stress_MPa": 298.324,
+      "blocked": 24
+    },
+    {
+      "section": "flat",
+      "end_mm": 31,
+      "stress_MPa": 298.324,
+      "blocked": 24
+    }
+  ],
+  "details": [
+    {
+      "case": "ep15.middle.7000542377",
+      "frames": 6105,
+      "sections": {
+        "centred": {
+          "first_x_mm": 26.300927,
+          "witness": {
+            "part": "cap",
+            "tick": 285,
+            "operation": 1
+          },
+          "blocked": [
+            27,
+            29,
+            31
+          ]
+        },
+        "back": {
+          "first_x_mm": 26.300927,
+          "witness": {
+            "part": "cap",
+            "tick": 285,
+            "operation": 1
+          },
+          "blocked": [
+            27,
+            29,
+            31
+          ]
+        },
+        "flat": {
+          "first_x_mm": 26.300927,
+          "witness": {
+            "part": "cap",
+            "tick": 285,
+            "operation": 1
+          },
+          "blocked": [
+            27,
+            29,
+            31
+          ]
+        }
+      }
+    },
+    {
+      "case": "ep15.edge.7000542377",
+      "frames": 6105,
+      "sections": {
+        "centred": {
+          "first_x_mm": 26.300831,
+          "witness": {
+            "part": "cap",
+            "tick": 290,
+            "operation": 1
+          },
+          "blocked": [
+            27,
+            29,
+            31
+          ]
+        },
+        "back": {
+          "first_x_mm": 26.300831,
+          "witness": {
+            "part": "cap",
+            "tick": 290,
+            "operation": 1
+          },
+          "blocked": [
+            27,
+            29,
+            31
+          ]
+        },
+        "flat": {
+          "first_x_mm": 26.300831,
+          "witness": {
+            "part": "cap",
+            "tick": 290,
+            "operation": 1
+          },
+          "blocked": [
+            27,
+            29,
+            31
+          ]
+        }
+      }
+    },
+    {
+      "case": "ep15.corner.7000542377",
+      "frames": 6105,
+      "sections": {
+        "centred": {
+          "first_x_mm": 26.300169,
+          "witness": {
+            "part": "cap",
+            "tick": 289,
+            "operation": 1
+          },
+          "blocked": [
+            27,
+            29,
+            31
+          ]
+        },
+        "back": {
+          "first_x_mm": 26.300169,
+          "witness": {
+            "part": "cap",
+            "tick": 289,
+            "operation": 1
+          },
+          "blocked": [
+            27,
+            29,
+            31
+          ]
+        },
+        "flat": {
+          "first_x_mm": 26.300169,
+          "witness": {
+            "part": "cap",
+            "tick": 289,
+            "operation": 1
+          },
+          "blocked": [
+            27,
+            29,
+            31
+          ]
+        }
+      }
+    },
+    {
+      "case": "pcr200.middle.7000542377",
+      "frames": 6093,
+      "sections": {
+        "centred": {
+          "first_x_mm": 28.445163,
+          "witness": {
+            "part": "socketGuide1",
+            "tick": 143,
+            "operation": 1
+          },
+          "blocked": [
+            29,
+            31
+          ]
+        },
+        "back": {
+          "first_x_mm": 28.893836,
+          "witness": {
+            "part": "cap",
+            "tick": 143,
+            "operation": 1
+          },
+          "blocked": [
+            29,
+            31
+          ]
+        },
+        "flat": {
+          "first_x_mm": 28.89502,
+          "witness": {
+            "part": "cap",
+            "tick": 122,
+            "operation": 2
+          },
+          "blocked": [
+            29,
+            31
+          ]
+        }
+      }
+    },
+    {
+      "case": "pcr200.edge.7000542377",
+      "frames": 6094,
+      "sections": {
+        "centred": {
+          "first_x_mm": 28.445163,
+          "witness": {
+            "part": "socketGuide1",
+            "tick": 143,
+            "operation": 1
+          },
+          "blocked": [
+            29,
+            31
+          ]
+        },
+        "back": {
+          "first_x_mm": 28.894603,
+          "witness": {
+            "part": "cap",
+            "tick": 143,
+            "operation": 1
+          },
+          "blocked": [
+            29,
+            31
+          ]
+        },
+        "flat": {
+          "first_x_mm": 28.895118,
+          "witness": {
+            "part": "cap",
+            "tick": 122,
+            "operation": 2
+          },
+          "blocked": [
+            29,
+            31
+          ]
+        }
+      }
+    },
+    {
+      "case": "pcr200.corner.7000542377",
+      "frames": 6093,
+      "sections": {
+        "centred": {
+          "first_x_mm": 28.445144,
+          "witness": {
+            "part": "socketGuide1",
+            "tick": 143,
+            "operation": 1
+          },
+          "blocked": [
+            29,
+            31
+          ]
+        },
+        "back": {
+          "first_x_mm": 28.894958,
+          "witness": {
+            "part": "cap",
+            "tick": 143,
+            "operation": 1
+          },
+          "blocked": [
+            29,
+            31
+          ]
+        },
+        "flat": {
+          "first_x_mm": 28.895148,
+          "witness": {
+            "part": "cap",
+            "tick": 122,
+            "operation": 2
+          },
+          "blocked": [
+            29,
+            31
+          ]
+        }
+      }
+    },
+    {
+      "case": "ep15.middle.7000542378",
+      "frames": 6105,
+      "sections": {
+        "centred": {
+          "first_x_mm": 26.300044,
+          "witness": {
+            "part": "cap",
+            "tick": 287,
+            "operation": 1
+          },
+          "blocked": [
+            27,
+            29,
+            31
+          ]
+        },
+        "back": {
+          "first_x_mm": 26.300044,
+          "witness": {
+            "part": "cap",
+            "tick": 287,
+            "operation": 1
+          },
+          "blocked": [
+            27,
+            29,
+            31
+          ]
+        },
+        "flat": {
+          "first_x_mm": 26.300044,
+          "witness": {
+            "part": "cap",
+            "tick": 287,
+            "operation": 1
+          },
+          "blocked": [
+            27,
+            29,
+            31
+          ]
+        }
+      }
+    },
+    {
+      "case": "ep15.edge.7000542378",
+      "frames": 6105,
+      "sections": {
+        "centred": {
+          "first_x_mm": 26.30058,
+          "witness": {
+            "part": "cap",
+            "tick": 285,
+            "operation": 1
+          },
+          "blocked": [
+            27,
+            29,
+            31
+          ]
+        },
+        "back": {
+          "first_x_mm": 26.30058,
+          "witness": {
+            "part": "cap",
+            "tick": 285,
+            "operation": 1
+          },
+          "blocked": [
+            27,
+            29,
+            31
+          ]
+        },
+        "flat": {
+          "first_x_mm": 26.30058,
+          "witness": {
+            "part": "cap",
+            "tick": 285,
+            "operation": 1
+          },
+          "blocked": [
+            27,
+            29,
+            31
+          ]
+        }
+      }
+    },
+    {
+      "case": "ep15.corner.7000542378",
+      "frames": 6105,
+      "sections": {
+        "centred": {
+          "first_x_mm": 26.3008,
+          "witness": {
+            "part": "cap",
+            "tick": 286,
+            "operation": 1
+          },
+          "blocked": [
+            27,
+            29,
+            31
+          ]
+        },
+        "back": {
+          "first_x_mm": 26.3008,
+          "witness": {
+            "part": "cap",
+            "tick": 286,
+            "operation": 1
+          },
+          "blocked": [
+            27,
+            29,
+            31
+          ]
+        },
+        "flat": {
+          "first_x_mm": 26.3008,
+          "witness": {
+            "part": "cap",
+            "tick": 286,
+            "operation": 1
+          },
+          "blocked": [
+            27,
+            29,
+            31
+          ]
+        }
+      }
+    },
+    {
+      "case": "pcr200.middle.7000542378",
+      "frames": 6093,
+      "sections": {
+        "centred": {
+          "first_x_mm": 28.445153,
+          "witness": {
+            "part": "socketGuide1",
+            "tick": 143,
+            "operation": 1
+          },
+          "blocked": [
+            29,
+            31
+          ]
+        },
+        "back": {
+          "first_x_mm": 28.894779,
+          "witness": {
+            "part": "cap",
+            "tick": 143,
+            "operation": 1
+          },
+          "blocked": [
+            29,
+            31
+          ]
+        },
+        "flat": {
+          "first_x_mm": 28.895128,
+          "witness": {
+            "part": "cap",
+            "tick": 122,
+            "operation": 2
+          },
+          "blocked": [
+            29,
+            31
+          ]
+        }
+      }
+    },
+    {
+      "case": "pcr200.edge.7000542378",
+      "frames": 6093,
+      "sections": {
+        "centred": {
+          "first_x_mm": 28.445158,
+          "witness": {
+            "part": "socketGuide1",
+            "tick": 143,
+            "operation": 3
+          },
+          "blocked": [
+            29,
+            31
+          ]
+        },
+        "back": {
+          "first_x_mm": 28.895094,
+          "witness": {
+            "part": "cap",
+            "tick": 143,
+            "operation": 1
+          },
+          "blocked": [
+            29,
+            31
+          ]
+        },
+        "flat": {
+          "first_x_mm": 28.895154,
+          "witness": {
+            "part": "cap",
+            "tick": 122,
+            "operation": 2
+          },
+          "blocked": [
+            29,
+            31
+          ]
+        }
+      }
+    },
+    {
+      "case": "pcr200.corner.7000542378",
+      "frames": 6093,
+      "sections": {
+        "centred": {
+          "first_x_mm": 28.444977,
+          "witness": {
+            "part": "socketGuide1",
+            "tick": 143,
+            "operation": 3
+          },
+          "blocked": [
+            29,
+            31
+          ]
+        },
+        "back": {
+          "first_x_mm": 28.894884,
+          "witness": {
+            "part": "cap",
+            "tick": 143,
+            "operation": 1
+          },
+          "blocked": [
+            29,
+            31
+          ]
+        },
+        "flat": {
+          "first_x_mm": 28.894964,
+          "witness": {
+            "part": "cap",
+            "tick": 122,
+            "operation": 4
+          },
+          "blocked": [
+            29,
+            31
+          ]
+        }
+      }
+    },
+    {
+      "case": "ep15.middle.7000542379",
+      "frames": 6106,
+      "sections": {
+        "centred": {
+          "first_x_mm": 26.300737,
+          "witness": {
+            "part": "cap",
+            "tick": 290,
+            "operation": 1
+          },
+          "blocked": [
+            27,
+            29,
+            31
+          ]
+        },
+        "back": {
+          "first_x_mm": 26.300737,
+          "witness": {
+            "part": "cap",
+            "tick": 290,
+            "operation": 1
+          },
+          "blocked": [
+            27,
+            29,
+            31
+          ]
+        },
+        "flat": {
+          "first_x_mm": 26.300737,
+          "witness": {
+            "part": "cap",
+            "tick": 290,
+            "operation": 1
+          },
+          "blocked": [
+            27,
+            29,
+            31
+          ]
+        }
+      }
+    },
+    {
+      "case": "ep15.edge.7000542379",
+      "frames": 6105,
+      "sections": {
+        "centred": {
+          "first_x_mm": 26.300482,
+          "witness": {
+            "part": "cap",
+            "tick": 289,
+            "operation": 1
+          },
+          "blocked": [
+            27,
+            29,
+            31
+          ]
+        },
+        "back": {
+          "first_x_mm": 26.300482,
+          "witness": {
+            "part": "cap",
+            "tick": 289,
+            "operation": 1
+          },
+          "blocked": [
+            27,
+            29,
+            31
+          ]
+        },
+        "flat": {
+          "first_x_mm": 26.300482,
+          "witness": {
+            "part": "cap",
+            "tick": 289,
+            "operation": 1
+          },
+          "blocked": [
+            27,
+            29,
+            31
+          ]
+        }
+      }
+    },
+    {
+      "case": "ep15.corner.7000542379",
+      "frames": 6105,
+      "sections": {
+        "centred": {
+          "first_x_mm": 26.300454,
+          "witness": {
+            "part": "cap",
+            "tick": 292,
+            "operation": 1
+          },
+          "blocked": [
+            27,
+            29,
+            31
+          ]
+        },
+        "back": {
+          "first_x_mm": 26.300454,
+          "witness": {
+            "part": "cap",
+            "tick": 289,
+            "operation": 1
+          },
+          "blocked": [
+            27,
+            29,
+            31
+          ]
+        },
+        "flat": {
+          "first_x_mm": 26.300454,
+          "witness": {
+            "part": "cap",
+            "tick": 292,
+            "operation": 1
+          },
+          "blocked": [
+            27,
+            29,
+            31
+          ]
+        }
+      }
+    },
+    {
+      "case": "pcr200.middle.7000542379",
+      "frames": 6093,
+      "sections": {
+        "centred": {
+          "first_x_mm": 28.445159,
+          "witness": {
+            "part": "socketGuide1",
+            "tick": 143,
+            "operation": 3
+          },
+          "blocked": [
+            29,
+            31
+          ]
+        },
+        "back": {
+          "first_x_mm": 28.895066,
+          "witness": {
+            "part": "cap",
+            "tick": 143,
+            "operation": 1
+          },
+          "blocked": [
+            29,
+            31
+          ]
+        },
+        "flat": {
+          "first_x_mm": 28.895131,
+          "witness": {
+            "part": "cap",
+            "tick": 122,
+            "operation": 2
+          },
+          "blocked": [
+            29,
+            31
+          ]
+        }
+      }
+    },
+    {
+      "case": "pcr200.edge.7000542379",
+      "frames": 6093,
+      "sections": {
+        "centred": {
+          "first_x_mm": 28.445163,
+          "witness": {
+            "part": "socketGuide1",
+            "tick": 143,
+            "operation": 1
+          },
+          "blocked": [
+            29,
+            31
+          ]
+        },
+        "back": {
+          "first_x_mm": 28.894258,
+          "witness": {
+            "part": "cap",
+            "tick": 143,
+            "operation": 1
+          },
+          "blocked": [
+            29,
+            31
+          ]
+        },
+        "flat": {
+          "first_x_mm": 28.895111,
+          "witness": {
+            "part": "cap",
+            "tick": 122,
+            "operation": 2
+          },
+          "blocked": [
+            29,
+            31
+          ]
+        }
+      }
+    },
+    {
+      "case": "pcr200.corner.7000542379",
+      "frames": 6094,
+      "sections": {
+        "centred": {
+          "first_x_mm": 28.445163,
+          "witness": {
+            "part": "socketGuide1",
+            "tick": 143,
+            "operation": 1
+          },
+          "blocked": [
+            29,
+            31
+          ]
+        },
+        "back": {
+          "first_x_mm": 28.89496,
+          "witness": {
+            "part": "cap",
+            "tick": 143,
+            "operation": 1
+          },
+          "blocked": [
+            29,
+            31
+          ]
+        },
+        "flat": {
+          "first_x_mm": 28.895151,
+          "witness": {
+            "part": "cap",
+            "tick": 122,
+            "operation": 4
+          },
+          "blocked": [
+            29,
+            31
+          ]
+        }
+      }
+    },
+    {
+      "case": "top.0",
+      "frames": 568,
+      "sections": {
+        "centred": {
+          "first_x_mm": null,
+          "witness": null,
+          "blocked": []
+        },
+        "back": {
+          "first_x_mm": null,
+          "witness": null,
+          "blocked": []
+        },
+        "flat": {
+          "first_x_mm": null,
+          "witness": null,
+          "blocked": []
+        }
+      }
+    },
+    {
+      "case": "top.-0.25",
+      "frames": 568,
+      "sections": {
+        "centred": {
+          "first_x_mm": null,
+          "witness": null,
+          "blocked": []
+        },
+        "back": {
+          "first_x_mm": null,
+          "witness": null,
+          "blocked": []
+        },
+        "flat": {
+          "first_x_mm": null,
+          "witness": null,
+          "blocked": []
+        }
+      }
+    },
+    {
+      "case": "top.0.25",
+      "frames": 568,
+      "sections": {
+        "centred": {
+          "first_x_mm": null,
+          "witness": null,
+          "blocked": []
+        },
+        "back": {
+          "first_x_mm": null,
+          "witness": null,
+          "blocked": []
+        },
+        "flat": {
+          "first_x_mm": null,
+          "witness": null,
+          "blocked": []
+        }
+      }
+    },
+    {
+      "case": "under.0",
+      "frames": 568,
+      "sections": {
+        "centred": {
+          "first_x_mm": null,
+          "witness": null,
+          "blocked": []
+        },
+        "back": {
+          "first_x_mm": null,
+          "witness": null,
+          "blocked": []
+        },
+        "flat": {
+          "first_x_mm": null,
+          "witness": null,
+          "blocked": []
+        }
+      }
+    },
+    {
+      "case": "under.-0.25",
+      "frames": 568,
+      "sections": {
+        "centred": {
+          "first_x_mm": null,
+          "witness": null,
+          "blocked": []
+        },
+        "back": {
+          "first_x_mm": null,
+          "witness": null,
+          "blocked": []
+        },
+        "flat": {
+          "first_x_mm": null,
+          "witness": null,
+          "blocked": []
+        }
+      }
+    },
+    {
+      "case": "under.0.25",
+      "frames": 568,
+      "sections": {
+        "centred": {
+          "first_x_mm": null,
+          "witness": null,
+          "blocked": []
+        },
+        "back": {
+          "first_x_mm": null,
+          "witness": null,
+          "blocked": []
+        },
+        "flat": {
+          "first_x_mm": null,
+          "witness": null,
+          "blocked": []
+        }
+      }
+    },
+    {
+      "case": "toe.0",
+      "frames": 500,
+      "sections": {
+        "centred": {
+          "first_x_mm": null,
+          "witness": null,
+          "blocked": []
+        },
+        "back": {
+          "first_x_mm": null,
+          "witness": null,
+          "blocked": []
+        },
+        "flat": {
+          "first_x_mm": null,
+          "witness": null,
+          "blocked": []
+        }
+      }
+    },
+    {
+      "case": "toe.-0.25",
+      "frames": 500,
+      "sections": {
+        "centred": {
+          "first_x_mm": null,
+          "witness": null,
+          "blocked": []
+        },
+        "back": {
+          "first_x_mm": null,
+          "witness": null,
+          "blocked": []
+        },
+        "flat": {
+          "first_x_mm": null,
+          "witness": null,
+          "blocked": []
+        }
+      }
+    },
+    {
+      "case": "toe.0.25",
+      "frames": 502,
+      "sections": {
+        "centred": {
+          "first_x_mm": null,
+          "witness": null,
+          "blocked": []
+        },
+        "back": {
+          "first_x_mm": null,
+          "witness": null,
+          "blocked": []
+        },
+        "flat": {
+          "first_x_mm": null,
+          "witness": null,
+          "blocked": []
+        }
+      }
+    },
+    {
+      "case": "twist.0",
+      "frames": 1008,
+      "sections": {
+        "centred": {
+          "first_x_mm": null,
+          "witness": null,
+          "blocked": []
+        },
+        "back": {
+          "first_x_mm": null,
+          "witness": null,
+          "blocked": []
+        },
+        "flat": {
+          "first_x_mm": null,
+          "witness": null,
+          "blocked": []
+        }
+      }
+    },
+    {
+      "case": "twist.-0.25",
+      "frames": 1008,
+      "sections": {
+        "centred": {
+          "first_x_mm": null,
+          "witness": null,
+          "blocked": []
+        },
+        "back": {
+          "first_x_mm": null,
+          "witness": null,
+          "blocked": []
+        },
+        "flat": {
+          "first_x_mm": null,
+          "witness": null,
+          "blocked": []
+        }
+      }
+    },
+    {
+      "case": "twist.0.25",
+      "frames": 1008,
+      "sections": {
+        "centred": {
+          "first_x_mm": null,
+          "witness": null,
+          "blocked": []
+        },
+        "back": {
+          "first_x_mm": null,
+          "witness": null,
+          "blocked": []
+        },
+        "flat": {
+          "first_x_mm": null,
+          "witness": null,
+          "blocked": []
+        }
+      }
+    },
+    {
+      "case": "ring.0",
+      "frames": 607,
+      "sections": {
+        "centred": {
+          "first_x_mm": 14.793976,
+          "witness": {
+            "part": "dummy",
+            "tick": 27,
+            "operation": 0
+          },
+          "blocked": [
+            25,
+            26,
+            27,
+            29,
+            31
+          ]
+        },
+        "back": {
+          "first_x_mm": 27.793976,
+          "witness": {
+            "part": "lip",
+            "tick": 27,
+            "operation": 0
+          },
+          "blocked": [
+            29,
+            31
+          ]
+        },
+        "flat": {
+          "first_x_mm": 27.8,
+          "witness": {
+            "part": "lip",
+            "tick": 117,
+            "operation": 0
+          },
+          "blocked": [
+            29,
+            31
+          ]
+        }
+      }
+    },
+    {
+      "case": "ring.-0.25",
+      "frames": 607,
+      "sections": {
+        "centred": {
+          "first_x_mm": 14.793976,
+          "witness": {
+            "part": "dummy",
+            "tick": 27,
+            "operation": 0
+          },
+          "blocked": [
+            25,
+            26,
+            27,
+            29,
+            31
+          ]
+        },
+        "back": {
+          "first_x_mm": 27.793976,
+          "witness": {
+            "part": "lip",
+            "tick": 27,
+            "operation": 0
+          },
+          "blocked": [
+            29,
+            31
+          ]
+        },
+        "flat": {
+          "first_x_mm": 27.8,
+          "witness": {
+            "part": "lip",
+            "tick": 97,
+            "operation": 0
+          },
+          "blocked": [
+            29,
+            31
+          ]
+        }
+      }
+    },
+    {
+      "case": "ring.0.25",
+      "frames": 607,
+      "sections": {
+        "centred": {
+          "first_x_mm": 14.793976,
+          "witness": {
+            "part": "dummy",
+            "tick": 27,
+            "operation": 0
+          },
+          "blocked": [
+            25,
+            26,
+            27,
+            29,
+            31
+          ]
+        },
+        "back": {
+          "first_x_mm": 27.793976,
+          "witness": {
+            "part": "lip",
+            "tick": 27,
+            "operation": 0
+          },
+          "blocked": [
+            29,
+            31
+          ]
+        },
+        "flat": {
+          "first_x_mm": 27.8,
+          "witness": {
+            "part": "lip",
+            "tick": 98,
+            "operation": 0
+          },
+          "blocked": [
+            29,
+            31
+          ]
+        }
+      }
+    },
+    {
+      "case": "cover.0",
+      "frames": 607,
+      "sections": {
+        "centred": {
+          "first_x_mm": 27.793976,
+          "witness": {
+            "part": "lip",
+            "tick": 27,
+            "operation": 0
+          },
+          "blocked": [
+            29,
+            31
+          ]
+        },
+        "back": {
+          "first_x_mm": 27.793976,
+          "witness": {
+            "part": "lip",
+            "tick": 27,
+            "operation": 0
+          },
+          "blocked": [
+            29,
+            31
+          ]
+        },
+        "flat": {
+          "first_x_mm": 27.8,
+          "witness": {
+            "part": "lip",
+            "tick": 90,
+            "operation": 0
+          },
+          "blocked": [
+            29,
+            31
+          ]
+        }
+      }
+    },
+    {
+      "case": "cover.-0.25",
+      "frames": 607,
+      "sections": {
+        "centred": {
+          "first_x_mm": 27.793976,
+          "witness": {
+            "part": "lip",
+            "tick": 27,
+            "operation": 0
+          },
+          "blocked": [
+            29,
+            31
+          ]
+        },
+        "back": {
+          "first_x_mm": 27.793976,
+          "witness": {
+            "part": "lip",
+            "tick": 27,
+            "operation": 0
+          },
+          "blocked": [
+            29,
+            31
+          ]
+        },
+        "flat": {
+          "first_x_mm": 27.8,
+          "witness": {
+            "part": "lip",
+            "tick": 90,
+            "operation": 0
+          },
+          "blocked": [
+            29,
+            31
+          ]
+        }
+      }
+    },
+    {
+      "case": "cover.0.25",
+      "frames": 607,
+      "sections": {
+        "centred": {
+          "first_x_mm": 27.793976,
+          "witness": {
+            "part": "lip",
+            "tick": 27,
+            "operation": 0
+          },
+          "blocked": [
+            29,
+            31
+          ]
+        },
+        "back": {
+          "first_x_mm": 27.793976,
+          "witness": {
+            "part": "lip",
+            "tick": 27,
+            "operation": 0
+          },
+          "blocked": [
+            29,
+            31
+          ]
+        },
+        "flat": {
+          "first_x_mm": 27.8,
+          "witness": {
+            "part": "lip",
+            "tick": 121,
+            "operation": 0
+          },
+          "blocked": [
+            29,
+            31
+          ]
+        }
+      }
+    },
+    {
+      "case": "button.0",
+      "frames": 474,
+      "sections": {
+        "centred": {
+          "first_x_mm": 28.8,
+          "witness": {
+            "part": "face0",
+            "tick": 98,
+            "operation": 0
+          },
+          "blocked": [
+            29,
+            31
+          ]
+        },
+        "back": {
+          "first_x_mm": null,
+          "witness": null,
+          "blocked": []
+        },
+        "flat": {
+          "first_x_mm": null,
+          "witness": null,
+          "blocked": []
+        }
+      }
+    },
+    {
+      "case": "button.-0.25",
+      "frames": 474,
+      "sections": {
+        "centred": {
+          "first_x_mm": 28.8,
+          "witness": {
+            "part": "face0",
+            "tick": 98,
+            "operation": 0
+          },
+          "blocked": [
+            29,
+            31
+          ]
+        },
+        "back": {
+          "first_x_mm": null,
+          "witness": null,
+          "blocked": []
+        },
+        "flat": {
+          "first_x_mm": null,
+          "witness": null,
+          "blocked": []
+        }
+      }
+    },
+    {
+      "case": "button.0.25",
+      "frames": 474,
+      "sections": {
+        "centred": {
+          "first_x_mm": 28.8,
+          "witness": {
+            "part": "face0",
+            "tick": 98,
+            "operation": 0
+          },
+          "blocked": [
+            29,
+            31
+          ]
+        },
+        "back": {
+          "first_x_mm": null,
+          "witness": null,
+          "blocked": []
+        },
+        "flat": {
+          "first_x_mm": null,
+          "witness": null,
+          "blocked": []
+        }
+      }
+    },
+    {
+      "case": "panel.0",
+      "frames": 627,
+      "sections": {
+        "centred": {
+          "first_x_mm": 16.801422,
+          "witness": {
+            "part": "face0",
+            "tick": 392,
+            "operation": 0
+          },
+          "blocked": [
+            25,
+            26,
+            27,
+            29,
+            31
+          ]
+        },
+        "back": {
+          "first_x_mm": null,
+          "witness": null,
+          "blocked": []
+        },
+        "flat": {
+          "first_x_mm": null,
+          "witness": null,
+          "blocked": []
+        }
+      }
+    },
+    {
+      "case": "panel.-0.25",
+      "frames": 627,
+      "sections": {
+        "centred": {
+          "first_x_mm": 16.801422,
+          "witness": {
+            "part": "face0",
+            "tick": 392,
+            "operation": 0
+          },
+          "blocked": [
+            25,
+            26,
+            27,
+            29,
+            31
+          ]
+        },
+        "back": {
+          "first_x_mm": null,
+          "witness": null,
+          "blocked": []
+        },
+        "flat": {
+          "first_x_mm": null,
+          "witness": null,
+          "blocked": []
+        }
+      }
+    },
+    {
+      "case": "panel.0.25",
+      "frames": 627,
+      "sections": {
+        "centred": {
+          "first_x_mm": 16.801422,
+          "witness": {
+            "part": "face0",
+            "tick": 392,
+            "operation": 0
+          },
+          "blocked": [
+            25,
+            26,
+            27,
+            29,
+            31
+          ]
+        },
+        "back": {
+          "first_x_mm": null,
+          "witness": null,
+          "blocked": []
+        },
+        "flat": {
+          "first_x_mm": null,
+          "witness": null,
+          "blocked": []
+        }
+      }
+    }
+  ]
+}

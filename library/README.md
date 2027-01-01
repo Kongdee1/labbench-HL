@@ -1,6 +1,24 @@
 # 零件与器械库 · 暂用规格和待核冲突
 
+**[机器实验室器件库：核对结果与新增件](MACHINE-LAB.md)** · [lab-v1 零件 16 项](parts/lab-v1.json) · [lab-v1 器械 7 项](instruments/lab-v1.json) · [43 项仿真数值及其来源](parts/lab-v1-sim.json) · [人读清单](parts/lab-v1.csv) · [改造件标注规则](MACHINE-LAB.md#mark)
+
 截至 2026-12-31，首版收录 18 项零件与耗材、18 项器械与结构参考。**36 项均为暂用，未确认采购型号、接口或装配方案。** 这里统一编号、单位、来源和模型入口。实际采用哪一件，要和具体安装结构一起确认。
+
+[PCR01 v5 暂用装配](assemblies/pcr-v5.json)记录 H05 背筋与 H04 圆头的材料假设、五项尺寸偏差和反馈时钟。[36 项零件](parts/pcr-v5.csv) · [碰撞体编号](models/pcr-v5/mapping.csv) · [9 个概念实体](../experiments/pcr/v5/README.md#cad) · [冲突与待核](review-pcr-v5.json)
+
+[PCR01 v4 暂用装配](assemblies/pcr-v4.json)另列[本工位的 36 项标准件、外购件、自定义件、替身和工装](parts/pcr-v4.csv)。H04 和 H05 为互斥方案。[碰撞体编号](models/pcr-v4/mapping.csv) · [9 个概念实体](../experiments/pcr/v4/README.md#cad) · [四项冲突和三项待核](review-pcr-v4.json)
+
+[PCR01 v3 暂用夹爪与满架](assemblies/pcr-v3.json)登记联动双指、固定凸起、两类架和留轨管套。[四项冲突和两项待核](review-pcr-v3.json) · [截面与载荷复核](../experiments/pcr/v3/README.md#rib)
+
+[PCR01 v2 空管装配](assemblies/pcr-v2.json)单独登记窄指夹具、管体定位肩和翻盖机构。[四项冲突与两项待核](review-pcr-v2.json)说明适用范围。[单管接触检查](../experiments/pcr/v2/README.md#motion)未确认任何采购规格。
+
+[PCR01 暂用套件](assemblies/pcr-v1.json)列出七份试剂、两种管、两档枪头和预制胶套件。[七项复核](review-pcr-v1.json)标出夹指开口、校准范围、机位复用及待验证结构。[教学实验工单](../experiments/pcr/v1/README.md#stock)
+
+[MO4 暂用装配](assemblies/mobile-v4.json)记录三车、四个站口和双座位置。[七项冲突与待核事项](review-mobile-v4.json)包括梁高、开口、负向横移、窄间距、偏载、撤离和导向搭接。参见[整室静态极限检查](../experiments/mobile_order/v4/index.html#survey)。
+
+自组龙门可查[四根模组和配件询价表](assemblies/diy-v1.md)、[布置 B](../experiments/p0/diy/layout.step)和[公开仿真结果](../experiments/p0/diy/README.md)。
+
+新开发优先查 [bench-v1 共用部件和适用工位](assemblies/bench-v1.md)。[换件复测](../experiments/standard_parts/v1/README.md)保留原时限和失败记录。
 
 [STD-01 部件与耗材统一](standards/README.md) · [19 项复核队列](standards/review.csv) · [首台装配表](assemblies/dry-v0.csv) · [使用方法](#use) · [分类](#items) · [冲突](#review) · [来源](#sources) · [五层原型](../experiments/multilevel/v1/README.md)
 
@@ -34,6 +52,10 @@
 <a id="review"></a>
 
 ## 哪些差异会改变设计？
+
+[单臂工作岛 v2](../experiments/multilevel/island_v2/README.md#fit)沿用原瓶库，单件底座、双托钩、供液塔和升降驱动另存为[暂用装配](assemblies/island-b-v2.json)。[复核表 B2-01 至 B2-08](review-island-b-v2.json)记录旧塔侵入、原指形不匹配和整件超秤量程三项冲突。最小立杆侧隙约 1.218 mm，仍需扣除公差和变形。未新增确认型号。
+
+[方案 B 单臂工作岛 v1](../experiments/multilevel/island_v1/README.md#fit)在 2027-01-01 追加[暂用装配](assemblies/island-b-v1.json)和[复核表 B01–B09](review-island-b-v1.json)。三种瓶沿用原库。新臂、夹具、双匣和接收滑座按概念件管理，未并入首版型号计数。优先核对低摩擦失抓、螺纹与夹指重叠、供液塔间隙和称量范围。
 
 [三车 v3 参数](contact-v3.json)和[改版记录](review-v3.json)对应 S15–S19。三维回放与求解器共享[装配几何](../experiments/multilevel/v3/assembly.json)。原位取放通过 15/15，侧推时仍有内衬和侧板接触。详见[v3 报告](../experiments/multilevel/v3/README.md#fit)。原库未改，五项继续待核。
 

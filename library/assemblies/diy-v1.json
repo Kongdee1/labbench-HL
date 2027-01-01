@@ -1,0 +1,11 @@
+{
+  "name":"diy-v1","simulation_only":true,"tooling":"bench-v1.json",
+  "axes":[
+    {"id":"X","sku":"KK8620P940A1F0","qty":1,"lead_mm":20,"body_mm":1040,"stroke_mm":794,"catalog_mm_s":1220,"axis_kg":11.6},
+    {"id":"Y","sku":"KK8620P740A1F0","qty":2,"lead_mm":20,"body_mm":840,"stroke_mm":594,"catalog_mm_s":1480,"axis_kg":10.4},
+    {"id":"Z","sku":"KK6010P400A1F0","qty":1,"lead_mm":10,"body_mm":470,"stroke_mm":300,"catalog_mm_s":1100,"axis_kg":3.0}
+  ],
+  "usable_mm":[700,500,240],"free_mm_s":[200,200,120],"loaded_mm_s":[150,150,48],"seat_mm_s":12,
+  "design_decel_mm_s2":[1800,1800,1000],"latency_ms":40,"reserve_mm":10,
+  "motor_rpm":3000,"max_skew_mm":0.2,"frame_mm":[1200,1000,800],"rail_spacing_mm":880
+}

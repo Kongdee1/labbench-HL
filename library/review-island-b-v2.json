@@ -1,0 +1,14 @@
+{
+  "assembly": "assemblies/island-b-v2.json",
+  "status": "provisional",
+  "review": [
+    {"id":"B2-01","type":"已改待核","name":"从夹颈改为两侧承托","detail":"底座与瓶体各自自由运动。原台架的两次 500 mL 低摩擦失抓已通过复测。托钩接触系数下调到 0.15，瓶与内衬之间仍为 0.58。表面硬度、载荷寿命及失电保持均未实测。","source":"../experiments/multilevel/island_v2/grip.json"},
+    {"id":"B2-02","type":"冲突","name":"旧塔侵入新底座","detail":"套用旧塔时，500 mL 内衬与塔身的几何重叠最深约 2.57 mm。新塔后移 36 mm，出口抬高 21 mm。回放帧中底座对新塔的净空下界约 33.43 mm。另将塔身单独换回旧位置重跑 500 mL、I04 低摩擦用例，在 27.412 s 检出内衬接触。背部占位和管路需复核。","source":"../experiments/multilevel/island_v2/sweep.json"},
+    {"id":"B2-03","type":"已改待核","name":"托钩立杆与支撑边接近","detail":"初版半开度 64.8 mm，立杆最小侧隙约 0.018 mm。改为 66 mm 后最小侧隙约 1.218 mm，最小承托搭接约 10.218 mm。均未扣装配公差或变形。","source":"../experiments/multilevel/island_v2/guide-study.json"},
+    {"id":"B2-04","type":"冲突","name":"现有夹爪不能按原指形套用","detail":"两根立杆内侧间距为 132–176 mm，掌宽 204 mm。旧 WSG 外形和指端不匹配。新指长、偏载力矩、安装转接、极限开度和干涉须一起核对，不能只比较驱动行程。","source":"instruments/v1.json"},
+    {"id":"B2-05","type":"冲突","name":"整件质量超过候选秤量程","detail":"底座暂取 180 g。按补水后上界，三种整件分别为 378、588、858 g，均超过 220 g 候选秤量程。未建称量反馈。18 N 是每侧横向驱动上限，不代表托钩竖向额定承载。","source":"instruments/v1.json"},
+    {"id":"B2-06","type":"待核","name":"升降轴速度反馈影响接触","detail":"轻瓶在初始驱动下曾瞬时失托。保留分段升降，将速度反馈系数从 760 调到 350 N·s/m 后复测通过。升降指令 350 mm/s 曾出现约 350.08 mm/s 的跟踪峰值，指令改为 349 mm/s 后整组峰值约 349.09 mm/s。模型含臂体重力补偿，实机负载、制动、减速器惯量与柔顺性待核。","source":"../experiments/multilevel/island_v2/slow-lift.json"},
+    {"id":"B2-07","type":"待核","name":"储存内衬与相邻库存","detail":"目标瓶已预装按瓶径选配的底座，四块内衬为一体化几何。500 mL 规格的侧衬与腹板重合处按一体材料处理。其他瓶固定在抽屉上，未验证全匣自由瓶倾倒、装配或换衬。","source":"assemblies/island-b-v2.json"},
+    {"id":"B2-08","type":"待核","name":"设备和交接仍为模拟","detail":"三车旧头用于取出，不能直接复用为 8 mL 固定加入。水量和回执按命令时序计算，未验证流体、清洁、外设延时或真实互锁。挡块测试在首次接触截断，未测制动距离。","source":"../experiments/multilevel/island_v2/checks.json"}
+  ]
+}

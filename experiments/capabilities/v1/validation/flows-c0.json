@@ -1,0 +1,273 @@
+{
+  "start": 309038763,
+  "name": "c0",
+  "sha256": "bbc27687df0642d9d70183515e5e58c7c138a83af2ed76d48da593df233a5323",
+  "results": {
+    "volume/normal": {
+      "count": 64,
+      "expected": "",
+      "completed": 34,
+      "stops": {
+        "VOL07": 30
+      },
+      "matched": 34,
+      "all": {
+        "n": 64,
+        "bias_ul": -1.9739359778091985,
+        "median_abs_ul": 1.9131316652165111,
+        "p95_abs_ul": 3.4953933664072565,
+        "sd_ul": 0.9152846008213176,
+        "mean_residual_ul": 1.9733664116928755,
+        "accepted": 34
+      },
+      "by_target": {
+        "150": {
+          "n": 21,
+          "bias_ul": -2.1575367574608375,
+          "median_abs_ul": 2.1174771460356396,
+          "p95_abs_ul": 3.499627092885163,
+          "sd_ul": 0.933124597810306,
+          "mean_residual_ul": 2.150167569086281,
+          "accepted": 10
+        },
+        "200": {
+          "n": 19,
+          "bias_ul": -2.236491634976859,
+          "median_abs_ul": 2.365428461457583,
+          "p95_abs_ul": 3.553352698158875,
+          "sd_ul": 0.9729215177799518,
+          "mean_residual_ul": 2.239115428629576,
+          "accepted": 7
+        },
+        "350": {
+          "n": 12,
+          "bias_ul": -1.4009477536327022,
+          "median_abs_ul": 1.2904309806816059,
+          "p95_abs_ul": 2.658132646559068,
+          "sd_ul": 0.5947051167718497,
+          "mean_residual_ul": 1.400282127527128,
+          "accepted": 11
+        },
+        "420": {
+          "n": 12,
+          "bias_ul": -1.8099097137465303,
+          "median_abs_ul": 1.8989275058328587,
+          "p95_abs_ul": 2.8371932885920614,
+          "sd_ul": 0.8609964024159887,
+          "mean_residual_ul": 1.8162793936037205,
+          "accepted": 6
+        }
+      }
+    },
+    "volume/drift": {
+      "count": 64,
+      "expected": "CAL02",
+      "completed": 0,
+      "stops": {
+        "CAL02": 64
+      },
+      "matched": 64
+    },
+    "volume/expired": {
+      "count": 64,
+      "expected": "VOL02",
+      "completed": 0,
+      "stops": {
+        "VOL02": 64
+      },
+      "matched": 64
+    },
+    "volume/block": {
+      "count": 64,
+      "expected": "VOL04",
+      "completed": 0,
+      "stops": {
+        "VOL04": 64
+      },
+      "matched": 64
+    },
+    "volume/leak": {
+      "count": 64,
+      "expected": "VOL05",
+      "completed": 0,
+      "stops": {
+        "VOL05": 64
+      },
+      "matched": 64
+    },
+    "volume/missing-tip": {
+      "count": 64,
+      "expected": "TIP04",
+      "completed": 0,
+      "stops": {
+        "TIP04": 64
+      },
+      "matched": 64
+    },
+    "volume/misroute": {
+      "count": 64,
+      "expected": "VOL07",
+      "completed": 0,
+      "stops": {
+        "VOL07": 64
+      },
+      "matched": 64
+    },
+    "volume/retained": {
+      "count": 64,
+      "expected": "VOL07",
+      "completed": 0,
+      "stops": {
+        "VOL07": 64
+      },
+      "matched": 64
+    },
+    "volume/shift": {
+      "count": 64,
+      "expected": null,
+      "completed": 14,
+      "stops": {
+        "VOL07": 50
+      },
+      "all": {
+        "n": 64,
+        "bias_ul": -3.947302389502073,
+        "median_abs_ul": 3.8171612971131594,
+        "p95_abs_ul": 6.991429658791532,
+        "sd_ul": 1.8290955645107143,
+        "mean_residual_ul": 3.946732823385751,
+        "accepted": 14
+      },
+      "by_target": {
+        "150": {
+          "n": 21,
+          "bias_ul": -4.307704326547121,
+          "median_abs_ul": 4.207281463152896,
+          "p95_abs_ul": 6.991429658791532,
+          "sd_ul": 1.8645940902042561,
+          "mean_residual_ul": 4.300335138172562,
+          "accepted": 3
+        },
+        "200": {
+          "n": 19,
+          "bias_ul": -4.47560706360643,
+          "median_abs_ul": 4.727576442322487,
+          "p95_abs_ul": 7.113907837241925,
+          "sd_ul": 1.946330889590531,
+          "mean_residual_ul": 4.478230857259152,
+          "accepted": 4
+        },
+        "350": {
+          "n": 12,
+          "bias_ul": -2.8012298811598364,
+          "median_abs_ul": 2.5799236703637405,
+          "p95_abs_ul": 5.3042226988647485,
+          "sd_ul": 1.1808164203969023,
+          "mean_residual_ul": 2.800564255054256,
+          "accepted": 3
+        },
+        "420": {
+          "n": 12,
+          "bias_ul": -3.6261891073502426,
+          "median_abs_ul": 3.797649088140929,
+          "p95_abs_ul": 5.6951378013160365,
+          "sd_ul": 1.7237081950711042,
+          "mean_residual_ul": 3.632558787207441,
+          "accepted": 4
+        }
+      }
+    },
+    "order/normal": {
+      "count": 64,
+      "expected": "",
+      "completed": 7,
+      "stops": {
+        "NAV02": 57
+      },
+      "matched": 7
+    },
+    "order/retry": {
+      "count": 64,
+      "expected": "",
+      "completed": 7,
+      "stops": {
+        "NAV02": 57
+      },
+      "matched": 7
+    },
+    "order/jam": {
+      "count": 64,
+      "expected": "OPEN02",
+      "completed": 0,
+      "stops": {
+        "NAV02": 57,
+        "OPEN02": 7
+      },
+      "matched": 7
+    },
+    "order/slip": {
+      "count": 64,
+      "expected": "PICK02",
+      "completed": 0,
+      "stops": {
+        "NAV02": 57,
+        "PICK02": 7
+      },
+      "matched": 7
+    },
+    "order/locked": {
+      "count": 64,
+      "expected": "DEV03",
+      "completed": 0,
+      "stops": {
+        "NAV02": 57,
+        "DEV03": 7
+      },
+      "matched": 7
+    },
+    "order/offline": {
+      "count": 64,
+      "expected": "LOG03",
+      "completed": 0,
+      "stops": {
+        "NAV02": 57,
+        "LOG03": 7
+      },
+      "matched": 7
+    },
+    "order/slow": {
+      "count": 64,
+      "expected": null,
+      "completed": 0,
+      "stops": {
+        "NAV02": 57,
+        "DEV03": 7
+      }
+    },
+    "mass/normal": {
+      "count": 64,
+      "expected": "",
+      "completed": 64,
+      "stops": {},
+      "matched": 64
+    },
+    "mass/short": {
+      "count": 64,
+      "expected": "MASS05",
+      "completed": 0,
+      "stops": {
+        "MASS05": 64
+      },
+      "matched": 64
+    },
+    "mass/bias": {
+      "count": 64,
+      "expected": "MASS03",
+      "completed": 0,
+      "stops": {
+        "MASS03": 64
+      },
+      "matched": 64
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "poses": [
+    {
+      "pitch_mm": 1700,
+      "envelope_mm": 466.0,
+      "arms_mm": 535.0,
+      "pair": [
+        "hand",
+        "hand"
+      ],
+      "rail_mm": 520.0,
+      "admissible": true
+    },
+    {
+      "pitch_mm": 1400,
+      "envelope_mm": 166.0,
+      "arms_mm": 235.0,
+      "pair": [
+        "hand",
+        "hand"
+      ],
+      "rail_mm": 220.0,
+      "admissible": true
+    },
+    {
+      "pitch_mm": 1300,
+      "envelope_mm": 66.0,
+      "arms_mm": 135.0,
+      "pair": [
+        "hand",
+        "hand"
+      ],
+      "rail_mm": 120.0,
+      "admissible": false
+    },
+    {
+      "pitch_mm": 1250,
+      "envelope_mm": 16.0,
+      "arms_mm": 85.0,
+      "pair": [
+        "hand",
+        "hand"
+      ],
+      "rail_mm": 70.0,
+      "admissible": false
+    },
+    {
+      "pitch_mm": 1200,
+      "envelope_mm": -34.0,
+      "arms_mm": 35.0,
+      "pair": [
+        "hand",
+        "hand"
+      ],
+      "rail_mm": 20.0,
+      "admissible": false
+    },
+    {
+      "pitch_mm": 1100,
+      "envelope_mm": -134.0,
+      "arms_mm": -24.0,
+      "pair": [
+        "wrist",
+        "wrist"
+      ],
+      "rail_mm": -76.0,
+      "admissible": false
+    },
+    {
+      "pitch_mm": 1050,
+      "envelope_mm": -184.0,
+      "arms_mm": -51.0,
+      "pair": [
+        "boom",
+        "boom"
+      ],
+      "rail_mm": -76.0,
+      "admissible": false
+    },
+    {
+      "pitch_mm": 1000,
+      "envelope_mm": -234.0,
+      "arms_mm": -31.0,
+      "pair": [
+        "boom",
+        "boom"
+      ],
+      "rail_mm": -76.0,
+      "admissible": false
+    }
+  ],
+  "old_rail_mm": -7.0,
+  "rail_mm": 24.0,
+  "mast_mm": -100.0,
+  "box_long_mm": 127.76,
+  "stroke_mm": 110,
+  "model_open_mm": 104,
+  "boss_mm": 52,
+  "reach_mm": 700.0,
+  "unreachable_mm": 750,
+  "pad_mm": 635.0,
+  "x_limit_mm": 5220.0
+}

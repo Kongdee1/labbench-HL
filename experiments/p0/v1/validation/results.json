@@ -1,0 +1,691 @@
+{
+  "rows": "73fc5aa704fc2108dc7e8ddcdfd499726f4480dd09a876a7965e67fb59609233",
+  "sample": "e4aa9091601faf8f997ee7862a7a2be10d51d4e3f7d94f281292eba921efb027",
+  "gates": {
+    "issue_return": true,
+    "dock": false,
+    "handling": false,
+    "chain": false,
+    "overall": false
+  },
+  "dock_main": 310,
+  "rack_shift": 71,
+  "flips": 0,
+  "chain_by_type": {
+    "ep15": 5,
+    "ep20": 5,
+    "c15": 5,
+    "c50": 5,
+    "p384": 5,
+    "p96": 3
+  },
+  "groups": {
+    "wire": {
+      "n": 112,
+      "ok": 112,
+      "violations": 0,
+      "wilson95": [
+        0.9668,
+        1.0
+      ]
+    },
+    "box/nominal": {
+      "n": 30,
+      "ok": 30,
+      "violations": 0,
+      "wilson95": [
+        0.8865,
+        1.0
+      ]
+    },
+    "box/vision": {
+      "n": 30,
+      "ok": 30,
+      "violations": 0,
+      "wilson95": [
+        0.8865,
+        1.0
+      ]
+    },
+    "box/mechanical": {
+      "n": 30,
+      "ok": 30,
+      "violations": 0,
+      "wilson95": [
+        0.8865,
+        1.0
+      ]
+    },
+    "box/occupied": {
+      "n": 30,
+      "ok": 30,
+      "violations": 0,
+      "wilson95": [
+        0.8865,
+        1.0
+      ]
+    },
+    "box/wrong": {
+      "n": 12,
+      "ok": 12,
+      "violations": 0,
+      "wilson95": [
+        0.7575,
+        1.0
+      ]
+    },
+    "box/bystander": {
+      "n": 12,
+      "ok": 12,
+      "violations": 0,
+      "wilson95": [
+        0.7575,
+        1.0
+      ]
+    },
+    "pin/reference": {
+      "n": 64,
+      "ok": 64,
+      "violations": 0,
+      "wilson95": [
+        0.9434,
+        1.0
+      ],
+      "mean_s": 15.138
+    },
+    "pin/angle": {
+      "n": 64,
+      "ok": 59,
+      "violations": 0,
+      "wilson95": [
+        0.8298,
+        0.9662
+      ],
+      "mean_s": 16.494
+    },
+    "pin/fit": {
+      "n": 64,
+      "ok": 63,
+      "violations": 0,
+      "wilson95": [
+        0.9167,
+        0.9972
+      ],
+      "mean_s": 15.501
+    },
+    "pin/sensor": {
+      "n": 64,
+      "ok": 63,
+      "violations": 0,
+      "wilson95": [
+        0.9167,
+        0.9972
+      ],
+      "mean_s": 15.002
+    },
+    "pin/combined": {
+      "n": 64,
+      "ok": 61,
+      "violations": 0,
+      "wilson95": [
+        0.871,
+        0.9839
+      ],
+      "mean_s": 17.12
+    },
+    "pin/square": {
+      "n": 64,
+      "ok": 55,
+      "violations": 0,
+      "wilson95": [
+        0.7538,
+        0.9242
+      ],
+      "mean_s": 16.608
+    },
+    "pin/stress": {
+      "n": 64,
+      "ok": 47,
+      "violations": 0,
+      "wilson95": [
+        0.6152,
+        0.827
+      ],
+      "mean_s": 18.349
+    },
+    "control/combined": {
+      "n": 64,
+      "ok": 53,
+      "violations": 0,
+      "wilson95": [
+        0.7179,
+        0.9012
+      ],
+      "mean_s": 20.163
+    },
+    "rack/nominal": {
+      "n": 6,
+      "ok": 6,
+      "violations": 0,
+      "wilson95": [
+        0.6097,
+        1.0
+      ]
+    },
+    "rack/ep15": {
+      "n": 12,
+      "ok": 12,
+      "violations": 0,
+      "wilson95": [
+        0.7575,
+        1.0
+      ]
+    },
+    "rack/ep20": {
+      "n": 12,
+      "ok": 12,
+      "violations": 0,
+      "wilson95": [
+        0.7575,
+        1.0
+      ]
+    },
+    "rack/c15": {
+      "n": 12,
+      "ok": 12,
+      "violations": 0,
+      "wilson95": [
+        0.7575,
+        1.0
+      ]
+    },
+    "rack/c50": {
+      "n": 12,
+      "ok": 12,
+      "violations": 0,
+      "wilson95": [
+        0.7575,
+        1.0
+      ]
+    },
+    "rack/p96": {
+      "n": 12,
+      "ok": 11,
+      "violations": 1,
+      "wilson95": [
+        0.6461,
+        0.9851
+      ]
+    },
+    "rack/p384": {
+      "n": 12,
+      "ok": 12,
+      "violations": 0,
+      "wilson95": [
+        0.7575,
+        1.0
+      ]
+    },
+    "fine": {
+      "n": 12,
+      "ok": 12,
+      "violations": 0,
+      "wilson95": [
+        0.7575,
+        1.0
+      ]
+    },
+    "chain": {
+      "n": 30,
+      "ok": 28,
+      "violations": 1,
+      "wilson95": [
+        0.7868,
+        0.9815
+      ]
+    },
+    "blocked": {
+      "n": 23,
+      "ok": 19,
+      "violations": 0,
+      "wilson95": [
+        0.6286,
+        0.9302
+      ]
+    }
+  },
+  "failures": [
+    {
+      "key": "pin/angle",
+      "seed": 1388131909454,
+      "name": "pin",
+      "group": "angle",
+      "reason": "incomplete",
+      "unsafe": false
+    },
+    {
+      "key": "pin/angle",
+      "seed": 1105550184783,
+      "name": "pin",
+      "group": "angle",
+      "reason": "incomplete",
+      "unsafe": false
+    },
+    {
+      "key": "pin/angle",
+      "seed": 1788522364993,
+      "name": "pin",
+      "group": "angle",
+      "reason": "incomplete",
+      "unsafe": false
+    },
+    {
+      "key": "pin/angle",
+      "seed": 1817948775152,
+      "name": "pin",
+      "group": "angle",
+      "reason": "incomplete",
+      "unsafe": false
+    },
+    {
+      "key": "pin/angle",
+      "seed": 1376256409364,
+      "name": "pin",
+      "group": "angle",
+      "reason": "incomplete",
+      "unsafe": false
+    },
+    {
+      "key": "pin/fit",
+      "seed": 1817948775152,
+      "name": "pin",
+      "group": "fit",
+      "reason": "incomplete",
+      "unsafe": false
+    },
+    {
+      "key": "pin/sensor",
+      "seed": 1827211237790,
+      "name": "pin",
+      "group": "sensor",
+      "reason": "incomplete",
+      "unsafe": false
+    },
+    {
+      "key": "pin/combined",
+      "seed": 1388131909454,
+      "name": "pin",
+      "group": "combined",
+      "reason": "incomplete",
+      "unsafe": false
+    },
+    {
+      "key": "pin/combined",
+      "seed": 1806414240301,
+      "name": "pin",
+      "group": "combined",
+      "reason": "incomplete",
+      "unsafe": false
+    },
+    {
+      "key": "pin/combined",
+      "seed": 1376256409364,
+      "name": "pin",
+      "group": "combined",
+      "reason": "incomplete",
+      "unsafe": false
+    },
+    {
+      "key": "pin/square",
+      "seed": 1388131909454,
+      "name": "pin",
+      "group": "square",
+      "reason": "incomplete",
+      "unsafe": false
+    },
+    {
+      "key": "pin/square",
+      "seed": 1105550184783,
+      "name": "pin",
+      "group": "square",
+      "reason": "incomplete",
+      "unsafe": false
+    },
+    {
+      "key": "pin/square",
+      "seed": 2028412067885,
+      "name": "pin",
+      "group": "square",
+      "reason": "incomplete",
+      "unsafe": false
+    },
+    {
+      "key": "pin/square",
+      "seed": 2042604418088,
+      "name": "pin",
+      "group": "square",
+      "reason": "incomplete",
+      "unsafe": false
+    },
+    {
+      "key": "pin/square",
+      "seed": 1806414240301,
+      "name": "pin",
+      "group": "square",
+      "reason": "incomplete",
+      "unsafe": false
+    },
+    {
+      "key": "pin/square",
+      "seed": 1915505060764,
+      "name": "pin",
+      "group": "square",
+      "reason": "incomplete",
+      "unsafe": false
+    },
+    {
+      "key": "pin/square",
+      "seed": 1376256409364,
+      "name": "pin",
+      "group": "square",
+      "reason": "incomplete",
+      "unsafe": false
+    },
+    {
+      "key": "pin/square",
+      "seed": 1839631562181,
+      "name": "pin",
+      "group": "square",
+      "reason": "incomplete",
+      "unsafe": false
+    },
+    {
+      "key": "pin/square",
+      "seed": 2132070430139,
+      "name": "pin",
+      "group": "square",
+      "reason": "incomplete",
+      "unsafe": false
+    },
+    {
+      "key": "pin/stress",
+      "seed": 1995656624923,
+      "name": "pin",
+      "group": "stress",
+      "reason": "incomplete",
+      "unsafe": false
+    },
+    {
+      "key": "pin/stress",
+      "seed": 1388131909454,
+      "name": "pin",
+      "group": "stress",
+      "reason": "incomplete",
+      "unsafe": false
+    },
+    {
+      "key": "pin/stress",
+      "seed": 1105550184783,
+      "name": "pin",
+      "group": "stress",
+      "reason": "incomplete",
+      "unsafe": false
+    },
+    {
+      "key": "pin/stress",
+      "seed": 1776535014757,
+      "name": "pin",
+      "group": "stress",
+      "reason": "incomplete",
+      "unsafe": false
+    },
+    {
+      "key": "pin/stress",
+      "seed": 1594012451220,
+      "name": "pin",
+      "group": "stress",
+      "reason": "incomplete",
+      "unsafe": false
+    },
+    {
+      "key": "pin/stress",
+      "seed": 2079356590185,
+      "name": "pin",
+      "group": "stress",
+      "reason": "incomplete",
+      "unsafe": false
+    },
+    {
+      "key": "pin/stress",
+      "seed": 2042604418088,
+      "name": "pin",
+      "group": "stress",
+      "reason": "incomplete",
+      "unsafe": false
+    },
+    {
+      "key": "pin/stress",
+      "seed": 2108803741639,
+      "name": "pin",
+      "group": "stress",
+      "reason": "incomplete",
+      "unsafe": false
+    },
+    {
+      "key": "pin/stress",
+      "seed": 1788522364993,
+      "name": "pin",
+      "group": "stress",
+      "reason": "incomplete",
+      "unsafe": false
+    },
+    {
+      "key": "pin/stress",
+      "seed": 1806414240301,
+      "name": "pin",
+      "group": "stress",
+      "reason": "incomplete",
+      "unsafe": false
+    },
+    {
+      "key": "pin/stress",
+      "seed": 1337937928550,
+      "name": "pin",
+      "group": "stress",
+      "reason": "incomplete",
+      "unsafe": false
+    },
+    {
+      "key": "pin/stress",
+      "seed": 2013543828951,
+      "name": "pin",
+      "group": "stress",
+      "reason": "incomplete",
+      "unsafe": false
+    },
+    {
+      "key": "pin/stress",
+      "seed": 1915505060764,
+      "name": "pin",
+      "group": "stress",
+      "reason": "incomplete",
+      "unsafe": false
+    },
+    {
+      "key": "pin/stress",
+      "seed": 2066472668790,
+      "name": "pin",
+      "group": "stress",
+      "reason": "incomplete",
+      "unsafe": false
+    },
+    {
+      "key": "pin/stress",
+      "seed": 1921807756315,
+      "name": "pin",
+      "group": "stress",
+      "reason": "incomplete",
+      "unsafe": false
+    },
+    {
+      "key": "pin/stress",
+      "seed": 1376256409364,
+      "name": "pin",
+      "group": "stress",
+      "reason": "incomplete",
+      "unsafe": false
+    },
+    {
+      "key": "pin/stress",
+      "seed": 1909831139939,
+      "name": "pin",
+      "group": "stress",
+      "reason": "incomplete",
+      "unsafe": false
+    },
+    {
+      "key": "control/combined",
+      "seed": 1995656624923,
+      "name": "pin",
+      "group": "combined",
+      "reason": "incomplete",
+      "unsafe": false
+    },
+    {
+      "key": "control/combined",
+      "seed": 1533190448014,
+      "name": "pin",
+      "group": "combined",
+      "reason": "incomplete",
+      "unsafe": false
+    },
+    {
+      "key": "control/combined",
+      "seed": 2146552266759,
+      "name": "pin",
+      "group": "combined",
+      "reason": "incomplete",
+      "unsafe": false
+    },
+    {
+      "key": "control/combined",
+      "seed": 1903907139176,
+      "name": "pin",
+      "group": "combined",
+      "reason": "incomplete",
+      "unsafe": false
+    },
+    {
+      "key": "control/combined",
+      "seed": 1827211237790,
+      "name": "pin",
+      "group": "combined",
+      "reason": "incomplete",
+      "unsafe": false
+    },
+    {
+      "key": "control/combined",
+      "seed": 1553101926553,
+      "name": "pin",
+      "group": "combined",
+      "reason": "incomplete",
+      "unsafe": false
+    },
+    {
+      "key": "control/combined",
+      "seed": 1337589839230,
+      "name": "pin",
+      "group": "combined",
+      "reason": "incomplete",
+      "unsafe": false
+    },
+    {
+      "key": "control/combined",
+      "seed": 1165591146974,
+      "name": "pin",
+      "group": "combined",
+      "reason": "incomplete",
+      "unsafe": false
+    },
+    {
+      "key": "control/combined",
+      "seed": 1376256409364,
+      "name": "pin",
+      "group": "combined",
+      "reason": "incomplete",
+      "unsafe": false
+    },
+    {
+      "key": "control/combined",
+      "seed": 1839631562181,
+      "name": "pin",
+      "group": "combined",
+      "reason": "incomplete",
+      "unsafe": false
+    },
+    {
+      "key": "control/combined",
+      "seed": 2132070430139,
+      "name": "pin",
+      "group": "combined",
+      "reason": "incomplete",
+      "unsafe": false
+    },
+    {
+      "key": "rack/p96",
+      "seed": 1743568306593,
+      "name": "p96",
+      "group": "shift",
+      "reason": "wrist_limit",
+      "unsafe": true
+    },
+    {
+      "key": "chain",
+      "seed": 2130229048750,
+      "name": "p96",
+      "group": "delayed",
+      "reason": "dock",
+      "unsafe": false
+    },
+    {
+      "key": "chain",
+      "seed": 1180541386775,
+      "name": "p96",
+      "group": "out_of_order",
+      "reason": "issue",
+      "unsafe": true
+    },
+    {
+      "key": "blocked",
+      "seed": 1288674417304,
+      "name": "ep15",
+      "group": "slot_full",
+      "reason": "dock",
+      "unsafe": false
+    },
+    {
+      "key": "blocked",
+      "seed": 1178269316601,
+      "name": "ep20",
+      "group": "missing_mark",
+      "reason": "dock",
+      "unsafe": false
+    },
+    {
+      "key": "blocked",
+      "seed": 1353774422930,
+      "name": "p384",
+      "group": "missing_result",
+      "reason": "dock",
+      "unsafe": false
+    },
+    {
+      "key": "blocked",
+      "seed": 1565784183819,
+      "name": "ep15",
+      "group": "wrong_result",
+      "reason": "dock",
+      "unsafe": false
+    }
+  ]
+}

@@ -1,0 +1,293 @@
+article {
+  max-width: 1180px;
+}
+h1 {
+  margin: 8px 0;
+}
+header p {
+  max-width: 50em;
+}
+.bar,
+.group,
+#units,
+.hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 9px;
+  font-size: 15px;
+}
+.bar {
+  margin-bottom: 12px;
+}
+.group {
+  justify-content: flex-start;
+}
+.bar > *,
+select {
+  max-width: 100%;
+}
+#views {
+  gap: 4px;
+}
+#play,
+#views [aria-pressed='true'] {
+  color: var(--paper);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+#world {
+  position: relative;
+  height: clamp(410px, 53vh, 720px);
+  isolation: isolate;
+  background: #dde4ec;
+  overflow: hidden;
+  border-block: 1px solid var(--line);
+}
+#stage,
+#stage canvas {
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  display: block;
+}
+#stage:active,
+#stage canvas:active {
+  cursor: grabbing;
+}
+.hud,
+#event {
+  position: absolute;
+  pointer-events: none;
+  left: 12px;
+  font-size: 14px;
+}
+.hud {
+  top: 12px;
+  right: 12px;
+}
+.hud span,
+#event {
+  display: block;
+  background: #f5f6f9eb;
+  backdrop-filter: blur(6px);
+  padding: 5px 11px;
+  border-radius: 3px;
+}
+#event {
+  bottom: 10px;
+  max-width: calc(100% - 24px);
+}
+#clear {
+  font-weight: 500;
+}
+.scrub {
+  margin: 12px 0;
+}
+#seek {
+  flex: 1;
+  min-width: 40px;
+  padding: 0;
+}
+#units {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+#units button {
+  position: relative;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  padding: 7px 8px 7px 14px;
+  flex-wrap: wrap;
+  border-color: transparent;
+  border-top: 2px solid var(--unit);
+  border-radius: 0;
+}
+#units button:nth-child(1) {
+  --unit: #136f79;
+}
+#units button:nth-child(2) {
+  --unit: #a6473b;
+}
+#units button:nth-child(3) {
+  --unit: #465979;
+}
+#units [aria-pressed='true'] {
+  background: #e7ebf0;
+}
+#units [aria-pressed='true']::before {
+  content: '';
+  display: block;
+  position: absolute;
+  left: 3px;
+  top: 16px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--unit);
+}
+#units span {
+  font-size: 14px;
+  margin-left: 8px;
+  color: var(--soft);
+}
+.sub {
+  margin: 12px 0;
+  font-size: 14px;
+}
+#boxes {
+  vertical-align: middle;
+}
+#timeline {
+  padding: 13px 0;
+  border-block: 1px solid var(--line);
+}
+.track {
+  display: grid;
+  grid-template-columns: 78px 1fr 102px;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+.track + .track {
+  margin-top: 10px;
+}
+.track > div {
+  background: #e6e9ef;
+  position: relative;
+  height: 22px;
+}
+.track i {
+  display: block;
+  position: absolute;
+  height: 100%;
+  background: #b8c6d1;
+}
+.track i.running {
+  background: #326875;
+}
+.track i.held {
+  background: repeating-linear-gradient(-45deg, #a6473b 0px, #a6473b 4px, #c37b70 4px, #c37b70 7px);
+}
+.track span:last-child {
+  text-align: right;
+}
+#out {
+  margin: 0.3em 0 0.7em;
+}
+#receipt {
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+  max-width: 60em;
+}
+#queue table {
+  font-size: 15px;
+}
+.vision {
+  display: grid;
+  grid-template-columns: minmax(240px, 340px) 1fr;
+  gap: 30px;
+  align-items: start;
+  margin-bottom: 16px;
+}
+#rgb {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+#stamp {
+  margin-top: 8px;
+}
+#tips > div {
+  border-top: 1px solid var(--line);
+  padding: 7px 0;
+  font-size: 15px;
+}
+#exchanges {
+  margin-top: 10px;
+}
+#bars {
+  margin: 24px 0 12px;
+}
+#bars .track > div {
+  border-right: 1px solid var(--red);
+  height: 14px;
+}
+#bars .track i {
+  background: #8698b0;
+}
+#bars .track:last-child i {
+  background: var(--red);
+}
+#failure {
+  color: var(--red);
+}
+#failure:empty {
+  display: none;
+}
+@media (max-width: 700px) {
+  #world {
+    height: clamp(310px, 45vh, 430px);
+  }
+  .bar,
+  .group {
+    gap: 6px;
+    font-size: 14px;
+  }
+  button,
+  select {
+    padding: 5px 7px;
+  }
+  #units {
+    gap: 5px;
+  }
+  #units button {
+    padding: 5px 0 5px 12px;
+  }
+  #units span {
+    margin-left: 0;
+    display: block;
+    width: 100%;
+  }
+  .vision {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  #rgb {
+    max-width: 400px;
+  }
+  .track {
+    grid-template-columns: 61px 1fr 84px;
+    gap: 6px;
+  }
+  .hud,
+  #event {
+    left: 6px;
+  }
+  .hud {
+    right: 6px;
+    top: 7px;
+  }
+  .hud span,
+  #event {
+    padding: 3px 6px;
+  }
+  #identity {
+    font-size: 14px;
+  }
+  #event {
+    bottom: 6px;
+  }
+  #views button {
+    min-width: 53px;
+  }
+  #comparison {
+    line-height: 1.6;
+  }
+  .sub {
+    margin-top: 10px;
+  }
+}

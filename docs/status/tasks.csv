@@ -1,0 +1,13 @@
+批次,分项,单位,主组完成,主组总数,正确拦截,故障总数,原判定,来源
+P0,空盒领用与退库,往返,90,90,42,42,通过,experiments/p0/diy/validation/results.json
+P0,方销对接,试次,317,320,,,通过,experiments/p0/diy/validation/results.json
+P0,六种空管与空板装卸,扰动往返,72,72,,,通过,experiments/p0/diy/validation/results.json
+P0,整单,工单,29,30,23,23,通过,experiments/p0/diy/validation/results.json
+P1,称量与质量复核,试次,192,192,176,176,通过,experiments/p1/v1/validation/results.json
+P1,门屉联锁与翻盖,试次,96,96,176,176,通过,experiments/p1/v1/validation/results.json
+P1,空位重排与返还,往返,60,60,40,40,通过,experiments/p1/v1/validation/results.json
+P1,整单,工单,24,24,32,32,通过,experiments/p1/v1/validation/results.json
+P2,部件与装配复核,试次,192,192,192,192,通过,experiments/p2/v1/validation/results.json
+P2,停机恢复与连续运行,五单批次,160,160,96,96,通过,experiments/p2/v1/validation/results.json
+P2,跨工位避障,往返,192,192,96,96,通过,experiments/p2/v1/validation/results.json
+P2,整单,工单,32,32,42,42,通过,experiments/p2/v1/validation/results.json

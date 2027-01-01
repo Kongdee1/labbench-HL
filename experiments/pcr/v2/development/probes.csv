@@ -1,0 +1,11 @@
+seed,kind,fault,reason,steps,checks
+91700,ep15,normal,ok,4647,
+91700,ep15,gap,grip,312,
+91700,ep15,offset,interference,822,
+91700,ep15,short,rebound,2313,
+91700,ep15,shim,obstruction,2872,
+91700,pcr200,normal,ok,3977,
+91700,pcr200,gap,grip,344,
+91700,pcr200,offset,interference,864,
+91700,pcr200,short,rebound,2159,
+91700,pcr200,shim,obstruction,2591,

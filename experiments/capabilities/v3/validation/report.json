@@ -1,0 +1,207 @@
+{
+  "python": "3.13.5",
+  "start": 3078506229,
+  "count": 32,
+  "tuning": [
+    0.08,
+    0.9,
+    0.04
+  ],
+  "scores": {
+    "planning_pairs": {
+      "seconds": {
+        "better": 217,
+        "same": 295,
+        "worse": 0
+      },
+      "switches": {
+        "better": 412,
+        "same": 100,
+        "worse": 0
+      }
+    },
+    "C2": {
+      "units": {
+        "normal": {
+          "n": 3104,
+          "passed": 3104
+        },
+        "fault": {
+          "n": 3104,
+          "passed": 3104
+        },
+        "missing": {
+          "n": 3104,
+          "passed": 3104
+        }
+      },
+      "orders": {
+        "normal": {
+          "n": 256,
+          "passed": 256,
+          "failures": {},
+          "volume_n": 128,
+          "volume_ok": 128,
+          "mean_error_ul": 0.015002849927718831,
+          "p95_abs_ul": 0.5942311655201991,
+          "median_abs_ul": 0.2368730603927247
+        },
+        "late": {
+          "n": 32,
+          "passed": 32,
+          "failures": {}
+        },
+        "double": {
+          "n": 128,
+          "passed": 128,
+          "failures": {},
+          "volume_n": 128,
+          "volume_ok": 128,
+          "mean_error_ul": 0.0423159580124004,
+          "p95_abs_ul": 1.1456250777702621,
+          "median_abs_ul": 0.43910667393049607
+        },
+        "timeout": {
+          "n": 64,
+          "passed": 64,
+          "failures": {}
+        },
+        "fault": {
+          "n": 3104,
+          "passed": 3104,
+          "failures": {}
+        },
+        "missing": {
+          "n": 3104,
+          "passed": 3104,
+          "failures": {}
+        }
+      },
+      "actions": {
+        "n": 5216,
+        "control_ok": 5216,
+        "stopped": 0,
+        "accepted": 5216,
+        "errors": 0
+      },
+      "receipts": {
+        "n": 64,
+        "control_ok": 64,
+        "stopped": 0,
+        "accepted": 64,
+        "errors": 0
+      },
+      "planning": {
+        "n": 512,
+        "switches": 2118,
+        "optimal": 100,
+        "seconds": 13672
+      },
+      "motion": {
+        "n": 96,
+        "steps": 1116,
+        "max_step_mm": 50.00000000000003,
+        "mean_peak_change_mm": 48.50009805471383,
+        "mean_dock_mm": 0.07322063060161847,
+        "p95_dock_mm": 0.12611274873930442
+      }
+    },
+    "C3": {
+      "units": {
+        "normal": {
+          "n": 3104,
+          "passed": 3104
+        },
+        "fault": {
+          "n": 3104,
+          "passed": 3104
+        },
+        "missing": {
+          "n": 3104,
+          "passed": 3104
+        }
+      },
+      "orders": {
+        "normal": {
+          "n": 256,
+          "passed": 256,
+          "failures": {},
+          "volume_n": 128,
+          "volume_ok": 128,
+          "mean_error_ul": 0.03160347968670796,
+          "p95_abs_ul": 0.5133717825026451,
+          "median_abs_ul": 0.16161428371439968
+        },
+        "late": {
+          "n": 32,
+          "passed": 32,
+          "failures": {}
+        },
+        "double": {
+          "n": 128,
+          "passed": 128,
+          "failures": {},
+          "volume_n": 128,
+          "volume_ok": 128,
+          "mean_error_ul": 0.017543147758976696,
+          "p95_abs_ul": 1.0749921231612234,
+          "median_abs_ul": 0.3641306642479094
+        },
+        "timeout": {
+          "n": 64,
+          "passed": 64,
+          "failures": {}
+        },
+        "fault": {
+          "n": 3104,
+          "passed": 3104,
+          "failures": {}
+        },
+        "missing": {
+          "n": 3104,
+          "passed": 3104,
+          "failures": {}
+        }
+      },
+      "actions": {
+        "n": 5216,
+        "control_ok": 5216,
+        "stopped": 5216,
+        "accepted": 0,
+        "errors": 0
+      },
+      "receipts": {
+        "n": 64,
+        "control_ok": 64,
+        "stopped": 64,
+        "accepted": 0,
+        "errors": 0
+      },
+      "planning": {
+        "n": 512,
+        "switches": 1051,
+        "optimal": 512,
+        "seconds": 12544
+      },
+      "motion": {
+        "n": 96,
+        "steps": 1116,
+        "max_step_mm": 46.504199878448944,
+        "mean_peak_change_mm": 5.102281500160338,
+        "mean_dock_mm": 0.03141426345330587,
+        "p95_dock_mm": 0.04948600781309683
+      }
+    }
+  },
+  "exceptions": 0,
+  "files": {
+    "units.jsonl.gz": "95da1fdba1b2c7ba60e70db64dc937a4345d31953b118bac4b29c64f07061f7f",
+    "orders.jsonl.gz": "a52140abd97d4ceb468b14fecd0ad66b3bd9d67537203c17f2fbb702d998a37a",
+    "checks.jsonl.gz": "3ae4f06a7459097170e008cebc22d5e9a59b652ee5fc1353930d728aa8b4c985",
+    "plans.jsonl.gz": "0993343a8e7d0fbee65290ff13e6fc84748283298d27948c1923a0a3482829f3",
+    "drift.jsonl.gz": "a908c446b2486b1ab6a3f2df3983486ec57ffb88c7e6883c73598e6f0073a2d9",
+    "actions.csv": "17b002fa2e6531346f6ee37619fe936162ab9ec18f8248e503f18da22be503de",
+    "volumes.csv": "cec14132dc78994b68413bba76d613ef6679593f52541c75e34e6377744a88ea",
+    "exceptions.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  }
+}

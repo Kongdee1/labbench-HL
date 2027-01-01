@@ -1,0 +1,103 @@
+{
+  "start": 2053990496,
+  "count": 32,
+  "versions": {
+    "fixed": {
+      "metrics": {
+        "normal": {
+          "n": 256,
+          "passed": 256,
+          "failures": {},
+          "volume_n": 128,
+          "volume_ok": 128,
+          "mean_error_ul": 0.010347498686399614,
+          "p95_abs_ul": 0.4864411818943495,
+          "median_abs_ul": 0.18032236454018857
+        },
+        "late": {
+          "n": 32,
+          "passed": 0,
+          "failures": {
+            "DEV03": 32
+          }
+        },
+        "double": {
+          "n": 128,
+          "passed": 78,
+          "failures": {
+            "VOL07": 50
+          },
+          "volume_n": 128,
+          "volume_ok": 78,
+          "mean_error_ul": -1.904131362300228,
+          "p95_abs_ul": 3.5157414275846293,
+          "median_abs_ul": 1.780711228714111
+        },
+        "timeout": {
+          "n": 64,
+          "passed": 64,
+          "failures": {}
+        },
+        "fault": {
+          "n": 3104,
+          "passed": 3104,
+          "failures": {}
+        },
+        "missing": {
+          "n": 3104,
+          "passed": 3104,
+          "failures": {}
+        }
+      },
+      "sha256": "7a77801714f4babd92f8dd9cd5d7f0a1c8d32008e2af207943ae272a84384647",
+      "example_sha256": "e6ddf9f173eeea8bc96fcbf3c36299fe2a07e01ddf1ab2688205bfe4f17642f4"
+    },
+    "combined": {
+      "metrics": {
+        "normal": {
+          "n": 256,
+          "passed": 256,
+          "failures": {},
+          "volume_n": 128,
+          "volume_ok": 128,
+          "mean_error_ul": 0.015107190847660101,
+          "p95_abs_ul": 0.5788741280069871,
+          "median_abs_ul": 0.18409905347358801
+        },
+        "late": {
+          "n": 32,
+          "passed": 32,
+          "failures": {}
+        },
+        "double": {
+          "n": 128,
+          "passed": 128,
+          "failures": {},
+          "volume_n": 128,
+          "volume_ok": 128,
+          "mean_error_ul": 0.02482692904731798,
+          "p95_abs_ul": 1.0415297035131061,
+          "median_abs_ul": 0.3860938052219325
+        },
+        "timeout": {
+          "n": 64,
+          "passed": 64,
+          "failures": {}
+        },
+        "fault": {
+          "n": 3104,
+          "passed": 3104,
+          "failures": {}
+        },
+        "missing": {
+          "n": 3104,
+          "passed": 3104,
+          "failures": {}
+        }
+      },
+      "sha256": "4c2d8d18d4be44718cbf2d4f9ee868d5c333dfb6d3fed30bb52c8191856d4a51",
+      "example_sha256": "a49a8f3c77f1a90e5d7cb08aa26b61111e694052d8ff8342d9f25f29bc662f94"
+    }
+  },
+  "python": "3.13.5"
+}

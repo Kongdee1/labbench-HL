@@ -1,0 +1,38 @@
+{
+  "start": 309038763,
+  "seeds": 64,
+  "actions": 97,
+  "python": "3.13.5",
+  "versions": {
+    "c0": {
+      "params": {
+        "gain": 0.22,
+        "threshold": 165,
+        "compensation": 0
+      },
+      "counts": {
+        "normal": 6042,
+        "fault": 6208,
+        "missing": 6208,
+        "errors": 0,
+        "scaled_error": 432.172563891
+      },
+      "sha256": "1247c006f287cb11744324e6ae7d9a21c6ccb26ddb04e3455aeb9e0abe135a27"
+    },
+    "c7": {
+      "params": {
+        "gain": 0.55,
+        "threshold": 85,
+        "compensation": 1
+      },
+      "counts": {
+        "normal": 6208,
+        "fault": 6208,
+        "missing": 6208,
+        "errors": 0,
+        "scaled_error": 11.103882769
+      },
+      "sha256": "c537142336d673c91ed2dc65d30e4a7a5b7b01066fba2435dd7dbc07badc30ba"
+    }
+  }
+}

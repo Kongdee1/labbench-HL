@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>PCR01 v2 · 单管抓放与翻盖 | LabBench-HL</title>
+    <link rel="stylesheet" href="../../../docs/capabilities/style.css" />
+    <link rel="stylesheet" href="../../mobile_order/v4/lab.css" />
+    <link rel="stylesheet" href="lab.css" />
+  </head>
+  <body>
+    <button id="menu" aria-controls="rail" aria-label="切换目录">☰</button>
+    <aside id="rail">
+      <a class="logo" href="../../../README.md">LabBench-HL</a><small>接触仿真　/　PCR01 v2</small>
+      <nav>
+        <a href="#room">01　单管与整室</a>
+        <a href="#recording">02　动作记录</a>
+        <a href="#pairs">03　同单对比</a>
+        <a href="#test">04　故障复核</a>
+        <a href="#limits">05　暂用件与来源</a>
+      </nav>
+      <button id="expand">收起全部</button>
+      <footer><a href="README.md">单管测试报告 ↗</a><a href="../v1/README.md">v1 工单说明 ↗</a></footer>
+    </aside>
+    <main>
+      <article>
+        <header>
+          <div class="kicker"><span>LABBENCH　/　PCR01　·　V2</span><span>空管仿真　 /　 暂用件</span></div>
+          <h1>单管抓放与翻盖</h1>
+          <p>跟随 EP 管和 PCR 管从取管到落座。松开夹指后看管心偏差，撤去工具后看盖角和盖沿接触力。</p>
+          <div role="alert" id="failure"></div>
+        </header>
+        <details id="room" open>
+          <summary>单管与整室<span id="record"></span></summary>
+          <div class="bar">
+            <select id="scene" aria-label="工单或机构试验"></select>
+            <div id="views" class="group">
+              <button data-eye="auto">跟随</button><button data-eye="bench">工位</button
+              ><button data-eye="socket">管座</button><button data-eye="cover">盖耳</button
+              ><button data-eye="top">俯视</button><button data-eye="all">整室</button>
+            </div>
+          </div>
+          <div id="assembly">
+            <div id="world">
+              <div id="fixture" role="img" aria-label="空管、定位肩、双侧夹指和圆头工具的三维接触回放"></div>
+              <div id="stage" role="img" aria-label="同一工单时钟下三台车在四个工位之间交接"></div>
+              <div class="hud"><span id="area"></span><span id="clock"></span></div>
+              <div id="event"></div>
+            </div>
+            <div id="measure">
+              <div class="overline" id="part"></div>
+              <h3 id="verb"></h3>
+              <div id="instant"></div>
+              <div id="graph">
+                <div class="overline" id="curveName"></div>
+                <svg viewBox="0 0 200 54" aria-hidden="true">
+                  <path d="M0 3H200 M0 28H200 M0 52H200" stroke="#bdc1cd" stroke-width=".55" />
+                  <path id="curve" stroke="#176d74" stroke-width="1.6" fill="none" />
+                  <path id="cursor" stroke="#a6473b" stroke-width="1.6" />
+                </svg>
+              </div>
+              <label id="plainLabel"><input type="checkbox" id="plain" />仅碰撞体</label>
+            </div>
+          </div>
+          <div class="group scrub">
+            <button id="play">播放</button>
+            <button id="prev" aria-label="上一动作">‹</button
+            ><button id="next" aria-label="下一动作">›</button>
+            <input id="seek" aria-label="整段时间" type="range" min="0" value="0" step="1" />
+            <select id="speed" aria-label="播放速度">
+              <option value=".1">0.1×</option>
+              <option value=".25">0.25×</option>
+              <option value="1" selected>1×</option>
+              <option value="4">4×</option>
+              <option value="16">16×</option>
+              <option value="48">48×</option>
+            </select>
+            <button id="end">结尾</button>
+          </div>
+          <div id="micro" class="group">
+            <select id="action" aria-label="定位单管动作"></select>
+            <button id="back" aria-label="向前两毫秒">−2 ms</button>
+            <input id="fine" type="range" min="0" step="1" value="0" aria-label="当前动作时间" />
+            <button id="forth" aria-label="向后两毫秒">+2 ms</button><button id="watch">单步回放</button>
+          </div>
+          <div id="jumpbar" class="group">
+            <button data-go="grasp">EP 管抓取</button><button data-go="release">撤爪定位</button>
+            <button data-go="open">PCR 管开盖</button><button data-go="seal">压紧盖沿</button>
+            <button data-go="lid">P3 卡盖</button><button data-go="offset">偏位碰壁</button
+            ><button data-go="drive">三车交接</button>
+          </div>
+          <p id="note" class="caption"></p>
+          <form id="lab" class="group" hidden>
+            <label
+              >新工单起点
+              <input id="seed" type="number" min="0" max="999999999" value="91701" required /></label
+            ><button id="run">本机重新仿真</button><span id="running" role="status"></span>
+          </form>
+          <p class="caption">
+            拖动旋转，滚轮缩放。整室和工位共用 2 ms
+            时钟。切回跟随会自动选取视角。夹具外壳、立柱和工具杆只作示意。
+          </p>
+        </details>
+        <details open id="recording">
+          <summary>动作记录</summary>
+          <p id="counts"></p>
+          <div id="list">
+            <table>
+              <thead>
+                <tr>
+                  <th>起点 / s</th>
+                  <th>管号</th>
+                  <th>工位</th>
+                  <th>动作</th>
+                  <th>耗时 / s</th>
+                  <th>撤力后读数</th>
+                  <th>判定</th>
+                </tr>
+              </thead>
+              <tbody id="events"></tbody>
+            </table>
+          </div>
+          <p class="caption">
+            点击起点回看。抓放列出撤爪后的最大平面误差，开盖列出保持期间的最小角，封盖列出最大绝对角。未通过的动作只显示停止时的观测值。<a
+              href="validation/actions.csv"
+              >全部动作明细</a
+            >
+          </p>
+        </details>
+        <details open id="pairs">
+          <summary>与 v1 同单对比</summary>
+          <p id="result"></p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>公开工单</th>
+                  <th>结局</th>
+                  <th>v1 / s</th>
+                  <th>v2 / s</th>
+                  <th>增加 / s</th>
+                  <th>抓放 / 开 / 关</th>
+                </tr>
+              </thead>
+              <tbody id="paired"></tbody>
+            </table>
+          </div>
+          <p class="caption">
+            各行是 3 个相同起点的均值，次数为每单通过判定的动作数。v1 未测单管接触。卡盖时 v2 在 P3 停下，P4
+            保持打开。<a href="validation/comparison.csv">逐单记录</a>
+          </p>
+        </details>
+        <details open id="test">
+          <summary>偏位碰壁为什么曾被判成失抓？</summary>
+          <p id="finding"></p>
+          <div class="group">
+            <button data-go="original">查看初次漏判</button><button data-go="offset">查看子步复测</button>
+          </div>
+          <p class="caption">
+            两个回放使用同一偏位输入。补测保留最先发生碰撞的两个部件，停机仍发生在 2 ms 周期末。<a
+              href="validation/probes.csv"
+              >首次测试</a
+            >
+            · <a href="substeps/validation/probes.csv">复测与新样本</a> ·
+            <a href="validation/incident.csv">事发周期四次读数</a> ·
+            <a href="substeps/validation/wire.csv">工单逐字节复核</a>
+          </p>
+        </details>
+        <details open id="limits">
+          <summary>暂用件与来源</summary>
+          <p>
+            三车继续运载整盒。单管靠工位专用窄指夹具、带定位肩的管体和被动铰链完成动作。换工位沿用管座局部状态，运输途中暂停单管求解。原包装仍按
+            v1 记录。
+          </p>
+          <p>
+            EP
+            管和薄壁管的盖耳、夹紧力、支撑肩、邻管间距和仪器转接均待核。闭合只检验盖角和接触，不代表气密。全部数据来自仿真，未连接实物设备。
+          </p>
+          <p>
+            <a href="PROTOCOL.md">原判据</a> · <a href="substeps/PROTOCOL.md">补测判据</a> ·
+            <a href="validation/report.json">验证统计</a> · <a href="verification.json">补测及复核结果</a> ·
+            <a href="../../../library/assemblies/pcr-v2.json">暂用件</a> ·
+            <a href="../../../library/review-pcr-v2.json">规格冲突</a> ·
+            <a href="../v1/validation/summary.csv">v1 基线</a>
+          </p>
+        </details>
+      </article>
+    </main>
+    <script src="records.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

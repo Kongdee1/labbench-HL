@@ -1,0 +1,81 @@
+{
+  "assembly": "assemblies/pcr-v5.json",
+  "parts": "parts/pcr-v5.csv",
+  "status": "provisional",
+  "date": "2027-01-01",
+  "inherits": "review-pcr-v4.json",
+  "review": [
+    {
+      "id": "PCR01-27",
+      "type": "冲突",
+      "name": "原圆头的动作通过与材料裕量不一致",
+      "parts": ["H04", "H05", "T03"],
+      "detail": "H04 与 H05 二选一。H04 在部分载荷下的屈服或疲劳安全系数低于暂用下限，保留为对照件。H05 的圆棱半径从 0.78 改为 1.025 mm，仍须核对接触面压、过渡圆角与热处理变形。不得按停机力推定工作载荷。",
+      "source": "assemblies/pcr-v5.json",
+      "evidence": "../experiments/pcr/v5/mechanical-review.json"
+    },
+    {
+      "id": "PCR01-28",
+      "type": "冲突",
+      "name": "薄壁件入槽时导向间隙不足",
+      "parts": ["D01", "D03", "T02", "H02", "H03"],
+      "detail": "导向半宽偏差 −0.015 mm、肩半宽偏差 +0.010 mm、导轨偏移 −0.010 mm 叠加正向进给误差时，管肩触壁，夹力不足。附加复测在原公差内配选半宽偏差 +0.010 至 +0.015 mm 的 D03。这个 5 μm 窗口的成本、量具误差、热胀和磨损余量待核。未改名义图档。",
+      "source": "../experiments/pcr/v5/assembly-corners.csv",
+      "evidence": "../experiments/pcr/v5/supplement/cases.csv"
+    },
+    {
+      "id": "PCR01-29",
+      "type": "冲突",
+      "name": "高载重复开合使管肩向后止挡移动",
+      "parts": ["H04", "H05", "D03", "D04", "D05", "T02"],
+      "detail": "名义轴向余量 0.24 mm。冻结版背筋试件在第 6 和第 20 轮碰到 D05。补测把同一 X 轴伸入量增加 1.5 mm，两类背筋试件分别完成 24 轮并取还。圆头仍有提前停止。加深行程会缩小侧柱和导向壁间的空间，禁止直接套用到其他夹具。",
+      "source": "../experiments/pcr/v5/validation/back/repeat.csv",
+      "evidence": "../experiments/pcr/v5/supplement/cycles.csv"
+    },
+    {
+      "id": "PCR01-30",
+      "type": "冲突",
+      "name": "千万次筛查不能外推为一亿次合格",
+      "parts": ["H05", "H01"],
+      "detail": "H900 参考值来自棒材。按暂用 0.75 表面系数和 1.25 最低疲劳安全系数，千万次、亿次对应上限为 372.6 和 301.8 MPa。部分背筋样本高于后一数值。缺少小截面实测、加工纹路、根部残余应力与疲劳载荷谱。",
+      "source": "../experiments/pcr/v5/strength.py",
+      "evidence": "../experiments/pcr/v5/validation/back/probes.csv"
+    },
+    {
+      "id": "PCR01-31",
+      "type": "待核",
+      "name": "测力通道与轴阻尼的硬件可实现性",
+      "parts": ["BUY01", "BUY02", "BUY03"],
+      "detail": "压盖与卸力阶段的 Z 轴等效阻尼暂设 640 N·s/m。仅对凸起卸力通道模拟延迟、噪声、量化和掉线。独立限力仍在每个子步即时读取。真实采样同步、饱和、系统延迟、紧急停止距离及传感器安装刚度均待核。",
+      "source": "../experiments/pcr/v5/feedback.py",
+      "evidence": "../experiments/pcr/v5/development-cases.csv"
+    },
+    {
+      "id": "PCR01-32",
+      "type": "冲突",
+      "name": "紧固件与安装空间仍未匹配",
+      "parts": ["STD01", "STD02", "STD03", "STD04", "STD05", "H01", "D01", "D07"],
+      "detail": "沿用 PCR01-23。支柱孔深、定位基准、法兰分度圆、紧固工具空间和外侧底板厚度都未定。D05 支脚已经进入碰撞求解，底板、螺纹孔和线束外廓未建。STEP 仅为概念实体。",
+      "source": "review-pcr-v4.json",
+      "evidence": "models/pcr-v5/solids.json"
+    },
+    {
+      "id": "PCR01-33",
+      "type": "待核",
+      "name": "通用操作和整室运动的范围",
+      "parts": ["BUY04", "BUY05", "BUY06", "R01", "R02", "J01", "J02", "J03", "J04", "J05", "J06", "J07", "J08"],
+      "detail": "沿用 PCR01-20、25、26 的剩余问题。无定位肩试件仍不兼容。导轨为理想移动副，邻件固定。倒装和协同旋转分别使用独立的数字工装。运输振动、外壳、真实视野、在线翻腕、面板电气响应和设备联锁未验证。",
+      "source": "parts/pcr-v5.csv",
+      "evidence": "../experiments/pcr/v5/validation/back/utility.csv"
+    },
+    {
+      "id": "PCR01-34",
+      "type": "冲突",
+      "name": "凸起深入后撬空故障可能变为部分接触",
+      "parts": ["H05", "BUY01", "D03", "T03"],
+      "detail": "加深伸入量和导向件配选合用，6 个偏位反例中有 5 个未按原标准报出撬空。另用已有 X 轴的位置读数，6 个反例在接触前全部停止。2 ms 读数延迟和 0.02 mm 分辨率为仿真假设。轴位置正常且工装移位时仍有漏检风险，新批次独立验证前不定型。",
+      "source": "../experiments/pcr/v5/combined/probes.csv",
+      "evidence": "../experiments/pcr/v5/encoder/stops.csv"
+    }
+  ]
+}

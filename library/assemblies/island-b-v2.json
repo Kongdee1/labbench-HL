@@ -1,0 +1,405 @@
+{
+  "id": "island-b-v2",
+  "status": "provisional",
+  "basis": "concept",
+  "units": "mm, s, rad, mL, kg, N",
+  "arm": {
+    "L1": 330,
+    "L2": 300,
+    "baseRadius": 90,
+    "jointRanges": [
+      [
+        -4.65,
+        0.6
+      ],
+      [
+        0.25,
+        2.45
+      ],
+      [
+        -2.5,
+        3.4
+      ]
+    ],
+    "angularSpeed": [
+      1.45,
+      1.65,
+      1.9
+    ],
+    "tipSpeed": 620,
+    "minY": 85,
+    "maxY": 405,
+    "verticalSpeed": 350,
+    "verticalCommand": 349,
+    "gripSeconds": 0.65,
+    "forceLimitPerFingerN": 18,
+    "carryBottom": 218,
+    "openHalf": 88,
+    "closedHalf": 66,
+    "reference": 176,
+    "takeup": 2,
+    "tipAcceleration": 1100
+  },
+  "layout": {
+    "deckY": 14,
+    "windowX": 435,
+    "drawerTravel": 190,
+    "slotZ": [
+      -260,
+      -130,
+      0,
+      130,
+      260
+    ],
+    "A": [
+      -242,
+      -362
+    ],
+    "B": [
+      0,
+      -380
+    ],
+    "C": [
+      242,
+      -362
+    ],
+    "park": [
+      0,
+      -293
+    ],
+    "nestSize": [
+      140,
+      7,
+      137
+    ],
+    "trackSize": [
+      154,
+      6.5,
+      154
+    ],
+    "nestTravel": 177,
+    "drawerSeconds": 1.4,
+    "obstacles": [
+      {
+        "name": "A.reader",
+        "center": [
+          -242,
+          110,
+          -478
+        ],
+        "size": [
+          160,
+          220,
+          44
+        ]
+      },
+      {
+        "name": "B.tower",
+        "center": [
+          0,
+          178,
+          -668
+        ],
+        "size": [
+          172,
+          276,
+          58
+        ]
+      },
+      {
+        "name": "B.plinth",
+        "center": [
+          0,
+          20,
+          -691
+        ],
+        "size": [
+          172,
+          40,
+          12
+        ]
+      },
+      {
+        "name": "B.head",
+        "center": [
+          0,
+          285,
+          -551
+        ],
+        "size": [
+          84,
+          100,
+          76
+        ]
+      },
+      {
+        "name": "C.roof",
+        "center": [
+          242,
+          260,
+          -572
+        ],
+        "size": [
+          226,
+          50,
+          190
+        ]
+      },
+      {
+        "name": "C.west",
+        "center": [
+          142,
+          118,
+          -572
+        ],
+        "size": [
+          26,
+          236,
+          190
+        ]
+      },
+      {
+        "name": "C.east",
+        "center": [
+          342,
+          118,
+          -572
+        ],
+        "size": [
+          26,
+          236,
+          190
+        ]
+      },
+      {
+        "name": "C.back",
+        "center": [
+          242,
+          118,
+          -658
+        ],
+        "size": [
+          174,
+          236,
+          18
+        ]
+      },
+      {
+        "name": "water",
+        "center": [
+          -500,
+          105,
+          -554
+        ],
+        "size": [
+          300,
+          210,
+          228
+        ]
+      }
+    ],
+    "nozzle": [
+      0,
+      224,
+      -557,
+      6,
+      11
+    ],
+    "connector": [
+      0,
+      290,
+      -616,
+      66,
+      46,
+      62
+    ],
+    "probe": [
+      0,
+      40,
+      -585,
+      70,
+      60,
+      12
+    ]
+  },
+  "service": {
+    "fillRate": 2,
+    "waterStart": 1000,
+    "fillSlide": 1.15,
+    "check": 0.45,
+    "verify": 0.65,
+    "instrumentSlide": 1.1,
+    "ack": 0.45,
+    "busy": 4,
+    "release": 0.4
+  },
+  "bottleIds": [
+    "gl100",
+    "gl250",
+    "gl500"
+  ],
+  "baseline": "experiments/multilevel/v3/checks.json",
+  "carrier": {
+    "massKg": 0.18,
+    "boxes": [
+      [
+        "plate",
+        0,
+        4,
+        0,
+        98,
+        8,
+        98
+      ],
+      [
+        "webL",
+        -47,
+        16,
+        0,
+        4,
+        16,
+        84
+      ],
+      [
+        "lipL",
+        -54.5,
+        27,
+        0,
+        19,
+        6,
+        84
+      ],
+      [
+        "stopLN",
+        -57,
+        18,
+        -37,
+        14,
+        12,
+        8
+      ],
+      [
+        "stopLS",
+        -57,
+        18,
+        37,
+        14,
+        12,
+        8
+      ],
+      [
+        "webR",
+        47,
+        16,
+        0,
+        4,
+        16,
+        84
+      ],
+      [
+        "lipR",
+        54.5,
+        27,
+        0,
+        19,
+        6,
+        84
+      ],
+      [
+        "stopRN",
+        57,
+        18,
+        -37,
+        14,
+        12,
+        8
+      ],
+      [
+        "stopRS",
+        57,
+        18,
+        37,
+        14,
+        12,
+        8
+      ]
+    ],
+    "sleeve": {
+      "radialGap": 1,
+      "thickness": 4,
+      "height": 30,
+      "bottom": 8,
+      "span": 30
+    },
+    "fingers": [
+      [
+        "stem",
+        4,
+        -65,
+        0,
+        8,
+        190,
+        56
+      ],
+      [
+        "toe",
+        -6.5,
+        -157,
+        0,
+        13,
+        6,
+        56
+      ]
+    ],
+    "palm": [
+      0,
+      50,
+      0,
+      204,
+      40,
+      70
+    ],
+    "inertia": [
+      0.00028,
+      0.00042,
+      0.00028
+    ]
+  },
+  "controller": {
+    "columns": [
+      "kp",
+      "kv",
+      "forceOrTorqueLimit"
+    ],
+    "shoulder": [
+      4800,
+      170,
+      90
+    ],
+    "elbow": [
+      2300,
+      69,
+      54
+    ],
+    "wrist": [
+      290,
+      5,
+      12
+    ],
+    "vertical": [
+      95000,
+      350,
+      150
+    ],
+    "finger": [
+      25000,
+      68,
+      18
+    ],
+    "slide": [
+      100000,
+      920,
+      180
+    ]
+  }
+}

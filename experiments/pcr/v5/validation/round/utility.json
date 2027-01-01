@@ -1,0 +1,1370 @@
+[
+  {
+    "task": "top",
+    "stress_MPa": 0.0,
+    "bend_min_MPa": 0.0,
+    "bend_max_MPa": 0.0,
+    "section": "",
+    "peak_tick": null,
+    "wrench": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "yield_factor": null,
+    "fatigue_factor": null,
+    "fatigue_1e8": null,
+    "strength_ok": true,
+    "fatigue_ok": true,
+    "variant": "round",
+    "deflection_mm": 1.289e-05,
+    "shift_mm": 0,
+    "steps": 567,
+    "phases": [
+      [
+        0,
+        "approach"
+      ],
+      [
+        44,
+        "grasp"
+      ],
+      [
+        73,
+        "pull"
+      ],
+      [
+        196,
+        "confirm"
+      ],
+      [
+        256,
+        "seat"
+      ],
+      [
+        390,
+        "release"
+      ],
+      [
+        419,
+        "withdraw"
+      ],
+      [
+        463,
+        "rest"
+      ]
+    ],
+    "peak_N": 0.808846,
+    "value": 17.27596,
+    "unit": "mm",
+    "rotation_slip_deg": 0.0,
+    "reason": "ok",
+    "track": "314f26a570dee5598605b1d7d13a80d539b2b74ed0dcbebf07c9a90cdf20f4f5"
+  },
+  {
+    "task": "top",
+    "stress_MPa": 0.0,
+    "bend_min_MPa": 0.0,
+    "bend_max_MPa": 0.0,
+    "section": "",
+    "peak_tick": null,
+    "wrench": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "yield_factor": null,
+    "fatigue_factor": null,
+    "fatigue_1e8": null,
+    "strength_ok": true,
+    "fatigue_ok": true,
+    "variant": "round",
+    "deflection_mm": 1.289e-05,
+    "shift_mm": -0.25,
+    "steps": 567,
+    "phases": [
+      [
+        0,
+        "approach"
+      ],
+      [
+        44,
+        "grasp"
+      ],
+      [
+        73,
+        "pull"
+      ],
+      [
+        196,
+        "confirm"
+      ],
+      [
+        256,
+        "seat"
+      ],
+      [
+        390,
+        "release"
+      ],
+      [
+        419,
+        "withdraw"
+      ],
+      [
+        463,
+        "rest"
+      ]
+    ],
+    "peak_N": 0.808846,
+    "value": 17.27596,
+    "unit": "mm",
+    "rotation_slip_deg": 0.0,
+    "reason": "ok",
+    "track": "538ee6714471d4e42e8aa11a3ebda9518351e1df892650e57f84762eac0a1bd4"
+  },
+  {
+    "task": "top",
+    "stress_MPa": 0.0,
+    "bend_min_MPa": 0.0,
+    "bend_max_MPa": 0.0,
+    "section": "",
+    "peak_tick": null,
+    "wrench": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "yield_factor": null,
+    "fatigue_factor": null,
+    "fatigue_1e8": null,
+    "strength_ok": true,
+    "fatigue_ok": true,
+    "variant": "round",
+    "deflection_mm": 1.289e-05,
+    "shift_mm": 0.25,
+    "steps": 567,
+    "phases": [
+      [
+        0,
+        "approach"
+      ],
+      [
+        44,
+        "grasp"
+      ],
+      [
+        73,
+        "pull"
+      ],
+      [
+        196,
+        "confirm"
+      ],
+      [
+        256,
+        "seat"
+      ],
+      [
+        390,
+        "release"
+      ],
+      [
+        419,
+        "withdraw"
+      ],
+      [
+        463,
+        "rest"
+      ]
+    ],
+    "peak_N": 0.808846,
+    "value": 17.27596,
+    "unit": "mm",
+    "rotation_slip_deg": 0.0,
+    "reason": "ok",
+    "track": "b210d5b98ee7408466eca08c1b8a40d7ad79ad039e61a116a3d911a5b10128e6"
+  },
+  {
+    "task": "under",
+    "stress_MPa": 0.0,
+    "bend_min_MPa": 0.0,
+    "bend_max_MPa": 0.0,
+    "section": "",
+    "peak_tick": null,
+    "wrench": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "yield_factor": null,
+    "fatigue_factor": null,
+    "fatigue_1e8": null,
+    "strength_ok": true,
+    "fatigue_ok": true,
+    "variant": "round",
+    "deflection_mm": 1.289e-05,
+    "shift_mm": 0,
+    "steps": 567,
+    "phases": [
+      [
+        0,
+        "approach"
+      ],
+      [
+        44,
+        "grasp"
+      ],
+      [
+        73,
+        "pull"
+      ],
+      [
+        196,
+        "confirm"
+      ],
+      [
+        256,
+        "seat"
+      ],
+      [
+        390,
+        "release"
+      ],
+      [
+        419,
+        "withdraw"
+      ],
+      [
+        463,
+        "rest"
+      ]
+    ],
+    "peak_N": 0.808846,
+    "value": 17.27596,
+    "unit": "mm",
+    "rotation_slip_deg": 0.0,
+    "reason": "ok",
+    "track": "4e6a3b1276ca6fda87ec40e1bbcb7bfc7562005ca67a2082235237e505032118"
+  },
+  {
+    "task": "under",
+    "stress_MPa": 0.0,
+    "bend_min_MPa": 0.0,
+    "bend_max_MPa": 0.0,
+    "section": "",
+    "peak_tick": null,
+    "wrench": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "yield_factor": null,
+    "fatigue_factor": null,
+    "fatigue_1e8": null,
+    "strength_ok": true,
+    "fatigue_ok": true,
+    "variant": "round",
+    "deflection_mm": 1.289e-05,
+    "shift_mm": -0.25,
+    "steps": 567,
+    "phases": [
+      [
+        0,
+        "approach"
+      ],
+      [
+        44,
+        "grasp"
+      ],
+      [
+        73,
+        "pull"
+      ],
+      [
+        196,
+        "confirm"
+      ],
+      [
+        256,
+        "seat"
+      ],
+      [
+        390,
+        "release"
+      ],
+      [
+        419,
+        "withdraw"
+      ],
+      [
+        463,
+        "rest"
+      ]
+    ],
+    "peak_N": 0.808846,
+    "value": 17.27596,
+    "unit": "mm",
+    "rotation_slip_deg": 0.0,
+    "reason": "ok",
+    "track": "ad0d67aaaa27f5864d0b56e1454a3683c68c40431727ac0de42b37e598b8603b"
+  },
+  {
+    "task": "under",
+    "stress_MPa": 0.0,
+    "bend_min_MPa": 0.0,
+    "bend_max_MPa": 0.0,
+    "section": "",
+    "peak_tick": null,
+    "wrench": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "yield_factor": null,
+    "fatigue_factor": null,
+    "fatigue_1e8": null,
+    "strength_ok": true,
+    "fatigue_ok": true,
+    "variant": "round",
+    "deflection_mm": 1.289e-05,
+    "shift_mm": 0.25,
+    "steps": 567,
+    "phases": [
+      [
+        0,
+        "approach"
+      ],
+      [
+        44,
+        "grasp"
+      ],
+      [
+        73,
+        "pull"
+      ],
+      [
+        196,
+        "confirm"
+      ],
+      [
+        256,
+        "seat"
+      ],
+      [
+        390,
+        "release"
+      ],
+      [
+        419,
+        "withdraw"
+      ],
+      [
+        463,
+        "rest"
+      ]
+    ],
+    "peak_N": 0.808846,
+    "value": 17.27596,
+    "unit": "mm",
+    "rotation_slip_deg": 0.0,
+    "reason": "ok",
+    "track": "ef547bc8b70a0c64557acae6929cb01075623988280ab896ee18c9ef49da9ae6"
+  },
+  {
+    "task": "toe",
+    "stress_MPa": 0.0,
+    "bend_min_MPa": 0.0,
+    "bend_max_MPa": 0.0,
+    "section": "",
+    "peak_tick": null,
+    "wrench": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "yield_factor": null,
+    "fatigue_factor": null,
+    "fatigue_1e8": null,
+    "strength_ok": true,
+    "fatigue_ok": true,
+    "variant": "round",
+    "deflection_mm": 1.085e-05,
+    "shift_mm": 0,
+    "steps": 499,
+    "phases": [
+      [
+        0,
+        "under"
+      ],
+      [
+        39,
+        "pull"
+      ],
+      [
+        162,
+        "confirm"
+      ],
+      [
+        222,
+        "seat"
+      ],
+      [
+        356,
+        "exit"
+      ],
+      [
+        395,
+        "rest"
+      ]
+    ],
+    "peak_N": 0.420884,
+    "value": 16.99587,
+    "unit": "mm",
+    "rotation_slip_deg": 0.0,
+    "reason": "ok",
+    "track": "77276c85c447852806038005832268aea5cf8dcd5bb58032c808b21cf259ae1e"
+  },
+  {
+    "task": "toe",
+    "stress_MPa": 0.0,
+    "bend_min_MPa": 0.0,
+    "bend_max_MPa": 0.0,
+    "section": "",
+    "peak_tick": null,
+    "wrench": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "yield_factor": null,
+    "fatigue_factor": null,
+    "fatigue_1e8": null,
+    "strength_ok": true,
+    "fatigue_ok": true,
+    "variant": "round",
+    "deflection_mm": 1.068e-05,
+    "shift_mm": -0.25,
+    "steps": 499,
+    "phases": [
+      [
+        0,
+        "under"
+      ],
+      [
+        39,
+        "pull"
+      ],
+      [
+        162,
+        "confirm"
+      ],
+      [
+        222,
+        "seat"
+      ],
+      [
+        356,
+        "exit"
+      ],
+      [
+        395,
+        "rest"
+      ]
+    ],
+    "peak_N": 0.420884,
+    "value": 16.99587,
+    "unit": "mm",
+    "rotation_slip_deg": 0.0,
+    "reason": "ok",
+    "track": "864d77533d3645bb68f815ec61e3e1f564b4ec8371ee23af82590df47906d623"
+  },
+  {
+    "task": "toe",
+    "stress_MPa": 0.0,
+    "bend_min_MPa": 0.0,
+    "bend_max_MPa": 0.0,
+    "section": "",
+    "peak_tick": null,
+    "wrench": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "yield_factor": null,
+    "fatigue_factor": null,
+    "fatigue_1e8": null,
+    "strength_ok": true,
+    "fatigue_ok": true,
+    "variant": "round",
+    "deflection_mm": 1.045e-05,
+    "shift_mm": 0.25,
+    "steps": 501,
+    "phases": [
+      [
+        0,
+        "under"
+      ],
+      [
+        40,
+        "pull"
+      ],
+      [
+        163,
+        "confirm"
+      ],
+      [
+        223,
+        "seat"
+      ],
+      [
+        357,
+        "exit"
+      ],
+      [
+        397,
+        "rest"
+      ]
+    ],
+    "peak_N": 0.420884,
+    "value": 16.99587,
+    "unit": "mm",
+    "rotation_slip_deg": 0.0,
+    "reason": "ok",
+    "track": "ba357bae485f82cc729224cef02ac538092f200faa3f9d406c9f192f5c35a3b0"
+  },
+  {
+    "task": "twist",
+    "stress_MPa": 0.0,
+    "bend_min_MPa": 0.0,
+    "bend_max_MPa": 0.0,
+    "section": "",
+    "peak_tick": null,
+    "wrench": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "yield_factor": null,
+    "fatigue_factor": null,
+    "fatigue_1e8": null,
+    "strength_ok": true,
+    "fatigue_ok": true,
+    "variant": "round",
+    "deflection_mm": 1.335e-05,
+    "shift_mm": 0,
+    "steps": 1007,
+    "phases": [
+      [
+        0,
+        "approach"
+      ],
+      [
+        41,
+        "grasp"
+      ],
+      [
+        71,
+        "twist"
+      ],
+      [
+        761,
+        "remove"
+      ],
+      [
+        903,
+        "rest"
+      ]
+    ],
+    "peak_N": 0.8139,
+    "value": 13.58586,
+    "unit": "mm",
+    "rotation_slip_deg": 0.58082,
+    "reason": "ok",
+    "track": "dcca141316bd152001ea240c08bd00aa89651970bf5d37780ee329dc3de0721b"
+  },
+  {
+    "task": "twist",
+    "stress_MPa": 0.0,
+    "bend_min_MPa": 0.0,
+    "bend_max_MPa": 0.0,
+    "section": "",
+    "peak_tick": null,
+    "wrench": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "yield_factor": null,
+    "fatigue_factor": null,
+    "fatigue_1e8": null,
+    "strength_ok": true,
+    "fatigue_ok": true,
+    "variant": "round",
+    "deflection_mm": 1.335e-05,
+    "shift_mm": -0.25,
+    "steps": 1007,
+    "phases": [
+      [
+        0,
+        "approach"
+      ],
+      [
+        41,
+        "grasp"
+      ],
+      [
+        71,
+        "twist"
+      ],
+      [
+        761,
+        "remove"
+      ],
+      [
+        903,
+        "rest"
+      ]
+    ],
+    "peak_N": 0.959516,
+    "value": 13.58586,
+    "unit": "mm",
+    "rotation_slip_deg": 0.58082,
+    "reason": "ok",
+    "track": "79b8d1fc94b9656af41c768b901bf570394212004d90ec70be3fad8fb7b7b346"
+  },
+  {
+    "task": "twist",
+    "stress_MPa": 0.0,
+    "bend_min_MPa": 0.0,
+    "bend_max_MPa": 0.0,
+    "section": "",
+    "peak_tick": null,
+    "wrench": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "yield_factor": null,
+    "fatigue_factor": null,
+    "fatigue_1e8": null,
+    "strength_ok": true,
+    "fatigue_ok": true,
+    "variant": "round",
+    "deflection_mm": 1.335e-05,
+    "shift_mm": 0.25,
+    "steps": 1007,
+    "phases": [
+      [
+        0,
+        "approach"
+      ],
+      [
+        41,
+        "grasp"
+      ],
+      [
+        71,
+        "twist"
+      ],
+      [
+        761,
+        "remove"
+      ],
+      [
+        903,
+        "rest"
+      ]
+    ],
+    "peak_N": 0.961124,
+    "value": 13.58586,
+    "unit": "mm",
+    "rotation_slip_deg": 0.58082,
+    "reason": "ok",
+    "track": "08ac12a0a889b0c879e14df5996a63f9cf98710b1d24346b4d293e356721941c"
+  },
+  {
+    "task": "ring",
+    "stress_MPa": 36.82717242729449,
+    "bend_min_MPa": 0.0,
+    "bend_max_MPa": 33.606590783636115,
+    "section": "root",
+    "peak_tick": 8756,
+    "wrench": [
+      0.07011787735550036,
+      0.46184815638570925,
+      -0.6663015531975208,
+      0.02540485776157192,
+      8.039014463120132,
+      5.574931239203761
+    ],
+    "yield_factor": 31.77002,
+    "fatigue_factor": 12.64691,
+    "fatigue_1e8": 10.24379,
+    "strength_ok": true,
+    "fatigue_ok": true,
+    "variant": "round",
+    "deflection_mm": 0.00531603,
+    "shift_mm": 0,
+    "steps": 606,
+    "phases": [
+      [
+        0,
+        "engage"
+      ],
+      [
+        35,
+        "lift"
+      ],
+      [
+        435,
+        "unload"
+      ],
+      [
+        463,
+        "exit"
+      ],
+      [
+        502,
+        "rest"
+      ]
+    ],
+    "peak_N": 1.834294,
+    "value": 56.83785,
+    "unit": "deg",
+    "rotation_slip_deg": 0.0,
+    "reason": "ok",
+    "track": "2deb6e6548646fe1a0a37a7eeb07243feb7753d24ce289d2ac1f24fc9e6da2d2"
+  },
+  {
+    "task": "ring",
+    "stress_MPa": 35.85758468472351,
+    "bend_min_MPa": 0.0,
+    "bend_max_MPa": 30.964315937694167,
+    "section": "root",
+    "peak_tick": 9252,
+    "wrench": [
+      0.06599186546891508,
+      0.48770361172539506,
+      -0.6209141758672125,
+      0.02819315396519928,
+      7.489685662184605,
+      5.885849299308833
+    ],
+    "yield_factor": 32.62908,
+    "fatigue_factor": 12.98888,
+    "fatigue_1e8": 10.52079,
+    "strength_ok": true,
+    "fatigue_ok": true,
+    "variant": "round",
+    "deflection_mm": 0.00518922,
+    "shift_mm": -0.25,
+    "steps": 606,
+    "phases": [
+      [
+        0,
+        "engage"
+      ],
+      [
+        35,
+        "lift"
+      ],
+      [
+        435,
+        "unload"
+      ],
+      [
+        463,
+        "exit"
+      ],
+      [
+        502,
+        "rest"
+      ]
+    ],
+    "peak_N": 1.836342,
+    "value": 57.58334,
+    "unit": "deg",
+    "rotation_slip_deg": 0.0,
+    "reason": "ok",
+    "track": "90041eadf7cfde896fe8eac3478f4ee5e61c9d74e11ce32d7af3c987278b621d"
+  },
+  {
+    "task": "ring",
+    "stress_MPa": 36.04777683331819,
+    "bend_min_MPa": 0.0,
+    "bend_max_MPa": 33.664605301438144,
+    "section": "root",
+    "peak_tick": 6688,
+    "wrench": [
+      0.06943252629636117,
+      0.27929129533812186,
+      -0.7427217467539,
+      0.023470311884352668,
+      8.962293882037866,
+      3.3723534843423817
+    ],
+    "yield_factor": 32.45693,
+    "fatigue_factor": 12.92035,
+    "fatigue_1e8": 10.46528,
+    "strength_ok": true,
+    "fatigue_ok": true,
+    "variant": "round",
+    "deflection_mm": 0.0052017,
+    "shift_mm": 0.25,
+    "steps": 606,
+    "phases": [
+      [
+        0,
+        "engage"
+      ],
+      [
+        35,
+        "lift"
+      ],
+      [
+        435,
+        "unload"
+      ],
+      [
+        463,
+        "exit"
+      ],
+      [
+        502,
+        "rest"
+      ]
+    ],
+    "peak_N": 1.815599,
+    "value": 56.10822,
+    "unit": "deg",
+    "rotation_slip_deg": 0.0,
+    "reason": "ok",
+    "track": "8cd329c54eabf448c51de30f424be56705458c4f18f1bda8f883428a76c95fb8"
+  },
+  {
+    "task": "cover",
+    "stress_MPa": 79.693530623108,
+    "bend_min_MPa": -0.9532719258091396,
+    "bend_max_MPa": 74.63079371987934,
+    "section": "root",
+    "peak_tick": 5084,
+    "wrench": [
+      0.16440087229119088,
+      0.6048645741121034,
+      -1.6459068277491045,
+      0.028015905955679432,
+      19.868437487331267,
+      7.304374473533293
+    ],
+    "yield_factor": 14.68124,
+    "fatigue_factor": 5.84426,
+    "fatigue_1e8": 4.73376,
+    "strength_ok": true,
+    "fatigue_ok": true,
+    "variant": "round",
+    "deflection_mm": 0.01136512,
+    "shift_mm": 0,
+    "steps": 606,
+    "phases": [
+      [
+        0,
+        "engage"
+      ],
+      [
+        35,
+        "lift"
+      ],
+      [
+        435,
+        "unload"
+      ],
+      [
+        463,
+        "exit"
+      ],
+      [
+        502,
+        "rest"
+      ]
+    ],
+    "peak_N": 3.692173,
+    "value": 95.48105,
+    "unit": "deg",
+    "rotation_slip_deg": 0.0,
+    "reason": "ok",
+    "track": "aa031665160079b9b53963fbbab55e68fc86ac4be407437a1c2febfa82374dd4"
+  },
+  {
+    "task": "cover",
+    "stress_MPa": 64.42626395717151,
+    "bend_min_MPa": -1.2464728647714896,
+    "bend_max_MPa": 59.414816992679654,
+    "section": "root",
+    "peak_tick": 5744,
+    "wrench": [
+      0.1277304314213952,
+      0.6257724983505656,
+      -1.272381192346059,
+      0.035839485305248164,
+      15.355565841580223,
+      7.555651286754889
+    ],
+    "yield_factor": 18.1603,
+    "fatigue_factor": 7.22919,
+    "fatigue_1e8": 5.85553,
+    "strength_ok": true,
+    "fatigue_ok": true,
+    "variant": "round",
+    "deflection_mm": 0.00924419,
+    "shift_mm": -0.25,
+    "steps": 606,
+    "phases": [
+      [
+        0,
+        "engage"
+      ],
+      [
+        35,
+        "lift"
+      ],
+      [
+        435,
+        "unload"
+      ],
+      [
+        463,
+        "exit"
+      ],
+      [
+        502,
+        "rest"
+      ]
+    ],
+    "peak_N": 2.915793,
+    "value": 95.83193,
+    "unit": "deg",
+    "rotation_slip_deg": 0.0,
+    "reason": "ok",
+    "track": "be8060e1084e523b38eb171b039bf3cce305cedd78d4395908eb16fa09608a31"
+  },
+  {
+    "task": "cover",
+    "stress_MPa": 74.11240837044464,
+    "bend_min_MPa": -0.5805129096707933,
+    "bend_max_MPa": 55.90257566984131,
+    "section": "root",
+    "peak_tick": 8192,
+    "wrench": [
+      0.15299718006082935,
+      1.305461565951271,
+      -0.9772444792558488,
+      0.0252295494815844,
+      11.795453501337553,
+      15.761021500592147
+    ],
+    "yield_factor": 15.78683,
+    "fatigue_factor": 6.28437,
+    "fatigue_1e8": 5.09024,
+    "strength_ok": true,
+    "fatigue_ok": true,
+    "variant": "round",
+    "deflection_mm": 0.01056211,
+    "shift_mm": 0.25,
+    "steps": 606,
+    "phases": [
+      [
+        0,
+        "engage"
+      ],
+      [
+        35,
+        "lift"
+      ],
+      [
+        435,
+        "unload"
+      ],
+      [
+        463,
+        "exit"
+      ],
+      [
+        502,
+        "rest"
+      ]
+    ],
+    "peak_N": 3.489379,
+    "value": 95.14014,
+    "unit": "deg",
+    "rotation_slip_deg": 0.0,
+    "reason": "ok",
+    "track": "a5bf78942c0c159993d79386f6d542b0b63d7ebfcd64ce8527a46d22e30ee48c"
+  },
+  {
+    "task": "button",
+    "stress_MPa": 117.28299247599284,
+    "bend_min_MPa": -117.01929666422186,
+    "bend_max_MPa": 0.0,
+    "section": "root",
+    "peak_tick": 7144,
+    "wrench": [
+      0.2490877157449277,
+      0.0,
+      2.5803129352301135,
+      0.0,
+      -31.153234002993837,
+      0.0
+    ],
+    "yield_factor": 9.97587,
+    "fatigue_factor": 3.97116,
+    "fatigue_1e8": 3.21658,
+    "strength_ok": true,
+    "fatigue_ok": true,
+    "variant": "round",
+    "deflection_mm": 0.01678251,
+    "shift_mm": 0,
+    "steps": 473,
+    "phases": [
+      [
+        0,
+        "align"
+      ],
+      [
+        88,
+        "press"
+      ],
+      [
+        185,
+        "confirm"
+      ],
+      [
+        245,
+        "release"
+      ],
+      [
+        369,
+        "rest"
+      ]
+    ],
+    "peak_N": 3.665687,
+    "value": 1.68134,
+    "unit": "mm",
+    "rotation_slip_deg": 0.0,
+    "reason": "ok",
+    "track": "6f97a027a9785754646e671e2424e597a09853f0e644cbd13015081afe7360e4"
+  },
+  {
+    "task": "button",
+    "stress_MPa": 117.28299247599284,
+    "bend_min_MPa": -117.01929666422186,
+    "bend_max_MPa": 0.0,
+    "section": "root",
+    "peak_tick": 7144,
+    "wrench": [
+      0.2490877157449277,
+      -1.2092930841528103e-15,
+      2.5803129352301135,
+      -9.169144260478642e-16,
+      -31.153234002993837,
+      -1.4511805059628326e-14
+    ],
+    "yield_factor": 9.97587,
+    "fatigue_factor": 3.97116,
+    "fatigue_1e8": 3.21658,
+    "strength_ok": true,
+    "fatigue_ok": true,
+    "variant": "round",
+    "deflection_mm": 0.01678251,
+    "shift_mm": -0.25,
+    "steps": 473,
+    "phases": [
+      [
+        0,
+        "align"
+      ],
+      [
+        88,
+        "press"
+      ],
+      [
+        185,
+        "confirm"
+      ],
+      [
+        245,
+        "release"
+      ],
+      [
+        369,
+        "rest"
+      ]
+    ],
+    "peak_N": 3.665687,
+    "value": 1.68134,
+    "unit": "mm",
+    "rotation_slip_deg": 0.0,
+    "reason": "ok",
+    "track": "23c74f974b2abd4299bb0166b9b147419702786592c73e097d8bbd77aac4c32f"
+  },
+  {
+    "task": "button",
+    "stress_MPa": 117.28299247599284,
+    "bend_min_MPa": -117.01929666422186,
+    "bend_max_MPa": 0.0,
+    "section": "root",
+    "peak_tick": 7144,
+    "wrench": [
+      0.2490877157449277,
+      1.2092930841528103e-15,
+      2.5803129352301135,
+      9.169144260478642e-16,
+      -31.153234002993837,
+      1.4511805059628326e-14
+    ],
+    "yield_factor": 9.97587,
+    "fatigue_factor": 3.97116,
+    "fatigue_1e8": 3.21658,
+    "strength_ok": true,
+    "fatigue_ok": true,
+    "variant": "round",
+    "deflection_mm": 0.01678251,
+    "shift_mm": 0.25,
+    "steps": 473,
+    "phases": [
+      [
+        0,
+        "align"
+      ],
+      [
+        88,
+        "press"
+      ],
+      [
+        185,
+        "confirm"
+      ],
+      [
+        245,
+        "release"
+      ],
+      [
+        369,
+        "rest"
+      ]
+    ],
+    "peak_N": 3.665687,
+    "value": 1.68134,
+    "unit": "mm",
+    "rotation_slip_deg": 0.0,
+    "reason": "ok",
+    "track": "168c36f569fe68d98ad4295de0b472738082be449a9be782c2e92cfda5e3e9a0"
+  },
+  {
+    "task": "panel",
+    "stress_MPa": 18.123588075036643,
+    "bend_min_MPa": -18.068392974141123,
+    "bend_max_MPa": 9.751018008287092,
+    "section": "root",
+    "peak_tick": 4732,
+    "wrench": [
+      0.04797052876087451,
+      0.0,
+      0.5039350217444067,
+      0.0,
+      -4.810222676321803,
+      0.0
+    ],
+    "yield_factor": 64.55675,
+    "fatigue_factor": 25.69855,
+    "fatigue_1e8": 20.81541,
+    "strength_ok": true,
+    "fatigue_ok": true,
+    "variant": "round",
+    "deflection_mm": 0.00263855,
+    "shift_mm": 0,
+    "steps": 626,
+    "phases": [
+      [
+        0,
+        "align"
+      ],
+      [
+        88,
+        "press"
+      ],
+      [
+        153,
+        "swipe"
+      ],
+      [
+        332,
+        "confirm"
+      ],
+      [
+        392,
+        "release"
+      ],
+      [
+        522,
+        "rest"
+      ]
+    ],
+    "peak_N": 1.278209,
+    "value": 0.64894,
+    "unit": "mm",
+    "rotation_slip_deg": 0.0,
+    "reason": "ok",
+    "track": "410a4af79efa34ce750420bb96b3041d11198a6b1f781eea98860c475eff60e7"
+  },
+  {
+    "task": "panel",
+    "stress_MPa": 18.123587900944482,
+    "bend_min_MPa": -18.06839274406638,
+    "bend_max_MPa": 9.75102488773143,
+    "section": "root",
+    "peak_tick": 4732,
+    "wrench": [
+      0.04797052870316115,
+      -4.662519261978348e-07,
+      0.5039350214551886,
+      -3.6430098941160167e-07,
+      -4.810222615070603,
+      -1.1713321405425582e-05
+    ],
+    "yield_factor": 64.55675,
+    "fatigue_factor": 25.69855,
+    "fatigue_1e8": 20.81541,
+    "strength_ok": true,
+    "fatigue_ok": true,
+    "variant": "round",
+    "deflection_mm": 0.00263855,
+    "shift_mm": -0.25,
+    "steps": 626,
+    "phases": [
+      [
+        0,
+        "align"
+      ],
+      [
+        88,
+        "press"
+      ],
+      [
+        153,
+        "swipe"
+      ],
+      [
+        332,
+        "confirm"
+      ],
+      [
+        392,
+        "release"
+      ],
+      [
+        522,
+        "rest"
+      ]
+    ],
+    "peak_N": 1.278209,
+    "value": 0.64894,
+    "unit": "mm",
+    "rotation_slip_deg": 0.0,
+    "reason": "ok",
+    "track": "aafcc757c1fe9b576386733a0935bb633564f2cfc03b681a9bc9c8754f14a403"
+  },
+  {
+    "task": "panel",
+    "stress_MPa": 18.123587900944482,
+    "bend_min_MPa": -18.06839274406638,
+    "bend_max_MPa": 9.75102488773143,
+    "section": "root",
+    "peak_tick": 4732,
+    "wrench": [
+      0.04797052870316115,
+      4.662519261978348e-07,
+      0.5039350214551886,
+      3.6430098941160167e-07,
+      -4.810222615070603,
+      1.1713321405425582e-05
+    ],
+    "yield_factor": 64.55675,
+    "fatigue_factor": 25.69855,
+    "fatigue_1e8": 20.81541,
+    "strength_ok": true,
+    "fatigue_ok": true,
+    "variant": "round",
+    "deflection_mm": 0.00263855,
+    "shift_mm": 0.25,
+    "steps": 626,
+    "phases": [
+      [
+        0,
+        "align"
+      ],
+      [
+        88,
+        "press"
+      ],
+      [
+        153,
+        "swipe"
+      ],
+      [
+        332,
+        "confirm"
+      ],
+      [
+        392,
+        "release"
+      ],
+      [
+        522,
+        "rest"
+      ]
+    ],
+    "peak_N": 1.278209,
+    "value": 0.64894,
+    "unit": "mm",
+    "rotation_slip_deg": 0.0,
+    "reason": "ok",
+    "track": "64b0b5ad265fdddb7e361658fa03e3038a3fbf94bfca05278817e98872415bd7"
+  }
+]

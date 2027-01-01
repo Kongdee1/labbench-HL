@@ -1,0 +1,26 @@
+{
+  "id":"PCR01","status":"provisional","use":"fixed digital classroom kit only",
+  "basis":"miniPCR bio KT-1000-03, instructor guide v2.3 October 2025 pp.5,8,10-11,17-19,34,36",
+  "url":"https://www.minipcr.com/wp-content/uploads/KT100003_miniPCR_MissyBaker_InstructorGuide_V2.3_110525.pdf",
+  "pdf_sha256":"0c05379099c2bfdcef89b1cfa1ee08a741320ec33d41282c2ad8410ec8ab9699",
+  "carriers":"mobile-v4.json",
+  "ep":"ep15",
+  "cold":"freezer",
+  "stations":["F101 冷冻与分装","W202 洁净配液","T303 热循环","G304 电泳与成像"],
+  "stocks":[
+    {"id":"MM","name":"2× EZ PCR Master Mix · Load Ready","box_ul":700,"portion_ul":75,"area":"F101"},
+    {"id":"PM","name":"3× Primer Mix","box_ul":500,"portion_ul":50,"area":"F101"},
+    {"id":"A","name":"教学模板 A","box_ul":100,"portion_ul":10,"area":"F101"},
+    {"id":"B","name":"教学模板 B","box_ul":100,"portion_ul":10,"area":"F101"},
+    {"id":"H","name":"长片段对照 H","box_ul":100,"portion_ul":10,"area":"F101"},
+    {"id":"D","name":"短片段对照 D","box_ul":100,"portion_ul":10,"area":"F101"},
+    {"id":"L","name":"Fast DNA Ladder 2","box_ul":150,"portion_ul":15,"area":"G304"}
+  ],
+  "consumables":{"ep15":7,"pcr200":4,"small_tips":22,"large_tips":2,"gel_pack":1},
+  "gel_pack":["预制 2% 琼脂糖胶","荧光染料","TBE 缓冲液"],
+  "reaction_ul":{"MM":15,"PM":10,"template":5},
+  "load_ul":10,
+  "lanes":["L","A","B","H","D"],
+  "thermal_profile":"fixed teaching simulation only",
+  "display_cycles":30
+}

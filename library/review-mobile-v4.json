@@ -1,0 +1,13 @@
+{
+  "assembly": "assemblies/mobile-v4.json",
+  "status": "provisional",
+  "review": [
+    {"id":"MO4-01","type":"已改待核","name":"横梁与伸臂重叠","detail":"旧梁中心高 1385 mm，梁底比臂顶低 7 mm。暂将梁中心抬至 1416 mm，静态空隙为 24 mm。滑座、联接件、线缆和受力挠度尚未建模。","source":"../experiments/mobile_order/v4/validation/clearance.json"},
+    {"id":"MO4-02","type":"冲突","name":"长边夹持超行程","detail":"只借用 p96 的 85.48 × 127.76 mm 外廓。候选 WSG 行程 110 mm，模型开口 104 mm，均小于长边。暂夹 52 mm 宽凸台。模拟指力和整机质量不能作为选型依据。","source":"instruments/v1.json"},
+    {"id":"MO4-03","type":"冲突","name":"负向横移会撞本车立柱","detail":"后收时横轴移到 −280 mm，伸臂与立柱相交。当前横移指令限在 0 至 180 mm。纵向名义行程 700 mm，750 mm 深的口位不可达，暂用 635 mm。","source":"../experiments/mobile_order/v4/world.py"},
+    {"id":"MO4-04","type":"冲突","name":"窄间距与双臂极限姿态","detail":"中心距 1300 mm 时外包络只剩 66 mm，低于 80 mm 路权预留。1100 mm 时对伸腕体和横梁均相交。主试验暂用 1700 mm，极限姿态只作静态诊断。","source":"../experiments/mobile_order/v4/validation/clearance.json"},
+    {"id":"MO4-05","type":"待核","name":"双座、整盒与运输保持","detail":"车上主副座中心相距 180 mm，工作台设新旧两个口位。盒体 110 g，凸台 12 g，二者刚性一体。盒盖、枪头排布、卡扣、空满质量差、偏载及断电保持待核。","source":"assemblies/mobile-v4.json"},
+    {"id":"MO4-06","type":"待核","name":"备用读数位和撤离通道","detail":"B 位复用 A 位接口与暂用几何。横向行程上界扩到 5220 mm。限速 300 mm/s 的撤离只适用于停稳且能受控复位的模拟车。未验证驱动失效、救援拖车、硬制动和通信时延。","source":"../experiments/mobile_order/v4/room.py"},
+    {"id":"MO4-07","type":"冲突","name":"伸出时导向搭接不足","detail":"按伸臂外形，纵轴伸至 635 mm 时臂后端在 −135 mm，横梁前缘在 −192 mm。两者沿纵向相差 57 mm。仿真以理想滑动关节承载，三维图的滑套仅示意。需要增加真实导向搭接并复查悬臂挠度和干涉。","source":"../experiments/mobile_order/v4/model.py"}
+  ]
+}

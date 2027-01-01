@@ -1,0 +1,474 @@
+{
+ "seek": [
+  {
+   "options": {
+    "first_ml": 0.1,
+    "fraction": 0.85,
+    "growth": 3.0
+   },
+   "orders": 40,
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.603,
+   "mean_doses": 45.1,
+   "mean_time_s": 1980
+  },
+  {
+   "options": {
+    "first_ml": 0.1,
+    "fraction": 0.85,
+    "growth": 2.0
+   },
+   "orders": 40,
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.456,
+   "mean_doses": 47.5,
+   "mean_time_s": 2013
+  },
+  {
+   "options": {
+    "first_ml": 0.1,
+    "fraction": 0.7,
+    "growth": 3.0
+   },
+   "orders": 40,
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.476,
+   "mean_doses": 48.6,
+   "mean_time_s": 2065
+  },
+  {
+   "options": {
+    "first_ml": 0.05,
+    "fraction": 0.7,
+    "growth": 2.0
+   },
+   "orders": 40,
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.488,
+   "mean_doses": 60.4,
+   "mean_time_s": 2172
+  },
+  {
+   "options": {
+    "first_ml": 0.05,
+    "fraction": 0.7,
+    "growth": 3.0
+   },
+   "orders": 40,
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.674,
+   "mean_doses": 56.8,
+   "mean_time_s": 2175
+  },
+  {
+   "options": {
+    "first_ml": 0.05,
+    "fraction": 0.85,
+    "growth": 1.5
+   },
+   "orders": 40,
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.482,
+   "mean_doses": 63.1,
+   "mean_time_s": 2186
+  },
+  {
+   "options": {
+    "first_ml": 0.1,
+    "fraction": 0.55,
+    "growth": 3.0
+   },
+   "orders": 40,
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.394,
+   "mean_doses": 52.8,
+   "mean_time_s": 2188
+  },
+  {
+   "options": {
+    "first_ml": 0.1,
+    "fraction": 0.7,
+    "growth": 1.5
+   },
+   "orders": 40,
+   "false_release": 0,
+   "correct": 40,
+   "max_error_pct": 0.33,
+   "mean_doses": 54.7,
+   "mean_time_s": 2198
+  },
+  {
+   "options": {
+    "first_ml": 0.05,
+    "fraction": 0.85,
+    "growth": 3.0
+   },
+   "orders": 40,
+   "false_release": 0,
+   "correct": 39,
+   "max_error_pct": 0.262,
+   "mean_doses": 52.9,
+   "mean_time_s": 1994
+  },
+  {
+   "options": {
+    "first_ml": 0.05,
+    "fraction": 0.85,
+    "growth": 2.0
+   },
+   "orders": 40,
+   "false_release": 0,
+   "correct": 39,
+   "max_error_pct": 0.481,
+   "mean_doses": 56.5,
+   "mean_time_s": 2009
+  },
+  {
+   "options": {
+    "first_ml": 0.1,
+    "fraction": 0.85,
+    "growth": 1.5
+   },
+   "orders": 40,
+   "false_release": 0,
+   "correct": 39,
+   "max_error_pct": 0.209,
+   "mean_doses": 51.0,
+   "mean_time_s": 2042
+  },
+  {
+   "options": {
+    "first_ml": 0.1,
+    "fraction": 0.7,
+    "growth": 2.0
+   },
+   "orders": 40,
+   "false_release": 0,
+   "correct": 39,
+   "max_error_pct": 0.297,
+   "mean_doses": 50.3,
+   "mean_time_s": 2100
+  },
+  {
+   "options": {
+    "first_ml": 0.1,
+    "fraction": 0.55,
+    "growth": 2.0
+   },
+   "orders": 40,
+   "false_release": 0,
+   "correct": 39,
+   "max_error_pct": 0.531,
+   "mean_doses": 54.7,
+   "mean_time_s": 2238
+  },
+  {
+   "options": {
+    "first_ml": 0.05,
+    "fraction": 0.7,
+    "growth": 1.5
+   },
+   "orders": 40,
+   "false_release": 0,
+   "correct": 39,
+   "max_error_pct": 0.37,
+   "mean_doses": 65.6,
+   "mean_time_s": 2242
+  },
+  {
+   "options": {
+    "first_ml": 0.05,
+    "fraction": 0.55,
+    "growth": 2.0
+   },
+   "orders": 40,
+   "false_release": 0,
+   "correct": 39,
+   "max_error_pct": 0.479,
+   "mean_doses": 63.9,
+   "mean_time_s": 2245
+  },
+  {
+   "options": {
+    "first_ml": 0.05,
+    "fraction": 0.55,
+    "growth": 3.0
+   },
+   "orders": 40,
+   "false_release": 0,
+   "correct": 39,
+   "max_error_pct": 0.669,
+   "mean_doses": 60.4,
+   "mean_time_s": 2263
+  },
+  {
+   "options": {
+    "first_ml": 0.1,
+    "fraction": 0.55,
+    "growth": 1.5
+   },
+   "orders": 40,
+   "false_release": 0,
+   "correct": 39,
+   "max_error_pct": 0.249,
+   "mean_doses": 58.4,
+   "mean_time_s": 2302
+  },
+  {
+   "options": {
+    "first_ml": 0.05,
+    "fraction": 0.55,
+    "growth": 1.5
+   },
+   "orders": 40,
+   "false_release": 0,
+   "correct": 39,
+   "max_error_pct": 0.524,
+   "mean_doses": 69.0,
+   "mean_time_s": 2359
+  }
+ ],
+ "pid": [
+  {
+   "options": {
+    "first_ml": 0.1,
+    "target": 0.1,
+    "ki": 0.3
+   },
+   "orders": 40,
+   "false_release": 0,
+   "correct": 39,
+   "max_error_pct": 0.394,
+   "mean_doses": 87.3,
+   "mean_time_s": 2641
+  },
+  {
+   "options": {
+    "first_ml": 0.05,
+    "target": 0.1,
+    "ki": 0.3
+   },
+   "orders": 40,
+   "false_release": 0,
+   "correct": 39,
+   "max_error_pct": 0.42,
+   "mean_doses": 90.9,
+   "mean_time_s": 2705
+  },
+  {
+   "options": {
+    "first_ml": 0.1,
+    "target": 0.1,
+    "ki": 0.5
+   },
+   "orders": 40,
+   "false_release": 0,
+   "correct": 39,
+   "max_error_pct": 0.313,
+   "mean_doses": 94.3,
+   "mean_time_s": 2898
+  },
+  {
+   "options": {
+    "first_ml": 0.05,
+    "target": 0.1,
+    "ki": 0.2
+   },
+   "orders": 40,
+   "false_release": 0,
+   "correct": 38,
+   "max_error_pct": 0.309,
+   "mean_doses": 82.0,
+   "mean_time_s": 2362
+  },
+  {
+   "options": {
+    "first_ml": 0.1,
+    "target": 0.1,
+    "ki": 0.2
+   },
+   "orders": 40,
+   "false_release": 0,
+   "correct": 38,
+   "max_error_pct": 0.379,
+   "mean_doses": 76.9,
+   "mean_time_s": 2394
+  },
+  {
+   "options": {
+    "first_ml": 0.05,
+    "target": 0.1,
+    "ki": 0.5
+   },
+   "orders": 40,
+   "false_release": 0,
+   "correct": 38,
+   "max_error_pct": 0.538,
+   "mean_doses": 96.2,
+   "mean_time_s": 2910
+  },
+  {
+   "options": {
+    "first_ml": 0.05,
+    "target": 0.2,
+    "ki": 0.5
+   },
+   "orders": 40,
+   "false_release": 0,
+   "correct": 1,
+   "max_error_pct": 0.173,
+   "mean_doses": 15.8,
+   "mean_time_s": 871
+  },
+  {
+   "options": {
+    "first_ml": 0.05,
+    "target": 0.2,
+    "ki": 0.2
+   },
+   "orders": 40,
+   "false_release": 0,
+   "correct": 0,
+   "max_error_pct": null,
+   "mean_doses": 12.2,
+   "mean_time_s": 741
+  },
+  {
+   "options": {
+    "first_ml": 0.05,
+    "target": 0.2,
+    "ki": 0.3
+   },
+   "orders": 40,
+   "false_release": 0,
+   "correct": 0,
+   "max_error_pct": null,
+   "mean_doses": 12.2,
+   "mean_time_s": 741
+  },
+  {
+   "options": {
+    "first_ml": 0.05,
+    "target": 0.3,
+    "ki": 0.2
+   },
+   "orders": 40,
+   "false_release": 0,
+   "correct": 0,
+   "max_error_pct": null,
+   "mean_doses": 12.2,
+   "mean_time_s": 741
+  },
+  {
+   "options": {
+    "first_ml": 0.05,
+    "target": 0.3,
+    "ki": 0.3
+   },
+   "orders": 40,
+   "false_release": 0,
+   "correct": 0,
+   "max_error_pct": null,
+   "mean_doses": 12.2,
+   "mean_time_s": 741
+  },
+  {
+   "options": {
+    "first_ml": 0.05,
+    "target": 0.3,
+    "ki": 0.5
+   },
+   "orders": 40,
+   "false_release": 0,
+   "correct": 0,
+   "max_error_pct": null,
+   "mean_doses": 12.2,
+   "mean_time_s": 741
+  },
+  {
+   "options": {
+    "first_ml": 0.1,
+    "target": 0.2,
+    "ki": 0.2
+   },
+   "orders": 40,
+   "false_release": 0,
+   "correct": 0,
+   "max_error_pct": null,
+   "mean_doses": 12.2,
+   "mean_time_s": 741
+  },
+  {
+   "options": {
+    "first_ml": 0.1,
+    "target": 0.2,
+    "ki": 0.3
+   },
+   "orders": 40,
+   "false_release": 0,
+   "correct": 0,
+   "max_error_pct": null,
+   "mean_doses": 12.2,
+   "mean_time_s": 741
+  },
+  {
+   "options": {
+    "first_ml": 0.1,
+    "target": 0.3,
+    "ki": 0.2
+   },
+   "orders": 40,
+   "false_release": 0,
+   "correct": 0,
+   "max_error_pct": null,
+   "mean_doses": 12.2,
+   "mean_time_s": 741
+  },
+  {
+   "options": {
+    "first_ml": 0.1,
+    "target": 0.3,
+    "ki": 0.3
+   },
+   "orders": 40,
+   "false_release": 0,
+   "correct": 0,
+   "max_error_pct": null,
+   "mean_doses": 12.2,
+   "mean_time_s": 741
+  },
+  {
+   "options": {
+    "first_ml": 0.1,
+    "target": 0.3,
+    "ki": 0.5
+   },
+   "orders": 40,
+   "false_release": 0,
+   "correct": 0,
+   "max_error_pct": null,
+   "mean_doses": 12.2,
+   "mean_time_s": 741
+  },
+  {
+   "options": {
+    "first_ml": 0.1,
+    "target": 0.2,
+    "ki": 0.5
+   },
+   "orders": 40,
+   "false_release": 0,
+   "correct": 0,
+   "max_error_pct": null,
+   "mean_doses": 13.1,
+   "mean_time_s": 779
+  }
+ ]
+}

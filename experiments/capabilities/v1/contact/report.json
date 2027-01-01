@@ -1,0 +1,26 @@
+{
+  "markers": {
+    "n": 48,
+    "outcomes": {
+      "ok": 48
+    },
+    "legs": 96,
+    "p95_mm": 0.384,
+    "max_wrist_N": 2.7776
+  },
+  "c7": {
+    "n": 48,
+    "outcomes": {
+      "unregistered": 12,
+      "ok": 36
+    },
+    "legs": 72,
+    "p95_mm": 0.339,
+    "max_wrist_N": 2.7508
+  },
+  "paired": {
+    "markers": 12,
+    "both": 36
+  },
+  "sha256": "4dbf5a3cf783bfdcb208ff9564ec326ab0468f0c574043fc903259d7b9998c2d"
+}

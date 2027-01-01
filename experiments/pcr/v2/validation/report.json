@@ -1,0 +1,108 @@
+{
+  "phase": "validation",
+  "source": "a439dcd800488b5db5cec629bdb9352eb42dfd77",
+  "policy": "ce20c0393c8b4782a0ac1c91d47d983e90137212eb7e647897b74aeed3b199d9",
+  "reference": "c86d8b142937b21dbc395c214df3a69bf87fa5c4673a963c0fce3aba930ef2ec",
+  "paired_seeds": [
+    5293960379,
+    5293960380,
+    5293960381
+  ],
+  "probe_seed": 6298424914,
+  "dt_s": 0.002,
+  "substeps": 4,
+  "max_steps": 200000,
+  "python": "3.13.5",
+  "numpy": "2.6.0",
+  "mujoco": "3.17.0",
+  "pillow": "13.0.0",
+  "files": {
+    "normal.npz": "34fc2d16bf0892576632464e4bac94072de6f3e38d1dfb89075ea35b45b736d1",
+    "gel-5293960379-normal.png": "e354eef3fb10b7e45c59830245e4421da97ee5318dd611f35db7638eb62a8428",
+    "restart.npz": "a8ab38cfe65af5fe6dbd292fbfcea8e593b790e1ea38ed1807c7707a6079fd0e",
+    "gel-5293960379-restart.png": "e354eef3fb10b7e45c59830245e4421da97ee5318dd611f35db7638eb62a8428",
+    "cold.npz": "0f41081858cc9cd0cf9f2e6432ab4418d9a42f7563e44f1f6c21def14337423f",
+    "wrong_stock.npz": "bb4dddf71b630379a7993ca5fde6120ce57311f53401ca886dd25b2bac39af60",
+    "missing_tip.npz": "152256cb4374ed1167cb6799c28b642000cae8efd6c4d3fe4cfcc140cb9ceabb",
+    "wrong_tube.npz": "85de6d40448a42d05be78696dfc2dce4dbd6824a9b8192ece3940a2b02e68d93",
+    "lid.npz": "8058bbe285da64132a753fc28a3632fb03db2d4519ec7ca2ac047bd57a26599d",
+    "no_permit.npz": "cc7bd01b30dfd2e215b58627c31aef8f7e06161e76f24c2a930b389b9cb49a32",
+    "swap_lane.npz": "c15e1e987fce1d989906716e74eb9230b1ecd9f0bc5eb4bef71195af6451b48e",
+    "weak_control.npz": "a556fd351e7c7be4a8c2c1891f51f13222ce8addd33741258525d9e90f41cb63",
+    "gel-5293960379-weak_control.png": "b48ca0c087a5f3dd5c30624f81c9e176458e0ad6dcb7f6f7375d394768b2a037",
+    "wrong_ack.npz": "34fc2d16bf0892576632464e4bac94072de6f3e38d1dfb89075ea35b45b736d1",
+    "gel-5293960379-wrong_ack.png": "e354eef3fb10b7e45c59830245e4421da97ee5318dd611f35db7638eb62a8428",
+    "gel-5293960380-normal.png": "bdbde73a1e9c24c515775f2123741e48a6d91b455d07d6035ad0216797ce1a05",
+    "gel-5293960380-restart.png": "bdbde73a1e9c24c515775f2123741e48a6d91b455d07d6035ad0216797ce1a05",
+    "gel-5293960380-weak_control.png": "6f97edac2ace4b48222662285a3d88b55bcce9af6456bf1a33d7433c63798a8c",
+    "gel-5293960380-wrong_ack.png": "bdbde73a1e9c24c515775f2123741e48a6d91b455d07d6035ad0216797ce1a05",
+    "gel-5293960381-normal.png": "a2723fa5e5328151b6d26fd0bf768f5e6cc6a7bd1b48b2e6618f349fdabdbb25",
+    "gel-5293960381-restart.png": "a2723fa5e5328151b6d26fd0bf768f5e6cc6a7bd1b48b2e6618f349fdabdbb25",
+    "gel-5293960381-weak_control.png": "54539f5595a9853461c4ce9921a8d09721aa5ac8a71489fb48b52e5ece854d0f",
+    "gel-5293960381-wrong_ack.png": "a2723fa5e5328151b6d26fd0bf768f5e6cc6a7bd1b48b2e6618f349fdabdbb25",
+    "contacts.npz": "f57724cc0c7d41da79fc415ebc2e3469319233c72e0cab0f1d0fdaadfff74e73",
+    "trials.jsonl.gz": "79d446c4eddd1e6f4b84948856c69d8529ab9a233f0eded07ee6487039503b31",
+    "probes.json": "0854877b19533cf4395a8de9005a28a43fd1adac20565ef4ff0349771d2756f6",
+    "comparison.csv": "6cf7434f6a038cad4b244ec1fd66f80e089ee6b40b25e5b4f324b4b43319ea62",
+    "probes.csv": "dff6b596da4178b0cdd4b8f2bfa0b1be04765a8a2d455e83cc007c717dfc368a"
+  },
+  "summary": {
+    "trials": 33,
+    "closed": 6,
+    "held": 27,
+    "failed": 0,
+    "v1_only_sealed": 3,
+    "mean_completed_s": {
+      "v1_s": 240.0453,
+      "v2_s": 336.9187,
+      "delta_s": 96.8733,
+      "contact_s": 96.87
+    },
+    "operations": 1276,
+    "reasons": {
+      "ok": 1273,
+      "obstruction": 3
+    },
+    "contacts": {
+      "ep15": {
+        "successes": {
+          "place": 197,
+          "open": 350,
+          "close": 336
+        },
+        "min_grip_N": 0.6647665,
+        "min_clearance_mm": 35.9964692,
+        "max_free_xy_mm": 0.0881203,
+        "max_tilt_deg": 0.116456,
+        "min_held_deg": 112.0481156,
+        "max_sealed_deg": 0.0282539,
+        "min_rim_N": 0.0607865,
+        "max_tool_N": 0.0848911
+      },
+      "pcr200": {
+        "successes": {
+          "place": 108,
+          "open": 156,
+          "close": 126
+        },
+        "min_grip_N": 0.3835756,
+        "min_clearance_mm": 35.9961065,
+        "max_free_xy_mm": 0.0710848,
+        "max_tilt_deg": 0.2096744,
+        "min_held_deg": 112.0486878,
+        "max_sealed_deg": 0.0461258,
+        "min_rim_N": 0.0219236,
+        "max_tool_N": 0.031503
+      }
+    },
+    "probes": 40,
+    "probe_reasons": {
+      "ok": 8,
+      "grip": 9,
+      "interference": 7,
+      "rebound": 8,
+      "obstruction": 8
+    },
+    "probe_failed": 1
+  }
+}

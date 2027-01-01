@@ -1,0 +1,39 @@
+{
+  "source": "ba81c2543784a788831a07bf4e323de2c4abd6ac",
+  "snapshot": {
+    "python": "3.13.5",
+    "dependencies": "stdlib",
+    "development": "ee8826f474ba1857e071668c103b26660d2634e8fd19dd3a2d3033cfdf239740",
+    "files": {
+      "docs/capabilities/actions.csv": "f7d1ad74b039aff647fd32f154b57c12f847461aea4a7ca85843c5280e1d6146",
+      "experiments/capabilities/v1/PROTOCOL.md": "f19b5aa12165ff2c53c7b81c5f9883b2a124e49b52a49a7c650855383cd387a0",
+      "experiments/capabilities/v1/cases.py": "c0718a8b0124e92c33c2cf85d93947278b7c754a69ae0bf97bad4982beac4165",
+      "experiments/capabilities/v1/judges.py": "78205f6b2908c06f24b495d261b776a44e4e7f7cabd171942947ebb661e4d97b",
+      "experiments/capabilities/v1/study.py": "050d6e05a0820a68091e268bf10fe27cce3315c3588bdb7c75523cf920715c3e",
+      "experiments/capabilities/v1/run.py": "58986c569d8ce2966f917b69929a72e6e47f5d7e1772960773cbcdc122147bbf",
+      "experiments/capabilities/v1/flows.py": "c7195e878ed22fc6cabed508976408de069a45fccbfda45d21b8e71c21f243d1",
+      "policies/capabilities_v1/core.py": "e51aeaec5a7d92db0de8bb6f6a8b0aadb7fd2eeb02d083bdf8b7e8235e6814f5",
+      "policies/capabilities_v1/logistics.py": "c34f4e17b3e851c82f31ad733da3ef8c4632a143ced0c1be9bc2407f408e2a3d",
+      "policies/capabilities_v1/motion.py": "31cdf76493112f7d51eb9a25912dcecf7a7be59b9be0acb7162cf4e9589ba206",
+      "policies/capabilities_v1/quantities.py": "33ddd54964c8d8e2d590f3dbcd924b6043d2a29363f72433c8e267ac21059426",
+      "policies/capabilities_v1/records.py": "191eb2eb134fe864ea4ccb8f098204701e8bb40e7b238870238741cd561aa291",
+      "policies/capabilities_v1/worker.py": "65149ab50f957f6f25935b5e7c94a451f3d7df00857a15c448731bcc4a733a59"
+    },
+    "policies": {
+      "c0": "3d60f6567ad0966886e30c901d1a6cdd017722d6935960870ad36ac52fe90172",
+      "c1": "8bcdfe2c0990532985f67e23baeba59e6139b626691011a4801e5056a87aa458",
+      "c2": "b742ea2759c5f6b74df4d6f1586e6adc44b62da4938f59404a5f3e600398cdbb",
+      "c3": "9001f1bce00e79d2a19eab56eaffcccecbefd04641a4c10e1fe5ff618c5fcdab",
+      "c4": "c952e756377621220e7c9051b7a2073b060228b9634060311e5f8f290389961a",
+      "c5": "6cd7ee1964f96ea8ddcbca2f2105f5637a4623f26b755a01b2cdcd2a73591a1d",
+      "c6": "4df0f0361a8fe888d02b80cc9561c132ed14268bf60a770e93ee7f4f240cd740",
+      "c7": "05df478192a4d28d1f4e9533baa2032a6050ac0c170cfb9e2845f5d1af136877"
+    },
+    "selected": "c7",
+    "params": {
+      "gain": 0.55,
+      "threshold": 85,
+      "compensation": 1
+    }
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "steps": 180,
+  "seconds": 0.36,
+  "min_mm": 466.0,
+  "service_mm_s": 0.0,
+  "peak": 0,
+  "triple_s": 0.0,
+  "overlap_s": 0.0,
+  "offset_mm": 0.00014,
+  "grip_N": null,
+  "max_mm": 0,
+  "moves": [],
+  "issues": [],
+  "events": [
+    {
+      "t": 0,
+      "event": "check_stock",
+      "cart": null,
+      "station": "F101",
+      "duration": 180,
+      "order": "PCR01-5293960379",
+      "verified": false
+    },
+    {
+      "t": 180,
+      "event": "hold",
+      "cart": null,
+      "reason": "cold_unverified"
+    }
+  ],
+  "seats": [
+    "pad0",
+    "pad1",
+    "pad3"
+  ],
+  "layout": [
+    [
+      "pad0",
+      true
+    ],
+    [
+      "pad1",
+      true
+    ],
+    [
+      "pad3",
+      true
+    ]
+  ],
+  "seed": 5293960379,
+  "order": "PCR01-5293960379",
+  "scene": "cold",
+  "status": "cold_unverified",
+  "device": "idle",
+  "run": null,
+  "receipt": null,
+  "delay": [
+    36,
+    26,
+    40
+  ],
+  "tally": {
+    "remaining": {
+      "stock-MM": {
+        "MM": 700
+      },
+      "stock-PM": {
+        "PM": 500
+      },
+      "stock-A": {
+        "A": 100
+      },
+      "stock-B": {
+        "B": 100
+      },
+      "stock-H": {
+        "H": 100
+      },
+      "stock-D": {
+        "D": 100
+      },
+      "stock-L": {
+        "L": 150
+      }
+    },
+    "sealed": [
+      "stock-A",
+      "stock-B",
+      "stock-D",
+      "stock-H",
+      "stock-L",
+      "stock-MM",
+      "stock-PM"
+    ],
+    "supplies": {
+      "ep15": 7,
+      "pcr200": 4,
+      "small_tips": 22,
+      "large_tips": 2,
+      "gel_pack": 1
+    },
+    "tips": [],
+    "entries": [],
+    "ep": {
+      "MM": "EP1",
+      "H": "EP2",
+      "A": "EP3",
+      "D": "EP4",
+      "B": "EP5",
+      "PM": "EP6",
+      "L": "EP7"
+    },
+    "tubes": {
+      "A": "P1",
+      "B": "P2",
+      "H": "P3",
+      "D": "P4"
+    }
+  },
+  "gel": null,
+  "image_sha": null,
+  "operations": [],
+  "fixtures": {},
+  "checks": []
+}
