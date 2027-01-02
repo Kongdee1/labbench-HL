@@ -1,7 +1,7 @@
 {
   "version": "hw-v1",
   "drawn_utc": "2027-01-02",
-  "note": "两套硬件版本的回填：gantry 来自 PCR v6（labbench/capabilities-v1 6fad522），arm 来自 labbench/arm-tasks-v1 3677336。每件都带 version 标记，全部 provisional，全部只有仿真依据。未登记：H04（对照件，控制失败）、STD01–05（紧固件，随结构定）、BUY01–06（龙门整机未选型）、R01/R02 储位行、T01/T03 替身、J01–J08 故障工装。PCR v6 的 R01/R02 与机械臂清单的 R01/R02 含义不同，因此全部改用新编号。带 s 的尺寸按管型比例缩放（EP 1、薄壁 0.6），两档数值都列出；公差与 0.056 mm 上方间隙在来源里不带 s，不随之缩放。",
+  "note": "两套硬件版本的回填：gantry 来自 PCR v6（labbench/capabilities-v1 6fad522），arm 来自 labbench/arm-tasks-v1 3677336。每件都带 version 标记，全部 provisional，全部只有仿真依据。未登记：H04（对照件，控制失败）、STD01–05（紧固件，随结构定）、BUY01–06（龙门整机未选型）、R01/R02 储位行、T01/T03 替身、J01–J08 故障工装。PCR v6 的 R01/R02 与机械臂清单的 R01/R02 含义不同，因此全部改用新编号。带 s 的尺寸按管型比例缩放（EP 1、薄壁 0.6），两档数值都列出；公差与 0.056 mm 上方间隙在来源里不带 s，不随之缩放。开盖一路（r-*）按 Ronge 2027-01-02 的决定保留并冻结，不再当作边界能力删除：A 路适配现有人类实验室，B 路做全自动穿刺密封实验室，两路并存。",
   "items": {
     "g-palm": {
       "name": "夹爪掌体",
@@ -21,7 +21,8 @@
       "interface": "装 g-finger-left 与 g-finger-right；XYZ 局部原点见原图表",
       "verification": "壳体紧固接口与背部走线",
       "simulation": "none",
-      "origin": "library/parts/pcr-v6-register.csv:H01"
+      "origin": "library/parts/pcr-v6-register.csv:H01",
+      "route": "A"
     },
     "g-finger-left": {
       "name": "左指及承托趾",
@@ -43,7 +44,8 @@
       "interface": "装 g-palm；与 g-finger-right 镜像联动",
       "verification": "接触摩擦与薄壁损伤",
       "simulation": "none",
-      "origin": "library/parts/pcr-v6-register.csv:H02"
+      "origin": "library/parts/pcr-v6-register.csv:H02",
+      "route": "A"
     },
     "g-finger-right": {
       "name": "右指及承托趾",
@@ -58,7 +60,8 @@
       "interface": "装 g-palm；同一开合轴",
       "verification": "对称性与联动回差",
       "simulation": "none",
-      "origin": "library/parts/pcr-v6-register.csv:H03"
+      "origin": "library/parts/pcr-v6-register.csv:H03",
+      "route": "A"
     },
     "g-post-rib": {
       "name": "侧柱与背筋圆棱",
@@ -87,7 +90,8 @@
       "verification": "过渡圆角与表面缺陷、高载荷强度与疲劳余量",
       "simulation": "none",
       "origin": "library/parts/pcr-v6-register.csv:H05",
-      "rationale": "主方案。对照件 H04（原圆棱、悬臂 10 mm）控制失败，不登记。"
+      "rationale": "主方案。对照件 H04（原圆棱、悬臂 10 mm）控制失败，不登记。",
+      "route": "A"
     },
     "g-rail-face": {
       "name": "固定导向面",
@@ -123,7 +127,8 @@
           "length"
         ],
         "source": "experiments/pcr/v4/README.md:52 · library/assemblies/pcr-v2.json inserts.scale"
-      }
+      },
+      "route": "A"
     },
     "g-sleeve-slide": {
       "name": "管套双侧滑条与脊板",
@@ -140,7 +145,8 @@
       "interface": "与导向副同轴；承接 g-sleeve-ledge",
       "verification": "质量未实测、同轴度",
       "simulation": "none",
-      "origin": "library/parts/pcr-v6-register.csv:D02"
+      "origin": "library/parts/pcr-v6-register.csv:D02",
+      "route": "A"
     },
     "g-sleeve-ledge": {
       "name": "管套承托台与两侧壁",
@@ -175,7 +181,8 @@
           "half_span_tolerance"
         ],
         "source": "experiments/pcr/v4/README.md:52 · library/assemblies/pcr-v2.json inserts.scale"
-      }
+      },
+      "route": "A"
     },
     "g-sleeve-clip": {
       "name": "管套固定扣边",
@@ -216,7 +223,8 @@
           "gap_tolerance"
         ],
         "source": "experiments/pcr/v4/README.md:52 · library/assemblies/pcr-v2.json inserts.scale"
-      }
+      },
+      "route": "A"
     },
     "g-sleeve-stop": {
       "name": "管套后止挡",
@@ -232,7 +240,8 @@
       "interface": "止挡至滑条支脚纳入碰撞检查",
       "verification": "安装孔、与接触原语的对应",
       "simulation": "none",
-      "origin": "library/parts/pcr-v6-register.csv:D05"
+      "origin": "library/parts/pcr-v6-register.csv:D05",
+      "route": "A"
     },
     "g-sleeve-handle": {
       "name": "管套手柄与连臂",
@@ -252,7 +261,8 @@
       "interface": "夹爪抓取面；连 g-sleeve-slide",
       "verification": "夹持面与承载",
       "simulation": "none",
-      "origin": "library/parts/pcr-v6-register.csv:D06"
+      "origin": "library/parts/pcr-v6-register.csv:D06",
+      "route": "A"
     },
     "g-rail-base": {
       "name": "导轨底板与支腿",
@@ -267,7 +277,8 @@
       "interface": "承接被动导向副与 g-rail-face",
       "verification": "仅示意；安装孔与真实干涉",
       "simulation": "none",
-      "origin": "library/parts/pcr-v6-register.csv:D07"
+      "origin": "library/parts/pcr-v6-register.csv:D07",
+      "route": "A"
     },
     "g-datum-mark": {
       "name": "被动基准标记",
@@ -284,7 +295,8 @@
       "interface": "刻在导轨安装面上，不增加运动轴",
       "verification": "遮挡、测深精度；0.005 mm 量化是假设",
       "simulation": "none",
-      "origin": "library/parts/pcr-v6-register.csv:D08"
+      "origin": "library/parts/pcr-v6-register.csv:D08",
+      "route": "shared"
     },
     "g-wear-gauge": {
       "name": "离线轮廓量规",
@@ -300,7 +312,8 @@
       "interface": "离线测 g-post-rib 的退化深度",
       "verification": "校准重复性与更换线；0.040 mm 拒绝线是暂定",
       "simulation": "none",
-      "origin": "library/parts/pcr-v6-register.csv:J09"
+      "origin": "library/parts/pcr-v6-register.csv:J09",
+      "route": "A"
     },
     "g-tube-shoulder": {
       "name": "加宽定位肩试件",
@@ -360,7 +373,8 @@
           "half_width_tolerance"
         ],
         "source": "experiments/pcr/v4/README.md:52 · library/assemblies/pcr-v2.json inserts.scale"
-      }
+      },
+      "route": "A"
     },
     "a-base": {
       "name": "机械臂固定基座",
@@ -375,7 +389,8 @@
       "interface": "承载 a-ur12e",
       "verification": "倾覆力矩、动态挠度、定位基准",
       "simulation": "none",
-      "origin": "library/assemblies/arm-v1.csv:R02"
+      "origin": "library/assemblies/arm-v1.csv:R02",
+      "route": "shared"
     },
     "a-flange-adapter": {
       "name": "法兰转接件",
@@ -392,7 +407,8 @@
       "verification": "孔向紧固与定位、工具中心标定",
       "simulation": "none",
       "origin": "library/assemblies/arm-v1.csv:R04",
-      "rationale": "优先件：没有它夹爪装不上臂。"
+      "rationale": "优先件：没有它夹爪装不上臂。",
+      "route": "shared"
     },
     "a-gripper-power": {
       "name": "夹爪独立供电与随动线缆",
@@ -409,7 +425,8 @@
       "verification": "峰值电流、弯折半径、断电保持与故障状态",
       "simulation": "none",
       "origin": "library/assemblies/arm-v1.csv:R05",
-      "rationale": "优先件：断电保持决定夹着工件断电时会不会掉。"
+      "rationale": "优先件：断电保持决定夹着工件断电时会不会掉。",
+      "route": "shared"
     },
     "a-slide": {
       "name": "水平滑台（备选）",
@@ -427,7 +444,8 @@
       "verification": "替代固定安装后的支撑与停靠互锁",
       "simulation": "none",
       "origin": "library/assemblies/arm-v1.csv:R03",
-      "rationale": "远距备选，不在首台范围。"
+      "rationale": "远距备选，不在首台范围。",
+      "route": "shared"
     },
     "a-jacket-cup": {
       "name": "夹套杯与锁盖",
@@ -452,7 +470,8 @@
       "verification": "壁厚与夹套、锁盖开合力、抓取变形、实际皮重",
       "simulation": "none",
       "origin": "experiments/arm_station/v1/handling.py",
-      "rationale": "尺寸全部来自仿真假设，没有实物依据。"
+      "rationale": "尺寸全部来自仿真假设，没有实物依据。",
+      "route": "B"
     },
     "a-marked-pin-seat": {
       "name": "带标记方销座与读头",
@@ -473,7 +492,8 @@
       "verification": "读头成像未模拟；缺标、读数不一致或超 ±4.1 mm 须零探入",
       "simulation": "none",
       "origin": "experiments/arm_tasks/v1/flow/marked/PROTOCOL.md",
-      "rationale": "只靠力反馈的两版都出现未完成对接，所以加标记与读头。成绩不得计入无标记组。"
+      "rationale": "只靠力反馈的两版都出现未完成对接，所以加标记与读头。成绩不得计入无标记组。",
+      "route": "shared"
     },
     "s-finger-flat": {
       "name": "平指",
@@ -492,7 +512,8 @@
       "interface": "装 s-gripper-wpg",
       "verification": "安装耳紧固件与夹持变形",
       "simulation": "none",
-      "origin": "library/assemblies/bench-v1.csv:B02"
+      "origin": "library/assemblies/bench-v1.csv:B02",
+      "route": "shared"
     },
     "s-finger-step": {
       "name": "阶梯指",
@@ -516,7 +537,8 @@
       "interface": "装 s-gripper-wpg；取空管与空板",
       "verification": "外裙与孔板偏角",
       "simulation": "none",
-      "origin": "library/assemblies/bench-v1.csv:B03"
+      "origin": "library/assemblies/bench-v1.csv:B03",
+      "route": "shared"
     },
     "s-pin-square": {
       "name": "方销",
@@ -536,7 +558,106 @@
       "interface": "装在工具端，用于方销对接",
       "verification": "固定座与防松",
       "simulation": "none",
-      "origin": "library/assemblies/bench-v1.csv:B04"
+      "origin": "library/assemblies/bench-v1.csv:B04",
+      "route": "shared"
+    },
+    "r-blade": {
+      "name": "单片撬头",
+      "class": "自定义件",
+      "line": "bio",
+      "version": "gantry",
+      "route": "A",
+      "status": "provisional",
+      "basis": "concept",
+      "spec": {
+        "source_step": "experiments/contact/v5/blade.step",
+        "approach": "从负 X 侧进入，视觉对位加轻触找位",
+        "open_angle_deg": 110
+      },
+      "interface": "装在工具端；配 r-rack-leaf 与 ep15 原厂翻盖管",
+      "verification": "真实 Safe-Lock 解扣载荷与铰链回弹尚无同型标定；0.509 mm 局部最小间隙",
+      "simulation": "geometry-only",
+      "origin": "experiments/contact/v6/README.md",
+      "rationale": "420 个开盖场景中 336 个达到约 110°，其余 84 个触发载荷停止。松手后的开度取决于铰链，所以要配弹片。"
+    },
+    "r-rack-leaf": {
+      "name": "管架保持弹片",
+      "class": "自定义件",
+      "line": "bio",
+      "version": "gantry",
+      "route": "A",
+      "status": "provisional",
+      "basis": "concept",
+      "spec": {
+        "feature": "带圆凸点的弹片，装在撬头对侧（正 X）",
+        "hold_angle_deg": 90,
+        "hold_seconds": 5,
+        "extra_axes": 0
+      },
+      "interface": "加在管架上，不增加运动轴；配 r-blade",
+      "verification": "弹片寿命、真实铰链回弹、密封性；更紧的盖子仍可能重新弹开",
+      "simulation": "geometry-only",
+      "origin": "experiments/contact/v7/README.md",
+      "rationale": "有了它，撬头离开 5 秒期间 336 组都能保持至少 90°，回扣检查也都通过；没有它就得让撬头一直占着夹爪。"
+    },
+    "r-device-door": {
+      "name": "设备门",
+      "class": "自定义件",
+      "line": "bio",
+      "version": "gantry",
+      "route": "A",
+      "status": "provisional",
+      "basis": "concept",
+      "spec": {
+        "model": "独立直线执行器的简化模型",
+        "confirm": "限时等候加编码器与限位连续确认"
+      },
+      "interface": "设备交接：方销对接成功后才允许解锁、开门",
+      "verification": "密封性未模拟；定时开门会漏掉迟到回执，必须用连续确认",
+      "simulation": "geometry-only",
+      "origin": "experiments/p1/v1/README.md",
+      "rationale": "原来按定时开门，漏掉迟到的回执；改成限时等候加连续确认后 66/66 通过。"
+    },
+    "r-device-drawer": {
+      "name": "设备抽屉",
+      "class": "自定义件",
+      "line": "bio",
+      "version": "gantry",
+      "route": "A",
+      "status": "provisional",
+      "basis": "concept",
+      "spec": {
+        "model": "独立直线执行器的简化模型",
+        "sequence": "开门后伸屉，收屉后关门锁止"
+      },
+      "interface": "设备交接：配 r-device-door 与 r-blade",
+      "verification": "阻挡、回弹、过紧与锁止失败的中止条件；未模拟整机换工具与跨站干涉",
+      "simulation": "geometry-only",
+      "origin": "experiments/p1/v1/README.md",
+      "rationale": "压合目标原来偏高，6 个过紧盖全被扣上；降低压合目标并在卸力后复核。"
+    },
+    "a-finger-slip-sense": {
+      "name": "夹指滑移读出",
+      "class": "自定义件",
+      "line": "bio",
+      "version": "arm",
+      "route": "shared",
+      "status": "provisional",
+      "basis": "principle",
+      "spec": {
+        "reads": "杯相对指面的位移",
+        "noise_mm": [
+          0.03,
+          0.06
+        ],
+        "friction_min": 0.11,
+        "mounts_on": "s-finger-flat"
+      },
+      "interface": "装在 s-finger-flat 指面；输出给搬运技能作滑移判据",
+      "verification": "实际噪声、指面摩擦系数实测、湿手套或液膜下的变化、标定方式",
+      "simulation": "none",
+      "origin": "experiments/carry/v1/README.md",
+      "rationale": "带液搬运时杯一旦滑移，到站复称的差值就分不清是洒了还是没夹稳。指面对杯的摩擦系数扫描下限为 0.11，低于它滑移必然发生。"
     }
   }
 }

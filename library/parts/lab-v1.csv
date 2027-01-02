@@ -1,57 +1,65 @@
-编号,名称,类别,线,版本,改自,状态,仿真,接口,定型前核对
-carrier-a,载体底板 A,自定义件,shared,,,provisional,none,底面三点配 carrier-seat；上表面按工位换装具；侧面留 tag-slot,重复落座偏差、夹爪抓取面、满载下的挠度
-carrier-seat,载体运动学座,自定义件,shared,,,provisional,none,装在冷区、配液位、设备接收位和秤盘旁的固定面,重复性实测、清洁可达性、与夹爪退让空间
-tag-slot,载体机读标记位,自定义件,shared,,,provisional,geometry-only,配腕部相机；MO2 已验证平面标记读取,两侧读数一致性、反光、脏污
-plate-96-sealed,封闭 96 孔反应板,外购件,bio,,,provisional,ready,坐进 carrier-a；封膜见 septum-film；孔位映射沿用 p96,与热循环仪孔型配合、封膜后的热传导、穿刺后形变
-septum-film,可穿刺封膜,外购件,shared,,,provisional,none,封 plate-96-sealed 与 ep15-septum；针见 pierce-needle,重复穿刺后的密封与残留、耐温循环、穿刺力落在 3–10 N、穿透时的力突变是否可辨认
-pierce-needle,穿刺分液针,外购件,bio,,,provisional,none,装在移液头；配 septum-film；退出后需擦拭位,穿刺力、挂滴、交叉污染、针道堵塞
-ep15-septum,Safe-Lock 1.5 mL 改隔膜盖,改造件,bio,,ep15,provisional,geometry-only,配 ep-rack 与 pierce-needle,隔膜盖压入力、密封、穿刺后残留、离心耐受
-cold-holder,冷区管座,自定义件,bio,,,provisional,none,坐进 carrier-a；配 ep15-septum 与 ep20,取放净空、温度均匀性、结露、退针时的压管力与管是否跟起
-supply-port,固定供液口,自定义件,shared,,,provisional,none,对应能力编号 VOL11；接收件坐在 carrier-seat 上,对位重复性、死体积、阀关断时的残留
-waste-chute,单向废弃滑槽,自定义件,shared,,,provisional,none,扩增后区专用，物件只出不进,卡料、气流方向、满料检测、封板实际总高、满载载体确实过不去
-reagent-bottle-septum,100 mL 储瓶改隔膜盖,改造件,bio,,gl100,provisional,geometry-only,配 pierce-needle 与瓶托,隔膜耐溶剂、通气过滤、取液后残留
-titration-cup,100 mL 高型烧杯改定位环,改造件,ch1,,beaker50,provisional,none,坐 wxs 秤盘（盘径 50，杯底 48，单边余 1）；导向孔配 ph-probe 与 fine-needle,坐盘稳定性、定位环夹持不传力、75 mL 时电极浸没深度、搅拌子扰动
-base-bottle-septum,250 mL 碱液瓶改隔膜盖与吸收管,改造件,ch1,,gl250,provisional,geometry-only,称量用 tal221（500 g），不用 wxs：满瓶约 285 g 超 220 g 量程,吸收管寿命、隔膜耐碱、tal221 实测噪声
-fine-needle,细口加液针,改造件,ch1,,pierce-needle,provisional,none,装在 syringe20 或 zeus 上,挂滴实测 0–4 µL、浸入深度对读数的影响、清洗
-stir-bar,搅拌子,标准件,ch1,,,provisional,none,配 titration-cup 与 stirrer,与杯底配合、取放方式、清洗
-sample-bottle-septum,样品瓶改隔膜盖,改造件,ch1,,c50,provisional,geometry-only,配 pierce-needle,隔膜耐酸、穿刺后残留
-needle-guide,穿刺针导向套,自定义件,shared,,,provisional,none,套在 pierce-needle 外，装在移液头下端；退出后让位给擦拭位,导向间隙对穿刺偏摆的影响、套内残留与清洗、与封膜的贴靠
-draft-shield,滴定位控温挡风罩,自定义件,ch1,,,provisional,none,罩住 titration-cup 与 wxs 秤盘，不接触秤盘与定位环,罩内外蒸发速率对比、进出口开合时的扰动、与给料器的净空、罩内温度均匀性与稳定度
-co2-trap,碱液瓶二氧化碳吸收管,外购件,ch1,,,provisional,none,装在碱液瓶通气口；瓶身仍为隔膜密封,吸收容量与更换周期、气阻对取液的影响、失效判据
-buffer-ph10,pH 10 缓冲液,外购件,ch1,,,provisional,none,存放在 rinse-station；与 pH 4、pH 7 一起用于滴定后校准,有效期内的漂移、开封后吸收二氧化碳的速度、与电极斜率的关系
-syringe20,注射泵 20 mL,外购件,ch1,,,provisional,none,装在移动头或固定配液位；细加用现有 zeus,换向空程、压力反馈、与针的配合、清洗
-thermal-block,热循环与荧光读数设备,外购件,bio,,,provisional,none,接收 carrier-a 上的 plate-96-sealed；回执对应能力编号 DEV01 到 DEV04,孔型配合、封膜后的热传导、读数与孔位的绑定方式、断联恢复
-ph-probe,pH 电极与变送器,外购件,ch1,,,provisional,none,经 titration-cup 定位环的导向孔插入；配 rinse-station,响应时间、漂移、清洗后带液、浸没深度
-stirrer,搅拌器,外购件,ch1,,,provisional,none,装在 wxs 秤位下方或旁侧，不得与秤盘接触,磁场对秤的影响、停搅等待时间、搅拌子跳动
-clarity-check,澄清判定,外购件,ch1,,,provisional,none,看 titration-cup；固定光照,与目视判读的一致性、气泡与划痕的误判
-rinse-station,电极清洗与缓冲液工位,自定义件,ch1,,,provisional,none,配 ph-probe 与 fine-needle；废液进 waste-chute 一侧,带液量、缓冲液有效期、清洗后读数回零
-ep-rack,EP 管架,自定义件,bio,,,provisional,geometry-only,坐进 carrier-a；配 ep15-septum,取放净空、管身定位肩配合、清洁
-micro-dose,微量计量泵,外购件,bio,,,provisional,none,装在移液头；与 syringe20 分工：粗加走 syringe20，模板与预混液走本件,2 µL 点的重复性与正确度、空程、针腔残留、与封膜穿刺同步
-powder-feeder,振动粉末给料器,外购件,ch1,,,provisional,none,装在 titration-cup 上方、wxs 秤盘正上方；给料时停搅,落料延迟、结块频次与粒径、停振后残留、湿度影响
-conductivity-probe,冲洗水电导探头,外购件,ch1,,,provisional,none,装在 rinse-station 的回水侧，测离开电极的冲洗水,分辨率实测、温补、气泡干扰、探头自身挂液
-primary-balance,碱液瓶主秤（待选型）,外购件,ch1,,,provisional,none,承载 base-bottle-septum；滴定定量以它的失重为准，杯秤只作核对,分辨率与重复性实测、长时漂移、取液时的冲击恢复、温漂
-g-palm,夹爪掌体,自定义件,shared,gantry,,provisional,none,装 g-finger-left 与 g-finger-right；XYZ 局部原点见原图表,壳体紧固接口与背部走线
-g-finger-left,左指及承托趾,自定义件,shared,gantry,,provisional,none,装 g-palm；与 g-finger-right 镜像联动,接触摩擦与薄壁损伤
-g-finger-right,右指及承托趾,自定义件,shared,gantry,,provisional,none,装 g-palm；同一开合轴,对称性与联动回差
-g-post-rib,侧柱与背筋圆棱,自定义件,shared,gantry,,provisional,none,装 g-palm 侧面；与 H04 原圆棱方案互斥，H04 未登记,过渡圆角与表面缺陷、高载荷强度与疲劳余量
-g-rail-face,固定导向面,自定义件,shared,gantry,,provisional,none,承接被动直线导向副；移动部件的横向基准,滑轨安装面与承载
-g-sleeve-slide,管套双侧滑条与脊板,自定义件,shared,gantry,,provisional,none,与导向副同轴；承接 g-sleeve-ledge,质量未实测、同轴度
-g-sleeve-ledge,管套承托台与两侧壁,自定义件,shared,gantry,,provisional,none,托住管身定位肩；配 g-sleeve-clip,薄壁件按半距偏差 +0.010 至 +0.015 配选、磨损公差
-g-sleeve-clip,管套固定扣边,自定义件,shared,gantry,,provisional,none,与 g-sleeve-ledge 一体，中间让位,油污与磨损下的间隙保持
-g-sleeve-stop,管套后止挡,自定义件,shared,gantry,,provisional,none,止挡至滑条支脚纳入碰撞检查,安装孔、与接触原语的对应
-g-sleeve-handle,管套手柄与连臂,自定义件,shared,gantry,,provisional,none,夹爪抓取面；连 g-sleeve-slide,夹持面与承载
-g-rail-base,导轨底板与支腿,自定义件,shared,gantry,,provisional,none,承接被动导向副与 g-rail-face,仅示意；安装孔与真实干涉
-g-datum-mark,被动基准标记,自定义件,shared,gantry,,provisional,none,刻在导轨安装面上，不增加运动轴,遮挡、测深精度；0.005 mm 量化是假设
-g-wear-gauge,离线轮廓量规,工装,shared,gantry,,provisional,none,离线测 g-post-rib 的退化深度,校准重复性与更换线；0.040 mm 拒绝线是暂定
-g-tube-shoulder,加宽定位肩试件,改造件,shared,gantry,ep15,provisional,none,配 g-sleeve-ledge 与 g-sleeve-clip,与 v3 的肩不互换；未设计实物连接；薄壁档缺基件，尺寸只有 s 折算值
-a-base,机械臂固定基座,自定义件,shared,arm,,provisional,none,承载 a-ur12e,倾覆力矩、动态挠度、定位基准
-a-flange-adapter,法兰转接件,自定义件,shared,arm,,provisional,none,接 a-ur12e 法兰与 s-gripper-wpg,孔向紧固与定位、工具中心标定
-a-gripper-power,夹爪独立供电与随动线缆,外购件,shared,arm,,provisional,none,从柜内到 s-gripper-wpg，随六轴运动,峰值电流、弯折半径、断电保持与故障状态
-a-slide,水平滑台（备选）,外购件,shared,arm,,provisional,none,把 a-ur12e 装在其上以扩大覆盖,替代固定安装后的支撑与停靠互锁
-a-jacket-cup,夹套杯与锁盖,自定义件,shared,arm,,provisional,none,由 s-gripper-wpg 抓取；坐工位交接座,壁厚与夹套、锁盖开合力、抓取变形、实际皮重
-a-marked-pin-seat,带标记方销座与读头,自定义件,shared,arm,,provisional,none,装在固定孔座入口；读数一致时才允许探入,读头成像未模拟；缺标、读数不一致或超 ±4.1 mm 须零探入
-s-finger-flat,平指,自定义件,shared,shared,,provisional,none,装 s-gripper-wpg,安装耳紧固件与夹持变形
-s-finger-step,阶梯指,自定义件,shared,shared,,provisional,none,装 s-gripper-wpg；取空管与空板,外裙与孔板偏角
-s-pin-square,方销,自定义件,shared,shared,,provisional,none,装在工具端，用于方销对接,固定座与防松
-s-gripper-wpg,WEISS WPG 100-090 平行夹爪,外购件,shared,shared,,provisional,none,装 a-flange-adapter 或龙门工具端；配 s-finger-flat、s-finger-step,夹力下限、低力保护、净开度
-a-ur12e,Universal Robots UR12e-1300,外购件,shared,arm,,provisional,none,装 a-base 或 a-slide；法兰经 a-flange-adapter 接 s-gripper-wpg,底座刚度与空间、重心载荷曲线
+编号,名称,类别,线,路线,版本,改自,状态,仿真,接口,定型前核对
+carrier-a,载体底板 A,自定义件,shared,shared,,,provisional,none,底面三点配 carrier-seat；上表面按工位换装具；侧面留 tag-slot,重复落座偏差、抓取面与指长的空当、夹力、满载下的挠度
+carrier-seat,载体运动学座,自定义件,shared,shared,,,provisional,none,装在冷区、配液位、设备接收位和秤盘旁的固定面,重复性实测、清洁可达性、与夹爪退让空间
+tag-slot,载体机读标记位,自定义件,shared,shared,,,provisional,geometry-only,配腕部相机；MO2 已验证平面标记读取,两侧读数一致性、反光、脏污
+plate-96-sealed,封闭 96 孔反应板,外购件,bio,B,,,provisional,ready,坐进 carrier-a；封膜见 septum-film；孔位映射沿用 p96,与热循环仪孔型配合、封膜后的热传导、穿刺后形变
+septum-film,可穿刺封膜,外购件,shared,B,,,provisional,none,封 plate-96-sealed 与 ep15-septum；针见 pierce-needle,重复穿刺后的密封与残留、耐温循环、穿刺力落在 3–10 N、穿透时的力突变是否可辨认
+pierce-needle,穿刺分液针,外购件,bio,B,,,provisional,none,装在移液头；配 septum-film；退出后需擦拭位,穿刺力、挂滴、交叉污染、针道堵塞、对中偏差下的侧向力与弯针
+ep15-septum,Safe-Lock 1.5 mL 改隔膜盖,改造件,bio,B,,ep15,provisional,geometry-only,配 ep-rack 与 pierce-needle,隔膜盖压入力、密封、穿刺后残留、离心耐受
+cold-holder,冷区管座,自定义件,bio,B,,,provisional,none,坐进 carrier-a；配 ep15-septum 与 ep20,取放净空、温度均匀性、结露、退针时的压管力与管是否跟起
+supply-port,固定供液口,自定义件,shared,B,,,provisional,none,对应能力编号 VOL11；接收件坐在 carrier-seat 上,对位重复性、死体积、阀关断时的残留
+waste-chute,单向废弃滑槽,自定义件,shared,B,,,provisional,none,扩增后区专用，物件只出不进,卡料、气流方向、满料检测、封板实际总高、满载载体确实过不去
+reagent-bottle-septum,100 mL 储瓶改隔膜盖,改造件,bio,B,,gl100,provisional,geometry-only,配 pierce-needle 与瓶托,隔膜耐溶剂、通气过滤、取液后残留
+titration-cup,100 mL 高型烧杯改定位环,改造件,ch1,shared,,beaker50,provisional,none,坐 wxs 秤盘（盘径 50，杯底 48，单边余 1）；导向孔配 ph-probe 与 fine-needle,坐盘稳定性、定位环夹持不传力、75 mL 时电极浸没深度、搅拌子扰动
+base-bottle-septum,250 mL 碱液瓶改隔膜盖与吸收管,改造件,ch1,shared,,gl250,provisional,geometry-only,称量用 tal221（500 g），不用 wxs：满瓶约 285 g 超 220 g 量程,吸收管寿命、隔膜耐碱、tal221 实测噪声
+fine-needle,细口加液针,改造件,ch1,shared,,pierce-needle,provisional,none,装在 syringe20 或 zeus 上,挂滴实测 0–4 µL、浸入深度对读数的影响、清洗
+stir-bar,搅拌子,标准件,ch1,shared,,,provisional,none,配 titration-cup 与 stirrer,与杯底配合、取放方式、清洗
+sample-bottle-septum,样品瓶改隔膜盖,改造件,ch1,shared,,c50,provisional,geometry-only,配 pierce-needle,隔膜耐酸、穿刺后残留
+needle-guide,穿刺针导向套,自定义件,shared,B,,,provisional,none,套在 pierce-needle 外，装在移液头下端；退出后让位给擦拭位,导向间隙对穿刺偏摆的影响、套内残留与清洗、与封膜的贴靠
+draft-shield,滴定位控温挡风罩,自定义件,ch1,shared,,,provisional,none,罩住 titration-cup 与 wxs 秤盘，不接触秤盘与定位环,罩内外蒸发速率对比、进出口开合时的扰动、与给料器的净空、罩内温度均匀性与稳定度
+co2-trap,碱液瓶二氧化碳吸收管,外购件,ch1,shared,,,provisional,none,装在碱液瓶通气口；瓶身仍为隔膜密封,吸收容量与更换周期、气阻对取液的影响、失效判据
+buffer-ph10,pH 10 缓冲液,外购件,ch1,shared,,,provisional,none,存放在 rinse-station；与 pH 4、pH 7 一起用于滴定后校准,有效期内的漂移、开封后吸收二氧化碳的速度、与电极斜率的关系
+seat-witness,落座见证,自定义件,shared,shared,,,provisional,none,装在 carrier-seat 的三个支承点上；输出给放置技能作落座判据,接触判读的重复性、脏污下的误判、与位置读数的一致性
+syringe20,注射泵 20 mL,外购件,ch1,shared,,,provisional,none,装在移动头或固定配液位；细加用现有 zeus,换向空程、压力反馈、与针的配合、清洗
+thermal-block,热循环与荧光读数设备,外购件,bio,shared,,,provisional,none,接收 carrier-a 上的 plate-96-sealed；回执对应能力编号 DEV01 到 DEV04,孔型配合、封膜后的热传导、读数与孔位的绑定方式、断联恢复
+ph-probe,pH 电极与变送器,外购件,ch1,shared,,,provisional,none,经 titration-cup 定位环的导向孔插入；配 rinse-station,响应时间、漂移、清洗后带液、浸没深度
+stirrer,搅拌器,外购件,ch1,shared,,,provisional,none,装在 wxs 秤位下方或旁侧，不得与秤盘接触,磁场对秤的影响、停搅等待时间、搅拌子跳动
+clarity-check,澄清判定,外购件,ch1,shared,,,provisional,none,看 titration-cup；固定光照,与目视判读的一致性、气泡与划痕的误判
+rinse-station,电极清洗与缓冲液工位,自定义件,ch1,shared,,,provisional,none,配 ph-probe 与 fine-needle；废液进 waste-chute 一侧,带液量、缓冲液有效期、清洗后读数回零
+ep-rack,EP 管架,自定义件,bio,A,,,provisional,geometry-only,坐进 carrier-a；配 ep15-septum,取放净空、管身定位肩配合、清洁
+micro-dose,微量计量泵,外购件,bio,B,,,provisional,none,装在移液头；与 syringe20 分工：粗加走 syringe20，模板与预混液走本件,2 µL 点的重复性与正确度、空程、针腔残留、与封膜穿刺同步
+powder-feeder,振动粉末给料器,外购件,ch1,shared,,,provisional,none,装在 titration-cup 上方、wxs 秤盘正上方；给料时停搅,落料延迟、结块频次与粒径、停振后残留、湿度影响
+conductivity-probe,冲洗水电导探头,外购件,ch1,shared,,,provisional,none,装在 rinse-station 的回水侧，测离开电极的冲洗水,分辨率实测、温补、气泡干扰、探头自身挂液
+primary-balance,碱液瓶主秤（待选型）,外购件,ch1,shared,,,provisional,none,承载 base-bottle-septum；滴定定量以它的失重为准，杯秤只作核对,分辨率与重复性实测、长时漂移、取液时的冲击恢复、温漂
+g-palm,夹爪掌体,自定义件,shared,A,gantry,,provisional,none,装 g-finger-left 与 g-finger-right；XYZ 局部原点见原图表,壳体紧固接口与背部走线
+g-finger-left,左指及承托趾,自定义件,shared,A,gantry,,provisional,none,装 g-palm；与 g-finger-right 镜像联动,接触摩擦与薄壁损伤
+g-finger-right,右指及承托趾,自定义件,shared,A,gantry,,provisional,none,装 g-palm；同一开合轴,对称性与联动回差
+g-post-rib,侧柱与背筋圆棱,自定义件,shared,A,gantry,,provisional,none,装 g-palm 侧面；与 H04 原圆棱方案互斥，H04 未登记,过渡圆角与表面缺陷、高载荷强度与疲劳余量
+g-rail-face,固定导向面,自定义件,shared,A,gantry,,provisional,none,承接被动直线导向副；移动部件的横向基准,滑轨安装面与承载
+g-sleeve-slide,管套双侧滑条与脊板,自定义件,shared,A,gantry,,provisional,none,与导向副同轴；承接 g-sleeve-ledge,质量未实测、同轴度
+g-sleeve-ledge,管套承托台与两侧壁,自定义件,shared,A,gantry,,provisional,none,托住管身定位肩；配 g-sleeve-clip,薄壁件按半距偏差 +0.010 至 +0.015 配选、磨损公差
+g-sleeve-clip,管套固定扣边,自定义件,shared,A,gantry,,provisional,none,与 g-sleeve-ledge 一体，中间让位,油污与磨损下的间隙保持
+g-sleeve-stop,管套后止挡,自定义件,shared,A,gantry,,provisional,none,止挡至滑条支脚纳入碰撞检查,安装孔、与接触原语的对应
+g-sleeve-handle,管套手柄与连臂,自定义件,shared,A,gantry,,provisional,none,夹爪抓取面；连 g-sleeve-slide,夹持面与承载
+g-rail-base,导轨底板与支腿,自定义件,shared,A,gantry,,provisional,none,承接被动导向副与 g-rail-face,仅示意；安装孔与真实干涉
+g-datum-mark,被动基准标记,自定义件,shared,shared,gantry,,provisional,none,刻在导轨安装面上，不增加运动轴,遮挡、测深精度；0.005 mm 量化是假设
+g-wear-gauge,离线轮廓量规,工装,shared,A,gantry,,provisional,none,离线测 g-post-rib 的退化深度,校准重复性与更换线；0.040 mm 拒绝线是暂定
+g-tube-shoulder,加宽定位肩试件,改造件,shared,A,gantry,ep15,provisional,none,配 g-sleeve-ledge 与 g-sleeve-clip,与 v3 的肩不互换；未设计实物连接；薄壁档缺基件，尺寸只有 s 折算值
+a-base,机械臂固定基座,自定义件,shared,shared,arm,,provisional,none,承载 a-ur12e,倾覆力矩、动态挠度、定位基准
+a-flange-adapter,法兰转接件,自定义件,shared,shared,arm,,provisional,none,接 a-ur12e 法兰与 s-gripper-wpg,孔向紧固与定位、工具中心标定
+a-gripper-power,夹爪独立供电与随动线缆,外购件,shared,shared,arm,,provisional,none,从柜内到 s-gripper-wpg，随六轴运动,峰值电流、弯折半径、断电保持与故障状态
+a-slide,水平滑台（备选）,外购件,shared,shared,arm,,provisional,none,把 a-ur12e 装在其上以扩大覆盖,替代固定安装后的支撑与停靠互锁
+a-jacket-cup,夹套杯与锁盖,自定义件,shared,B,arm,,provisional,none,由 s-gripper-wpg 抓取；坐工位交接座,壁厚与夹套、锁盖开合力、抓取变形、实际皮重
+a-marked-pin-seat,带标记方销座与读头,自定义件,shared,shared,arm,,provisional,none,装在固定孔座入口；读数一致时才允许探入,读头成像未模拟；缺标、读数不一致或超 ±4.1 mm 须零探入
+s-finger-flat,平指,自定义件,shared,shared,shared,,provisional,none,装 s-gripper-wpg,安装耳紧固件与夹持变形
+s-finger-step,阶梯指,自定义件,shared,shared,shared,,provisional,none,装 s-gripper-wpg；取空管与空板,外裙与孔板偏角
+s-pin-square,方销,自定义件,shared,shared,shared,,provisional,none,装在工具端，用于方销对接,固定座与防松
+r-blade,单片撬头,自定义件,bio,A,gantry,,provisional,geometry-only,装在工具端；配 r-rack-leaf 与 ep15 原厂翻盖管,真实 Safe-Lock 解扣载荷与铰链回弹尚无同型标定；0.509 mm 局部最小间隙
+r-rack-leaf,管架保持弹片,自定义件,bio,A,gantry,,provisional,geometry-only,加在管架上，不增加运动轴；配 r-blade,弹片寿命、真实铰链回弹、密封性；更紧的盖子仍可能重新弹开
+r-device-door,设备门,自定义件,bio,A,gantry,,provisional,geometry-only,设备交接：方销对接成功后才允许解锁、开门,密封性未模拟；定时开门会漏掉迟到回执，必须用连续确认
+r-device-drawer,设备抽屉,自定义件,bio,A,gantry,,provisional,geometry-only,设备交接：配 r-device-door 与 r-blade,阻挡、回弹、过紧与锁止失败的中止条件；未模拟整机换工具与跨站干涉
+a-finger-slip-sense,夹指滑移读出,自定义件,bio,shared,arm,,provisional,none,装在 s-finger-flat 指面；输出给搬运技能作滑移判据,实际噪声、指面摩擦系数实测、湿手套或液膜下的变化、标定方式
+s-gripper-wpg,WEISS WPG 100-090 平行夹爪,外购件,shared,shared,shared,,provisional,none,装 a-flange-adapter 或龙门工具端；配 s-finger-flat、s-finger-step,夹力下限、低力保护、净开度
+a-ur12e,Universal Robots UR12e-1300,外购件,shared,shared,arm,,provisional,none,装 a-base 或 a-slide；法兰经 a-flange-adapter 接 s-gripper-wpg,底座刚度与空间、重心载荷曲线
+ref-mass-50g,50 g 参考砝码,外购件,bio,shared,arm,,provisional,none,放在起点站与终点站的秤上做灵敏度校准；由 s-gripper-wpg 取放或人工放置,砝码等级与秤分度的匹配、取放时的碰撞、温度平衡时间
+end-balance,终点站复称秤,外购件,bio,shared,arm,,provisional,none,装在终点站；与起点站的秤各一台，不共用,分度与重复性实测、与起点秤的一致性、搬运冲击后的恢复时间

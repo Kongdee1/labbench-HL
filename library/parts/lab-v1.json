@@ -26,13 +26,29 @@
         "keying": "非对称定位销 φ6 偏置 12，装反进不去",
         "estimate": {
           "mass": 240.0
+        },
+        "grip_face": {
+          "width": 60.0,
+          "height": 24.0,
+          "centre_above_base": 55.0,
+          "pedestal": "抓取面立在凸台上，面下留 30 mm 空当给指面"
         }
       },
       "interface": "底面三点配 carrier-seat；上表面按工位换装具；侧面留 tag-slot",
-      "verification": "重复落座偏差、夹爪抓取面、满载下的挠度",
+      "verification": "重复落座偏差、抓取面与指长的空当、夹力、满载下的挠度",
       "simulation": "none",
       "origin": "thread:标准件库 2027-01-01",
-      "rationale": "物质的单位是载体不是容器。三点座给重复定位，机械键位保证装反时根本放不进去，省掉一次视觉核对。"
+      "rationale": "物质的单位是载体不是容器。三点座给重复定位，机械键位保证装反时根本放不进去，省掉一次视觉核对。",
+      "route": "shared",
+      "revision": {
+        "date": "2027-01-02",
+        "from": "抓取面直接坐在托板上（中心 35 mm）",
+        "to": "抓取面抬到中心 55 mm，下方留 30 mm 空当",
+        "reason": "工作单元的指长 60 mm，指面下半截会插进 128 mm 宽的托板，夹不住载体",
+        "found_by": "experiments/parts/v1/place.py 接上真实龙门与夹爪后，载体在夹爪闭合前就掉进座里",
+        "invalidates": "seat.cradle_mm 原值 2.0、以及一切引用它的落座容差结论",
+        "keeps": "三点座几何、抓取面宽度 60 mm、抖动参数（仅适用于无夹爪的释放）"
+      }
     },
     "carrier-seat": {
       "name": "载体运动学座",
@@ -63,7 +79,8 @@
         "to": "锥窝-V 槽-平面",
         "reason": "约束点数不足，按第一性原理改正",
         "found_by": "experiments/parts/v1/seat.py 建模时数接触点"
-      }
+      },
+      "route": "shared"
     },
     "tag-slot": {
       "name": "载体机读标记位",
@@ -83,7 +100,8 @@
       "verification": "两侧读数一致性、反光、脏污",
       "simulation": "geometry-only",
       "origin": "thread:标准件库 2027-01-01",
-      "rationale": "机器之间不需要人读标签。两侧各一个，让入口与设备回执两次读取互为独立证据。"
+      "rationale": "机器之间不需要人读标签。两侧各一个，让入口与设备回执两次读取互为独立证据。",
+      "route": "shared"
     },
     "plate-96-sealed": {
       "name": "封闭 96 孔反应板",
@@ -107,7 +125,8 @@
       "verification": "与热循环仪孔型配合、封膜后的热传导、穿刺后形变",
       "simulation": "ready",
       "origin": "library/parts/v1.json:p96",
-      "rationale": "板式外形已有 SLAS 依据，沿用 p96 几何，先不自制。"
+      "rationale": "板式外形已有 SLAS 依据，沿用 p96 几何，先不自制。",
+      "route": "B"
     },
     "septum-film": {
       "name": "可穿刺封膜",
@@ -130,7 +149,8 @@
       "verification": "重复穿刺后的密封与残留、耐温循环、穿刺力落在 3–10 N、穿透时的力突变是否可辨认",
       "simulation": "none",
       "origin": "thread:标准件库 2027-01-01",
-      "rationale": "穿刺密封是整条路径不开盖的前提。穿刺次数上限先按 3 记，等验证后改。采购要求是穿刺力落在 3–10 N 的区间，不是越软越好：0.5 N 的膜在仿真里 200/200 拒判、1.5 N 也有一半拒判，因为穿透时没有可辨认的突变，控制程序判不出『已经进去了』。上限 10 N 由针的轴向上限 12 N 留余量定。"
+      "rationale": "穿刺密封是整条路径不开盖的前提。穿刺次数上限先按 3 记，等验证后改。采购要求是穿刺力落在 3–10 N 的区间，不是越软越好：0.5 N 的膜在仿真里 200/200 拒判、1.5 N 也有一半拒判，因为穿透时没有可辨认的突变，控制程序判不出『已经进去了』。上限 10 N 由针的轴向上限 12 N 留余量定。",
+      "route": "B"
     },
     "pierce-needle": {
       "name": "穿刺分液针",
@@ -152,7 +172,8 @@
       "verification": "穿刺力、挂滴、交叉污染、针道堵塞、对中偏差下的侧向力与弯针",
       "simulation": "none",
       "origin": "thread:标准件库 2027-01-01",
-      "rationale": "轴向工作上限 12 N：必须高过穿刺力上限 8 N 才有余量，8 对 8 时约 12% 的隔膜穿不透。配 needle-guide 把自由长度限到 12 mm 后，临界载荷约 39 N，12 N 留约 3.3 倍。"
+      "rationale": "轴向工作上限 12 N：必须高过穿刺力上限 8 N 才有余量，8 对 8 时约 12% 的隔膜穿不透。配 needle-guide 把自由长度限到 12 mm 后，临界载荷约 39 N，12 N 留约 3.3 倍。",
+      "route": "B"
     },
     "ep15-septum": {
       "name": "Safe-Lock 1.5 mL 改隔膜盖",
@@ -188,7 +209,8 @@
       "interface": "配 ep-rack 与 pierce-needle",
       "verification": "隔膜盖压入力、密封、穿刺后残留、离心耐受",
       "simulation": "geometry-only",
-      "origin": "library/parts/v1.json:ep15"
+      "origin": "library/parts/v1.json:ep15",
+      "route": "B"
     },
     "cold-holder": {
       "name": "冷区管座",
@@ -208,7 +230,8 @@
       "verification": "取放净空、温度均匀性、结露、退针时的压管力与管是否跟起",
       "simulation": "none",
       "origin": "thread:标准件库 2027-01-01",
-      "rationale": "退针时隔膜夹持针的阻力约 0.5–2 N，而空管重量只有 0.0103 N，差两个数量级，管会跟着针一起被提起来。所以孔座必须压住管，或者在站位上加脱针板。"
+      "rationale": "退针时隔膜夹持针的阻力约 0.5–2 N，而空管重量只有 0.0103 N，差两个数量级，管会跟着针一起被提起来。所以孔座必须压住管，或者在站位上加脱针板。",
+      "route": "B"
     },
     "supply-port": {
       "name": "固定供液口",
@@ -224,7 +247,8 @@
       "interface": "对应能力编号 VOL11；接收件坐在 carrier-seat 上",
       "verification": "对位重复性、死体积、阀关断时的残留",
       "simulation": "none",
-      "origin": "docs/capabilities/actions.csv:VOL11"
+      "origin": "docs/capabilities/actions.csv:VOL11",
+      "route": "B"
     },
     "waste-chute": {
       "name": "单向废弃滑槽",
@@ -244,7 +268,8 @@
       "verification": "卡料、气流方向、满料检测、封板实际总高、满载载体确实过不去",
       "simulation": "none",
       "origin": "thread:标准件库 2027-01-01",
-      "rationale": "把污染控制做成物理单向，而不是靠流程纪律。喉口 95 × 20 mm：封好的 96 孔板平着能下去，装了管座的载体约 50 mm 高，过不去。载体是复用件，走清洗后经气闸出，不进滑槽。"
+      "rationale": "把污染控制做成物理单向，而不是靠流程纪律。喉口 95 × 20 mm：封好的 96 孔板平着能下去，装了管座的载体约 50 mm 高，过不去。载体是复用件，走清洗后经气闸出，不进滑槽。",
+      "route": "B"
     },
     "reagent-bottle-septum": {
       "name": "100 mL 储瓶改隔膜盖",
@@ -276,7 +301,8 @@
       "interface": "配 pierce-needle 与瓶托",
       "verification": "隔膜耐溶剂、通气过滤、取液后残留",
       "simulation": "geometry-only",
-      "origin": "library/parts/v1.json:gl100"
+      "origin": "library/parts/v1.json:gl100",
+      "route": "B"
     },
     "titration-cup": {
       "name": "100 mL 高型烧杯改定位环",
@@ -314,7 +340,8 @@
       "verification": "坐盘稳定性、定位环夹持不传力、75 mL 时电极浸没深度、搅拌子扰动",
       "simulation": "none",
       "origin": "thread:化学线 CH1 清单 C1",
-      "rationale": "高型而非低型：低型 100 mL 杯底约 50 mm，正好等于秤盘直径，坐不稳。"
+      "rationale": "高型而非低型：低型 100 mL 杯底约 50 mm，正好等于秤盘直径，坐不稳。",
+      "route": "shared"
     },
     "base-bottle-septum": {
       "name": "250 mL 碱液瓶改隔膜盖与吸收管",
@@ -351,7 +378,8 @@
       "origin": "thread:化学线 CH1 清单 C2",
       "limits": {
         "batch": "质控由三份加到五份后，单瓶 130 mL 只够一个样品。一单测两个样品需要约 140 mL 可用装液量，即换 250 mL 瓶；那时主秤量程要求要从 ≥500 g 提到 ≥600 g（250 mL 水约 250 g 加瓶身约 190 g 加瓶托）。不急。"
-      }
+      },
+      "route": "shared"
     },
     "fine-needle": {
       "name": "细口加液针",
@@ -384,7 +412,8 @@
       "interface": "装在 syringe20 或 zeus 上",
       "verification": "挂滴实测 0–4 µL、浸入深度对读数的影响、清洗",
       "simulation": "none",
-      "origin": "thread:化学线 CH1 清单 C3"
+      "origin": "thread:化学线 CH1 清单 C3",
+      "route": "shared"
     },
     "stir-bar": {
       "name": "搅拌子",
@@ -402,7 +431,8 @@
       "interface": "配 titration-cup 与 stirrer",
       "verification": "与杯底配合、取放方式、清洗",
       "simulation": "none",
-      "origin": "thread:化学线 CH1 清单 C4"
+      "origin": "thread:化学线 CH1 清单 C4",
+      "route": "shared"
     },
     "sample-bottle-septum": {
       "name": "样品瓶改隔膜盖",
@@ -433,7 +463,8 @@
       "interface": "配 pierce-needle",
       "verification": "隔膜耐酸、穿刺后残留",
       "simulation": "geometry-only",
-      "origin": "thread:化学线 CH1 清单 C5"
+      "origin": "thread:化学线 CH1 清单 C5",
+      "route": "shared"
     },
     "needle-guide": {
       "name": "穿刺针导向套",
@@ -452,7 +483,8 @@
       "verification": "导向间隙对穿刺偏摆的影响、套内残留与清洗、与封膜的贴靠",
       "simulation": "none",
       "origin": "thread:标准件库 2027-01-01",
-      "rationale": "裸针自由长度 38 mm 时欧拉临界载荷约 3.9 N，低于穿刺力上限 8 N，会先弯针再穿透。把自由长度限到 12 mm，临界载荷约 39 N，留五倍余量。"
+      "rationale": "裸针自由长度 38 mm 时欧拉临界载荷约 3.9 N，低于穿刺力上限 8 N，会先弯针再穿透。把自由长度限到 12 mm，临界载荷约 39 N，留五倍余量。",
+      "route": "B"
     },
     "draft-shield": {
       "name": "滴定位控温挡风罩",
@@ -471,7 +503,8 @@
       "verification": "罩内外蒸发速率对比、进出口开合时的扰动、与给料器的净空、罩内温度均匀性与稳定度",
       "simulation": "none",
       "origin": "thread:化学线 CH1 79 种特殊情况",
-      "rationale": "开口杯蒸发 0.02–0.08 mg/s；正对风口时快约四倍，仿真里 100 单全部停机。挡风是比补偿算法便宜得多的解法。控温做进同一个罩子，并已有仿真依据：每点 500 单的定稿扫描停机数为 20 °C 1、25 °C 9、30 °C 22，单调上升，30 °C 完成 478/500（95.6%）只刚过要求。所以按 25 °C 控温、30 °C 为上限，公差可以宽。仿真只改了水的离子积，实物上的其他温度影响尚未计入。"
+      "rationale": "开口杯蒸发 0.02–0.08 mg/s；正对风口时快约四倍，仿真里 100 单全部停机。挡风是比补偿算法便宜得多的解法。控温做进同一个罩子，并已有仿真依据：每点 500 单的定稿扫描停机数为 20 °C 1、25 °C 9、30 °C 22，单调上升，30 °C 完成 478/500（95.6%）只刚过要求。所以按 25 °C 控温、30 °C 为上限，公差可以宽。仿真只改了水的离子积，实物上的其他温度影响尚未计入。",
+      "route": "shared"
     },
     "co2-trap": {
       "name": "碱液瓶二氧化碳吸收管",
@@ -487,7 +520,8 @@
       "verification": "吸收容量与更换周期、气阻对取液的影响、失效判据",
       "simulation": "none",
       "origin": "thread:化学线 CH1 79 种特殊情况",
-      "rationale": "必需件，不是选配：碱液含 1% 碳酸盐时仿真里 100 单全部停机，含 0.1% 时全部合格。瓶子每取一次液就要进一次空气，没有吸收管就一定会吸收二氧化碳。"
+      "rationale": "必需件，不是选配：碱液含 1% 碳酸盐时仿真里 100 单全部停机，含 0.1% 时全部合格。瓶子每取一次液就要进一次空气，没有吸收管就一定会吸收二氧化碳。",
+      "route": "shared"
     },
     "buffer-ph10": {
       "name": "pH 10 缓冲液",
@@ -503,7 +537,27 @@
       "verification": "有效期内的漂移、开封后吸收二氧化碳的速度、与电极斜率的关系",
       "simulation": "none",
       "origin": "thread:化学线 CH1 79 种特殊情况",
-      "rationale": "滴定后要用它校准电极，少量极弱酸靠它才分得出来。它吸收二氧化碳会变质，所以必须密封并按有效期管理。"
+      "rationale": "滴定后要用它校准电极，少量极弱酸靠它才分得出来。它吸收二氧化碳会变质，所以必须密封并按有效期管理。",
+      "route": "shared"
+    },
+    "seat-witness": {
+      "name": "落座见证",
+      "class": "自定义件",
+      "line": "shared",
+      "route": "shared",
+      "status": "provisional",
+      "basis": "principle",
+      "spec": {
+        "reads": "三点座每一点是否接触",
+        "points": 3,
+        "read_after": "松爪之后",
+        "resolves": "松爪后容器或载体落在哪里"
+      },
+      "interface": "装在 carrier-seat 的三个支承点上；输出给放置技能作落座判据",
+      "verification": "接触判读的重复性、脏污下的误判、与位置读数的一致性",
+      "simulation": "none",
+      "origin": "experiments/parts/v1/place.py 与 experiments/carry/v2",
+      "rationale": "放置的归位范围只有 0.2 mm，而龙门的放置散布是 0.5 mm，所以落座成没成不能靠指令位置推断，必须在松爪之后真读一次。机械臂那一单提的「松爪后无法确认杯子落在座上」是同一个缺口。"
     }
   }
 }
