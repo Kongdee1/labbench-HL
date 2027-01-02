@@ -81,7 +81,9 @@ class Pierce(Plant):
         p, c = self.p, self.case
         self.z, self.open, self.second = -4.0, False, c == "double-septum"
         # 针尖相对孔心的偏差。常规情况下远小于对中公差，两组对中情况分别落在公差边上和公差外。
-        self.aim = self.rng.uniform(0.0, p["aim_mm"])
+        # 对中链：五项各自独立，所以按五项之和的五分之一各抽一次再相加，
+        # 这样常见值远小于最坏情况，尾部仍能贴到它。各项的键见 library_params。
+        self.aim = sum(self.rng.uniform(0.0, p["aim_mm"] / 5.0) for _ in range(5))
         if c == "aim-edge":
             self.aim = self.rng.uniform(0.9, 1.3) * p["aim_tolerance_mm"] / 1.3
         if c == "aim-off":

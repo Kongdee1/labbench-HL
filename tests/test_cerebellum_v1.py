@@ -198,3 +198,48 @@ def test_seat_needs_a_second_quantity_not_just_the_offset_probe():
         leaks[name] = bad
     assert leaks["official"] == 0, leaks
     assert leaks["offset-only"] >= 40, leaks
+
+
+def test_the_two_seat_bounds_never_substitute_for_each_other():
+    """1.0 mm 是「载体还能归位」，0.43 mm 是「归位后准到下一步能用」，两者不是一回事。
+
+    器件库那边提醒过：锥孔换来的容错不要当成判据放宽的理由。这条测试盯住两件事——
+    两个数确实不同，而且重取用的是归位范围、放行用的是精度预算，没有互相顶替。
+    """
+    from experiments.cerebellum.v1.library_params import params
+    from experiments.cerebellum.v1.plants import PLANTS, Port
+
+    table = params()
+    seat = table["seat"]
+    assert seat["cradle_mm"][1] > seat["accept_mm"][1] * 2, seat
+    spec = PLANTS["seat"](1, "normal", table).spec()
+    assert spec["cradle_mm"] >= seat["cradle_mm"][0]
+    assert spec["accept_mm"] == seat["accept_mm"][0]
+
+    # 放偏落在归位范围内但超过精度预算：必须先归位再确认，不能因为「还能归位」就放行。
+    plant = PLANTS["seat"](2, "normal", table)
+    port = Port(plant)
+    plant.place("carrier-a")
+    plant.error = 0.8          # 在 1.0 的归位范围内，远超 0.43 的预算
+    plant.release()
+    assert plant.error <= seat["accept_mm"][0], plant.error
+
+
+def test_the_aim_budget_chain_adds_up_and_the_gantry_is_the_largest_term():
+    """对中预算是一条链，不是一个数。链上任何一项变大，落座预算就要一比一地缩。"""
+    from experiments.cerebellum.v1.library_params import lib, params, span
+
+    p = lib()
+    chain = {
+        "gantry": span(p, "aim.gantry_mm")[1],
+        "seat": span(p, "seat.accept_offset_mm")[1],
+        "tube_in_bore": span(p, "aim.tube_in_bore_mm")[1],
+        "pin": span(p, "seat.pin_clearance_mm")[1],
+        "septum": span(p, "aim.septum_centring_mm")[1],
+    }
+    total = sum(chain.values())
+    tolerance = span(p, "needle.aim_tolerance_mm")[1]
+    assert total <= tolerance, (chain, total, tolerance)
+    assert max(chain, key=chain.get) == "gantry", chain
+    # 仿真里的对中抽样上限就是这条链的合计，不是另外拍的一个数。
+    assert abs(params()["pierce"]["aim_mm"][1] - total) < 1e-9

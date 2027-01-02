@@ -16,6 +16,10 @@ DERIVED = {
     "meter.collar_false_weight_ul": "主线程实测刚度 1 µm 干涉约 10 g 假重，换成 10,000 µL 当量；"
                                     "库里没有这一项，这是按那条刚度推的",
     "pierce.force_limit_n": ("直接取 needle.axial_force_limit_n", None),
+    "pierce.aim_mm": ("常规对中误差。不再按公差的四分之一取，改按器件库登记的对中链折算："
+                      "龙门 0.5 + 落座残差 0.43 + 管在孔里 0.1 + 定位销 0.05 + 隔膜中心 0.2，"
+                      "最坏情况合计 1.28。仿真里按各项独立、各自在自己的区间内均匀分布抽样，"
+                      "所以常见值远小于 1.28，但尾部会贴着它", None),
     "pierce.aim_noise_mm": ("孔位对中读数的噪声，库里没有视觉这一项，按对中公差的十分之一取", None),
     "pierce.stiffness_n_per_mm": ("由穿刺力与隔膜厚度相除得到的弹性近似", None),
     "seal.leak_kpa_per_s": ("合格件的渗漏速率无实测，按粗漏判据的六成以内取", None),
@@ -124,8 +128,14 @@ def params():
         # 弯针判据取库里给的下限，和器件库那边的取法一致，偏保守。
         "bend_limit_n": [span(p, "needle.bend_limit_n")[0]] * 2,
         "aim_noise_mm": [span(p, "needle.aim_tolerance_mm")[1] / 10.0] * 2,
-        # 常规对中误差按孔位与载体落座的叠加取，远小于对中公差。
-        "aim_mm": [0.0, span(p, "needle.aim_tolerance_mm")[1] / 4.0],
+        # 常规对中误差按器件库登记的对中链折算，不再按公差的四分之一拍一个数。
+        # 链上各项独立抽样，所以 aim_mm 这里给的是各项上限之和，由装置按链抽样。
+        "aim_mm": [0.0, sum(x for x in (
+            span(p, "aim.gantry_mm")[1],
+            span(p, "seat.accept_offset_mm")[1],
+            span(p, "aim.tube_in_bore_mm")[1],
+            span(p, "seat.pin_clearance_mm")[1],
+            span(p, "aim.septum_centring_mm")[1]) if x)],
     })
     out["thermal"].update({
         "heater_c_per_s": ramp,

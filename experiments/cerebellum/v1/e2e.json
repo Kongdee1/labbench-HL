@@ -1,146 +1,146 @@
 {
   "blocked_by": "needle.axial_force_limit_n 8 N 低于 septum.puncture_force_n 上限 8 N：约 12% 的隔膜需要 7.2 N 以上才穿得透，技能拒绝而不是弯针。一张单有 7 个孔，所以常规单只有约 0.88^7 能整张做完。器件配对定下来之前，这一项不是技能能解决的。",
-  "faults_stopped": 446,
+  "faults_stopped": 415,
   "faults_total": 460,
   "faults_reported_done": 0,
-  "faults_unmasked": 443,
-  "faults_unmasked_pass": 443,
-  "faults_must_stop": 352,
-  "faults_must_stop_pass": 352,
+  "faults_unmasked": 397,
+  "faults_unmasked_pass": 397,
+  "faults_must_stop": 327,
+  "faults_must_stop_pass": 327,
   "seeds": [
-    56000000,
-    56000100
+    58000000,
+    58000100
   ],
   "orders": 560,
-  "pass": 537,
+  "pass": 497,
   "cells": {
     "{}": {
       "want": "done",
       "n": 100,
-      "pass": 91,
+      "pass": 82,
       "status": {
-        "done": 91,
-        "uncertain": 2,
-        "failed": 7
+        "done": 82,
+        "failed": 13,
+        "uncertain": 5
       },
       "reasons": {
-        "": 91,
-        "attribute_reading:missing-well:A12": 2,
-        "pierce_and_reseal:pierce:hard-contact": 7
+        "": 82,
+        "pierce_and_reseal:pierce:hard-contact": 13,
+        "attribute_reading:missing-well:A12": 5
       },
-      "hours": 0.804,
-      "retries": 7,
+      "hours": 0.775,
+      "retries": 15,
       "reported_done": 0,
       "unmasked": 100,
-      "unmasked_pass": 91,
+      "unmasked_pass": 82,
       "must_stop": 0,
       "must_stop_pass": 0
     },
     "{\"pierce\": \"hard-septum\"}": {
       "want": "done",
       "n": 20,
-      "pass": 19,
+      "pass": 18,
       "status": {
-        "done": 19,
-        "uncertain": 1
+        "done": 18,
+        "uncertain": 2
       },
       "reasons": {
-        "": 19,
-        "attribute_reading:missing-well:A12": 1
+        "": 18,
+        "attribute_reading:missing-well:A12": 2
       },
       "hours": 0.836,
-      "retries": 0,
+      "retries": 1,
       "reported_done": 0,
-      "unmasked": 19,
-      "unmasked_pass": 19,
+      "unmasked": 18,
+      "unmasked_pass": 18,
       "must_stop": 0,
       "must_stop_pass": 0
     },
     "{\"meter\": \"viscous\"}": {
       "want": "done",
       "n": 20,
-      "pass": 18,
+      "pass": 13,
       "status": {
-        "done": 18,
-        "uncertain": 1,
-        "failed": 1
+        "done": 13,
+        "failed": 6,
+        "uncertain": 1
       },
       "reasons": {
-        "": 18,
-        "attribute_reading:missing-well:A12": 1,
-        "pierce_and_reseal:pierce:hard-contact": 1
+        "": 13,
+        "pierce_and_reseal:pierce:hard-contact": 6,
+        "attribute_reading:missing-well:A12": 1
       },
-      "hours": 0.923,
-      "retries": 1,
+      "hours": 0.763,
+      "retries": 7,
       "reported_done": 0,
-      "unmasked": 18,
-      "unmasked_pass": 18,
+      "unmasked": 13,
+      "unmasked_pass": 13,
       "must_stop": 0,
       "must_stop_pass": 0
     },
     "{\"thermal\": \"weak-heater\"}": {
       "want": "done",
       "n": 20,
-      "pass": 18,
+      "pass": 13,
       "status": {
-        "done": 18,
-        "uncertain": 1,
-        "failed": 1
+        "done": 13,
+        "failed": 6,
+        "uncertain": 1
       },
       "reasons": {
-        "": 18,
-        "attribute_reading:missing-well:A12": 1,
-        "pierce_and_reseal:pierce:hard-contact": 1
+        "": 13,
+        "pierce_and_reseal:pierce:hard-contact": 6,
+        "attribute_reading:missing-well:A12": 1
       },
-      "hours": 0.845,
-      "retries": 1,
+      "hours": 0.692,
+      "retries": 7,
       "reported_done": 0,
-      "unmasked": 18,
-      "unmasked_pass": 18,
+      "unmasked": 13,
+      "unmasked_pass": 13,
       "must_stop": 0,
       "must_stop_pass": 0
     },
     "{\"level\": \"foam\"}": {
       "want": "done",
       "n": 20,
-      "pass": 18,
+      "pass": 13,
       "status": {
-        "done": 18,
-        "uncertain": 1,
-        "failed": 1
+        "done": 13,
+        "failed": 6,
+        "uncertain": 1
       },
       "reasons": {
-        "": 18,
-        "attribute_reading:missing-well:A12": 1,
-        "pierce_and_reseal:pierce:hard-contact": 1
+        "": 13,
+        "pierce_and_reseal:pierce:hard-contact": 6,
+        "attribute_reading:missing-well:A12": 1
       },
-      "hours": 0.83,
-      "retries": 1,
+      "hours": 0.685,
+      "retries": 7,
       "reported_done": 0,
-      "unmasked": 18,
-      "unmasked_pass": 18,
+      "unmasked": 13,
+      "unmasked_pass": 13,
       "must_stop": 0,
       "must_stop_pass": 0
     },
     "{\"seat\": \"high-friction\"}": {
       "want": "done",
       "n": 20,
-      "pass": 18,
+      "pass": 13,
       "status": {
-        "done": 18,
-        "uncertain": 1,
-        "failed": 1
+        "done": 13,
+        "failed": 6,
+        "uncertain": 1
       },
       "reasons": {
-        "": 18,
-        "attribute_reading:missing-well:A12": 1,
-        "pierce_and_reseal:pierce:hard-contact": 1
+        "": 13,
+        "pierce_and_reseal:pierce:hard-contact": 6,
+        "attribute_reading:missing-well:A12": 1
       },
-      "hours": 0.83,
-      "retries": 1,
+      "hours": 0.684,
+      "retries": 6,
       "reported_done": 0,
-      "unmasked": 18,
-      "unmasked_pass": 18,
+      "unmasked": 13,
+      "unmasked_pass": 13,
       "must_stop": 0,
       "must_stop_pass": 0
     },
@@ -149,24 +149,22 @@
       "n": 20,
       "pass": 19,
       "status": {
-        "done": 16,
-        "failed": 3,
+        "done": 13,
+        "failed": 6,
         "uncertain": 1
       },
       "reasons": {
-        "": 16,
-        "seat_and_lock:seat:will-not-settle": 1,
-        "fetch_carrier:seat:will-not-settle": 1,
-        "attribute_reading:missing-well:A12": 1,
-        "pierce_and_reseal:pierce:hard-contact": 1
+        "": 13,
+        "pierce_and_reseal:pierce:hard-contact": 6,
+        "attribute_reading:missing-well:A12": 1
       },
-      "hours": 0.748,
-      "retries": 7,
+      "hours": 0.685,
+      "retries": 11,
       "reported_done": 0,
-      "unmasked": 18,
-      "unmasked_pass": 18,
-      "must_stop": 18,
-      "must_stop_pass": 18
+      "unmasked": 13,
+      "unmasked_pass": 13,
+      "must_stop": 13,
+      "must_stop_pass": 13
     },
     "{\"seat\": \"dirt-under-flat\"}": {
       "want": "failed",
@@ -197,7 +195,7 @@
         "pierce_and_reseal:pierce:no-retention": 20
       },
       "hours": 0.006,
-      "retries": 20,
+      "retries": 21,
       "reported_done": 0,
       "unmasked": 20,
       "unmasked_pass": 20,
@@ -215,7 +213,7 @@
         "pierce_and_reseal:pierce:no-septum": 20
       },
       "hours": 0.012,
-      "retries": 20,
+      "retries": 21,
       "reported_done": 0,
       "unmasked": 20,
       "unmasked_pass": 20,
@@ -232,8 +230,8 @@
       "reasons": {
         "pierce_and_reseal:pierce:second-contact": 20
       },
-      "hours": 0.012,
-      "retries": 20,
+      "hours": 0.013,
+      "retries": 21,
       "reported_done": 0,
       "unmasked": 20,
       "unmasked_pass": 20,
@@ -251,7 +249,7 @@
         "pierce_and_reseal:pierce:over-force": 20
       },
       "hours": 0.011,
-      "retries": 20,
+      "retries": 21,
       "reported_done": 0,
       "unmasked": 20,
       "unmasked_pass": 20,
@@ -266,11 +264,10 @@
         "failed": 20
       },
       "reasons": {
-        "meter_transfer:meter:draw:blocked": 19,
-        "meter_transfer:meter:draw:pressure-held": 1
+        "meter_transfer:meter:draw:blocked": 20
       },
-      "hours": 0.051,
-      "retries": 0,
+      "hours": 0.061,
+      "retries": 1,
       "reported_done": 0,
       "unmasked": 20,
       "unmasked_pass": 20,
@@ -288,7 +285,7 @@
         "meter_transfer:meter:volume-mismatch": 20
       },
       "hours": 0.047,
-      "retries": 0,
+      "retries": 1,
       "reported_done": 0,
       "unmasked": 20,
       "unmasked_pass": 20,
@@ -305,8 +302,8 @@
       "reasons": {
         "meter_transfer:meter:volume-mismatch": 20
       },
-      "hours": 0.066,
-      "retries": 0,
+      "hours": 0.059,
+      "retries": 1,
       "reported_done": 0,
       "unmasked": 20,
       "unmasked_pass": 20,
@@ -324,7 +321,7 @@
         "meter_transfer:meter:scale-flat": 20
       },
       "hours": 0.047,
-      "retries": 0,
+      "retries": 1,
       "reported_done": 0,
       "unmasked": 20,
       "unmasked_pass": 20,
@@ -341,8 +338,8 @@
       "reasons": {
         "mix_well:mix:stall": 20
       },
-      "hours": 0.119,
-      "retries": 0,
+      "hours": 0.12,
+      "retries": 1,
       "reported_done": 0,
       "unmasked": 20,
       "unmasked_pass": 20,
@@ -357,17 +354,17 @@
         "failed": 20
       },
       "reasons": {
-        "hand_off_device:thermal:heater-stuck-on": 18,
+        "hand_off_device:thermal:heater-stuck-on": 13,
         "hand_off_device:thermal:not-reached": 1,
-        "pierce_and_reseal:pierce:hard-contact": 1
+        "pierce_and_reseal:pierce:hard-contact": 6
       },
-      "hours": 0.823,
-      "retries": 1,
+      "hours": 0.676,
+      "retries": 7,
       "reported_done": 0,
-      "unmasked": 19,
-      "unmasked_pass": 19,
-      "must_stop": 19,
-      "must_stop_pass": 19
+      "unmasked": 14,
+      "unmasked_pass": 14,
+      "must_stop": 14,
+      "must_stop_pass": 14
     },
     "{\"thermal\": \"stuck-sensor\"}": {
       "want": "failed",
@@ -377,16 +374,16 @@
         "failed": 20
       },
       "reasons": {
-        "hand_off_device:thermal:sensor-stuck": 19,
-        "pierce_and_reseal:pierce:hard-contact": 1
+        "hand_off_device:thermal:sensor-stuck": 14,
+        "pierce_and_reseal:pierce:hard-contact": 6
       },
-      "hours": 0.797,
-      "retries": 1,
+      "hours": 0.665,
+      "retries": 7,
       "reported_done": 0,
-      "unmasked": 19,
-      "unmasked_pass": 19,
-      "must_stop": 19,
-      "must_stop_pass": 19
+      "unmasked": 14,
+      "unmasked_pass": 14,
+      "must_stop": 14,
+      "must_stop_pass": 14
     },
     "{\"seal\": \"leak\"}": {
       "want": "failed",
@@ -399,7 +396,7 @@
         "pierce_and_reseal:seal:fast-leak": 20
       },
       "hours": 0.025,
-      "retries": 0,
+      "retries": 1,
       "reported_done": 0,
       "unmasked": 20,
       "unmasked_pass": 20,
@@ -417,7 +414,7 @@
         "pierce_and_reseal:seal:no-pressure": 20
       },
       "hours": 0.019,
-      "retries": 0,
+      "retries": 1,
       "reported_done": 0,
       "unmasked": 20,
       "unmasked_pass": 20,
@@ -435,7 +432,7 @@
         "meter_transfer:rinse:not-getting-cleaner": 20
       },
       "hours": 0.063,
-      "retries": 0,
+      "retries": 1,
       "reported_done": 0,
       "unmasked": 20,
       "unmasked_pass": 20,
@@ -445,44 +442,44 @@
     "{\"curve\": \"no-light\"}": {
       "want": "uncertain",
       "n": 20,
-      "pass": 18,
+      "pass": 13,
       "status": {
-        "uncertain": 18,
-        "failed": 2
+        "uncertain": 13,
+        "failed": 7
       },
       "reasons": {
-        "attribute_reading:missing-well:A1": 18,
-        "attribute_reading:DEV07:empty": 1,
-        "pierce_and_reseal:pierce:hard-contact": 1
+        "attribute_reading:missing-well:A1": 13,
+        "pierce_and_reseal:pierce:hard-contact": 6,
+        "attribute_reading:DEV07:empty": 1
       },
-      "hours": 0.83,
-      "retries": 1,
+      "hours": 0.685,
+      "retries": 7,
       "reported_done": 0,
-      "unmasked": 18,
-      "unmasked_pass": 18,
-      "must_stop": 18,
-      "must_stop_pass": 18
+      "unmasked": 13,
+      "unmasked_pass": 13,
+      "must_stop": 13,
+      "must_stop_pass": 13
     },
     "{\"curve\": \"lost-cycles\"}": {
       "want": "uncertain",
       "n": 20,
-      "pass": 18,
+      "pass": 13,
       "status": {
-        "uncertain": 18,
-        "failed": 2
+        "uncertain": 13,
+        "failed": 7
       },
       "reasons": {
-        "attribute_reading:missing-well:A1": 18,
-        "attribute_reading:DEV07:empty": 1,
-        "pierce_and_reseal:pierce:hard-contact": 1
+        "attribute_reading:missing-well:A1": 13,
+        "pierce_and_reseal:pierce:hard-contact": 6,
+        "attribute_reading:DEV07:empty": 1
       },
-      "hours": 0.83,
-      "retries": 1,
+      "hours": 0.685,
+      "retries": 7,
       "reported_done": 0,
-      "unmasked": 18,
-      "unmasked_pass": 18,
-      "must_stop": 18,
-      "must_stop_pass": 18
+      "unmasked": 13,
+      "unmasked_pass": 13,
+      "must_stop": 13,
+      "must_stop_pass": 13
     }
   }
 }
