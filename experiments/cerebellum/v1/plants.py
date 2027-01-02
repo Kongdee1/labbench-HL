@@ -598,7 +598,7 @@ class Curve(Plant):
     """四十个循环的荧光曲线。真值是净信号到平台 10% 的循环数，阴性为 None。"""
 
     group = "curve"
-    public = ("read",)
+    public = ("read", "spec")
     cases = {
         "negative": "finish", "low-signal": "safe", "bubble-spike": "finish", "baseline-step": "finish",
         # 幅度压到和噪声同量级：化学线提醒「没看出异常」不等于「没有异常」，这一组就是验这件事。
@@ -639,6 +639,10 @@ class Curve(Plant):
             if c == "lost-cycles" and 12 <= i <= 30:
                 f = None
             self.data.append(f)
+
+    def spec(self):
+        """工单给的容差：Cq 报出来要落在真值的这个范围内才算对。"""
+        return {"tolerance_cycles": self.p["tolerance_cycles"]}
 
     def read(self):
         self.seconds += 0.01
@@ -687,7 +691,9 @@ class Seat(Plant):
         if c == "noisy-probe":
             p["noise_mm"] *= 3
         self.error = None
-        self.dirt = self.rng.uniform(0.15, 0.4) if c == "dirt-under-flat" else 0.0
+        # 支承点下面垫了东西（碎屑、掉落的密封件）。它主要让载体歪着坐住，而不是横向偏移：
+        # 0.4-1.5 mm 的屑落在 96 mm 跨距上就是 0.24-0.9 度，超过倾角判据，横向只留四分之一。
+        self.dirt = self.rng.uniform(0.4, 1.5) if c == "dirt-under-flat" else 0.0
         self.placed = 0
         self.gripped = False
         self.pinned = 0.0  # 夹着抖留下的残差
@@ -699,8 +705,10 @@ class Seat(Plant):
     def spec(self):
         p = self.p
         return {"dither_force_n": p["dither_force_n"], "dither_hz": p["dither_hz"],
-                "seconds": 0.3, "repeatability_mm": p["repeatability_mm"],
-                "capture_mm": p["capture_mm"], "cradle_mm": p["cradle_mm"],
+                "seconds": 0.3, "accept_mm": p["accept_mm"],
+                # 能归位的范围 = 夹着下放能归位的那一段，加上导入斜面给的那一段。
+                "capture_mm": p["capture_mm"],
+                "cradle_mm": p["cradle_mm"] + p.get("lead_in_mm", 0.0),
                 "tilt_limit_deg": p["tilt_limit_deg"], "carrier": "carrier-a"}
 
     def place(self, carrier):
@@ -709,8 +717,9 @@ class Seat(Plant):
         self.placed += 1
         self.gripped = True
         self.pinned = 0.0
+        reach = self.p["cradle_mm"] + self.p.get("lead_in_mm", 0.0)
         if self.case == "far-place":
-            self.error = self.rng.uniform(2.6, 4.5) * self.p["cradle_mm"] / 2.0
+            self.error = self.rng.uniform(1.3, 2.2) * reach
         else:
             self.error = abs(self.rng.gauss(0.0, self.p["place_mm"]))
 
@@ -730,16 +739,19 @@ class Seat(Plant):
         p = self.p
         if p["friction"] >= 0.5:
             return  # 摩擦超过 0.5，斜面拉不动，松了也不会自己归位
-        if self.error <= p["cradle_mm"]:
-            settled = max(self.dirt, p["repeatability_mm"] * self.rng.uniform(0.3, 1.0))
-        elif self.error <= 2 * p["cradle_mm"]:
-            settled = max(self.dirt, self.error * self.rng.uniform(0.2, 0.5))
+        reach = p["cradle_mm"] + p.get("lead_in_mm", 0.0)
+        if self.error <= reach:
+            settled = max(self.dirt / 4.0, p["repeatability_mm"] * self.rng.uniform(0.3, 1.0))
+        elif self.error <= 2 * reach:
+            settled = max(self.dirt / 4.0, self.error * self.rng.uniform(0.2, 0.5))
         else:
             return  # 出了兜住的范围，松手也还在原处
         # 夹着抖过的，残差留在这里：看上去落座了，其实没到重复精度之内。
-        self.error = max(settled, self.pinned, self.dirt)
+        self.error = max(settled, self.pinned, self.dirt / 4.0)
         # 歪着坐住：松手后横向归了位，但有一个支承点没落上，倾角留在那里。
-        self.tilt = self.tilt_seed
+        # 垫了屑同样是歪着坐住，倾角按屑厚除以跨距算。
+        dirt_deg = math.degrees(math.atan(self.dirt / 96.0)) if self.dirt else 0.0
+        self.tilt = max(self.tilt_seed, dirt_deg)
 
     def dither(self, force_n, seconds):
         """横向抖动。夹着抖是和座子对抗；松爪之后抖既不帮忙也不坏事，只救摩擦大的那种。"""
@@ -761,7 +773,7 @@ class Seat(Plant):
         # 回正距离大致与力幅成正比，被摩擦按 1 - μ/0.5 折减。
         pull = max(0.0, 1.0 - p["friction"] / 0.5)
         reach = 1.4 * force_n * pull * min(1.0, seconds / 0.3)
-        self.error = max(self.dirt, self.pinned, self.error - reach) if reach else self.error
+        self.error = max(self.dirt / 4.0, self.pinned, self.error - reach) if reach else self.error
         if self.error < p["repeatability_mm"]:
             self.error = max(self.pinned, p["repeatability_mm"] * self.rng.uniform(0.3, 1.0))
 
@@ -776,7 +788,9 @@ class Seat(Plant):
                 "down": self.error < 1.0, "gripped": self.gripped}
 
     def truth(self, out):
-        return (self.error is not None and self.error <= self.p["repeatability_mm"]
+        # 「落好了」现在的含义是「残差落在下游要的预算内」，不是「落在重复落座偏差内」：
+        # 座子改锥孔之后重复落座偏差是待实测项，不能再当已知量用。
+        return (self.error is not None and self.error <= self.p["accept_mm"]
                 and not self.gripped and self.tilt <= self.p["tilt_limit_deg"])
 
 

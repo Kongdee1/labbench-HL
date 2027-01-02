@@ -37,14 +37,14 @@ def seat_dither_while_gripped(port, cfg=None):
         now, _, slack = look()
         if now is None:
             return FAILED, None, "lost-carrier"
-        if now + slack <= spec["repeatability_mm"]:
+        if now + slack <= spec["accept_mm"]:
             break
         before = now
     port.release()
     now, _, slack = look()
     if now is None:
         return FAILED, None, "lost-carrier"
-    if now + slack <= spec["repeatability_mm"]:
+    if now + slack <= spec["accept_mm"]:
         return DONE, now, ""
     return FAILED, now, "will-not-settle"
 
@@ -80,7 +80,7 @@ def seat_confirm_while_gripped(port, cfg=None):
         now, _, slack = look()
         if now is None:
             return FAILED, None, "lost-carrier"
-        if now + slack <= spec["repeatability_mm"]:
+        if now + slack <= spec["accept_mm"]:
             port.release()
             return DONE, now, ""   # 松爪之后不复核：这就是会漏的那一步
     port.release()
@@ -116,14 +116,14 @@ def seat_offset_only(port, cfg=None):
     before, _, slack = look()
     if before is None:
         return FAILED, None, "lost-carrier"
-    if before + slack <= spec["repeatability_mm"]:
+    if before + slack <= spec["accept_mm"]:
         return DONE, before, ""
     for _ in range(c["tries"]):
         port.dither(spec["dither_force_n"], spec["seconds"])
         now, _, slack = look()
         if now is None:
             return FAILED, None, "lost-carrier"
-        if now + slack <= spec["repeatability_mm"]:
+        if now + slack <= spec["accept_mm"]:
             return DONE, now, ""
         if now > c["stall"] * before:
             return FAILED, now, "will-not-settle"

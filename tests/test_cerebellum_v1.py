@@ -133,8 +133,9 @@ def test_amplitude_ladders_never_release_a_wrong_result():
 def test_seat_must_release_before_it_confirms():
     """落座那三条要求不是口号：按错误顺序写的同样认真的策略会放行错的结果。
 
-    器件库那边的结论是「夹着抖有害」。这里量出来的差别更细一点：夹着抖只让产出率变差，
-    夹着确认才会放行错的结果。两份对照策略都漏，正式策略不漏，这条要求才算有牙齿。
+    早先在 0.02 mm 的判据下，这两份对照还分得出高下（夹着抖伤产出率、夹着确认放行错结果）。
+    判据改成由穿刺对中公差分摊来的 0.43 mm 之后，两者的漏数就差不多了，所以那条更细的
+    结论只对当时的判据成立，这里不再断言它。留下的是硬的那条：两份都漏，正式策略不漏。
     """
     from experiments.cerebellum.v1 import wrong_order
     from experiments.cerebellum.v1.library_params import params
@@ -146,22 +147,17 @@ def test_seat_must_release_before_it_confirms():
     for name, policy in (("dither-while-gripped", wrong_order.seat_dither_while_gripped),
                          ("confirm-while-gripped", wrong_order.seat_confirm_while_gripped),
                          ("official", POLICIES["seat"])):
-        # 两份对照的排序只在「不含倾角」的那几组上比：倾角是后加的自由度，两份对照都不看它，
-        # 算进去会把「夹着抖 vs 夹着确认」的差别淹掉。正式策略则在全部情况上都不许漏。
-        order_cases = [c for c in PLANTS["seat"].cases if c not in ("tilted", "dead-tilt")]
-        bad, bad_order = 0, 0
+        bad = 0
         for case in PLANTS["seat"].cases:
             for seed in range(41_000, 41_060):
                 plant = PLANTS["seat"](seed, case, table)
                 status, got, _ = policy(Port(plant), None)
                 if not plant.damage and status == "done" and not plant.truth(got):
                     bad += 1
-                    bad_order += case in order_cases
         leaks[name] = bad
-        leaks[name + "/no-tilt"] = bad_order
     assert leaks["official"] == 0, leaks
-    assert leaks["dither-while-gripped/no-tilt"] > 0, leaks
-    assert leaks["confirm-while-gripped/no-tilt"] > leaks["dither-while-gripped/no-tilt"], leaks
+    assert leaks["dither-while-gripped"] > 20, leaks
+    assert leaks["confirm-while-gripped"] > 20, leaks
 
 
 def test_seat_refuses_a_carrier_placed_outside_the_gripper_cradle():

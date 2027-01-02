@@ -19,6 +19,9 @@ DERIVED = {
     "pierce.aim_noise_mm": ("孔位对中读数的噪声，库里没有视觉这一项，按对中公差的十分之一取", None),
     "pierce.stiffness_n_per_mm": ("由穿刺力与隔膜厚度相除得到的弹性近似", None),
     "seal.leak_kpa_per_s": ("合格件的渗漏速率无实测，按粗漏判据的六成以内取", None),
+    "seat.accept_offset_mm": ("落座的放行判据。座子改锥孔后 seat.repeatability_mm 变成待实测项"
+                              "（圈接触），不能再当已知量，所以判据改由下游定：穿刺的对中公差"
+                              "1.3 mm 分三份，落座残差占一份", 0.43),
     "seat.tilt_limit_deg": ("三点全部落座时载体的允许倾角。0.02 mm 的重复精度落在 96 mm 跨距上"
                             "约 0.012°，留一个量级取 0.2°；判据上界由穿刺定：载体高 50 mm，"
                             "倾角 1.5° 就把孔心推出 1.3 mm 的对中公差。库里还没有这个键", 0.2),
@@ -104,6 +107,13 @@ def params():
         # 放置偏差不再按重力捕获范围取：载体是夹爪放下的，兜得住的范围比捕获范围大一个量级。
         # 两个键现在都在库里（器件库那边按 place.py 与龙门重复定位登记为 derived）。
         "cradle_mm": span(p, "seat.cradle_mm"),
+        # 导入量：库里已登记为「三点座必须加」的要求，但件还没有。按它建模时要标明
+        # 结论是有条件的——没有导入斜面，0.5 mm 的放置散布落在 0.2 mm 的归位范围外。
+        # 倒角救不了链路，起决定作用的是入口的旋转对称，所以归位范围直接取库里的 cradle，
+        # 不再把倒角另算一份。
+        "lead_in_mm": [0.0, 0.0],
+        # 放行判据与「重复落座偏差」脱钩：后者是待实测项，前者由穿刺的对中公差分摊而来。
+        "accept_mm": [DERIVED["seat.accept_offset_mm"][1]] * 2,
         # 倾角：位移探头只读横向偏差，读不出载体是不是歪着坐住了，所以要第二个量。
         "tilt_limit_deg": [DERIVED["seat.tilt_limit_deg"][1]] * 2,
         "tilt_noise_deg": [DERIVED["seat.tilt_limit_deg"][1] / 10.0] * 2,
@@ -146,7 +156,8 @@ READS = {
     "seal": ["septum.leak_gross_limit_kpa_per_s"],
     "curve": ["optics.cycle_noise_frac", "optics.cycle_noise_rfu_max"],
     "seat": ["seat.friction_steel", "seat.dither_force_n", "seat.dither_hz",
-             "seat.repeatability_mm", "seat.capture_mm", "seat.cradle_mm", "seat.place_mm"],
+             "seat.repeatability_mm", "seat.capture_mm", "seat.cradle_mm", "seat.place_mm",
+             "needle.aim_tolerance_mm"],
 }
 
 

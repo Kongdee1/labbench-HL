@@ -1,13 +1,13 @@
 {
   "files": {
-    "policies/cerebellum_v1/learned.py": "179b3b52cd0388b6653ce2ad0433bc71d4701a7af63ed2d650fbe5441c6b88d2",
+    "policies/cerebellum_v1/learned.py": "38b26a699f6a9b4364e13e48cbe80f68a70673fa4dadb0cc494e8de15ac55771",
     "policies/cerebellum_v1/fixed.py": "2df94446c0a2f7ca0e85eb8c8d5e0e3634791e38912c9f891bd10058868ce40e",
-    "experiments/cerebellum/v1/plants.py": "d097e36ba42248b471b6de00137ae723bf47d6e2d7644d12c2783fe7f2fb4c46",
-    "experiments/cerebellum/v1/params.json": "2caf1bbf966cdb1581707488bc323f8bab565575e5c58f73653594b89752945a",
+    "experiments/cerebellum/v1/plants.py": "81967d6aac310b66f9d60c77ee8fca9834199dd6017f701b02355ad595feef44",
+    "experiments/cerebellum/v1/params.json": "f7892aa7af93c53e4639822a0cb717db35647b5122b7d3a46e5ab5bfc46dbe14",
     "experiments/cerebellum/v1/run.py": "c6c22c6dc75a1b625194ad0c86b9acefc4065d90de6423e4ad0426c24f8f42ac",
     "experiments/cerebellum/v1/order.py": "8ce35ebfcc119222d4915cf46d996dfe3ba76f7bccee903c01d3d363b6f98b67",
-    "experiments/cerebellum/v1/library_params.py": "bfb90b848825868ed3cd9443c2ff507b2fef4e1d0017054239d30e93f59c58d6",
-    "library/parts/lab-v1-sim.json": "ae3975bfcc9e7ae8c759db541dbaee3750a984a0fe7524e952b387733f805c89"
+    "experiments/cerebellum/v1/library_params.py": "0e2647dc0a37223dc97163c883cb5d9964998f0180bd41f14f20ae158794b66c",
+    "library/parts/lab-v1-sim.json": "3f730f280623c2f12b8af27d7220233f025d4b1b7859733841504eb038d4583c"
   },
   "rests_on": {
     "pierce": {
@@ -56,7 +56,8 @@
       "seat.repeatability_mm": "assumed",
       "seat.capture_mm": "derived",
       "seat.cradle_mm": "derived",
-      "seat.place_mm": "derived"
+      "seat.place_mm": "derived",
+      "needle.aim_tolerance_mm": "derived"
     }
   },
   "library_gaps": {

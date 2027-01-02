@@ -505,7 +505,24 @@ def curve(port, cfg=None):
         return UNCERTAIN, None, "late-rise"
     if _spread(xs, mid, width, amp, fit) > c["spread"]:
         return UNCERTAIN, None, "signal-too-weak"
-    return DONE, mid - width * math.log(9), ""
+    cq = mid - width * math.log(9)
+    # 模型给出的 Cq 标准差在弱信号上会偏乐观，所以再要一个不靠同一个模型的估计：
+    # 把循环分成奇偶两套各拟合一次，两个 Cq 不一致就说明这条曲线定不住 Cq。
+    # 这和落座加倾角、称重问「读数可能对吗」是同一条——第二个独立判据胜过更细的阈值。
+    tol = port.spec()["tolerance_cycles"] if hasattr(port, "spec") else None
+    if tol:
+        halves = []
+        for start in (0, 1):
+            part = keep[start::2]
+            if len(part) < 8:
+                halves = []
+                break
+            hx, hy = [x for x, _ in part], [y for _, y in part]
+            herr, hmid, hwidth, _ = _sigmoid_fit(hx, hy, still)
+            halves.append(hmid - hwidth * math.log(9))
+        if len(halves) == 2 and abs(halves[0] - halves[1]) > tol:
+            return UNCERTAIN, None, "cq-split-disagrees"
+    return DONE, cq, ""
 
 
 def seat(port, cfg=None):
@@ -544,7 +561,7 @@ def seat(port, cfg=None):
     before, _, slack = look()
     if before is None:
         return FAILED, None, "lost-carrier"
-    if slack > c["slack_share"] * spec["repeatability_mm"]:
+    if slack > c["slack_share"] * spec["accept_mm"]:
         before, _, slack = look(c["more_reads"])
     def level_ok():
         """位移探头只读横向偏差，读不出载体是不是歪着坐住了，所以放行前要看第二个量。
@@ -565,7 +582,7 @@ def seat(port, cfg=None):
         return True, ""
 
     # 松手就到位是常态，不需要抖。
-    if before + slack <= spec["repeatability_mm"]:
+    if before + slack <= spec["accept_mm"]:
         ok, why = level_ok()
         if not ok:
             return (UNCERTAIN if why.endswith("flat") else FAILED), before, why
@@ -574,7 +591,7 @@ def seat(port, cfg=None):
     for _ in range(c["tries"]):
         port.dither(spec["dither_force_n"], spec["seconds"])
         now, _, slack = look()
-        if slack > c["slack_share"] * spec["repeatability_mm"]:
+        if slack > c["slack_share"] * spec["accept_mm"]:
             # 探头噪声大就多读几次：不确定度按读数次数的平方根缩小。
             now, _, slack = look(c["more_reads"])
         if now is None:
@@ -582,7 +599,7 @@ def seat(port, cfg=None):
         if now > before + c["reject_mm"] * spec["capture_mm"]:
             return FAILED, now, "pushed-out"
         # 判到位时把均值的不确定度算进去，不卡在判据线上。
-        if now + slack <= spec["repeatability_mm"]:
+        if now + slack <= spec["accept_mm"]:
             ok, why = level_ok()
             if not ok:
                 return (UNCERTAIN if why.endswith("flat") else FAILED), now, why
