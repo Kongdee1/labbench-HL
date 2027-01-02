@@ -245,6 +245,25 @@
       "origin": "thread:化学线 CH1 定量方式改为瓶端失重",
       "rationale": "定量主秤从杯秤改到瓶秤之后，这台秤的噪声直接进结果。tal221 是 500 g、1 mg 估值的条式传感器，只能当占位：1–2 g 加液量上 1 mg 噪声是 0.05%–0.1%，虽小于蒸发误差，但不该把主秤建在一个未实测的估值上。500 g 配 0.1 mg 的精密天平是现成的一类产品，按它选型。（2027-01-01 夜修正：分辨率要求由 0.1 mg 放宽到 1 mg，因为对照仿真看不出差别；量程与漂移要求不变。）",
       "route": "shared"
+    },
+    "residue-balance": {
+      "name": "残留核对小秤（待选型）",
+      "class": "外购件",
+      "line": "bio",
+      "route": "shared",
+      "status": "provisional",
+      "basis": "catalog-envelope",
+      "spec": {
+        "capacity_g": 20,
+        "readability_mg": 0.01,
+        "noise_mg_max": 0.02,
+        "note": "只称接触件本身（针、夹指垫、一次性件），不称容器或瓶"
+      },
+      "interface": "独立小秤，与 primary-balance 和 end-balance 都不共用；输出给换接触件技能作粗残留判据",
+      "verification": "分辨率与噪声实测、风扰与静电的影响、放取接触件的重复性",
+      "simulation": "none",
+      "origin": "experiments/cerebellum/v1 换接触件训练",
+      "rationale": "残留判据要的是 0.02 mg 噪声，而 primary-balance 要托 285 g 的碱液瓶、可读性要求已放宽到 1 mg，两条要求装不进同一台秤。所以残留核对另立一件小量程天平。即便如此也只能抓粗残留：0.02 mg 水约 0.02 µL，对 2 µL 的模板步仍是 1% 的携带，洁净度本身必须靠设计保证。"
     }
   }
 }

@@ -56,7 +56,9 @@ def test_simulation_values_name_their_provenance():
         assert ("value" in row) != ("range" in row), name
     sources = Counter(r["source"] for r in rows.values())
     assert sources["measured"] == 0, "nothing has been measured yet; do not imply otherwise"
-    assert sources["assumed"] == max(sources.values()), "assumptions are still the largest source"
+    # Derived values now outnumber assumptions, but derived still means computed from other
+    # library values, not evidence: vendor figures are a small minority and nothing is measured.
+    assert sources["datasheet"] < len(rows) / 5, "say plainly how little of this comes from vendors"
 
 
 def test_an_unordered_range_is_caught():
