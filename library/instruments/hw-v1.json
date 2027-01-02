@@ -11,10 +11,11 @@
       "basis": "catalog-envelope",
       "spec": {
         "model": "WEISS WPG 100-090",
-        "order": "5120022"
+        "order": "5120022",
+        "force_limit_in_drive": true
       },
       "interface": "装 a-flange-adapter 或龙门工具端；配 s-finger-flat、s-finger-step",
-      "verification": "夹力下限、低力保护、净开度",
+      "verification": "夹力下限、低力保护、净开度；力限是否由驱动本身执行（顶到上限即停），而不是靠上层策略外推",
       "simulation": "none",
       "origin": "library/assemblies/bench-v1.csv:A02",
       "route": "shared"
