@@ -1,0 +1,9 @@
+{
+ "files": {
+  "policies/carry_v2/learned.py": "f75e259d59add333ddb428b1db352f90e8e6384f5af05a94efb40aa9be8f7d19",
+  "experiments/carry/v2/contact.py": "1da1b754296213e02d3fb3fb70c7c9e0bf0a2f4fe4a4c7b5dd644abf2d74fd2b",
+  "experiments/carry/v2/PROTOCOL.md": "131fc3abd926dc52a89dff1227f4cb5b8ecc04b87d77113b43e7886250a2d960"
+ },
+ "python": "3.13.18",
+ "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39"
+}
