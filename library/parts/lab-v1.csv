@@ -31,6 +31,7 @@ micro-dose,微量计量泵,外购件,bio,B,,,provisional,none,装在移液头；
 powder-feeder,振动粉末给料器,外购件,ch1,shared,,,provisional,none,装在 titration-cup 上方、wxs 秤盘正上方；给料时停搅,落料延迟、结块频次与粒径、停振后残留、湿度影响
 conductivity-probe,冲洗水电导探头,外购件,ch1,shared,,,provisional,none,装在 rinse-station 的回水侧，测离开电极的冲洗水,分辨率实测、温补、气泡干扰、探头自身挂液
 primary-balance,碱液瓶主秤（待选型）,外购件,ch1,shared,,,provisional,none,承载 base-bottle-septum；滴定定量以它的失重为准，杯秤只作核对,分辨率与重复性实测、长时漂移、取液时的冲击恢复、温漂
+residue-balance,残留核对小秤（待选型）,外购件,bio,shared,,,provisional,none,独立小秤，与 primary-balance 和 end-balance 都不共用；输出给换接触件技能作粗残留判据,分辨率与噪声实测、风扰与静电的影响、放取接触件的重复性
 g-palm,夹爪掌体,自定义件,shared,A,gantry,,provisional,none,装 g-finger-left 与 g-finger-right；XYZ 局部原点见原图表,壳体紧固接口与背部走线
 g-finger-left,左指及承托趾,自定义件,shared,A,gantry,,provisional,none,装 g-palm；与 g-finger-right 镜像联动,接触摩擦与薄壁损伤
 g-finger-right,右指及承托趾,自定义件,shared,A,gantry,,provisional,none,装 g-palm；同一开合轴,对称性与联动回差
