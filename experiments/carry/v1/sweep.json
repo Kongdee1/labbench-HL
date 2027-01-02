@@ -1,0 +1,476 @@
+{
+ "seeds": [
+  63000000,
+  63000400
+ ],
+ "cells": {
+  "size:0.1": {
+   "case": "leak-edge",
+   "n": 400,
+   "verdicts": {
+    "correct": 399,
+    "stopped": 1
+   },
+   "reasons": {
+    "": 399,
+    "cannot-rule-out-loss": 1
+   },
+   "seconds": 52.0
+  },
+  "size:0.2": {
+   "case": "leak-edge",
+   "n": 400,
+   "verdicts": {
+    "correct": 399,
+    "stopped": 1
+   },
+   "reasons": {
+    "": 399,
+    "cannot-rule-out-loss": 1
+   },
+   "seconds": 52.0
+  },
+  "size:0.3": {
+   "case": "leak-edge",
+   "n": 400,
+   "verdicts": {
+    "correct": 393,
+    "stopped": 7
+   },
+   "reasons": {
+    "": 393,
+    "cannot-rule-out-loss": 7
+   },
+   "seconds": 52.0
+  },
+  "size:0.4": {
+   "case": "leak-edge",
+   "n": 400,
+   "verdicts": {
+    "correct": 384,
+    "stopped": 16
+   },
+   "reasons": {
+    "": 384,
+    "cannot-rule-out-loss": 16
+   },
+   "seconds": 52.0
+  },
+  "size:0.5": {
+   "case": "leak-edge",
+   "n": 400,
+   "verdicts": {
+    "correct": 350,
+    "stopped": 50
+   },
+   "reasons": {
+    "": 350,
+    "cannot-rule-out-loss": 50
+   },
+   "seconds": 52.0
+  },
+  "size:0.6": {
+   "case": "leak-edge",
+   "n": 400,
+   "verdicts": {
+    "correct": 325,
+    "stopped": 75
+   },
+   "reasons": {
+    "": 325,
+    "cannot-rule-out-loss": 75
+   },
+   "seconds": 52.0
+  },
+  "size:0.7": {
+   "case": "leak-edge",
+   "n": 400,
+   "verdicts": {
+    "stopped": 126,
+    "correct": 274
+   },
+   "reasons": {
+    "cannot-rule-out-loss": 126,
+    "": 274
+   },
+   "seconds": 52.0
+  },
+  "size:0.8": {
+   "case": "leak-edge",
+   "n": 400,
+   "verdicts": {
+    "stopped": 155,
+    "correct": 245
+   },
+   "reasons": {
+    "cannot-rule-out-loss": 155,
+    "": 245
+   },
+   "seconds": 52.0
+  },
+  "size:0.9": {
+   "case": "leak-edge",
+   "n": 400,
+   "verdicts": {
+    "stopped": 190,
+    "correct": 210
+   },
+   "reasons": {
+    "cannot-rule-out-loss": 190,
+    "": 210
+   },
+   "seconds": 52.0
+  },
+  "size:1.0": {
+   "case": "leak-edge",
+   "n": 400,
+   "verdicts": {
+    "stopped": 399,
+    "false-release": 1
+   },
+   "reasons": {
+    "cannot-rule-out-loss": 399,
+    "": 1
+   },
+   "seconds": 52.0
+  },
+  "size:1.1": {
+   "case": "leak-edge",
+   "n": 400,
+   "verdicts": {
+    "stopped": 400
+   },
+   "reasons": {
+    "cannot-rule-out-loss": 192,
+    "lost": 208
+   },
+   "seconds": 52.0
+  },
+  "size:1.2": {
+   "case": "leak-edge",
+   "n": 400,
+   "verdicts": {
+    "stopped": 400
+   },
+   "reasons": {
+    "cannot-rule-out-loss": 159,
+    "lost": 241
+   },
+   "seconds": 52.0
+  },
+  "size:1.5": {
+   "case": "leak-edge",
+   "n": 400,
+   "verdicts": {
+    "stopped": 400
+   },
+   "reasons": {
+    "lost": 362,
+    "cannot-rule-out-loss": 38
+   },
+   "seconds": 52.0
+  },
+  "with:bound": {
+   "case": "leak-edge",
+   "n": 400,
+   "verdicts": {
+    "stopped": 400
+   },
+   "reasons": {
+    "cannot-rule-out-loss": 236,
+    "lost": 164
+   },
+   "seconds": 51.9
+  },
+  "without:bound": {
+   "case": "leak-edge",
+   "n": 400,
+   "verdicts": {
+    "stopped": 340,
+    "false-release": 60
+   },
+   "reasons": {
+    "lost": 340,
+    "": 60
+   },
+   "seconds": 51.9
+  },
+  "with:departure": {
+   "case": "leak-edge",
+   "n": 400,
+   "verdicts": {
+    "stopped": 400
+   },
+   "reasons": {
+    "cannot-rule-out-loss": 192,
+    "lost": 208
+   },
+   "seconds": 52.0
+  },
+  "without:departure": {
+   "case": "leak-edge",
+   "n": 400,
+   "verdicts": {
+    "stopped": 269,
+    "false-release": 131
+   },
+   "reasons": {
+    "lost": 171,
+    "": 131,
+    "cannot-rule-out-loss": 98
+   },
+   "seconds": 52.0
+  },
+  "with:second-look": {
+   "case": "slot-taken",
+   "n": 400,
+   "verdicts": {
+    "stopped": 400
+   },
+   "reasons": {
+    "slot-taken": 400
+   },
+   "seconds": 43.6
+  },
+  "without:second-look": {
+   "case": "slot-taken",
+   "n": 400,
+   "verdicts": {
+    "damage": 400
+   },
+   "reasons": {
+    "collision": 400
+   },
+   "seconds": 51.8
+  },
+  "with:lid-angle": {
+   "case": "lid-false-latch",
+   "n": 400,
+   "verdicts": {
+    "stopped": 400
+   },
+   "reasons": {
+    "lid": 400
+   },
+   "seconds": 30.5
+  },
+  "without:lid-angle": {
+   "case": "lid-false-latch",
+   "n": 400,
+   "verdicts": {
+    "correct": 399,
+    "stopped": 1
+   },
+   "reasons": {
+    "": 399,
+    "cannot-rule-out-loss": 1
+   },
+   "seconds": 52.0
+  },
+  "with:channels": {
+   "case": "one-channel",
+   "n": 400,
+   "verdicts": {
+    "stopped": 400
+   },
+   "reasons": {
+    "to-channels-disagree": 400
+   },
+   "seconds": 51.9
+  },
+  "without:channels": {
+   "case": "one-channel",
+   "n": 400,
+   "verdicts": {
+    "stopped": 400
+   },
+   "reasons": {
+    "gained": 400
+   },
+   "seconds": 51.9
+  },
+  "reference:10": {
+   "case": "normal",
+   "n": 400,
+   "verdicts": {
+    "stopped": 140,
+    "correct": 260
+   },
+   "reasons": {
+    "cannot-rule-out-loss": 139,
+    "": 260,
+    "gained": 1
+   },
+   "seconds": 51.9
+  },
+  "reference:20": {
+   "case": "normal",
+   "n": 400,
+   "verdicts": {
+    "correct": 372,
+    "stopped": 28
+   },
+   "reasons": {
+    "": 372,
+    "cannot-rule-out-loss": 28
+   },
+   "seconds": 52.0
+  },
+  "reference:50": {
+   "case": "normal",
+   "n": 400,
+   "verdicts": {
+    "correct": 400
+   },
+   "reasons": {
+    "": 400
+   },
+   "seconds": 52.0
+  },
+  "reference:100": {
+   "case": "normal",
+   "n": 400,
+   "verdicts": {
+    "correct": 400
+   },
+   "reasons": {
+    "": 400
+   },
+   "seconds": 52.1
+  },
+  "friction:0.03": {
+   "case": "normal",
+   "n": 400,
+   "verdicts": {
+    "stopped": 400
+   },
+   "reasons": {
+    "no-grip": 400
+   },
+   "seconds": 46.8
+  },
+  "friction:0.05": {
+   "case": "normal",
+   "n": 400,
+   "verdicts": {
+    "stopped": 400
+   },
+   "reasons": {
+    "no-grip": 400
+   },
+   "seconds": 46.8
+  },
+  "friction:0.07": {
+   "case": "normal",
+   "n": 400,
+   "verdicts": {
+    "correct": 245,
+    "stopped": 155
+   },
+   "reasons": {
+    "": 245,
+    "no-grip": 154,
+    "cannot-rule-out-loss": 1
+   },
+   "seconds": 53.8
+  },
+  "friction:0.09": {
+   "case": "normal",
+   "n": 400,
+   "verdicts": {
+    "correct": 323,
+    "stopped": 77
+   },
+   "reasons": {
+    "": 323,
+    "no-grip": 77
+   },
+   "seconds": 54.7
+  },
+  "friction:0.11": {
+   "case": "normal",
+   "n": 400,
+   "verdicts": {
+    "correct": 400
+   },
+   "reasons": {
+    "": 400
+   },
+   "seconds": 55.6
+  },
+  "friction:0.13": {
+   "case": "normal",
+   "n": 400,
+   "verdicts": {
+    "correct": 400
+   },
+   "reasons": {
+    "": 400
+   },
+   "seconds": 54.3
+  },
+  "friction:0.15": {
+   "case": "normal",
+   "n": 400,
+   "verdicts": {
+    "correct": 400
+   },
+   "reasons": {
+    "": 400
+   },
+   "seconds": 53.3
+  },
+  "friction:0.2": {
+   "case": "normal",
+   "n": 400,
+   "verdicts": {
+    "correct": 400
+   },
+   "reasons": {
+    "": 400
+   },
+   "seconds": 52.4
+  },
+  "blind:masked-leak": {
+   "case": "masked-leak",
+   "n": 400,
+   "verdicts": {
+    "false-release": 400
+   },
+   "reasons": {
+    "": 400
+   },
+   "seconds": 52.0
+  },
+  "blind:biased-leak": {
+   "case": "biased-leak",
+   "n": 400,
+   "verdicts": {
+    "false-release": 400
+   },
+   "reasons": {
+    "": 400
+   },
+   "seconds": 52.0
+  }
+ },
+ "correct_at_500mg": {
+  "size:0.1": "87/88",
+  "size:0.2": "87/88",
+  "size:0.3": "81/88",
+  "size:0.4": "73/88",
+  "size:0.5": "44/88",
+  "size:0.6": "28/88",
+  "size:0.7": "11/88",
+  "size:0.8": "6/88",
+  "size:0.9": "1/88",
+  "size:1.0": "0/88",
+  "size:1.1": "0/88",
+  "size:1.2": "0/88",
+  "size:1.5": "0/88",
+  "reference:10": "13/88",
+  "reference:20": "65/88",
+  "reference:50": "88/88",
+  "reference:100": "88/88"
+ }
+}

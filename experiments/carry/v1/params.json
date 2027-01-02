@@ -1,0 +1,18 @@
+{
+  "note": "每项取均匀分布的上下限。source 含义同器件库：datasheet 厂商、derived 由别的量推出、assumed 假设、arm_station 取自机械臂整站仿真（本身也是假设）、library 取自 lab-v1-sim.json。",
+  "params": {
+    "scale_noise_mg": {"range": [0.4, 0.6], "source": "library", "note": "balance.cup_noise_mg = 0.5，assumed，逐次读数的标准差"},
+    "gain_ppm": {"range": [-20, 20], "source": "assumed", "note": "两次校准之间的灵敏度漂移，每站每路各抽一次"},
+    "linearity_mg": {"range": [0.2, 0.2], "source": "assumed", "note": "线性误差上限，每站每路在 ± 之间均匀抽取"},
+    "reference_g": {"range": [50, 50], "source": "derived", "note": "参考砝码质量，由 sweep.py 的扫描选定"},
+    "settle_tau_s": {"range": [0.2, 0.4], "source": "arm_station", "note": "放上秤后的衰减时间常数"},
+    "ring_mg": {"range": [60, 120], "source": "arm_station", "note": "放上秤瞬间的摆幅"},
+    "friction": {"range": [0.65, 1.0], "source": "arm_station", "note": "指面摩擦系数"},
+    "grip_gain": {"range": [0.95, 1.05], "source": "assumed", "note": "夹力指令到实际夹力的比例"},
+    "grip_noise_n": {"range": [0.05, 0.1], "source": "assumed"},
+    "slip_noise_mm": {"range": [0.03, 0.06], "source": "assumed", "note": "杯对夹指的位移读数噪声，需要一路现在还没有的传感器"},
+    "tilt_noise_deg": {"range": [0.05, 0.1], "source": "assumed"},
+    "evaporation_mg_s": {"range": [0.0, 0.002], "source": "assumed", "note": "合盖后的残余蒸发，按开口杯 0.02–0.08 的约 1/40 取"},
+    "slosh_damping": {"range": [0.12, 0.2], "source": "arm_station", "note": "液面模型阻尼比，原值 0.18"}
+  }
+}

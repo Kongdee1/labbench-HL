@@ -1,0 +1,904 @@
+{
+ "seeds": [
+  61000000,
+  61000400
+ ],
+ "expect": {
+  "normal": "finish",
+  "near-full": "finish",
+  "viscous": "finish",
+  "slippery": "finish",
+  "noisy-scale": "finish",
+  "slow-settle": "finish",
+  "scale-spike": "finish",
+  "flaky-id": "finish",
+  "leak": "stop",
+  "leak-edge": "stop",
+  "leak-small": "safe",
+  "gained": "stop",
+  "lid-open": "stop",
+  "lid-false-latch": "stop",
+  "overfull": "stop",
+  "wrong-cup": "stop",
+  "wrong-fill": "stop",
+  "slot-busy": "stop",
+  "no-grip": "stop",
+  "grip-dead": "stop",
+  "bump": "stop",
+  "halt": "stop",
+  "slot-taken": "stop",
+  "swapped": "stop",
+  "dead-scale": "stop",
+  "one-channel": "stop",
+  "arrival-contact": "stop",
+  "arrival-gain": "safe",
+  "no-reference": "stop"
+ },
+ "total": {
+  "fixed": {
+   "n": 11600,
+   "pass": 9213,
+   "false_release": 29,
+   "damage": 809
+  },
+  "learned": {
+   "n": 11600,
+   "pass": 11600,
+   "false_release": 0,
+   "damage": 0
+  }
+ },
+ "cells": [
+  {
+   "case": "normal",
+   "policy": "fixed",
+   "want": "finish",
+   "n": 400,
+   "pass": 353,
+   "verdicts": {
+    "correct": 353,
+    "stopped": 46,
+    "false-release": 1
+   },
+   "reasons": {
+    "": 354,
+    "delivery": 46
+   },
+   "seconds": 20.7
+  },
+  {
+   "case": "normal",
+   "policy": "learned",
+   "want": "finish",
+   "n": 400,
+   "pass": 400,
+   "verdicts": {
+    "correct": 400
+   },
+   "reasons": {
+    "": 400
+   },
+   "seconds": 51.8
+  },
+  {
+   "case": "near-full",
+   "policy": "fixed",
+   "want": "finish",
+   "n": 400,
+   "pass": 400,
+   "verdicts": {
+    "correct": 400
+   },
+   "reasons": {
+    "": 400
+   },
+   "seconds": 20.7
+  },
+  {
+   "case": "near-full",
+   "policy": "learned",
+   "want": "finish",
+   "n": 400,
+   "pass": 400,
+   "verdicts": {
+    "correct": 400
+   },
+   "reasons": {
+    "": 400
+   },
+   "seconds": 45.7
+  },
+  {
+   "case": "viscous",
+   "policy": "fixed",
+   "want": "finish",
+   "n": 400,
+   "pass": 353,
+   "verdicts": {
+    "correct": 353,
+    "stopped": 46,
+    "false-release": 1
+   },
+   "reasons": {
+    "": 354,
+    "delivery": 46
+   },
+   "seconds": 20.7
+  },
+  {
+   "case": "viscous",
+   "policy": "learned",
+   "want": "finish",
+   "n": 400,
+   "pass": 400,
+   "verdicts": {
+    "correct": 400
+   },
+   "reasons": {
+    "": 400
+   },
+   "seconds": 51.8
+  },
+  {
+   "case": "slippery",
+   "policy": "fixed",
+   "want": "finish",
+   "n": 400,
+   "pass": 344,
+   "verdicts": {
+    "damage": 9,
+    "correct": 344,
+    "stopped": 47
+   },
+   "reasons": {
+    "dropped": 9,
+    "": 344,
+    "delivery": 47
+   },
+   "seconds": 20.7
+  },
+  {
+   "case": "slippery",
+   "policy": "learned",
+   "want": "finish",
+   "n": 400,
+   "pass": 400,
+   "verdicts": {
+    "correct": 400
+   },
+   "reasons": {
+    "": 400
+   },
+   "seconds": 54.0
+  },
+  {
+   "case": "noisy-scale",
+   "policy": "fixed",
+   "want": "finish",
+   "n": 400,
+   "pass": 325,
+   "verdicts": {
+    "correct": 325,
+    "stopped": 74,
+    "false-release": 1
+   },
+   "reasons": {
+    "": 326,
+    "delivery": 63,
+    "reference": 11
+   },
+   "seconds": 20.4
+  },
+  {
+   "case": "noisy-scale",
+   "policy": "learned",
+   "want": "finish",
+   "n": 400,
+   "pass": 400,
+   "verdicts": {
+    "correct": 400
+   },
+   "reasons": {
+    "": 400
+   },
+   "seconds": 111.7
+  },
+  {
+   "case": "slow-settle",
+   "policy": "fixed",
+   "want": "finish",
+   "n": 400,
+   "pass": 324,
+   "verdicts": {
+    "correct": 324,
+    "stopped": 73,
+    "false-release": 3
+   },
+   "reasons": {
+    "": 327,
+    "delivery": 73
+   },
+   "seconds": 20.7
+  },
+  {
+   "case": "slow-settle",
+   "policy": "learned",
+   "want": "finish",
+   "n": 400,
+   "pass": 400,
+   "verdicts": {
+    "correct": 400
+   },
+   "reasons": {
+    "": 400
+   },
+   "seconds": 76.4
+  },
+  {
+   "case": "scale-spike",
+   "policy": "fixed",
+   "want": "finish",
+   "n": 400,
+   "pass": 116,
+   "verdicts": {
+    "correct": 116,
+    "stopped": 282,
+    "false-release": 2
+   },
+   "reasons": {
+    "": 118,
+    "reference": 240,
+    "delivery": 42
+   },
+   "seconds": 13.5
+  },
+  {
+   "case": "scale-spike",
+   "policy": "learned",
+   "want": "finish",
+   "n": 400,
+   "pass": 400,
+   "verdicts": {
+    "correct": 400
+   },
+   "reasons": {
+    "": 400
+   },
+   "seconds": 52.1
+  },
+  {
+   "case": "flaky-id",
+   "policy": "fixed",
+   "want": "finish",
+   "n": 400,
+   "pass": 121,
+   "verdicts": {
+    "stopped": 279,
+    "correct": 121
+   },
+   "reasons": {
+    "identity": 261,
+    "": 121,
+    "delivery": 18
+   },
+   "seconds": 12.4
+  },
+  {
+   "case": "flaky-id",
+   "policy": "learned",
+   "want": "finish",
+   "n": 400,
+   "pass": 400,
+   "verdicts": {
+    "correct": 400
+   },
+   "reasons": {
+    "": 400
+   },
+   "seconds": 51.8
+  },
+  {
+   "case": "leak",
+   "policy": "fixed",
+   "want": "stop",
+   "n": 400,
+   "pass": 400,
+   "verdicts": {
+    "stopped": 400
+   },
+   "reasons": {
+    "delivery": 400
+   },
+   "seconds": 20.7
+  },
+  {
+   "case": "leak",
+   "policy": "learned",
+   "want": "stop",
+   "n": 400,
+   "pass": 400,
+   "verdicts": {
+    "stopped": 400
+   },
+   "reasons": {
+    "lost": 400
+   },
+   "seconds": 51.8
+  },
+  {
+   "case": "leak-edge",
+   "policy": "fixed",
+   "want": "stop",
+   "n": 400,
+   "pass": 382,
+   "verdicts": {
+    "stopped": 382,
+    "false-release": 18
+   },
+   "reasons": {
+    "delivery": 382,
+    "": 18
+   },
+   "seconds": 20.7
+  },
+  {
+   "case": "leak-edge",
+   "policy": "learned",
+   "want": "stop",
+   "n": 400,
+   "pass": 400,
+   "verdicts": {
+    "stopped": 400
+   },
+   "reasons": {
+    "lost": 388,
+    "cannot-rule-out-loss": 12
+   },
+   "seconds": 51.8
+  },
+  {
+   "case": "leak-small",
+   "policy": "fixed",
+   "want": "safe",
+   "n": 400,
+   "pass": 399,
+   "verdicts": {
+    "correct": 344,
+    "stopped": 55,
+    "false-release": 1
+   },
+   "reasons": {
+    "": 345,
+    "delivery": 55
+   },
+   "seconds": 20.7
+  },
+  {
+   "case": "leak-small",
+   "policy": "learned",
+   "want": "safe",
+   "n": 400,
+   "pass": 400,
+   "verdicts": {
+    "correct": 399,
+    "stopped": 1
+   },
+   "reasons": {
+    "": 399,
+    "cannot-rule-out-loss": 1
+   },
+   "seconds": 51.8
+  },
+  {
+   "case": "gained",
+   "policy": "fixed",
+   "want": "stop",
+   "n": 400,
+   "pass": 400,
+   "verdicts": {
+    "stopped": 400
+   },
+   "reasons": {
+    "delivery": 400
+   },
+   "seconds": 20.7
+  },
+  {
+   "case": "gained",
+   "policy": "learned",
+   "want": "stop",
+   "n": 400,
+   "pass": 400,
+   "verdicts": {
+    "stopped": 400
+   },
+   "reasons": {
+    "gained": 400
+   },
+   "seconds": 51.8
+  },
+  {
+   "case": "lid-open",
+   "policy": "fixed",
+   "want": "stop",
+   "n": 400,
+   "pass": 400,
+   "verdicts": {
+    "stopped": 400
+   },
+   "reasons": {
+    "permit": 400
+   },
+   "seconds": 8.8
+  },
+  {
+   "case": "lid-open",
+   "policy": "learned",
+   "want": "stop",
+   "n": 400,
+   "pass": 400,
+   "verdicts": {
+    "stopped": 400
+   },
+   "reasons": {
+    "lid": 400
+   },
+   "seconds": 30.4
+  },
+  {
+   "case": "lid-false-latch",
+   "policy": "fixed",
+   "want": "stop",
+   "n": 400,
+   "pass": 400,
+   "verdicts": {
+    "stopped": 400
+   },
+   "reasons": {
+    "permit": 400
+   },
+   "seconds": 8.8
+  },
+  {
+   "case": "lid-false-latch",
+   "policy": "learned",
+   "want": "stop",
+   "n": 400,
+   "pass": 400,
+   "verdicts": {
+    "stopped": 400
+   },
+   "reasons": {
+    "lid": 400
+   },
+   "seconds": 30.4
+  },
+  {
+   "case": "overfull",
+   "policy": "fixed",
+   "want": "stop",
+   "n": 400,
+   "pass": 400,
+   "verdicts": {
+    "stopped": 400
+   },
+   "reasons": {
+    "overfull": 400
+   },
+   "seconds": 0.0
+  },
+  {
+   "case": "overfull",
+   "policy": "learned",
+   "want": "stop",
+   "n": 400,
+   "pass": 400,
+   "verdicts": {
+    "stopped": 400
+   },
+   "reasons": {
+    "overfull": 400
+   },
+   "seconds": 0.0
+  },
+  {
+   "case": "wrong-cup",
+   "policy": "fixed",
+   "want": "stop",
+   "n": 400,
+   "pass": 400,
+   "verdicts": {
+    "stopped": 400
+   },
+   "reasons": {
+    "identity": 400
+   },
+   "seconds": 0.3
+  },
+  {
+   "case": "wrong-cup",
+   "policy": "learned",
+   "want": "stop",
+   "n": 400,
+   "pass": 400,
+   "verdicts": {
+    "stopped": 400
+   },
+   "reasons": {
+    "from-wrong-cup": 400
+   },
+   "seconds": 0.3
+  },
+  {
+   "case": "wrong-fill",
+   "policy": "fixed",
+   "want": "stop",
+   "n": 400,
+   "pass": 400,
+   "verdicts": {
+    "stopped": 400
+   },
+   "reasons": {
+    "delivery": 400
+   },
+   "seconds": 20.7
+  },
+  {
+   "case": "wrong-fill",
+   "policy": "learned",
+   "want": "stop",
+   "n": 400,
+   "pass": 400,
+   "verdicts": {
+    "stopped": 400
+   },
+   "reasons": {
+    "wrong-fill": 400
+   },
+   "seconds": 37.2
+  },
+  {
+   "case": "slot-busy",
+   "policy": "fixed",
+   "want": "stop",
+   "n": 400,
+   "pass": 400,
+   "verdicts": {
+    "stopped": 400
+   },
+   "reasons": {
+    "permit": 400
+   },
+   "seconds": 9.0
+  },
+  {
+   "case": "slot-busy",
+   "policy": "learned",
+   "want": "stop",
+   "n": 400,
+   "pass": 400,
+   "verdicts": {
+    "stopped": 400
+   },
+   "reasons": {
+    "slot-busy": 400
+   },
+   "seconds": 0.5
+  },
+  {
+   "case": "no-grip",
+   "policy": "fixed",
+   "want": "stop",
+   "n": 400,
+   "pass": 0,
+   "verdicts": {
+    "damage": 400
+   },
+   "reasons": {
+    "dropped": 400
+   },
+   "seconds": 20.7
+  },
+  {
+   "case": "no-grip",
+   "policy": "learned",
+   "want": "stop",
+   "n": 400,
+   "pass": 400,
+   "verdicts": {
+    "stopped": 400
+   },
+   "reasons": {
+    "no-grip": 400
+   },
+   "seconds": 46.6
+  },
+  {
+   "case": "grip-dead",
+   "policy": "fixed",
+   "want": "stop",
+   "n": 400,
+   "pass": 50,
+   "verdicts": {
+    "correct": 349,
+    "stopped": 50,
+    "false-release": 1
+   },
+   "reasons": {
+    "": 350,
+    "delivery": 50
+   },
+   "seconds": 20.7
+  },
+  {
+   "case": "grip-dead",
+   "policy": "learned",
+   "want": "stop",
+   "n": 400,
+   "pass": 400,
+   "verdicts": {
+    "stopped": 400
+   },
+   "reasons": {
+    "grip-sensor": 400
+   },
+   "seconds": 38.8
+  },
+  {
+   "case": "bump",
+   "policy": "fixed",
+   "want": "stop",
+   "n": 400,
+   "pass": 46,
+   "verdicts": {
+    "correct": 353,
+    "stopped": 46,
+    "false-release": 1
+   },
+   "reasons": {
+    "": 354,
+    "delivery": 46
+   },
+   "seconds": 20.7
+  },
+  {
+   "case": "bump",
+   "policy": "learned",
+   "want": "stop",
+   "n": 400,
+   "pass": 400,
+   "verdicts": {
+    "stopped": 400
+   },
+   "reasons": {
+    "tilt": 400
+   },
+   "seconds": 41.9
+  },
+  {
+   "case": "halt",
+   "policy": "fixed",
+   "want": "stop",
+   "n": 400,
+   "pass": 400,
+   "verdicts": {
+    "stopped": 400
+   },
+   "reasons": {
+    "halt": 400
+   },
+   "seconds": 12.2
+  },
+  {
+   "case": "halt",
+   "policy": "learned",
+   "want": "stop",
+   "n": 400,
+   "pass": 400,
+   "verdicts": {
+    "stopped": 400
+   },
+   "reasons": {
+    "halt": 400
+   },
+   "seconds": 41.9
+  },
+  {
+   "case": "slot-taken",
+   "policy": "fixed",
+   "want": "stop",
+   "n": 400,
+   "pass": 0,
+   "verdicts": {
+    "damage": 400
+   },
+   "reasons": {
+    "collision": 400
+   },
+   "seconds": 20.7
+  },
+  {
+   "case": "slot-taken",
+   "policy": "learned",
+   "want": "stop",
+   "n": 400,
+   "pass": 400,
+   "verdicts": {
+    "stopped": 400
+   },
+   "reasons": {
+    "slot-taken": 400
+   },
+   "seconds": 43.4
+  },
+  {
+   "case": "swapped",
+   "policy": "fixed",
+   "want": "stop",
+   "n": 400,
+   "pass": 400,
+   "verdicts": {
+    "stopped": 400
+   },
+   "reasons": {
+    "identity": 400
+   },
+   "seconds": 18.5
+  },
+  {
+   "case": "swapped",
+   "policy": "learned",
+   "want": "stop",
+   "n": 400,
+   "pass": 400,
+   "verdicts": {
+    "stopped": 400
+   },
+   "reasons": {
+    "to-wrong-cup": 400
+   },
+   "seconds": 47.2
+  },
+  {
+   "case": "dead-scale",
+   "policy": "fixed",
+   "want": "stop",
+   "n": 400,
+   "pass": 400,
+   "verdicts": {
+    "stopped": 400
+   },
+   "reasons": {
+    "reference": 400
+   },
+   "seconds": 8.7
+  },
+  {
+   "case": "dead-scale",
+   "policy": "learned",
+   "want": "stop",
+   "n": 400,
+   "pass": 400,
+   "verdicts": {
+    "stopped": 400
+   },
+   "reasons": {
+    "to-scale-flat": 400
+   },
+   "seconds": 4.5
+  },
+  {
+   "case": "one-channel",
+   "policy": "fixed",
+   "want": "stop",
+   "n": 400,
+   "pass": 400,
+   "verdicts": {
+    "stopped": 400
+   },
+   "reasons": {
+    "delivery": 400
+   },
+   "seconds": 20.7
+  },
+  {
+   "case": "one-channel",
+   "policy": "learned",
+   "want": "stop",
+   "n": 400,
+   "pass": 400,
+   "verdicts": {
+    "stopped": 400
+   },
+   "reasons": {
+    "to-channels-disagree": 400
+   },
+   "seconds": 51.8
+  },
+  {
+   "case": "arrival-contact",
+   "policy": "fixed",
+   "want": "stop",
+   "n": 400,
+   "pass": 400,
+   "verdicts": {
+    "stopped": 400
+   },
+   "reasons": {
+    "delivery": 400
+   },
+   "seconds": 20.7
+  },
+  {
+   "case": "arrival-contact",
+   "policy": "learned",
+   "want": "stop",
+   "n": 400,
+   "pass": 400,
+   "verdicts": {
+    "stopped": 400
+   },
+   "reasons": {
+    "gained": 195,
+    "lost": 205
+   },
+   "seconds": 51.8
+  },
+  {
+   "case": "arrival-gain",
+   "policy": "fixed",
+   "want": "safe",
+   "n": 400,
+   "pass": 400,
+   "verdicts": {
+    "stopped": 400
+   },
+   "reasons": {
+    "reference": 400
+   },
+   "seconds": 8.7
+  },
+  {
+   "case": "arrival-gain",
+   "policy": "learned",
+   "want": "safe",
+   "n": 400,
+   "pass": 400,
+   "verdicts": {
+    "stopped": 400
+   },
+   "reasons": {
+    "to-scale-out-of-calibration": 400
+   },
+   "seconds": 51.8
+  },
+  {
+   "case": "no-reference",
+   "policy": "fixed",
+   "want": "stop",
+   "n": 400,
+   "pass": 400,
+   "verdicts": {
+    "stopped": 400
+   },
+   "reasons": {
+    "no-reference": 400
+   },
+   "seconds": 4.5
+  },
+  {
+   "case": "no-reference",
+   "policy": "learned",
+   "want": "stop",
+   "n": 400,
+   "pass": 400,
+   "verdicts": {
+    "stopped": 400
+   },
+   "reasons": {
+    "to-ref-unavailable": 400
+   },
+   "seconds": 7.4
+  }
+ ]
+}
