@@ -162,3 +162,19 @@ def test_a_placement_error_past_the_jaw_cage_is_not_recovered(spec):
     from experiments.parts.v1.place import Place
 
     assert Place(spec).run((4.0, 0.0), dither=False)["seated"] is False
+
+
+def test_an_off_centre_needle_bends_on_the_rim_instead_of_piercing(spec):
+    from experiments.parts.v1.septum import Puncture, aim
+
+    out = aim(spec, offsets=(0.0, 1.3, 1.6))
+    assert out["sweep"][0]["outcome"] == "through"
+    assert out["sweep"][-1]["outcome"] == "bent"
+    assert out["aim_tolerance_mm"] == 1.3
+    bent = Puncture(spec, offset_mm=2.0).push()
+    assert bent["outcome"] == "bent"
+    assert bent["side_force_n"] >= spec.get("needle.bend_limit_n", pick="low")
+
+
+def test_aiming_is_tighter_than_seating_so_it_needs_its_own_check(spec):
+    assert spec.get("needle.aim_tolerance_mm") < spec.get("seat.cradle_mm")

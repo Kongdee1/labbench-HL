@@ -26,6 +26,7 @@ from .seat import mm
 class Puncture:
     spec: Spec
     speed_mm_s: float = 4.0
+    offset_mm: float = 0.0  # how far the needle is off the seal's centre when it starts
     log: list = field(default_factory=list)
 
     def model(self):
@@ -45,7 +46,12 @@ class Puncture:
             vessel, "geom", name="seal", size=mm(6, 6, thickness / 2), pos=mm(0, 0, -thickness / 2)
         )
         ET.SubElement(vessel, "geom", name="rim", size=mm(8, 8, 2), pos=mm(0, 0, -6), type="box")
-        tool = ET.SubElement(world, "body", name="tool", pos=mm(0, 0, 6))
+        guard = self.spec.get("septum.target_radius_mm")
+        for sign in (-1, 1):
+            # A chamfered rim: an off-centre needle slides on the slope and is pushed sideways.
+            ET.SubElement(vessel, "geom", name=f"wall{sign}", size=mm(2.5, 6, 1.0),
+                          euler=f"0 {sign * 0.7854} 0", pos=mm(sign * (guard + 1.8), 0, 1.8))
+        tool = ET.SubElement(world, "body", name="tool", pos=mm(self.offset_mm, 0, 6))
         ET.SubElement(tool, "joint", name="feed", type="slide", axis="0 0 -1", damping="1")
         ET.SubElement(
             tool, "geom", name="guide", type="cylinder", size=mm(bore, 4), pos=mm(0, 0, free + 4)
@@ -81,6 +87,8 @@ class Puncture:
         data = mj.MjData(model)
         through = False
         peak = 0.0
+        side_peak = 0.0
+        bend_limit = self.spec.get("needle.bend_limit_n", pick="low")
         self.log = []
         steps = int(depth_mm / self.speed_mm_s / model.opt.timestep)
         for i in range(steps):
@@ -89,11 +97,18 @@ class Puncture:
             axial = 0.0
             for c in range(data.ncon):
                 con = data.contact[c]
-                if {con.geom1, con.geom2} == {seal, needle}:
+                if needle in (con.geom1, con.geom2):
                     wrench = np.zeros(6)
                     mj.mj_contactForce(model, data, c, wrench)
-                    axial += abs(wrench[0])
+                    # The wrench is in the contact frame, whose first axis is the normal.
+                    world = con.frame.reshape(3, 3).T @ wrench[:3]
+                    axial += abs(float(world[2]))
+                    side_peak = max(side_peak, float(np.linalg.norm(world[:2])))
             peak = max(peak, axial)
+            if side_peak > bend_limit:
+                out = self.result("bent", peak, data, force_limit, puncture)
+                out["side_force_n"] = round(side_peak, 3)
+                return out
             if axial > force_limit:
                 return self.result("stopped", peak, data, force_limit, puncture)
             if axial >= puncture and not through:
@@ -101,7 +116,10 @@ class Puncture:
                 model.geom_contype[seal] = 0  # the gate opens: the needle is through
                 model.geom_conaffinity[seal] = 0
                 self.log.append({"step": i, "force_n": round(axial, 3)})
-        return self.result("through" if through else "blocked", peak, data, force_limit, puncture)
+        out = self.result("through" if through else "blocked", peak, data, force_limit, puncture)
+        out["side_force_n"] = round(side_peak, 3)
+        out["offset_mm"] = self.offset_mm
+        return out
 
     def result(self, outcome, peak, data, limit, puncture):
         return {
@@ -125,3 +143,16 @@ class Puncture:
             run["note"] = "" if n <= allowed else f"超过 {allowed} 次，密封不再可信，须换膜"
             out.append(run)
         return {"allowed": allowed, "runs": out}
+
+
+def aim(spec=None, offsets=(0.0, 1.0, 2.0, 3.0, 4.0)):
+    """How far off centre the needle may start before it hits the guard wall and bends."""
+    spec = spec or Spec()
+    rows = []
+    for off in offsets:
+        run = Puncture(spec, offset_mm=off).push()
+        rows.append({"offset_mm": off, "outcome": run["outcome"],
+                     "side_force_n": run.get("side_force_n", 0.0)})
+    good = [r["offset_mm"] for r in rows if r["outcome"] == "through"]
+    return {"sweep": rows, "aim_tolerance_mm": max(good) if good else 0.0,
+            "bend_limit_n": spec.get("needle.bend_limit_n", pick="low")}
