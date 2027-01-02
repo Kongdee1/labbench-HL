@@ -3,7 +3,7 @@ carrier-a,载体底板 A,自定义件,shared,,,provisional,none,底面三点配 
 carrier-seat,载体运动学座,自定义件,shared,,,provisional,none,装在冷区、配液位、设备接收位和秤盘旁的固定面,重复性实测、清洁可达性、与夹爪退让空间
 tag-slot,载体机读标记位,自定义件,shared,,,provisional,geometry-only,配腕部相机；MO2 已验证平面标记读取,两侧读数一致性、反光、脏污
 plate-96-sealed,封闭 96 孔反应板,外购件,bio,,,provisional,ready,坐进 carrier-a；封膜见 septum-film；孔位映射沿用 p96,与热循环仪孔型配合、封膜后的热传导、穿刺后形变
-septum-film,可穿刺封膜,外购件,shared,,,provisional,none,封 plate-96-sealed 与 ep15-septum；针见 pierce-needle,重复穿刺后的密封与残留、耐温循环、穿刺力
+septum-film,可穿刺封膜,外购件,shared,,,provisional,none,封 plate-96-sealed 与 ep15-septum；针见 pierce-needle,重复穿刺后的密封与残留、耐温循环、穿刺力落在 3–10 N、穿透时的力突变是否可辨认
 pierce-needle,穿刺分液针,外购件,bio,,,provisional,none,装在移液头；配 septum-film；退出后需擦拭位,穿刺力、挂滴、交叉污染、针道堵塞
 ep15-septum,Safe-Lock 1.5 mL 改隔膜盖,改造件,bio,,ep15,provisional,geometry-only,配 ep-rack 与 pierce-needle,隔膜盖压入力、密封、穿刺后残留、离心耐受
 cold-holder,冷区管座,自定义件,bio,,,provisional,none,坐进 carrier-a；配 ep15-septum 与 ep20,取放净空、温度均匀性、结露、退针时的压管力与管是否跟起
