@@ -57,28 +57,35 @@
       "status": "provisional",
       "basis": "concept",
       "spec": {
-        "pattern": "锥窝-V 槽-平面（开尔文夹），锥窝与 V 槽间距 96",
+        "pattern": "锥孔-V 槽-平面，锥孔与 V 槽间距 96，锥孔入口带 1 mm 倒角",
         "height": 12.0,
         "features": {
-          "socket": "三球构成的三面锥窝，3 点接触",
+          "socket": "90° 锥孔，球在锥面上成一圈接触；入口倒角 1 mm",
           "vee": "两根平行圆棒构成的 V 槽，2 点接触",
           "flat": "平面，1 点接触"
         },
         "estimate": {
           "repeatability": 0.02
+        },
+        "capture": {
+          "worst_direction": 1.0,
+          "note": "锥孔；三点球窝座只有 0.3"
         }
       },
       "interface": "装在冷区、配液位、设备接收位和秤盘旁的固定面",
-      "verification": "重复性实测、清洁可达性、与夹爪退让空间",
+      "verification": "重复性实测（锥孔是圈接触，重复性理论上不如三点窝，必须实测）、清洁可达性、与夹爪退让空间、入口倒角的捕获量",
       "simulation": "none",
       "origin": "thread:标准件库 2027-01-01",
       "rationale": "两 V 槽加一平面只有 5 个接触点，留下一个自由度，原规格记错了。锥窝 3 点加 V 槽 2 点加平面 1 点共 6 点，落座后没有剩余自由度。",
       "revision": {
-        "date": "2027-01-01",
-        "from": "两 V 槽一平面",
-        "to": "锥窝-V 槽-平面",
-        "reason": "约束点数不足，按第一性原理改正",
-        "found_by": "experiments/parts/v1/seat.py 建模时数接触点"
+        "date": "2027-01-02",
+        "from": "三球构成的三面锥窝（3 点接触）",
+        "to": "90° 锥孔加 1 mm 入口倒角",
+        "reason": "三点窝的捕获范围在周向不对称，最差方向只有 0.3 mm，小于龙门 0.5 mm 的放置散布；把球组转任意角度都只是挪动窄方向。锥孔旋转对称，最差方向升到 1.0 mm，覆盖得住散布",
+        "found_by": "experiments/parts/v1/place.py 的四向扫描与 3/6/12 球对照",
+        "invalidates": "seat.cradle_mm 的 2.0 与 0.2 两个旧值，以及按它们算的落座通过率",
+        "keeps": "V 槽与平面不变，六点约束的定向作用不变；锥孔换来捕获量，代价是圈接触的重复性要实测",
+        "cost": "锥孔是圈接触而非三点接触，重复落座偏差理论上不如三点窝，0.02 mm 的目标必须实测确认"
       },
       "route": "shared"
     },

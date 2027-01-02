@@ -461,12 +461,12 @@
     "carried_height_mm": 10.55,
     "cradle": {
       "per_axis_mm": {
-        "+x": 0.4,
-        "-x": 0.2,
-        "+y": 0.5,
-        "-y": 0.5
+        "+x": 2.0,
+        "-x": 1.5,
+        "+y": 2.5,
+        "-y": 2.5
       },
-      "worst_mm": 0.2
+      "worst_mm": 1.5
     },
     "orderings": {
       "0.2mm": {
@@ -478,10 +478,10 @@
           "dither": true,
           "dither_after_release": false,
           "released_above_the_seat": false,
-          "x_mm": -0.0006,
-          "y_mm": -0.0017,
-          "z_mm": -0.0124,
-          "tilt_deg": 0.007,
+          "x_mm": -0.0015,
+          "y_mm": -0.0024,
+          "z_mm": -0.0107,
+          "tilt_deg": 0.011,
           "seated": true
         },
         "held_down_no_dither": {
@@ -492,10 +492,10 @@
           "dither": false,
           "dither_after_release": false,
           "released_above_the_seat": false,
-          "x_mm": -0.0006,
-          "y_mm": -0.0017,
-          "z_mm": -0.0124,
-          "tilt_deg": 0.007,
+          "x_mm": -0.0015,
+          "y_mm": -0.0024,
+          "z_mm": -0.0107,
+          "tilt_deg": 0.011,
           "seated": true
         },
         "released_above_the_seat": {
@@ -506,10 +506,10 @@
           "dither": false,
           "dither_after_release": false,
           "released_above_the_seat": true,
-          "x_mm": -0.0006,
-          "y_mm": -0.0017,
-          "z_mm": -0.0124,
-          "tilt_deg": 0.007,
+          "x_mm": -0.0015,
+          "y_mm": -0.0024,
+          "z_mm": -0.0107,
+          "tilt_deg": 0.011,
           "seated": true
         },
         "dithered_after_release": {
@@ -520,10 +520,10 @@
           "dither": false,
           "dither_after_release": true,
           "released_above_the_seat": false,
-          "x_mm": -0.0006,
-          "y_mm": -0.0017,
-          "z_mm": -0.0124,
-          "tilt_deg": 0.007,
+          "x_mm": -0.0015,
+          "y_mm": -0.0024,
+          "z_mm": -0.0107,
+          "tilt_deg": 0.011,
           "seated": true
         }
       },
@@ -536,11 +536,11 @@
           "dither": true,
           "dither_after_release": false,
           "released_above_the_seat": false,
-          "x_mm": 0.431,
-          "y_mm": 0.0031,
-          "z_mm": 0.1063,
-          "tilt_deg": 0.316,
-          "seated": false
+          "x_mm": -0.0015,
+          "y_mm": -0.0024,
+          "z_mm": -0.0107,
+          "tilt_deg": 0.011,
+          "seated": true
         },
         "held_down_no_dither": {
           "offset_mm": [
@@ -550,11 +550,11 @@
           "dither": false,
           "dither_after_release": false,
           "released_above_the_seat": false,
-          "x_mm": 0.4416,
-          "y_mm": 0.0022,
-          "z_mm": 0.1091,
-          "tilt_deg": 0.323,
-          "seated": false
+          "x_mm": -0.0015,
+          "y_mm": -0.0024,
+          "z_mm": -0.0107,
+          "tilt_deg": 0.011,
+          "seated": true
         },
         "released_above_the_seat": {
           "offset_mm": [
@@ -564,11 +564,11 @@
           "dither": false,
           "dither_after_release": false,
           "released_above_the_seat": true,
-          "x_mm": 0.4072,
-          "y_mm": -0.0046,
-          "z_mm": 0.1014,
-          "tilt_deg": 0.303,
-          "seated": false
+          "x_mm": -0.0015,
+          "y_mm": -0.0024,
+          "z_mm": -0.0107,
+          "tilt_deg": 0.011,
+          "seated": true
         },
         "dithered_after_release": {
           "offset_mm": [
@@ -578,11 +578,11 @@
           "dither": false,
           "dither_after_release": true,
           "released_above_the_seat": false,
-          "x_mm": 0.4416,
-          "y_mm": 0.0022,
-          "z_mm": 0.1091,
-          "tilt_deg": 0.323,
-          "seated": false
+          "x_mm": -0.0015,
+          "y_mm": -0.0024,
+          "z_mm": -0.0107,
+          "tilt_deg": 0.011,
+          "seated": true
         }
       }
     }
@@ -648,6 +648,7 @@
       "seat.dither_hz",
       "seat.dither_travel_mm",
       "seat.flat_offset_mm",
+      "seat.lead_in_mm",
       "seat.pair_offset_mm",
       "seat.span_mm",
       "septum.target_radius_mm"

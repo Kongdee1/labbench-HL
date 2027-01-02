@@ -2,6 +2,7 @@
 
 import csv
 import json
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -53,8 +54,9 @@ def test_simulation_values_name_their_provenance():
     for name, row in rows.items():
         assert row["part"] in check.known(DATA), name
         assert ("value" in row) != ("range" in row), name
-    assumed = [n for n, r in rows.items() if r["source"] == "assumed"]
-    assert len(assumed) > len(rows) / 2, "most values are still assumed; say so plainly"
+    sources = Counter(r["source"] for r in rows.values())
+    assert sources["measured"] == 0, "nothing has been measured yet; do not imply otherwise"
+    assert sources["assumed"] == max(sources.values()), "assumptions are still the largest source"
 
 
 def test_an_unordered_range_is_caught():
