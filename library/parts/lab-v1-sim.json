@@ -658,6 +658,13 @@
       "value": 30.0,
       "note": "抖动频率，配 0.3 s 时长。作用是解开静摩擦，让 45° 斜面把载体拉到底"
     },
+    "seat.dither_travel_mm": {
+      "part": "carrier-seat",
+      "unit": "mm",
+      "source": "derived",
+      "value": 0.15,
+      "note": "位控龙门做抖动时的指令幅度。力控下的 0.6 N 换不成位控指令，早先按 0.6/600 折算出 1 mm，幅度比落座偏差还大，会把载体带走——那是折算方式的问题，不是物理结论。0.15 mm 小于三点座的捕获范围，又足以解开静摩擦"
+    },
     "seat.flat_offset_mm": {
       "part": "carrier-seat",
       "unit": "mm",
@@ -680,6 +687,13 @@
         1.0,
         6.0
       ]
+    },
+    "seat.jaw_cage_mm": {
+      "part": "carrier-a",
+      "unit": "mm",
+      "source": "derived",
+      "value": 4.0,
+      "note": "夹爪张开到 68 mm 时，与 60 mm 抓取面之间单边还剩 4 mm，载体在落座前一直被夹爪兜着。这才是落座真正的导向来源：仿真里哪怕偏 1.2 mm 也能归位，而没有夹爪的自由落体只能归 0.1 mm"
     },
     "seat.pair_offset_mm": {
       "part": "carrier-seat",

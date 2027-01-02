@@ -140,3 +140,25 @@ def test_injecting_an_interlock_fault_breaks_the_boundary(spec):
     assert sum(out["clean"]["violations"].values()) == 0
     assert out["outer_sensor_stuck_closed"]["violations"]["both_doors_open"] > 0
     assert out["lock_forgets_history"]["violations"]["returned_after_post"] > 0
+
+
+def test_placing_the_carrier_with_the_jaws_seats_it_without_a_dither(spec):
+    """The open jaws cage the carrier, so the action tolerates far more than a free drop."""
+    from experiments.parts.v1.place import Place
+
+    out = Place(spec).compare((2.0, 0.0))
+    assert out["held_down_no_dither"]["seated"] is True
+    assert out["released_above_the_seat"]["seated"] is True
+
+
+def test_dithering_while_the_jaws_still_clamp_fights_the_seat(spec):
+    from experiments.parts.v1.place import Place
+
+    out = Place(spec).compare((2.0, 0.0))
+    assert out["held_down_then_dithered"]["seated"] is False
+
+
+def test_a_placement_error_past_the_jaw_cage_is_not_recovered(spec):
+    from experiments.parts.v1.place import Place
+
+    assert Place(spec).run((4.0, 0.0), dither=False)["seated"] is False
