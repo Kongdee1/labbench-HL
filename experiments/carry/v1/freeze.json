@@ -1,0 +1,14 @@
+{
+ "files": {
+  "policies/carry_v1/learned.py": "00395ea66eb603f49df84b61fbbed6031ec265646b14ac634a4963722bb2c514",
+  "policies/carry_v1/fixed.py": "d910bb021091aadcfa8095dd7d430c639a3258f5e95e6aac2d5c634dfe8ac29e",
+  "experiments/carry/v1/plant.py": "137bcf469d22216ffc7f3491f7f3c62abf03ac802d9620cb04fb6e4985a8ed97",
+  "experiments/carry/v1/params.json": "d31aeb4aaa8e9e16a59e446e83c1ed525d7bd26b1ae1ef2bf9d4872b12da3338",
+  "experiments/carry/v1/run.py": "e1542c1bf25772633d8b5dc08c802235c5c5815fd1575b81b9ab3a019875ce59",
+  "experiments/carry/v1/order.py": "04519b696e28cdc98eb25120544c4f4385615475f8f0205ce9c4de3d313ff279",
+  "experiments/carry/v1/sweep.py": "fdfd1e59897a2ad31875fa244145178f64474cec9efd7b00ede929f8ce14ad66",
+  "experiments/cerebellum/v1/plants.py": "a02c3a8aaf74e1d23bced1ad33de13333bb560bb514964a761840f6e6b80de91"
+ },
+ "python": "3.13.18",
+ "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39"
+}
