@@ -1,0 +1,542 @@
+{
+  "version": "hw-v1",
+  "drawn_utc": "2027-01-02",
+  "note": "两套硬件版本的回填：gantry 来自 PCR v6（labbench/capabilities-v1 6fad522），arm 来自 labbench/arm-tasks-v1 3677336。每件都带 version 标记，全部 provisional，全部只有仿真依据。未登记：H04（对照件，控制失败）、STD01–05（紧固件，随结构定）、BUY01–06（龙门整机未选型）、R01/R02 储位行、T01/T03 替身、J01–J08 故障工装。PCR v6 的 R01/R02 与机械臂清单的 R01/R02 含义不同，因此全部改用新编号。带 s 的尺寸按管型比例缩放（EP 1、薄壁 0.6），两档数值都列出；公差与 0.056 mm 上方间隙在来源里不带 s，不随之缩放。",
+  "items": {
+    "g-palm": {
+      "name": "夹爪掌体",
+      "class": "自定义件",
+      "line": "shared",
+      "version": "gantry",
+      "status": "provisional",
+      "basis": "concept",
+      "spec": {
+        "size": [
+          38,
+          12,
+          8
+        ],
+        "material": "铝合金候选"
+      },
+      "interface": "装 g-finger-left 与 g-finger-right；XYZ 局部原点见原图表",
+      "verification": "壳体紧固接口与背部走线",
+      "simulation": "none",
+      "origin": "library/parts/pcr-v6-register.csv:H01"
+    },
+    "g-finger-left": {
+      "name": "左指及承托趾",
+      "class": "自定义件",
+      "line": "shared",
+      "version": "gantry",
+      "status": "provisional",
+      "basis": "concept",
+      "spec": {
+        "size": [
+          1.05,
+          2.8,
+          20
+        ],
+        "inner_reach": 0.65,
+        "toe_height": 0.6,
+        "material": "钢基体候选"
+      },
+      "interface": "装 g-palm；与 g-finger-right 镜像联动",
+      "verification": "接触摩擦与薄壁损伤",
+      "simulation": "none",
+      "origin": "library/parts/pcr-v6-register.csv:H02"
+    },
+    "g-finger-right": {
+      "name": "右指及承托趾",
+      "class": "自定义件",
+      "line": "shared",
+      "version": "gantry",
+      "status": "provisional",
+      "basis": "concept",
+      "spec": {
+        "mirror_of": "g-finger-left"
+      },
+      "interface": "装 g-palm；同一开合轴",
+      "verification": "对称性与联动回差",
+      "simulation": "none",
+      "origin": "library/parts/pcr-v6-register.csv:H03"
+    },
+    "g-post-rib": {
+      "name": "侧柱与背筋圆棱",
+      "class": "自定义件",
+      "line": "shared",
+      "version": "gantry",
+      "status": "provisional",
+      "basis": "concept",
+      "spec": {
+        "post": [
+          4,
+          4,
+          17
+        ],
+        "edge_radius": 1.025,
+        "edge_tolerance": 0.015,
+        "rib": [
+          3,
+          3,
+          3
+        ],
+        "rib_offset_up": 1.25,
+        "material": "17-4 PH H900 候选"
+      },
+      "interface": "装 g-palm 侧面；与 H04 原圆棱方案互斥，H04 未登记",
+      "verification": "过渡圆角与表面缺陷、高载荷强度与疲劳余量",
+      "simulation": "none",
+      "origin": "library/parts/pcr-v6-register.csv:H05",
+      "rationale": "主方案。对照件 H04（原圆棱、悬臂 10 mm）控制失败，不登记。"
+    },
+    "g-rail-face": {
+      "name": "固定导向面",
+      "class": "自定义件",
+      "line": "shared",
+      "version": "gantry",
+      "status": "provisional",
+      "basis": "concept",
+      "spec": {
+        "length": 46,
+        "centre_distance": {
+          "s1_ep": 13.9,
+          "s06_thin": 8.34
+        },
+        "lateral_datum_tolerance": 0.01,
+        "material": "钢候选"
+      },
+      "interface": "承接被动直线导向副；移动部件的横向基准",
+      "verification": "滑轨安装面与承载",
+      "simulation": "none",
+      "origin": "library/parts/pcr-v6-register.csv:D01",
+      "scale": {
+        "s": {
+          "ep15": 1.0,
+          "pcr200": 0.6
+        },
+        "meaning": "尺寸按管型比例 s 缩放：EP 空件 s=1，薄壁空件（pcr200）s=0.6",
+        "scaled_fields": [
+          "centre_distance"
+        ],
+        "not_scaled": [
+          "lateral_datum_tolerance",
+          "length"
+        ],
+        "source": "experiments/pcr/v4/README.md:52 · library/assemblies/pcr-v2.json inserts.scale"
+      }
+    },
+    "g-sleeve-slide": {
+      "name": "管套双侧滑条与脊板",
+      "class": "自定义件",
+      "line": "shared",
+      "version": "gantry",
+      "status": "provisional",
+      "basis": "concept",
+      "spec": {
+        "slide_length": 20,
+        "assembly_mass_g": 23,
+        "material": "钢候选"
+      },
+      "interface": "与导向副同轴；承接 g-sleeve-ledge",
+      "verification": "质量未实测、同轴度",
+      "simulation": "none",
+      "origin": "library/parts/pcr-v6-register.csv:D02"
+    },
+    "g-sleeve-ledge": {
+      "name": "管套承托台与两侧壁",
+      "class": "自定义件",
+      "line": "shared",
+      "version": "gantry",
+      "status": "provisional",
+      "basis": "concept",
+      "spec": {
+        "inner_half_span": {
+          "s1_ep": 6.32,
+          "s06_thin": 3.792
+        },
+        "half_span_tolerance": 0.015,
+        "supports_per_side": 2,
+        "material": "钢候选"
+      },
+      "interface": "托住管身定位肩；配 g-sleeve-clip",
+      "verification": "薄壁件按半距偏差 +0.010 至 +0.015 配选、磨损公差",
+      "simulation": "none",
+      "origin": "library/parts/pcr-v6-register.csv:D03",
+      "scale": {
+        "s": {
+          "ep15": 1.0,
+          "pcr200": 0.6
+        },
+        "meaning": "尺寸按管型比例 s 缩放：EP 空件 s=1，薄壁空件（pcr200）s=0.6",
+        "scaled_fields": [
+          "inner_half_span"
+        ],
+        "not_scaled": [
+          "half_span_tolerance"
+        ],
+        "source": "experiments/pcr/v4/README.md:52 · library/assemblies/pcr-v2.json inserts.scale"
+      }
+    },
+    "g-sleeve-clip": {
+      "name": "管套固定扣边",
+      "class": "自定义件",
+      "line": "shared",
+      "version": "gantry",
+      "status": "provisional",
+      "basis": "concept",
+      "spec": {
+        "segments": 4,
+        "segment_length": {
+          "s1_ep": 4.15,
+          "s06_thin": 2.49
+        },
+        "thickness": {
+          "s1_ep": 0.7,
+          "s06_thin": 0.42
+        },
+        "gap_to_shoulder": 0.056,
+        "gap_tolerance": 0.01
+      },
+      "interface": "与 g-sleeve-ledge 一体，中间让位",
+      "verification": "油污与磨损下的间隙保持",
+      "simulation": "none",
+      "origin": "library/parts/pcr-v6-register.csv:D04",
+      "scale": {
+        "s": {
+          "ep15": 1.0,
+          "pcr200": 0.6
+        },
+        "meaning": "尺寸按管型比例 s 缩放：EP 空件 s=1，薄壁空件（pcr200）s=0.6",
+        "scaled_fields": [
+          "segment_length",
+          "thickness"
+        ],
+        "not_scaled": [
+          "gap_to_shoulder",
+          "gap_tolerance"
+        ],
+        "source": "experiments/pcr/v4/README.md:52 · library/assemblies/pcr-v2.json inserts.scale"
+      }
+    },
+    "g-sleeve-stop": {
+      "name": "管套后止挡",
+      "class": "自定义件",
+      "line": "shared",
+      "version": "gantry",
+      "status": "provisional",
+      "basis": "concept",
+      "spec": {
+        "positions": 2,
+        "shoulder_margin": 0.24
+      },
+      "interface": "止挡至滑条支脚纳入碰撞检查",
+      "verification": "安装孔、与接触原语的对应",
+      "simulation": "none",
+      "origin": "library/parts/pcr-v6-register.csv:D05"
+    },
+    "g-sleeve-handle": {
+      "name": "管套手柄与连臂",
+      "class": "自定义件",
+      "line": "shared",
+      "version": "gantry",
+      "status": "provisional",
+      "basis": "concept",
+      "spec": {
+        "handle": [
+          6,
+          4,
+          4
+        ],
+        "offset_from_axis": 24
+      },
+      "interface": "夹爪抓取面；连 g-sleeve-slide",
+      "verification": "夹持面与承载",
+      "simulation": "none",
+      "origin": "library/parts/pcr-v6-register.csv:D06"
+    },
+    "g-rail-base": {
+      "name": "导轨底板与支腿",
+      "class": "自定义件",
+      "line": "shared",
+      "version": "gantry",
+      "status": "provisional",
+      "basis": "concept",
+      "spec": {
+        "material": "铝合金候选"
+      },
+      "interface": "承接被动导向副与 g-rail-face",
+      "verification": "仅示意；安装孔与真实干涉",
+      "simulation": "none",
+      "origin": "library/parts/pcr-v6-register.csv:D07"
+    },
+    "g-datum-mark": {
+      "name": "被动基准标记",
+      "class": "自定义件",
+      "line": "shared",
+      "version": "gantry",
+      "status": "provisional",
+      "basis": "principle",
+      "spec": {
+        "positions": 2,
+        "centre_distance": 32,
+        "quantisation": 0.005
+      },
+      "interface": "刻在导轨安装面上，不增加运动轴",
+      "verification": "遮挡、测深精度；0.005 mm 量化是假设",
+      "simulation": "none",
+      "origin": "library/parts/pcr-v6-register.csv:D08"
+    },
+    "g-wear-gauge": {
+      "name": "离线轮廓量规",
+      "class": "工装",
+      "line": "shared",
+      "version": "gantry",
+      "status": "provisional",
+      "basis": "concept",
+      "spec": {
+        "quantisation": 0.001,
+        "reject_depth": 0.04
+      },
+      "interface": "离线测 g-post-rib 的退化深度",
+      "verification": "校准重复性与更换线；0.040 mm 拒绝线是暂定",
+      "simulation": "none",
+      "origin": "library/parts/pcr-v6-register.csv:J09"
+    },
+    "g-tube-shoulder": {
+      "name": "加宽定位肩试件",
+      "class": "改造件",
+      "line": "shared",
+      "version": "gantry",
+      "status": "provisional",
+      "basis": "modified",
+      "spec": {
+        "size": {
+          "s1_ep": [
+            14.4,
+            12.4,
+            1.7
+          ],
+          "s06_thin": [
+            8.64,
+            7.44,
+            1.02
+          ]
+        },
+        "half_width_tolerance": 0.01,
+        "one_piece": true
+      },
+      "interface": "配 g-sleeve-ledge 与 g-sleeve-clip",
+      "verification": "与 v3 的肩不互换；未设计实物连接；薄壁档缺基件，尺寸只有 s 折算值",
+      "simulation": "none",
+      "origin": "library/parts/pcr-v6-register.csv:T02",
+      "modification": {
+        "base": "ep15",
+        "base_file": "library/parts/v1.json",
+        "changed": [
+          "定位肩加宽到 14.4×12.4×1.7 mm",
+          "试件一体成形"
+        ],
+        "reason": "v3 管肩半宽只有 5.2s，达不到扣边内缘 5.88s，扣边压不住旧肩；旧肩与无肩件都不能直接套用。（experiments/pcr/v4/README.md:52）",
+        "invalidates": [
+          "v3 肩部几何的互换性",
+          "按原肩做的套内承托仿真"
+        ],
+        "keeps": [
+          "管身直径与下锥",
+          "夹指开度"
+        ],
+        "base_note": "base 指向 ep15，只对应 EP 档（s=1）。薄壁档（pcr200，s=0.6）在 library/parts/v1.json 里没有基件，只有 library/assemblies/pcr-v2.json 的 inserts.pcr200，且它自标 concept only。"
+      },
+      "scale": {
+        "s": {
+          "ep15": 1.0,
+          "pcr200": 0.6
+        },
+        "meaning": "尺寸按管型比例 s 缩放：EP 空件 s=1，薄壁空件（pcr200）s=0.6",
+        "scaled_fields": [
+          "size"
+        ],
+        "not_scaled": [
+          "half_width_tolerance"
+        ],
+        "source": "experiments/pcr/v4/README.md:52 · library/assemblies/pcr-v2.json inserts.scale"
+      }
+    },
+    "a-base": {
+      "name": "机械臂固定基座",
+      "class": "自定义件",
+      "line": "shared",
+      "version": "arm",
+      "status": "provisional",
+      "basis": "concept",
+      "spec": {
+        "fit": "按现场支撑结构核定"
+      },
+      "interface": "承载 a-ur12e",
+      "verification": "倾覆力矩、动态挠度、定位基准",
+      "simulation": "none",
+      "origin": "library/assemblies/arm-v1.csv:R02"
+    },
+    "a-flange-adapter": {
+      "name": "法兰转接件",
+      "class": "自定义件",
+      "line": "shared",
+      "version": "arm",
+      "status": "provisional",
+      "basis": "concept",
+      "spec": {
+        "from": "ISO 9409-1-50-4-M6",
+        "to": "WPG 100-090"
+      },
+      "interface": "接 a-ur12e 法兰与 s-gripper-wpg",
+      "verification": "孔向紧固与定位、工具中心标定",
+      "simulation": "none",
+      "origin": "library/assemblies/arm-v1.csv:R04",
+      "rationale": "优先件：没有它夹爪装不上臂。"
+    },
+    "a-gripper-power": {
+      "name": "夹爪独立供电与随动线缆",
+      "class": "外购件",
+      "line": "shared",
+      "version": "arm",
+      "status": "provisional",
+      "basis": "principle",
+      "spec": {
+        "supply": "24 VDC",
+        "bus": "Ethernet"
+      },
+      "interface": "从柜内到 s-gripper-wpg，随六轴运动",
+      "verification": "峰值电流、弯折半径、断电保持与故障状态",
+      "simulation": "none",
+      "origin": "library/assemblies/arm-v1.csv:R05",
+      "rationale": "优先件：断电保持决定夹着工件断电时会不会掉。"
+    },
+    "a-slide": {
+      "name": "水平滑台（备选）",
+      "class": "外购件",
+      "line": "shared",
+      "version": "arm",
+      "status": "provisional",
+      "basis": "catalog-envelope",
+      "spec": {
+        "model": "Ewellix SLIDEKIT 2.0",
+        "effective_travel": 1200,
+        "optional": true
+      },
+      "interface": "把 a-ur12e 装在其上以扩大覆盖",
+      "verification": "替代固定安装后的支撑与停靠互锁",
+      "simulation": "none",
+      "origin": "library/assemblies/arm-v1.csv:R03",
+      "rationale": "远距备选，不在首台范围。"
+    },
+    "a-jacket-cup": {
+      "name": "夹套杯与锁盖",
+      "class": "自定义件",
+      "line": "shared",
+      "version": "arm",
+      "status": "provisional",
+      "basis": "concept",
+      "spec": {
+        "outer": [
+          44,
+          44,
+          60
+        ],
+        "inner_radius": 19,
+        "usable_depth": 56,
+        "tare_g": 52,
+        "jaw_open": 62,
+        "jaw_close": 41
+      },
+      "interface": "由 s-gripper-wpg 抓取；坐工位交接座",
+      "verification": "壁厚与夹套、锁盖开合力、抓取变形、实际皮重",
+      "simulation": "none",
+      "origin": "experiments/arm_station/v1/handling.py",
+      "rationale": "尺寸全部来自仿真假设，没有实物依据。"
+    },
+    "a-marked-pin-seat": {
+      "name": "带标记方销座与读头",
+      "class": "自定义件",
+      "line": "shared",
+      "version": "arm",
+      "status": "provisional",
+      "basis": "principle",
+      "spec": {
+        "fixed_extrinsic_error": 0.15,
+        "per_frame_error": 0.06,
+        "one_frame_outlier": 2.5,
+        "resolution": 0.01,
+        "entry_limit": 4.1,
+        "frames": 3
+      },
+      "interface": "装在固定孔座入口；读数一致时才允许探入",
+      "verification": "读头成像未模拟；缺标、读数不一致或超 ±4.1 mm 须零探入",
+      "simulation": "none",
+      "origin": "experiments/arm_tasks/v1/flow/marked/PROTOCOL.md",
+      "rationale": "只靠力反馈的两版都出现未完成对接，所以加标记与读头。成绩不得计入无标记组。"
+    },
+    "s-finger-flat": {
+      "name": "平指",
+      "class": "自定义件",
+      "line": "shared",
+      "version": "shared",
+      "status": "provisional",
+      "basis": "concept",
+      "spec": {
+        "contact": [
+          7,
+          20
+        ],
+        "length": 60
+      },
+      "interface": "装 s-gripper-wpg",
+      "verification": "安装耳紧固件与夹持变形",
+      "simulation": "none",
+      "origin": "library/assemblies/bench-v1.csv:B02"
+    },
+    "s-finger-step": {
+      "name": "阶梯指",
+      "class": "自定义件",
+      "line": "shared",
+      "version": "shared",
+      "status": "provisional",
+      "basis": "concept",
+      "spec": {
+        "shank": [
+          6,
+          16
+        ],
+        "length": 60,
+        "step": [
+          5,
+          16,
+          7
+        ]
+      },
+      "interface": "装 s-gripper-wpg；取空管与空板",
+      "verification": "外裙与孔板偏角",
+      "simulation": "none",
+      "origin": "library/assemblies/bench-v1.csv:B03"
+    },
+    "s-pin-square": {
+      "name": "方销",
+      "class": "自定义件",
+      "line": "shared",
+      "version": "shared",
+      "status": "provisional",
+      "basis": "concept",
+      "spec": {
+        "size": [
+          10,
+          10,
+          60
+        ],
+        "chamfer": 0.8
+      },
+      "interface": "装在工具端，用于方销对接",
+      "verification": "固定座与防松",
+      "simulation": "none",
+      "origin": "library/assemblies/bench-v1.csv:B04"
+    }
+  }
+}
