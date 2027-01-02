@@ -98,3 +98,23 @@ def test_nothing_in_the_library_needs_a_wider_gripper_than_the_main_line_has():
     values = json.loads((root / "library/parts/lab-v1-sim.json").read_text())["parameters"]
     grip = values["carrier.grip_width_mm"]["value"]
     assert grip <= 72 - 12  # 12 mm of clearance, per the gripper's per-finger tolerance
+
+
+def test_every_hardware_item_says_which_version_it_belongs_to():
+    """Two hardware versions share one library, so an item without a version mark is ambiguous."""
+    from scripts import library_check
+
+    data = library_check.load()
+    hw = library_check.hardware(data)
+    assert hw, "the hardware catalogs are empty"
+    assert {i["version"] for i in hw.values()} <= {"gantry", "arm", "shared"}
+    assert library_check.problems(data) == []
+
+
+def test_the_two_lists_reusing_R01_and_R02_did_not_collide():
+    """PCR v6 and the arm list both number items R01 and R02 for different things."""
+    from scripts import library_check
+
+    ids = set(library_check.items(library_check.load()))
+    assert not {"R01", "R02"} & ids
+    assert {"a-ur12e", "a-base"} <= ids

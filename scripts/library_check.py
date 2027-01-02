@@ -9,7 +9,8 @@ Rules enforced here, so they cannot quietly rot:
   can be modelled today;
 - every simulation parameter points at an item that exists and says whether its
   value is measured, from a datasheet, derived from other values, or assumed;
-- ids do not collide with the older catalogs.
+- ids do not collide with the older catalogs;
+- every hardware item says which version it is: gantry, arm or shared.
 
     python -m scripts.library_check            # check only
     python -m scripts.library_check --csv      # check, then rewrite the CSV view
@@ -27,6 +28,8 @@ OLD_PARTS = LIB / "parts" / "v1.json"
 OLD_INSTRUMENTS = LIB / "instruments" / "v1.json"
 NEW_PARTS = LIB / "parts" / "lab-v1.json"
 NEW_INSTRUMENTS = LIB / "instruments" / "lab-v1.json"
+HW_PARTS = LIB / "parts" / "hw-v1.json"
+HW_INSTRUMENTS = LIB / "instruments" / "hw-v1.json"
 SIM = LIB / "parts" / "lab-v1-sim.json"
 VIEW = LIB / "parts" / "lab-v1.csv"
 
@@ -34,11 +37,12 @@ CLASSES = {"标准件", "外购件", "自定义件", "改造件", "替身", "工
 STATUS = {"provisional", "reviewed"}
 SIMULATION = {"ready", "geometry-only", "none"}
 SOURCES = {"measured", "datasheet", "derived", "assumed"}
+VERSIONS = {"gantry", "arm", "shared"}
 # "derived" means computed here from other library values or from first principles;
 # the note must say how, so the number can be recomputed when its inputs change.
 REQUIRED = ("name", "class", "line", "status", "basis", "interface", "verification", "simulation")
 MODIFICATION = ("base", "base_file", "changed", "reason", "invalidates", "keeps")
-COLUMNS = ["编号", "名称", "类别", "线", "改自", "状态", "仿真", "接口", "定型前核对"]
+COLUMNS = ["编号", "名称", "类别", "线", "版本", "改自", "状态", "仿真", "接口", "定型前核对"]
 
 
 def load():
@@ -47,12 +51,24 @@ def load():
         "old_instruments": json.loads(OLD_INSTRUMENTS.read_text()),
         "parts": json.loads(NEW_PARTS.read_text()),
         "instruments": json.loads(NEW_INSTRUMENTS.read_text()),
+        "hw_parts": json.loads(HW_PARTS.read_text()),
+        "hw_instruments": json.loads(HW_INSTRUMENTS.read_text()),
         "sim": json.loads(SIM.read_text()),
     }
 
 
 def items(data):
-    return {**data["parts"]["items"], **data["instruments"]["items"]}
+    return {
+        **data["parts"]["items"],
+        **data["instruments"]["items"],
+        **data["hw_parts"]["items"],
+        **data["hw_instruments"]["items"],
+    }
+
+
+def hardware(data):
+    """The two hardware versions. Each of their items must say which version it belongs to."""
+    return {**data["hw_parts"]["items"], **data["hw_instruments"]["items"]}
 
 
 def known(data):
@@ -94,6 +110,9 @@ def problems(data=None):
                 found.append(f"{key}: 改造件 should carry basis 'modified'")
         elif item.get("modification"):
             found.append(f"{key}: modification record on a {item['class']}")
+    for key, item in sorted(hardware(data).items()):
+        if item.get("version") not in VERSIONS:
+            found.append(f"{key}: version {item.get('version')!r} is not one of {sorted(VERSIONS)}")
     for name, row in sorted(data["sim"]["parameters"].items()):
         if row.get("source") not in SOURCES:
             found.append(f"{name}: source {row.get('source')!r}")
@@ -120,6 +139,7 @@ def view(data=None):
                 "名称": item["name"],
                 "类别": item["class"],
                 "线": item["line"],
+                "版本": item.get("version", ""),
                 "改自": mod.get("base", ""),
                 "状态": item["status"],
                 "仿真": item["simulation"],
