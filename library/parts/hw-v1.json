@@ -635,6 +635,29 @@
       "simulation": "geometry-only",
       "origin": "experiments/p1/v1/README.md",
       "rationale": "压合目标原来偏高，6 个过紧盖全被扣上；降低压合目标并在卸力后复核。"
+    },
+    "a-finger-slip-sense": {
+      "name": "夹指滑移读出",
+      "class": "自定义件",
+      "line": "bio",
+      "version": "arm",
+      "route": "shared",
+      "status": "provisional",
+      "basis": "principle",
+      "spec": {
+        "reads": "杯相对指面的位移",
+        "noise_mm": [
+          0.03,
+          0.06
+        ],
+        "friction_min": 0.11,
+        "mounts_on": "s-finger-flat"
+      },
+      "interface": "装在 s-finger-flat 指面；输出给搬运技能作滑移判据",
+      "verification": "实际噪声、指面摩擦系数实测、湿手套或液膜下的变化、标定方式",
+      "simulation": "none",
+      "origin": "experiments/carry/v1/README.md",
+      "rationale": "带液搬运时杯一旦滑移，到站复称的差值就分不清是洒了还是没夹稳。指面对杯的摩擦系数扫描下限为 0.11，低于它滑移必然发生。"
     }
   }
 }

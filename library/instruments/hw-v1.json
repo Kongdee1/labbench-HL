@@ -50,6 +50,43 @@
       "origin": "library/assemblies/arm-v1.csv:R01",
       "rationale": "重复定位 0.05 mm，比候选龙门的 0.5 mm 好一个量级，落座容许范围 2 mm 不成问题。",
       "route": "shared"
+    },
+    "ref-mass-50g": {
+      "name": "50 g 参考砝码",
+      "class": "外购件",
+      "line": "bio",
+      "version": "arm",
+      "route": "shared",
+      "status": "provisional",
+      "basis": "catalog-envelope",
+      "spec": {
+        "nominal_g": 50,
+        "class": "OIML E2 或 F1 候选，按终点秤的分度定"
+      },
+      "interface": "放在起点站与终点站的秤上做灵敏度校准；由 s-gripper-wpg 取放或人工放置",
+      "verification": "砝码等级与秤分度的匹配、取放时的碰撞、温度平衡时间",
+      "simulation": "none",
+      "origin": "experiments/carry/v1/README.md",
+      "rationale": "夹套杯空重 52 g，用 10 g 砝码校准等于把灵敏度误差外推约 5 倍。仿真对照（±20 ppm 灵敏度漂移、500 mg 杯）：10 g 只完成 13/88，20 g 65/88，50 g 88/88。所以参考砝码要与皮重同量级。"
+    },
+    "end-balance": {
+      "name": "终点站复称秤",
+      "class": "外购件",
+      "line": "bio",
+      "version": "arm",
+      "route": "shared",
+      "status": "provisional",
+      "basis": "catalog-envelope",
+      "spec": {
+        "readability_mg": 0.1,
+        "capacity_g": "托得住杯加皮重，≥200 g",
+        "separate_from_start": true
+      },
+      "interface": "装在终点站；与起点站的秤各一台，不共用",
+      "verification": "分度与重复性实测、与起点秤的一致性、搬运冲击后的恢复时间",
+      "simulation": "none",
+      "origin": "experiments/carry/v1/README.md",
+      "rationale": "到站复称要和起点称量比对，两端必须各有一台：共用一台就失去了比对的意义，搬运途中的损失也无从分辨。"
     }
   }
 }

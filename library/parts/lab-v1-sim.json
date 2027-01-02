@@ -42,6 +42,20 @@
       "source": "datasheet",
       "value": 0.1
     },
+    "balance.end_readability_mg": {
+      "part": "end-balance",
+      "unit": "mg",
+      "source": "derived",
+      "value": 0.1,
+      "note": "终点站秤的分度要求。与起点秤各一台，不共用，否则到站复称失去比对意义"
+    },
+    "balance.linearity_mg": {
+      "part": "end-balance",
+      "unit": "mg",
+      "source": "assumed",
+      "value": 0.2,
+      "note": "线性误差。同样是假设，不是厂商数据，列为优先实测项"
+    },
     "balance.pan_mm": {
       "part": "wxs",
       "unit": "mm",
@@ -76,6 +90,13 @@
       "source": "assumed",
       "value": 100.0,
       "note": "实物称重传感器的刚度量级，用来算干涉造成的假重：1 µm 干涉约等于 10 g 假重，是 0.1 mg 分辨率的十万倍。所以定位环绝不能碰到杯口，核对方式是接触检查而不是称量"
+    },
+    "balance.sensitivity_drift_ppm": {
+      "part": "end-balance",
+      "unit": "ppm",
+      "source": "assumed",
+      "value": 20.0,
+      "note": "灵敏度漂移，±20 ppm。机械臂那一单的假设，不是厂商数据，列为优先实测项"
     },
     "balance.stir_disturbance_mg": {
       "part": "wxs",
@@ -308,6 +329,23 @@
       ],
       "note": "250 mg 目标的可接受窗，只为让滴定体积落在量程内。浓度按实际称量值算，所以窗内任何值都不必补料；超窗不可逆，只能整杯作废"
     },
+    "finger.friction_min": {
+      "part": "a-finger-slip-sense",
+      "unit": "比例",
+      "source": "derived",
+      "value": 0.11,
+      "note": "指面对杯的摩擦系数下限，扫描得到。低于它滑移必然发生，带液搬运的复称差值就分不清是洒了还是没夹稳"
+    },
+    "finger.slip_noise_mm": {
+      "part": "a-finger-slip-sense",
+      "unit": "mm",
+      "source": "assumed",
+      "range": [
+        0.03,
+        0.06
+      ],
+      "note": "滑移读数噪声，机械臂那一单的仿真假设"
+    },
     "gantry.z_speed_target_mm_s": {
       "part": "carrier-seat",
       "unit": "mm/s",
@@ -335,6 +373,13 @@
       "source": "derived",
       "value": 3.0,
       "note": "压管特征须承受的向上力：退针阻力上限 2 N 乘 1.5 倍余量。靠管自重按不住，差两个数量级"
+    },
+    "mass.reference_g": {
+      "part": "ref-mass-50g",
+      "unit": "g",
+      "source": "derived",
+      "value": 50.0,
+      "note": "参考砝码名义质量，按夹套杯 52 g 皮重同量级取。用 10 g 校准会把灵敏度误差外推约 5 倍；仿真对照 10 g 完成 13/88、20 g 65/88、50 g 88/88"
     },
     "metering.factor_tolerance_pct": {
       "part": "micro-dose",
