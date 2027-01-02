@@ -1,5 +1,7 @@
 # 分层技能库 · 调研、分层依据与逐项清单
 
+两条路线与各自的范围见[整体计划](PLAN_HL.md)：路线 A 适配现有人类实验室，开盖等能力冻结现状入库；路线 B 建全自动实验室、走穿刺密封，是 QP1 的主线。本清单的九个技能按路线 B 训练。
+
 本页回答三件事：成熟产品怎么分层、我们为什么这样分、每一层有哪些技能以及各自做到哪一步。现阶段只做小脑，工单由确定性程序下发，不接大模型。技能契约与四种结果见[技能层实现](SKILLS.md)，总体规划见[大小脑规划](PLAN_HL.md)。
 
 [调研](#survey) · [分层依据](#why) · [L1 原语](#l1) · [L2 技能](#l2) · [L3 工序](#l3) · [复用与缺口](#reuse) · [来源](#sources)
@@ -75,7 +77,7 @@
 |---|---|---|
 | `fetch_carrier`、`seat_and_lock`、`meter_transfer`、`pierce_and_reseal`、`mix_well`、`hand_off_device`、`attribute_reading` | [技能层](SKILLS.md)（PR 4） | 契约与编排已就绪，执行仍是仿真桩。本线的八个技能正是给它们填执行的 |
 | 偏心抓取、方销对接 | [接触任务 v2](../experiments/contact/v2/README.md) | 冻结验证 320/320 与 318/320，MuJoCo 仿真。下一步按新的运动学座重测 |
-| 空件取放、翻盖与回扣 | [contact v3、v6、v7](../experiments/README.md#contact) | 机械核验与开发阶段。穿刺密封定案后，开盖降级为边界能力 |
+| 空件取放、翻盖与回扣 | [contact v3、v6、v7](../experiments/README.md#contact) | 机械核验与开发阶段。按[整体计划](PLAN_HL.md)的两条路线，开盖是路线 A（适配现有人类实验室）的入库能力，冻结现状不再投入；路线 B 走穿刺密封，是 QP1 的主线 |
 | 整室搬运与设备交接 | [MO1–MO4、H1–H3](../experiments/README.md) | 冻结验证。按工单调度与回执核对可直接复用 |
 | 称量复核、按质量给料 | [P1、P4](../experiments/t03_precision/p4/README.md) | 共同偏差压力组仍有误放行，未解决 |
 | 核对杯号、称固体、查电极、溶解到澄清、测空白、加液到终点、复核电极 | 化学线 `skills/titration.py`（PR 3） | 已接统一契约；104 种特殊情况共 11,600 单（[汇总报告](https://claude.ai/artifact/1qBojXrQA5hPvvYB9jWKqE)）。除两项预先声明的极限外，10,844/10,900 合乎期望，误放行 0，硬限 0，三项预登记判据全部达到（30 °C 环境 478/500）。**达标部分来自换判法，见下一条** |
@@ -94,7 +96,7 @@ QP1 闭管 qPCR 的一张单按现有技能拆成：取板与就位 → 逐孔�
 - **两条线的特殊情况清单格式一致**（装置、情况、finish/stop/safe，结局 correct/false-release/stopped/damage），但合起来看数字时要注意三点不同：化学线每单跑的是完整工单，不是单个技能；化学线没有固定程序对照，所以没有「同条件下按标称值走会怎样」这一列；化学线的可放行浓度范围是取样 10 mL 时 0.03–0.1 mol/L、取样 20 mL 时 0.015–0.05 mol/L。化学线早前各版的数字都没有计入开口杯蒸发，不再引用。
 - **「问上界」这条原则在化学线上撞到了一个边界，这是两条线合起来最该记住的一条**：一条水相滴定曲线只能限住 pKa 不大于 11 的酸。含 2% pKa 12 误放行 43/100，含 5% pKa 13 误放行 94/100，这不是判据没写好，是这条曲线本身给不出上界。
 - **化学线三项判据达标，有一部分是换判法换来的，引用时必须一起写**：工单现在要引用机器可核对的记录来排除极弱酸，不合格就拒单，其中 1,300 单是由构造必然停下的。**记录能通过核对但写错了的七种情况另计：700 单里误放行 137，机器查不出。** 也就是说「误放行 0」是在「记录属实」这个前提下的 0，前提错了机器接不住。这和 qPCR 这边的光学噪声是同一个道理——底线高过可报的最小扩增量时阴性结论结不了——区别在于，噪声是仪器指标可以买，而记录属实只能靠流程和人。
-- **改造后复用**：EP 管开盖系列降级为边界能力；标准件按[机器实验室器件库](../library/MACHINE-LAB.md)的改造项标注。
+- **改造后复用**：EP 管开盖系列归路线 A，按[整体计划](PLAN_HL.md)冻结现状入库，不再投入；标准件按[机器实验室器件库](../library/MACHINE-LAB.md)的改造项标注。
 - **重做**：移液、混匀、温控、检漏、读数这几件的执行逻辑本轮重写，因为旧实现要么只有接口示例，要么依赖人工判断。
 - **器件库缺口已补齐**：针的轴向承载上限、封膜的压降判据（只判粗漏）、气室顺应性、荧光单循环噪声、落座抖动与重复定位精度、退针阻力与管座保持力，都已在库里登记，技能按库里的值重训并重新冻结过。
 - **两个器件指标已因此定下来**：光学单循环噪声上限 0.002 RFU（`optics.cycle_noise_rfu_max`），否则每张单的无模板对照都判不了阴性；针的轴向上限由 8 提到 12 N，隔膜加了穿刺力 ≤6 N 的采购要求。两项改完，整单完成率从 22% 升到 85%。边界条件：实测穿刺力若超过 9 N，不能再提针的上限。
@@ -119,9 +121,9 @@ QP1 闭管 qPCR 的一张单按现有技能拆成：取板与就位 → 逐孔�
 | 跨站搬液后到站复称 | arm | `experiments/arm_station/v1`（handling.py、policy.py 的 transport_permit）；`a-ur12e`、`a-flange-adapter`、`a-gripper-power`、`a-jacket-cup` | 优先。本线 `meter` 管「交付多少」，这一条管「搬运途中有没有变」，互补不重叠 |
 | 查残留、换接触件、再查 | arm（TIP07） | `experiments/arm_station/v1`（instruments.py 的 inspect 与 clean，加强版在 trace/） | 换的是计量接触件。本线 `rinse_needle` 只洗不换；换件这一段可直接接在它后面 |
 | 跨站搬运 | arm | `experiments/arm_station/v1`，空盒版在 `experiments/arm_tasks/v1` 的 cross 场景；`a-base`、`a-slide`（备选） | 作为现有 `fetch_carrier` 的机械臂适配，不是新技能 |
-| 从满架取管并放回 | gantry | `experiments/pcr/v6`；`g-palm`、`g-finger-left`、`g-finger-right`、`g-tube-shoulder`（改造件） | 闭管 QP1 不需要取管，属边界能力 |
+| 从满架取管并放回 | gantry | `experiments/pcr/v6`；`g-palm`、`g-finger-left`、`g-finger-right`、`g-tube-shoulder`（改造件） | 闭管 QP1 不需要取管；归路线 A |
 | 接触前核对装具有没有移位 | gantry，可两用 | `experiments/pcr/v6`；`g-datum-mark`、`s-pin-square`、`a-marked-pin-seat` | 与本线 `seat_carrier` 的确认判据同一思路，建议统一成一条通用前置检查 |
-| 翻盖打开与压回 | 两边都做过（OPEN05、OPEN06） | `experiments/pcr/v6` 与 `experiments/arm_tasks/v1`；`g-post-rib`（真正撬盖压盖的是它）、`g-sleeve-clip`、`g-sleeve-stop` | 边界能力：常规流程走穿刺，不开盖 |
+| 翻盖打开与压回 | 两边都做过（OPEN05、OPEN06） | `experiments/pcr/v6` 与 `experiments/arm_tasks/v1`；`g-post-rib`（真正撬盖压盖的是它）、`g-sleeve-clip`、`g-sleeve-stop` | 路线 A 的入库能力；路线 B 的常规流程走穿刺，不开盖 |
 
 称量与给料不在此列，沿用本线的 `meter`，不重做。
 
