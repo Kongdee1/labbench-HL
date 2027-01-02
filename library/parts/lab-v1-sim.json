@@ -494,7 +494,8 @@
       "source": "assumed",
       "value": 70.0,
       "priority_measurement": true,
-      "note": "EP 管翻盖过死点的角度，估计值。只属于 A 路（人送进来的原厂耗材）。台架实测容易：量角度即可，不需要力传感"
+      "note": "EP 管翻盖过死点的角度，估计值。只属于 A 路（人送进来的原厂耗材）。台架实测容易：量角度即可，不需要力传感",
+      "rig": "rig-press（同一机架、同一套夹具；压坏力需 100 N 量程的测力计）：同一次装夹顺带测，只要角度读数"
     },
     "lid.tube_rise_limit_mm": {
       "part": "r-rack-leaf",
@@ -642,7 +643,8 @@
       "source": "assumed",
       "value": 60.0,
       "priority_measurement": true,
-      "note": "压坏盖子的力，按扣合力上限的三倍估。它是驱动力限的上界依据，估错了就等于没有上界"
+      "note": "压坏盖子的力，按扣合力上限的三倍估。它是驱动力限的上界依据，估错了就等于没有上界",
+      "rig": "rig-press（同一机架、同一套夹具；压坏力需 100 N 量程的测力计）：压坏力定驱动的力限，所以它是这一组里最该先测的：力限建在估计值上，「顶到力限就停住」的保护也就建在估计值上"
     },
     "press.detent_n": {
       "part": "r-rack-leaf",
@@ -653,7 +655,8 @@
         18.0
       ],
       "priority_measurement": true,
-      "note": "压回扣合所需的力，EP 管翻盖估值。与 press.crush_n 必须一起实测，两者的比值决定这个动作有没有余量"
+      "note": "压回扣合所需的力，EP 管翻盖估值。与 press.crush_n 必须一起实测，两者的比值决定这个动作有没有余量",
+      "rig": "rig-press（同一机架、同一套夹具；压坏力需 100 N 量程的测力计）：与压坏力同一次装夹测，比值才说明这个动作有没有余量"
     },
     "press.gap_limit_mm": {
       "part": "r-rack-leaf",
@@ -1038,7 +1041,8 @@
         2.0,
         8.0
       ],
-      "note": "22G 钝头穿弹性体的估计，穿刺力实验后替换。采购要求不是越软越好，见 septum-film 的 puncture_force_band_n：0.5 N 的膜 200/200 拒判、1.5 N 也有一半拒判，因为穿透时没有可辨认的突变"
+      "note": "22G 钝头穿弹性体的估计，穿刺力实验后替换。采购要求不是越软越好，见 septum-film 的 puncture_force_band_n：0.5 N 的膜 200/200 拒判、1.5 N 也有一半拒判，因为穿透时没有可辨认的突变",
+      "rig": "rig-press 的 20 N、0.01 N 测力计；要全程力-位移曲线，不只峰值"
     },
     "septum.punctures_allowed": {
       "part": "septum-film",

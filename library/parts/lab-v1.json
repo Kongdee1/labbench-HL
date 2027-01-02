@@ -566,6 +566,34 @@
       "simulation": "none",
       "origin": "experiments/parts/v1/place.py 与 experiments/carry/v2",
       "rationale": "落座成没成不能靠指令位置推断。锥孔座的归位范围 1.0 mm 大于龙门 0.5 mm 的放置散布，所以载体多半能归位，但「能归位」不等于「归到位」：放行要的是残差在 0.43 mm 以内（seat.accept_offset_mm），而指令位置对此一无所知。何况锥孔是圈接触，重复落座偏差本身还是待实测项。因此必须在松爪之后真读一次。机械臂那一单提的「松爪后无法确认杯子落在座上」是同一个缺口。"
+    },
+    "rig-press": {
+      "name": "单轴力台架（Ronge 已批准搭建）",
+      "class": "工装",
+      "line": "bio",
+      "route": "shared",
+      "status": "provisional",
+      "basis": "principle",
+      "spec": {
+        "frame": "单轴，行程 10 mm，同轴度 0.2 mm 以内",
+        "cell_fine": {
+          "range_n": 20,
+          "resolution_n": 0.01,
+          "for": "穿刺力：要看得出穿透时的突变"
+        },
+        "cell_coarse": {
+          "range_n": 100,
+          "resolution_n": 0.05,
+          "for": "扣合力 8–18 N 与压坏力约 60 N"
+        },
+        "angle_readout_deg": 1.0,
+        "shared": "机架与夹具共用；两只测力计换装，不要用一只顶两头"
+      },
+      "interface": "夹具按被测件换：隔膜管、EP 管翻盖；输出力-位移全程曲线，不只是峰值",
+      "verification": "同轴度、测力计标定、速度对穿刺力的影响、夹具本身的让量",
+      "simulation": "none",
+      "origin": "thread:技能库 穿刺力与翻盖力实测",
+      "rationale": "一个机架能覆盖四个待测量，但测力计不能只用一只：穿刺要在低力段看得出突变，压坏力要到 60 N 以上，20 N 的量程装不下，100 N 的分辨率又看不清穿透。翻盖角度只要一个角度读数，最便宜，顺带在同一次装夹里测掉。四个量共用同一套夹具，所以排一次台架即可，不必分三次。"
     }
   }
 }
