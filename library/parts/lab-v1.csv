@@ -59,7 +59,7 @@ r-rack-leaf,管架保持弹片,自定义件,bio,A,gantry,,provisional,geometry-o
 r-device-door,设备门,自定义件,bio,A,gantry,,provisional,geometry-only,设备交接：方销对接成功后才允许解锁、开门,密封性未模拟；定时开门会漏掉迟到回执，必须用连续确认
 r-device-drawer,设备抽屉,自定义件,bio,A,gantry,,provisional,geometry-only,设备交接：配 r-device-door 与 r-blade,阻挡、回弹、过紧与锁止失败的中止条件；未模拟整机换工具与跨站干涉
 a-finger-slip-sense,夹指滑移读出,自定义件,bio,shared,arm,,provisional,none,装在 s-finger-flat 指面；输出给搬运技能作滑移判据,实际噪声、指面摩擦系数实测、湿手套或液膜下的变化、标定方式
-s-gripper-wpg,WEISS WPG 100-090 平行夹爪,外购件,shared,shared,shared,,provisional,none,装 a-flange-adapter 或龙门工具端；配 s-finger-flat、s-finger-step,夹力下限、低力保护、净开度
+s-gripper-wpg,WEISS WPG 100-090 平行夹爪,外购件,shared,shared,shared,,provisional,none,装 a-flange-adapter 或龙门工具端；配 s-finger-flat、s-finger-step,夹力下限、低力保护、净开度；力限是否由驱动本身执行（顶到上限即停），而不是靠上层策略外推
 a-ur12e,Universal Robots UR12e-1300,外购件,shared,shared,arm,,provisional,none,装 a-base 或 a-slide；法兰经 a-flange-adapter 接 s-gripper-wpg,底座刚度与空间、重心载荷曲线
 ref-mass-50g,50 g 参考砝码,外购件,bio,shared,arm,,provisional,none,放在起点站与终点站的秤上做灵敏度校准；由 s-gripper-wpg 取放或人工放置,砝码等级与秤分度的匹配、取放时的碰撞、温度平衡时间
 end-balance,终点站复称秤,外购件,bio,shared,arm,,provisional,none,装在终点站；与起点站的秤各一台，不共用,分度与重复性实测、与起点秤的一致性、搬运冲击后的恢复时间

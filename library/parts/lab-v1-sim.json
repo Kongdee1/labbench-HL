@@ -8,6 +8,14 @@
     "assumed": "项目假设，尚无实测，按区间使用"
   },
   "parameters": {
+    "aim.arm_mechanism_mm": {
+      "part": "a-ur12e",
+      "unit": "mm",
+      "source": "derived",
+      "value": 0.52,
+      "priority_measurement": true,
+      "note": "机械臂路线在对中链里分到的机构项上限：1.3 减（落座残差 0.43 + 管在孔里 0.1 + 定位销 0.05 + 隔膜中心 0.2）。选型必须按这个数核【跨台绝对定位误差】，不能拿 UR12e 的 0.05 mm 重复性顶替——那是同一位姿的重复性，不是跨工位的绝对值，库里没有这一项，也不要替它假设"
+    },
     "aim.gantry_mm": {
       "part": "carrier-seat",
       "unit": "mm",
@@ -77,6 +85,13 @@
       "source": "assumed",
       "value": 0.2,
       "note": "线性误差。同样是假设，不是厂商数据，列为优先实测项"
+    },
+    "balance.noise_max_for_residue_mg": {
+      "part": "primary-balance",
+      "unit": "mg",
+      "source": "derived",
+      "value": 0.02,
+      "note": "要判到 0.02 mg 残留，天平噪声的选型上限。训练结果：噪声放大到四倍时，把残留上界压进判据需要约 256 次称量、34 分钟，多读几次解决不了问题——这是选型要求，不是流程参数"
     },
     "balance.pan_mm": {
       "part": "wxs",
@@ -379,6 +394,27 @@
       ],
       "note": "250 mg 目标的可接受窗，只为让滴定体积落在量程内。浓度按实际称量值算，所以窗内任何值都不必补料；超窗不可逆，只能整杯作废"
     },
+    "fetch.neighbour_limit_mm": {
+      "part": "cold-holder",
+      "unit": "mm",
+      "source": "derived",
+      "value": 0.5,
+      "note": "邻管被带起的允许上界。管插深 30 mm（holder.depth_mm），抬起 0.5 mm 仍在孔内，超过就可能被带出"
+    },
+    "fetch.side_limit_n": {
+      "part": "s-gripper-wpg",
+      "unit": "N",
+      "source": "derived",
+      "value": 2.0,
+      "note": "取管时夹爪侧向力的上界，按 holder.retention_n 3.0 N 的三分之二取：压管特征按得住的力，不应被取管动作本身顶开"
+    },
+    "fetch.slot_limit_mm": {
+      "part": "cold-holder",
+      "unit": "mm",
+      "source": "derived",
+      "value": 0.5,
+      "note": "取管时孔位偏移的允许上界。超过它夹爪就斜着夹，蹭伤管肩。按孔与管的半径间隙 0.1 mm 的五倍取"
+    },
     "finger.friction_floor_n": {
       "part": "s-finger-flat",
       "unit": "比例",
@@ -402,6 +438,13 @@
         0.06
       ],
       "note": "滑移读数噪声，机械臂那一单的仿真假设"
+    },
+    "fixture.shift_limit_mm": {
+      "part": "carrier-a",
+      "unit": "mm",
+      "source": "derived",
+      "value": 0.3,
+      "note": "装具在载体上移位的允许上界。它直接吃对中预算，按落座残差预算 seat.accept_offset_mm 0.43 的七成取"
     },
     "gantry.z_speed_target_mm_s": {
       "part": "carrier-seat",
@@ -445,6 +488,21 @@
       "value": 3.0,
       "note": "压管特征须承受的向上力：退针阻力上限 2 N 乘 1.5 倍余量。靠管自重按不住，差两个数量级"
     },
+    "lid.over_centre_deg": {
+      "part": "r-rack-leaf",
+      "unit": "度",
+      "source": "assumed",
+      "value": 70.0,
+      "priority_measurement": true,
+      "note": "EP 管翻盖过死点的角度，估计值。只属于 A 路（人送进来的原厂耗材）。台架实测容易：量角度即可，不需要力传感"
+    },
+    "lid.tube_rise_limit_mm": {
+      "part": "r-rack-leaf",
+      "unit": "mm",
+      "source": "derived",
+      "value": 0.5,
+      "note": "撬盖时管被一起提起的上界，与 fetch.neighbour_limit_mm 同一依据：抬起 0.5 mm 仍在孔内"
+    },
     "mass.reference_g": {
       "part": "ref-mass-50g",
       "unit": "g",
@@ -478,7 +536,7 @@
       "unit": "N",
       "source": "derived",
       "value": 12.0,
-      "note": "由 8 提到 12，因为 8 和穿刺力上限 8 之间没有余量，约 12% 的隔膜穿不透。自由长度 12 mm 时欧拉临界载荷 39 N，12 N 仍留 3.3 倍；管壁压应力 44 MPa，不到奥氏体不锈钢屈服的三分之一。若实测穿刺力超过 9 N，则要么换粗针，要么换软膜，不能再提上限"
+      "note": "由 8 提到 12，因为 8 和穿刺力上限 8 之间没有余量，约 12% 的隔膜穿不透。自由长度 12 mm 时欧拉临界载荷 39 N，12 N 仍留 3.3 倍；管壁压应力 44 MPa，不到奥氏体不锈钢屈服的三分之一。若实测穿刺力超过 9 N，则要么换粗针，要么换软膜，不能再提上限。连带范围已扩大：撬盖借的是同一套驱动的力上限，所以台架实测若逼得这个数改动，要重跑的技能是两个（穿刺与撬盖）"
     },
     "needle.bend_limit_n": {
       "part": "pierce-needle",
@@ -577,6 +635,33 @@
       "source": "assumed",
       "value": 15.0,
       "note": "封膜后的总高估值，待按实际板型核"
+    },
+    "press.crush_n": {
+      "part": "r-rack-leaf",
+      "unit": "N",
+      "source": "assumed",
+      "value": 60.0,
+      "priority_measurement": true,
+      "note": "压坏盖子的力，按扣合力上限的三倍估。它是驱动力限的上界依据，估错了就等于没有上界"
+    },
+    "press.detent_n": {
+      "part": "r-rack-leaf",
+      "unit": "N",
+      "source": "assumed",
+      "range": [
+        8.0,
+        18.0
+      ],
+      "priority_measurement": true,
+      "note": "压回扣合所需的力，EP 管翻盖估值。与 press.crush_n 必须一起实测，两者的比值决定这个动作有没有余量"
+    },
+    "press.gap_limit_mm": {
+      "part": "r-rack-leaf",
+      "unit": "mm",
+      "source": "assumed",
+      "value": 0.15,
+      "priority_measurement": true,
+      "note": "扣合后允许的间隙上界，判较大的一边而不是平均值。按蒸发与污染要求估，A 路专用"
     },
     "probe.bias_ph": {
       "part": "ph-probe",
@@ -910,6 +995,13 @@
       "value": 96.0,
       "note": "锥孔到 V 槽的间距，取 96 与 96 孔板的长向柱距一致，便于装具换位"
     },
+    "seat.tilt_limit_deg": {
+      "part": "carrier-seat",
+      "unit": "度",
+      "source": "derived",
+      "value": 0.2,
+      "note": "三处特征全部落座时载体的允许倾角。0.02 mm 的重复精度落在 96 mm 跨距上约 0.012°，留一个量级取 0.2°。上界由穿刺定：载体高 50 mm，倾角 1.5° 就把孔心推出 1.3 mm 的对中公差"
+    },
     "septum.leak_gross_limit_kpa_per_s": {
       "part": "septum-film",
       "unit": "kPa/s",
@@ -995,6 +1087,20 @@
         3.0
       ],
       "note": "停搅到读数稳定的等待"
+    },
+    "tip.check_mass_mg": {
+      "part": "s-gripper-wpg",
+      "unit": "mg",
+      "source": "derived",
+      "value": 100.0,
+      "note": "核对天平用的已知砝码。固定偏置只有拿已知质量去比才看得出来，取 100 mg，与残留判据差三个量级"
+    },
+    "tip.residue_limit_mg": {
+      "part": "s-gripper-wpg",
+      "unit": "mg",
+      "source": "derived",
+      "value": 0.02,
+      "note": "换接触件后的残留【称量判据】，不是洁净度要求。0.02 mg 是天平可读性 0.1 mg 的五分之一，即天平还能分辨的最小残留。注意量级：0.02 mg 水约 0.02 µL，对 2 µL 的模板步就是 1% 的携带，而 qPCR 能检出个位数拷贝，所以真正的洁净度要求远在称量能力之下。结论：残留靠设计保证（一次性件或每样一针），称量只能抓粗残留。机械臂线的 0.003 mg 这台天平读不出来"
     },
     "tube.mass_g": {
       "part": "ep15-septum",
