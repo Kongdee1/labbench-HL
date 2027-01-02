@@ -43,7 +43,7 @@ g-sleeve-handle,管套手柄与连臂,自定义件,shared,gantry,,provisional,no
 g-rail-base,导轨底板与支腿,自定义件,shared,gantry,,provisional,none,承接被动导向副与 g-rail-face,仅示意；安装孔与真实干涉
 g-datum-mark,被动基准标记,自定义件,shared,gantry,,provisional,none,刻在导轨安装面上，不增加运动轴,遮挡、测深精度；0.005 mm 量化是假设
 g-wear-gauge,离线轮廓量规,工装,shared,gantry,,provisional,none,离线测 g-post-rib 的退化深度,校准重复性与更换线；0.040 mm 拒绝线是暂定
-g-tube-shoulder,加宽定位肩试件,改造件,shared,gantry,ep15,provisional,none,配 g-sleeve-ledge 与 g-sleeve-clip,与 v3 的肩不互换；未设计实物连接
+g-tube-shoulder,加宽定位肩试件,改造件,shared,gantry,ep15,provisional,none,配 g-sleeve-ledge 与 g-sleeve-clip,与 v3 的肩不互换；未设计实物连接；薄壁档缺基件，尺寸只有 s 折算值
 a-base,机械臂固定基座,自定义件,shared,arm,,provisional,none,承载 a-ur12e,倾覆力矩、动态挠度、定位基准
 a-flange-adapter,法兰转接件,自定义件,shared,arm,,provisional,none,接 a-ur12e 法兰与 s-gripper-wpg,孔向紧固与定位、工具中心标定
 a-gripper-power,夹爪独立供电与随动线缆,外购件,shared,arm,,provisional,none,从柜内到 s-gripper-wpg，随六轴运动,峰值电流、弯折半径、断电保持与故障状态

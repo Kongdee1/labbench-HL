@@ -1,7 +1,7 @@
 {
   "version": "hw-v1",
   "drawn_utc": "2027-01-02",
-  "note": "两套硬件版本的回填：gantry 来自 PCR v6（labbench/capabilities-v1 6fad522），arm 来自 labbench/arm-tasks-v1 3677336。每件都带 version 标记，全部 provisional，全部只有仿真依据。未登记：H04（对照件，控制失败）、STD01–05（紧固件，随结构定）、BUY01–06（龙门整机未选型）、R01/R02 储位行、T01/T03 替身、J01–J08 故障工装。PCR v6 的 R01/R02 与机械臂清单的 R01/R02 含义不同，因此全部改用新编号。",
+  "note": "两套硬件版本的回填：gantry 来自 PCR v6（labbench/capabilities-v1 6fad522），arm 来自 labbench/arm-tasks-v1 3677336。每件都带 version 标记，全部 provisional，全部只有仿真依据。未登记：H04（对照件，控制失败）、STD01–05（紧固件，随结构定）、BUY01–06（龙门整机未选型）、R01/R02 储位行、T01/T03 替身、J01–J08 故障工装。PCR v6 的 R01/R02 与机械臂清单的 R01/R02 含义不同，因此全部改用新编号。带 s 的尺寸按管型比例缩放（EP 1、薄壁 0.6），两档数值都列出；公差与 0.056 mm 上方间隙在来源里不带 s，不随之缩放。",
   "items": {
     "g-palm": {
       "name": "夹爪掌体",
@@ -98,14 +98,32 @@
       "basis": "concept",
       "spec": {
         "length": 46,
-        "centre_distance": 13.9,
+        "centre_distance": {
+          "s1_ep": 13.9,
+          "s06_thin": 8.34
+        },
         "lateral_datum_tolerance": 0.01,
         "material": "钢候选"
       },
       "interface": "承接被动直线导向副；移动部件的横向基准",
       "verification": "滑轨安装面与承载",
       "simulation": "none",
-      "origin": "library/parts/pcr-v6-register.csv:D01"
+      "origin": "library/parts/pcr-v6-register.csv:D01",
+      "scale": {
+        "s": {
+          "ep15": 1.0,
+          "pcr200": 0.6
+        },
+        "meaning": "尺寸按管型比例 s 缩放：EP 空件 s=1，薄壁空件（pcr200）s=0.6",
+        "scaled_fields": [
+          "centre_distance"
+        ],
+        "not_scaled": [
+          "lateral_datum_tolerance",
+          "length"
+        ],
+        "source": "experiments/pcr/v4/README.md:52 · library/assemblies/pcr-v2.json inserts.scale"
+      }
     },
     "g-sleeve-slide": {
       "name": "管套双侧滑条与脊板",
@@ -132,7 +150,10 @@
       "status": "provisional",
       "basis": "concept",
       "spec": {
-        "inner_half_span": 6.32,
+        "inner_half_span": {
+          "s1_ep": 6.32,
+          "s06_thin": 3.792
+        },
         "half_span_tolerance": 0.015,
         "supports_per_side": 2,
         "material": "钢候选"
@@ -140,7 +161,21 @@
       "interface": "托住管身定位肩；配 g-sleeve-clip",
       "verification": "薄壁件按半距偏差 +0.010 至 +0.015 配选、磨损公差",
       "simulation": "none",
-      "origin": "library/parts/pcr-v6-register.csv:D03"
+      "origin": "library/parts/pcr-v6-register.csv:D03",
+      "scale": {
+        "s": {
+          "ep15": 1.0,
+          "pcr200": 0.6
+        },
+        "meaning": "尺寸按管型比例 s 缩放：EP 空件 s=1，薄壁空件（pcr200）s=0.6",
+        "scaled_fields": [
+          "inner_half_span"
+        ],
+        "not_scaled": [
+          "half_span_tolerance"
+        ],
+        "source": "experiments/pcr/v4/README.md:52 · library/assemblies/pcr-v2.json inserts.scale"
+      }
     },
     "g-sleeve-clip": {
       "name": "管套固定扣边",
@@ -151,15 +186,37 @@
       "basis": "concept",
       "spec": {
         "segments": 4,
-        "segment_length": 4.15,
-        "thickness": 0.7,
+        "segment_length": {
+          "s1_ep": 4.15,
+          "s06_thin": 2.49
+        },
+        "thickness": {
+          "s1_ep": 0.7,
+          "s06_thin": 0.42
+        },
         "gap_to_shoulder": 0.056,
         "gap_tolerance": 0.01
       },
       "interface": "与 g-sleeve-ledge 一体，中间让位",
       "verification": "油污与磨损下的间隙保持",
       "simulation": "none",
-      "origin": "library/parts/pcr-v6-register.csv:D04"
+      "origin": "library/parts/pcr-v6-register.csv:D04",
+      "scale": {
+        "s": {
+          "ep15": 1.0,
+          "pcr200": 0.6
+        },
+        "meaning": "尺寸按管型比例 s 缩放：EP 空件 s=1，薄壁空件（pcr200）s=0.6",
+        "scaled_fields": [
+          "segment_length",
+          "thickness"
+        ],
+        "not_scaled": [
+          "gap_to_shoulder",
+          "gap_tolerance"
+        ],
+        "source": "experiments/pcr/v4/README.md:52 · library/assemblies/pcr-v2.json inserts.scale"
+      }
     },
     "g-sleeve-stop": {
       "name": "管套后止挡",
@@ -253,16 +310,23 @@
       "status": "provisional",
       "basis": "modified",
       "spec": {
-        "size": [
-          14.4,
-          12.4,
-          1.7
-        ],
+        "size": {
+          "s1_ep": [
+            14.4,
+            12.4,
+            1.7
+          ],
+          "s06_thin": [
+            8.64,
+            7.44,
+            1.02
+          ]
+        },
         "half_width_tolerance": 0.01,
         "one_piece": true
       },
       "interface": "配 g-sleeve-ledge 与 g-sleeve-clip",
-      "verification": "与 v3 的肩不互换；未设计实物连接",
+      "verification": "与 v3 的肩不互换；未设计实物连接；薄壁档缺基件，尺寸只有 s 折算值",
       "simulation": "none",
       "origin": "library/parts/pcr-v6-register.csv:T02",
       "modification": {
@@ -272,7 +336,7 @@
           "定位肩加宽到 14.4×12.4×1.7 mm",
           "试件一体成形"
         ],
-        "reason": "原肩宽在套内的承托面太窄，扣边与肩顶的 0.056 mm 间隙保不住。",
+        "reason": "v3 管肩半宽只有 5.2s，达不到扣边内缘 5.88s，扣边压不住旧肩；旧肩与无肩件都不能直接套用。（experiments/pcr/v4/README.md:52）",
         "invalidates": [
           "v3 肩部几何的互换性",
           "按原肩做的套内承托仿真"
@@ -280,7 +344,22 @@
         "keeps": [
           "管身直径与下锥",
           "夹指开度"
-        ]
+        ],
+        "base_note": "base 指向 ep15，只对应 EP 档（s=1）。薄壁档（pcr200，s=0.6）在 library/parts/v1.json 里没有基件，只有 library/assemblies/pcr-v2.json 的 inserts.pcr200，且它自标 concept only。"
+      },
+      "scale": {
+        "s": {
+          "ep15": 1.0,
+          "pcr200": 0.6
+        },
+        "meaning": "尺寸按管型比例 s 缩放：EP 空件 s=1，薄壁空件（pcr200）s=0.6",
+        "scaled_fields": [
+          "size"
+        ],
+        "not_scaled": [
+          "half_width_tolerance"
+        ],
+        "source": "experiments/pcr/v4/README.md:52 · library/assemblies/pcr-v2.json inserts.scale"
       }
     },
     "a-base": {

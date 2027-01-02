@@ -10,7 +10,9 @@ Rules enforced here, so they cannot quietly rot:
 - every simulation parameter points at an item that exists and says whether its
   value is measured, from a datasheet, derived from other values, or assumed;
 - ids do not collide with the older catalogs;
-- every hardware item says which version it is: gantry, arm or shared.
+- every hardware item says which version it is: gantry, arm or shared;
+- a dimension that scales with tube size carries both tiers and a scale record,
+  and tolerances, which do not scale in the source, are left alone.
 
     python -m scripts.library_check            # check only
     python -m scripts.library_check --csv      # check, then rewrite the CSV view
@@ -111,6 +113,21 @@ def problems(data=None):
         elif item.get("modification"):
             found.append(f"{key}: modification record on a {item['class']}")
     for key, item in sorted(hardware(data).items()):
+        scale = item.get("scale")
+        if scale:
+            for field in ("s", "meaning", "scaled_fields", "not_scaled", "source"):
+                if not scale.get(field):
+                    found.append(f"{key}: scale record missing {field}")
+            for field in scale.get("scaled_fields", []):
+                value = item.get("spec", {}).get(field)
+                if not isinstance(value, dict) or set(value) != {"s1_ep", "s06_thin"}:
+                    found.append(f"{key}: {field} is scaled by s, so give s1_ep and s06_thin")
+            for field in scale.get("not_scaled", []):
+                if isinstance(item.get("spec", {}).get(field), dict):
+                    found.append(f"{key}: {field} is not scaled by s in the source")
+        for field, value in sorted(item.get("spec", {}).items()):
+            if isinstance(value, dict) and set(value) == {"s1_ep", "s06_thin"} and not scale:
+                found.append(f"{key}: {field} gives both tube sizes but the item has no scale record")
         if item.get("version") not in VERSIONS:
             found.append(f"{key}: version {item.get('version')!r} is not one of {sorted(VERSIONS)}")
     for name, row in sorted(data["sim"]["parameters"].items()):

@@ -118,3 +118,24 @@ def test_the_two_lists_reusing_R01_and_R02_did_not_collide():
     ids = set(library_check.items(library_check.load()))
     assert not {"R01", "R02"} & ids
     assert {"a-ur12e", "a-base"} <= ids
+
+
+def test_dimensions_that_scale_with_tube_size_are_not_recorded_as_one_number():
+    """13.9s, 6.32s, 4.15s, 0.70s and 14.4s x 12.4s x 1.7s scale with the tube: EP 1, thin 0.6.
+    Recording only the EP figure would have the thin-wall set read wrong."""
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    items = json.loads((root / "library/parts/hw-v1.json").read_text())["items"]
+    affected = ["g-rail-face", "g-sleeve-ledge", "g-sleeve-clip", "g-tube-shoulder"]
+    for key in affected:
+        item = items[key]
+        assert item["scale"]["s"] == {"ep15": 1.0, "pcr200": 0.6}
+        for field in item["scale"]["scaled_fields"]:
+            assert set(item["spec"][field]) == {"s1_ep", "s06_thin"}
+        for field in item["scale"]["not_scaled"]:
+            assert not isinstance(item["spec"].get(field), dict)
+    clip = items["g-sleeve-clip"]["spec"]
+    assert clip["gap_to_shoulder"] == 0.056  # the gap carries no s in the source
+    assert clip["segment_length"]["s06_thin"] == 2.49
