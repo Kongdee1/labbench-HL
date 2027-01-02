@@ -1,0 +1,25 @@
+{
+ "start": 62000000,
+ "fixed": {
+  "normal_closed": 144,
+  "normal": 200,
+  "normal_seconds": 62.0,
+  "fault_orders": 380,
+  "fault_reached": 347,
+  "fault_closed": 32,
+  "stopped_at_fault_cup": 312,
+  "false_close": 2,
+  "unweighed": 0
+ },
+ "learned": {
+  "normal_closed": 199,
+  "normal": 200,
+  "normal_seconds": 153.5,
+  "fault_orders": 380,
+  "fault_reached": 380,
+  "fault_closed": 0,
+  "stopped_at_fault_cup": 380,
+  "false_close": 0,
+  "unweighed": 0
+ }
+}
