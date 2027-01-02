@@ -118,7 +118,7 @@ QP1 闭管 qPCR 的一张单按现有技能拆成：取板与就位 → 逐孔�
 
 | 动作 | 版本 | 出处与件号 | 与本线的关系 |
 |---|---|---|---|
-| 跨站搬液后到站复称 | arm | `experiments/arm_station/v1`（handling.py、policy.py 的 transport_permit）；`a-ur12e`、`a-flange-adapter`、`a-gripper-power`、`a-jacket-cup` | 优先。本线 `meter` 管「交付多少」，这一条管「搬运途中有没有变」，互补不重叠 |
+| 跨站搬液后到站复称 | arm | [`experiments/carry/v1`](../experiments/carry/v1/README.md)（PR 7），原型在 `experiments/arm_station/v1`；`a-ur12e`、`a-flange-adapter`、`a-gripper-power`、`a-jacket-cup` | **已按本线的四种结局、预登记期望和门槛冻结验证**：11,600/11,600 符合预期，误放行 0，硬限 0；三杯一单 199/200，380 张故障单全部停在出故障的那一杯。本线 `meter` 管「交付多少」，这一条管「搬运途中有没有变」 |
 | 查残留、换接触件、再查 | arm（TIP07） | `experiments/arm_station/v1`（instruments.py 的 inspect 与 clean，加强版在 trace/） | 换的是计量接触件。本线 `rinse_needle` 只洗不换；换件这一段可直接接在它后面 |
 | 跨站搬运 | arm | `experiments/arm_station/v1`，空盒版在 `experiments/arm_tasks/v1` 的 cross 场景；`a-base`、`a-slide`（备选） | 作为现有 `fetch_carrier` 的机械臂适配，不是新技能 |
 | 从满架取管并放回 | gantry | `experiments/pcr/v6`；`g-palm`、`g-finger-left`、`g-finger-right`、`g-tube-shoulder`（改造件） | 闭管 QP1 不需要取管；归路线 A |
@@ -129,7 +129,9 @@ QP1 闭管 qPCR 的一张单按现有技能拆成：取板与就位 → 逐孔�
 
 读这批龙门件的尺寸时要看 `scale` 字段：`g-rail-face`、`g-sleeve-ledge`、`g-sleeve-clip`、`g-tube-shoulder` 四件随管型缩放，分 `s1_ep`（EP 空件）与 `s06_thin`（薄壁 pcr200，s=0.6）两档，公差与 0.056 mm 的上方间隙不缩放。薄壁档的 `g-tube-shoulder` 在库里没有基件，只有折算值，没有实物依据；本线的训练不用龙门件也不用薄壁档，所以这一条只影响引用它们的工作。
 
-**这些仿真自己声明的限制，引用时要一起引**：
+**搬运复称这一条自己声明的限制**（它已按本线标准验过，所以单列）：只在简化数值装置上成立；两种盲区各 400/400 误放行——漏液的同时杯外沾上等重异物，以及终点秤两路同时偏重；损失恰好等于限值时 400 次里误放行 1 次。它还没有接进 `skills/` 的统一契约。
+
+**其余仿真自己声明的限制，引用时要一起引**：
 
 - PCR v6 的驱动响应与磨损没有实测。本目录里原有的「contact v6」指的是开盖那套，不是 PCR v6。
 - 机械臂线 18/18 张常规单做完，但 0/54 个杯子在 60 秒内完成（最快 127.55 秒），所以节拍不能按它排。
