@@ -111,16 +111,16 @@ QP1 闭管 qPCR 的一张单按现有技能拆成：取板与就位 → 逐孔�
 
 ## 两套硬件上的已有仿真（未按本线的冻结标准训练）
 
-机械臂线与龙门线各自做过下面这些动作。**它们是已有仿真工作，不是按本线冻结标准训练过的技能**：没有预登记的 finish/stop/safe 期望、没有固定程序对照、没有在新起点上的冻结验证。登记在这里是为了不重做，以及标清楚差在哪里。件号用器件库回填的新编号（`library/parts/hw-v1.json`、`library/instruments/hw-v1.json`），不用原清单的字母编号——PCR v6 和机械臂清单的 R01/R02 指的不是同一件东西。
+机械臂线与龙门线各自做过下面这些动作。**它们有各自的预登记和冻结验证（各自的 PROTOCOL.md、freeze.json 和冻结后新抽起点的验证，PCR v6 另有 v5 与圆头对照），但不是按本线的契约和判据做的**：预期标签、四种结局的判法和固定程序对照都不同，所以数字不能和本线的并排相加。登记在这里是为了不重做，以及标清楚差在哪里。件号用器件库回填的新编号（`library/parts/hw-v1.json`、`library/instruments/hw-v1.json`），不用原清单的字母编号——PCR v6 和机械臂清单的 R01/R02 指的不是同一件东西。
 
 | 动作 | 版本 | 出处与件号 | 与本线的关系 |
 |---|---|---|---|
-| 跨站搬液后到站复称 | arm | `experiments/arm_metering/v1`；`a-ur12e`、`a-flange-adapter`、`a-gripper-power`、`a-jacket-cup` | 优先。本线 `meter` 管「交付多少」，这一条管「搬运途中有没有变」，互补不重叠 |
-| 查残留、换接触件、再查 | arm（TIP07） | `experiments/arm_tasks/v1`；`s-gripper-wpg`、`s-finger-step` | 本线 `rinse_needle` 只洗不换；换件这一段可直接接在它后面 |
-| 跨站搬运 | arm | `experiments/arm_station/v1`；`a-base`、`a-slide`（备选） | 作为现有 `fetch_carrier` 的机械臂适配，不是新技能 |
+| 跨站搬液后到站复称 | arm | `experiments/arm_station/v1`（handling.py、policy.py 的 transport_permit）；`a-ur12e`、`a-flange-adapter`、`a-gripper-power`、`a-jacket-cup` | 优先。本线 `meter` 管「交付多少」，这一条管「搬运途中有没有变」，互补不重叠 |
+| 查残留、换接触件、再查 | arm（TIP07） | `experiments/arm_station/v1`（instruments.py 的 inspect 与 clean，加强版在 trace/） | 换的是计量接触件。本线 `rinse_needle` 只洗不换；换件这一段可直接接在它后面 |
+| 跨站搬运 | arm | `experiments/arm_station/v1`，空盒版在 `experiments/arm_tasks/v1` 的 cross 场景；`a-base`、`a-slide`（备选） | 作为现有 `fetch_carrier` 的机械臂适配，不是新技能 |
 | 从满架取管并放回 | gantry | `experiments/pcr/v6`；`g-palm`、`g-finger-left`、`g-finger-right`、`g-tube-shoulder`（改造件） | 闭管 QP1 不需要取管，属边界能力 |
 | 接触前核对装具有没有移位 | gantry，可两用 | `experiments/pcr/v6`；`g-datum-mark`、`s-pin-square`、`a-marked-pin-seat` | 与本线 `seat_carrier` 的确认判据同一思路，建议统一成一条通用前置检查 |
-| 翻盖打开与压回 | 两边都做过（OPEN05、OPEN06） | `experiments/pcr/v6` 与 `experiments/arm_tasks/v1`；`g-sleeve-clip`、`g-sleeve-stop` | 边界能力：常规流程走穿刺，不开盖 |
+| 翻盖打开与压回 | 两边都做过（OPEN05、OPEN06） | `experiments/pcr/v6` 与 `experiments/arm_tasks/v1`；`g-post-rib`（真正撬盖压盖的是它）、`g-sleeve-clip`、`g-sleeve-stop` | 边界能力：常规流程走穿刺，不开盖 |
 
 称量与给料不在此列，沿用本线的 `meter`，不重做。
 
@@ -134,7 +134,7 @@ QP1 闭管 qPCR 的一张单按现有技能拆成：取板与就位 → 逐孔�
 - 机械臂线搬运途中的渗漏只能在到站后才查得出来。
 - `a-jacket-cup` 与 `a-marked-pin-seat` 原来没有实物件，尺寸全部来自仿真假设；方销座的禁入判据（三帧读数、固定外参误差每轴 ±0.15 mm、逐帧 ±0.06 mm、随机一帧一轴叠加 ±2.5 mm、分辨率 0.01 mm，缺标或读数不一致或超出 ±4.1 mm 一律禁止探入）已照抄进库。
 - 龙门整机未选型，所以 BUY01–06 与紧固件 STD01–05 都没有登记件号。
-- 定位精度不是瓶颈：UR12e 重复定位 0.05 mm、候选龙门 0.5 mm，而载体落座能容许约 2 mm 的放置偏差。
+- 定位精度看上去不是瓶颈：UR12e 重复定位 0.05 mm、候选龙门 0.5 mm，而载体落座能容许约 2 mm 的放置偏差。**但 0.05 mm 是重复性，不是跨台绝对定位误差**（arm 分支 `library/assemblies/arm-v1.md` 已写明这一点），所以跨台取放不能直接按这个数排。
 
 <a id="sources"></a>
 
