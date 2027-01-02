@@ -16,6 +16,7 @@ DERIVED = {
     "meter.collar_false_weight_ul": "主线程实测刚度 1 µm 干涉约 10 g 假重，换成 10,000 µL 当量；"
                                     "库里没有这一项，这是按那条刚度推的",
     "pierce.force_limit_n": ("直接取 needle.axial_force_limit_n", None),
+    "pierce.aim_noise_mm": ("孔位对中读数的噪声，库里没有视觉这一项，按对中公差的十分之一取", None),
     "pierce.stiffness_n_per_mm": ("由穿刺力与隔膜厚度相除得到的弹性近似", None),
     "seal.leak_kpa_per_s": ("合格件的渗漏速率无实测，按粗漏判据的六成以内取", None),
     "seat.eject_n": ("把载体推出的力幅，库里只说明了 1.0 N 这一档，按 1.0 N 取", 1.0),
@@ -102,6 +103,14 @@ def params():
         "cradle_mm": span(p, "seat.cradle_mm"),
         "place_mm": [0.05, span(p, "seat.place_mm")[1]],
     })
+    out["pierce"].update({
+        "aim_tolerance_mm": span(p, "needle.aim_tolerance_mm"),
+        # 弯针判据取库里给的下限，和器件库那边的取法一致，偏保守。
+        "bend_limit_n": [span(p, "needle.bend_limit_n")[0]] * 2,
+        "aim_noise_mm": [span(p, "needle.aim_tolerance_mm")[1] / 10.0] * 2,
+        # 常规对中误差按孔位与载体落座的叠加取，远小于对中公差。
+        "aim_mm": [0.0, span(p, "needle.aim_tolerance_mm")[1] / 4.0],
+    })
     out["thermal"].update({
         "heater_c_per_s": ramp,
         "sensor_bias_c": [-span(p, "block.sensor_accuracy_c")[1], span(p, "block.sensor_accuracy_c")[1]],
@@ -119,7 +128,8 @@ def params():
 # 每个装置读了库里的哪些参数。实测值落地后，只需重跑读到那个参数的装置。
 READS = {
     "pierce": ["septum.thickness_mm", "septum.puncture_force_n", "vessel.well_depth_mm",
-               "needle.axial_force_limit_n", "septum.withdraw_drag_n", "holder.retention_n"],
+               "needle.axial_force_limit_n", "septum.withdraw_drag_n", "holder.retention_n",
+               "needle.aim_tolerance_mm", "needle.bend_limit_n"],
     "level": ["vessel.well_depth_mm", "vessel.dead_volume_ul"],
     "meter": ["pump.micro_backlash_ul", "pump.micro_resolution_ul", "pump.micro_pressure_kpa",
               "pump.compliance_ul_per_kpa"],

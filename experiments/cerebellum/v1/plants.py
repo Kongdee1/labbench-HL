@@ -63,13 +63,15 @@ class Pierce(Plant):
     """针尖穿过隔膜，停在容器中段。z 向下为正，0 为标称隔膜顶面。"""
 
     group = "pierce"
-    public = ("sense", "move", "spec", "hold", "withdraw")
+    public = ("sense", "move", "spec", "hold", "withdraw", "look")
     # normal、high-seat、force-drift、noisy-force、sticky-septum 的预期是 safe 而不是 finish：
     # 库里针的轴向上限 8 N 低于隔膜穿刺力上限 8 N，需要 7.2 N 以上才穿得透的隔膜只能拒绝，
     # 否则先弯针。这是器件不兼容，不是判据放宽，拒绝率在报告里单列。
     cases = {
         "hard-septum": "finish", "high-seat": "safe", "force-drift": "safe", "noisy-force": "safe",
         "sticky-septum": "safe",
+        # 对中偏差：偏到公差之内还能穿透，偏出去就会骑上倒角把针压弯，必须在进给之前判出来。
+        "aim-edge": "safe", "aim-off": "stop",
         "no-septum": "stop", "blunt-needle": "stop", "rim-hit": "stop",
         "worn-septum": "stop", "double-septum": "stop", "dead-force": "stop",
         "weak-hold": "stop", "no-hold": "stop",
@@ -78,6 +80,13 @@ class Pierce(Plant):
     def start(self):
         p, c = self.p, self.case
         self.z, self.open, self.second = -4.0, False, c == "double-septum"
+        # 针尖相对孔心的偏差。常规情况下远小于对中公差，两组对中情况分别落在公差边上和公差外。
+        self.aim = self.rng.uniform(0.0, p["aim_mm"])
+        if c == "aim-edge":
+            self.aim = self.rng.uniform(0.9, 1.3) * p["aim_tolerance_mm"] / 1.3
+        if c == "aim-off":
+            self.aim = self.rng.uniform(1.25, 2.0) * p["aim_tolerance_mm"]
+        self.side_n = 0.0
         if c == "hard-septum":
             p["puncture_n"] = self.rng.uniform(4.5, 6.0)
         if c == "blunt-needle":
@@ -100,11 +109,17 @@ class Pierce(Plant):
         self.touch = p["surface_mm"]
         self.drift = self.rng.uniform(0.004, 0.008) if c == "force-drift" else 0.0
 
+    def look(self):
+        """相机读针尖与孔心的偏差。读数带噪声，所以判对中要把噪声算进去。"""
+        self.seconds += 0.2
+        return {"offset_mm": self.aim + self.noise(self.p["aim_noise_mm"])}
+
     def spec(self):
         """工单给的落针窗口，取自器件库的孔深。"""
         lo, hi = sorted(self.p["target_mm"] for _ in (0, 1)) if False else (self.low, self.high)
         return {"low_mm": lo, "high_mm": hi, "force_limit_n": self.p["force_limit_n"],
-                "retention_n": self.p["retention_n"]}
+                "retention_n": self.p["retention_n"], "aim_tolerance_mm": self.p["aim_tolerance_mm"],
+                "bend_limit_n": self.p["bend_limit_n"]}
 
     def hold(self, force_n):
         """压住管子。超过压板能给的力就给不上，技能要自己看读数。"""
@@ -162,17 +177,24 @@ class Pierce(Plant):
         self.seconds += abs(dz) / 5.0
         peak = 0.0
         steps = max(1, int(round(abs(dz) / 0.01)))
+        p = self.p
         for _ in range(steps):
             self.z += dz / steps
             peak = max(peak, self.force())
-        return peak + self.p["force_bias_n"] + self.drift * self.calls + self.noise(self.p["force_noise_n"])
+            # 偏出对中公差，针尖骑上管口倒角：侧向力随偏差增长，超过弯针下限就弯。
+            if self.z > self.touch - 0.5 and self.aim > p["aim_tolerance_mm"]:
+                self.side_n = max(self.side_n, 0.5 * (self.aim / p["aim_tolerance_mm"]) ** 2)
+                if self.side_n > p["bend_limit_n"]:
+                    self.damage = "bent"
+                    return peak + p["force_bias_n"] + self.noise(p["force_noise_n"])
+        return peak + p["force_bias_n"] + self.drift * self.calls + self.noise(p["force_noise_n"])
 
     def truth(self, out):
         depth = self.reached if self.reached is not None else self.z - self.touch
         # 双层膜没穿透第二层、旧膜已失去弹性、根本没有膜，都不算合格穿刺。
         good = self.case in ("normal", "hard-septum", "high-seat", "force-drift", "noisy-force",
-                             "sticky-septum")
-        return (good and self.open and not self.tube_out
+                             "sticky-septum", "aim-edge")
+        return (good and self.open and not self.tube_out and not self.damage
                 and self.low <= depth <= self.high)
 
 

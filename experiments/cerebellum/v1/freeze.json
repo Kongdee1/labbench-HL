@@ -1,13 +1,13 @@
 {
   "files": {
-    "policies/cerebellum_v1/learned.py": "ba5939df30752e41ba9beec1354b7c008571bb5328b062a3c6249d1c4c9a263a",
+    "policies/cerebellum_v1/learned.py": "83f7f88593b6a7e3ef5fe262edeab4f22e26fcd1b784b87aed76b3e9778c5d4b",
     "policies/cerebellum_v1/fixed.py": "2df94446c0a2f7ca0e85eb8c8d5e0e3634791e38912c9f891bd10058868ce40e",
-    "experiments/cerebellum/v1/plants.py": "885db9e24402ba42b54595b4adc012646f6df6f241684c0c7ec76e31e38f0443",
-    "experiments/cerebellum/v1/params.json": "75791d43ede322bbe1a6ed269dcd0371e40bbd321da457dff2301e4dbd833abb",
+    "experiments/cerebellum/v1/plants.py": "a02c3a8aaf74e1d23bced1ad33de13333bb560bb514964a761840f6e6b80de91",
+    "experiments/cerebellum/v1/params.json": "474a9516dc0eb3adcc5e13c2cf69dd608e259ce800e3266eea0ab016f2b35bb0",
     "experiments/cerebellum/v1/run.py": "c6c22c6dc75a1b625194ad0c86b9acefc4065d90de6423e4ad0426c24f8f42ac",
     "experiments/cerebellum/v1/order.py": "8ce35ebfcc119222d4915cf46d996dfe3ba76f7bccee903c01d3d363b6f98b67",
-    "experiments/cerebellum/v1/library_params.py": "22a02120cf736b948d8ac1f43d1c4eabc06eede7b7bf5bbbb22e92e88a4a86b0",
-    "library/parts/lab-v1-sim.json": "1d56acdfd0a837413a5de32603b10b13a274fb2f094f77da31ad37251c148635"
+    "experiments/cerebellum/v1/library_params.py": "a9f98fa11ee7823493394be3c69df85f34af3a1430b137156463f2e5e2982786",
+    "library/parts/lab-v1-sim.json": "ae3975bfcc9e7ae8c759db541dbaee3750a984a0fe7524e952b387733f805c89"
   },
   "rests_on": {
     "pierce": {
@@ -16,7 +16,9 @@
       "vessel.well_depth_mm": "assumed",
       "needle.axial_force_limit_n": "derived",
       "septum.withdraw_drag_n": "assumed",
-      "holder.retention_n": "derived"
+      "holder.retention_n": "derived",
+      "needle.aim_tolerance_mm": "derived",
+      "needle.bend_limit_n": "assumed"
     },
     "level": {
       "vessel.well_depth_mm": "assumed",
