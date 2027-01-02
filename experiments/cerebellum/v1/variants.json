@@ -1,0 +1,150 @@
+{
+  "reuse": {
+    "gantry/pierce": {
+      "orders": {
+        "done": 35,
+        "uncertain": 2,
+        "failed": 3
+      },
+      "skills": {
+        "curve": 37,
+        "level": 40,
+        "meter": 40,
+        "mix": 40,
+        "pierce": 40,
+        "rinse": 40,
+        "seal": 40,
+        "seat": 40,
+        "thermal": 37
+      }
+    },
+    "gantry/capopen": {
+      "orders": {
+        "done": 38,
+        "uncertain": 2
+      },
+      "skills": {
+        "curve": 40,
+        "fetch": 40,
+        "level": 40,
+        "lid": 40,
+        "meter": 40,
+        "mix": 40,
+        "press": 40,
+        "rinse": 40,
+        "seal": 40,
+        "seat": 40,
+        "thermal": 40
+      }
+    },
+    "arm/pierce": {
+      "orders": {
+        "done": 35,
+        "uncertain": 2,
+        "failed": 3
+      },
+      "skills": {
+        "curve": 37,
+        "level": 40,
+        "meter": 40,
+        "mix": 40,
+        "pierce": 40,
+        "rinse": 40,
+        "seal": 40,
+        "seat": 40,
+        "thermal": 37
+      }
+    },
+    "arm/capopen": {
+      "orders": {
+        "done": 38,
+        "uncertain": 2
+      },
+      "skills": {
+        "curve": 40,
+        "fetch": 40,
+        "level": 40,
+        "lid": 40,
+        "meter": 40,
+        "mix": 40,
+        "press": 40,
+        "rinse": 40,
+        "seal": 40,
+        "seat": 40,
+        "thermal": 40
+      }
+    }
+  },
+  "arm_sweep": [
+    {
+      "place_mm": 0.5,
+      "budget_mm": 1.28,
+      "tolerance_mm": 1.3,
+      "fits": true,
+      "pass": 199,
+      "refused": 1
+    },
+    {
+      "place_mm": 0.7,
+      "budget_mm": 1.48,
+      "tolerance_mm": 1.3,
+      "fits": false,
+      "pass": 198,
+      "refused": 2
+    },
+    {
+      "place_mm": 0.9,
+      "budget_mm": 1.68,
+      "tolerance_mm": 1.3,
+      "fits": false,
+      "pass": 198,
+      "refused": 2
+    },
+    {
+      "place_mm": 1.1,
+      "budget_mm": 1.88,
+      "tolerance_mm": 1.3,
+      "fits": false,
+      "pass": 195,
+      "refused": 5
+    },
+    {
+      "place_mm": 1.3,
+      "budget_mm": 2.08,
+      "tolerance_mm": 1.3,
+      "fits": false,
+      "pass": 195,
+      "refused": 5
+    },
+    {
+      "place_mm": 1.6,
+      "budget_mm": 2.38,
+      "tolerance_mm": 1.3,
+      "fits": false,
+      "pass": 189,
+      "refused": 11
+    },
+    {
+      "place_mm": 2.0,
+      "budget_mm": 2.78,
+      "tolerance_mm": 1.3,
+      "fits": false,
+      "pass": 173,
+      "refused": 27
+    }
+  ],
+  "headroom": {
+    "budget_mm": 1.28,
+    "tolerance_mm": 1.3,
+    "headroom_mm": 0.02,
+    "machine_limit_mm": 0.52,
+    "chain": {
+      "机构定位": 0.5,
+      "落座残差": 0.43,
+      "管在孔里": 0.1,
+      "定位销": 0.05,
+      "隔膜中心": 0.2
+    }
+  },
+  "note": "同一份冻结策略，四种组合各跑一遍；机构只改对中链的第一项。机械臂的跨台定位误差库里没有，所以四格表的机构轴不带信息，结论在 arm_sweep 和 headroom 里。"
+}

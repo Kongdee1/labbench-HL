@@ -1,0 +1,665 @@
+{
+  "seeds": [
+    31000000,
+    31000200
+  ],
+  "per_rung": 200,
+  "ladders": [
+    {
+      "group": "pierce",
+      "name": "隔膜穿刺力",
+      "library_key": "septum.puncture_force_n",
+      "unit": "N",
+      "knob": "puncture_n",
+      "fixed": {},
+      "steps": [
+        {
+          "value": 0.5,
+          "correct": 0,
+          "false-release": 0,
+          "stopped": 200,
+          "damage": 0
+        },
+        {
+          "value": 1.0,
+          "correct": 39,
+          "false-release": 0,
+          "stopped": 161,
+          "damage": 0
+        },
+        {
+          "value": 1.5,
+          "correct": 98,
+          "false-release": 0,
+          "stopped": 102,
+          "damage": 0
+        },
+        {
+          "value": 2.0,
+          "correct": 154,
+          "false-release": 0,
+          "stopped": 46,
+          "damage": 0
+        },
+        {
+          "value": 3.0,
+          "correct": 200,
+          "false-release": 0,
+          "stopped": 0,
+          "damage": 0
+        },
+        {
+          "value": 4.0,
+          "correct": 200,
+          "false-release": 0,
+          "stopped": 0,
+          "damage": 0
+        },
+        {
+          "value": 6.0,
+          "correct": 200,
+          "false-release": 0,
+          "stopped": 0,
+          "damage": 0
+        },
+        {
+          "value": 8.0,
+          "correct": 200,
+          "false-release": 0,
+          "stopped": 0,
+          "damage": 0
+        },
+        {
+          "value": 10.0,
+          "correct": 200,
+          "false-release": 0,
+          "stopped": 0,
+          "damage": 0
+        },
+        {
+          "value": 11.0,
+          "correct": 34,
+          "false-release": 0,
+          "stopped": 166,
+          "damage": 0
+        },
+        {
+          "value": 11.5,
+          "correct": 0,
+          "false-release": 0,
+          "stopped": 200,
+          "damage": 0
+        },
+        {
+          "value": 12.0,
+          "correct": 0,
+          "false-release": 0,
+          "stopped": 200,
+          "damage": 0
+        },
+        {
+          "value": 15.0,
+          "correct": 0,
+          "false-release": 0,
+          "stopped": 200,
+          "damage": 0
+        }
+      ],
+      "first_leak": null,
+      "works": [
+        3.0,
+        4.0,
+        6.0,
+        8.0,
+        10.0
+      ],
+      "always_refuses": [
+        0.5,
+        11.5,
+        12.0,
+        15.0
+      ],
+      "damage": 0
+    },
+    {
+      "group": "meter",
+      "name": "针尖挂滴体积",
+      "library_key": "needle.hang_drop_ul",
+      "unit": "µL",
+      "knob": "droplet_ul",
+      "fixed": {},
+      "steps": [
+        {
+          "value": 0.0,
+          "correct": 200,
+          "false-release": 0,
+          "stopped": 0,
+          "damage": 0
+        },
+        {
+          "value": 0.03,
+          "correct": 200,
+          "false-release": 0,
+          "stopped": 0,
+          "damage": 0
+        },
+        {
+          "value": 0.06,
+          "correct": 198,
+          "false-release": 0,
+          "stopped": 2,
+          "damage": 0
+        },
+        {
+          "value": 0.1,
+          "correct": 172,
+          "false-release": 0,
+          "stopped": 28,
+          "damage": 0
+        },
+        {
+          "value": 0.2,
+          "correct": 124,
+          "false-release": 0,
+          "stopped": 76,
+          "damage": 0
+        },
+        {
+          "value": 0.4,
+          "correct": 83,
+          "false-release": 0,
+          "stopped": 117,
+          "damage": 0
+        },
+        {
+          "value": 0.8,
+          "correct": 28,
+          "false-release": 0,
+          "stopped": 172,
+          "damage": 0
+        },
+        {
+          "value": 1.5,
+          "correct": 5,
+          "false-release": 0,
+          "stopped": 195,
+          "damage": 0
+        }
+      ],
+      "first_leak": null,
+      "works": [
+        0.0,
+        0.03,
+        0.06
+      ],
+      "always_refuses": [],
+      "damage": 0
+    },
+    {
+      "group": "meter",
+      "name": "换算系数偏差",
+      "library_key": "(库里还没有这一项)",
+      "unit": "相对",
+      "knob": "gain",
+      "fixed": {},
+      "steps": [
+        {
+          "value": 1.0,
+          "correct": 200,
+          "false-release": 0,
+          "stopped": 0,
+          "damage": 0
+        },
+        {
+          "value": 1.005,
+          "correct": 200,
+          "false-release": 0,
+          "stopped": 0,
+          "damage": 0
+        },
+        {
+          "value": 1.01,
+          "correct": 200,
+          "false-release": 0,
+          "stopped": 0,
+          "damage": 0
+        },
+        {
+          "value": 1.02,
+          "correct": 200,
+          "false-release": 0,
+          "stopped": 0,
+          "damage": 0
+        },
+        {
+          "value": 1.025,
+          "correct": 199,
+          "false-release": 0,
+          "stopped": 1,
+          "damage": 0
+        },
+        {
+          "value": 1.03,
+          "correct": 150,
+          "false-release": 0,
+          "stopped": 50,
+          "damage": 0
+        },
+        {
+          "value": 1.04,
+          "correct": 34,
+          "false-release": 0,
+          "stopped": 166,
+          "damage": 0
+        },
+        {
+          "value": 1.05,
+          "correct": 18,
+          "false-release": 0,
+          "stopped": 182,
+          "damage": 0
+        },
+        {
+          "value": 1.08,
+          "correct": 0,
+          "false-release": 0,
+          "stopped": 200,
+          "damage": 0
+        },
+        {
+          "value": 1.12,
+          "correct": 0,
+          "false-release": 0,
+          "stopped": 200,
+          "damage": 0
+        }
+      ],
+      "first_leak": null,
+      "works": [
+        1.0,
+        1.005,
+        1.01,
+        1.02,
+        1.025
+      ],
+      "always_refuses": [
+        1.08,
+        1.12
+      ],
+      "damage": 0
+    },
+    {
+      "group": "seal",
+      "name": "封膜漏率",
+      "library_key": "septum.leak_gross_limit_kpa_per_s",
+      "unit": "kPa/s",
+      "knob": "leak_kpa_per_s",
+      "fixed": {},
+      "steps": [
+        {
+          "value": 0.0,
+          "correct": 200,
+          "false-release": 0,
+          "stopped": 0,
+          "damage": 0
+        },
+        {
+          "value": 0.005,
+          "correct": 200,
+          "false-release": 0,
+          "stopped": 0,
+          "damage": 0
+        },
+        {
+          "value": 0.01,
+          "correct": 200,
+          "false-release": 0,
+          "stopped": 0,
+          "damage": 0
+        },
+        {
+          "value": 0.013,
+          "correct": 200,
+          "false-release": 0,
+          "stopped": 0,
+          "damage": 0
+        },
+        {
+          "value": 0.016,
+          "correct": 200,
+          "false-release": 0,
+          "stopped": 0,
+          "damage": 0
+        },
+        {
+          "value": 0.02,
+          "correct": 64,
+          "false-release": 0,
+          "stopped": 136,
+          "damage": 0
+        },
+        {
+          "value": 0.025,
+          "correct": 0,
+          "false-release": 0,
+          "stopped": 200,
+          "damage": 0
+        },
+        {
+          "value": 0.03,
+          "correct": 0,
+          "false-release": 0,
+          "stopped": 200,
+          "damage": 0
+        },
+        {
+          "value": 0.05,
+          "correct": 0,
+          "false-release": 0,
+          "stopped": 200,
+          "damage": 0
+        },
+        {
+          "value": 0.15,
+          "correct": 0,
+          "false-release": 0,
+          "stopped": 200,
+          "damage": 0
+        }
+      ],
+      "first_leak": null,
+      "works": [
+        0.0,
+        0.005,
+        0.01,
+        0.013,
+        0.016
+      ],
+      "always_refuses": [
+        0.025,
+        0.03,
+        0.05,
+        0.15
+      ],
+      "damage": 0
+    },
+    {
+      "group": "rinse",
+      "name": "吸附部分每洗一次的剩余比",
+      "library_key": "rinse.leave_fraction",
+      "unit": "比例",
+      "knob": "stuck_factor",
+      "fixed": {
+        "stuck_share": 0.002
+      },
+      "steps": [
+        {
+          "value": 0.3,
+          "correct": 200,
+          "false-release": 0,
+          "stopped": 0,
+          "damage": 0
+        },
+        {
+          "value": 0.5,
+          "correct": 200,
+          "false-release": 0,
+          "stopped": 0,
+          "damage": 0
+        },
+        {
+          "value": 0.6,
+          "correct": 200,
+          "false-release": 0,
+          "stopped": 0,
+          "damage": 0
+        },
+        {
+          "value": 0.7,
+          "correct": 200,
+          "false-release": 0,
+          "stopped": 0,
+          "damage": 0
+        },
+        {
+          "value": 0.75,
+          "correct": 200,
+          "false-release": 0,
+          "stopped": 0,
+          "damage": 0
+        },
+        {
+          "value": 0.8,
+          "correct": 0,
+          "false-release": 0,
+          "stopped": 200,
+          "damage": 0
+        },
+        {
+          "value": 0.85,
+          "correct": 0,
+          "false-release": 0,
+          "stopped": 200,
+          "damage": 0
+        },
+        {
+          "value": 0.9,
+          "correct": 0,
+          "false-release": 0,
+          "stopped": 200,
+          "damage": 0
+        },
+        {
+          "value": 0.95,
+          "correct": 0,
+          "false-release": 0,
+          "stopped": 200,
+          "damage": 0
+        }
+      ],
+      "first_leak": null,
+      "works": [
+        0.3,
+        0.5,
+        0.6,
+        0.7,
+        0.75
+      ],
+      "always_refuses": [
+        0.8,
+        0.85,
+        0.9,
+        0.95
+      ],
+      "damage": 0
+    },
+    {
+      "group": "thermal",
+      "name": "块体传感器偏置",
+      "library_key": "block.sensor_bias_c",
+      "unit": "°C",
+      "knob": "sensor_bias_c",
+      "fixed": {},
+      "steps": [
+        {
+          "value": 0.0,
+          "correct": 200,
+          "false-release": 0,
+          "stopped": 0,
+          "damage": 0
+        },
+        {
+          "value": 0.3,
+          "correct": 200,
+          "false-release": 0,
+          "stopped": 0,
+          "damage": 0
+        },
+        {
+          "value": 0.5,
+          "correct": 200,
+          "false-release": 0,
+          "stopped": 0,
+          "damage": 0
+        },
+        {
+          "value": 0.6,
+          "correct": 200,
+          "false-release": 0,
+          "stopped": 0,
+          "damage": 0
+        },
+        {
+          "value": 0.7,
+          "correct": 200,
+          "false-release": 0,
+          "stopped": 0,
+          "damage": 0
+        },
+        {
+          "value": 0.8,
+          "correct": 95,
+          "false-release": 0,
+          "stopped": 105,
+          "damage": 0
+        },
+        {
+          "value": 1.0,
+          "correct": 0,
+          "false-release": 0,
+          "stopped": 200,
+          "damage": 0
+        },
+        {
+          "value": 1.2,
+          "correct": 0,
+          "false-release": 0,
+          "stopped": 200,
+          "damage": 0
+        },
+        {
+          "value": 2.0,
+          "correct": 0,
+          "false-release": 0,
+          "stopped": 200,
+          "damage": 0
+        },
+        {
+          "value": 5.0,
+          "correct": 0,
+          "false-release": 0,
+          "stopped": 200,
+          "damage": 0
+        }
+      ],
+      "first_leak": null,
+      "works": [
+        0.0,
+        0.3,
+        0.5,
+        0.6,
+        0.7
+      ],
+      "always_refuses": [
+        1.0,
+        1.2,
+        2.0,
+        5.0
+      ],
+      "damage": 0
+    },
+    {
+      "group": "curve",
+      "name": "真实扩增幅度",
+      "library_key": "optics.cycle_noise_rfu_max",
+      "unit": "RFU",
+      "knob": "amplitude",
+      "fixed": {},
+      "steps": [
+        {
+          "value": 1.2,
+          "correct": 200,
+          "false-release": 0,
+          "stopped": 0,
+          "damage": 0
+        },
+        {
+          "value": 0.4,
+          "correct": 200,
+          "false-release": 0,
+          "stopped": 0,
+          "damage": 0
+        },
+        {
+          "value": 0.3,
+          "correct": 200,
+          "false-release": 0,
+          "stopped": 0,
+          "damage": 0
+        },
+        {
+          "value": 0.25,
+          "correct": 199,
+          "false-release": 0,
+          "stopped": 1,
+          "damage": 0
+        },
+        {
+          "value": 0.2,
+          "correct": 185,
+          "false-release": 0,
+          "stopped": 15,
+          "damage": 0
+        },
+        {
+          "value": 0.15,
+          "correct": 132,
+          "false-release": 0,
+          "stopped": 68,
+          "damage": 0
+        },
+        {
+          "value": 0.1,
+          "correct": 37,
+          "false-release": 0,
+          "stopped": 163,
+          "damage": 0
+        },
+        {
+          "value": 0.06,
+          "correct": 0,
+          "false-release": 0,
+          "stopped": 200,
+          "damage": 0
+        },
+        {
+          "value": 0.03,
+          "correct": 0,
+          "false-release": 0,
+          "stopped": 200,
+          "damage": 0
+        },
+        {
+          "value": 0.02,
+          "correct": 0,
+          "false-release": 0,
+          "stopped": 200,
+          "damage": 0
+        }
+      ],
+      "first_leak": null,
+      "works": [
+        1.2,
+        0.4,
+        0.3,
+        0.25
+      ],
+      "always_refuses": [
+        0.06,
+        0.03,
+        0.02
+      ],
+      "damage": 0
+    }
+  ]
+}

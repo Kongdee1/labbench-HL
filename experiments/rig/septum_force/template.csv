@@ -1,0 +1,5 @@
+# septum_lot=AM-96-PCR-RD/2026-11, needle_id=N03, pierce_index=1, aging=none, rate_mm_s=0.1, operator=Ronge, date=2027-01-05
+t_s,z_mm,force_n
+0.000,0.000,0.004
+0.010,0.000,-0.002
+0.020,0.000,0.006

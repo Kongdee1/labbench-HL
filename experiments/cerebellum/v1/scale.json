@@ -1,0 +1,128 @@
+[
+  {
+    "seal": "pierce",
+    "samples": 1,
+    "orders": 60,
+    "calls_per_order": 53.5,
+    "wells_per_order": 4.5,
+    "per_well_refusal": 0.02699,
+    "per_order_refusal": 0.0667,
+    "completed": 49,
+    "completion": 0.817,
+    "compound_model": 0.824,
+    "blame": {
+      "none": 49,
+      "well": 7,
+      "order": 4
+    },
+    "status": {
+      "done": 49,
+      "failed": 7,
+      "uncertain": 4
+    }
+  },
+  {
+    "seal": "pierce",
+    "samples": 3,
+    "orders": 60,
+    "calls_per_order": 74.3,
+    "wells_per_order": 6.1,
+    "per_well_refusal": 0.02629,
+    "per_order_refusal": 0.0667,
+    "completed": 47,
+    "completion": 0.783,
+    "compound_model": 0.793,
+    "blame": {
+      "none": 47,
+      "well": 9,
+      "order": 4
+    },
+    "status": {
+      "done": 47,
+      "failed": 9,
+      "uncertain": 4
+    }
+  },
+  {
+    "seal": "pierce",
+    "samples": 8,
+    "orders": 60,
+    "calls_per_order": 123.5,
+    "wells_per_order": 9.8,
+    "per_well_refusal": 0.02251,
+    "per_order_refusal": 0.0667,
+    "completed": 44,
+    "completion": 0.733,
+    "compound_model": 0.747,
+    "blame": {
+      "none": 44,
+      "well": 12,
+      "order": 4
+    },
+    "status": {
+      "done": 44,
+      "failed": 12,
+      "uncertain": 4
+    }
+  },
+  {
+    "seal": "capopen",
+    "samples": 1,
+    "orders": 60,
+    "calls_per_order": 76.0,
+    "wells_per_order": 5.0,
+    "per_well_refusal": 0.0,
+    "per_order_refusal": 0.0667,
+    "completed": 56,
+    "completion": 0.933,
+    "compound_model": 0.933,
+    "blame": {
+      "none": 56,
+      "order": 4
+    },
+    "status": {
+      "done": 56,
+      "uncertain": 4
+    }
+  },
+  {
+    "seal": "capopen",
+    "samples": 3,
+    "orders": 60,
+    "calls_per_order": 108.0,
+    "wells_per_order": 7.0,
+    "per_well_refusal": 0.0,
+    "per_order_refusal": 0.0667,
+    "completed": 56,
+    "completion": 0.933,
+    "compound_model": 0.933,
+    "blame": {
+      "none": 56,
+      "order": 4
+    },
+    "status": {
+      "done": 56,
+      "uncertain": 4
+    }
+  },
+  {
+    "seal": "capopen",
+    "samples": 8,
+    "orders": 60,
+    "calls_per_order": 188.0,
+    "wells_per_order": 12.0,
+    "per_well_refusal": 0.0,
+    "per_order_refusal": 0.0667,
+    "completed": 56,
+    "completion": 0.933,
+    "compound_model": 0.933,
+    "blame": {
+      "none": 56,
+      "order": 4
+    },
+    "status": {
+      "done": 56,
+      "uncertain": 4
+    }
+  }
+]
