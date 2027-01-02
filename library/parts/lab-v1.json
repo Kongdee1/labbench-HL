@@ -65,7 +65,8 @@
           "flat": "平面，1 点接触"
         },
         "estimate": {
-          "repeatability": 0.02
+          "repeatability": 0.02,
+          "repeatability_note": "待实测：锥孔为圈接触，不能按三点窝推算"
         },
         "capture": {
           "worst_direction": 1.0,
