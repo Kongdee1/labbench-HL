@@ -8,6 +8,28 @@
     "assumed": "项目假设，尚无实测，按区间使用"
   },
   "parameters": {
+    "aim.gantry_mm": {
+      "part": "carrier-seat",
+      "unit": "mm",
+      "source": "derived",
+      "value": 0.5,
+      "note": "对中预算里的龙门项。针和载体由同一台龙门搬运，所以它的重复定位在这条链上只算一次，但必算：与 seat.place_mm 同源"
+    },
+    "aim.septum_centring_mm": {
+      "part": "ep15-septum",
+      "unit": "mm",
+      "source": "assumed",
+      "value": 0.2,
+      "priority_measurement": true,
+      "note": "隔膜中心与管轴的制造偏差，估计值。它直接占用对中预算，买定隔膜后应实测几十支的分布"
+    },
+    "aim.tube_in_bore_mm": {
+      "part": "cold-holder",
+      "unit": "mm",
+      "source": "derived",
+      "value": 0.1,
+      "note": "管在管座孔里的半径间隙，holder.bore_mm 11.0 减 ep15 外径 10.8 的一半"
+    },
     "balance.bottle_capacity_g": {
       "part": "tal221",
       "unit": "g",
@@ -766,6 +788,13 @@
       "source": "assumed",
       "value": 2.0
     },
+    "seat.accept_offset_mm": {
+      "part": "carrier-seat",
+      "unit": "mm",
+      "source": "derived",
+      "value": 0.43,
+      "note": "落座残差的放行判据。来自技能库那一单：重复落座偏差成了待实测项，不能再当判据，所以改由下一步的精度反推。对中预算按最坏情况线性相加（弯针是后果，故不用方和根）：龙门重复定位 0.5 + 落座残差 0.43 + 管在孔里 0.1（孔径 11.0 对管径 10.8 的半径间隙）+ 装具定位销 0.05 + 隔膜对中 0.2 = 1.28，不超过 needle.aim_tolerance_mm 的 1.3，余量 0.02。注意龙门那一项最大：选型若差于 0.5 mm，落座预算要一比一地缩"
+    },
     "seat.capture_mm": {
       "part": "carrier-seat",
       "unit": "mm",
@@ -871,7 +900,8 @@
       "source": "assumed",
       "value": 0.02,
       "priority_measurement": true,
-      "note": "重复落座偏差目标。座子改锥孔之后，这一条从「按开尔文夹的道理可推」变成「必须实测」：球在锥孔里是一圈接触而非三点接触，圈接触的落座位置受加工圆度与清洁度影响，不能再按三点窝推算。仿真里的 12 球近似给出 x 0.036、y 0.002、z 0.005 mm，但那是理想圆度下的数，不能当实测"
+      "note": "重复落座偏差目标。座子改锥孔之后，这一条从「按开尔文夹的道理可推」变成「必须实测」：球在锥孔里是一圈接触而非三点接触，圈接触的落座位置受加工圆度与清洁度影响，不能再按三点窝推算。仿真里的 12 球近似给出 x 0.036、y 0.002、z 0.005 mm，但那是理想圆度下的数，不能当实测",
+      "rig": "与穿刺力台架分开：需要重复放取加位移探头或三坐标，测的是同一载体反复落座的位置散布，和穿刺力台架没有共用件"
     },
     "seat.span_mm": {
       "part": "carrier-seat",

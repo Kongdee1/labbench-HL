@@ -162,3 +162,14 @@ def test_cap_opening_parts_are_kept_not_dropped():
     items = library_check.items(library_check.load())
     for key in ("r-blade", "r-rack-leaf", "r-device-door", "r-device-drawer"):
         assert items[key]["route"] == "A"
+
+
+def test_the_aiming_budget_adds_up(spec_values=None):
+    """The seat's accept criterion only holds while the whole aiming chain fits in the tolerance."""
+    rows = DATA["sim"]["parameters"]
+    chain = ["aim.gantry_mm", "seat.accept_offset_mm", "aim.tube_in_bore_mm",
+             "seat.pin_clearance_mm", "aim.septum_centring_mm"]
+    total = sum(rows[name]["value"] for name in chain)
+    assert total <= rows["needle.aim_tolerance_mm"]["value"], total
+    # The gantry is the largest single term, so it is the one to watch at selection time.
+    assert rows["aim.gantry_mm"]["value"] == max(rows[name]["value"] for name in chain)
