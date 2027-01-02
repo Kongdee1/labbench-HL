@@ -23,7 +23,8 @@
       "verification": "换向空程、压力反馈、与针的配合、清洗",
       "simulation": "none",
       "origin": "thread:化学线 CH1 清单 E1",
-      "rationale": "首次加液约 17 mL，zeus 单次 1 mL 要分十几次。粗加用注射泵、终点前用 zeus，既省时间又保住终点精度。"
+      "rationale": "首次加液约 17 mL，zeus 单次 1 mL 要分十几次。粗加用注射泵、终点前用 zeus，既省时间又保住终点精度。",
+      "route": "shared"
     },
     "thermal-block": {
       "name": "热循环与荧光读数设备",
@@ -43,7 +44,8 @@
       "interface": "接收 carrier-a 上的 plate-96-sealed；回执对应能力编号 DEV01 到 DEV04",
       "verification": "孔型配合、封膜后的热传导、读数与孔位的绑定方式、断联恢复",
       "simulation": "none",
-      "origin": "thread:标准件库 2027-01-01"
+      "origin": "thread:标准件库 2027-01-01",
+      "route": "shared"
     },
     "ph-probe": {
       "name": "pH 电极与变送器",
@@ -72,7 +74,8 @@
       "interface": "经 titration-cup 定位环的导向孔插入；配 rinse-station",
       "verification": "响应时间、漂移、清洗后带液、浸没深度",
       "simulation": "none",
-      "origin": "thread:化学线 CH1 清单 E5"
+      "origin": "thread:化学线 CH1 清单 E5",
+      "route": "shared"
     },
     "stirrer": {
       "name": "搅拌器",
@@ -92,7 +95,8 @@
       "verification": "磁场对秤的影响、停搅等待时间、搅拌子跳动",
       "simulation": "none",
       "origin": "thread:化学线 CH1 清单 E6",
-      "rationale": "边搅边称会把搅拌扰动算进质量证据。停搅再称多花一两秒，但质量读数仍然是独立证据。"
+      "rationale": "边搅边称会把搅拌扰动算进质量证据。停搅再称多花一两秒，但质量读数仍然是独立证据。",
+      "route": "shared"
     },
     "clarity-check": {
       "name": "澄清判定",
@@ -107,7 +111,8 @@
       "interface": "看 titration-cup；固定光照",
       "verification": "与目视判读的一致性、气泡与划痕的误判",
       "simulation": "none",
-      "origin": "thread:化学线 CH1 清单 E7"
+      "origin": "thread:化学线 CH1 清单 E7",
+      "route": "shared"
     },
     "rinse-station": {
       "name": "电极清洗与缓冲液工位",
@@ -130,7 +135,8 @@
       "verification": "带液量、缓冲液有效期、清洗后读数回零",
       "simulation": "none",
       "origin": "thread:化学线 CH1 清单 E8",
-      "rationale": "挂液 0.05–0.15 mL、每次留 5%–30% 时，最坏情况要 7 次才能把缓冲液稀释到 0.04% 以下（0.3 的 7 次方约 1/4,600），固定 3 次只能到 2.7%，所以化学线在 0.01 mol/L 样品上出现误放行是必然的。最好情况 3 次就够，因此次数必须由读数决定，不能写死。"
+      "rationale": "挂液 0.05–0.15 mL、每次留 5%–30% 时，最坏情况要 7 次才能把缓冲液稀释到 0.04% 以下（0.3 的 7 次方约 1/4,600），固定 3 次只能到 2.7%，所以化学线在 0.01 mol/L 样品上出现误放行是必然的。最好情况 3 次就够，因此次数必须由读数决定，不能写死。",
+      "route": "shared"
     },
     "ep-rack": {
       "name": "EP 管架",
@@ -146,7 +152,8 @@
       "interface": "坐进 carrier-a；配 ep15-septum",
       "verification": "取放净空、管身定位肩配合、清洁",
       "simulation": "geometry-only",
-      "origin": "experiments/contact/v7 的管架改为隔膜版本"
+      "origin": "experiments/contact/v7 的管架改为隔膜版本",
+      "route": "A"
     },
     "micro-dose": {
       "name": "微量计量泵",
@@ -168,7 +175,8 @@
       "verification": "2 µL 点的重复性与正确度、空程、针腔残留、与封膜穿刺同步",
       "simulation": "none",
       "origin": "thread:标准件库 2027-01-01",
-      "rationale": "QP1 的模板步是 2 µL、容差 ±0.15 µL，syringe20 的 1 µL 分辨率根本做不了这一步。改大模板体积会改掉反应体系，买分辨率比改化学便宜。"
+      "rationale": "QP1 的模板步是 2 µL、容差 ±0.15 µL，syringe20 的 1 µL 分辨率根本做不了这一步。改大模板体积会改掉反应体系，买分辨率比改化学便宜。",
+      "route": "B"
     },
     "powder-feeder": {
       "name": "振动粉末给料器",
@@ -192,7 +200,8 @@
       "verification": "落料延迟、结块频次与粒径、停振后残留、湿度影响",
       "simulation": "none",
       "origin": "thread:化学线 CH1 固体给料",
-      "rationale": "基准物按差减法称量：实际质量记多少就按多少算浓度，所以 250 mg 只是让滴定体积落在量程内的目标，不是必须命中的值。真正的约束是超量不可逆——粉末加多了拿不回来，所以细振收尾把停振后的在途量压到 1 mg 级。"
+      "rationale": "基准物按差减法称量：实际质量记多少就按多少算浓度，所以 250 mg 只是让滴定体积落在量程内的目标，不是必须命中的值。真正的约束是超量不可逆——粉末加多了拿不回来，所以细振收尾把停振后的在途量压到 1 mg 级。",
+      "route": "shared"
     },
     "conductivity-probe": {
       "name": "冲洗水电导探头",
@@ -214,7 +223,8 @@
       "verification": "分辨率实测、温补、气泡干扰、探头自身挂液",
       "simulation": "none",
       "origin": "thread:化学线 CH1 电极清洗",
-      "rationale": "判据必须相对进水自身的电导，不能用绝对值：理论纯水 25 °C 是 0.055 µS/cm，实际进水常在 1–20 µS/cm。洁净阈值定为进水电导加 1.5 µS/cm，对应 0.05 mol/L 缓冲液稀释约 2,500 倍。"
+      "rationale": "判据必须相对进水自身的电导，不能用绝对值：理论纯水 25 °C 是 0.055 µS/cm，实际进水常在 1–20 µS/cm。洁净阈值定为进水电导加 1.5 µS/cm，对应 0.05 mol/L 缓冲液稀释约 2,500 倍。",
+      "route": "shared"
     },
     "primary-balance": {
       "name": "碱液瓶主秤（待选型）",
@@ -233,7 +243,8 @@
       "verification": "分辨率与重复性实测、长时漂移、取液时的冲击恢复、温漂",
       "simulation": "none",
       "origin": "thread:化学线 CH1 定量方式改为瓶端失重",
-      "rationale": "定量主秤从杯秤改到瓶秤之后，这台秤的噪声直接进结果。tal221 是 500 g、1 mg 估值的条式传感器，只能当占位：1–2 g 加液量上 1 mg 噪声是 0.05%–0.1%，虽小于蒸发误差，但不该把主秤建在一个未实测的估值上。500 g 配 0.1 mg 的精密天平是现成的一类产品，按它选型。（2027-01-01 夜修正：分辨率要求由 0.1 mg 放宽到 1 mg，因为对照仿真看不出差别；量程与漂移要求不变。）"
+      "rationale": "定量主秤从杯秤改到瓶秤之后，这台秤的噪声直接进结果。tal221 是 500 g、1 mg 估值的条式传感器，只能当占位：1–2 g 加液量上 1 mg 噪声是 0.05%–0.1%，虽小于蒸发误差，但不该把主秤建在一个未实测的估值上。500 g 配 0.1 mg 的精密天平是现成的一类产品，按它选型。（2027-01-01 夜修正：分辨率要求由 0.1 mg 放宽到 1 mg，因为对照仿真看不出差别；量程与漂移要求不变。）",
+      "route": "shared"
     }
   }
 }
