@@ -414,6 +414,182 @@
       }
     }
   },
+  "place": {
+    "0.6mm": {
+      "held_down_then_dithered": {
+        "offset_mm": [
+          0.6,
+          0.0
+        ],
+        "dither": true,
+        "dither_after_release": false,
+        "released_above_the_seat": false,
+        "x_mm": -0.0017,
+        "y_mm": -0.0018,
+        "z_mm": -0.0124,
+        "tilt_deg": 0.007,
+        "seated": true
+      },
+      "held_down_no_dither": {
+        "offset_mm": [
+          0.6,
+          0.0
+        ],
+        "dither": false,
+        "dither_after_release": false,
+        "released_above_the_seat": false,
+        "x_mm": -0.0013,
+        "y_mm": -0.0017,
+        "z_mm": -0.0124,
+        "tilt_deg": 0.007,
+        "seated": true
+      },
+      "released_above_the_seat": {
+        "offset_mm": [
+          0.6,
+          0.0
+        ],
+        "dither": false,
+        "dither_after_release": false,
+        "released_above_the_seat": true,
+        "x_mm": -0.0012,
+        "y_mm": -0.0017,
+        "z_mm": -0.0124,
+        "tilt_deg": 0.007,
+        "seated": true
+      },
+      "dithered_after_release": {
+        "offset_mm": [
+          0.6,
+          0.0
+        ],
+        "dither": false,
+        "dither_after_release": true,
+        "released_above_the_seat": false,
+        "x_mm": -0.0013,
+        "y_mm": -0.0017,
+        "z_mm": -0.0124,
+        "tilt_deg": 0.007,
+        "seated": true
+      }
+    },
+    "2.0mm": {
+      "held_down_then_dithered": {
+        "offset_mm": [
+          2.0,
+          0.0
+        ],
+        "dither": true,
+        "dither_after_release": false,
+        "released_above_the_seat": false,
+        "x_mm": -0.0949,
+        "y_mm": 0.2633,
+        "z_mm": 0.1551,
+        "tilt_deg": 0.439,
+        "seated": false
+      },
+      "held_down_no_dither": {
+        "offset_mm": [
+          2.0,
+          0.0
+        ],
+        "dither": false,
+        "dither_after_release": false,
+        "released_above_the_seat": false,
+        "x_mm": -0.0045,
+        "y_mm": -0.0018,
+        "z_mm": -0.0124,
+        "tilt_deg": 0.007,
+        "seated": true
+      },
+      "released_above_the_seat": {
+        "offset_mm": [
+          2.0,
+          0.0
+        ],
+        "dither": false,
+        "dither_after_release": false,
+        "released_above_the_seat": true,
+        "x_mm": -0.0017,
+        "y_mm": -0.0017,
+        "z_mm": -0.0124,
+        "tilt_deg": 0.007,
+        "seated": true
+      },
+      "dithered_after_release": {
+        "offset_mm": [
+          2.0,
+          0.0
+        ],
+        "dither": false,
+        "dither_after_release": true,
+        "released_above_the_seat": false,
+        "x_mm": -0.0046,
+        "y_mm": -0.0018,
+        "z_mm": -0.0124,
+        "tilt_deg": 0.007,
+        "seated": true
+      }
+    },
+    "2.5mm": {
+      "held_down_then_dithered": {
+        "offset_mm": [
+          2.5,
+          0.0
+        ],
+        "dither": true,
+        "dither_after_release": false,
+        "released_above_the_seat": false,
+        "x_mm": -0.0841,
+        "y_mm": 0.2325,
+        "z_mm": 0.1388,
+        "tilt_deg": 0.397,
+        "seated": false
+      },
+      "held_down_no_dither": {
+        "offset_mm": [
+          2.5,
+          0.0
+        ],
+        "dither": false,
+        "dither_after_release": false,
+        "released_above_the_seat": false,
+        "x_mm": -0.0743,
+        "y_mm": 0.2123,
+        "z_mm": 0.1276,
+        "tilt_deg": 0.368,
+        "seated": false
+      },
+      "released_above_the_seat": {
+        "offset_mm": [
+          2.5,
+          0.0
+        ],
+        "dither": false,
+        "dither_after_release": false,
+        "released_above_the_seat": true,
+        "x_mm": -0.0228,
+        "y_mm": -0.0028,
+        "z_mm": -0.0103,
+        "tilt_deg": 0.012,
+        "seated": true
+      },
+      "dithered_after_release": {
+        "offset_mm": [
+          2.5,
+          0.0
+        ],
+        "dither": false,
+        "dither_after_release": true,
+        "released_above_the_seat": false,
+        "x_mm": -0.0772,
+        "y_mm": 0.2205,
+        "z_mm": 0.1321,
+        "tilt_deg": 0.38,
+        "seated": false
+      }
+    }
+  },
   "holder": {
     "needed": {
       "drag_high_n": 2.0,
@@ -461,6 +637,7 @@
       "tube.mass_g"
     ],
     "derived": [
+      "carrier.grip_width_mm",
       "carrier.loaded_height_mm",
       "chute.slot_height_mm",
       "chute.throat_mm",
@@ -470,6 +647,8 @@
       "needle-guide.bore_mm",
       "needle.axial_force_limit_n",
       "needle.free_length_mm",
+      "seat.dither_hz",
+      "seat.dither_travel_mm",
       "seat.flat_offset_mm",
       "seat.pair_offset_mm",
       "seat.span_mm"

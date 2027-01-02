@@ -121,13 +121,16 @@
           "thickness": 0.3,
           "pierce_limit": 3
         },
-        "puncture_force_target_n": 6.0
+        "puncture_force_band_n": [
+          3.0,
+          10.0
+        ]
       },
       "interface": "封 plate-96-sealed 与 ep15-septum；针见 pierce-needle",
-      "verification": "重复穿刺后的密封与残留、耐温循环、穿刺力",
+      "verification": "重复穿刺后的密封与残留、耐温循环、穿刺力落在 3–10 N、穿透时的力突变是否可辨认",
       "simulation": "none",
       "origin": "thread:标准件库 2027-01-01",
-      "rationale": "穿刺密封是整条路径不开盖的前提。穿刺次数上限先按 3 记，等验证后改。采购时把穿刺力 ≤6 N 列为要求：这样即使针的上限退回 8 N 也还有余量。"
+      "rationale": "穿刺密封是整条路径不开盖的前提。穿刺次数上限先按 3 记，等验证后改。采购要求是穿刺力落在 3–10 N 的区间，不是越软越好：0.5 N 的膜在仿真里 200/200 拒判、1.5 N 也有一半拒判，因为穿透时没有可辨认的突变，控制程序判不出『已经进去了』。上限 10 N 由针的轴向上限 12 N 留余量定。"
     },
     "pierce-needle": {
       "name": "穿刺分液针",

@@ -1,0 +1,53 @@
+{
+  "version": "hw-v1",
+  "drawn_utc": "2027-01-02",
+  "items": {
+    "s-gripper-wpg": {
+      "name": "WEISS WPG 100-090 平行夹爪",
+      "class": "外购件",
+      "line": "shared",
+      "version": "shared",
+      "status": "provisional",
+      "basis": "catalog-envelope",
+      "spec": {
+        "model": "WEISS WPG 100-090",
+        "order": "5120022"
+      },
+      "interface": "装 a-flange-adapter 或龙门工具端；配 s-finger-flat、s-finger-step",
+      "verification": "夹力下限、低力保护、净开度",
+      "simulation": "none",
+      "origin": "library/assemblies/bench-v1.csv:A02"
+    },
+    "a-ur12e": {
+      "name": "Universal Robots UR12e-1300",
+      "class": "外购件",
+      "line": "shared",
+      "version": "arm",
+      "status": "provisional",
+      "basis": "catalog-envelope",
+      "spec": {
+        "reach_mm": 1300,
+        "payload_max_g": 12500,
+        "repeatability_mm": 0.05,
+        "footprint_diameter_mm": 190,
+        "mass_with_cable_g": 33500,
+        "flange": "ISO 9409-1-50-4-M6",
+        "force_accuracy_N": 5.5,
+        "joint_speed_max_deg_s": [
+          120,
+          120,
+          180,
+          180,
+          180,
+          180
+        ],
+        "detail": "library/instruments/ur12e-v1.json（含 DH 参数与厂家链接）"
+      },
+      "interface": "装 a-base 或 a-slide；法兰经 a-flange-adapter 接 s-gripper-wpg",
+      "verification": "底座刚度与空间、重心载荷曲线",
+      "simulation": "none",
+      "origin": "library/assemblies/arm-v1.csv:R01",
+      "rationale": "重复定位 0.05 mm，比候选龙门的 0.5 mm 好一个量级，落座容许范围 2 mm 不成问题。"
+    }
+  }
+}

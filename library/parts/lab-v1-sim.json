@@ -115,6 +115,13 @@
       "value": 0.3,
       "note": "对应能力编号 DEV04 的带宽判据"
     },
+    "block.sensor_bias_c": {
+      "part": "thermal-block",
+      "unit": "°C",
+      "source": "derived",
+      "value": 0.7,
+      "note": "温控块测温偏置的允许值。梯度显示 ≤0.7 °C 还能出结果、≥1.0 °C 必定拒判"
+    },
     "block.setpoint_band_c": {
       "part": "thermal-block",
       "unit": "°C",
@@ -329,6 +336,13 @@
       "value": 3.0,
       "note": "压管特征须承受的向上力：退针阻力上限 2 N 乘 1.5 倍余量。靠管自重按不住，差两个数量级"
     },
+    "metering.factor_tolerance_pct": {
+      "part": "micro-dose",
+      "unit": "%",
+      "source": "derived",
+      "value": 2.0,
+      "note": "计量换算系数的允许偏差。幅度梯度（每档 200 次）显示 ≤2% 还能出结果、≥8% 必定拒判，所以公差取 2%"
+    },
     "needle-guide.bore_mm": {
       "part": "needle-guide",
       "unit": "mm",
@@ -372,6 +386,13 @@
       "source": "derived",
       "value": 12.0,
       "note": "导向套把针的自由长度限到 12 mm。自由长度 38 mm 时欧拉临界载荷只有 3.9 N，低于穿刺力上限 8 N，会先弯针"
+    },
+    "needle.hang_drop_spec_ul": {
+      "part": "pierce-needle",
+      "unit": "µL",
+      "source": "derived",
+      "value": 0.06,
+      "note": "穿刺针的挂滴要求。梯度显示 ≤0.06 µL 还能出结果，更大时没有哪一档必定拒判，只伤产出率。化学线 fine-needle 的 0–4 µL 是另一件、另一条路径，两者不要互相套用"
     },
     "needle.hang_drop_ul": {
       "part": "fine-needle",
@@ -419,6 +440,13 @@
       "source": "derived",
       "value": 0.002,
       "note": "读数器选型上限。判阴性要求扩增量上限低于可报最小值 0.03 RFU，而底线约为噪声的 7 倍，所以噪声须低于 0.0043；取一半作余量定 0.002。噪声 0.008 时底线 0.056，高过 0.03，阴性结论根本结不了"
+    },
+    "optics.reportable_amplitude_rfu": {
+      "part": "thermal-block",
+      "unit": "RFU",
+      "source": "derived",
+      "value": 0.25,
+      "note": "按库里现在的噪声，真能交出 Cq 的最小扩增幅度。0.1 RFU 时 200 次里 163 次拒判。注意与判据参数『可报最小值 0.03 RFU』区分：那是规则里的门槛，不是机器报得出的幅度，两者差近一个数量级，写器件要求时不要混用"
     },
     "plate.height_mm": {
       "part": "plate-96-sealed",
@@ -622,7 +650,7 @@
         0.05,
         0.3
       ],
-      "note": "每次浸洗后仍留在电极上的比例。化学线的假设"
+      "note": "每次浸洗后仍留在电极上的比例。化学线的假设。梯度边界：每洗一次剩余比 ≤0.75 还能出结果、≥0.8 必定拒判，所以现假设的 0.05–0.30 有充分余量"
     },
     "rinse.max_cycles": {
       "part": "rinse-station",
@@ -644,6 +672,13 @@
       "value": 0.1,
       "note": "只靠重力时的捕获范围，仿真扫描得到，且有方向性：锥窝朝向一侧能回正 0.8 mm，反向只有 0.1 mm"
     },
+    "seat.cradle_mm": {
+      "part": "carrier-a",
+      "unit": "mm",
+      "source": "derived",
+      "value": 2.0,
+      "note": "夹爪兜住载体的范围：张开 68 mm 对 60 mm 抓取面、单边 4 mm，仿真验到放偏 2.0 mm 仍能归位。超出即重取，且必须在松爪之前判出来"
+    },
     "seat.dither_force_n": {
       "part": "carrier-seat",
       "unit": "N",
@@ -657,6 +692,13 @@
       "source": "derived",
       "value": 30.0,
       "note": "抖动频率，配 0.3 s 时长。作用是解开静摩擦，让 45° 斜面把载体拉到底"
+    },
+    "seat.dither_travel_mm": {
+      "part": "carrier-seat",
+      "unit": "mm",
+      "source": "derived",
+      "value": 0.15,
+      "note": "位控龙门做抖动时的指令幅度。力控下的 0.6 N 换不成位控指令，早先按 0.6/600 折算出 1 mm，幅度比落座偏差还大，会把载体带走——那是折算方式的问题，不是物理结论。0.15 mm 小于三点座的捕获范围，又足以解开静摩擦"
     },
     "seat.flat_offset_mm": {
       "part": "carrier-seat",
@@ -681,6 +723,13 @@
         6.0
       ]
     },
+    "seat.jaw_cage_mm": {
+      "part": "carrier-a",
+      "unit": "mm",
+      "source": "derived",
+      "value": 4.0,
+      "note": "夹爪张开到 68 mm 时，与 60 mm 抓取面之间单边还剩 4 mm，载体在落座前一直被夹爪兜着。这才是落座真正的导向来源：仿真里哪怕偏 1.2 mm 也能归位，而没有夹爪的自由落体只能归 0.1 mm"
+    },
     "seat.pair_offset_mm": {
       "part": "carrier-seat",
       "unit": "mm",
@@ -693,6 +742,13 @@
       "unit": "mm",
       "source": "assumed",
       "value": 0.05
+    },
+    "seat.place_mm": {
+      "part": "carrier-seat",
+      "unit": "mm",
+      "source": "derived",
+      "value": 0.5,
+      "note": "放置偏差的散布，按候选龙门的重复定位取。它远小于 seat.cradle_mm 的 2.0，所以落座链路是通的"
     },
     "seat.repeatability_mm": {
       "part": "carrier-seat",
@@ -722,6 +778,13 @@
       "value": 0.1,
       "note": "60 °C 下每孔蒸发与渗漏预算"
     },
+    "septum.leak_spec_kpa_per_s": {
+      "part": "septum-film",
+      "unit": "kPa/s",
+      "source": "derived",
+      "value": 0.016,
+      "note": "封膜本身的漏率要求。梯度显示实际漏率 ≤0.016 还能出结果、≥0.025 必定拒判，而判据门槛 septum.leak_gross_limit_kpa_per_s 取 0.02 落在两者之间：门槛用于抓粗漏，采购要求用这一条"
+    },
     "septum.puncture_force_n": {
       "part": "septum-film",
       "unit": "N",
@@ -730,7 +793,7 @@
         2.0,
         8.0
       ],
-      "note": "22G 钝头穿弹性体的估计，穿刺力实验后替换"
+      "note": "22G 钝头穿弹性体的估计，穿刺力实验后替换。采购要求不是越软越好，见 septum-film 的 puncture_force_band_n：0.5 N 的膜 200/200 拒判、1.5 N 也有一半拒判，因为穿透时没有可辨认的突变"
     },
     "septum.punctures_allowed": {
       "part": "septum-film",
