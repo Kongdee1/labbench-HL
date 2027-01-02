@@ -1,6 +1,6 @@
 # LabBench-HL 文档目录
 
-[大小脑与共享技能库总体规划](PLAN_HL.md) · [技能层实现、四种结果与故障对照](SKILLS.md) · [第一性原理设计的决定](PLAN_HL.md#decisions)
+[大小脑与共享技能库总体规划](PLAN_HL.md)（唯一现行计划） · [技能层实现、四种结果与故障对照](SKILLS.md) · [第一性原理设计的决定](PLAN_HL.md#decisions)
 
 [PCR01 v5 夹爪强度与反馈延迟](../experiments/pcr/v5/index.html) · [材料筛查与干涉复测](../experiments/pcr/v5/README.md) · [装配冲突](../library/review-pcr-v5.json)
 

@@ -1,5 +1,7 @@
 # 全自动化实验室整体设计 v1 · 一台移动工作台怎样连接多柜、多台与仪器
 
+> **本页的计划部分已被取代。** 现行计划是[大小脑与共享技能库总体规划](../../PLAN_HL.md)（Ronge，2027-01-02 决定只留一份）。本页的成绩、记录和未结项仍然有效，一概保留；旧计划条目的去向见[那里的对照表](../../PLAN_HL.md#merged)。
+
 2027-01-01，[MO4 整室联调](../../../experiments/mobile_order/v4/index.html)已把三车运输、伸臂交接、设备占用和撤离接到同一时钟。6 组有撤离许可且确认清场的任务均恢复，缺任一证据时后车未接管。[配对报告](../../../experiments/mobile_order/v4/README.md)和[结构冲突](../../../library/review-mobile-v4.json)列出了适用边界。
 
 2027-01-01，[三车共用通道](../../../experiments/mobile_order/v3/index.html)已验证收臂运输和持续阻塞停车。[单车复测](../../../experiments/mobile_order/v3/README.md#stock)增加跨单耗材核对。[H3 备用位](../../../experiments/device_handoff/v3/README.md)逐单记录隔离与改派。这些早期记录按独立时钟验证，保留作对照。

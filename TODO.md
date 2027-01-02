@@ -1,5 +1,7 @@
 # LabBench-HL 待办清单与验收条件
 
+> **本页的计划部分已被取代。** 现行计划是[大小脑与共享技能库总体规划](docs/PLAN_HL.md)（Ronge，2027-01-02 决定只留一份）。本页的成绩、记录和未结项仍然有效，一概保留；旧计划条目的去向见[那里的对照表](docs/PLAN_HL.md#merged)。
+
 2027-01-01 · [整室规划](docs/architecture/mobile/README.md)已完成[三车、三臂和主备读数位联调](experiments/mobile_order/v4/README.md)。[PCR01 数字工单](experiments/pcr/v1/README.md)已完成四管教学场景。[v2 单管机构](experiments/pcr/v2/README.md)已完成空管接触和异常复测。[v3 满架与夹爪](experiments/pcr/v3/README.md)已验证标称间距、导轨管套及带载开合。[v4 扣边和背筋](experiments/pcr/v4/README.md)已比较实体抗拔与弹性响应，[v5](experiments/pcr/v5/README.md)补测强度、公差和延迟。下一步复核长期磨损、驱动带宽、体积校准和故障车救援。仅安排设计、仿真和资料评审。
 
 [任务成绩与适用范围](docs/ROADMAP.md#scores) · [归档规则](docs/README.md#filing) · [首批交付](#first) · [STD-01](#standards) · [当前工作](#now) · [基础动作之后](#operations) · [多层实验室](#architecture) · [联调顺序](#next) · [已完成](#done) · [依据](#sources) · [返回场景](README.md#watch)

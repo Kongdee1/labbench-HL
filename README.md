@@ -229,6 +229,8 @@
 
 ## 目前在做什么？
 
+现行计划只有一份：[大小脑与共享技能库总体规划](docs/PLAN_HL.md)（Ronge，2027-01-02）。本节以下的安排按那份计划执行，其中与它冲突的部分以那份为准。
+
 [PCR01 的下一步](experiments/pcr/v5/README.md#limits)是复核过渡圆角、配选可行性和执行器带宽。[v5 暂用件冲突](library/review-pcr-v5.json) · [v4 暂用件冲突](library/review-pcr-v4.json) · [v3 结构冲突](library/review-pcr-v3.json) · 小量程校准仍待独立验证。[单管装配冲突](library/review-pcr-v2.json) · [原套件待核项](library/review-pcr-v1.json)
 
 **下一步验证伸臂导向和无法自行撤离的故障车。** [MO4](experiments/mobile_order/v4/README.md#fit)使用理想滑动关节，伸到交接口时臂后端与梁前缘沿纵向还差 57 mm。需要把真实滑套、装配误差和负载纳入碰撞检查，并在故障车不能移动时保持隔离。[整室验收顺序](docs/architecture/mobile/README.md#next) · [对接、重启与计量记录](docs/status/README.md#plan)

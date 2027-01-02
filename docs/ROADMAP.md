@@ -1,5 +1,7 @@
 # LabBench-HL 任务进度与路线图 · 九个工作站分项通过公开仿真
 
+> **本页的计划部分已被取代。** 现行计划是[大小脑与共享技能库总体规划](PLAN_HL.md)（Ronge，2027-01-02 决定只留一份）。本页的成绩、记录和未结项仍然有效，一概保留；旧计划条目的去向见[那里的对照表](PLAN_HL.md#merged)。
+
 2027-01-01，[PCR01 教学工单](../experiments/pcr/v1/README.md)把四管和五泳道绑定到三车交接。33 次验证包括 6 次归档和 27 次预期停机。[v2 单管接触仿真](../experiments/pcr/v2/README.md)已用相同工单完成抓放、定位与翻盖对照。[v3 满架与固定凸起](../experiments/pcr/v3/README.md)复跑 33 单，另测导轨管套、五组载荷和八种通用操作。[v4 固定扣边和弹性夹爪](../experiments/pcr/v4/README.md)比较两种截面的受力与挠度。[v5](../experiments/pcr/v5/README.md)已复测延迟、公差与截面强度，下一步复核[导向件配选和过渡圆角](../library/review-pcr-v5.json)，保留[小量程独立校准](../library/review-pcr-v1.json)。
 
 2027-01-01，[MO3](../experiments/mobile_order/v3/README.md)完成三车共用通道和跨单耗材验证。[H3](../experiments/device_handoff/v3/README.md)复查备用位与故障改派。[MO3.1](../experiments/mobile_order/v3_1/README.md)保留 C3。[MO4 共享时钟](../experiments/mobile_order/v4/README.md)覆盖三臂展开、整盒换手和故障车撤离。下一步复核滑套搭接和失驱救援。

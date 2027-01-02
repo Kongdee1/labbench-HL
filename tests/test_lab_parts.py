@@ -139,3 +139,24 @@ def test_dimensions_that_scale_with_tube_size_are_not_recorded_as_one_number():
     clip = items["g-sleeve-clip"]["spec"]
     assert clip["gap_to_shoulder"] == 0.056  # the gap carries no s in the source
     assert clip["segment_length"]["s06_thin"] == 2.49
+
+
+def test_every_item_says_which_lab_route_it_serves():
+    """Both routes stay: A adapts to a human lab and keeps cap opening, B is fully automated."""
+    from collections import Counter
+    from scripts import library_check
+
+    data = library_check.load()
+    counts = Counter(i["route"] for i in library_check.items(data).values())
+    assert set(counts) <= {"A", "B", "shared"}
+    assert counts["A"] and counts["B"], "a route with no parts cannot be costed"
+    assert library_check.problems(data) == []
+
+
+def test_cap_opening_parts_are_kept_not_dropped():
+    """Cap opening is frozen as a stored capability of route A, so its parts stay in the library."""
+    from scripts import library_check
+
+    items = library_check.items(library_check.load())
+    for key in ("r-blade", "r-rack-leaf", "r-device-door", "r-device-drawer"):
+        assert items[key]["route"] == "A"
