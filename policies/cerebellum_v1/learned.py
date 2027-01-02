@@ -32,6 +32,19 @@ def pierce(port, cfg=None):
     """先空走取零点和零漂，碰到膜后看力的上升和突降。突降才算穿过，再按接触点量深度。"""
     c = cfg or CFG["pierce"]
     window = port.spec()
+    # 对中要在任何进给之前单独确认：器件库给的对中公差 1.3 mm 比夹爪兜住载体的 2.0 mm 还严，
+    # 所以载体落座合格不等于针对得准。偏出公差针会骑上管口倒角被压弯，那是换针，不是重试，
+    # 所以这一步必须在碰到东西之前做完。
+    tol = window.get("aim_tolerance_mm")
+    if tol:
+        aims = [port.look()["offset_mm"] for _ in range(9)]
+        mid = sum(aims) / len(aims)
+        sd = math.sqrt(sum((a - mid) ** 2 for a in aims) / (len(aims) - 1))
+        if sd < 1e-12:
+            return UNCERTAIN, None, "aim-camera-flat"
+        # 判的是「偏差的上界是否还在公差之内」，不是「这一次读数有没有超」。
+        if mid + 2 * sd / math.sqrt(len(aims)) > tol:
+            return FAILED, None, "aim-out-of-tolerance"
     goal_mm = 0.5 * (window["low_mm"] + window["high_mm"])
     stop_n = window["force_limit_n"]
     # 退针前必须压住管子：隔膜夹针的阻力比空管自重大两个数量级，压不住管就跟着针走。

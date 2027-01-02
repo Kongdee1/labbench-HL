@@ -5,7 +5,7 @@ from pathlib import Path
 
 from .spec import Spec
 from .seat import Seat
-from .septum import Puncture
+from .septum import Puncture, aim
 from .holder import Holder
 from .cup import Pan
 from .boundary import with_faults
@@ -23,7 +23,7 @@ def main():
             "capture": seat.capture(),
             "dither": [seat.dither(off, force_n=0.6) for off in (-0.2, -0.4, -0.8)],
         },
-        "septum": {"single": Puncture(spec).push(), "series": Puncture(spec).series()},
+        "septum": {"single": Puncture(spec).push(), "series": Puncture(spec).series(), "aim": aim(spec)},
         "cup": Pan(spec).compare(),
         "boundary": with_faults(spec),
         "place": {f"{off[0]}mm": Place(spec).compare(off) for off in ((0.6, 0.0), (2.0, 0.0), (2.5, 0.0))},
@@ -42,6 +42,7 @@ def main():
     print(json.dumps(out["inputs"], ensure_ascii=False, indent=1))
     print("seated", out["seat"]["repeatability"]["seated"], out["seat"]["repeatability"]["spread_mm"])
     print("capture", out["seat"]["capture"]["capture_mm"], "mm")
+    print("aim tolerance", out["septum"]["aim"]["aim_tolerance_mm"], "mm")
     print("septum", out["septum"]["single"]["outcome"], out["septum"]["single"]["peak_force_n"], "N")
     print("cup reads", out["cup"]["collar_clear"]["reading_g"], "g, error",
           out["cup"]["collar_clear"]["error_mg"], "mg")

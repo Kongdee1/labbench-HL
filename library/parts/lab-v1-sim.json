@@ -350,6 +350,13 @@
       "value": 0.8,
       "note": "导向孔，按 22G 外径 0.72 留 0.08 间隙。间隙越小导向越好，但清洗越难"
     },
+    "needle.aim_tolerance_mm": {
+      "part": "pierce-needle",
+      "unit": "mm",
+      "source": "derived",
+      "value": 1.3,
+      "note": "穿刺前针尖对中的允许偏差。仿真扫描：偏 1.3 mm 仍能穿透，偏 1.6 mm 起针碰到管口倒角、侧向力超过弯针下限 0.5 N。判据取 needle.bend_limit_n 的下限，偏保守。它比 seat.cradle_mm 的 2.0 mm 严，所以载体落座合格不等于针对得准，孔位对中要单独确认"
+    },
     "needle.axial_force_limit_n": {
       "part": "pierce-needle",
       "unit": "N",
@@ -804,6 +811,13 @@
         3
       ],
       "note": "上限验证前按 1 次用，按 3 次设计"
+    },
+    "septum.target_radius_mm": {
+      "part": "septum-film",
+      "unit": "mm",
+      "source": "derived",
+      "value": 2.5,
+      "note": "可穿刺区域的半径：管口内半径减去隔膜压边。超出这个半径针会碰到容器口壁，先弯再谈穿透"
     },
     "septum.thickness_mm": {
       "part": "septum-film",

@@ -145,10 +145,11 @@
           "id": 0.41,
           "length": 38.0
         },
-        "axial_limit_n": 12.0
+        "axial_limit_n": 12.0,
+        "aim_tolerance_mm": 1.3
       },
       "interface": "装在移液头；配 septum-film；退出后需擦拭位",
-      "verification": "穿刺力、挂滴、交叉污染、针道堵塞",
+      "verification": "穿刺力、挂滴、交叉污染、针道堵塞、对中偏差下的侧向力与弯针",
       "simulation": "none",
       "origin": "thread:标准件库 2027-01-01",
       "rationale": "轴向工作上限 12 N：必须高过穿刺力上限 8 N 才有余量，8 对 8 时约 12% 的隔膜穿不透。配 needle-guide 把自由长度限到 12 mm 后，临界载荷约 39 N，12 N 留约 3.3 倍。"
