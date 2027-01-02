@@ -56,6 +56,20 @@
       "value": 2.0,
       "note": "仿真里把力换成读数用的软刚度：1.42 N 的载荷压下约 0.7 mm，便于读。真实称重传感器刚得多，这个值不描述实物"
     },
+    "balance.primary_drift_mg_s": {
+      "part": "primary-balance",
+      "unit": "mg/s",
+      "source": "derived",
+      "value": 0.02,
+      "note": "主秤长时漂移上限。化学线只测过 0.02 mg/s 可接受，0.5 mg/s 级别未测，所以按 0.02 立为要求并列为优先实测项"
+    },
+    "balance.primary_readability_mg": {
+      "part": "primary-balance",
+      "unit": "mg",
+      "source": "derived",
+      "value": 1.0,
+      "note": "由 0.1 放宽到 1。化学线第二轮对照：1 mg 时 96/100、0.1 mg 时 95/100，正常样品最大误差都约 0.1%，仿真不支持『必须 0.1 mg』。1 mg 在 1–2 g 加液量上是 0.05%–0.1%，与观察到的误差同量级但不是主因。若每次测定的加液量降到 0.5 g 以下，这一条要重算"
+    },
     "balance.real_stiffness_n_per_mm": {
       "part": "wxs",
       "unit": "N/mm",
@@ -69,6 +83,20 @@
       "source": "assumed",
       "value": 10.0,
       "note": "搅拌开启时杯秤的扰动，化学线的假设。正因为它比读数分辨率大两个数量级，称量前才必须停搅"
+    },
+    "base.carbonate_limit_pct": {
+      "part": "base-bottle-septum",
+      "unit": "%",
+      "source": "derived",
+      "value": 0.1,
+      "note": "碱液碳酸盐上限。仿真里 1% 时 100 单全部停机、0.1% 时全部合格，所以二氧化碳吸收管 co2-trap 是必需件而非选配"
+    },
+    "base.usable_ml_two_samples": {
+      "part": "base-bottle-septum",
+      "unit": "mL",
+      "source": "derived",
+      "value": 140.0,
+      "note": "一单测两个样品所需的可用装液量，按五份质控算。现有 130 mL 瓶只够一个样品"
     },
     "block.ramp_rate_c_per_s": {
       "part": "thermal-block",
@@ -178,6 +206,16 @@
       "value": 1.5,
       "note": "定位环底面到杯口的间隙。必须大于搅拌与加液引起的液面波动和杯的倾摆，否则定位环会压到杯口，把电极的重量压进读数"
     },
+    "cup.evaporation_mg_s": {
+      "part": "titration-cup",
+      "unit": "mg/s",
+      "source": "assumed",
+      "range": [
+        0.02,
+        0.08
+      ],
+      "note": "开口杯蒸发。一次滴定失重 30–60 mg，而稀样品总加液只有 1–2 g，所以定量不能建在杯秤一侧。正对风口时约快四倍，因此滴定位要挡风"
+    },
     "cup.fill_g": {
       "part": "titration-cup",
       "unit": "g",
@@ -191,6 +229,27 @@
       "source": "assumed",
       "value": 70.0,
       "note": "100 mL 高型玻璃杯加定位环的估重"
+    },
+    "cup.max_content_ml": {
+      "part": "titration-cup",
+      "unit": "mL",
+      "source": "derived",
+      "value": 63.0,
+      "note": "化学线实测的杯内最大量：20 mL 取样加碱液与冲洗水仍低于 75 mL 工作容量"
+    },
+    "cup.temperature_ceiling_c": {
+      "part": "draft-shield",
+      "unit": "°C",
+      "source": "derived",
+      "value": 30.0,
+      "note": "上限判据：30 °C 时完成率 95.6%，刚过要求。公差可以宽，但罩内温度不得高于 30 °C，否则完成率跌破 95%"
+    },
+    "cup.temperature_target_c": {
+      "part": "draft-shield",
+      "unit": "°C",
+      "source": "assumed",
+      "value": 25.0,
+      "note": "定稿扫描（每点 500 单）停机数 20 °C 1、25 °C 9、30 °C 22，随温度升高而增加，30 °C 完成 478/500（95.6%），刚过 95% 要求、余量很小，所以控温有仿真依据，按 25 °C 启用。先前每点 200 单的扫描样本太少，已作废。仿真里只改了水的离子积，实物上还有别的温度影响没算"
     },
     "feeder.clump_mg": {
       "part": "powder-feeder",
@@ -404,6 +463,13 @@
       ],
       "note": "一阶时间常数，不是到 95% 的时间。到 95% 约为三倍，即 6–18 s。化学线报的就是时间常数，原先记成到 95% 是我写错了"
     },
+    "probe.slope_min": {
+      "part": "ph-probe",
+      "unit": "比例",
+      "source": "assumed",
+      "value": 0.95,
+      "note": "电极斜率，低于即拒用。化学线 79 种特殊情况给出的判据"
+    },
     "pump.backlash_ul": {
       "part": "syringe20",
       "unit": "µL",
@@ -450,6 +516,13 @@
         20.0
       ],
       "note": "选型要求。取上限时 20 mL 行程需 1 min，进工单用时"
+    },
+    "pump.max_single_draw_ml": {
+      "part": "syringe20",
+      "unit": "mL",
+      "source": "derived",
+      "value": 18.0,
+      "note": "单次抽取上限取行程的 90%，避免满行程端的误差与撞限。因此 20 mL 取样分两次 10 mL 完成，多一次换向只多 0.5–3 µL 空程，在 20 mL 上可忽略；不必为此换更大的泵"
     },
     "pump.micro_accuracy_ul": {
       "part": "micro-dose",

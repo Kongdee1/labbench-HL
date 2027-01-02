@@ -16,6 +16,9 @@ fine-needle,细口加液针,改造件,ch1,pierce-needle,provisional,none,装在 
 stir-bar,搅拌子,标准件,ch1,,provisional,none,配 titration-cup 与 stirrer,与杯底配合、取放方式、清洗
 sample-bottle-septum,样品瓶改隔膜盖,改造件,ch1,c50,provisional,geometry-only,配 pierce-needle,隔膜耐酸、穿刺后残留
 needle-guide,穿刺针导向套,自定义件,shared,,provisional,none,套在 pierce-needle 外，装在移液头下端；退出后让位给擦拭位,导向间隙对穿刺偏摆的影响、套内残留与清洗、与封膜的贴靠
+draft-shield,滴定位控温挡风罩,自定义件,ch1,,provisional,none,罩住 titration-cup 与 wxs 秤盘，不接触秤盘与定位环,罩内外蒸发速率对比、进出口开合时的扰动、与给料器的净空、罩内温度均匀性与稳定度
+co2-trap,碱液瓶二氧化碳吸收管,外购件,ch1,,provisional,none,装在碱液瓶通气口；瓶身仍为隔膜密封,吸收容量与更换周期、气阻对取液的影响、失效判据
+buffer-ph10,pH 10 缓冲液,外购件,ch1,,provisional,none,存放在 rinse-station；与 pH 4、pH 7 一起用于滴定后校准,有效期内的漂移、开封后吸收二氧化碳的速度、与电极斜率的关系
 syringe20,注射泵 20 mL,外购件,ch1,,provisional,none,装在移动头或固定配液位；细加用现有 zeus,换向空程、压力反馈、与针的配合、清洗
 thermal-block,热循环与荧光读数设备,外购件,bio,,provisional,none,接收 carrier-a 上的 plate-96-sealed；回执对应能力编号 DEV01 到 DEV04,孔型配合、封膜后的热传导、读数与孔位的绑定方式、断联恢复
 ph-probe,pH 电极与变送器,外购件,ch1,,provisional,none,经 titration-cup 定位环的导向孔插入；配 rinse-station,响应时间、漂移、清洗后带液、浸没深度
@@ -26,3 +29,4 @@ ep-rack,EP 管架,自定义件,bio,,provisional,geometry-only,坐进 carrier-a�
 micro-dose,微量计量泵,外购件,bio,,provisional,none,装在移液头；与 syringe20 分工：粗加走 syringe20，模板与预混液走本件,2 µL 点的重复性与正确度、空程、针腔残留、与封膜穿刺同步
 powder-feeder,振动粉末给料器,外购件,ch1,,provisional,none,装在 titration-cup 上方、wxs 秤盘正上方；给料时停搅,落料延迟、结块频次与粒径、停振后残留、湿度影响
 conductivity-probe,冲洗水电导探头,外购件,ch1,,provisional,none,装在 rinse-station 的回水侧，测离开电极的冲洗水,分辨率实测、温补、气泡干扰、探头自身挂液
+primary-balance,碱液瓶主秤（待选型）,外购件,ch1,,provisional,none,承载 base-bottle-septum；滴定定量以它的失重为准，杯秤只作核对,分辨率与重复性实测、长时漂移、取液时的冲击恢复、温漂
