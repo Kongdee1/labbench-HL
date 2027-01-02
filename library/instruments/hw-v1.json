@@ -16,7 +16,8 @@
       "interface": "装 a-flange-adapter 或龙门工具端；配 s-finger-flat、s-finger-step",
       "verification": "夹力下限、低力保护、净开度",
       "simulation": "none",
-      "origin": "library/assemblies/bench-v1.csv:A02"
+      "origin": "library/assemblies/bench-v1.csv:A02",
+      "route": "shared"
     },
     "a-ur12e": {
       "name": "Universal Robots UR12e-1300",
@@ -47,7 +48,8 @@
       "verification": "底座刚度与空间、重心载荷曲线",
       "simulation": "none",
       "origin": "library/assemblies/arm-v1.csv:R01",
-      "rationale": "重复定位 0.05 mm，比候选龙门的 0.5 mm 好一个量级，落座容许范围 2 mm 不成问题。"
+      "rationale": "重复定位 0.05 mm，比候选龙门的 0.5 mm 好一个量级，落座容许范围 2 mm 不成问题。",
+      "route": "shared"
     }
   }
 }
