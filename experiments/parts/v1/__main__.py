@@ -26,7 +26,11 @@ def main():
         "septum": {"single": Puncture(spec).push(), "series": Puncture(spec).series(), "aim": aim(spec)},
         "cup": Pan(spec).compare(),
         "boundary": with_faults(spec),
-        "place": {f"{off[0]}mm": Place(spec).compare(off) for off in ((0.6, 0.0), (2.0, 0.0), (2.5, 0.0))},
+        "place": {
+            "carried_height_mm": Place(spec).carried_height_mm((0.5, 0.0)),
+            "cradle": Place(spec).cradle(),
+            "orderings": {f"{off[0]}mm": Place(spec).compare(off) for off in ((0.2, 0.0), (1.0, 0.0))},
+        },
         "holder": {
             "needed": Holder(spec).needed(),
             "without_retention": Holder(spec, retention_n=0.0).withdraw(drag_n=2.0),
@@ -46,7 +50,9 @@ def main():
     print("septum", out["septum"]["single"]["outcome"], out["septum"]["single"]["peak_force_n"], "N")
     print("cup reads", out["cup"]["collar_clear"]["reading_g"], "g, error",
           out["cup"]["collar_clear"]["error_mg"], "mg")
-    print("place 2.0mm", {k: v["seated"] for k, v in out["place"]["2.0mm"].items()})
+    print("carried to", out["place"]["carried_height_mm"], "mm before lowering")
+    print("cradle", out["place"]["cradle"])
+    print("place 1.0mm", {k: v["seated"] for k, v in out["place"]["orderings"]["1.0mm"].items()})
     print("boundary", {k: v["violations"] for k, v in out["boundary"].items()})
     print("holder needs", out["holder"]["needed"]["required_n"], "N against a",
           out["holder"]["needed"]["weight_n"], "N tube")

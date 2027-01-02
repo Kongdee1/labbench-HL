@@ -227,6 +227,20 @@
       "value": 2.0,
       "note": "稀溶液电导的温度系数。不温补时 2 °C 温差就吃掉整个判据余量"
     },
+    "cup.clamp_ceiling_n": {
+      "part": "a-jacket-cup",
+      "unit": "N",
+      "source": "derived",
+      "value": 6.0,
+      "note": "夹力硬限。超过它按夹坏处理，停机而不是继续加力"
+    },
+    "cup.clamp_force_n": {
+      "part": "a-jacket-cup",
+      "unit": "N",
+      "source": "derived",
+      "value": 5.3,
+      "note": "搬 52 g 夹套杯的起始夹力：裸需求 4.6 N 加余量。仿真峰值 5.7 N，硬限 6 N。原定的 2.0 N 会让杯子在指间摆动。来自 experiments/carry/v2"
+    },
     "cup.collar_clearance_mm": {
       "part": "titration-cup",
       "unit": "mm",
@@ -279,6 +293,20 @@
       "value": 25.0,
       "note": "定稿扫描（每点 500 单）停机数 20 °C 1、25 °C 9、30 °C 22，随温度升高而增加，30 °C 完成 478/500（95.6%），刚过 95% 要求、余量很小，所以控温有仿真依据，按 25 °C 启用。先前每点 200 单的扫描样本太少，已作废。仿真里只改了水的离子积，实物上还有别的温度影响没算"
     },
+    "cup.tilt_carry_deg": {
+      "part": "a-jacket-cup",
+      "unit": "度",
+      "source": "derived",
+      "value": 2.0,
+      "note": "搬运途中的倾角判停线。超过即停，不继续送"
+    },
+    "cup.tilt_seat_deg": {
+      "part": "a-jacket-cup",
+      "unit": "度",
+      "source": "derived",
+      "value": 1.0,
+      "note": "落座时的倾角判停线，比搬运途中严，因为倾斜落座会顶偏三点座"
+    },
     "feeder.clump_mg": {
       "part": "powder-feeder",
       "unit": "mg",
@@ -329,6 +357,13 @@
       ],
       "note": "250 mg 目标的可接受窗，只为让滴定体积落在量程内。浓度按实际称量值算，所以窗内任何值都不必补料；超窗不可逆，只能整杯作废"
     },
+    "finger.friction_floor_n": {
+      "part": "s-finger-flat",
+      "unit": "比例",
+      "source": "derived",
+      "value": 0.15,
+      "note": "平指指面摩擦系数下限，低于它部分工单会拒绝起运。整站假定 0.65–1.0，没有实测，列为优先实测项。注意与 finger.friction_min 0.11 的区别：那是会滑移的物理下限，这是允许起运的判据"
+    },
     "finger.friction_min": {
       "part": "a-finger-slip-sense",
       "unit": "比例",
@@ -352,6 +387,20 @@
       "source": "derived",
       "value": 60.0,
       "note": "Z 轴速度要求。冻结的 T01 用时按最高 150 mm/s 算，而现有候选龙门只有 20 mm/s，两者都不能直接用；60 是按 QP1 单孔节拍反推的下限，选型须以它为准，并重算用时"
+    },
+    "grip.clamp_force_n": {
+      "part": "s-gripper-wpg",
+      "unit": "N",
+      "source": "derived",
+      "value": 4.6,
+      "note": "夹持 240 g 载体所需的最小夹力，按指面摩擦 1.6、两侧各一点、安全系数 1.5 算。夹力是厂商规格，不能靠位控的压入量凑出来"
+    },
+    "grip.pedestal_clear_mm": {
+      "part": "carrier-a",
+      "unit": "mm",
+      "source": "derived",
+      "value": 30.0,
+      "note": "抓取面下方必须让开的高度，等于指长的一半。工作单元的指长 60 mm、载体托板宽 128 mm，抓取面若直接坐在托板上，指面下半截会插进托板本身，根本夹不住。抓取面中心因此抬到 55 mm"
     },
     "holder.bore_mm": {
       "part": "cold-holder",
@@ -728,8 +777,8 @@
       "part": "carrier-a",
       "unit": "mm",
       "source": "derived",
-      "value": 2.0,
-      "note": "夹爪兜住载体的范围：张开 68 mm 对 60 mm 抓取面、单边 4 mm，仿真验到放偏 2.0 mm 仍能归位。超出即重取，且必须在松爪之前判出来。配套的顺序要求：落座确认必须在松爪之后读。对照策略显示，夹着抖只伤产出率（1,600 次漏 9），而拿松爪前的读数当确认会放行错结果（漏 23），正式顺序为 0"
+      "value": 0.2,
+      "note": "夹着载体下放时，最差方向仍能归位的放偏量。四个方向扫描为 +x 0.4、-x 0.2、+y 0.5、-y 0.5，取最差的 0.2。先前登记的 2.0 是错的：那一版模型里载体在夹爪起作用之前就已经落进座里，测的是自由落体而不是夹持搬运。判据仍是 0.05 mm。见 experiments/parts/v1/place.py"
     },
     "seat.dither_force_n": {
       "part": "carrier-seat",
@@ -780,7 +829,14 @@
       "unit": "mm",
       "source": "derived",
       "value": 4.0,
-      "note": "夹爪张开到 68 mm 时，与 60 mm 抓取面之间单边还剩 4 mm，载体在落座前一直被夹爪兜着。这才是落座真正的导向来源：仿真里哪怕偏 1.2 mm 也能归位，而没有夹爪的自由落体只能归 0.1 mm"
+      "note": "夹爪张开 68 mm 与 60 mm 抓取面之间的单边间隙。这是几何事实，但它不再被当作落座的导向来源：夹爪夹住时，龙门的指令位置就是载体的位置，座子的自定心只能靠夹持处的让量起作用"
+    },
+    "seat.lead_in_mm": {
+      "part": "carrier-seat",
+      "unit": "mm",
+      "source": "derived",
+      "value": 1.0,
+      "note": "三点座必须加的导入量，按龙门重复定位 0.5 加载体与装具公差取整。没有它，0.5 mm 的放置散布落在 0.2 mm 的归位范围之外，靠抖动也救不回来（抖动前后的对照差别在 0.01 mm 以内）"
     },
     "seat.pair_offset_mm": {
       "part": "carrier-seat",
@@ -800,7 +856,7 @@
       "unit": "mm",
       "source": "derived",
       "value": 0.5,
-      "note": "放置偏差的散布，按候选龙门的重复定位取。它远小于 seat.cradle_mm 的 2.0，所以落座链路是通的"
+      "note": "放置偏差的散布，按候选龙门的重复定位取。它大于 seat.cradle_mm 的 0.2，也大于只靠重力的 seat.capture_mm 0.1，所以落座链路现在是断的：必须加导入斜面，或换更准的龙门"
     },
     "seat.repeatability_mm": {
       "part": "carrier-seat",

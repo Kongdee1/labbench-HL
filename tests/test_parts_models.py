@@ -142,26 +142,41 @@ def test_injecting_an_interlock_fault_breaks_the_boundary(spec):
     assert out["lock_forgets_history"]["violations"]["returned_after_post"] > 0
 
 
-def test_placing_the_carrier_with_the_jaws_seats_it_without_a_dither(spec):
-    """The open jaws cage the carrier, so the action tolerates far more than a free drop."""
+def test_the_carrier_is_actually_held_before_it_is_lowered(spec):
+    """Guards the bug this model had: the carrier must not fall in before the jaws matter.
+
+    The first version started the carrier loose above the seat with the tool at its rest pose,
+    so it dropped into the seat within 0.1 s and every tolerance figure measured a free drop.
+    """
     from experiments.parts.v1.place import Place
 
-    out = Place(spec).compare((2.0, 0.0))
-    assert out["held_down_no_dither"]["seated"] is True
-    assert out["released_above_the_seat"]["seated"] is True
+    place = Place(spec)
+    assert place.carried_height_mm((0.5, 0.0)) > place.CARRY_MM - 3.0
 
 
-def test_dithering_while_the_jaws_still_clamp_fights_the_seat(spec):
+def test_placing_holds_only_inside_the_registered_cradle(spec):
     from experiments.parts.v1.place import Place
 
-    out = Place(spec).compare((2.0, 0.0))
-    assert out["held_down_then_dithered"]["seated"] is False
+    place = Place(spec)
+    cradle = spec.get("seat.cradle_mm")
+    assert place.run((cradle, 0.0), dither=False)["seated"] is True
+    assert place.run((cradle * 5, 0.0), dither=False)["seated"] is False
 
 
-def test_a_placement_error_past_the_jaw_cage_is_not_recovered(spec):
+def test_a_dither_does_not_rescue_a_placement_past_the_cradle(spec):
+    """With the jaws clamped the gantry's command is the carrier's position."""
     from experiments.parts.v1.place import Place
 
-    assert Place(spec).run((4.0, 0.0), dither=False)["seated"] is False
+    out = Place(spec).compare((1.0, 0.0))
+    assert all(run["seated"] is False for run in out.values())
+    spread = max(abs(run["x_mm"]) for run in out.values()) - min(abs(run["x_mm"]) for run in out.values())
+    assert spread < 0.05
+
+
+def test_seating_cannot_be_inferred_from_the_placement_command(spec):
+    """Why seat-witness exists: the gantry scatters wider than the seat recovers."""
+    assert spec.get("seat.place_mm") > spec.get("seat.cradle_mm")
+    assert spec.get("seat.lead_in_mm") >= spec.get("seat.place_mm")
 
 
 def test_an_off_centre_needle_bends_on_the_rim_instead_of_piercing(spec):
@@ -176,5 +191,7 @@ def test_an_off_centre_needle_bends_on_the_rim_instead_of_piercing(spec):
     assert bent["side_force_n"] >= spec.get("needle.bend_limit_n", pick="low")
 
 
-def test_aiming_is_tighter_than_seating_so_it_needs_its_own_check(spec):
-    assert spec.get("needle.aim_tolerance_mm") < spec.get("seat.cradle_mm")
+def test_aiming_and_seating_are_checked_separately(spec):
+    """They were the other way round while the cradle was wrong, so keep the relation explicit."""
+    assert spec.get("needle.aim_tolerance_mm") > spec.get("seat.cradle_mm")
+    assert spec.get("needle.aim_tolerance_mm") > spec.get("seat.place_mm")
