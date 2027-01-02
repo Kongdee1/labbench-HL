@@ -24,9 +24,14 @@ def mm(*values):
     return " ".join(str(float(v) / 1000) for v in values)
 
 
-def heights():
-    """Where each feature sits so all three carrier balls rest at the same height."""
-    half = (BALL + SOCKET) / np.sqrt(2)  # 45 degrees, so the restoring slope stays 1:1
+def heights(socket=SOCKET):
+    """Where each feature sits so all three carrier balls rest at the same height.
+
+    `socket` is the radius of the socket balls and vee rods. Making it larger is how a lead-in
+    is built: the 45 degree guiding surface reaches further out, so a carrier arriving off
+    target still meets a slope that points inward instead of landing on the rim.
+    """
+    half = (BALL + socket) / np.sqrt(2)  # 45 degrees, so the restoring slope stays 1:1
     return {"socket_z": CENTRE - half, "rod_z": CENTRE - half, "rod_y": half, "flat_z": CENTRE - BALL}
 
 

@@ -12,7 +12,7 @@ from xml.etree import ElementTree as ET
 import mujoco as mj
 import numpy as np
 
-from .seat import BALL, CENTRE, Seat, heights, mm
+from .seat import BALL, CENTRE, SOCKET, Seat, heights, mm
 from .spec import Spec
 
 CELL = "labbench/workcell.xml"
@@ -23,6 +23,9 @@ class Place:
     spec: Spec
     seat_xy: tuple = (0.0, 0.0)  # where the seat sits on the deck, m
     grip_mm: float = 0.0  # jaw opening on the carrier's grip face, filled in from the library
+    lead_in_mm: float = None  # seat lead-in; None takes the library's requirement
+    socket_clock_deg: float = 0.0  # how the socket's three balls are rotated about its centre
+    socket_balls: int = 12  # a ring standing in for the machined cone; 3 is the old trihedral
 
     def __post_init__(self):
         self.grip_mm = self.grip_mm or self.spec.get("carrier.grip_width_mm")
@@ -33,23 +36,32 @@ class Place:
 
         root = ET.fromstring((ROOT / CELL).read_text())
         world = root.find("worldbody")
-        h = heights()
+        lead = self.spec.get("seat.lead_in_mm") if self.lead_in_mm is None else self.lead_in_mm
+        socket = SOCKET + lead
+        h = heights(socket)
+        # The cell's XML defaults every geom to 0.9. The seat's own contacts have to run at the
+        # registered steel-on-steel figure instead: at 0.9 a 45 degree slope can never pull the
+        # carrier home, so any capture measured against the default is meaningless.
+        steel = f"{self.spec.get('seat.friction_steel')} .005 .0001"
         seat = Seat(self.spec)
         pts = seat.points()
         sx, sy = self.seat_xy
         base = ET.SubElement(world, "body", name="seat", pos=mm(sx * 1000, sy * 1000, 0))
-        for i in range(3):
-            a = 2 * np.pi * i / 3
+        for i in range(self.socket_balls):
+            a = 2 * np.pi * i / self.socket_balls + np.radians(self.socket_clock_deg)
             x, y = pts["socket"]
-            r = (BALL + 2.5) / 2**0.5
-            ET.SubElement(base, "geom", name=f"socket{i}", type="sphere", size=mm(2.5),
+            r = (BALL + socket) / 2**0.5
+            ET.SubElement(base, "geom", name=f"socket{i}", type="sphere", size=mm(socket),
+                          friction=steel,
                           pos=mm(x + r * np.cos(a), y + r * np.sin(a), h["socket_z"]))
         x, y = pts["vee"]
         for sign in (-1, 1):
-            ET.SubElement(base, "geom", name=f"rod{sign}", type="cylinder", size=mm(2.5, 14),
+            ET.SubElement(base, "geom", name=f"rod{sign}", type="cylinder", size=mm(socket, 14),
+                          friction=steel,
                           euler="0 1.5707963 0", pos=mm(x, y + sign * h["rod_y"], h["rod_z"]))
         x, y = pts["flat"]
-        ET.SubElement(base, "geom", name="flat", size=mm(14, 14, 3), pos=mm(x, y, h["flat_z"] - 3))
+        ET.SubElement(base, "geom", name="flat", size=mm(14, 14, 3), friction=steel,
+                      pos=mm(x, y, h["flat_z"] - 3))
 
         plate = self.spec.part("carrier-a")["spec"]
         length, width = plate["footprint"]
@@ -78,7 +90,7 @@ class Place:
         self.grip_z_mm = grip_z
         for name, (x, y) in pts.items():
             ET.SubElement(body, "geom", name=f"ball_{name}", type="sphere", size=mm(BALL),
-                          pos=mm(x, y, CENTRE), mass="0")
+                          friction=steel, pos=mm(x, y, CENTRE), mass="0")
         return mj.MjModel.from_xml_string(ET.tostring(root, encoding="unicode"))
 
     # Pad centre height, measured from the cell: pads span 60 mm around it.
@@ -168,7 +180,7 @@ class Place:
         """How high the carrier still is when the lowering starts: proof that it is held."""
         return self.run(offset_mm, dither=False, report_carry=True)["carry_height_mm"]
 
-    def cradle(self, steps=(0.1, 0.2, 0.25, 0.3, 0.4, 0.5, 0.75, 1.0),
+    def cradle(self, steps=(0.1, 0.2, 0.3, 0.5, 0.75, 1.0, 1.5, 2.0, 2.5),
                axes=("+x", "-x", "+y", "-y")):
         """The largest placement error that still seats, in each direction, carried in clamped."""
         out = {}

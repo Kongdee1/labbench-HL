@@ -167,16 +167,50 @@ def test_a_dither_does_not_rescue_a_placement_past_the_cradle(spec):
     """With the jaws clamped the gantry's command is the carrier's position."""
     from experiments.parts.v1.place import Place
 
-    out = Place(spec).compare((1.0, 0.0))
+    out = Place(spec).compare((spec.get("seat.cradle_mm") * 3, 0.0))
     assert all(run["seated"] is False for run in out.values())
+    # None of the four orderings recovers it, and the spread between them stays small next to
+    # the error being recovered: the dither is not what decides this.
     spread = max(abs(run["x_mm"]) for run in out.values()) - min(abs(run["x_mm"]) for run in out.values())
-    assert spread < 0.05
+    assert spread < spec.get("seat.cradle_mm") / 5
+
+
+def test_a_symmetric_socket_is_what_widens_the_capture_not_the_chamfer(spec):
+    """The reason the seat became a cone: a three-ball socket has a narrow direction."""
+    from experiments.parts.v1.place import Place
+
+    cone = Place(spec).cradle(steps=(0.3, 0.5, 1.0))["worst_mm"]
+    trihedral = Place(spec, socket_balls=3).cradle(steps=(0.3, 0.5, 1.0))["worst_mm"]
+    assert trihedral <= spec.get("seat.cradle_trihedral_mm")
+    assert cone >= spec.get("seat.place_mm")
+    # Clocking the three balls only moves the narrow direction around.
+    for clock in (30.0, 60.0):
+        turned = Place(spec, socket_balls=3, socket_clock_deg=clock)
+        assert turned.cradle(steps=(0.3, 0.5, 1.0))["worst_mm"] <= trihedral
+
+
+def test_the_seat_runs_at_the_registered_friction(spec):
+    """A seat left at the cell XML's default 0.9 can never pull the carrier home."""
+    import mujoco as mj
+
+    model = Place_model(spec)
+    geom = mj.mj_name2id(model, mj.mjtObj.mjOBJ_GEOM, "socket0")
+    assert model.geom_friction[geom][0] == spec.get("seat.friction_steel")
+
+
+def Place_model(spec):
+    from experiments.parts.v1.place import Place
+
+    return Place(spec).model()
 
 
 def test_seating_cannot_be_inferred_from_the_placement_command(spec):
     """Why seat-witness exists: the gantry scatters wider than the seat recovers."""
-    assert spec.get("seat.place_mm") > spec.get("seat.cradle_mm")
-    assert spec.get("seat.lead_in_mm") >= spec.get("seat.place_mm")
+    # The chain closes only because the socket became a cone: the trihedral figure does not
+    # cover the gantry's scatter, which is why seat-witness has to read the result anyway.
+    assert spec.get("seat.place_mm") <= spec.get("seat.cradle_mm")
+    assert spec.get("seat.place_mm") > spec.get("seat.cradle_trihedral_mm")
+    assert spec.get("seat.place_mm") > spec.get("seat.capture_mm")
 
 
 def test_an_off_centre_needle_bends_on_the_rim_instead_of_piercing(spec):

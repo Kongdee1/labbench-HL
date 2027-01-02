@@ -1,6 +1,6 @@
 编号,名称,类别,线,路线,版本,改自,状态,仿真,接口,定型前核对
 carrier-a,载体底板 A,自定义件,shared,shared,,,provisional,none,底面三点配 carrier-seat；上表面按工位换装具；侧面留 tag-slot,重复落座偏差、抓取面与指长的空当、夹力、满载下的挠度
-carrier-seat,载体运动学座,自定义件,shared,shared,,,provisional,none,装在冷区、配液位、设备接收位和秤盘旁的固定面,重复性实测、清洁可达性、与夹爪退让空间
+carrier-seat,载体运动学座,自定义件,shared,shared,,,provisional,none,装在冷区、配液位、设备接收位和秤盘旁的固定面,重复性实测（锥孔是圈接触，重复性理论上不如三点窝，必须实测）、清洁可达性、与夹爪退让空间、入口倒角的捕获量
 tag-slot,载体机读标记位,自定义件,shared,shared,,,provisional,geometry-only,配腕部相机；MO2 已验证平面标记读取,两侧读数一致性、反光、脏污
 plate-96-sealed,封闭 96 孔反应板,外购件,bio,B,,,provisional,ready,坐进 carrier-a；封膜见 septum-film；孔位映射沿用 p96,与热循环仪孔型配合、封膜后的热传导、穿刺后形变
 septum-film,可穿刺封膜,外购件,shared,B,,,provisional,none,封 plate-96-sealed 与 ep15-septum；针见 pierce-needle,重复穿刺后的密封与残留、耐温循环、穿刺力落在 3–10 N、穿透时的力突变是否可辨认
