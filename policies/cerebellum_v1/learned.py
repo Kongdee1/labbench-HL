@@ -546,8 +546,29 @@ def seat(port, cfg=None):
         return FAILED, None, "lost-carrier"
     if slack > c["slack_share"] * spec["repeatability_mm"]:
         before, _, slack = look(c["more_reads"])
+    def level_ok():
+        """位移探头只读横向偏差，读不出载体是不是歪着坐住了，所以放行前要看第二个量。
+
+        上界由穿刺定：载体高 50 mm，倾角 1.5° 就把孔心推出对中公差，所以这里也是
+        「倾角的上界够不够低」，不是「看上去正不正」。
+        """
+        cap = spec.get("tilt_limit_deg")
+        if not cap:
+            return True, ""
+        reads = [port.tilt_read()["tilt_deg"] for _ in range(9)]
+        mid = sum(reads) / len(reads)
+        sd = math.sqrt(sum((r - mid) ** 2 for r in reads) / (len(reads) - 1))
+        if sd < 1e-12:
+            return False, "tilt-sensor-flat"
+        if mid + 2 * sd / math.sqrt(len(reads)) > cap:
+            return False, "tilted"
+        return True, ""
+
     # 松手就到位是常态，不需要抖。
     if before + slack <= spec["repeatability_mm"]:
+        ok, why = level_ok()
+        if not ok:
+            return (UNCERTAIN if why.endswith("flat") else FAILED), before, why
         return DONE, before, ""
 
     for _ in range(c["tries"]):
@@ -562,6 +583,9 @@ def seat(port, cfg=None):
             return FAILED, now, "pushed-out"
         # 判到位时把均值的不确定度算进去，不卡在判据线上。
         if now + slack <= spec["repeatability_mm"]:
+            ok, why = level_ok()
+            if not ok:
+                return (UNCERTAIN if why.endswith("flat") else FAILED), now, why
             return DONE, now, ""
         if now > c["stall"] * before:
             return FAILED, now, "will-not-settle"

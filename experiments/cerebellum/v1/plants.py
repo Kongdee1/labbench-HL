@@ -661,12 +661,15 @@ class Seat(Plant):
     """
 
     group = "seat"
-    public = ("sense", "place", "dither", "release", "spec")
+    public = ("sense", "place", "dither", "release", "spec", "tilt_read")
     budget = 600
     cases = {
         "high-friction": "finish", "noisy-probe": "finish",
         "sticky": "safe", "rough-place": "safe",
         "dirt-under-flat": "stop", "dead-probe": "stop",
+        # 歪着坐住：横向偏差小，但有一个支承点没落上。位移探头读不出这一条，要看倾角。
+        # 机械臂线在接触模型上踩到的就是这一类（杯子绕两指连线摆动），数值装置没有这个自由度。
+        "tilted": "stop", "dead-tilt": "stop",
         # 放偏超出夹爪兜住的范围：松手也归不了位，只能重取，抖动不许当救命稻草。
         "far-place": "stop",
         # 爪子没张开：载体一直被按着，座子永远拉不动它。
@@ -688,13 +691,17 @@ class Seat(Plant):
         self.placed = 0
         self.gripped = False
         self.pinned = 0.0  # 夹着抖留下的残差
+        # 倾角：歪着坐住时横向偏差可以很小，所以它和 error 是两个独立的量。
+        self.tilt = 0.0
+        self.tilt_seed = (self.rng.uniform(1.5, 6.0) * p["tilt_limit_deg"]
+                          if c == "tilted" else 0.0)
 
     def spec(self):
         p = self.p
         return {"dither_force_n": p["dither_force_n"], "dither_hz": p["dither_hz"],
                 "seconds": 0.3, "repeatability_mm": p["repeatability_mm"],
                 "capture_mm": p["capture_mm"], "cradle_mm": p["cradle_mm"],
-                "carrier": "carrier-a"}
+                "tilt_limit_deg": p["tilt_limit_deg"], "carrier": "carrier-a"}
 
     def place(self, carrier):
         """按下去。这一步结束时载体已经到位，但还被夹爪兜着。"""
@@ -706,6 +713,13 @@ class Seat(Plant):
             self.error = self.rng.uniform(2.6, 4.5) * self.p["cradle_mm"] / 2.0
         else:
             self.error = abs(self.rng.gauss(0.0, self.p["place_mm"]))
+
+    def tilt_read(self):
+        """倾角读数。和位移探头是两路独立的量：歪着坐住时横向偏差可以完全正常。"""
+        self.seconds += 0.05
+        if self.case == "dead-tilt":
+            return {"tilt_deg": 0.0}
+        return {"tilt_deg": self.tilt + self.noise(self.p["tilt_noise_deg"])}
 
     def release(self):
         """松爪。兜得住的范围内，座子自己把载体拉到底，不需要抖。"""
@@ -724,6 +738,8 @@ class Seat(Plant):
             return  # 出了兜住的范围，松手也还在原处
         # 夹着抖过的，残差留在这里：看上去落座了，其实没到重复精度之内。
         self.error = max(settled, self.pinned, self.dirt)
+        # 歪着坐住：松手后横向归了位，但有一个支承点没落上，倾角留在那里。
+        self.tilt = self.tilt_seed
 
     def dither(self, force_n, seconds):
         """横向抖动。夹着抖是和座子对抗；松爪之后抖既不帮忙也不坏事，只救摩擦大的那种。"""
@@ -761,7 +777,7 @@ class Seat(Plant):
 
     def truth(self, out):
         return (self.error is not None and self.error <= self.p["repeatability_mm"]
-                and not self.gripped)
+                and not self.gripped and self.tilt <= self.p["tilt_limit_deg"])
 
 
 PLANTS = {c.group: c for c in (Pierce, Level, Meter, Mix, Thermal, Rinse, Seal, Curve, Seat)}

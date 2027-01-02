@@ -19,6 +19,9 @@ DERIVED = {
     "pierce.aim_noise_mm": ("孔位对中读数的噪声，库里没有视觉这一项，按对中公差的十分之一取", None),
     "pierce.stiffness_n_per_mm": ("由穿刺力与隔膜厚度相除得到的弹性近似", None),
     "seal.leak_kpa_per_s": ("合格件的渗漏速率无实测，按粗漏判据的六成以内取", None),
+    "seat.tilt_limit_deg": ("三点全部落座时载体的允许倾角。0.02 mm 的重复精度落在 96 mm 跨距上"
+                            "约 0.012°，留一个量级取 0.2°；判据上界由穿刺定：载体高 50 mm，"
+                            "倾角 1.5° 就把孔心推出 1.3 mm 的对中公差。库里还没有这个键", 0.2),
     "seat.eject_n": ("把载体推出的力幅，库里只说明了 1.0 N 这一档，按 1.0 N 取", 1.0),
 
     "curve.*": ("荧光曲线的形状参数与器件无关，仍用本实验的假设", None),
@@ -101,6 +104,9 @@ def params():
         # 放置偏差不再按重力捕获范围取：载体是夹爪放下的，兜得住的范围比捕获范围大一个量级。
         # 两个键现在都在库里（器件库那边按 place.py 与龙门重复定位登记为 derived）。
         "cradle_mm": span(p, "seat.cradle_mm"),
+        # 倾角：位移探头只读横向偏差，读不出载体是不是歪着坐住了，所以要第二个量。
+        "tilt_limit_deg": [DERIVED["seat.tilt_limit_deg"][1]] * 2,
+        "tilt_noise_deg": [DERIVED["seat.tilt_limit_deg"][1] / 10.0] * 2,
         "place_mm": [0.05, span(p, "seat.place_mm")[1]],
     })
     out["pierce"].update({

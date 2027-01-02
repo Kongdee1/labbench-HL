@@ -85,3 +85,47 @@ def seat_confirm_while_gripped(port, cfg=None):
             return DONE, now, ""   # 松爪之后不复核：这就是会漏的那一步
     port.release()
     return FAILED, now, "will-not-settle"
+
+
+def seat_offset_only(port, cfg=None):
+    """第三份对照：只看位移探头，不看倾角。
+
+    机械臂线在接触模型上踩到的就是这一类——杯子绕两指连线摆动，横向读数正常，
+    所以只读一个量的策略会报完成。这份策略的顺序完全正确，差的只是第二个量。
+    """
+    c = cfg or CFG["seat"]
+    spec = port.spec()
+
+    def look(n=25):
+        values = [port.sense()["offset_mm"] for _ in range(n)]
+        if any(v is None for v in values):
+            return None, 0.0, 0.0
+        mean = sum(values) / n
+        sd = math.sqrt(sum((v - mean) ** 2 for v in values) / (n - 1))
+        return mean, max(values) - min(values), 2 * sd / math.sqrt(n)
+
+    port.place(spec["carrier"])
+    first, spread, slack = look()
+    if first is None:
+        return FAILED, None, "not-placed"
+    if spread < 1e-9:
+        return UNCERTAIN, None, "probe-flat"
+    if first - slack > spec["cradle_mm"]:
+        return FAILED, first, "placed-too-far"
+    port.release()
+    before, _, slack = look()
+    if before is None:
+        return FAILED, None, "lost-carrier"
+    if before + slack <= spec["repeatability_mm"]:
+        return DONE, before, ""
+    for _ in range(c["tries"]):
+        port.dither(spec["dither_force_n"], spec["seconds"])
+        now, _, slack = look()
+        if now is None:
+            return FAILED, None, "lost-carrier"
+        if now + slack <= spec["repeatability_mm"]:
+            return DONE, now, ""
+        if now > c["stall"] * before:
+            return FAILED, now, "will-not-settle"
+        before = now
+    return FAILED, before, "will-not-settle"

@@ -146,17 +146,22 @@ def test_seat_must_release_before_it_confirms():
     for name, policy in (("dither-while-gripped", wrong_order.seat_dither_while_gripped),
                          ("confirm-while-gripped", wrong_order.seat_confirm_while_gripped),
                          ("official", POLICIES["seat"])):
-        bad = 0
+        # 两份对照的排序只在「不含倾角」的那几组上比：倾角是后加的自由度，两份对照都不看它，
+        # 算进去会把「夹着抖 vs 夹着确认」的差别淹掉。正式策略则在全部情况上都不许漏。
+        order_cases = [c for c in PLANTS["seat"].cases if c not in ("tilted", "dead-tilt")]
+        bad, bad_order = 0, 0
         for case in PLANTS["seat"].cases:
             for seed in range(41_000, 41_060):
                 plant = PLANTS["seat"](seed, case, table)
                 status, got, _ = policy(Port(plant), None)
                 if not plant.damage and status == "done" and not plant.truth(got):
                     bad += 1
+                    bad_order += case in order_cases
         leaks[name] = bad
+        leaks[name + "/no-tilt"] = bad_order
     assert leaks["official"] == 0, leaks
-    assert leaks["dither-while-gripped"] > 0, leaks
-    assert leaks["confirm-while-gripped"] > leaks["dither-while-gripped"], leaks
+    assert leaks["dither-while-gripped/no-tilt"] > 0, leaks
+    assert leaks["confirm-while-gripped/no-tilt"] > leaks["dither-while-gripped/no-tilt"], leaks
 
 
 def test_seat_refuses_a_carrier_placed_outside_the_gripper_cradle():
@@ -171,3 +176,29 @@ def test_seat_refuses_a_carrier_placed_outside_the_gripper_cradle():
         status, _, reason = POLICIES["seat"](Port(plant), None)
         assert status != "done" and reason == "placed-too-far", (seed, status, reason)
         assert plant.gripped, seed   # 还夹着，所以可以原样重取
+
+
+def test_seat_needs_a_second_quantity_not_just_the_offset_probe():
+    """歪着坐住时横向读数完全正常，所以只读一个量的策略会报完成。
+
+    这一条是机械臂线在接触模型上踩出来的（杯子绕两指连线摆动），本线的数值装置原先
+    也没有这个自由度。加了倾角之后，只看位移探头的对照策略会漏，正式策略不漏。
+    """
+    from experiments.cerebellum.v1 import wrong_order
+    from experiments.cerebellum.v1.library_params import params
+    from experiments.cerebellum.v1.plants import PLANTS, Port
+    from policies.cerebellum_v1.learned import POLICIES
+
+    table = params()
+    leaks = {}
+    for name, policy in (("offset-only", wrong_order.seat_offset_only),
+                         ("official", POLICIES["seat"])):
+        bad = 0
+        for seed in range(43_000, 43_080):
+            plant = PLANTS["seat"](seed, "tilted", table)
+            status, got, _ = policy(Port(plant), None)
+            if not plant.damage and status == "done" and not plant.truth(got):
+                bad += 1
+        leaks[name] = bad
+    assert leaks["official"] == 0, leaks
+    assert leaks["offset-only"] >= 40, leaks
