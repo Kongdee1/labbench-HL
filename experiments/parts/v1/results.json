@@ -242,11 +242,14 @@
       "travel_mm": 7.988,
       "assumed_inputs": [
         "carrier.mass_g",
+        "needle.bend_limit_n",
         "seat.friction_steel",
         "seat.repeatability_mm",
         "septum.puncture_force_n",
         "septum.thickness_mm"
-      ]
+      ],
+      "side_force_n": 0.0,
+      "offset_mm": 0.0
     },
     "series": {
       "allowed": 1,
@@ -259,12 +262,15 @@
           "travel_mm": 7.988,
           "assumed_inputs": [
             "carrier.mass_g",
+            "needle.bend_limit_n",
             "seat.friction_steel",
             "seat.repeatability_mm",
             "septum.puncture_force_n",
             "septum.punctures_allowed",
             "septum.thickness_mm"
           ],
+          "side_force_n": 0.0,
+          "offset_mm": 0.0,
           "puncture_no": 1,
           "sealed": true,
           "note": ""
@@ -277,12 +283,15 @@
           "travel_mm": 7.988,
           "assumed_inputs": [
             "carrier.mass_g",
+            "needle.bend_limit_n",
             "seat.friction_steel",
             "seat.repeatability_mm",
             "septum.puncture_force_n",
             "septum.punctures_allowed",
             "septum.thickness_mm"
           ],
+          "side_force_n": 0.0,
+          "offset_mm": 0.0,
           "puncture_no": 2,
           "sealed": false,
           "note": "超过 1 次，密封不再可信，须换膜"
@@ -295,17 +304,51 @@
           "travel_mm": 7.988,
           "assumed_inputs": [
             "carrier.mass_g",
+            "needle.bend_limit_n",
             "seat.friction_steel",
             "seat.repeatability_mm",
             "septum.puncture_force_n",
             "septum.punctures_allowed",
             "septum.thickness_mm"
           ],
+          "side_force_n": 0.0,
+          "offset_mm": 0.0,
           "puncture_no": 3,
           "sealed": false,
           "note": "超过 1 次，密封不再可信，须换膜"
         }
       ]
+    },
+    "aim": {
+      "sweep": [
+        {
+          "offset_mm": 0.0,
+          "outcome": "through",
+          "side_force_n": 0.0
+        },
+        {
+          "offset_mm": 1.0,
+          "outcome": "through",
+          "side_force_n": 0.0
+        },
+        {
+          "offset_mm": 2.0,
+          "outcome": "bent",
+          "side_force_n": 0.502
+        },
+        {
+          "offset_mm": 3.0,
+          "outcome": "bent",
+          "side_force_n": 6.192
+        },
+        {
+          "offset_mm": 4.0,
+          "outcome": "bent",
+          "side_force_n": 0.503
+        }
+      ],
+      "aim_tolerance_mm": 1.0,
+      "bend_limit_n": 0.5
     }
   },
   "cup": {
@@ -626,6 +669,7 @@
       "carrier.mass_g",
       "cup.mass_g",
       "holder.depth_mm",
+      "needle.bend_limit_n",
       "plate.height_mm",
       "probe.mass_g",
       "seat.friction_steel",
@@ -651,7 +695,8 @@
       "seat.dither_travel_mm",
       "seat.flat_offset_mm",
       "seat.pair_offset_mm",
-      "seat.span_mm"
+      "seat.span_mm",
+      "septum.target_radius_mm"
     ]
   },
   "caveat": "全部结果出自仿真，且多数输入仍是假设值，只能用来排除方案和定出要求，不能当实测。每项结果依赖的参数见 inputs。"
