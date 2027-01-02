@@ -180,13 +180,93 @@ def library_values(summary):
     return out
 
 
+# ---- 同一套夹具上的另外三个量：扣合力、压坏力、翻盖过死点角度 ----
+#
+# 器件库把这台台架登成了一件 rig-press：一个机架、一套夹具、两只可换的测力计
+# （穿刺和扣合用 20 N/0.01 N 的那只，压坏力用 100 N 的那只），外加 1° 的角度读数。
+# 20 N 量程装不下 60 N 的压坏力，100 N 量程又看不清穿透那一下突变，所以必须两只。
+
+CELL_RANGE_N = {"20N": 20.0, "100N": 100.0}
+# 驱动的力限要落在「扣得上」和「压得坏」之间，而且两头都要留余量。
+MARGIN = 1.5
+
+
+def press_curve(rows, baseline_s=2.0):
+    """压盖曲线：扣合那一下是力先升后突降（卡扣过位），压坏是升到顶不再回落。
+
+    判法和穿刺是同一个：看突降，不看峰值。区别在于扣合的突降之后力会回到一个
+    低位平台（卡扣已经过位，盖子贴合），而压坏之后力不回落。
+    """
+    if len(rows) < 20:
+        return {"ok": False, "why": "too-few-points"}
+    base = [f for t, z, f in rows if t <= baseline_s]
+    if not base:
+        return {"ok": False, "why": "no-baseline-segment"}
+    noise = spread(base)
+    if noise <= 0:
+        return {"ok": False, "why": "flat-channel"}
+    forces = [f for t, z, f in rows]
+    top = max(forces)
+    at = forces.index(top)
+    after = forces[at + 1:]
+    if not after:
+        return {"ok": False, "why": "no-release-segment"}
+    low = min(after)
+    drop = top - low
+    if drop <= DROP_SIGMA * noise:
+        # 力升到顶就不回落：盖子是被压住的，不是扣上的。这既可能是压坏，
+        # 也可能是卡扣根本没过位——这两件事靠这一条曲线分不开，要看间隙。
+        return {"ok": True, "latched": False, "peak_n": top, "drop_n": drop,
+                "drop_sigma": drop / noise, "noise_n": noise}
+    return {"ok": True, "latched": True, "peak_n": top, "drop_n": drop,
+            "drop_sigma": drop / noise, "noise_n": noise,
+            "seated_n": sum(after[-10:]) / len(after[-10:])}
+
+
+def hinge_angle(rows):
+    """翻盖过死点角度：松手之后稳下来的那个角度。量角度即可，不需要力传感。"""
+    angles = [a for t, a in rows]
+    if len(angles) < 5:
+        return {"ok": False, "why": "too-few-points"}
+    settled = angles[-5:]
+    if spread(settled) > 2.0:
+        return {"ok": False, "why": "not-settled"}
+    return {"ok": True, "over_centre_deg": sum(settled) / len(settled)}
+
+
+def press_verdicts(detent_peaks, crush_peaks):
+    """压盖这一组的判据性结论。驱动的力限就靠这两个数定。"""
+    if not detent_peaks or not crush_peaks:
+        return {"ready": False, "why": "need-both-detent-and-crush"}
+    detent_hi = quantile(detent_peaks, 0.95)
+    crush_lo = quantile(crush_peaks, 0.05)
+    ratio = crush_lo / detent_hi if detent_hi else 0.0
+    # 力限要高过扣得上的力、低过压得坏的力，两头各留 1.5 倍。
+    limit_lo = detent_hi * MARGIN
+    limit_hi = crush_lo / MARGIN
+    return {
+        "ready": True,
+        "detent_p95_n": round(detent_hi, 2),
+        "crush_p05_n": round(crush_lo, 2),
+        "margin_ratio": round(ratio, 2),
+        "has_margin": limit_lo <= limit_hi,
+        "drive_limit_window_n": [round(limit_lo, 2), round(limit_hi, 2)] if limit_lo <= limit_hi else None,
+        "note": (f"驱动力限要落在 {limit_lo:.1f}-{limit_hi:.1f} N"
+                 if limit_lo <= limit_hi else
+                 f"扣得上的力 {detent_hi:.1f} N 与压得坏的力 {crush_lo:.1f} N 之间放不下两头各 "
+                 f"{MARGIN} 倍的余量：这个动作本身没有余量，要改卡扣或改盖子，"
+                 f"不是调力限能解决的"),
+    }
+
+
 def retrain_scope():
     """读到这些键的只有穿刺一个装置，所以重训是有界的。"""
     try:
         from experiments.cerebellum.v1.library_params import READS
     except Exception:
         return {"note": "取不到 READS，按报告里的结论：技能级只重跑 pierce，整单整批重跑"}
-    keys = {"septum.puncture_force_n", "septum.withdraw_drag_n", "needle.axial_force_limit_n"}
+    keys = {"septum.puncture_force_n", "septum.withdraw_drag_n", "needle.axial_force_limit_n",
+            "press.detent_n", "press.crush_n", "lid.over_centre_deg"}
     groups = sorted(g for g, ks in READS.items() if keys & set(ks))
     return {"skills_to_retrain": groups,
             "note": "整单验证要整批重跑，因为一张单要穿 7 个孔，完成率是整单层面的量"}
