@@ -279,3 +279,32 @@ def test_an_over_budget_aim_chain_refuses_instead_of_bending_the_needle():
     assert row.get("false-release", 0) == 0, row
     assert row.get("damage", 0) == 0, row
     assert row.get("refused", 0) > 0, row
+
+
+def test_completion_is_explained_by_a_per_well_and_a_per_order_rate():
+    """完成率要能由每孔拒判和整单拒判两个数算出来，孔数变了也对得上。
+
+    对不上就说明孔与孔之间有耦合，那比完成率本身更该查。
+    """
+    from experiments.cerebellum.v1.scale import sweep
+
+    rows = sweep(n=20, start=74_000_000)
+    for row in rows:
+        assert abs(row["completion"] - row["compound_model"]) <= 0.12, row
+    # 每孔拒判不该随孔数变（它是耗材的性质），整单拒判也不该。
+    pierce = [r for r in rows if r["seal"] == "pierce"]
+    spread = max(r["per_well_refusal"] for r in pierce) - min(r["per_well_refusal"] for r in pierce)
+    assert spread < 0.03, pierce
+
+
+def test_the_measured_value_swap_names_only_the_skills_that_read_the_key():
+    """换实测值之后的重跑范围，要按「谁读了这个键」算，不能波及不相干的技能。"""
+    from experiments.cerebellum.v1.swap_measured import plan
+
+    out = plan({"septum.puncture_force_n": {"range": [3.1, 7.4], "source": "measured"}})
+    assert out["skills_to_retrain"] == ["pierce"], out["skills_to_retrain"]
+    assert out["orders_to_rerun"] is True
+    assert "curve" in out["unaffected_skills"]
+    # 没有变化的键不该触发任何重跑。
+    same = plan({"septum.puncture_force_n": {"range": [2.0, 8.0], "source": "measured"}})
+    assert same["skills_to_retrain"] == [], same
