@@ -6,8 +6,8 @@
     "experiments/cerebellum/v1/params.json": "75791d43ede322bbe1a6ed269dcd0371e40bbd321da457dff2301e4dbd833abb",
     "experiments/cerebellum/v1/run.py": "c6c22c6dc75a1b625194ad0c86b9acefc4065d90de6423e4ad0426c24f8f42ac",
     "experiments/cerebellum/v1/order.py": "8ce35ebfcc119222d4915cf46d996dfe3ba76f7bccee903c01d3d363b6f98b67",
-    "experiments/cerebellum/v1/library_params.py": "619fc499e7aa2e376febcd5c9ab3d2fcce686dd7a24cd59c38764b112a8bbecd",
-    "library/parts/lab-v1-sim.json": "8e5a61f783820a8f7ed35a2c498724116ccdd08cdfc97e7d3d816afd1813ebc5"
+    "experiments/cerebellum/v1/library_params.py": "22a02120cf736b948d8ac1f43d1c4eabc06eede7b7bf5bbbb22e92e88a4a86b0",
+    "library/parts/lab-v1-sim.json": "1d56acdfd0a837413a5de32603b10b13a274fb2f094f77da31ad37251c148635"
   },
   "rests_on": {
     "pierce": {
@@ -52,7 +52,9 @@
       "seat.dither_force_n": "derived",
       "seat.dither_hz": "derived",
       "seat.repeatability_mm": "assumed",
-      "seat.capture_mm": "derived"
+      "seat.capture_mm": "derived",
+      "seat.cradle_mm": "derived",
+      "seat.place_mm": "derived"
     }
   },
   "library_gaps": {

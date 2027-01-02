@@ -19,9 +19,6 @@ DERIVED = {
     "pierce.stiffness_n_per_mm": ("由穿刺力与隔膜厚度相除得到的弹性近似", None),
     "seal.leak_kpa_per_s": ("合格件的渗漏速率无实测，按粗漏判据的六成以内取", None),
     "seat.eject_n": ("把载体推出的力幅，库里只说明了 1.0 N 这一档，按 1.0 N 取", 1.0),
-    "seat.cradle_mm": ("夹爪张到 68 mm 对 60 mm 抓取面，单边 4 mm；器件库那边在 place.py 里"
-                       "验到放偏 2.0 mm 松手后仍能归位，取 2.0 mm。库里还没有这个键", 2.0),
-    "seat.place_mm": ("放置偏差的散布，按候选龙门 0.5 mm 的重复定位取。库里还没有这个键", 0.5),
 
     "curve.*": ("荧光曲线的形状参数与器件无关，仍用本实验的假设", None),
 }
@@ -101,8 +98,9 @@ def params():
         "repeatability_mm": span(p, "seat.repeatability_mm"),
         "capture_mm": span(p, "seat.capture_mm"),
         # 放置偏差不再按重力捕获范围取：载体是夹爪放下的，兜得住的范围比捕获范围大一个量级。
-        "cradle_mm": [DERIVED["seat.cradle_mm"][1]] * 2,
-        "place_mm": [0.05, DERIVED["seat.place_mm"][1]],
+        # 两个键现在都在库里（器件库那边按 place.py 与龙门重复定位登记为 derived）。
+        "cradle_mm": span(p, "seat.cradle_mm"),
+        "place_mm": [0.05, span(p, "seat.place_mm")[1]],
     })
     out["thermal"].update({
         "heater_c_per_s": ramp,
@@ -132,7 +130,7 @@ READS = {
     "seal": ["septum.leak_gross_limit_kpa_per_s"],
     "curve": ["optics.cycle_noise_frac", "optics.cycle_noise_rfu_max"],
     "seat": ["seat.friction_steel", "seat.dither_force_n", "seat.dither_hz",
-             "seat.repeatability_mm", "seat.capture_mm"],
+             "seat.repeatability_mm", "seat.capture_mm", "seat.cradle_mm", "seat.place_mm"],
 }
 
 
