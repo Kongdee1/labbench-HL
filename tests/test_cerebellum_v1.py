@@ -243,3 +243,39 @@ def test_the_aim_budget_chain_adds_up_and_the_gantry_is_the_largest_term():
     assert max(chain, key=chain.get) == "gantry", chain
     # 仿真里的对中抽样上限就是这条链的合计，不是另外拍的一个数。
     assert abs(params()["pierce"]["aim_mm"][1] - total) < 1e-9
+
+
+def test_the_two_sealing_routes_share_every_skill_but_the_opening_step():
+    """两条密封路线的差别只该有开口那一步，其余技能必须是同一份。"""
+    from experiments.cerebellum.v1.variants import one
+
+    _, pierce_used, _ = one("gantry", "pierce", 70_000_000)
+    _, capopen_used, _ = one("gantry", "capopen", 70_000_000)
+    shared = set(pierce_used) & set(capopen_used)
+    assert "pierce" not in capopen_used
+    assert {"fetch", "lid", "press"} <= set(capopen_used)
+    # 穿刺路线的九个技能里，除了穿刺本身，其余八个都要出现在开盖路线里。
+    assert set(pierce_used) - shared == {"pierce"}, sorted(set(pierce_used) - shared)
+
+
+def test_the_machine_axis_carries_no_assumed_number():
+    """机械臂的跨台定位误差库里没有，所以不许在代码里替它假设一个数。"""
+    from experiments.cerebellum.v1.variants import MACHINES, headroom
+
+    assert MACHINES["arm"]["place_mm"] == MACHINES["gantry"]["place_mm"]
+    h = headroom()
+    # 能用的那个数是余量换算出来的机构上限，不是重复性。
+    assert 0.5 < h["machine_limit_mm"] < 0.6, h
+    assert h["headroom_mm"] > 0, h
+
+
+def test_an_over_budget_aim_chain_refuses_instead_of_bending_the_needle():
+    """对中预算超了，技能要拒判，不能硬扎——弯针是换件，不是重试。"""
+    from experiments.cerebellum.v1.variants import arm_sweep
+
+    rows = arm_sweep(rungs=(2.0,), n=120)
+    row = rows[0]
+    assert not row["fits"], row
+    assert row.get("false-release", 0) == 0, row
+    assert row.get("damage", 0) == 0, row
+    assert row.get("refused", 0) > 0, row

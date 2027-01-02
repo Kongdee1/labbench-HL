@@ -32,6 +32,31 @@ DERIVED = {
     "seat.eject_n": ("把载体推出的力幅，库里只说明了 1.0 N 这一档，按 1.0 N 取", 1.0),
 
     "curve.*": ("荧光曲线的形状参数与器件无关，仍用本实验的假设", None),
+
+    # 下面五个技能是这一轮新训练的（取管放回、撬盖、压盖、装具移位核对、换接触件）。
+    # 它们要的器件参数库里大多还没有，所以在这里写清依据并在 gaps() 里列出来待登记。
+    "fetch.tube_width_mm": ("爪子合拢后的开口，按 ep15 管径 10.8 mm 取（holder.bore_mm 11.0 减"
+                            "aim.tube_in_bore_mm 的两倍间隙反推）", None),
+    "fetch.slot_limit_mm": ("孔位偏移的允许上界。超过它夹爪就斜着夹，蹭伤管肩；"
+                            "按 holder.bore_mm 与管径的半径间隙 0.1 mm 的五倍取 0.5 mm，待登记", 0.5),
+    "fetch.neighbour_limit_mm": ("邻管被带起的允许上界。管在孔里插深 30 mm（holder.depth_mm），"
+                                 "抬起 0.5 mm 仍在孔内，超过就可能带出来，待登记", 0.5),
+    "fetch.side_limit_n": ("夹爪侧向力的上界，按 holder.retention_n 3.0 N 的三分之二取，待登记", 2.0),
+    "lid.force_limit_n": ("撬盖的力上限，沿用 needle.axial_force_limit_n 的 12 N（同一套驱动），"
+                          "铰链自身的承受力待实测", None),
+    "lid.over_centre_deg": ("翻盖过死点的角度。实物是 EP 管翻盖，按 70° 取，待实测", 70.0),
+    "lid.tube_rise_limit_mm": ("撬盖时管被一起提起的上界，与 fetch 的邻管上界同一依据", 0.5),
+    "press.detent_n": ("压回扣合所需的力，按 EP 管翻盖估 8-18 N，待实测", None),
+    "press.gap_limit_mm": ("扣合后允许的间隙上界。判的是较大一边，不是平均值；"
+                           "按蒸发与污染要求估 0.15 mm，待实测", 0.15),
+    "press.crush_n": ("压坏盖子的力，按扣合力上限的三倍估 60 N，待实测", 60.0),
+    "fixture.shift_limit_mm": ("装具移位的允许上界。它直接吃对中预算，所以取落座残差预算"
+                               "0.43 mm 的七成 0.3 mm，待登记", 0.3),
+    "tip.residue_limit_mg": ("换件后允许的残留上界。机械臂线用的是 0.003 mg 量级，"
+                             "这里按天平可读性 balance.cup_readability_mg 0.1 mg 的五分之一"
+                             "取 0.02 mg——低于它天平自己就读不出来，待和器件库对齐", 0.02),
+    "tip.check_mass_mg": ("核对天平用的已知砝码。固定偏置只有拿已知质量去比才看得出来；"
+                          "取 100 mg，与残留判据差三个量级，待登记", 100.0),
 }
 
 
@@ -102,6 +127,24 @@ def params():
     if cap:
         noise = [min(noise[0], cap[1]), min(noise[1], cap[1])]
     out["curve"]["noise"] = noise
+    # 新五个技能：库里有的就从库里读，没有的留在 params.json 并在 DERIVED 里写清依据。
+    bore = span(p, "holder.bore_mm")[1]
+    clear = span(p, "aim.tube_in_bore_mm")[1]
+    out["fetch"].update({
+        # 管径由孔径减两倍半径间隙反推，库里没有单列管径这一项。
+        "tube_width_mm": [bore - 2 * clear, bore - 2 * clear],
+        "side_limit_n": [2.0 / 3.0 * span(p, "holder.retention_n")[1]] * 2,
+    })
+    out["lid"]["force_limit_n"] = span(p, "needle.axial_force_limit_n")
+    # 装具移位直接吃对中预算，所以它的上界跟着落座残差预算走。
+    out["fixture"]["shift_limit_mm"] = [0.7 * span(p, "seat.accept_offset_mm")[1]] * 2
+    read_mg = span(p, "balance.cup_readability_mg")[1]
+    out["tip"].update({
+        # 残留判据取天平可读性的五分之一：再低天平自己就读不出来。
+        "residue_limit_mg": [read_mg / 5.0, read_mg / 5.0],
+        "weigh_noise_mg": [0.02 * span(p, "balance.cup_noise_mg")[1],
+                           0.04 * span(p, "balance.cup_noise_mg")[1]],
+    })
     out["seat"].update({
         "friction": [0.1, span(p, "seat.friction_steel")[1] + 0.05],
         "dither_force_n": span(p, "seat.dither_force_n"),
@@ -153,6 +196,11 @@ def params():
 
 # 每个装置读了库里的哪些参数。实测值落地后，只需重跑读到那个参数的装置。
 READS = {
+    "fetch": ["holder.bore_mm", "holder.depth_mm", "holder.retention_n", "aim.tube_in_bore_mm"],
+    "lid": ["needle.axial_force_limit_n"],
+    "press": [],
+    "fixture": ["seat.accept_offset_mm"],
+    "tip": ["balance.cup_readability_mg", "balance.cup_noise_mg"],
     "pierce": ["septum.thickness_mm", "septum.puncture_force_n", "vessel.well_depth_mm",
                "needle.axial_force_limit_n", "septum.withdraw_drag_n", "holder.retention_n",
                "needle.aim_tolerance_mm", "needle.bend_limit_n"],
@@ -186,6 +234,10 @@ def gaps():
         "needle vs septum": "已解决：针的轴向上限由 8 提到 12 N，隔膜另加了穿刺力 ≤6 N 的采购要求。"
                             "边界条件：若实测穿刺力超过 9 N，就不能再提上限，只能换粗针或换软膜。",
         "septum.leak_limit_ul_per_h": "蒸发量级的渗漏用压力衰减验不了，须另做 1 小时失重法，本轮未做。",
+        "新五个技能的器件参数": "取管放回、撬盖、压盖、装具移位核对、换接触件这五个技能要的"
+                                "12 个参数库里还没有（见 DERIVED 里标「待登记」「待实测」的项）。"
+                                "其中三项最该先登记：翻盖的过死点角度与扣合力（决定撬盖压盖能不能做），"
+                                "以及换件后的残留判据（现在按天平可读性的五分之一取，可能和化学线的口径不一致）。",
     }
 
 

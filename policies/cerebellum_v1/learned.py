@@ -19,6 +19,11 @@ CFG = {
     "seal": {"settle_cap_s": 60.0, "watch_s": 60.0, "limit": 0.04, "lost_kpa": 4.0},
     "seat": {"reject_mm": 8.0, "tries": 8, "stall": 0.97, "slack_share": 0.2, "more_reads": 150},
     "curve": {"rise": 7.0, "left": 3.0, "spread": 0.10, "floor_max": 0.03},
+    "fetch": {"reads": 15, "grip_margin_mm": 1.0, "lift_share": 0.6},
+    "lid": {"step_deg": 7.0, "tries": 20, "hold_s": 1.5, "reads": 9, "margin": 1.05, "min_step_deg": 0.4},
+    "press": {"reads": 9, "start_share": 0.6, "step_share": 0.25, "tries": 6},
+    "fixture": {"reads": 15, "slack_share": 0.25, "more_reads": 200},
+    "tip": {"reads": 25, "swaps": 2, "bias_share": 0.5},
 }
 
 
@@ -610,4 +615,251 @@ def seat(port, cfg=None):
     return FAILED, before, "will-not-settle"
 
 
-POLICIES = {f.__name__: f for f in (pierce, level, meter, mix, thermal, rinse, seal, curve, seat)}
+def fetch(port, cfg=None):
+    """从满架里取管再放回。目标管看上去正常不等于没出事：邻居要单独看一路。"""
+    c = cfg or CFG["fetch"]
+    spec = port.spec()
+
+    def read(n=None):
+        n = n or c["reads"]
+        rows = [port.sense() for _ in range(n)]
+        out = {}
+        for key in ("width_mm", "height_mm"):
+            vals = [r[key] for r in rows]
+            mean = sum(vals) / n
+            sd = math.sqrt(sum((v - mean) ** 2 for v in vals) / (n - 1))
+            out[key] = (mean, max(vals) - min(vals), 2 * sd / math.sqrt(n))
+        return out
+
+    before = read()
+    if before["width_mm"][1] < 1e-9:
+        return UNCERTAIN, None, "width-sensor-flat"
+    port.grip()
+    held = read()
+    # 夹住了没有：开口应当回到标称管径附近。判的是「偏差的上界够不够小」。
+    width, _, slack = held["width_mm"]
+    if abs(width - spec["width_mm"]) - slack > c["grip_margin_mm"]:
+        return FAILED, None, "not-gripped"
+
+    # 孔位偏了，爪子是斜着夹上去的，会蹭伤管肩。目标管的开口读数看不出这一条，
+    # 所以抬起来之前先把侧向力的上界卡住。
+    sides = [port.side()["side_n"] for _ in range(c["reads"])]
+    smid = sum(sides) / len(sides)
+    ssd = math.sqrt(sum((v - smid) ** 2 for v in sides) / (len(sides) - 1))
+    if ssd < 1e-12:
+        return UNCERTAIN, None, "side-sensor-flat"
+    if smid + 2 * ssd / math.sqrt(len(sides)) > spec["side_limit_n"]:
+        return FAILED, smid, "slot-shifted"
+
+    port.lift(spec["lift_mm"])
+    up = read()
+    # 管在爪子里滑：抬起来的高度对不上指令。
+    if up["height_mm"][0] + up["height_mm"][2] < c["lift_share"] * spec["lift_mm"]:
+        return FAILED, up["height_mm"][0], "slipped"
+
+    # 邻居这一路必须在放回之前读：放回之后邻居掉回去就看不出来了。
+    rises = [port.neighbours()["rise_mm"] for _ in range(c["reads"])]
+    mid = sum(rises) / len(rises)
+    sd = math.sqrt(sum((r - mid) ** 2 for r in rises) / (len(rises) - 1))
+    if sd < 1e-12:
+        return UNCERTAIN, None, "neighbour-sensor-flat"
+    if mid + 2 * sd / math.sqrt(len(rises)) > spec["neighbour_limit_mm"]:
+        return FAILED, mid, "neighbour-dragged"
+
+    port.lower(spec["lift_mm"])
+    port.release()
+    back = read()
+    if back["height_mm"][0] - back["height_mm"][2] > spec["slot_limit_mm"]:
+        return FAILED, back["height_mm"][0], "not-returned"
+    return DONE, back["height_mm"][0], ""
+
+
+def lid(port, cfg=None):
+    """撬开翻盖。过死点才算开：唯一直接的证据是松手等一会儿它不弹回来。"""
+    c = cfg or CFG["lid"]
+    spec = port.spec()
+
+    def angles(n=None):
+        n = n or c["reads"]
+        rows = [port.angle() for _ in range(n)]
+        out = {}
+        for key in ("open_deg", "tube_rise_mm"):
+            vals = [r[key] for r in rows]
+            mean = sum(vals) / n
+            sd = math.sqrt(sum((v - mean) ** 2 for v in vals) / (n - 1))
+            out[key] = (mean, max(vals) - min(vals), 2 * sd / math.sqrt(n))
+        return out
+
+    start = angles()
+    if start["open_deg"][1] < 1e-9:
+        return UNCERTAIN, None, "angle-sensor-flat"
+
+    # 铰链要多大力，不撬是看不出来的。所以小步撬，每一步之后看这一步内的力峰值。
+    # 关键是判「下一步会不会超」，不是「这一步超没超」：力是在一步当中涨上去的，
+    # 等读数超了盖子已经坏了。所以按已经量到的「每度要多少力」外推下一步，算上读数
+    # 自己的不确定度；眼看要超就把步子减半，减到迈不动了才判铰链太紧。
+    # 掰坏铰链是换件不是重试，宁可停在门口。
+    def peak_now():
+        reads = [port.peak_force()["peak_n"] for _ in range(5)]
+        mid = sum(reads) / len(reads)
+        sd = math.sqrt(sum((r - mid) ** 2 for r in reads) / (len(reads) - 1))
+        return mid, 2 * sd / math.sqrt(len(reads))
+
+    step = c["step_deg"]
+    peak, guard = peak_now()
+    per_deg = 0.0
+    moved = 0.0
+    for _ in range(c["tries"]):
+        while per_deg and peak + per_deg * step + guard > spec["force_limit_n"]:
+            step /= 2.0
+            if step < c["min_step_deg"]:
+                return FAILED, peak, "hinge-too-stiff"
+        port.pry(step)
+        moved += step
+        # 驱动顶到力限就停住了：这条比力读数直接，也不会误判。
+        if port.blocked_read()["blocked"]:
+            return FAILED, None, "hinge-too-stiff"
+        got, guard = peak_now()
+        if got > spec["force_limit_n"]:
+            return FAILED, got, "hinge-too-stiff"
+        # 每度要多少力：按量到的总涨幅除以撬过的总角度，比单步差分稳。
+        # 取读数的上界来算，不取均值：外推用的斜率偏低，下一步就会撞上上限。
+        per_deg = max(per_deg, (got + guard) / moved) if moved else per_deg
+        peak = max(peak, got)
+        now = angles()
+        # 管被一起提起来：盖子的角度完全正常，所以这一路要单独看。
+        rise, _, slack = now["tube_rise_mm"]
+        if rise - slack > spec["tube_rise_limit_mm"]:
+            return FAILED, rise, "tube-lifted"
+        if now["open_deg"][0] - now["open_deg"][2] >= c["margin"] * spec["over_centre_deg"]:
+            # 松手等一会儿。弹回去就是没过死点，不管读数多好看。
+            port.hold(c["hold_s"])
+            after = angles()
+            if after["open_deg"][0] - after["open_deg"][2] < spec["over_centre_deg"]:
+                return FAILED, after["open_deg"][0], "springs-back"
+            return DONE, after["open_deg"][0], ""
+    return FAILED, None, "will-not-open"
+
+
+def press(port, cfg=None):
+    """把翻盖压回去。判的是两边间隙里较大的那一边，不是平均值，也不是力曲线。"""
+    c = cfg or CFG["press"]
+    spec = port.spec()
+
+    def worst(n=None):
+        """两边分开读，取较大的一边，并把均值的不确定度算进去。"""
+        n = n or c["reads"]
+        rows = [port.gap() for _ in range(n)]
+        out = []
+        for key in ("near_mm", "far_mm"):
+            vals = [r[key] for r in rows]
+            mean = sum(vals) / n
+            sd = math.sqrt(sum((v - mean) ** 2 for v in vals) / (n - 1))
+            out.append((mean, max(vals) - min(vals), 2 * sd / math.sqrt(n)))
+        big = max(out, key=lambda t: t[0])
+        flat = all(t[1] < 1e-9 for t in out)
+        return big[0], big[2], flat
+
+    gap, slack, flat = worst()
+    if flat:
+        return UNCERTAIN, None, "gap-sensor-flat"
+
+    force = c["start_share"] * spec["force_limit_n"]
+    capped = False
+    for _ in range(c["tries"]):
+        # 压不上就停，不是加力加到压坏为止。盖子能承受的力是上限，不是预算，
+        # 所以最后一次按上限压，压到上限还扣不上就是扣不上。
+        if force > spec["force_limit_n"]:
+            if capped:
+                return FAILED, gap, "not-latched"
+            force, capped = spec["force_limit_n"], True
+        port.push(force)
+        gap, slack, flat = worst()
+        if flat:
+            return UNCERTAIN, None, "gap-sensor-flat"
+        # 放行判的是「较大一边的间隙上界够不够小」，压歪的那种平均值正常但这一边超标。
+        if gap + slack <= spec["gap_limit_mm"]:
+            return DONE, gap, ""
+        force += c["step_share"] * spec["force_limit_n"]
+    return FAILED, gap, "not-latched"
+
+
+def fixture(port, cfg=None):
+    """接触之前核对装具有没有移位。判的是基准标记偏差的上界。"""
+    c = cfg or CFG["fixture"]
+    spec = port.spec()
+    def look(n):
+        rows = [port.look() for _ in range(n)]
+        if not all(r["mark_seen"] for r in rows):
+            return None, 0.0, "mark-not-seen"
+        vals = [r["offset_mm"] for r in rows]
+        mean = sum(vals) / n
+        sd = math.sqrt(sum((v - mean) ** 2 for v in vals) / (n - 1))
+        if sd < 1e-12:
+            return None, 0.0, "camera-flat"
+        return mean, 2 * sd / math.sqrt(n), ""
+
+    mean, slack, why = look(c["reads"])
+    if why:
+        return UNCERTAIN, None, why
+    # 相机噪声大的时候，一个读数的上界撑不住判据，但多读几次可以：不确定度按次数的平方根缩小。
+    # 所以噪声大本身不该让它拒判，读不够次数才该。
+    if slack > c["slack_share"] * spec["shift_limit_mm"]:
+        mean, slack, why = look(c["more_reads"])
+        if why:
+            return UNCERTAIN, None, why
+    if mean + slack > spec["shift_limit_mm"]:
+        return FAILED, mean, "fixture-shifted"
+    return DONE, mean, ""
+
+
+def tip(port, cfg=None):
+    """查残留、换件、再查。换完必须有一路独立证据说新件装到位了。
+
+    机械臂线踩过的坑：天平有固定偏置时，残留读数永远偏低，查多少次都查不出来。
+    所以这里先问「这个读数本身可不可信」——皮重读不回来就不比残留。
+    """
+    c = cfg or CFG["tip"]
+    spec = port.spec()
+
+    def residue():
+        vals = [port.weigh()["mg"] for _ in range(c["reads"])]
+        mean = sum(vals) / len(vals)
+        sd = math.sqrt(sum((v - mean) ** 2 for v in vals) / (len(vals) - 1))
+        if sd < 1e-12:
+            return None, 0.0, "balance-flat"
+        return mean - spec["tare_mg"], 2 * sd / math.sqrt(len(vals)), ""
+
+    # 先问天平本身准不准，再问残留多少。固定偏置把残留读低的时候，残留读数本身
+    # 一点异常都看不出来（机械臂线 1,000 次一次没查出来），所以必须拿已知质量去比。
+    known = [port.check_weight()["mg"] for _ in range(c["reads"])]
+    kmid = sum(known) / len(known)
+    ksd = math.sqrt(sum((v - kmid) ** 2 for v in known) / (len(known) - 1))
+    if ksd < 1e-12:
+        return UNCERTAIN, None, "balance-flat"
+    bias = kmid - spec["check_mass_mg"]
+    kslack = 2 * ksd / math.sqrt(len(known))
+    # 偏置的上界要小于残留判据，否则「干净」这个结论本身站不住。
+    if abs(bias) - kslack > c["bias_share"] * spec["residue_limit_mg"]:
+        return UNCERTAIN, bias, "balance-biased"
+
+    first, slack, why = residue()
+    if why:
+        return UNCERTAIN, None, why
+    if first + slack <= spec["residue_limit_mg"]:
+        return DONE, first, ""
+
+    for _ in range(min(c["swaps"], spec["max_swaps"])):
+        port.swap()
+        if not port.seated()["seated"]:
+            return FAILED, None, "tip-not-seated"
+        now, slack, why = residue()
+        if why:
+            return UNCERTAIN, None, why
+        if now + slack <= spec["residue_limit_mg"]:
+            return DONE, now, ""
+    return FAILED, now, "still-dirty"
+
+
+POLICIES = {f.__name__: f for f in (pierce, level, meter, mix, thermal, rinse, seal, curve, seat,
+                                    fetch, lid, press, fixture, tip)}

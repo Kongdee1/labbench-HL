@@ -16,7 +16,9 @@ def test_demo_pipeline_gives_library_values_and_scope():
     lo, hi = values["septum.puncture_force_n"]["range"]
     assert 0 < lo < hi
     assert values["septum.puncture_force_n"]["source"] == "measured"
-    assert retrain_scope()["skills_to_retrain"] == ["pierce"]
+    # 撬盖借的是同一套驱动的力上限（needle.axial_force_limit_n），所以实测改了那个数，
+    # 要重跑的不只有穿刺。这是登记了撬盖技能之后才出现的连带范围。
+    assert retrain_scope()["skills_to_retrain"] == ["lid", "pierce"]
 
 
 def test_a_curve_without_a_breakthrough_is_reported_unusable():

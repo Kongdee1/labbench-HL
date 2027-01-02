@@ -94,4 +94,51 @@ def seat(port, cfg=None):
     return (DONE, 0.0, "") if port.sense()["down"] else (FAILED, None, "not-down")
 
 
-POLICIES = {f.__name__: f for f in (pierce, level, meter, mix, thermal, rinse, seal, curve, seat)}
+def fetch(port, cfg=None):
+    """按标称值取放：夹住、抬起、放回、松开。不看邻居，也不看侧向力。"""
+    spec = port.spec()
+    port.grip()
+    port.lift(spec["lift_mm"])
+    port.lower(spec["lift_mm"])
+    port.release()
+    return DONE, port.sense()["height_mm"], ""
+
+
+def lid(port, cfg=None):
+    """按标称角度撬开。不松手验证，所以弹回来也看不出。"""
+    spec = port.spec()
+    port.pry(spec["over_centre_deg"] + 10.0)
+    return DONE, port.angle()["open_deg"], ""
+
+
+def press(port, cfg=None):
+    """按标称扣合力压一下就算扣上了。不读间隙。"""
+    spec = port.spec()
+    port.push(0.9 * spec["force_limit_n"])
+    return DONE, 0.0, ""
+
+
+def fixture(port, cfg=None):
+    """看一眼标记，单次读数过线就算没移位。"""
+    spec = port.spec()
+    got = port.look()
+    if got["offset_mm"] > spec["shift_limit_mm"]:
+        return FAILED, got["offset_mm"], "fixture-shifted"
+    return DONE, got["offset_mm"], ""
+
+
+def tip(port, cfg=None):
+    """称一次，超标就换一次，再称一次。不核对天平本身准不准。"""
+    spec = port.spec()
+    first = port.weigh()["mg"] - spec["tare_mg"]
+    if first <= spec["residue_limit_mg"]:
+        return DONE, first, ""
+    port.swap()
+    now = port.weigh()["mg"] - spec["tare_mg"]
+    if now <= spec["residue_limit_mg"]:
+        return DONE, now, ""
+    return FAILED, now, "still-dirty"
+
+
+POLICIES = {f.__name__: f for f in (pierce, level, meter, mix, thermal, rinse, seal, curve, seat,
+                                    fetch, lid, press, fixture, tip)}

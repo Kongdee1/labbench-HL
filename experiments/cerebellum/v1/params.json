@@ -330,5 +330,159 @@
       0.3,
       0.3
     ]
+  },
+  "fetch": {
+    "tube_width_mm": [
+      10.8,
+      10.8
+    ],
+    "width_noise_mm": [
+      0.05,
+      0.1
+    ],
+    "height_noise_mm": [
+      0.05,
+      0.1
+    ],
+    "lift_mm": [
+      25.0,
+      25.0
+    ],
+    "pitch_slack_mm": [
+      0.3,
+      0.6
+    ],
+    "slot_offset_mm": [
+      0.0,
+      0.2
+    ],
+    "slot_limit_mm": [
+      0.5,
+      0.5
+    ],
+    "neighbour_limit_mm": [
+      0.5,
+      0.5
+    ],
+    "neighbour_noise_mm": [
+      0.05,
+      0.1
+    ],
+    "seat_tolerance_mm": [
+      0.3,
+      0.3
+    ],
+    "side_limit_n": [
+      2.0,
+      2.0
+    ],
+    "side_noise_n": [
+      0.05,
+      0.1
+    ]
+  },
+  "lid": {
+    "hinge_n": [
+      2.0,
+      6.0
+    ],
+    "force_limit_n": [
+      12.0,
+      12.0
+    ],
+    "force_noise_n": [
+      0.05,
+      0.15
+    ],
+    "over_centre_deg": [
+      70.0,
+      70.0
+    ],
+    "angle_noise_deg": [
+      0.3,
+      0.8
+    ],
+    "rise_noise_mm": [
+      0.05,
+      0.15
+    ],
+    "tube_rise_limit_mm": [
+      0.5,
+      0.5
+    ]
+  },
+  "press": {
+    "detent_n": [
+      8.0,
+      18.0
+    ],
+    "force_limit_n": [
+      40.0,
+      40.0
+    ],
+    "force_noise_n": [
+      0.1,
+      0.3
+    ],
+    "crush_n": [
+      60.0,
+      60.0
+    ],
+    "open_gap_mm": [
+      3.0,
+      3.0
+    ],
+    "latched_gap_mm": [
+      0.02,
+      0.05
+    ],
+    "gap_limit_mm": [
+      0.15,
+      0.15
+    ],
+    "gap_noise_mm": [
+      0.01,
+      0.02
+    ]
+  },
+  "fixture": {
+    "mark_noise_mm": [
+      0.02,
+      0.05
+    ],
+    "shift_limit_mm": [
+      0.3,
+      0.3
+    ],
+    "offset_mm": [
+      0.02,
+      0.05
+    ]
+  },
+  "tip": {
+    "residue_mg": [
+      0.002,
+      0.004
+    ],
+    "residue_limit_mg": [
+      0.02,
+      0.02
+    ],
+    "tare_mg": [
+      120.0,
+      120.0
+    ],
+    "weigh_noise_mg": [
+      0.002,
+      0.004
+    ],
+    "weigh_bias_mg": [
+      0.0,
+      0.0
+    ],
+    "check_mass_mg": [
+      100.0,
+      100.0
+    ]
   }
 }

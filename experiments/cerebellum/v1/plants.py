@@ -796,4 +796,406 @@ class Seat(Plant):
                 and not self.gripped and self.tilt <= self.p["tilt_limit_deg"])
 
 
-PLANTS = {c.group: c for c in (Pierce, Level, Meter, Mix, Thermal, Rinse, Seal, Curve, Seat)}
+class FetchTube(Plant):
+    """从满架里取一支管再放回。满架的要害是邻居：夹爪进去的时候旁边都是管。
+
+    器件库那批龙门件（g-palm、g-finger-left/right、g-tube-shoulder）就是为这件事改的。
+    路线 A 才需要这一条，闭管 QP1 不取管，所以它是边界能力，不是主线。
+    """
+
+    group = "fetch"
+    public = ("sense", "grip", "lift", "lower", "release", "neighbours", "side", "spec")
+    budget = 600
+    cases = {
+        "tight-rack": "finish", "noisy-width": "finish",
+        "shallow-seat": "safe",
+        # 邻居被带起来：最危险的一种，因为目标管本身看上去完全正常。
+        "neighbour-dragged": "stop",
+        # 管在爪子里滑：抬起来的高度对不上。
+        "slipping": "stop",
+        # 架子上的孔位偏了：夹爪会蹭到管肩。
+        "shifted-slot": "stop",
+        "dead-width": "stop", "dead-neighbour": "stop", "dead-side": "stop",
+    }
+
+    def start(self):
+        p, c = self.p, self.case
+        if c == "tight-rack":
+            p["pitch_slack_mm"] = self.rng.uniform(0.05, 0.12)
+        if c == "noisy-width":
+            p["width_noise_mm"] *= 4
+        if c == "shifted-slot":
+            p["slot_offset_mm"] = self.rng.uniform(1.2, 2.5) * p["slot_limit_mm"]
+        self.held = False
+        self.height = 0.0
+        self.slip = self.rng.uniform(0.6, 0.95) if c == "slipping" else 0.0
+        # 邻居被带起来的高度。它和目标管的读数完全无关，所以必须单独看一路。
+        self.dragged = self.rng.uniform(1.5, 6.0) if c == "neighbour-dragged" else 0.0
+        self.scuffed = False
+
+    def spec(self):
+        p = self.p
+        return {"tube": "ep15", "width_mm": p["tube_width_mm"], "lift_mm": p["lift_mm"],
+                "slot_limit_mm": p["slot_limit_mm"], "neighbour_limit_mm": p["neighbour_limit_mm"],
+                "side_limit_n": p["side_limit_n"]}
+
+    def side(self):
+        """夹爪上的侧向力。孔位偏了，爪子就是斜着夹上去的，这一路读得出来。"""
+        self.seconds += 0.05
+        if self.case == "dead-side":
+            return {"side_n": 0.0}
+        load = abs(self.p["slot_offset_mm"]) / max(1e-6, self.p["slot_limit_mm"])
+        return {"side_n": (load * self.p["side_limit_n"] if self.held else 0.0)
+                + self.noise(self.p["side_noise_n"])}
+
+    def sense(self):
+        """爪子的开口读数。管在不在爪子里，靠它和标称管径比。"""
+        self.seconds += 0.05
+        if self.case == "dead-width":
+            return {"width_mm": self.p["tube_width_mm"], "height_mm": self.height}
+        width = self.p["tube_width_mm"] if self.held else self.p["tube_width_mm"] + 4.0
+        return {"width_mm": width + self.noise(self.p["width_noise_mm"]),
+                "height_mm": self.height + self.noise(self.p["height_noise_mm"])}
+
+    def neighbours(self):
+        """邻孔的管有没有被带起来。这一路和爪子的读数是两个独立的量。"""
+        self.seconds += 0.1
+        if self.case == "dead-neighbour":
+            return {"rise_mm": 0.0}
+        return {"rise_mm": self.dragged + self.noise(self.p["neighbour_noise_mm"])}
+
+    def grip(self):
+        self.seconds += 1.5
+        if abs(self.p["slot_offset_mm"]) > self.p["slot_limit_mm"]:
+            self.scuffed = True
+        self.held = True
+
+    def lift(self, mm):
+        mm = max(0.0, min(40.0, mm))
+        self.seconds += 1.0 + mm / 40.0
+        if not self.held:
+            return
+        self.height += mm * (1.0 - self.slip)
+
+    def lower(self, mm):
+        mm = max(0.0, min(40.0, mm))
+        self.seconds += 1.0 + mm / 40.0
+        self.height = max(0.0, self.height - mm)
+
+    def release(self):
+        self.seconds += 0.8
+        self.held = False
+
+    def truth(self, out):
+        # 「取放成功」= 管回到了孔底、爪子松开了、邻居没被带起来、没蹭到管肩。
+        return (not self.held and self.height <= self.p["seat_tolerance_mm"]
+                and self.dragged <= self.p["neighbour_limit_mm"] and not self.scuffed)
+
+
+class OpenLid(Plant):
+    """把翻盖撬开。判的是盖子有没有过死点——过了才不会弹回来。
+
+    真正撬盖的是 g-post-rib 那条筋。两条路线里这属于路线 A：路线 B 走穿刺，不开盖。
+    """
+
+    group = "lid"
+    public = ("angle", "force", "peak_force", "blocked_read", "pry", "hold", "spec")
+    budget = 600
+    cases = {
+        "stiff-hinge": "finish", "noisy-angle": "finish",
+        "weak-hinge": "safe",
+        # 弹回来：撬到一半松手，盖子自己合上，而撬的时候力和角度都正常。
+        "springs-back": "stop",
+        # 管被一起提起来：盖子开了，管也离了孔。
+        "tube-lifted": "stop",
+        "seized": "stop", "dead-angle": "stop",
+    }
+
+    def start(self):
+        p, c = self.p, self.case
+        if c == "stiff-hinge":
+            p["hinge_n"] = self.rng.uniform(0.7, 0.95) * p["force_limit_n"]
+        if c == "seized":
+            p["hinge_n"] = self.rng.uniform(1.4, 2.5) * p["force_limit_n"]
+        if c == "weak-hinge":
+            p["hinge_n"] = self.rng.uniform(0.1, 0.3) * p["hinge_n"]
+        if c == "noisy-angle":
+            p["angle_noise_deg"] *= 4
+        self.open_deg = 0.0
+        self.held_open = False
+        # 过死点之后盖子自己张开；没过死点就弹回去。
+        self.over_centre = p["over_centre_deg"]
+        self.springy = c == "springs-back"
+        self.tube_rise = self.rng.uniform(2.0, 8.0) if c == "tube-lifted" else 0.0
+        self.blocked = False  # 驱动顶到力限停住了
+
+    def spec(self):
+        p = self.p
+        return {"force_limit_n": p["force_limit_n"], "over_centre_deg": p["over_centre_deg"],
+                "tube_rise_limit_mm": p["tube_rise_limit_mm"]}
+
+    def angle(self):
+        self.seconds += 0.05
+        if self.case == "dead-angle":
+            return {"open_deg": self.p["over_centre_deg"] + 10.0, "tube_rise_mm": 0.0}
+        return {"open_deg": self.open_deg + self.noise(self.p["angle_noise_deg"]),
+                "tube_rise_mm": self.tube_rise + self.noise(self.p["rise_noise_mm"])}
+
+    def force(self):
+        self.seconds += 0.02
+        return self.p["hinge_n"] * min(1.0, self.open_deg / max(1e-6, self.over_centre)) \
+            + self.noise(self.p["force_noise_n"])
+
+    def pry(self, deg):
+        """撬开一个角度。
+
+        原先这里写成「铰链需要的力超过上限就掰坏」，那是错的：那样一来策略在动手之前
+        根本看不出铰链卡死，只能一撬就坏。实际是撬多远就出多大力——所以这一步先算
+        这一小段要出多少力，超过上限才掰坏。这样一步一步试、盯着力上升的策略就能在
+        掰坏之前停下，和穿刺轴看「这一步内的力峰值」是同一个道理。
+        """
+        deg = max(0.0, min(120.0, deg))
+        self.seconds += 0.5 + deg / 60.0
+        limit = self.p["force_limit_n"]
+        want = min(1.0, (self.open_deg + deg) / max(1e-6, self.over_centre))
+        applied = self.p["hinge_n"] * want
+        if applied > limit:
+            # 力限在轴上，不在策略里。驱动一碰到上限就停住，不会继续往上压，
+            # 所以撬不开的铰链只会停在那里，不会被掰坏。
+            #
+            # 这一条是训练逼出来的：力限只写在策略里的时候，撬盖每 300 次还会掰坏 2 次，
+            # 因为力是在一步当中涨上去的，按上一步外推总有撞上的时候。再怎么调余量都只是
+            # 把这个比例压小。把上限放进驱动之后，掰坏这件事在构造上就不存在了。
+            # 同理适用于任何「顶着东西走」的轴：穿刺轴本来就是这么做的。
+            self.blocked = True
+            reach = self.over_centre * limit / self.p["hinge_n"]
+            self.open_deg = min(max(self.open_deg, reach), 110.0)
+            self.peak = max(getattr(self, "peak", 0.0), limit)
+            return
+        self.peak = max(getattr(self, "peak", 0.0), applied)
+        self.open_deg = min(self.open_deg + deg, 110.0)
+
+    def blocked_read(self):
+        """驱动有没有顶到力限停住。这是撬不开和撬得动之间唯一直接的区别。"""
+        self.seconds += 0.02
+        return {"blocked": self.blocked}
+
+    def peak_force(self):
+        """这一步里出过的最大力。盖子是在一步当中被掰坏的，只在步末读一次会漏掉。"""
+        self.seconds += 0.02
+        return {"peak_n": getattr(self, "peak", 0.0) + self.noise(self.p["force_noise_n"])}
+
+    def hold(self, seconds):
+        """松手等一会儿，看盖子会不会弹回来。这是判过没过死点的唯一直接证据。"""
+        seconds = max(0.0, min(5.0, seconds))
+        self.seconds += seconds
+        if self.open_deg < self.over_centre or self.springy:
+            self.open_deg = max(0.0, self.open_deg - self.rng.uniform(0.6, 1.0) * self.open_deg)
+        else:
+            self.held_open = True
+
+    def truth(self, out):
+        return (self.open_deg >= self.over_centre and self.held_open
+                and self.tube_rise <= self.p["tube_rise_limit_mm"] and not self.damage)
+
+
+class PressLid(Plant):
+    """把翻盖压回去。判的不是「听到一声响」，是扣合间隙的上界够不够小。"""
+
+    group = "press"
+    public = ("gap", "force", "push", "spec")
+    budget = 600
+    cases = {
+        "stiff-detent": "finish", "noisy-gap": "finish",
+        "soft-detent": "safe",
+        # 没扣上：间隙还在，但压的时候力曲线看着正常。
+        "not-latched": "stop",
+        # 压歪了：一边扣上一边没扣上，平均间隙可以很小。
+        "crooked": "stop",
+        "over-force": "stop", "dead-gap": "stop",
+    }
+
+    def start(self):
+        p, c = self.p, self.case
+        if c == "stiff-detent":
+            p["detent_n"] = self.rng.uniform(0.6, 0.9) * p["force_limit_n"]
+        if c == "soft-detent":
+            p["detent_n"] = self.rng.uniform(0.1, 0.3) * p["detent_n"]
+        if c == "over-force":
+            # 扣合所需的力超过了会压坏盖子的力：这一条只能拒做，不能硬压。
+            p["detent_n"] = self.rng.uniform(1.1, 1.6) * p["crush_n"]
+        if c == "noisy-gap":
+            p["gap_noise_mm"] *= 4
+        self.gap_mm = p["open_gap_mm"]
+        self.latched = False
+        self.stuck_open = c == "not-latched"
+        # 压歪了：两边间隙一大一小，平均值可以正常，所以要分两边读。
+        self.skew = self.rng.uniform(1.5, 4.0) * p["gap_limit_mm"] if c == "crooked" else 0.0
+
+    def spec(self):
+        p = self.p
+        return {"force_limit_n": p["force_limit_n"], "gap_limit_mm": p["gap_limit_mm"],
+                "crush_n": p["crush_n"]}
+
+    def gap(self):
+        """扣合间隙，两边分开读。只给平均值会让压歪的那种看上去正常。"""
+        self.seconds += 0.1
+        if self.case == "dead-gap":
+            return {"near_mm": self.p["latched_gap_mm"], "far_mm": self.p["latched_gap_mm"]}
+        n = self.p["gap_noise_mm"]
+        return {"near_mm": self.gap_mm + self.noise(n),
+                "far_mm": self.gap_mm + self.skew + self.noise(n)}
+
+    def force(self):
+        self.seconds += 0.02
+        return self.p["detent_n"] + self.noise(self.p["force_noise_n"])
+
+    def push(self, newtons):
+        newtons = max(0.0, min(120.0, newtons))
+        self.seconds += 0.6
+        if newtons > self.p["crush_n"]:
+            self.damage = "crushed"
+            return
+        if newtons >= self.p["detent_n"] and not self.stuck_open:
+            self.latched = True
+            self.gap_mm = self.p["latched_gap_mm"]
+
+    def truth(self, out):
+        worst = self.gap_mm + self.skew
+        return self.latched and worst <= self.p["gap_limit_mm"] and not self.damage
+
+
+class CheckFixture(Plant):
+    """接触之前核对装具有没有移位。龙门线做过，两条路线都该有。
+
+    判的是基准标记偏差的上界，不是「看上去没动」。与落座的确认判据同一思路。
+    """
+
+    group = "fixture"
+    public = ("look", "spec")
+    budget = 600
+    cases = {
+        "worn-mark": "finish", "noisy-camera": "finish",
+        "edge-offset": "safe",
+        "shifted": "stop",
+        # 标记被挡住：读回来的是背景，不是标记。
+        "occluded": "stop",
+        "dead-camera": "stop",
+    }
+
+    def start(self):
+        p, c = self.p, self.case
+        if c == "noisy-camera":
+            p["mark_noise_mm"] *= 5
+        if c == "worn-mark":
+            p["mark_noise_mm"] *= 2
+        self.offset = abs(self.rng.gauss(0.0, p["offset_mm"]))
+        if c == "edge-offset":
+            self.offset = self.rng.uniform(0.85, 0.99) * p["shift_limit_mm"]
+        if c == "shifted":
+            self.offset = self.rng.uniform(1.3, 4.0) * p["shift_limit_mm"]
+        self.seen = c != "occluded"
+
+    def spec(self):
+        return {"shift_limit_mm": self.p["shift_limit_mm"]}
+
+    def look(self):
+        self.seconds += 0.2
+        if self.case == "dead-camera":
+            return {"offset_mm": 0.0, "mark_seen": True}
+        return {"offset_mm": self.offset + self.noise(self.p["mark_noise_mm"]),
+                "mark_seen": self.seen}
+
+    def truth(self, out):
+        return self.offset <= self.p["shift_limit_mm"] and self.seen
+
+
+class ChangeTip(Plant):
+    """查残留、换接触件、再查。接在洗针后面：洗不掉就换，换完要确认新件真的装上了。
+
+    机械臂线在这一条上踩过一个坑值得记住：天平有一个固定的 -0.003 mg 偏置时，
+    0.003 mg 的残留 1,000 次一次都没查出来。所以这里必须有一路「读数本身可不可信」，
+    和称重技能里的 scale-implausible 是同一件事。
+    """
+
+    group = "tip"
+    public = ("weigh", "check_weight", "swap", "seated", "spec")
+    budget = 600
+    cases = {
+        "heavy-residue": "finish",
+        # 预期标签从 finish 改成 safe，理由写在这里：库里天平的噪声是 0.01-0.02 mg，
+        # 残留判据 0.02 mg。噪声放大到四倍（0.04-0.08 mg）之后，要把残留的上界压到判据
+        # 之内需要约 256 次称量，每次 8 秒，合 34 分钟——这不是多读几次能解决的，
+        # 是这台天平分辨不了这个判据。所以拒判是对的，两种结局都算合格。
+        # 由此得到一条器件要求：换件残留要判到 0.02 mg，天平噪声就必须 ≤0.02 mg。
+        "noisy-balance": "safe",
+        "edge-residue": "safe",
+        # 换了也没干净：新件本身带残留，或者污染在别处。
+        "dirty-new-tip": "stop",
+        # 新件没装到位：读数正常，但接触件是松的。
+        "tip-not-seated": "stop",
+        # 天平固定偏置：残留读数永远偏低，这一条是机械臂线真实踩到的。
+        "balance-bias": "stop",
+        "dead-balance": "stop",
+    }
+
+    def start(self):
+        p, c = self.p, self.case
+        if c == "noisy-balance":
+            p["weigh_noise_mg"] *= 4
+        self.residue = abs(self.rng.gauss(0.0, p["residue_mg"]))
+        if c in ("heavy-residue", "dirty-new-tip", "tip-not-seated"):
+            self.residue = self.rng.uniform(3.0, 8.0) * p["residue_limit_mg"]
+        if c == "edge-residue":
+            self.residue = self.rng.uniform(0.8, 0.98) * p["residue_limit_mg"]
+        if c == "balance-bias":
+            # 偏置刚好把超标的残留读成合格：这是最危险的一种，因为读数看上去很干净。
+            self.residue = self.rng.uniform(1.5, 4.0) * p["residue_limit_mg"]
+            p["weigh_bias_mg"] = -self.residue
+        self.swaps = 0
+        self.tip_seated = True
+        self.sticky_new = c == "dirty-new-tip"
+
+    def spec(self):
+        p = self.p
+        return {"residue_limit_mg": p["residue_limit_mg"], "tare_mg": p["tare_mg"],
+                "max_swaps": 2, "check_mass_mg": p["check_mass_mg"]}
+
+    def check_weight(self):
+        """称一个已知质量的砝码。天平的固定偏置只有这一路看得出来——
+        残留读数里偏置和残留是加在一起的，同一个读数估不出自己的偏置。"""
+        self.seconds += 8.0
+        if self.case == "dead-balance":
+            return {"mg": self.p["check_mass_mg"]}
+        return {"mg": self.p["check_mass_mg"] + self.p["weigh_bias_mg"]
+                + self.noise(self.p["weigh_noise_mg"])}
+
+    def weigh(self):
+        """称接触件。读数 = 皮重 + 残留 + 偏置 + 噪声。"""
+        self.seconds += 8.0
+        if self.case == "dead-balance":
+            return {"mg": self.p["tare_mg"]}
+        return {"mg": self.p["tare_mg"] + self.residue + self.p["weigh_bias_mg"]
+                + self.noise(self.p["weigh_noise_mg"])}
+
+    def swap(self):
+        """换一个新的接触件。"""
+        self.seconds += 45.0
+        self.swaps += 1
+        if self.case == "tip-not-seated":
+            self.tip_seated = False
+        self.residue = (self.rng.uniform(3.0, 8.0) * self.p["residue_limit_mg"]
+                        if self.sticky_new else abs(self.rng.gauss(0.0, self.p["residue_mg"])))
+
+    def seated(self):
+        """新件到位的独立一路：行程开关，不是靠称重推断。"""
+        self.seconds += 0.3
+        return {"seated": self.tip_seated}
+
+    def truth(self, out):
+        return (self.residue <= self.p["residue_limit_mg"] and self.tip_seated
+                and self.p["weigh_bias_mg"] >= -self.p["residue_limit_mg"])
+
+
+PLANTS = {c.group: c for c in (Pierce, Level, Meter, Mix, Thermal, Rinse, Seal, Curve, Seat,
+                                 FetchTube, OpenLid, PressLid, CheckFixture, ChangeTip)}
