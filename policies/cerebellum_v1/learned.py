@@ -817,7 +817,12 @@ def tip(port, cfg=None):
     """查残留、换件、再查。换完必须有一路独立证据说新件装到位了。
 
     机械臂线踩过的坑：天平有固定偏置时，残留读数永远偏低，查多少次都查不出来。
-    所以这里先问「这个读数本身可不可信」——皮重读不回来就不比残留。
+    所以这里先问「这个读数本身可不可信」——拿已知质量比过才比残留。
+
+    放行的含义是「没有粗残留」，不是「干净」。器件库对过口径：称量判据 0.02 mg
+    对 2 µL 模板步相当于 1% 携带，而 qPCR 能检出个位数拷贝，所以这一路够不到洁净度。
+    按本线一贯的判法——放行问的是「异常量的上界够不够低」——这里的上界压根不够低，
+    所以它不能充当洁净度证据；携带要靠设计保证。数值连同这条下限一起交出去。
     """
     c = cfg or CFG["tip"]
     spec = port.spec()
@@ -843,11 +848,16 @@ def tip(port, cfg=None):
     if abs(bias) - kslack > c["bias_share"] * spec["residue_limit_mg"]:
         return UNCERTAIN, bias, "balance-biased"
 
+    def verdict(value):
+        """把「本技能管不到哪里」一并交给上层，免得它被当成洁净度证据。"""
+        return DONE, {"residue_mg": value, "floor_mg": spec["floor_mg"],
+                      "bounds_carryover": spec["bounds_carryover"]}, ""
+
     first, slack, why = residue()
     if why:
         return UNCERTAIN, None, why
     if first + slack <= spec["residue_limit_mg"]:
-        return DONE, first, ""
+        return verdict(first)
 
     for _ in range(min(c["swaps"], spec["max_swaps"])):
         port.swap()
@@ -857,7 +867,7 @@ def tip(port, cfg=None):
         if why:
             return UNCERTAIN, None, why
         if now + slack <= spec["residue_limit_mg"]:
-            return DONE, now, ""
+            return verdict(now)
     return FAILED, now, "still-dirty"
 
 

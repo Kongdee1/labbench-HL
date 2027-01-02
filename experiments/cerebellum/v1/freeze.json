@@ -1,31 +1,42 @@
 {
   "files": {
-    "policies/cerebellum_v1/learned.py": "ede7698f3efbcb83052fa8272aa556e3221d865fd0978586861de08937aebacf",
+    "policies/cerebellum_v1/learned.py": "587ab429180fbe43634ea73d79b09366211db4c3a0d3870b181e29624689fcb1",
     "policies/cerebellum_v1/fixed.py": "5575e434ab9a5260f7b89a32e389e0657701fb86a3245a538ede7ea091d33f20",
-    "experiments/cerebellum/v1/plants.py": "3d01ce9e588ecd8a573ba75abb5fd02dada587acc457fde87844d3466cc5a52b",
+    "experiments/cerebellum/v1/plants.py": "788b075269bca102338f6f0dc5798cc62865a0cfacba458e3a735143330d97bd",
     "experiments/cerebellum/v1/params.json": "fce95f930b8347355d8c282b3bbe38f988ffb30d1887525cf12032a4e41f01df",
     "experiments/cerebellum/v1/run.py": "c6c22c6dc75a1b625194ad0c86b9acefc4065d90de6423e4ad0426c24f8f42ac",
     "experiments/cerebellum/v1/order.py": "8ce35ebfcc119222d4915cf46d996dfe3ba76f7bccee903c01d3d363b6f98b67",
-    "experiments/cerebellum/v1/library_params.py": "9e7a750f0dd0b11123ac0d0949c3f3d28c320847f874588adb88b8a5e08636c6",
-    "library/parts/lab-v1-sim.json": "1112216d2e5ea083da32627da244fc2fa7145cbcb13810c1c07dc0c8ad03a2f1"
+    "experiments/cerebellum/v1/library_params.py": "c6b925854e91ccf4e1b6144f1d72f947ad84f8b25ef61f630106043fa7490aed",
+    "library/parts/lab-v1-sim.json": "223d4208f4052a93ba6814566eb9e71a81c072dec55c6502168bbec54e2b311c"
   },
   "rests_on": {
     "fetch": {
       "holder.bore_mm": "derived",
       "holder.depth_mm": "assumed",
       "holder.retention_n": "derived",
-      "aim.tube_in_bore_mm": "derived"
+      "aim.tube_in_bore_mm": "derived",
+      "fetch.slot_limit_mm": "derived",
+      "fetch.neighbour_limit_mm": "derived",
+      "fetch.side_limit_n": "derived"
     },
     "lid": {
-      "needle.axial_force_limit_n": "derived"
+      "needle.axial_force_limit_n": "derived",
+      "lid.over_centre_deg": "assumed",
+      "lid.tube_rise_limit_mm": "derived"
     },
-    "press": {},
+    "press": {
+      "press.detent_n": "assumed",
+      "press.gap_limit_mm": "assumed",
+      "press.crush_n": "assumed"
+    },
     "fixture": {
-      "seat.accept_offset_mm": "derived"
+      "fixture.shift_limit_mm": "derived"
     },
     "tip": {
-      "balance.cup_readability_mg": "datasheet",
-      "balance.cup_noise_mg": "assumed"
+      "tip.residue_limit_mg": "derived",
+      "tip.check_mass_mg": "derived",
+      "balance.cup_noise_mg": "assumed",
+      "balance.noise_max_for_residue_mg": "derived"
     },
     "pierce": {
       "septum.thickness_mm": "assumed",

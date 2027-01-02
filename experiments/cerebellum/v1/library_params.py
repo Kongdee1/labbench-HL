@@ -136,12 +136,28 @@ def params():
         "side_limit_n": [2.0 / 3.0 * span(p, "holder.retention_n")[1]] * 2,
     })
     out["lid"]["force_limit_n"] = span(p, "needle.axial_force_limit_n")
-    # 装具移位直接吃对中预算，所以它的上界跟着落座残差预算走。
-    out["fixture"]["shift_limit_mm"] = [0.7 * span(p, "seat.accept_offset_mm")[1]] * 2
-    read_mg = span(p, "balance.cup_readability_mg")[1]
+    # 下面这些键器件库已经登记（提交 091d53a），从库里读，不再用本地假设。
+    out["fetch"].update({
+        "slot_limit_mm": [span(p, "fetch.slot_limit_mm")[1]] * 2,
+        "neighbour_limit_mm": [span(p, "fetch.neighbour_limit_mm")[1]] * 2,
+    })
+    out["fetch"]["side_limit_n"] = [span(p, "fetch.side_limit_n")[1]] * 2
+    out["lid"].update({
+        "over_centre_deg": [span(p, "lid.over_centre_deg")[1]] * 2,
+        "tube_rise_limit_mm": [span(p, "lid.tube_rise_limit_mm")[1]] * 2,
+    })
+    out["press"].update({
+        "detent_n": span(p, "press.detent_n"),
+        "gap_limit_mm": [span(p, "press.gap_limit_mm")[1]] * 2,
+        "crush_n": [span(p, "press.crush_n")[1]] * 2,
+    })
+    out["fixture"]["shift_limit_mm"] = [span(p, "fixture.shift_limit_mm")[1]] * 2
     out["tip"].update({
-        # 残留判据取天平可读性的五分之一：再低天平自己就读不出来。
-        "residue_limit_mg": [read_mg / 5.0, read_mg / 5.0],
+        # 称量判据，不是洁净度要求。器件库那条线对过口径：0.02 mg 水约 0.02 µL，
+        # 对 2 µL 的模板步就是 1% 携带，而 qPCR 能检出个位数拷贝——真正的洁净度要求
+        # 远在任何这几台天平的分辨能力之下。所以这一路只抓粗残留，携带靠设计保证。
+        "residue_limit_mg": [span(p, "tip.residue_limit_mg")[1]] * 2,
+        "check_mass_mg": [span(p, "tip.check_mass_mg")[1]] * 2,
         "weigh_noise_mg": [0.02 * span(p, "balance.cup_noise_mg")[1],
                            0.04 * span(p, "balance.cup_noise_mg")[1]],
     })
@@ -196,11 +212,13 @@ def params():
 
 # 每个装置读了库里的哪些参数。实测值落地后，只需重跑读到那个参数的装置。
 READS = {
-    "fetch": ["holder.bore_mm", "holder.depth_mm", "holder.retention_n", "aim.tube_in_bore_mm"],
-    "lid": ["needle.axial_force_limit_n"],
-    "press": [],
-    "fixture": ["seat.accept_offset_mm"],
-    "tip": ["balance.cup_readability_mg", "balance.cup_noise_mg"],
+    "fetch": ["holder.bore_mm", "holder.depth_mm", "holder.retention_n", "aim.tube_in_bore_mm",
+              "fetch.slot_limit_mm", "fetch.neighbour_limit_mm", "fetch.side_limit_n"],
+    "lid": ["needle.axial_force_limit_n", "lid.over_centre_deg", "lid.tube_rise_limit_mm"],
+    "press": ["press.detent_n", "press.gap_limit_mm", "press.crush_n"],
+    "fixture": ["fixture.shift_limit_mm"],
+    "tip": ["tip.residue_limit_mg", "tip.check_mass_mg", "balance.cup_noise_mg",
+            "balance.noise_max_for_residue_mg"],
     "pierce": ["septum.thickness_mm", "septum.puncture_force_n", "vessel.well_depth_mm",
                "needle.axial_force_limit_n", "septum.withdraw_drag_n", "holder.retention_n",
                "needle.aim_tolerance_mm", "needle.bend_limit_n"],

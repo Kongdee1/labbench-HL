@@ -308,3 +308,26 @@ def test_the_measured_value_swap_names_only_the_skills_that_read_the_key():
     # 没有变化的键不该触发任何重跑。
     same = plan({"septum.puncture_force_n": {"range": [2.0, 8.0], "source": "measured"}})
     assert same["skills_to_retrain"] == [], same
+
+
+def test_the_tip_skill_does_not_claim_a_cleanliness_it_cannot_bound():
+    """换件技能放行的含义是「没有粗残留」，不是「干净」。
+
+    器件库那条线对过口径：称量判据 0.02 mg 对 2 µL 模板步相当于 1% 携带，而 qPCR 能
+    检出个位数拷贝。所以这一路够不到洁净度，它必须把这件事显式交出去，不能让上层
+    把「称出来干净」当成「没有携带」。
+    """
+    from experiments.cerebellum.v1.library_params import params
+    from experiments.cerebellum.v1.plants import PLANTS, Port
+    from policies.cerebellum_v1 import learned
+
+    table = params()
+    plant = PLANTS["tip"](1, "normal", table)
+    status, value, _ = learned.POLICIES["tip"](Port(plant))
+    assert status == "done"
+    assert value["bounds_carryover"] is False, value
+    assert value["floor_mg"] == table["tip"]["residue_limit_mg"][0], value
+    # 这条下限换成体积（水 1 mg 约 1 µL），对 2 µL 的模板步就是 1% 的携带——
+    # 而 qPCR 能检出个位数拷贝，所以这一路够不到洁净度，差着三个量级。
+    carryover_share = value["floor_mg"] / 2.0
+    assert carryover_share >= 0.01, carryover_share

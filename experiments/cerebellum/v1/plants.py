@@ -1116,6 +1116,12 @@ class ChangeTip(Plant):
     机械臂线在这一条上踩过一个坑值得记住：天平有一个固定的 -0.003 mg 偏置时，
     0.003 mg 的残留 1,000 次一次都没查出来。所以这里必须有一路「读数本身可不可信」，
     和称重技能里的 scale-implausible 是同一件事。
+
+    **这个技能只抓粗残留，不保证洁净。** 器件库那条线对过口径：0.02 mg 水约 0.02 µL，
+    对 2 µL 的模板步就是 1% 的携带，而 qPCR 能检出个位数拷贝——真正的洁净度要求
+    比这台天平的分辨能力低三个量级。所以「称出来干净」不等于「没有携带」，
+    携带只能靠设计保证（一次性件，或每个样品一根针），称量拦的是看得见的那一档。
+    truth() 据此只判粗残留，spec() 里把这条下限显式交出去，免得上层当成洁净度证据。
     """
 
     group = "tip"
@@ -1159,7 +1165,11 @@ class ChangeTip(Plant):
     def spec(self):
         p = self.p
         return {"residue_limit_mg": p["residue_limit_mg"], "tare_mg": p["tare_mg"],
-                "max_swaps": 2, "check_mass_mg": p["check_mass_mg"]}
+                "max_swaps": 2, "check_mass_mg": p["check_mass_mg"],
+                # 这一路能判到的最小残留，就是称量判据本身。它远高于 qPCR 要的洁净度，
+                # 所以这个数是交给上层看的「本技能管不到哪里」，不是洁净度指标。
+                "bounds_carryover": False,
+                "floor_mg": p["residue_limit_mg"]}
 
     def check_weight(self):
         """称一个已知质量的砝码。天平的固定偏置只有这一路看得出来——
@@ -1193,6 +1203,7 @@ class ChangeTip(Plant):
         return {"seated": self.tip_seated}
 
     def truth(self, out):
+        # 只判粗残留：判据以下的携带这一路本来就看不见，所以也不拿它算分。
         return (self.residue <= self.p["residue_limit_mg"] and self.tip_seated
                 and self.p["weigh_bias_mg"] >= -self.p["residue_limit_mg"])
 
