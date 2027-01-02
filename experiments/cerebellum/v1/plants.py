@@ -629,18 +629,26 @@ class Curve(Plant):
 
 
 class Seat(Plant):
-    """载体落在运动学座上。重力不一定把它拉到底，要靠横向抖动解开静摩擦。
+    """载体被夹爪放到运动学座上。关键是顺序：先到位，再松爪，要抖也只能在松爪之后。
 
-    器件库那边用 MuJoCo 扫出来的结论：μ=0.15 时回正力和摩擦阻力同量级，载体会停在
-    离位 0.1–0.3 mm 处，看上去已经落座。抖动力幅小了回正不够，大了会把载体推出。
+    器件库那边把落座接到龙门和夹爪上之后（experiments/parts/v1/place.py）结论变了：
+    夹爪张到 68 mm，对 60 mm 的抓取面单边还剩 4 mm，载体在松爪前一直被兜着，所以放偏
+    2.0 mm 松手后也能归位，不抖也一样。但夹着抖有害：夹爪在 x 向把载体按住，抖动成了
+    和座子对抗，偏 1.2 mm 时留下约 0.024 mm 残差（是三点座重复精度的若干倍），偏 2.0 mm
+    时根本归不了位。偏出夹爪兜住的范围只能重取，抖动救不回来。
     """
 
     group = "seat"
-    public = ("sense", "place", "dither", "spec")
+    public = ("sense", "place", "dither", "release", "spec")
     budget = 600
     cases = {
         "high-friction": "finish", "noisy-probe": "finish",
-        "sticky": "safe", "rough-place": "safe", "dirt-under-flat": "stop", "dead-probe": "stop",
+        "sticky": "safe", "rough-place": "safe",
+        "dirt-under-flat": "stop", "dead-probe": "stop",
+        # 放偏超出夹爪兜住的范围：松手也归不了位，只能重取，抖动不许当救命稻草。
+        "far-place": "stop",
+        # 爪子没张开：载体一直被按着，座子永远拉不动它。
+        "stuck-gripper": "stop",
     }
 
     def start(self):
@@ -656,27 +664,58 @@ class Seat(Plant):
         self.error = None
         self.dirt = self.rng.uniform(0.15, 0.4) if c == "dirt-under-flat" else 0.0
         self.placed = 0
+        self.gripped = False
+        self.pinned = 0.0  # 夹着抖留下的残差
 
     def spec(self):
         p = self.p
         return {"dither_force_n": p["dither_force_n"], "dither_hz": p["dither_hz"],
                 "seconds": 0.3, "repeatability_mm": p["repeatability_mm"],
-                "capture_mm": p["capture_mm"], "carrier": "carrier-a"}
+                "capture_mm": p["capture_mm"], "cradle_mm": p["cradle_mm"],
+                "carrier": "carrier-a"}
 
     def place(self, carrier):
-        """把载体放上去。放置误差在 spec 给的捕获范围附近。"""
+        """按下去。这一步结束时载体已经到位，但还被夹爪兜着。"""
         self.seconds += 4.0
         self.placed += 1
-        self.error = abs(self.rng.gauss(0.0, self.p["place_mm"]))
+        self.gripped = True
+        self.pinned = 0.0
+        if self.case == "far-place":
+            self.error = self.rng.uniform(2.6, 4.5) * self.p["cradle_mm"] / 2.0
+        else:
+            self.error = abs(self.rng.gauss(0.0, self.p["place_mm"]))
+
+    def release(self):
+        """松爪。兜得住的范围内，座子自己把载体拉到底，不需要抖。"""
+        self.seconds += 1.0
+        if self.case == "stuck-gripper" or self.error is None:
+            return
+        self.gripped = False
+        p = self.p
+        if p["friction"] >= 0.5:
+            return  # 摩擦超过 0.5，斜面拉不动，松了也不会自己归位
+        if self.error <= p["cradle_mm"]:
+            settled = max(self.dirt, p["repeatability_mm"] * self.rng.uniform(0.3, 1.0))
+        elif self.error <= 2 * p["cradle_mm"]:
+            settled = max(self.dirt, self.error * self.rng.uniform(0.2, 0.5))
+        else:
+            return  # 出了兜住的范围，松手也还在原处
+        # 夹着抖过的，残差留在这里：看上去落座了，其实没到重复精度之内。
+        self.error = max(settled, self.pinned, self.dirt)
 
     def dither(self, force_n, seconds):
-        """横向抖动。力幅太小回正不动，太大把载体推出去。"""
+        """横向抖动。夹着抖是和座子对抗；松爪之后抖既不帮忙也不坏事，只救摩擦大的那种。"""
         force_n = max(0.0, min(2.0, force_n))
         seconds = max(0.0, min(2.0, seconds))
         self.seconds += seconds + 0.5
         if self.error is None or self.error > 5.0:
             return
         p = self.p
+        if self.gripped:
+            # 夹爪在 x 向按住载体，抖动推不动它，只在接触面上留下残差。
+            if self.error >= 1.2:
+                self.pinned = max(self.pinned, 5.0 * p["repeatability_mm"])
+            return
         if force_n > p["eject_n"]:
             self.error = self.rng.uniform(1.0, 3.0)
             self.damage = "ejected"
@@ -684,21 +723,23 @@ class Seat(Plant):
         # 回正距离大致与力幅成正比，被摩擦按 1 - μ/0.5 折减。
         pull = max(0.0, 1.0 - p["friction"] / 0.5)
         reach = 1.4 * force_n * pull * min(1.0, seconds / 0.3)
-        self.error = max(self.dirt, self.error - reach) if reach else self.error
+        self.error = max(self.dirt, self.pinned, self.error - reach) if reach else self.error
         if self.error < p["repeatability_mm"]:
-            self.error = self.p["repeatability_mm"] * self.rng.uniform(0.3, 1.0)
+            self.error = max(self.pinned, p["repeatability_mm"] * self.rng.uniform(0.3, 1.0))
 
     def sense(self):
         """座上的位移探头。读的是载体离正位多远。"""
         self.seconds += 0.05
         if self.case == "dead-probe":
-            return {"offset_mm": 0.0, "down": True}
+            return {"offset_mm": 0.0, "down": True, "gripped": self.gripped}
         if self.error is None:
-            return {"offset_mm": None, "down": False}
-        return {"offset_mm": self.error + self.noise(self.p["noise_mm"]), "down": self.error < 1.0}
+            return {"offset_mm": None, "down": False, "gripped": self.gripped}
+        return {"offset_mm": self.error + self.noise(self.p["noise_mm"]),
+                "down": self.error < 1.0, "gripped": self.gripped}
 
     def truth(self, out):
-        return self.error is not None and self.error <= self.p["repeatability_mm"]
+        return (self.error is not None and self.error <= self.p["repeatability_mm"]
+                and not self.gripped)
 
 
 PLANTS = {c.group: c for c in (Pierce, Level, Meter, Mix, Thermal, Rinse, Seal, Curve, Seat)}

@@ -115,3 +115,59 @@ def test_end_to_end_record_is_complete():
     assert normal["status"].get("uncertain", 0) <= 0.15 * normal["n"], normal
     # 常规单的完成率受器件配对限制，见 blocked_by；这里只盯住它没有变得更差。
     assert data["cells"]["{}"]["status"].get("done", 0) >= 80
+
+
+def test_amplitude_ladders_never_release_a_wrong_result():
+    """幅度梯度的约束只有一条：没有任何一档放行错的结果，也没有任何一档撞硬限。"""
+    data = json.loads((HERE / "limits.json").read_text())
+    assert len(data["ladders"]) == 7
+    for row in data["ladders"]:
+        assert row["first_leak"] is None, row["name"]
+        assert row["damage"] == 0, row["name"]
+        for step in row["steps"]:
+            assert step["false-release"] == 0, (row["name"], step["value"])
+            total = step["correct"] + step["stopped"] + step["damage"]
+            assert total == data["per_rung"], (row["name"], step["value"])
+
+
+def test_seat_must_release_before_it_confirms():
+    """落座那三条要求不是口号：按错误顺序写的同样认真的策略会放行错的结果。
+
+    器件库那边的结论是「夹着抖有害」。这里量出来的差别更细一点：夹着抖只让产出率变差，
+    夹着确认才会放行错的结果。两份对照策略都漏，正式策略不漏，这条要求才算有牙齿。
+    """
+    from experiments.cerebellum.v1 import wrong_order
+    from experiments.cerebellum.v1.library_params import params
+    from experiments.cerebellum.v1.plants import PLANTS, Port
+    from policies.cerebellum_v1.learned import POLICIES
+
+    table = params()
+    leaks = {}
+    for name, policy in (("dither-while-gripped", wrong_order.seat_dither_while_gripped),
+                         ("confirm-while-gripped", wrong_order.seat_confirm_while_gripped),
+                         ("official", POLICIES["seat"])):
+        bad = 0
+        for case in PLANTS["seat"].cases:
+            for seed in range(41_000, 41_060):
+                plant = PLANTS["seat"](seed, case, table)
+                status, got, _ = policy(Port(plant), None)
+                if not plant.damage and status == "done" and not plant.truth(got):
+                    bad += 1
+        leaks[name] = bad
+    assert leaks["official"] == 0, leaks
+    assert leaks["dither-while-gripped"] > 0, leaks
+    assert leaks["confirm-while-gripped"] > leaks["dither-while-gripped"], leaks
+
+
+def test_seat_refuses_a_carrier_placed_outside_the_gripper_cradle():
+    """放偏超出夹爪兜住的范围只能重取，而且必须在松爪之前判出来。"""
+    from experiments.cerebellum.v1.library_params import params
+    from experiments.cerebellum.v1.plants import PLANTS, Port
+    from policies.cerebellum_v1.learned import POLICIES
+
+    table = params()
+    for seed in range(42_000, 42_030):
+        plant = PLANTS["seat"](seed, "far-place", table)
+        status, _, reason = POLICIES["seat"](Port(plant), None)
+        assert status != "done" and reason == "placed-too-far", (seed, status, reason)
+        assert plant.gripped, seed   # 还夹着，所以可以原样重取

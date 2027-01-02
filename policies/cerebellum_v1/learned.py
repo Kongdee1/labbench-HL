@@ -496,10 +496,12 @@ def curve(port, cfg=None):
 
 
 def seat(port, cfg=None):
-    """落座：放上去之后必须抖动收尾，再用抖动后的位置读数确认。
+    """落座：按下去、松爪、确认。要抖只能在松爪之后，夹着抖是和座子对抗。
 
-    器件库那边扫出来的事实：只靠重力，载体会停在离位 0.1–0.3 mm 处，位置探头看上去
-    已经落座。所以确认判据绑在抖动之后，而不是放下之后。
+    器件库那边把落座接到龙门和夹爪上之后（experiments/parts/v1/place.py）给的三条：
+    载体在松爪前一直被夹爪兜着，兜得住的范围内松手就能归位，不需要抖；夹着抖反而会留
+    残差，偏差大时根本归不了位；放偏超出兜住的范围只能重取，抖动救不回来。
+    所以这里的顺序是死的：先读放置偏差并据此决定重取，再松爪，再确认，抖动只当救急。
     """
     c = cfg or CFG["seat"]
     spec = port.spec()
@@ -519,10 +521,23 @@ def seat(port, cfg=None):
         return FAILED, None, "not-placed"
     if spread < 1e-9:
         return UNCERTAIN, None, "probe-flat"
-    if first > c["reject_mm"] * spec["capture_mm"]:
+    # 放偏超出夹爪兜住的范围就重取。这一步必须在松爪之前判，松了手就救不回来了。
+    if first - slack > spec["cradle_mm"]:
         return FAILED, first, "placed-too-far"
-    before = first
-    for turn in range(c["tries"]):
+
+    port.release()
+    if port.sense().get("gripped"):
+        return FAILED, first, "still-gripped"
+    before, _, slack = look()
+    if before is None:
+        return FAILED, None, "lost-carrier"
+    if slack > c["slack_share"] * spec["repeatability_mm"]:
+        before, _, slack = look(c["more_reads"])
+    # 松手就到位是常态，不需要抖。
+    if before + slack <= spec["repeatability_mm"]:
+        return DONE, before, ""
+
+    for _ in range(c["tries"]):
         port.dither(spec["dither_force_n"], spec["seconds"])
         now, _, slack = look()
         if slack > c["slack_share"] * spec["repeatability_mm"]:
@@ -532,7 +547,6 @@ def seat(port, cfg=None):
             return FAILED, None, "lost-carrier"
         if now > before + c["reject_mm"] * spec["capture_mm"]:
             return FAILED, now, "pushed-out"
-        # 抖动之后仍然没有到位，而且不再变好：座里有东西，或者摩擦太大。
         # 判到位时把均值的不确定度算进去，不卡在判据线上。
         if now + slack <= spec["repeatability_mm"]:
             return DONE, now, ""

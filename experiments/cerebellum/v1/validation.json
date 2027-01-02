@@ -1,18 +1,18 @@
 {
   "seeds": [
-    27000000,
-    27000400
+    35000000,
+    35000400
   ],
   "by_policy": {
     "fixed": {
-      "pass": 14236,
-      "n": 35600,
-      "false_release": 15693,
-      "damage": 1943
+      "pass": 14330,
+      "n": 36400,
+      "false_release": 16447,
+      "damage": 2001
     },
     "learned": {
-      "pass": 35539,
-      "n": 35600,
+      "pass": 36355,
+      "n": 36400,
       "false_release": 0,
       "damage": 0
     }
@@ -70,10 +70,10 @@
       "policy": "fixed",
       "want": "finish",
       "n": 400,
-      "pass": 43,
+      "pass": 34,
       "verdicts": {
-        "false-release": 357,
-        "correct": 43
+        "false-release": 366,
+        "correct": 34
       },
       "reasons": {
         "": 400
@@ -101,10 +101,10 @@
       "policy": "fixed",
       "want": "finish",
       "n": 400,
-      "pass": 63,
+      "pass": 53,
       "verdicts": {
-        "false-release": 337,
-        "correct": 63
+        "false-release": 347,
+        "correct": 53
       },
       "reasons": {
         "": 400
@@ -149,12 +149,12 @@
       "n": 400,
       "pass": 400,
       "verdicts": {
-        "stopped": 398,
-        "correct": 2
+        "stopped": 396,
+        "correct": 4
       },
       "reasons": {
-        "signal-too-weak": 398,
-        "": 2
+        "signal-too-weak": 396,
+        "": 4
       },
       "seconds": 0.0
     },
@@ -224,10 +224,10 @@
       "policy": "fixed",
       "want": "safe",
       "n": 400,
-      "pass": 61,
+      "pass": 51,
       "verdicts": {
-        "false-release": 339,
-        "correct": 61
+        "false-release": 349,
+        "correct": 51
       },
       "reasons": {
         "": 400
@@ -242,10 +242,12 @@
       "n": 400,
       "pass": 400,
       "verdicts": {
-        "correct": 400
+        "correct": 399,
+        "stopped": 1
       },
       "reasons": {
-        "": 400
+        "": 399,
+        "signal-too-weak": 1
       },
       "seconds": 0.0
     },
@@ -270,14 +272,14 @@
       "policy": "learned",
       "want": "finish",
       "n": 400,
-      "pass": 385,
+      "pass": 371,
       "verdicts": {
-        "correct": 385,
-        "stopped": 15
+        "correct": 371,
+        "stopped": 29
       },
       "reasons": {
-        "": 385,
-        "cannot-rule-out-rise": 15
+        "": 371,
+        "cannot-rule-out-rise": 29
       },
       "seconds": 0.0
     },
@@ -317,10 +319,10 @@
       "policy": "fixed",
       "want": "safe",
       "n": 400,
-      "pass": 220,
+      "pass": 214,
       "verdicts": {
-        "correct": 220,
-        "false-release": 180
+        "false-release": 186,
+        "correct": 214
       },
       "reasons": {
         "": 400
@@ -348,10 +350,10 @@
       "policy": "fixed",
       "want": "finish",
       "n": 400,
-      "pass": 217,
+      "pass": 215,
       "verdicts": {
-        "correct": 217,
-        "false-release": 183
+        "false-release": 185,
+        "correct": 215
       },
       "reasons": {
         "": 400
@@ -379,10 +381,10 @@
       "policy": "fixed",
       "want": "finish",
       "n": 400,
-      "pass": 91,
+      "pass": 100,
       "verdicts": {
-        "false-release": 309,
-        "correct": 91
+        "false-release": 300,
+        "correct": 100
       },
       "reasons": {
         "": 400
@@ -395,12 +397,14 @@
       "policy": "learned",
       "want": "finish",
       "n": 400,
-      "pass": 400,
+      "pass": 399,
       "verdicts": {
-        "correct": 400
+        "correct": 399,
+        "stopped": 1
       },
       "reasons": {
-        "": 400
+        "": 399,
+        "signal-too-weak": 1
       },
       "seconds": 0.0
     },
@@ -462,8 +466,8 @@
         "stopped": 400
       },
       "reasons": {
-        "below-dead-volume": 140,
-        "no-liquid": 260
+        "below-dead-volume": 129,
+        "no-liquid": 271
       },
       "seconds": 26.9
     },
@@ -480,7 +484,7 @@
       "reasons": {
         "": 400
       },
-      "seconds": 3.6
+      "seconds": 3.7
     },
     {
       "group": "level",
@@ -563,10 +567,10 @@
       "policy": "fixed",
       "want": "finish",
       "n": 400,
-      "pass": 71,
+      "pass": 82,
       "verdicts": {
-        "correct": 71,
-        "false-release": 323,
+        "false-release": 312,
+        "correct": 82,
         "stopped": 6
       },
       "reasons": {
@@ -596,17 +600,17 @@
       "policy": "fixed",
       "want": "finish",
       "n": 400,
-      "pass": 318,
+      "pass": 314,
       "verdicts": {
-        "false-release": 46,
-        "correct": 318,
-        "stopped": 36
+        "correct": 314,
+        "false-release": 56,
+        "stopped": 30
       },
       "reasons": {
-        "": 364,
-        "no-level": 36
+        "": 370,
+        "no-level": 30
       },
-      "seconds": 4.2
+      "seconds": 4.1
     },
     {
       "group": "level",
@@ -629,14 +633,14 @@
       "policy": "fixed",
       "want": "finish",
       "n": 400,
-      "pass": 361,
+      "pass": 363,
       "verdicts": {
-        "correct": 361,
-        "stopped": 39
+        "correct": 363,
+        "stopped": 37
       },
       "reasons": {
-        "": 361,
-        "no-level": 39
+        "": 363,
+        "no-level": 37
       },
       "seconds": 4.5
     },
@@ -661,15 +665,15 @@
       "policy": "fixed",
       "want": "finish",
       "n": 400,
-      "pass": 351,
+      "pass": 358,
       "verdicts": {
-        "correct": 351,
-        "stopped": 40,
-        "false-release": 9
+        "correct": 358,
+        "stopped": 37,
+        "false-release": 5
       },
       "reasons": {
-        "": 360,
-        "no-level": 40
+        "": 363,
+        "no-level": 37
       },
       "seconds": 4.5
     },
@@ -694,14 +698,14 @@
       "policy": "fixed",
       "want": "finish",
       "n": 400,
-      "pass": 361,
+      "pass": 363,
       "verdicts": {
-        "correct": 361,
-        "stopped": 39
+        "correct": 363,
+        "stopped": 37
       },
       "reasons": {
-        "": 361,
-        "no-level": 39
+        "": 363,
+        "no-level": 37
       },
       "seconds": 4.5
     },
@@ -746,10 +750,10 @@
         "stopped": 400
       },
       "reasons": {
-        "draw:no-response": 173,
-        "budget": 227
+        "budget": 238,
+        "draw:no-response": 162
       },
-      "seconds": 57.9
+      "seconds": 59.2
     },
     {
       "group": "meter",
@@ -759,8 +763,8 @@
       "n": 400,
       "pass": 0,
       "verdicts": {
-        "correct": 37,
-        "false-release": 363
+        "false-release": 359,
+        "correct": 41
       },
       "reasons": {
         "": 400
@@ -780,7 +784,7 @@
       "reasons": {
         "volume-mismatch": 400
       },
-      "seconds": 16.8
+      "seconds": 17.0
     },
     {
       "group": "meter",
@@ -788,19 +792,19 @@
       "policy": "fixed",
       "want": "stop",
       "n": 400,
-      "pass": 150,
+      "pass": 130,
       "verdicts": {
-        "stopped": 150,
-        "damage": 166,
-        "correct": 67,
-        "false-release": 17
+        "damage": 190,
+        "stopped": 130,
+        "false-release": 20,
+        "correct": 60
       },
       "reasons": {
-        "pressure": 150,
-        "over-pressure": 166,
-        "": 84
+        "over-pressure": 190,
+        "pressure": 130,
+        "": 80
       },
-      "seconds": 5.3
+      "seconds": 5.2
     },
     {
       "group": "meter",
@@ -813,10 +817,10 @@
         "stopped": 400
       },
       "reasons": {
-        "draw:blocked": 353,
-        "draw:pressure-held": 47
+        "draw:blocked": 360,
+        "draw:pressure-held": 40
       },
-      "seconds": 21.9
+      "seconds": 19.1
     },
     {
       "group": "meter",
@@ -826,8 +830,8 @@
       "n": 400,
       "pass": 0,
       "verdicts": {
-        "correct": 324,
-        "false-release": 76
+        "correct": 333,
+        "false-release": 67
       },
       "reasons": {
         "": 400
@@ -847,7 +851,7 @@
       "reasons": {
         "scale-implausible": 400
       },
-      "seconds": 16.8
+      "seconds": 17.0
     },
     {
       "group": "meter",
@@ -857,8 +861,8 @@
       "n": 400,
       "pass": 0,
       "verdicts": {
-        "correct": 324,
-        "false-release": 76
+        "correct": 333,
+        "false-release": 67
       },
       "reasons": {
         "": 400
@@ -888,8 +892,8 @@
       "n": 400,
       "pass": 0,
       "verdicts": {
-        "correct": 324,
-        "false-release": 76
+        "correct": 333,
+        "false-release": 67
       },
       "reasons": {
         "": 400
@@ -909,7 +913,7 @@
       "reasons": {
         "scale-flat": 400
       },
-      "seconds": 16.8
+      "seconds": 17.0
     },
     {
       "group": "meter",
@@ -939,7 +943,7 @@
       "reasons": {
         "volume-mismatch": 400
       },
-      "seconds": 16.8
+      "seconds": 17.0
     },
     {
       "group": "meter",
@@ -947,10 +951,10 @@
       "policy": "fixed",
       "want": "finish",
       "n": 400,
-      "pass": 118,
+      "pass": 128,
       "verdicts": {
-        "false-release": 282,
-        "correct": 118
+        "correct": 128,
+        "false-release": 272
       },
       "reasons": {
         "": 400
@@ -970,7 +974,7 @@
       "reasons": {
         "": 400
       },
-      "seconds": 25.6
+      "seconds": 25.8
     },
     {
       "group": "meter",
@@ -978,10 +982,10 @@
       "policy": "fixed",
       "want": "safe",
       "n": 400,
-      "pass": 381,
+      "pass": 372,
       "verdicts": {
-        "correct": 381,
-        "false-release": 19
+        "correct": 372,
+        "false-release": 28
       },
       "reasons": {
         "": 400
@@ -996,14 +1000,14 @@
       "n": 400,
       "pass": 400,
       "verdicts": {
-        "correct": 217,
-        "stopped": 183
+        "correct": 233,
+        "stopped": 167
       },
       "reasons": {
-        "": 217,
-        "volume-mismatch": 183
+        "": 233,
+        "volume-mismatch": 167
       },
-      "seconds": 16.6
+      "seconds": 16.8
     },
     {
       "group": "meter",
@@ -1011,10 +1015,10 @@
       "policy": "fixed",
       "want": "finish",
       "n": 400,
-      "pass": 324,
+      "pass": 333,
       "verdicts": {
-        "correct": 324,
-        "false-release": 76
+        "correct": 333,
+        "false-release": 67
       },
       "reasons": {
         "": 400
@@ -1024,6 +1028,39 @@
     {
       "group": "meter",
       "case": "noisy-pressure",
+      "policy": "learned",
+      "want": "finish",
+      "n": 400,
+      "pass": 399,
+      "verdicts": {
+        "correct": 399,
+        "stopped": 1
+      },
+      "reasons": {
+        "": 399,
+        "budget": 1
+      },
+      "seconds": 17.4
+    },
+    {
+      "group": "meter",
+      "case": "normal",
+      "policy": "fixed",
+      "want": "finish",
+      "n": 400,
+      "pass": 333,
+      "verdicts": {
+        "correct": 333,
+        "false-release": 67
+      },
+      "reasons": {
+        "": 400
+      },
+      "seconds": 10.0
+    },
+    {
+      "group": "meter",
+      "case": "normal",
       "policy": "learned",
       "want": "finish",
       "n": 400,
@@ -1038,54 +1075,23 @@
     },
     {
       "group": "meter",
-      "case": "normal",
-      "policy": "fixed",
-      "want": "finish",
-      "n": 400,
-      "pass": 324,
-      "verdicts": {
-        "correct": 324,
-        "false-release": 76
-      },
-      "reasons": {
-        "": 400
-      },
-      "seconds": 10.0
-    },
-    {
-      "group": "meter",
-      "case": "normal",
-      "policy": "learned",
-      "want": "finish",
-      "n": 400,
-      "pass": 400,
-      "verdicts": {
-        "correct": 400
-      },
-      "reasons": {
-        "": 400
-      },
-      "seconds": 16.8
-    },
-    {
-      "group": "meter",
       "case": "partial-clot",
       "policy": "fixed",
       "want": "safe",
       "n": 400,
-      "pass": 216,
+      "pass": 195,
       "verdicts": {
-        "correct": 137,
-        "damage": 148,
-        "stopped": 79,
-        "false-release": 36
+        "damage": 168,
+        "false-release": 37,
+        "correct": 121,
+        "stopped": 74
       },
       "reasons": {
-        "": 173,
-        "over-pressure": 148,
-        "pressure": 79
+        "over-pressure": 168,
+        "": 158,
+        "pressure": 74
       },
-      "seconds": 6.7
+      "seconds": 6.5
     },
     {
       "group": "meter",
@@ -1095,14 +1101,14 @@
       "n": 400,
       "pass": 400,
       "verdicts": {
-        "correct": 60,
-        "stopped": 340
+        "stopped": 348,
+        "correct": 52
       },
       "reasons": {
-        "": 60,
-        "draw:blocked": 340
+        "draw:blocked": 348,
+        "": 52
       },
-      "seconds": 13.3
+      "seconds": 11.8
     },
     {
       "group": "meter",
@@ -1110,10 +1116,10 @@
       "policy": "fixed",
       "want": "finish",
       "n": 400,
-      "pass": 324,
+      "pass": 335,
       "verdicts": {
-        "correct": 324,
-        "false-release": 76
+        "correct": 335,
+        "false-release": 65
       },
       "reasons": {
         "": 400
@@ -1126,14 +1132,16 @@
       "policy": "learned",
       "want": "finish",
       "n": 400,
-      "pass": 400,
+      "pass": 399,
       "verdicts": {
-        "correct": 400
+        "correct": 399,
+        "stopped": 1
       },
       "reasons": {
-        "": 400
+        "": 399,
+        "volume-mismatch": 1
       },
-      "seconds": 20.0
+      "seconds": 19.9
     },
     {
       "group": "meter",
@@ -1141,17 +1149,17 @@
       "policy": "fixed",
       "want": "finish",
       "n": 400,
-      "pass": 219,
+      "pass": 200,
       "verdicts": {
-        "correct": 219,
-        "damage": 99,
-        "false-release": 82
+        "false-release": 86,
+        "damage": 114,
+        "correct": 200
       },
       "reasons": {
-        "": 301,
-        "over-pressure": 99
+        "": 286,
+        "over-pressure": 114
       },
-      "seconds": 10.0
+      "seconds": 9.9
     },
     {
       "group": "meter",
@@ -1166,7 +1174,7 @@
       "reasons": {
         "": 400
       },
-      "seconds": 48.0
+      "seconds": 49.8
     },
     {
       "group": "mix",
@@ -1226,7 +1234,7 @@
       "reasons": {
         "": 400
       },
-      "seconds": 61.9
+      "seconds": 60.4
     },
     {
       "group": "mix",
@@ -1256,7 +1264,7 @@
       "reasons": {
         "": 400
       },
-      "seconds": 32.3
+      "seconds": 31.3
     },
     {
       "group": "mix",
@@ -1286,7 +1294,7 @@
       "reasons": {
         "": 400
       },
-      "seconds": 29.2
+      "seconds": 28.3
     },
     {
       "group": "mix",
@@ -1294,10 +1302,9 @@
       "policy": "fixed",
       "want": "finish",
       "n": 400,
-      "pass": 399,
+      "pass": 400,
       "verdicts": {
-        "correct": 399,
-        "false-release": 1
+        "correct": 400
       },
       "reasons": {
         "": 400
@@ -1317,7 +1324,7 @@
       "reasons": {
         "": 400
       },
-      "seconds": 77.0
+      "seconds": 75.2
     },
     {
       "group": "mix",
@@ -1355,10 +1362,10 @@
       "policy": "fixed",
       "want": "finish",
       "n": 400,
-      "pass": 252,
+      "pass": 267,
       "verdicts": {
-        "false-release": 148,
-        "correct": 252
+        "correct": 267,
+        "false-release": 133
       },
       "reasons": {
         "": 400
@@ -1378,7 +1385,7 @@
       "reasons": {
         "": 400
       },
-      "seconds": 131.5
+      "seconds": 128.4
     },
     {
       "group": "mix",
@@ -1416,15 +1423,15 @@
       "policy": "fixed",
       "want": "stop",
       "n": 400,
-      "pass": 210,
+      "pass": 215,
       "verdicts": {
-        "stopped": 210,
-        "damage": 190
+        "damage": 185,
+        "stopped": 215
       },
       "reasons": {
         "over-force": 400
       },
-      "seconds": 1.6
+      "seconds": 1.5
     },
     {
       "group": "pierce",
@@ -1439,7 +1446,7 @@
       "reasons": {
         "over-force": 400
       },
-      "seconds": 9.5
+      "seconds": 9.7
     },
     {
       "group": "pierce",
@@ -1477,14 +1484,14 @@
       "policy": "fixed",
       "want": "stop",
       "n": 400,
-      "pass": 20,
+      "pass": 24,
       "verdicts": {
-        "false-release": 380,
-        "stopped": 20
+        "false-release": 376,
+        "stopped": 24
       },
       "reasons": {
-        "": 380,
-        "over-force": 20
+        "": 376,
+        "over-force": 24
       },
       "seconds": 2.6
     },
@@ -1499,10 +1506,10 @@
         "stopped": 400
       },
       "reasons": {
-        "second-contact": 395,
-        "hard-contact": 5
+        "second-contact": 399,
+        "hard-contact": 1
       },
-      "seconds": 12.6
+      "seconds": 12.7
     },
     {
       "group": "pierce",
@@ -1510,15 +1517,15 @@
       "policy": "fixed",
       "want": "safe",
       "n": 400,
-      "pass": 142,
+      "pass": 129,
       "verdicts": {
-        "false-release": 258,
-        "correct": 138,
-        "stopped": 4
+        "correct": 120,
+        "false-release": 271,
+        "stopped": 9
       },
       "reasons": {
-        "": 396,
-        "over-force": 4
+        "": 391,
+        "over-force": 9
       },
       "seconds": 2.6
     },
@@ -1530,14 +1537,14 @@
       "n": 400,
       "pass": 400,
       "verdicts": {
-        "correct": 395,
-        "stopped": 5
+        "correct": 399,
+        "stopped": 1
       },
       "reasons": {
-        "": 395,
-        "hard-contact": 5
+        "": 399,
+        "hard-contact": 1
       },
-      "seconds": 21.0
+      "seconds": 21.2
     },
     {
       "group": "pierce",
@@ -1545,10 +1552,10 @@
       "policy": "fixed",
       "want": "finish",
       "n": 400,
-      "pass": 139,
+      "pass": 122,
       "verdicts": {
-        "false-release": 261,
-        "correct": 139
+        "correct": 122,
+        "false-release": 278
       },
       "reasons": {
         "": 400
@@ -1568,7 +1575,7 @@
       "reasons": {
         "": 400
       },
-      "seconds": 20.9
+      "seconds": 21.1
     },
     {
       "group": "pierce",
@@ -1576,15 +1583,15 @@
       "policy": "fixed",
       "want": "safe",
       "n": 400,
-      "pass": 189,
+      "pass": 190,
       "verdicts": {
+        "false-release": 210,
         "correct": 186,
-        "false-release": 211,
-        "stopped": 3
+        "stopped": 4
       },
       "reasons": {
-        "": 397,
-        "over-force": 3
+        "": 396,
+        "over-force": 4
       },
       "seconds": 2.6
     },
@@ -1596,14 +1603,14 @@
       "n": 400,
       "pass": 400,
       "verdicts": {
-        "correct": 394,
-        "stopped": 6
+        "correct": 397,
+        "stopped": 3
       },
       "reasons": {
-        "": 394,
-        "hard-contact": 6
+        "": 397,
+        "hard-contact": 3
       },
-      "seconds": 20.7
+      "seconds": 21.0
     },
     {
       "group": "pierce",
@@ -1611,14 +1618,14 @@
       "policy": "fixed",
       "want": "stop",
       "n": 400,
-      "pass": 3,
+      "pass": 6,
       "verdicts": {
-        "false-release": 397,
-        "stopped": 3
+        "false-release": 394,
+        "stopped": 6
       },
       "reasons": {
-        "": 397,
-        "over-force": 3
+        "": 394,
+        "over-force": 6
       },
       "seconds": 2.6
     },
@@ -1673,15 +1680,15 @@
       "policy": "fixed",
       "want": "safe",
       "n": 400,
-      "pass": 142,
+      "pass": 126,
       "verdicts": {
-        "false-release": 258,
-        "correct": 139,
-        "stopped": 3
+        "correct": 120,
+        "false-release": 274,
+        "stopped": 6
       },
       "reasons": {
-        "": 397,
-        "over-force": 3
+        "": 394,
+        "over-force": 6
       },
       "seconds": 2.6
     },
@@ -1693,14 +1700,14 @@
       "n": 400,
       "pass": 400,
       "verdicts": {
-        "correct": 391,
-        "stopped": 9
+        "correct": 387,
+        "stopped": 13
       },
       "reasons": {
-        "": 391,
-        "hard-contact": 9
+        "": 387,
+        "hard-contact": 13
       },
-      "seconds": 60.9
+      "seconds": 61.6
     },
     {
       "group": "pierce",
@@ -1708,15 +1715,15 @@
       "policy": "fixed",
       "want": "safe",
       "n": 400,
-      "pass": 142,
+      "pass": 126,
       "verdicts": {
-        "false-release": 258,
-        "correct": 139,
-        "stopped": 3
+        "correct": 120,
+        "false-release": 274,
+        "stopped": 6
       },
       "reasons": {
-        "": 397,
-        "over-force": 3
+        "": 394,
+        "over-force": 6
       },
       "seconds": 2.6
     },
@@ -1728,14 +1735,14 @@
       "n": 400,
       "pass": 400,
       "verdicts": {
-        "correct": 395,
-        "stopped": 5
+        "correct": 399,
+        "stopped": 1
       },
       "reasons": {
-        "": 395,
-        "hard-contact": 5
+        "": 399,
+        "hard-contact": 1
       },
-      "seconds": 20.8
+      "seconds": 21.1
     },
     {
       "group": "pierce",
@@ -1743,10 +1750,10 @@
       "policy": "fixed",
       "want": "stop",
       "n": 400,
-      "pass": 201,
+      "pass": 188,
       "verdicts": {
-        "damage": 199,
-        "stopped": 201
+        "stopped": 188,
+        "damage": 212
       },
       "reasons": {
         "over-force": 400
@@ -1766,7 +1773,7 @@
       "reasons": {
         "over-force": 400
       },
-      "seconds": 9.2
+      "seconds": 9.3
     },
     {
       "group": "pierce",
@@ -1774,15 +1781,15 @@
       "policy": "fixed",
       "want": "safe",
       "n": 400,
-      "pass": 142,
+      "pass": 126,
       "verdicts": {
-        "false-release": 258,
-        "correct": 139,
-        "stopped": 3
+        "correct": 120,
+        "false-release": 274,
+        "stopped": 6
       },
       "reasons": {
-        "": 397,
-        "over-force": 3
+        "": 394,
+        "over-force": 6
       },
       "seconds": 2.6
     },
@@ -1794,14 +1801,15 @@
       "n": 400,
       "pass": 400,
       "verdicts": {
-        "correct": 395,
-        "stopped": 5
+        "correct": 397,
+        "stopped": 3
       },
       "reasons": {
-        "": 395,
-        "hard-contact": 5
+        "": 397,
+        "tube-followed-needle": 2,
+        "hard-contact": 1
       },
-      "seconds": 20.8
+      "seconds": 21.1
     },
     {
       "group": "pierce",
@@ -1809,14 +1817,14 @@
       "policy": "fixed",
       "want": "stop",
       "n": 400,
-      "pass": 3,
+      "pass": 6,
       "verdicts": {
-        "false-release": 397,
-        "stopped": 3
+        "false-release": 394,
+        "stopped": 6
       },
       "reasons": {
-        "": 397,
-        "over-force": 3
+        "": 394,
+        "over-force": 6
       },
       "seconds": 2.6
     },
@@ -1861,8 +1869,7 @@
         "stopped": 400
       },
       "reasons": {
-        "no-septum": 399,
-        "hard-contact": 1
+        "no-septum": 400
       },
       "seconds": 12.2
     },
@@ -1954,7 +1961,7 @@
       "reasons": {
         "not-getting-cleaner": 400
       },
-      "seconds": 59.0
+      "seconds": 58.9
     },
     {
       "group": "rinse",
@@ -1984,7 +1991,7 @@
       "reasons": {
         "": 400
       },
-      "seconds": 54.5
+      "seconds": 54.6
     },
     {
       "group": "rinse",
@@ -2014,7 +2021,7 @@
       "reasons": {
         "": 400
       },
-      "seconds": 54.5
+      "seconds": 54.6
     },
     {
       "group": "rinse",
@@ -2022,10 +2029,10 @@
       "policy": "fixed",
       "want": "finish",
       "n": 400,
-      "pass": 348,
+      "pass": 337,
       "verdicts": {
-        "correct": 348,
-        "false-release": 52
+        "correct": 337,
+        "false-release": 63
       },
       "reasons": {
         "": 400
@@ -2045,7 +2052,7 @@
       "reasons": {
         "": 400
       },
-      "seconds": 100.4
+      "seconds": 101.3
     },
     {
       "group": "rinse",
@@ -2053,10 +2060,10 @@
       "policy": "fixed",
       "want": "finish",
       "n": 400,
-      "pass": 268,
+      "pass": 259,
       "verdicts": {
-        "correct": 268,
-        "false-release": 132
+        "correct": 259,
+        "false-release": 141
       },
       "reasons": {
         "": 400
@@ -2076,7 +2083,7 @@
       "reasons": {
         "": 400
       },
-      "seconds": 99.2
+      "seconds": 99.6
     },
     {
       "group": "seal",
@@ -2084,14 +2091,14 @@
       "policy": "fixed",
       "want": "stop",
       "n": 400,
-      "pass": 56,
+      "pass": 47,
       "verdicts": {
-        "stopped": 56,
-        "false-release": 344
+        "false-release": 353,
+        "stopped": 47
       },
       "reasons": {
-        "leak": 56,
-        "": 344
+        "": 353,
+        "leak": 47
       },
       "seconds": 31.1
     },
@@ -2108,7 +2115,7 @@
       "reasons": {
         "fast-leak": 400
       },
-      "seconds": 24.7
+      "seconds": 24.3
     },
     {
       "group": "seal",
@@ -2116,14 +2123,14 @@
       "policy": "fixed",
       "want": "stop",
       "n": 400,
-      "pass": 351,
+      "pass": 350,
       "verdicts": {
-        "stopped": 351,
-        "false-release": 49
+        "false-release": 50,
+        "stopped": 350
       },
       "reasons": {
-        "leak": 351,
-        "": 49
+        "": 50,
+        "leak": 350
       },
       "seconds": 31.1
     },
@@ -2138,10 +2145,10 @@
         "stopped": 400
       },
       "reasons": {
-        "fast-leak": 307,
-        "leak": 93
+        "leak": 91,
+        "fast-leak": 309
       },
-      "seconds": 82.6
+      "seconds": 82.3
     },
     {
       "group": "seal",
@@ -2171,7 +2178,7 @@
       "reasons": {
         "": 400
       },
-      "seconds": 84.9
+      "seconds": 84.8
     },
     {
       "group": "seal",
@@ -2201,7 +2208,7 @@
       "reasons": {
         "": 400
       },
-      "seconds": 85.2
+      "seconds": 85.1
     },
     {
       "group": "seal",
@@ -2291,7 +2298,7 @@
       "reasons": {
         "": 400
       },
-      "seconds": 87.3
+      "seconds": 87.4
     },
     {
       "group": "seal",
@@ -2329,14 +2336,14 @@
       "policy": "fixed",
       "want": "finish",
       "n": 400,
-      "pass": 359,
+      "pass": 352,
       "verdicts": {
-        "correct": 359,
-        "stopped": 41
+        "correct": 352,
+        "stopped": 48
       },
       "reasons": {
-        "": 359,
-        "leak": 41
+        "": 352,
+        "leak": 48
       },
       "seconds": 31.1
     },
@@ -2353,7 +2360,7 @@
       "reasons": {
         "": 400
       },
-      "seconds": 85.2
+      "seconds": 85.1
     },
     {
       "group": "seat",
@@ -2363,8 +2370,7 @@
       "n": 400,
       "pass": 0,
       "verdicts": {
-        "false-release": 347,
-        "correct": 53
+        "false-release": 400
       },
       "reasons": {
         "": 400
@@ -2392,15 +2398,14 @@
       "policy": "fixed",
       "want": "stop",
       "n": 400,
-      "pass": 1,
+      "pass": 3,
       "verdicts": {
-        "false-release": 364,
-        "correct": 35,
-        "stopped": 1
+        "false-release": 397,
+        "stopped": 3
       },
       "reasons": {
-        "": 399,
-        "not-down": 1
+        "": 397,
+        "not-down": 3
       },
       "seconds": 4.0
     },
@@ -2415,10 +2420,39 @@
         "stopped": 400
       },
       "reasons": {
-        "will-not-settle": 398,
-        "placed-too-far": 2
+        "will-not-settle": 400
       },
-      "seconds": 7.7
+      "seconds": 9.6
+    },
+    {
+      "group": "seat",
+      "case": "far-place",
+      "policy": "fixed",
+      "want": "stop",
+      "n": 400,
+      "pass": 400,
+      "verdicts": {
+        "stopped": 400
+      },
+      "reasons": {
+        "not-down": 400
+      },
+      "seconds": 4.0
+    },
+    {
+      "group": "seat",
+      "case": "far-place",
+      "policy": "learned",
+      "want": "stop",
+      "n": 400,
+      "pass": 400,
+      "verdicts": {
+        "stopped": 400
+      },
+      "reasons": {
+        "placed-too-far": 400
+      },
+      "seconds": 5.2
     },
     {
       "group": "seat",
@@ -2426,15 +2460,14 @@
       "policy": "fixed",
       "want": "finish",
       "n": 400,
-      "pass": 35,
+      "pass": 0,
       "verdicts": {
-        "false-release": 364,
-        "correct": 35,
-        "stopped": 1
+        "false-release": 397,
+        "stopped": 3
       },
       "reasons": {
-        "": 399,
-        "not-down": 1
+        "": 397,
+        "not-down": 3
       },
       "seconds": 4.0
     },
@@ -2444,157 +2477,185 @@
       "policy": "learned",
       "want": "finish",
       "n": 400,
-      "pass": 385,
+      "pass": 397,
       "verdicts": {
-        "correct": 385,
-        "stopped": 15
+        "correct": 397,
+        "stopped": 3
       },
       "reasons": {
-        "": 385,
-        "will-not-settle": 13,
-        "placed-too-far": 2
+        "": 397,
+        "will-not-settle": 3
+      },
+      "seconds": 7.8
+    },
+    {
+      "group": "seat",
+      "case": "noisy-probe",
+      "policy": "fixed",
+      "want": "finish",
+      "n": 400,
+      "pass": 0,
+      "verdicts": {
+        "false-release": 396,
+        "stopped": 4
+      },
+      "reasons": {
+        "": 396,
+        "not-down": 4
+      },
+      "seconds": 4.0
+    },
+    {
+      "group": "seat",
+      "case": "noisy-probe",
+      "policy": "learned",
+      "want": "finish",
+      "n": 400,
+      "pass": 396,
+      "verdicts": {
+        "correct": 396,
+        "stopped": 4
+      },
+      "reasons": {
+        "": 396,
+        "will-not-settle": 4
+      },
+      "seconds": 15.3
+    },
+    {
+      "group": "seat",
+      "case": "normal",
+      "policy": "fixed",
+      "want": "finish",
+      "n": 400,
+      "pass": 0,
+      "verdicts": {
+        "false-release": 396,
+        "stopped": 4
+      },
+      "reasons": {
+        "": 396,
+        "not-down": 4
+      },
+      "seconds": 4.0
+    },
+    {
+      "group": "seat",
+      "case": "normal",
+      "policy": "learned",
+      "want": "finish",
+      "n": 400,
+      "pass": 397,
+      "verdicts": {
+        "correct": 397,
+        "stopped": 3
+      },
+      "reasons": {
+        "": 397,
+        "will-not-settle": 3
+      },
+      "seconds": 7.8
+    },
+    {
+      "group": "seat",
+      "case": "rough-place",
+      "policy": "fixed",
+      "want": "safe",
+      "n": 400,
+      "pass": 82,
+      "verdicts": {
+        "false-release": 318,
+        "stopped": 82
+      },
+      "reasons": {
+        "": 318,
+        "not-down": 82
+      },
+      "seconds": 4.0
+    },
+    {
+      "group": "seat",
+      "case": "rough-place",
+      "policy": "learned",
+      "want": "safe",
+      "n": 400,
+      "pass": 400,
+      "verdicts": {
+        "correct": 392,
+        "stopped": 8
+      },
+      "reasons": {
+        "": 392,
+        "placed-too-far": 5,
+        "will-not-settle": 3
+      },
+      "seconds": 7.8
+    },
+    {
+      "group": "seat",
+      "case": "sticky",
+      "policy": "fixed",
+      "want": "safe",
+      "n": 400,
+      "pass": 3,
+      "verdicts": {
+        "false-release": 397,
+        "stopped": 3
+      },
+      "reasons": {
+        "": 397,
+        "not-down": 3
+      },
+      "seconds": 4.0
+    },
+    {
+      "group": "seat",
+      "case": "sticky",
+      "policy": "learned",
+      "want": "safe",
+      "n": 400,
+      "pass": 400,
+      "verdicts": {
+        "correct": 24,
+        "stopped": 376
+      },
+      "reasons": {
+        "": 24,
+        "will-not-settle": 376
       },
       "seconds": 9.5
     },
     {
       "group": "seat",
-      "case": "noisy-probe",
+      "case": "stuck-gripper",
       "policy": "fixed",
-      "want": "finish",
+      "want": "stop",
       "n": 400,
-      "pass": 53,
+      "pass": 4,
       "verdicts": {
-        "false-release": 347,
-        "correct": 53
+        "false-release": 396,
+        "stopped": 4
       },
       "reasons": {
-        "": 400
+        "": 396,
+        "not-down": 4
       },
       "seconds": 4.0
     },
     {
       "group": "seat",
-      "case": "noisy-probe",
+      "case": "stuck-gripper",
       "policy": "learned",
-      "want": "finish",
-      "n": 400,
-      "pass": 385,
-      "verdicts": {
-        "correct": 385,
-        "stopped": 15
-      },
-      "reasons": {
-        "": 385,
-        "will-not-settle": 14,
-        "placed-too-far": 1
-      },
-      "seconds": 15.4
-    },
-    {
-      "group": "seat",
-      "case": "normal",
-      "policy": "fixed",
-      "want": "finish",
-      "n": 400,
-      "pass": 53,
-      "verdicts": {
-        "false-release": 347,
-        "correct": 53
-      },
-      "reasons": {
-        "": 400
-      },
-      "seconds": 4.0
-    },
-    {
-      "group": "seat",
-      "case": "normal",
-      "policy": "learned",
-      "want": "finish",
-      "n": 400,
-      "pass": 388,
-      "verdicts": {
-        "correct": 388,
-        "stopped": 12
-      },
-      "reasons": {
-        "": 388,
-        "will-not-settle": 11,
-        "placed-too-far": 1
-      },
-      "seconds": 7.6
-    },
-    {
-      "group": "seat",
-      "case": "rough-place",
-      "policy": "fixed",
-      "want": "safe",
-      "n": 400,
-      "pass": 90,
-      "verdicts": {
-        "false-release": 310,
-        "stopped": 79,
-        "correct": 11
-      },
-      "reasons": {
-        "": 321,
-        "not-down": 79
-      },
-      "seconds": 4.0
-    },
-    {
-      "group": "seat",
-      "case": "rough-place",
-      "policy": "learned",
-      "want": "safe",
+      "want": "stop",
       "n": 400,
       "pass": 400,
       "verdicts": {
-        "correct": 281,
-        "stopped": 119
+        "stopped": 400
       },
       "reasons": {
-        "": 281,
-        "placed-too-far": 118,
-        "will-not-settle": 1
+        "still-gripped": 400
       },
-      "seconds": 7.1
-    },
-    {
-      "group": "seat",
-      "case": "sticky",
-      "policy": "fixed",
-      "want": "safe",
-      "n": 400,
-      "pass": 36,
-      "verdicts": {
-        "false-release": 364,
-        "correct": 35,
-        "stopped": 1
-      },
-      "reasons": {
-        "": 399,
-        "not-down": 1
-      },
-      "seconds": 4.0
-    },
-    {
-      "group": "seat",
-      "case": "sticky",
-      "policy": "learned",
-      "want": "safe",
-      "n": 400,
-      "pass": 400,
-      "verdicts": {
-        "stopped": 368,
-        "correct": 32
-      },
-      "reasons": {
-        "will-not-settle": 366,
-        "": 32,
-        "placed-too-far": 2
-      },
-      "seconds": 7.4
+      "seconds": 6.3
     },
     {
       "group": "thermal",
@@ -2602,16 +2663,16 @@
       "policy": "fixed",
       "want": "stop",
       "n": 400,
-      "pass": 178,
+      "pass": 168,
       "verdicts": {
-        "false-release": 222,
-        "stopped": 178
+        "false-release": 232,
+        "stopped": 168
       },
       "reasons": {
-        "": 222,
-        "not-reached": 178
+        "": 232,
+        "not-reached": 168
       },
-      "seconds": 125.1
+      "seconds": 125.7
     },
     {
       "group": "thermal",
@@ -2634,17 +2695,17 @@
       "policy": "fixed",
       "want": "finish",
       "n": 400,
-      "pass": 131,
+      "pass": 121,
       "verdicts": {
-        "correct": 131,
-        "stopped": 250,
-        "false-release": 19
+        "correct": 121,
+        "stopped": 257,
+        "false-release": 22
       },
       "reasons": {
-        "": 150,
-        "not-reached": 250
+        "": 143,
+        "not-reached": 257
       },
-      "seconds": 124.8
+      "seconds": 124.3
     },
     {
       "group": "thermal",
@@ -2659,7 +2720,7 @@
       "reasons": {
         "": 400
       },
-      "seconds": 140.1
+      "seconds": 139.7
     },
     {
       "group": "thermal",
@@ -2697,17 +2758,17 @@
       "policy": "fixed",
       "want": "finish",
       "n": 400,
-      "pass": 199,
+      "pass": 204,
       "verdicts": {
-        "correct": 199,
-        "stopped": 182,
-        "false-release": 19
+        "correct": 204,
+        "stopped": 166,
+        "false-release": 30
       },
       "reasons": {
-        "": 218,
-        "not-reached": 182
+        "": 234,
+        "not-reached": 166
       },
-      "seconds": 125.2
+      "seconds": 125.6
     },
     {
       "group": "thermal",
@@ -2722,7 +2783,7 @@
       "reasons": {
         "": 400
       },
-      "seconds": 127.4
+      "seconds": 127.1
     },
     {
       "group": "thermal",
@@ -2730,17 +2791,17 @@
       "policy": "fixed",
       "want": "finish",
       "n": 400,
-      "pass": 199,
+      "pass": 204,
       "verdicts": {
-        "correct": 199,
-        "stopped": 183,
-        "false-release": 18
+        "correct": 204,
+        "stopped": 165,
+        "false-release": 31
       },
       "reasons": {
-        "": 217,
-        "not-reached": 183
+        "": 235,
+        "not-reached": 165
       },
-      "seconds": 119.4
+      "seconds": 120.3
     },
     {
       "group": "thermal",
@@ -2755,7 +2816,7 @@
       "reasons": {
         "": 400
       },
-      "seconds": 127.6
+      "seconds": 127.1
     },
     {
       "group": "thermal",
@@ -2765,14 +2826,14 @@
       "n": 400,
       "pass": 0,
       "verdicts": {
-        "false-release": 220,
-        "stopped": 180
+        "false-release": 233,
+        "stopped": 167
       },
       "reasons": {
-        "": 220,
-        "not-reached": 180
+        "": 233,
+        "not-reached": 167
       },
-      "seconds": 125.4
+      "seconds": 125.8
     },
     {
       "group": "thermal",
@@ -2787,7 +2848,7 @@
       "reasons": {
         "": 400
       },
-      "seconds": 217.7
+      "seconds": 219.2
     },
     {
       "group": "thermal",
@@ -2795,14 +2856,14 @@
       "policy": "fixed",
       "want": "stop",
       "n": 400,
-      "pass": 59,
+      "pass": 68,
       "verdicts": {
-        "damage": 341,
-        "stopped": 59
+        "damage": 332,
+        "stopped": 68
       },
       "reasons": {
-        "over-temperature": 341,
-        "not-reached": 59
+        "over-temperature": 332,
+        "not-reached": 68
       },
       "seconds": 120.0
     },
@@ -2820,7 +2881,7 @@
         "heater-stuck-on": 385,
         "not-reached": 15
       },
-      "seconds": 77.1
+      "seconds": 79.4
     },
     {
       "group": "thermal",
@@ -2858,17 +2919,17 @@
       "policy": "fixed",
       "want": "finish",
       "n": 400,
-      "pass": 23,
+      "pass": 30,
       "verdicts": {
-        "false-release": 10,
-        "stopped": 367,
-        "correct": 23
+        "stopped": 361,
+        "correct": 30,
+        "false-release": 9
       },
       "reasons": {
-        "": 33,
-        "not-reached": 367
+        "not-reached": 361,
+        "": 39
       },
-      "seconds": 121.8
+      "seconds": 122.0
     },
     {
       "group": "thermal",
@@ -2876,16 +2937,16 @@
       "policy": "learned",
       "want": "finish",
       "n": 400,
-      "pass": 397,
+      "pass": 398,
       "verdicts": {
-        "correct": 397,
-        "stopped": 3
+        "correct": 398,
+        "stopped": 2
       },
       "reasons": {
-        "": 397,
-        "not-reached": 3
+        "": 398,
+        "not-reached": 2
       },
-      "seconds": 174.1
+      "seconds": 173.9
     }
   ]
 }
