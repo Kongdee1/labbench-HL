@@ -1,5 +1,5 @@
 编号,名称,类别,线,路线,版本,改自,状态,仿真,接口,定型前核对
-carrier-a,载体底板 A,自定义件,shared,shared,,,provisional,none,底面三点配 carrier-seat；上表面按工位换装具；侧面留 tag-slot,重复落座偏差、抓取面与指长的空当、夹力、满载下的挠度
+carrier-a,载体底板 A,自定义件,shared,shared,,,provisional,none,底面三个球配 carrier-seat 的锥孔、V 槽与平面；上表面按工位换装具；侧面留 tag-slot；抓取面立在凸台上，面下留 30 mm 给指面,重复落座偏差、抓取面与指长的空当、夹力、满载下的挠度
 carrier-seat,载体运动学座,自定义件,shared,shared,,,provisional,none,装在冷区、配液位、设备接收位和秤盘旁的固定面,重复性实测（锥孔是圈接触，重复性理论上不如三点窝，必须实测）、清洁可达性、与夹爪退让空间、入口倒角的捕获量
 tag-slot,载体机读标记位,自定义件,shared,shared,,,provisional,geometry-only,配腕部相机；MO2 已验证平面标记读取,两侧读数一致性、反光、脏污
 plate-96-sealed,封闭 96 孔反应板,外购件,bio,B,,,provisional,ready,坐进 carrier-a；封膜见 septum-film；孔位映射沿用 p96,与热循环仪孔型配合、封膜后的热传导、穿刺后形变
@@ -19,7 +19,7 @@ needle-guide,穿刺针导向套,自定义件,shared,B,,,provisional,none,套在 
 draft-shield,滴定位控温挡风罩,自定义件,ch1,shared,,,provisional,none,罩住 titration-cup 与 wxs 秤盘，不接触秤盘与定位环,罩内外蒸发速率对比、进出口开合时的扰动、与给料器的净空、罩内温度均匀性与稳定度
 co2-trap,碱液瓶二氧化碳吸收管,外购件,ch1,shared,,,provisional,none,装在碱液瓶通气口；瓶身仍为隔膜密封,吸收容量与更换周期、气阻对取液的影响、失效判据
 buffer-ph10,pH 10 缓冲液,外购件,ch1,shared,,,provisional,none,存放在 rinse-station；与 pH 4、pH 7 一起用于滴定后校准,有效期内的漂移、开封后吸收二氧化碳的速度、与电极斜率的关系
-seat-witness,落座见证,自定义件,shared,shared,,,provisional,none,装在 carrier-seat 的三个支承点上；输出给放置技能作落座判据,接触判读的重复性、脏污下的误判、与位置读数的一致性
+seat-witness,落座见证,自定义件,shared,shared,,,provisional,none,装在 carrier-seat 的锥孔、V 槽、平面三处；输出给放置技能作落座判据,接触判读的重复性、脏污下的误判、与位置读数的一致性
 syringe20,注射泵 20 mL,外购件,ch1,shared,,,provisional,none,装在移动头或固定配液位；细加用现有 zeus,换向空程、压力反馈、与针的配合、清洗
 thermal-block,热循环与荧光读数设备,外购件,bio,shared,,,provisional,none,接收 carrier-a 上的 plate-96-sealed；回执对应能力编号 DEV01 到 DEV04,孔型配合、封膜后的热传导、读数与孔位的绑定方式、断联恢复
 ph-probe,pH 电极与变送器,外购件,ch1,shared,,,provisional,none,经 titration-cup 定位环的导向孔插入；配 rinse-station,响应时间、漂移、清洗后带液、浸没深度
